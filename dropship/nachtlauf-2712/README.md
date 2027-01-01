@@ -226,7 +226,7 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 
 **Für den Inhaber gemessen:** Rund 1 300 aktive Kosmetik-Verbrauchsartikel (Creme, Lippenstift, Lidschatten, Foundation), nur 72 nennen Inhaltsstoffe im Text. Das ist eine Grundsatzfrage und nicht Sache einer Sitzung.
 
-## Teil 12: 01.01.2027 ab 19:45 UTC, Bildsuche nach heikler Ware
+## Teil 12: 01.01.2027 ab 19:00 UTC, Bildsuche nach heikler Ware
 
 **Anlass:** Auf der Bildtafel der Make-up-Sets lag ein Stift zum Wegbrennen von Muttermalen, der «Elektrischer Kosmetikstift» hiess. Ein Wortfilter findet so etwas nie. Darum 180 englische Bildbeschreibungen («a child car seat», «a stun gun», «a mole removal pen») gegen 65 592 Titelfotos gehalten (`werkzeug/heikel/gefahrbild.py`, Fragen in `fragen.txt`) und die englischen Namen des Lieferanten abgefragt (`cjgefahr.mjs`, `gefahrtreffer.py`).
 
@@ -235,6 +235,33 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 **Importsperre erweitert** (`automation/lib/recht_sperre.mjs`): 22 neue Gruppen, die auch den englischen Namen des Lieferanten lesen, denn die Import-Prüfung gibt «Titel | Name des Lieferanten» hinein. 493 Prüfungen, 140 eingebaute Fehler alle erkannt, am ganzen Katalog gefahren: nur die gewollten Treffer.
 
 **Für den Inhaber gemessen: Geräte mit viel Leistung.** Das Starkstrominspektorat schreibt ([ESTI, Fragen zur Marktüberwachung](https://www.esti.admin.ch/de/themen/faq/elektrische-erzeugnisse-marktueberwachung), gelesen 01.01.2027): In der Schweiz dürfen Geräte nur mit Schweizer Stecker oder, bis 2,5 Ampere (rund 575 Watt), mit flachem Eurostecker verkauft werden. Andere Stecker führen «unmittelbar» zu einem Verkaufsverbot, ausser ein fester Adapter ist montiert. Rund 135 aktive Artikel nennen mehr als 575 Watt: Föhne, Warmluftbürsten, Heizlüfter, Wasserkocher, Grills, Fritteusen. Der Lieferant bietet dafür nur «EU». Nicht geändert, das ist ein Entscheid des Inhabers.
+
+## Teil 13: 01.01.2027 ab 19:35 UTC, schwache Titelfotos und nichtssagende Namen
+
+**Anlass:** Auf der ersten Seite der Kategorien, auf die ChatGPT am meisten Leute schickt, zeigten viele Titelfotos nur eine Sohle, einen Kragen oder eine leere Leinwand. Im Google-Eintrag und in der Kategorie ist das Titelfoto das Einzige, was man sieht.
+
+**Rund 750 Titelfotos ausgetauscht**, immer gegen ein Foto aus der eigenen Galerie, alles umkehrbar (`sicherung/erstbild-vorher.jsonl.gz`, `bildweg-vorher.jsonl.gz`):
+1. `werkzeug/bildmodell/schwachbild.py` hält zwölf englische Beschreibungen («a close-up of a collar», «the back side of a garment») gegen 61 534 Titelfotos. Ergebnis: 2 777 auffällige Artikel.
+2. `galliste.mjs`, `galladen256.py`, `galrechnen.py` holen die Galerien der 1 740 schwächsten und rechnen sie ins Bildmodell ein (12 506 Fotos in 28 Minuten auf vier Kernen).
+3. `galwahl2.py` schlägt je Artikel das beste Foto vor, `paare2.py` zeigt alt und neu nebeneinander. 985 Paare von Hand gesichtet, 660 übernommen. Über einem Vorsprung von 0,035 waren 19 von 20 Vorschlägen besser, darunter nur noch gut jeder dritte.
+4. `werkzeug/titelfotos/erstbild.mjs` stellt das Foto nach vorn. Der Rest sind Malsets, Küchensets und Wandbilder, die ich direkt an der Galerie ausgewählt habe.
+
+**294 Namen und 263 Texte neu, am Foto und am Lieferantentext geschrieben:**
+- 164 Artikel hiessen nur «Modell 2» bis «Modell 12». Dahinter steckten zum Beispiel Golfschuhe («Laufschuhe Modell 12»), Jeans-Bermudas («Polyester Damen-Shorts») und eine Uhr mit Kopfhörern im Gehäuse.
+- 28 Bastelsets ohne Motiv im Namen («Diamond Painting Set»), zwei davon waren Malen nach Zahlen statt Diamond Painting.
+- 51 Wandbilder («Kunst Canvas», «Moderne Leinwand»). «Abstrakte Linien» ist ein Schieberahmen für den Sicherungskasten, eine «Weltkarten-Wanddeko» ein Wandtuch.
+- 13 Küchenhelfer und 18 Schmuckstücke: Drei «Sets» waren Einzelstücke, das steht jetzt so da.
+- Smileys aus zehn Namen entfernt.
+
+**45 Artikel mit lesbarer Auswahl** (214 Werte): aus «TA16199» wurde «Buddha am Teich», aus «Hellgrün Set C» «Hellgrün, 2 Ablagen grau», aus «high European code» «Schwarz, knöchelhoch». Sechs Haustierporträts nach eigenem Foto sind nicht mehr bestellbar, weil der Shop kein Foto entgegennimmt.
+
+**103 Artikel umsortiert** (Armreife aus den Ringsets, Ofenhandschuhe aus den Küchensets, Muster ohne Stern aus dem Stern-Schmuck), **acht vorsorglich aus dem Verkauf** (fehlende Angaben oder Nachweise).
+
+**Offen geblieben:**
+- Zehn Schweiz-Poster für CHF 14.90 (Druckerei Gelato, Adressen `schweiz-poster-…` und ähnliche) nennen keine Grösse. Daneben stehen die gleichen Motive als matter Kunstdruck in A4 bis A2 ab CHF 24.90. Die Grösse steht nur im Gelato-Konto.
+- Zwei Kategorien heissen «Malen nach Zahlen» (`malen-nach-zahlen` mit 69, `malen-nach-zahlen-sets` mit 170 Artikeln). Nur die zweite ist gepflegt. Zusammenlegen mit Weiterleitung wäre sauberer.
+- Auffällige Titelfotos mit kleinem Vorsprung (rund 1 000 Artikel) sind nicht gesichtet.
+- Von den Geräten über 575 Watt (Teil 12) sind neun dazugekommen, deren Leistung nur beim Lieferanten steht.
 
 ## Rücknahme
 
@@ -312,3 +339,7 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 64. **Ein Foto lügt seltener als ein übersetzter Name.** Ein Kindersitz hiess «Tischchen». Heikle Warengruppen am Bild suchen, nicht nur am Wort.
 65. **Jede Sperre braucht den Namen des Lieferanten.** Deutsch steht da, was die Übersetzung verstanden hat; Englisch steht da, was es ist.
 66. **Eine Gegenprobe zählt nur, wenn der Ausgang grün war.** Meine erste meldete «alles erkannt», weil der Test schon vorher rot war.
+67. **Das beste Titelfoto liegt meist schon in der Galerie.** Der Lieferant stellt oft ein Detail nach vorn. Erst die eigenen Fotos vergleichen, dann an neue denken.
+68. **«Set» im Namen gegen die Auswahl halten.** Stehen dort «Wender», «Kelle», «Sieb», kauft man ein Einzelstück.
+69. **«11CT» heisst elf Stiche auf einen Zoll, nicht elf Teile.** Abkürzungen aus dem Lieferantentext nachschlagen, bevor sie in den Namen kommen.
+70. **«Digital painting» beim Lieferanten ist Malen nach Zahlen.** Wer das wörtlich übersetzt, verkauft ein fertiges Gemälde, das keines ist.
