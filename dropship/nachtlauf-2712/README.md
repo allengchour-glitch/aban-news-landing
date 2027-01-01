@@ -209,7 +209,7 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 | Rizinusöl-Ratgeber | nannte zwei verschiedene Ölmengen, jetzt eine; deutsch und französisch | live |
 | Werkzeug der anderen Sitzung (`dropship/codex-uebernahme-0101`) | überspringt jetzt 104 Artikel, deren Name nach dem Entwurf von Hand geschrieben wurde (`seither-geaendert.json`) | im Repo |
 
-**Für die Entwürfe von ChatGPT gemessen (01.01., 16:25 UTC):** Von 4 459 Entwürfen steht bei 3 723 der vorgeschlagene Name schon im Shop. 172 sind seit dem Entwurf unverändert, 137 Artikel sind nicht im Verkauf, 307 Zeilen haben keinen Namen.
+**Für die Entwürfe von ChatGPT gemessen (01.01., 16:17 UTC):** Von 4 459 Entwürfen steht bei 3 723 der vorgeschlagene Name schon im Shop. 172 sind seit dem Entwurf unverändert, 137 Artikel sind nicht im Verkauf, 307 Zeilen haben keinen Namen.
 
 ## Rücknahme
 
