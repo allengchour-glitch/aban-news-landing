@@ -139,6 +139,9 @@ jobs:
       - name: Bewertungs-Regeln pruefen
         run: node dropship/bewertungen-0101/test.mjs
 
+      - name: Regeln fuer echte Kaeuferbewertungen pruefen
+        run: node dropship/echte-bewertungen-0101/test.mjs
+
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 
