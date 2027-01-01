@@ -97,6 +97,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Kit-Download ohne Produktinhalt
+
+GEMESSEN am 01.01.2027 mit simulierten Zahlungen. Beide Rückkehrseiten
+stoppten im Test alle 20 unbrauchbaren ZIPs. Die erneute Prüfung gelang
+jeweils nach Korrektur. Alle 52 regulären Pakete kamen bytegleich an.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-ohne-produktinhalt-stoppen).
+
 ## Codex · Notfall-Ordner auf Deutsch und Englisch
 
 GEMESSEN am 31.12.2026. Die englische Anfrage funktioniert lokal auch

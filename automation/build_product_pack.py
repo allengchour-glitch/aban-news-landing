@@ -348,6 +348,16 @@ def pruefe_notfallformular(daten: bytes) -> None:
         raise ValueError("Leere Vollversion des Notfall-Ordners fehlt")
 
 
+def hat_produktdatei(paket: zipfile.ZipFile) -> bool:
+    """Mindestens eine Datei mit Inhalt ausser den Begleittexten, wie in js/kit-download.js."""
+    return any(
+        not eintrag.is_dir() and eintrag.file_size > 0
+        and Path(eintrag.filename).name.lower() not in {"liesmich.txt", "anleitung.md", "checkliste.md", "readme.md"}
+        and paket.read(eintrag).strip()
+        for eintrag in paket.infolist()
+    )
+
+
 def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...], spickzettel: Path | None = None) -> None:
     """Das fertige ZIP vor dem Austausch prüfen. Keine internen Pfade ausgeben."""
     with zipfile.ZipFile(archiv) as paket:
@@ -368,10 +378,7 @@ def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...], spickzette
         if spickzettel is not None:
             if paket.read(spickzettel.name) != spickzettel.read_bytes():
                 raise ValueError("Spickzettel abweichend")
-        if not pflichtdateien and not any(
-            Path(name).name.lower() not in {"liesmich.txt", "anleitung.md", "checkliste.md", "readme.md"}
-            and paket.read(name).strip() for name in dateien
-        ):
+        if not pflichtdateien and not hat_produktdatei(paket):
             raise ValueError("Kuratierte Produktquelle ohne Produktdatei")
 
 

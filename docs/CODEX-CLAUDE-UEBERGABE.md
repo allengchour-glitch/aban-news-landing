@@ -1,5 +1,32 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kit-Download ohne Produktinhalt stoppen
+
+GEMESSEN am 01.01.2027 mit Kopien der öffentlichen Rückkehrseiten und
+simulierten Zahlungen. In Chromium starteten auf Deutsch und Englisch
+20 Downloads ohne Produktinhalt. Die ZIPs waren lesbar, enthielten aber
+nur Ordner, leere Dateien, Leerraum oder Begleittexte. Für einen solchen
+Fehler bei einer echten Bestellung gibt es keinen Beleg.
+
+Die letzte Prüfung vor dem Austausch der Pakete nutzt jetzt dieselbe
+Regel wie der Bau der kuratierten Einzelprodukte. Der Browser prüft beim
+Lesen der Einträge mit, ob auch eine Produktdatei Inhalt hat. Ohne
+Deflate-Unterstützung prüft er bei komprimierten Einträgen nur Namen,
+Struktur und angegebene Grösse. Die vollständige Prüfung beim Bau bleibt.
+
+GEMESSEN im lokalen Testbau. Alle 20 Fehlerfälle stoppten vor dem
+Speichern. Nach Korrektur und manueller Prüfung derselben Bestellung
+gelang der Download jeweils einmal. Alle 52 regulären Pakete kamen
+bytegleich an. Der [lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/53059217340)
+bestätigte Paket, Einmalpreis und Rückkehrseite für 32 deutsche und
+20 englische Kaufziele. Keine echte Zahlung. Wirkung noch ungemessen.
+
+Bei einem Abbruch zuerst die Produktquelle prüfen. Eine Anleitung ohne
+Produkt reicht nicht. Nach Korrektur mit
+`python3 -B -m unittest discover -s tools -p test_kit_build.py` und
+`node functions/_kit_download.test.mjs` gegenprüfen. Erst nach einem
+erfolgreichen Bau auf der Rückkehrseite den Download erneut prüfen.
+
 ## Notfall-Ordner auf Deutsch und Englisch
 
 GEMESSEN am 31.12.2026. Auf der abgerufenen englischen Seite führte
