@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 562,
-  "updatedAt": "2027-01-01T22:47:40Z",
+  "revision": 563,
+  "updatedAt": "2027-01-01T23:02:29Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -127494,6 +127494,97 @@
     },
     "shopChanges": false,
     "newPublications": false,
+    "serverChanges": false
+  },
+  "addendum563": {
+    "run": "WOOP_HETZNER_20270102_R563",
+    "at": "2027-01-01T23:02:29Z",
+    "scope": "Manueller Chat zu WoopSocial und Hetzner. Tagesabruf und Kaufzeitraum unberührt.",
+    "source": "https://drive.google.com/file/d/1dP-VkLkzhsoBG7xASRuhhdp6RSVkvJoH/view",
+    "extra": "https://drive.google.com/file/d/1a_DBV6hpD4ZMGmXkMJ65YgfnX0kkcjYa/view",
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "through": "2027-01-09",
+      "history": "39 unverändert aus R562. Metricool Anmeldung offen.",
+      "openDays": [
+        3,
+        5,
+        6,
+        7,
+        9
+      ],
+      "scheduled": 11,
+      "daysWithSlots": [
+        2,
+        4,
+        8
+      ],
+      "channels": [
+        {
+          "day": 3,
+          "productId": "15470031339905",
+          "variantId": "55970904179073",
+          "price": "31.90",
+          "proposal": "Grosses Maul, kleine Arme. Wer hat den T-Rex schon an diesen zwei Hinweisen erkannt? Der Plüsch-Dino misst 28 cm.\n\nhttps://luxestyle.ch/products/pluschdinosaurier-t-rex-fga20427?variant=55970904179073&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_ideen&utm_content=jan03_de",
+          "status": "nur validiert"
+        },
+        {
+          "day": 5,
+          "productId": "15470076559745",
+          "variantId": "55970998452609",
+          "price": "28.90",
+          "proposal": "Der kleinste Gast am Tisch trägt heute ein rotes Halstuch. Unser Plüschbär misst 20 cm. Welches Stofftier sass früher bei dir mit am Tisch?\n\nhttps://luxestyle.ch/products/plusch-bar-fga81023?variant=55970998452609&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_ideen&utm_content=jan05_de",
+          "status": "nur validiert"
+        },
+        {
+          "day": 6,
+          "productId": "15470076363137",
+          "variantId": "55970998256001",
+          "price": "30.90",
+          "proposal": "Ein dunkler Streifen um die Augen und eine schwarze Schwanzspitze. Waschbär geraten? Knapp daneben. Das ist unser Plüsch-Frettchen.\n\nhttps://luxestyle.ch/products/pluschfrettchen-fga87711?variant=55970998256001&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_ideen&utm_content=jan06_de",
+          "status": "nur validiert"
+        },
+        {
+          "day": 7,
+          "productId": "15470077673857",
+          "variantId": "55970999566721",
+          "price": "38.90",
+          "proposal": "Zwei Höcker, eine zottelige Mähne und noch kein Name. Wie würdest du das Plüsch-Kamel nennen?\n\nhttps://luxestyle.ch/products/pluschkamel-fga87227?variant=55970999566721&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_ideen&utm_content=jan07_de",
+          "status": "nur validiert"
+        },
+        {
+          "day": 9,
+          "productId": "15469986546049",
+          "variantId": "55970803581313",
+          "price": "24.90",
+          "proposal": "«Wo treffen wir uns?» – «Beim neongrünen Hut.» Wer in deiner Fasnachtsgruppe würde diesen Plüschhut tragen?\n\nhttps://luxestyle.ch/products/plusch-angler-hut-neon-grun-fga965104?variant=55970803581313&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_ideen&utm_content=jan09_de",
+          "status": "nur validiert"
+        }
+      ],
+      "channel": "THREADS",
+      "account": "210009771783225344",
+      "scheduledForProposedOnly": "11 Uhr Europe/Zurich",
+      "status": "Keine Neuanlage. Nur technische Entwurfsprüfung. Altbestand und Film-Ausnahme offen.",
+      "muse": "https://drive.google.com/file/d/12VNmyqTnXsCRuaSufK9unIPHyjVflnW1/view"
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "productId": "15431606829441",
+      "variantId": "67870931517831",
+      "status": "DRAFT",
+      "blockingTag": "cj-ausgelistet",
+      "redirect": "/collections/creolen-ohrclips",
+      "newMaterial": false
+    },
+    "hetzner": {
+      "package": "https://drive.google.com/file/d/16Wpdl2edgh0yN6ronH0fhWNabRBQ9CK0/view",
+      "sha256": "cde80f460732b56b7b179506d38d59d1ff2c5a198e6a048736c6b7f50de2e3fa",
+      "localTests": 25,
+      "installed": false,
+      "access": "unbestätigt. Muse Runde 2 bleibt offen."
+    },
+    "socialChanges": false,
+    "shopChanges": false,
     "serverChanges": false
   }
 }
