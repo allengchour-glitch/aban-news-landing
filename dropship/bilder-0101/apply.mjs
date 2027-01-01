@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { shopifyGql } from '../../automation/lib/shopify_gql.mjs';
 import { shopifyClientSecret } from '../../automation/lib/shopify_secret.mjs';
-import { auswahl, restPruefen, wirkungsSaetze, ersetzen, nochWirkung } from './lib.mjs';
+import { auswahl, restPruefen, wirkungsSaetze, ersetzen, nochWirkung, schonErledigt } from './lib.mjs';
 
 const LIVE = process.env.LIVE === '1';
 const ZURUECK = process.env.ZURUECK === '1';
@@ -66,13 +66,15 @@ if (NUR !== 'texte') {
       continue;
     }
 
+    // Erledigt-Prüfung VOR der Auswahl: sonst zeigen die Nummern des Plans nach dem
+    // Schreiben auf andere, gesunde Bilder. Gemessen am Rückenkissen (Lauf 53182314371):
+    // nach dem Löschen von Bild 3 wäre «Bild 3» ein echtes Produktfoto gewesen.
+    const erledigt = schonErledigt(medien, e.bleiben, sich['bild:' + e.id]?.geloest || []);
+    if (erledigt) { console.log(`   ✓ schon erledigt: ${medien.length} Bilder, die gelösten sind weg`); continue; }
+
     let ziele;
     try { ziele = auswahl(medien, e.weg); }
-    catch (err) {
-      const sollWeg = (sich['bild:' + e.id]?.geloest || []).length;
-      if (sollWeg && medien.length === e.bleiben) { console.log('   ✓ schon erledigt (Bilderzahl stimmt)'); continue; }
-      console.error(`   ✗ Plan veraltet: ${err.message}`); process.exitCode = 3; continue;
-    }
+    catch (err) { console.error(`   ✗ Plan veraltet: ${err.message}`); process.exitCode = 3; continue; }
     const r = restPruefen(medien, e.weg, e.bleiben);
     if (!r.ok) { console.error(`   ✗ abgelehnt: ${r.grund}`); process.exitCode = 3; continue; }
     for (const z of ziele) console.log(`   › löst Bild ${z.nummer}: ${z.url.split('?')[0].split('/').pop()}`);

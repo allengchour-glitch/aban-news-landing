@@ -1,5 +1,5 @@
 /** Prüfungen für die Bild- und Textkorrektur 1.1.2027. Ohne Netz. */
-import { auswahl, restPruefen, wirkungsSaetze, ersetzen, nochWirkung, textAus } from './lib.mjs';
+import { auswahl, restPruefen, wirkungsSaetze, ersetzen, nochWirkung, textAus, schonErledigt } from './lib.mjs';
 
 let n = 0, schlecht = 0;
 const ok = (b, was) => { n++; if (!b) { schlecht++; console.error(`✗ ${was}`); } };
@@ -64,6 +64,30 @@ ok(nochWirkung('<p>lindert</p>') === 'lindert', 'nochWirkung: nennt das gefunden
 ok(nochWirkung('<p>Stoff und Naht</p>') === '', 'nochWirkung: harmloser Text');
 ok(nochWirkung('') === '', 'nochWirkung: leerer Text');
 ok(nochWirkung('<p>HEILT</p>') === 'HEILT', 'nochWirkung: Grossschreibung zählt auch');
+
+
+// ── schonErledigt: erkennt einen bereits ausgeführten Bildplan ──────────────
+// Gemessen am Rückenkissen (Lauf 53182314371): ohne diese Prüfung zeigt «Bild 3»
+// nach dem Löschen auf ein echtes Produktfoto.
+{
+  const m = (...ids) => ids.map((id) => ({ id, image: { url: `u/${id}` } }));
+  const g = [{ id: 'a' }, { id: 'b' }];
+
+  ok(schonErledigt(m('x', 'y'), 2, g) === true,
+    'schonErledigt: Zahl stimmt und die gelösten Bilder sind weg');
+  ok(schonErledigt(m('x', 'y', 'a'), 3, g) === false,
+    'schonErledigt: ein gelöstes Bild hängt wieder am Produkt — nicht erledigt');
+  ok(schonErledigt(m('x'), 2, g) === false,
+    'schonErledigt: falsche Bilderzahl — nicht erledigt');
+  ok(schonErledigt(m('x', 'y'), 2, []) === false,
+    'schonErledigt: ohne Sicherung ist nichts belegt');
+  ok(schonErledigt(m('x', 'y'), 2, null) === false,
+    'schonErledigt: keine Sicherung vorhanden (null)');
+  ok(schonErledigt([], 0, g) === false,
+    'schonErledigt: ein Produkt ohne Bilder gilt nie als erledigt');
+  ok(schonErledigt(m('x', 'y'), 2, [{ id: 'a' }, { id: 'y' }]) === false,
+    'schonErledigt: EINES der gelösten reicht, um nicht erledigt zu sein');
+}
 
 console.log(`${n} Prüfungen, ${schlecht} Fehler`);
 process.exit(schlecht ? 1 : 0);

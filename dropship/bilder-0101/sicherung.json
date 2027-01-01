@@ -1,0 +1,68 @@
+{
+ "bild:gid://shopify/Product/15449123455361": {
+  "titel": "Porenreiniger mit Wasser und Saugfunktion",
+  "reihenfolge": [
+   "gid://shopify/MediaImage/69866751328641",
+   "gid://shopify/MediaImage/69866751295873",
+   "gid://shopify/MediaImage/69866751361409",
+   "gid://shopify/MediaImage/69866751394177",
+   "gid://shopify/MediaImage/69866751426945"
+  ],
+  "geloest": [
+   "gid://shopify/MediaImage/69866751295873",
+   "gid://shopify/MediaImage/69866751361409",
+   "gid://shopify/MediaImage/69866751426945"
+  ]
+ },
+ "bild:gid://shopify/Product/15458625094017": {
+  "titel": "Kopfmassagegerät mit Luftkissen und Wärmefunktion",
+  "reihenfolge": [
+   "gid://shopify/MediaImage/69968782164353",
+   "gid://shopify/MediaImage/69968781738369",
+   "gid://shopify/MediaImage/69968782131585",
+   "gid://shopify/MediaImage/78927576203655",
+   "gid://shopify/MediaImage/78927576236423"
+  ],
+  "geloest": [
+   "gid://shopify/MediaImage/69968782131585",
+   "gid://shopify/MediaImage/78927576203655"
+  ]
+ },
+ "bild:gid://shopify/Product/15497431122305": {
+  "titel": "Gesichtspflege-Set mit Kollagen, sechsteilig",
+  "reihenfolge": [
+   "gid://shopify/MediaImage/70523167408513",
+   "gid://shopify/MediaImage/70523167375745",
+   "gid://shopify/MediaImage/70523167506817",
+   "gid://shopify/MediaImage/70523167539585"
+  ],
+  "geloest": [
+   "gid://shopify/MediaImage/70523167408513",
+   "gid://shopify/MediaImage/70523167539585"
+  ]
+ },
+ "bild:gid://shopify/Product/16736598196615": {
+  "titel": "Rückenkissen mit Gurten für Autositz und Bürostuhl",
+  "reihenfolge": [
+   "gid://shopify/MediaImage/78197720351111",
+   "gid://shopify/MediaImage/78197720383879",
+   "gid://shopify/MediaImage/78197720416647",
+   "gid://shopify/MediaImage/78197720449415"
+  ],
+  "geloest": [
+   "gid://shopify/MediaImage/78197720416647"
+  ]
+ },
+ "bild:gid://shopify/Product/16613823840647": {
+  "titel": "ARGB-LED-Streifen für PC-Gehäuse, 550 mm",
+  "reihenfolge": [
+   "gid://shopify/MediaImage/77489507402119",
+   "gid://shopify/MediaImage/77489507434887",
+   "gid://shopify/MediaImage/77489507467655",
+   "gid://shopify/MediaImage/77489507533191"
+  ],
+  "geloest": [
+   "gid://shopify/MediaImage/77489507533191"
+  ]
+ }
+}
