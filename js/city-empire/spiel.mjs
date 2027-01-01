@@ -1,6 +1,6 @@
 import {freunde} from './freunde.mjs?v=64f446502a74'
-import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=4d40559a93c5'
-import {stadt} from './stadt.mjs?v=42d01ea11fba'
+import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=0cc5ded2af13'
+import {stadt} from './stadt.mjs?v=382dd963eca1'
 const $=id=>document.getElementById(id),fenster=document.querySelector('dialog')
 const rahmen=parent!==window&&new URLSearchParams(location.search).has('duo')
 const lesen=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
@@ -68,7 +68,8 @@ $('laden').onclick=()=>{s=laden();if(s)zeigen()}
 $('neu').onclick=()=>einrichten()
 function einrichten(){
  const ziel=auswahl('Stadt',welten.map(w=>w[0]),welt)
- const modus=auswahl('Partie',modi.map((m,i)=>m+[' · 6 Runden',' · 12 Runden',' · 30 Runden',' · 15 Runden',' · 16 Runden',''][i]))
+ const karte=auswahl('Karte',['Kompakt · 18 Felder','Metropole · 24 Felder'],lesen(key+'.felder')===24?1:0)
+ const modus=auswahl('Partie',modi.map((m,i)=>m+[' · 6 Runden',' · 12 Runden',' · 30 Runden',' · 15 Runden',' · 16 Runden',''][i]),2)
  const teil=auswahl('Personen am Gerät',Array.from({length:6},(_,i)=>String(i+1)))
  const anzahl=auswahl('Plätze inkl. KI',[2,3,4,5,6].map(String))
  const beschreibung=text(''),los=taste('Stadt eröffnen',()=>{
@@ -76,7 +77,9 @@ function einrichten(){
   const ids=netz?[0,...Array.from(gaeste.keys()).sort((a,b)=>a-b)]:Array.from({length:nummer(teil)+1},(_,i)=>i)
   if(n<ids.length||netz&&ids.length<2)return
   const liste=Array.from({length:n},(_,i)=>i===0?name:i>=ids.length?('KI '+namen[i]):netz?gaeste.get(ids[i]):'Gast '+(i+1))
-  welt=nummer(ziel);s=neu(welt,modusId,liste)
+  const felder=nummer(karte)?24:18
+  merke(key+'.felder',felder)
+  welt=nummer(ziel);s=neu(welt,modusId,liste,felder)
   s.leute.forEach((p,i)=>{p.firma=i===0?firma():firmen.get(ids[i])})
   s.id=crypto.randomUUID();s.sitze=ids;s.lokal=!netz
   if(modusId===4&&ids.length===2){
@@ -96,7 +99,7 @@ function einrichten(){
  }
  for(const l of [modus,teil,anzahl])l.onchange=regeln
  regeln()
- dialog('Neue Partie',ziel,modus,!netz&&teil,anzahl,beschreibung,los)
+ dialog('Neue Partie',ziel,karte,modus,!netz&&teil,anzahl,beschreibung,los)
 }
 function meldung(t){
  clearTimeout(timer);$('meldung').textContent=t
@@ -130,7 +133,7 @@ function zeigen(animation){
  if(!netz)merke(key+'.save',s)
  else if(!platz&&!gruppe&&rahmen)parent.cityPartie={s,code:netz.code,key,partner:parent.KoopRaum.partner}
  if(animation){
-  gesperrt=Date.now()+(matchMedia('(prefers-reduced-motion:reduce)').matches?100:1460)
+  gesperrt=Date.now()+(matchMedia('(prefers-reduced-motion:reduce)').matches?100:2660)
   tonfolge(205,163,221,177,231)
  }else if(s.rev)tonfolge(466,622)
  szene.anzeigen(s,false,animation);panorama();hud()
@@ -270,7 +273,7 @@ function takte(){
  botZeit=setTimeout(()=>{
   if(s&&s.id+s.rev===botID&&(k===undefined||abwesend.has(k)))ausfuehren(j,bot(s))
   botID=''
- },650)
+ },1050)
 }
 setInterval(takte,250)
 function tisch(){
@@ -290,7 +293,7 @@ function netzStart(w){
   gaeste.set(1,partner)
   const alt=rahmen&&parent.cityPartie
   if(alt&&alt.key===key&&alt.code===w.code&&alt.partner===parent.KoopRaum.partner&&alt.s.phase!=='ende')s=structuredClone(alt.s)
-  else{s=neu(welt,0,[name,partner]);s.leute[0].firma=firma();s.id=crypto.randomUUID();s.sitze=[0,1];s.zeit=Date.now()}
+  else{s=neu(welt,2,[name,partner],lesen(key+'.felder'));s.leute[0].firma=firma();s.id=crypto.randomUUID();s.sitze=[0,1];s.zeit=Date.now()}
   zeigen()
  }else if(platz!==0)dialog('City Empire',text('Der Gastgeber öffnet die Stadt …'))
  function status(st){
