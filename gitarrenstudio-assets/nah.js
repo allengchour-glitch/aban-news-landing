@@ -2419,6 +2419,13 @@ function create(canvas){
        yaw=blend(.037*Math.sin(t*.61),options.solo?-.19:-.143);
        pitch=blend(.019,options.solo?.063:.039);
      }
+     if(full&&options.einzelstunde){
+       // Im Hochformat zählt die Bildbreite der Gitarre. Für die Sprechzeile
+       // unter den Händen bleibt Raum, ohne Daniel vertikal zu verzerren.
+       const hoch=aspect<1.08, nah=options.talk?.87:1;
+       span=Math.max(hoch?106:116,aspect*(hoch?103:105))*nah;
+       centre=[6, (hoch?89:86) - Math.min(31, Math.max(0,(span/aspect-105)*.22)),14];
+     }
      if(full&&options.jubel>0){
        const t=Math.min(1,options.jubel*1.78),u=t*t*(3-2*t);
        span+=(Math.max(129,195*aspect)-span)*u;

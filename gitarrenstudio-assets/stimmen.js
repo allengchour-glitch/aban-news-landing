@@ -243,5 +243,5 @@
     });
   }
 
-  root.Tuner = Object.freeze({start, stop, stream:function () { return active && active.mic || null; }});
+  root.Tuner = Object.freeze({start, stop, detector, stream:function () { return active && active.mic || null; }});
 })(window);

@@ -1,12 +1,12 @@
 {
-  "version": "bf055b22ec816ea3b9e3",
-  "bytes": 169863440,
-  "count": 348,
+  "version": "192e51073af25c4284f2",
+  "bytes": 169965895,
+  "count": 356,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 56118,
-      "sha256": "843e58380328a5fe0007f78c54389cbf8c188c8ab74268686e645f49a4eed2a0"
+      "bytes": 59661,
+      "sha256": "831cf621765a2c8bbd87392bb4f9b66032a23519758ef3392c4a26fcb443c9c4"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -90,8 +90,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/audio.js",
-      "bytes": 28512,
-      "sha256": "84c20b28a8109419d9ab33e7bba6c7a1696f5ed3c9d3c78aae6cbe516182c40e"
+      "bytes": 28529,
+      "sha256": "6ed65eadbe5143ca71920307bc1a194bfb8a090021a96f7206652491f9ab181f"
     },
     {
       "url": "/gitarrenstudio-assets/aufnahme.js",
@@ -130,8 +130,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/bewegung.js",
-      "bytes": 35621,
-      "sha256": "e1e1cfba99d4c1fe3c5827965fc72e2c58ab5794486b4fe452686e263fcb10c5"
+      "bytes": 35731,
+      "sha256": "eedc0149ed15cf36beb51bc6ac913da80373f4d2441f8490ccc4291e72936dc2"
     },
     {
       "url": "/gitarrenstudio-assets/blauestunde.mp3",
@@ -240,8 +240,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/danielcoach.js",
-      "bytes": 19575,
-      "sha256": "6a5a4a703d384c89a2aee3d3bd6902626472e84846713fe8068f29063b777805"
+      "bytes": 19701,
+      "sha256": "33f3bf9d25510a04c137904c03e5df45dcd984d3b6bbe6276d04fc2502a5a2ad"
     },
     {
       "url": "/gitarrenstudio-assets/daniellader.js",
@@ -312,6 +312,46 @@
       "url": "/gitarrenstudio-assets/fingersatz-solo.js",
       "bytes": 1582,
       "sha256": "b12ddab00afee2113c06172b934f6958aac11bcd06e44ad334f21d3a5c703aaa"
+    },
+    {
+      "url": "/gitarrenstudio-assets/fokus-bild.js",
+      "bytes": 4082,
+      "sha256": "0e61af7207b240ebf4275f0d38e1688cda349b292f223bee98aa561ec36b349d"
+    },
+    {
+      "url": "/gitarrenstudio-assets/fokus-ohr.js",
+      "bytes": 12644,
+      "sha256": "eccfca881327fe345e0a164968855c7ea11321be25384cecbb0c260bc8adb114"
+    },
+    {
+      "url": "/gitarrenstudio-assets/fokus-paar.js",
+      "bytes": 13952,
+      "sha256": "74a6e49c10a962472e19be1d21ba20b25b570387e53e7520c31ae92a1d400f80"
+    },
+    {
+      "url": "/gitarrenstudio-assets/fokus-plan.js",
+      "bytes": 12045,
+      "sha256": "7bbfe57f2415a4ee442cd1de2e7f727b45c8af8a9c8b836cb950e0b67f9c9688"
+    },
+    {
+      "url": "/gitarrenstudio-assets/fokus-start.js",
+      "bytes": 547,
+      "sha256": "8e01c230eb7d7c2aba75f2c453a8d27f22137b3172f8c8565ffac89445bd65f7"
+    },
+    {
+      "url": "/gitarrenstudio-assets/fokus-stimme.js",
+      "bytes": 10132,
+      "sha256": "7388074f163d96bec8067d711d5fe6eefce4036238fb1bd3240c1df6f5bdeb91"
+    },
+    {
+      "url": "/gitarrenstudio-assets/fokus.css",
+      "bytes": 10979,
+      "sha256": "2c698fd41dd18621e4ebef72c951ca0c1625349529743cf38b0b14552d83399c"
+    },
+    {
+      "url": "/gitarrenstudio-assets/fokus.js",
+      "bytes": 33734,
+      "sha256": "2f88d8d6f44e694b4471c2f056ee50faf89c73674c1c8ea2e6e4f23bb4915c9d"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",
@@ -565,8 +605,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/nah.js",
-      "bytes": 2095589,
-      "sha256": "5e9d45938d8bd8836ab66eba52a5b70053dd9ff3c9d4bf783f73fa3588479168"
+      "bytes": 2095992,
+      "sha256": "b8dc93a7261680298d4a6082b7401c51407ad56e64706d52953fa0821ba50019"
     },
     {
       "url": "/gitarrenstudio-assets/noten.js",
@@ -785,8 +825,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/stimmen.js",
-      "bytes": 10640,
-      "sha256": "ce8bd62099e0116692eab13703daae93d1e11df7ba3db53eef9e378fdfe55a64"
+      "bytes": 10650,
+      "sha256": "de207d8e77550d17523818d3b153fe64c4cccf885422d639c6b90d417df3ce8f"
     },
     {
       "url": "/gitarrenstudio-assets/stromschnellen.mp3",
@@ -905,8 +945,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/studio.webmanifest",
-      "bytes": 637,
-      "sha256": "a7beecddb24f9512a52682f99fbc14e2d76d4c3937fad5d8c4194e8f64bae114"
+      "bytes": 768,
+      "sha256": "505a72104c3701462ba84970f81dd853a3c2e3d3707685c1c3e14b2d4f6bcba5"
     },
     {
       "url": "/gitarrenstudio-assets/studio.webp",
