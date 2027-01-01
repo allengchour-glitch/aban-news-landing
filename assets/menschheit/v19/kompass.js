@@ -38,7 +38,14 @@ export function pruefeOrt(o){
   if(city===0&&(art==='figur'||art==='ego')&&ort.pferd==null&&!ort.boot&&ort.raum==null&&ort.park==null&&
      Number.isInteger(o.auto)&&o.auto>=0&&o.auto<=3&&Number.isInteger(o.hof)&&o.hof>=0&&o.hof<36&&
      x>=200&&x<=1000&&z>=2150&&z<=2805&&y>=5&&y<9&&ort.a!=null){
-   ort.auto=o.auto;ort.hof=o.hof
+   ort.auto=o.auto;ort.hof=o.hof;if(o.auto>0&&o.taxi===true)ort.taxi=true
+  }
+  if(city===0&&['figur','ego'].includes(art)&&ort.pferd==null&&!ort.boot&&ort.raum==null&&ort.park==null&&ort.auto==null&&
+    x>=198&&x<=1002&&z>=2140&&z<=2810&&y>=-9&&y<=19&&Number.isInteger(o.linie)&&o.linie>=0&&o.linie<4&&
+    Number.isInteger(o.takt)&&o.takt>=0&&o.takt<[130279,167504,99496,179476][o.linie]&&Number.isInteger(o.offset)&&o.offset>=0&&o.offset<[130279,167504,99496,179476][o.linie]&&
+    typeof o.steuer==='boolean'&&Number.isInteger(o.tempo)&&o.tempo>=0&&o.tempo<=[1900,1100,2200,1200][o.linie]){
+   const {linie,takt,offset,tempo,steuer}=o
+   Object.assign(ort,{linie,takt,offset,tempo,steuer})
   }
   // Nur Bilddaten. Ein Handgriff gibt keinerlei Bau- oder Sammelauftrag.
   const h=o.hand
@@ -62,7 +69,7 @@ export function auswahl(alle,ich){
   gesehen.add(p.nr)
   const stil=typeof p.stil==='string'&&/^[0-9]{12}$/.test(p.stil)?{stil:p.stil}:{}
   const spur=Number.isSafeInteger(p.spur)&&p.spur>0?{spur:p.spur}:{}
-  liste.push({...stil,...spur,nr:p.nr,name:p.name.trim().slice(0,24)||(p.nr?'Gast':'Gastgeber'),ort:pruefeOrt(p.ort)})
+  liste.push({...stil,...spur,parzelle:Number.isInteger(p.parzelle)&&p.parzelle>=0&&p.parzelle<36?p.parzelle:undefined,nr:p.nr,name:p.name.trim().slice(0,24)||(p.nr?'Gast':'Gastgeber'),ort:pruefeOrt(p.ort)})
  }
  return liste
 }
@@ -134,7 +141,7 @@ export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mi
    const {b,pfeil,wer,info}=el
    const o=p.ort,stadt=o&&g.stadtname(o.city)
    const q=stadt&&o.x!=null?g.peilung(o):null
-   const was=stadt?o.auto!=null?o.auto?'Fährt Auto':'Fahrschule':o.raum===9600?'Sonnenarkaden':o.raum===9601?'Gartenpassage':o.park!=null?fahrten[o.park]:o.hand?.bau?'Baut':o.hand?taetigkeiten[o.hand.art]:o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
+   const was=stadt?o.linie!=null?['S1','T2','U3','B4'][o.linie]+(o.steuer?' · Fahrdienst':' · Fahrgast'):o.raum>=8000&&o.raum<8576?'Wohnung':o.raum>=8600&&o.raum<8744?'Fabrik':o.raum>=9800&&o.raum<9820?'Bahnhof':o.taxi?'Taxi':o.auto!=null?o.auto?'Fährt Auto':'Fahrschule':o.raum>=9700&&o.raum<=9704?['Flughafen Nordkap','Hotel Morgenrot','Hotel Seeglas','Hafenstadion','Korbhalle'][o.raum-9700]:o.raum===9600?'Sonnenarkaden':o.raum===9601?'Gartenpassage':o.park!=null?fahrten[o.park]:o.hand?.bau?'Baut':o.hand?taetigkeiten[o.hand.art]:o.raum?'Im Haus':o.boot?(o.boot===1?'Rudert':'Segelt'):o.pferd!=null?'Reitet':arten[o.art]:'Verbindet …'
    const text=q?was+' · '+meter(q.meter):stadt?o.x==null?was:stadt:was
    const a=anordnung(q,innerWidth,innerHeight,belegt,bord||innerHeight)
    const ziel=!!stadt&&o.x!=null
@@ -155,7 +162,7 @@ export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mi
       const person=gruppe.find(o=>o.nr===p.nr)
       if(!person)return
       document.getElementById('mwRaum')?.close()
-      if(person.ort?.park!=null&&spiel()?.mitfahren)return spiel().mitfahren(person.nr)
+      if((person.ort?.linie!=null||person.ort?.park!=null)&&spiel()?.mitfahren)return spiel().mitfahren(person.nr)
       spiel()?.laufen?.('folge',{nr:person.nr,spur:person.spur})
      })
      mit.dataset.folgen=p.nr
@@ -164,7 +171,7 @@ export function kompass({gast,server=false,liste,spiel,kanal,sende,name,menue,mi
     const mit=zeile.nextElementSibling
     mit.hidden=!g.laufen||!ziel||o.raum!=null||!!o.boot||!['ego','figur'].includes(o.art)||g.ort().city!==o.city
     if(!mit.hidden){
-     const fahrt=o.park!=null&&g.mitfahren
+     const fahrt=(o.linie!=null||o.park!=null)&&g.mitfahren
      const label=fahrt?'Mitfahren':'Folgen'
      if(mit.textContent!==label)mit.textContent=label
      mit.setAttribute('aria-label',fahrt?'Mit '+titel(p)+' mitfahren':titel(p)+' folgen')

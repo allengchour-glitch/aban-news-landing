@@ -38,7 +38,7 @@ export class Runde{
  }
  orte(jetzt){
   const da=this.liste()
-  const alle=da.map(([,p])=>({nr:p.nr,name:p.name,stil:p.stil,spur:p.spur,ort:jetzt-p.gesehen<10000?p.ort:null}))
+  const alle=da.map(([,p])=>({nr:p.nr,name:p.name,stil:p.stil,spur:p.spur,parzelle:jetzt-p.gesehen<10000?this.spiel.w.cities[p.ort?.city]?.heime?.find(h=>h.id===this.spiel.m.leute[p.nr].heim)?.nr:undefined,ort:jetzt-p.gesehen<10000?p.ort:null}))
   for(const [c] of da)sende(c,{t:'orte',alle})
  }
  stimmen(){
@@ -69,7 +69,7 @@ export class Runde{
    if(ort.pferd!=null&&(h?.nr!==ort.hof||h?.pferd!==ort.pferd)){delete ort.pferd;delete ort.hof;delete ort.galopp}
    if(ort.boot&&(h?.nr!==ort.hof||h?.boot?.stufe!==ort.boot)){delete ort.boot;delete ort.hof}
    if(ort.auto!=null&&(h?.nr!==ort.hof||(ort.auto===0?![1,2].includes(h?.schein):h?.auto!==ort.auto))){
-    delete ort.auto;delete ort.hof
+    delete ort.auto;delete ort.hof;delete ort.taxi
    }
    const f=liesFigur(d.figur)
    if(f){p.name=f.name;p.stil=f.stil}

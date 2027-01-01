@@ -236,6 +236,7 @@ export function servergast(kompass){
    info.className='mwBauen'
    const tag=el('b','Tag '+(stand.tag+1)+' · '+(stand.pause?'Uhr angehalten':stand.min+' min pro Tag'))
    info.append(tag,el('p',(nr?'Platz '+nr:'Leitung')+' · '+team.length+' von 5 online'),
+    el('button','Koop auf der Insel',()=>{feld.close();spiel.koopinsel()}),
     el('button','Inselhof planen',()=>{feld.close();spiel.serverBau(true)}),
     el('button','Bauen',()=>{feld.close();spiel.serverBau(false)}))
    feld.append(info)
