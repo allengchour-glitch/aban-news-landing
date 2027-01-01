@@ -21,6 +21,16 @@ window.Songlink=(()=>{
       return {video:id,start,url:'https://www.youtube.com/watch?v='+id+(start?'&t='+start+'s':'')};
     }
     if(u.protocol!=='https:' || !/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(host))throw Error();
+    if(/(^|\.)tiktok\.com$/.test(host)){
+      const domain=u.hostname;
+      const direkt=['www.tiktok.com','tiktok.com','m.tiktok.com'].includes(domain);
+      const id=direkt&&/^\/(?:@[\w.]{1,32}\/video|share\/video)\/(\d{15,22})\/?$/.exec(u.pathname)?.[1]||
+        domain==='m.tiktok.com'&&/^\/v\/(\d{15,22})\.html\/?$/.exec(u.pathname)?.[1];
+      const kurz=['vm.tiktok.com','vt.tiktok.com'].includes(domain)&&/^\/[\w-]{5,32}\/?$/.test(u.pathname)||
+        ['www.tiktok.com','tiktok.com'].includes(domain)&&/^\/t\/[\w-]{5,32}\/?$/.test(u.pathname);
+      if(!kurz&&!id)throw Error();
+      return {dienst:'tiktok.com',tiktok:id||null,url:u.origin+u.pathname};
+    }
     if(/(^|\.)(suno\.com|spotify\.com|soundcloud\.com|music\.apple\.com|deezer\.com|tidal\.com)$/.test(host)){
       return {dienst:host,url:u.href};
     }
@@ -31,7 +41,7 @@ window.Songlink=(()=>{
     box.innerHTML=`
       <form class="slForm">
         <label for="slAdresse">Songlink</label>
-        <div><input id="slAdresse" placeholder="YouTube oder direkter Audiolink" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4096" required>
+        <div><input id="slAdresse" placeholder="YouTube, TikTok oder Audiolink" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4096" required>
         <button type="submit" id="slLaden">Öffnen</button></div>
         <p id="slHilfe">Bei YouTube öffnet sich der Player. Aus lesbaren Audiodateien schätzt Daniel Tempo, Akkorde und Melodie.</p>
       </form>

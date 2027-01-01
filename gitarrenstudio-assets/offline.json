@@ -1,12 +1,12 @@
 {
-  "version": "5e813b3fdb5f1f8a0ddc",
-  "bytes": 170088309,
-  "count": 358,
+  "version": "3b2dd4938ae2f71d6488",
+  "bytes": 170100252,
+  "count": 359,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 60123,
-      "sha256": "fa12f8e98a277e0358c371bb4210da0d004fe7436b2d81e3004c4aa1b315ba19"
+      "bytes": 60204,
+      "sha256": "dff10bc23ca245ab4246a420a74948e3ae9550b7028b7ac94da34a9cf4b18fdd"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -315,8 +315,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-ausschnitt.js",
-      "bytes": 11813,
-      "sha256": "d42d947a88cf106ce54b00efb9d2148db40b9a2666f8f6370ab9187dc6a39edd"
+      "bytes": 12638,
+      "sha256": "101de7714f74e4ac09c6f49e601f70ad2a4dff9c28bfa0e1fe3861f2a1712cde"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-bild.js",
@@ -354,14 +354,19 @@
       "sha256": "55c8ef94f0d6b71d76bf5b25c649c3a3572f52c51b3ff9146e9288d610ad4a8a"
     },
     {
+      "url": "/gitarrenstudio-assets/fokus-tiktok.js",
+      "bytes": 8133,
+      "sha256": "0a6ee220aabece39c55d299059721c5a356dc36d4cfc6de3f3d6793a31d0e8ae"
+    },
+    {
       "url": "/gitarrenstudio-assets/fokus.css",
-      "bytes": 16394,
-      "sha256": "2ac6a4680761e4d7ecf6eed42d104dac0f497579aa62352363690ee3f9c04250"
+      "bytes": 17659,
+      "sha256": "79385ea7649b073a92673fb547079990e947928996640980be1b413ce1f4acfe"
     },
     {
       "url": "/gitarrenstudio-assets/fokus.js",
-      "bytes": 42236,
-      "sha256": "65a27017fc2952f365b648ee94d2232c72687a682bfad5cc7987845f40507672"
+      "bytes": 43202,
+      "sha256": "f9343881d5b81996ac9313eb7d40b0ee30222cb6b1b455abc34b7d1b0f1f4dfa"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",
@@ -790,8 +795,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/songlink.js",
-      "bytes": 9899,
-      "sha256": "542f22c44f4340cd27c4bd23d4c382e5126fb7fb459262858ea810491e20b51e"
+      "bytes": 10572,
+      "sha256": "db5c7ee31fd2b3dc4932b587f468e35b795352f553fda603ec8be93d6df31073"
     },
     {
       "url": "/gitarrenstudio-assets/songregal.css",
