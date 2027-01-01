@@ -484,7 +484,11 @@ function taste(t,fn,klasse=''){
  const b=element('button',t);
  b.className=klasse;b.onclick=fn;return b;
 }
+let tikZu;
+function tikEnde(){tikZu?.();tikZu=null}
+fenster.addEventListener('close',()=>{if(!fenster.open)tikEnde()});
 function blatt(t){
+ tikEnde();
  if(laeuft||aufnahme)pause();
  filmZu();text('FensterTitel',t);el('Inhalt').replaceChildren();
  if(!fenster.open)fenster.showModal();
@@ -535,6 +539,14 @@ async function ladeLink(url,suno=false){
 function link(s,fehler=false){
  let q;
  try{q=Songlink.lesen(s)}catch{hinweis('Dieser Link ist unvollständig. Ein Songtitel geht auch.');return}
+ if(q.dienst==='tiktok.com'){
+   blatt('Mit TikTok üben');
+   tikZu=FokusTikTok.zeigen(q,{
+     box:el('Inhalt'),fenster,wahl,datei:()=>datei(),teilen:ausschnitt.teilen,
+     lernen:f=>{fenster.close();einlesen(f,'TikTok · Ausschnitt')}
+   });
+   return;
+ }
  const suno=q.dienst==='suno.com'&&/^\/(?:s|song)\//.test(new URL(q.url).pathname);
  blatt(suno?'Dein Suno-Song':q.video?'Mit YouTube üben':'Mit einem Link üben');
  if(fehler)element('p','Der Anbieter gibt mir hier keine lesbare Tonspur. Wähle die Datei vom Gerät oder teile nur den Tab-Ton.');
@@ -724,11 +736,19 @@ function fuellung(){
  const voll=!!eingabe.value.trim();
  el('Los').hidden=!voll;el('Auswahl').hidden=voll;
 }
+// Auch mit Begleittext aus dem Teilen-Menü. Tracking-Parameter entfallen.
+function tikLink(s){
+ const fund=s.match(/(?:^|[\s(<„"'»])((?:https:\/\/)?(?:(?:www|m|vm|vt)\.)?tiktok\.com\/[^\s<>"'„“»]+)/i);
+ if(!fund)return;
+ try{return Songlink.lesen(fund[1].replace(/[).!?,;:…]+$/,'')).url}catch{}
+}
 function wunsch(s){
  const t=s.trim().replace(/^(hey )?daniel[ ,]+/i,'');
  if(!t)return;
  eingabe.blur();eingabe.value='';fuellung();
  if(laeuft||aufnahme)pause();
+ const tik=tikLink(t);
+ if(tik){link(tik);return}
  const u=t.match(/(?:https?:\/\/|www\.|youtu\.be\/|youtube\.com\/|suno\.com\/)\S+/i);
  if(u){link(u[0]);return}
  const a=P.normal(t);
@@ -859,6 +879,11 @@ el('Mikro').onclick=()=>{
 };
 el('Form').onsubmit=e=>{e.preventDefault();wunsch(eingabe.value)};
 eingabe.oninput=fuellung;
+eingabe.addEventListener('paste',e=>{
+ const tik=tikLink(e.clipboardData?.getData('text/plain')||'');
+ if(!tik)return;
+ e.preventDefault();wunsch(tik);
+});
 eingabe.onfocus=()=>{if(laeuft)pause()};
 profilknopf();
 el('Profil').onclick=()=>zeigeProfil(window.Schueler?.erstes);
@@ -906,7 +931,9 @@ if(document.documentElement.classList.contains('fokusAn')){
  const geteilt=q.get('songurl')||q.get('geteilt')||q.get('titel');
  if(geteilt){
    eingabe.value=geteilt.slice(0,1024);fuellung();
-   if(q.has('songurl')&&/^https:\/\/(?:www\.)?(?:suno\.com|youtube\.com|youtu\.be)\//i.test(geteilt))wunsch(eingabe.value);
+   const tik=tikLink(geteilt);
+   if(tik)wunsch(tik);
+   else if(q.has('songurl')&&/^https:\/\/(?:www\.)?(?:suno\.com|youtube\.com|youtu\.be)\//i.test(geteilt))wunsch(eingabe.value);
    try{history.replaceState(history.state,'',location.pathname)}catch{}
  }
 }

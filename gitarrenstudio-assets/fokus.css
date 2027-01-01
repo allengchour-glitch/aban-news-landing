@@ -220,3 +220,20 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
  #fsSong .fsZeile{gap:4px}
  #fsSong .fsRaster{grid-template-columns:1.07fr 1.1fr .72fr}
 }
+
+/* TikTok · Video und Unterricht bleiben in einem Dialog. */
+#fTik{flex:1 1 100%;min-width:0}
+#fTik .ftZeile{display:flex;align-items:center;gap:6px;margin:7px 0}
+#fTik .ftZeile :is(button,a){flex:1;justify-content:center;text-align:center;padding:8px 5px;line-height:1.3;font-size:13px}
+#fTik #fTikLaden,#fTik #fTikUeben{background:var(--lim);color:#132317;font-weight:800}
+#fTik #fTikMikro{background:#81e9cf;color:#102c23;font-weight:800}
+#fTik #fTikOriginal{color:var(--mint);background:none;border-color:#41675b}
+#fTik #fTikTab{font-size:13px;min-height:40px;padding:6px 12px;margin-top:4px}
+#fTik button:disabled{opacity:.58}
+#fTik p{line-height:1.45;font-size:13px;color:#c2d5cf}
+#fTik h3{font-size:15px;border-top:1px solid #36554a;padding-top:13px;margin-top:13px}
+#fTikFilm iframe{display:block;width:100%;height:clamp(235px,39dvh,450px);border:0;background:#07110e;border-radius:14px}
+#fTikDauer{flex:0 0 82px;margin:0}
+#fTikAkkorde{display:block;width:100%;margin:6px 0 8px;padding:9px 12px;min-height:46px;color:#fff;background:#0d1916;border:1px solid #65877b;border-radius:13px;font-size:16px}
+#fTikAkkorde::placeholder{color:#acbfb9}
+#fTik .ftZeile :focus-visible,#fTik #fTikAkkorde:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
