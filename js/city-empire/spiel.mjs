@@ -1,6 +1,6 @@
 import {freunde} from './freunde.mjs?v=64f446502a74'
 import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=4d40559a93c5'
-import {stadt} from './stadt.mjs?v=bd1c5dfeb25f'
+import {stadt} from './stadt.mjs?v=ad6b93366671'
 const $=id=>document.getElementById(id),fenster=document.querySelector('dialog')
 const rahmen=parent!==window&&new URLSearchParams(location.search).has('duo')
 const lesen=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
@@ -9,6 +9,15 @@ const profil=lesen('abanProfile'),ich=profil?.liste?.find(q=>q.id===profil.aktiv
 const name=String(ich?.name||lesen('abanArcade')?.name||'Du').slice(0,18)
 const key='city1.'+(ich?.id||name),währung=n=>n.toLocaleString('de-CH')
 let s,platz=0,netz,online=false,gruppe=false,ab=0,gesperrt=0,timer,botZeit,ton=true,audio,botID='',stumm=false
+const firma=()=>lesen(key+'.firma')||{logo:0,farbe:0}
+const symbole=['◆','★','♛','♥','☀','✦'],firmen=new Map()
+function gestalten(){
+ const marke=firma(),logo=auswahl('Firmenzeichen',symbole,marke.logo)
+ const farbe=auswahl('Fassade',['Spielerfarbe','Elfenbein','Kupfer','Petrol','Lavendel'],marke.farbe)
+ dialog('Meine Firma',logo,farbe,text('Gilt ab der nächsten Partie auf diesem Profil.'),taste('Speichern',()=>{
+  merke(key+'.firma',{logo:nummer(logo),farbe:nummer(farbe)});fenster.close()
+ },true))
+}
 const gaeste=new Map(),abwesend=new Map()
 const szene=stadt(document.querySelector('canvas'),feld)
 const dialog=(titel,...liste)=>{
@@ -41,7 +50,7 @@ $('hilfe').onclick=()=>dialog('So spielst du',text('Würfle und kaufe freie Grun
  text('Unter Besitz kannst du einmal pro Zug bauen oder ein Grundstück anbieten. Zwei Investoren eröffnen den Express. Die Kurse ändern sich jede Runde.'),
  text('Am Hafen erhältst du 240. Die Bank zieht dann offene Kredite ein. Bei Schulden verkaufe Grundstücke oder nimm einen Kredit auf.'),
  text('Es gewinnt das höchste Vermögen aus Geld und Immobilien abzüglich Krediten. Endlos läuft bis nur eine Seite übrig ist. Alles ist Spielgeld.'),
- text('Wische über die Stadt zum Drehen und Neigen. Tippe auf ein Feld für Details.'))
+ text('Wische zum Drehen und Neigen. Ziehe mit zwei Fingern zum Zoomen. Tippe auf ein Feld für Details.'))
 $('zu').onclick=()=>{if(gruppe&&!s){if(netz&&!platz&&$('thema').textContent==='Neue Partie')tisch();else location.replace('/city-empire')}else fenster.close()}
 $('zentrieren').onclick=()=>szene.reset()
 $('zoom').onclick=()=>szene.zoom()
@@ -68,6 +77,7 @@ function einrichten(){
   if(n<ids.length||netz&&ids.length<2)return
   const liste=Array.from({length:n},(_,i)=>i===0?name:i>=ids.length?('KI '+namen[i]):netz?gaeste.get(ids[i]):'Gast '+(i+1))
   welt=nummer(ziel);s=neu(welt,modusId,liste)
+  s.leute.forEach((p,i)=>{p.firma=i===0?firma():firmen.get(ids[i])})
   s.id=crypto.randomUUID();s.sitze=ids;s.lokal=!netz
   if(modusId===4&&ids.length===2){
    // Zwei Freunde spielen jeweils mit einem KI-Partner.
@@ -123,7 +133,7 @@ function zeigen(animation){
   gesperrt=Date.now()+(matchMedia('(prefers-reduced-motion:reduce)').matches?100:1460)
   tonfolge(205,163,221,177,231)
  }else if(s.rev)tonfolge(466,622)
- szene.anzeigen(s,false,animation);hud()
+ szene.anzeigen(s,false,animation);panorama();hud()
  if(s.phase==='ende'){ergebnis();return}
  if(animation)setTimeout(()=>{if(s){hud();meldung(s.log[0])}},Math.max(1,gesperrt-Date.now()+15))
 }
@@ -131,12 +141,14 @@ function hud(){
  const p=s.leute[dran(s)],q=s.land[s.leute[s.zug].pos],i=q.i
  const erst=Date.now()<gesperrt
  $('leiste').replaceChildren(...s.leute.map(j=>{
-  const b=taste((j.id===platz&&netz?'Du':j.name)+' · '+(j.aus?'aus':währung(j.geld)),()=>statistik())
+  const b=taste((j.firma?symbole[j.firma.logo]+' ':'')+(j.id===platz&&netz?'Du':j.name)+' · '+(j.aus?'aus':währung(j.geld)),()=>statistik())
   b.style.setProperty('--c',farben[j.id]);b.className=j===p?'aktiv':'';return b
  }))
  $('leiste').querySelector('.aktiv')?.scrollIntoView({block:'nearest',inline:'nearest'})
  $('daten').textContent='Runde '+s.runde+(s.limit?' / '+s.limit:'')+'　·　Markt '+s.kurs+' %　·　'+(s.wuerfel?'⚄ '+s.wuerfel:'Start')
  const b=$('aktionen');b.replaceChildren()
+ $('pult').classList.toggle('auktion',!!s.gebot)
+ $('pult').classList.toggle('wurf',s.phase==='wurf'&&!s.gebot&&!s.deal&&!erst&&meins())
  const mach=(label,...a)=>{const k=taste(label,()=>handeln(...a),!b.children.length);b.append(k)}
  $('titel').style.color=farben[p.id]
  $('titel').textContent=(netz&&platz===p.id?'Du':p.name)+' · '+(erst?'unterwegs':s.gebot?'Auktion':s.deal?'Angebot':s.phase==='wurf'?'am Zug':titel(s,i))
@@ -174,14 +186,33 @@ function karte(t,info,id){
  if(id>=0)k.style.setProperty('--c',farben[id])
  k.append(el('strong',t),text(info));return k
 }
+function panorama(){
+ const alt=lesen(key+'.panorama')
+ const land=eigen(s,platz),punkte=land.reduce((n,q)=>n+q.level+1,0)
+ if(punkte&&(!alt||alt.punkte<punkte)){
+  merke(key+'.panorama',{punkte,ort:welten[s.welt][0],form:land.map(q=>q.level),farbe:farben[platz]})
+ }
+}
+function skyline(){
+ const rekord=lesen(key+'.panorama')
+ if(!rekord?.form?.length)return null
+ const k=karte('Meine Skyline',rekord.ort+' · '+rekord.form.length+' Grundstücke',platz)
+ const bild=el('div','','skyline')
+ bild.style.setProperty('--firma',rekord.farbe)
+ for(const h of rekord.form){
+  const turm=el('span','')
+  turm.style.height=(18+h*15)+'px';bild.append(turm)
+ }
+ k.prepend(bild);return k
+}
 function statistik(){
- dialog('Vermögen',...rang(s).map(r=>karte(r.name,währung(r.wert)+' · '+r.ids.reduce((sum,i)=>sum+eigen(s,i).length,0)+' Grundstücke',r.ids[0])))
+ dialog('Vermögen',skyline(),taste('Meine Firma',gestalten),...rang(s).map(r=>karte(r.name,währung(r.wert)+' · '+r.ids.reduce((sum,i)=>sum+eigen(s,i).length,0)+' Grundstücke',r.ids[0])))
 }
 function feld(i){
  if(!s)return stadtfeld?.(i)
  if(!s||!s.land[i])return
  const q=s.land[i]
- dialog(titel(s,i),text(!frei(i)?['Hafen · 240 pro Umrundung','Börse · Markt und Ereignisse','Bahnhof · Expressbonus','Börse · Markt und Ereignisse'][[0,6,9,12].indexOf(i)]:q.id<0?'Frei · '+wert(s,i):s.leute[q.id].name+' · '+stufen[q.level]+' · Grundwert '+wert(s,i)),taste('Zum Besitz',besitz))
+ dialog(titel(s,i),text(!frei(i)?['Hafen · 240 pro Umrundung','Börse · Markt und Ereignisse','Bahnhof · Expressbonus','Börse · Markt und Ereignisse'][[0,6,9,12].indexOf(i)]:q.id<0?'Frei · '+wert(s,i):s.leute[q.id].name+' · '+stufen[q.level]+' · Grundwert '+wert(s,i)),szene.ansehen&&taste('Aus der Nähe',()=>{fenster.close();szene.ansehen(i)},true),taste('Zum Besitz',besitz))
 }
 function besitz(){
  const id=netz?platz:dran(s),p=s.leute[id]
@@ -220,14 +251,15 @@ function ergebnis(){
   const alt=lesen(key+'.rang')||1200
   merke(key+'.rang',alt+(sieger.length>1?0:sieger[0].ids.includes(platz)?18:-12));merke(key+'.gewertet',s.id)
  }
+ szene.feiern?.()
  dialog(sieger.length===1?r[0].name+' gewinnt':'Gleichstand',...r.map(x=>karte(x.name,währung(x.wert),x.ids[0])),
- s.modus===3&&text('Dein Rangwert · '+lesen(key+'.rang')),platz===0&&taste('Revanche',einrichten,true),taste('Weitere Spiele',wechsel))
+ szene.feiern&&taste('Stadtrundflug',()=>{fenster.close();szene.feiern()}),s.modus===3&&text('Dein Rangwert · '+lesen(key+'.rang')),platz===0&&taste('Revanche',einrichten,true),taste('Weitere Spiele',wechsel))
 }
 function wechsel(){
  if(rahmen)parent.KoopRaum.auswahl()
  else location.href='/spiele.html'
 }
-$('wechsel').onclick=()=>dialog('City Empire',taste('Weiterspielen',()=>fenster.close(),true),taste('Spiel wechseln',wechsel),platz===0&&taste('Neue Partie',einrichten),gruppe&&platz===0&&taste('Einladen',teilen),taste('Regeln',$('hilfe').onclick))
+$('wechsel').onclick=()=>dialog('City Empire',taste('Weiterspielen',()=>fenster.close(),true),taste('Spiel wechseln',wechsel),taste('Meine Firma',gestalten),platz===0&&taste('Neue Partie',einrichten),gruppe&&platz===0&&taste('Einladen',teilen),taste('Regeln',$('hilfe').onclick))
 $('weg').onclick=e=>{if(rahmen){e.preventDefault();wechsel()}}
 function takte(){
  if(!s||platz!==0||s.phase==='ende'||Date.now()<gesperrt)return
@@ -258,7 +290,7 @@ function netzStart(w){
   gaeste.set(1,partner)
   const alt=rahmen&&parent.cityPartie
   if(alt&&alt.key===key&&alt.code===w.code&&alt.partner===parent.KoopRaum.partner&&alt.s.phase!=='ende')s=structuredClone(alt.s)
-  else{s=neu(welt,0,[name,partner]);s.id=crypto.randomUUID();s.sitze=[0,1];s.zeit=Date.now()}
+  else{s=neu(welt,0,[name,partner]);s.leute[0].firma=firma();s.id=crypto.randomUUID();s.sitze=[0,1];s.zeit=Date.now()}
   zeigen()
  }else if(platz!==0)dialog('City Empire',text('Der Gastgeber öffnet die Stadt …'))
  function status(st){
@@ -270,7 +302,7 @@ function netzStart(w){
    }
    if(online)verteilen()
    if(gruppe&&st==='waiting')tisch()
-  }else if(online)w.send({art:'hallo',name})
+  }else if(online)w.send({art:'hallo',name,firma:firma()})
   if(s)hud()
   if(st==='closed')dialog('Verbindung beendet',text('Bitte öffne den Einladungslink erneut.'),taste('Spielauswahl',wechsel))
  }
@@ -294,10 +326,15 @@ function netzStart(w){
    abwesend.delete(k)
    const gast=String(m.name||'Gast').slice(0,18)
    gaeste.set(k,gast)
+   if(Number.isInteger(m.firma?.logo)&&symbole[m.firma.logo]&&Number.isInteger(m.firma.farbe)&&m.firma.farbe>=0&&m.firma.farbe<=4){
+    firmen.set(k,{logo:m.firma.logo,farbe:m.firma.farbe})
+   }
    if(!s)tisch()
    else{
     const j=s.sitze.indexOf(k)
-    if(j>0&&s.leute[j].name!==gast){s.leute[j].name=gast;s.rev++;hud();verteilen()}
+    if(j>0&&(s.leute[j].name!==gast||(!s.leute[j].firma&&firmen.has(k)))){
+     s.leute[j].name=gast;s.leute[j].firma??=firmen.get(k);s.rev++;hud();verteilen()
+    }
     else senden(k)
    }
    return
@@ -310,7 +347,7 @@ window.KoopStart=netzStart
 function wach(){
  if(!netz)return
  if(!platz){if(!document.hidden)verteilen();return}
- netz.send(document.hidden?{art:'pause'}:{art:'hallo',name})
+ netz.send(document.hidden?{art:'pause'}:{art:'hallo',name,firma:firma()})
 }
 document.addEventListener('visibilitychange',wach)
 window.addEventListener('online',wach)

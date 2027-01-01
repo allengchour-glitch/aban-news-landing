@@ -9,16 +9,17 @@ export function stadt(node,waehle){
  const sc=new T.Scene(),cam=new T.OrthographicCamera(-10,10,10,-10,.1,125)
  const licht=new T.DirectionalLight(0xffdfa7,.8),himmel=new T.HemisphereLight(0xfffaff,0x928299,.88)
  licht.position.set(-10,16,6);sc.add(licht,himmel)
- const box=new T.BoxGeometry(),rund=new T.CylinderGeometry(1,1,1,48),baum=new T.IcosahedronGeometry(1,0),dach=new T.ConeGeometry(1,1,6)
+ const box=new T.BoxGeometry(),rund=new T.CylinderGeometry(1,1,1,32),baum=new T.IcosahedronGeometry(1,0),dach=new T.ConeGeometry(1,1,6)
  const farbe=new T.MeshLambertMaterial(),hell=new T.MeshBasicMaterial()
  const tmp=new T.Object3D(),c=new T.Color(),stapel=new Map()
  // Nur die Teile des aktuell entstehenden Gebäudes werden bewegt.
- let feldNr=-1,bauplatz=-1
+ let versatz=null,feldNr=-1,bauplatz=-1
  const bauteile=[],matrix=new T.Matrix4()
  function teil(g,f,x,y,z,w,h,d,rot=0,glanz=false){
   const key=g.id*2+Number(glanz)
   if(!stapel.has(key))stapel.set(key,{g,glanz,l:[]})
-  tmp.position.set(x,y,z);tmp.rotation.y=rot;tmp.scale.set(w,h,d);tmp.updateMatrix()
+  tmp.position.set(x,y,z);tmp.rotation.set(0,rot,0);tmp.scale.set(w,h,d);tmp.updateMatrix()
+  if(versatz)tmp.matrix.premultiply(versatz)
   stapel.get(key).l.push([tmp.matrix.clone(),c.set(f).clone(),feldNr])
  }
  const B=(...a)=>teil(box,...a),R=(...a)=>teil(rund,...a),O=(...a)=>teil(baum,...a)
@@ -40,7 +41,17 @@ export function stadt(node,waehle){
  }
  const sand='#ffe6b8',stahl='#253750',gold='#ffce62',see='#48eff1'
  let welt,insel,stufen,figuren=[],s,start=true,ziel=-.18,winkel=-.18,höhe=.9,zoom=1,letzter=0,breite=0,hoch=0,ratio=1.5,langsam=0,neu=true
- let seed
+ let seed,zentrum,entwicklung=0,wachstum=0,abend=0,lichtziel=0
+ const sonne=new T.Color(),daemmerung=new T.Color('#ff955f'),mond=new T.Color('#8aa2ff')
+ const schatten=new T.CircleGeometry(1,16)
+ schatten.rotateX(-Math.PI/2)
+ function schirm(x,z){
+  B('#af7044',x,.58,z,.09,1.1,.09)
+  for(let i=0;i<6;i++){
+   const a=i*tau/6
+   O(i%2?'#66c750':'#188c67',x+.26*Math.sin(a),1.16,z+.26*Math.cos(a),.15,.084,.43,a)
+  }
+ }
  const los=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
  function haus(x,z,w,h,f,a,spitze=false){
   B(stahl,x,h*.5+.12,z,w,h,w,a)
@@ -62,10 +73,10 @@ export function stadt(node,waehle){
   else O(f,x,h*.73,z,h*.36,h*.47,h*.36)
  }
  function szene(){
-  weg(insel);welt=s.welt;seed=welt+876
+  weg(insel);weg(zentrum);welt=s.welt;seed=welt+876
   const [wasser,land,rot]=klima[welt]
   R(wasser,0,-.77,0,22,.22,22)
-  for(let j=0;j<340;j++)B(j%3?'#57bed2':'#b2f1e7',los()*32-16,-.64,los()*32-16,.14+los()*.61,.017,.043)
+  for(let j=0;j<185;j++)B(j%3?'#57bed2':'#b2f1e7',los()*32-16,-.64,los()*32-16,.14+los()*.61,.017,.043)
   R('#172d49',0,-.38,0,8.62,.63,8.62);R(sand,0,-.056,0,8.57,.09,8.57)
   R(land,0,0,0,8.43,.09,8.43);R('#546477',0,.055,0,5.8,.045,5.8)
   R(land,0,.068,0,4.95,.04,4.95)
@@ -78,7 +89,15 @@ export function stadt(node,waehle){
    B(frei(i)?['#b2d4aa','#91c1a4','#99c7b9'][Math.floor(i/3)%3]:rot,x,.165,z,2.08,.06,2.04,a)
    const [u,v]=P(i,8.13)
    B([gold,'#fc8966','#55e8c0','#a3a0ff','#ff98ce','#66ccff'][Math.floor(i/3)],u,.12,v,2.12,.08,.16,a,true)
-   for(const k of [-1,1])gruen(...P(i+.48*k,7.82),.58+los()*.46)
+   if([1,5,7].includes(welt))schirm(...P(i+.45,7.82))
+   else gruen(...P(i+.45,7.82),.65+los()*.64)
+   const [tx,tz]=P(i+.45,7.82)
+   teil(schatten,'#43796a',tx+.08,.202,tz+.06,.31,1,.22,a)
+   if(i%2===0){
+    const [x,z]=P(i+.43,6.46)
+    B('#613936',x,.3,z,.41,.12,.16,a)
+    B('#ffaf62',x,.39,z,.42,.08,.17,a)
+   }
    if(i%3===1){
     const [b,d]=P(i,4.89);B(stahl,b,.59,d,.064,1,.064);O(sand,b,1.12,d,.16,.18,.16,0,true)
    }
@@ -91,19 +110,49 @@ export function stadt(node,waehle){
   }
   for(let j=0;j<34;j++){
    const r=3.05+los()*1.46,[x,z]=P(j*18/34,r)
-   if(Math.abs(z)>.65)gruen(x,z,.74+los()*.82)
+   if(Math.abs(z)>.65&&z>-.6)gruen(x,z,.74+los()*.82)
   }
   R(wasser,0,.092,1.94,1.96,.045,1.49)
   R('#ddc89b',0,.134,1.94,.88,.055,.88);R(see,0,.17,1.94,.75,.05,.75)
   R(sand,0,.56,1.94,.083,.78,.083);O(see,0,.98,1.94,.31,.25,.31)
   for(let j=-16;j<=16;j++)B('#9b7360',j*.28,.139,0,.16,.065,.71)
   for(const d of [-1,1])B('#d8dbe2',0,.19,d*.22,9,.08,.057)
-  for(let j=0;j<13;j++){
-   const a=j*2.4,r=1.1+los()*1.72,x=r*Math.cos(a),z=-2+Math.sin(a)*1.08
-   const h=.68+los()*(welt===4||welt===5?1.3:3.68)
-   haus(x,z,.53+los()*.39,h,j%3?rot:sand,a)
+  // Ein eigener Block wächst unabhängig vom restlichen Gelände.
+  const grund=fertig()
+  for(let j=0;j<10;j++){
+   const x=(j%5-2)*1.1,z=j<5?-2.91:-1.87
+   if(j===7)continue
+   const h=.95+los()*([0,4,5,6].includes(welt)?1.72:3.36)
+   const f=[rot,sand,'#68bbcd','#ee9e79'][j%4]
+   if(welt===4||welt===6){
+    B(f,x,h/2+.12,z,.81,h,.78)
+    teil(dach,welt===4?'#ebfaff':'#bc5541',x,h+.34,z,.69,.52,.68)
+    for(let k=0;k<3;k++)B(gold,x,.35+k*h*.29,z,.52,.12,.81,0,true)
+   }else haus(x,z,.74,h,f,0,j===2&&welt===2)
   }
-  if(welt===6){
+  zentrum=fertig();sc.add(zentrum)
+  if(welt===4){
+   for(let j=-1;j<=1;j++){
+    const h=j?2.75:4.45
+    teil(dach,'#648497',j*.83,h/2+.1,-1,.91,h,.59)
+    teil(dach,'#f3ffff',j*.83,h*.83+.12,-1,.33,h*.35,.22)
+   }
+  }else if(welt===1){
+   for(let i=0;i<7;i++){
+    const w=1.13-i*.13
+    B(i%2?'#b2effa':'#5eafcd',0,.53+i*.68,-1,w,.68,w)
+    B(sand,0,.84+i*.68,-1,w+.02,.055,w+.02,0,true)
+   }
+   B(gold,0,5.45,-1,.048,1.14,.048)
+  }else if(welt===2){
+   for(let j=0;j<4;j++){
+    const w=1.14-j*.23
+    B('#99785e',0,1.32+j*.88,-1,w,2.4-j*.47,w)
+    for(let k=-1;k<=1;k++)B('#ffe798',k*w*.28,1.32+j*.88,-1,.081,2.17-j*.47,w+.015,0,true)
+   }
+   B(sand,0,4.78,-1,.06,1.52,.06)
+   O('#ff6042',0,5.56,-1,.084,.084,.084,0,true)
+  }else if(welt===6){
    // Glockenturm am Kai mit Laterne und Kupferdach.
    B('#c66345',0,1.94,-1,.82,3.64,.82)
    B(sand,0,3.93,-1,1.03,.54,1.03)
@@ -127,7 +176,12 @@ export function stadt(node,waehle){
    }
   }else if(welt===0||welt===4){
    for(let j=0;j<2;j++){
-    B(sand,j-.5,1.84,-1,.74,3.54,.72)
+    B('#d79263',j-.5,1.84,-1,.74,3.54,.72)
+    for(let k=0;k<4;k++){
+     B(sand,j-.5,.89+k*.79,-1,.79,.095,.78)
+     for(const d of [-1,1])B(stahl,j-.5+d*.144,.6+k*.79,-1,.12,.34,.74)
+    }
+    R(sand,j-.5,3.6,-1,.47,.18,.47)
     teil(dach,'#188883',j-.5,4.29,-1,.58,1.61,.58)
    }
   }else if(welt===5){
@@ -135,31 +189,52 @@ export function stadt(node,waehle){
    R(gold,0,3.44,-1,.4,.65,.4,0,true);teil(dach,stahl,0,3.97,-1,.76,.5,.76)
   }else haus(0,-1,1.18,welt===1?5.63:4.45,'#77d4ef',0,true)
   for(let i=0;i<17;i++){
-   const x=i*1.87-15,z=-11-los()*3,h=1.22+los()*4.4
+   const x=i*1.87-15,z=-12-los()*4,h=.84+los()*3.95
    if([0,4,5].includes(welt)){
-    teil(dach,'#366779',x,h/2-.6,z,2.93,h,2.65)
-    if(welt!==5)teil(dach,'#e1f8ff',x,h*.83-.59,z,1.03,.36*h,.96)
-   }else haus(x,z,1.28,h,'#536787',0)
+    teil(dach,['#295977','#407389','#38757e'][i%3],x,h/2-.6,z,2.62,h,2.5,i*.79)
+    if(welt!==5)teil(dach,'#e1f8ff',x,h*.83-.59,z,1.03,.36*h,.96,i*.79)
+   }else{
+    B('#315367',x,-.36,z,2.32,.89,2.64)
+    B('#83a593',x,.09,z,2.32,.06,2.64)
+    haus(x,z,1.28,h,'#536787',0)
+   }
   }
-  insel=fertig();sc.add(insel)
+  insel=fertig();insel.add(grund);sc.add(insel)
  }
  function ausbau(){
   weg(stufen);seed=719;bauteile.length=0
   for(const q of s.land){
    if(q.id<0)continue
    const [x,z]=P(q.i,7),f=farben[q.id],a=A(q.i)
+   const akzent=[f,'#fff4d8','#cc713e','#189f9e','#b5a0ff'][s.leute[q.id]?.firma?.farbe]||f
    B(f,x,.217,z,2.09,.08,2.06,a,true)
+   const [mx,mz]=P(q.i-.32,7.48)
+   B(stahl,mx,.75,mz,.039,1,.039)
+   B(f,mx+.2*Math.cos(a),1.13,mz-.2*Math.sin(a),.42,.24,.046,a,true)
+   teil(schatten,'#284357',x+.08,.262,z+.08,.77,1,.69,a)
    feldNr=q.i
    // Jede Ausbaustufe hat eine eigene Silhouette, auch aus der Ferne.
-   if(q.level===1){
+   if(q.i===7&&q.level>0){
+    B('#41975e',x,.29,z,1.66,.05,1.58,a)
+    for(const d of [-1,1])B(gold,x+d*.44*Math.cos(a),.64,z-d*.44*Math.sin(a),.058,.75,.06,a)
+    B(stahl,x,.97,z,.96,.1,.11,a)
+   }else if(q.i===8&&q.level>0){
+    for(let j=0;j<=q.level;j++){
+     const y=.51+j*.46
+     B(stahl,x,y,z,1.41,.45,1.07,a)
+     B(j%2?gold:f,x,y+.2,z,1.54,.09,1.16,a,true)
+     for(let k=-1;k<=1;k++)B('#65d9df',x+k*.42*Math.cos(a),y,z-k*.42*Math.sin(a),.35,.23,1.09,a,true)
+    }
+    O(sand,x,.97+q.level*.46,z,.35,.39,.35,a)
+   }else if(q.level===1){
     B(sand,x,.57,z,1.06,.61,1.05,a)
-    teil(dach,f,x,1.08,z,.91,.58,.91,a+Math.PI/4)
+    teil(dach,akzent,x,1.08,z,.91,.58,.91,a+Math.PI/4)
     B(stahl,x+.26,.97,z+.28,.14,.59,.14,a)
     for(const seite of [-1,1]){
      B('#5ad4e3',x+Math.sin(a)*.54*seite,.61,z+Math.cos(a)*.54*seite,.74,.27,.05,a,true)
     }
    }else if(q.level>1){
-    haus(x,z,1.13,q.level===2?1.45:2.65,f,a,q.level===3)
+    haus(x,z,1.13,q.level===2?1.45:2.65,akzent,a,q.level===3)
     if(q.level===2){
      B(see,x,1.89,z,.51,.03,.51,a,true)
      for(const seite of [-1,1])B(gold,x+Math.sin(a)*.61*seite,.61,z+Math.cos(a)*.61*seite,.69,.09,.48,a,true)
@@ -243,24 +318,54 @@ export function stadt(node,waehle){
   }
   if(u>=1){effekt=null;kran.visible=false;bauplatz=-1;bauteile.length=0}
  }
- const labels=[]
+ // Alle Schilder teilen sich eine Textur und werden zusammen gezeichnet.
+ const labels=[],atlas=document.createElement('canvas'),kachel=document.createElement('canvas')
+ atlas.width=672;atlas.height=216;kachel.width=112;kachel.height=72
+ const tafel=new T.CanvasTexture(atlas),flaeche=new T.BufferGeometry()
+ const ecken=new T.BufferAttribute(new Float32Array(18*12),3)
+ const uv=[],index=[],kante=new T.Vector3(),blick=new T.Quaternion()
  for(let i=0;i<18;i++){
-  const cv=document.createElement('canvas');cv.width=112;cv.height=72
-  const map=new T.CanvasTexture(cv),m=new T.Sprite(new T.SpriteMaterial({map,depthTest:false,depthWrite:false}))
-  m.scale.set(1.53,.99,1);m.renderOrder=5;sc.add(m);labels.push(m)
+  const [x,z]=P(i,7.79),u=i%6,v=Math.floor(i/6),n=i*4
+  labels.push({x,z,u,v})
+  for(let k=0;k<4;k++)uv.push((u+k%2)/6,1-(v+Math.floor(k/2))/3)
+  index.push(n,n+2,n+1,n+1,n+2,n+3)
  }
- const wagen=[]
+ flaeche.setIndex(index);flaeche.setAttribute('position',ecken)
+ flaeche.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ const schilder=new T.Mesh(flaeche,new T.MeshBasicMaterial({map:tafel,transparent:true,depthTest:false,depthWrite:false}))
+ schilder.frustumCulled=false;schilder.renderOrder=5;sc.add(schilder)
+ function ausrichten(){
+  if(!schilder.visible||blick.equals(cam.quaternion))return
+  blick.copy(cam.quaternion)
+  for(let k=0;k<4;k++){
+   kante.set(k%2?.765:-.765,k<2?.495:-.495,0).applyQuaternion(blick)
+   for(let i=0;i<18;i++){
+    const m=labels[i]
+    ecken.setXYZ(i*4+k,m.x+kante.x,.45+kante.y,m.z+kante.z)
+   }
+  }
+  ecken.needsUpdate=true
+ }
+ // Der ganze Verkehrskreis dreht sich als ein Objekt.
  for(let j=0;j<6;j++){
-  B(farben[j],0,.19,0,.48,.22,.28);B('#fff5dc',0,.34,0,.27,.12,.25)
+  versatz=new T.Matrix4().makeRotationY(j*tau/6).setPosition(Math.sin(j*tau/6)*5.34,0,Math.cos(j*tau/6)*5.34)
+  const bus=j===0||j===3
+  B(farben[j],0,.19,0,bus?.86:.48,.22,.28);B('#fff5dc',0,.34,0,bus?.8:.27,bus?.23:.12,.25)
+  if(bus)for(let i=-2;i<=2;i++)B('#20415e',i*.15,.35,0,.12,.14,.27)
   for(const d of [-1,1]){
    for(const u of [-1,1])O(stahl,u*.15,.16,d*.136,.079,.079,.043)
-   B(gold,.231,.23,d*.075,.04,.044,.06,0,true)
-   B('#ff5340',-.23,.23,d*.075,.04,.044,.06,0,true)
+   B(gold,bus?.43:.231,.23,d*.075,.04,.044,.06,0,true)
+   B('#ff5340',bus?-.43:-.23,.23,d*.075,.04,.044,.06,0,true)
   }
-  const auto=fertig();sc.add(auto);wagen.push(auto)
+ }
+ versatz=null
+ const verkehr=fertig();sc.add(verkehr)
+ for(let j=0;j<6;j++){
   R(stahl,0,.12,0,.4,.16,.4);R(farben[j],0,.29,0,.35,.24,.35)
   O(farben[j],0,.69,0,.36,.51,.35);O(sand,0,1.09,0,.32,.33,.32)
   R(farben[j],0,1.33,.04,.38,.13,.4);B(stahl,0,1.07,.28,.36,.12,.09)
+  for(const d of [-1,1])O('#fff9cb',d*.088,1.09,.338,.032,.043,.03,0,true)
+  B('#77452e',0,.973,.295,.091,.026,.034)
   const f=fertig();sc.add(f);figuren.push(f)
  }
  for(let j=0;j<3;j++){
@@ -268,6 +373,67 @@ export function stadt(node,waehle){
   for(let k=-1;k<=1;k++)B(stahl,j*1.12+k*.31,.56,0,.25,.21,.54)
  }
  const zug=fertig();sc.add(zug)
+ const rad=new T.Group(),radSitz=new T.Group()
+ rad.position.set(7*Math.sin(A(7)),1.01,7*Math.cos(A(7)));rad.rotation.y=A(7)
+ rad.add(radSitz);sc.add(rad)
+ const reif=new T.Mesh(new T.TorusGeometry(.61,.031,5,24),new T.MeshBasicMaterial({color:0xffca78}))
+ radSitz.add(reif)
+ for(let j=0;j<10;j++){
+  const a=j*tau/10
+  O(farben[j%6],Math.cos(a)*.61,Math.sin(a)*.61,0,.12,.11,.11,0,true)
+  for(let k=1;k<=4;k++)O(sand,Math.cos(a)*.128*k,Math.sin(a)*.128*k,0,.026,.026,.026)
+ }
+ radSitz.add(fertig())
+ // Fußgänger, Wellen und Lichter in gemeinsamen Zeichenvorgängen.
+ for(let j=0;j<14;j++){
+  const [x,z]=P(j*18/14,4.62)
+  B(farben[j%6],x,.26,z,.13,.28,.13)
+  O(sand,x,.47,z,.096,.11,.096)
+ }
+ const leute=fertig();sc.add(leute)
+ for(let j=0;j<64;j++){
+  const a=j*2.4,r=8.9+los()*3.1
+  B(j%3?'#98e7ef':'#fff5cc',r*Math.sin(a),-.632,r*Math.cos(a),.13+los()*.46,.015,.034,a,true)
+ }
+ const wellen=fertig();sc.add(wellen)
+ const glanz=document.createElement('canvas');glanz.width=glanz.height=48
+ const pinsel=glanz.getContext('2d'),lichtkreis=pinsel.createRadialGradient(24,24,0,24,24,24)
+ for(const [r,f] of [[0,'#fff8bc'],[.23,'#ffc853ab'],[1,'#ffa62b00']])lichtkreis.addColorStop(r,f)
+ pinsel.fillStyle=lichtkreis;pinsel.fillRect(0,0,48,48)
+ const lampen=new T.Points(new T.BufferGeometry().setFromPoints(Array.from({length:6},(_,j)=>{
+  const [x,z]=P(j*3+1,4.89);return new T.Vector3(x,1.12,z)
+ })),new T.PointsMaterial({map:new T.CanvasTexture(glanz),size:36,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))
+ sc.add(lampen)
+ const muenzen=new T.InstancedMesh(new T.CylinderGeometry(.19,.19,.07,12),new T.MeshBasicMaterial({color:0xffcf47}),8)
+ muenzen.frustumCulled=false;muenzen.visible=false;sc.add(muenzen)
+ let zahlung,feier=0
+ const sterne=new T.InstancedMesh(baum,hell,96)
+ sterne.frustumCulled=false;sterne.visible=false;sc.add(sterne)
+ for(let i=0;i<96;i++)sterne.setColorAt(i,c.set(farben[i%6]))
+ function fest(t){
+  const sek=(t-feier)/1000
+  sterne.visible=sek<5.4
+  if(!sterne.visible){feier=0;return}
+  for(let i=0;i<96;i++){
+   const j=i%3,a=i*2.4,v=Math.max(0,sek-j*.4)%1.55,r=v*(.65+(i%8)*.26)
+   tmp.position.set((j-1)*4+r*Math.cos(a),3.55+v*3.2+r*Math.sin(a)-3*v*v,j===1?-3:1+r*.35)
+   tmp.scale.setScalar(.084*(1-weich(v/1.55)));tmp.updateMatrix();sterne.setMatrixAt(i,tmp.matrix)
+  }
+  sterne.instanceMatrix.needsUpdate=true
+ }
+ function geld(t){
+  const u=(t-zahlung.t)/1000
+  muenzen.visible=u>=0&&u<1.16
+  if(u>=1.16){zahlung=null;return}
+  if(u<0)return
+  for(let j=0;j<8;j++){
+   const v=weich((u-j*.06)/.74)
+   tmp.position.copy(zahlung.a).lerp(zahlung.b,v);tmp.position.y+=Math.sin(Math.PI*v)*3
+   tmp.rotation.set(1.4,v*10,0);tmp.scale.setScalar(Math.min(1,Math.sin(Math.PI*v)*6));tmp.updateMatrix()
+   muenzen.setMatrixAt(j,tmp.matrix)
+  }
+  tmp.rotation.set(0,0,0);muenzen.instanceMatrix.needsUpdate=true
+ }
  B('#e9674b',0,0,0,1.73,.34,.79);B(sand,0,.26,0,1.28,.31,.69);B(stahl,.1,.51,0,.76,.25,.52)
  const boot=fertig();sc.add(boot)
  const wuerfel=new T.Group();sc.add(wuerfel)
@@ -294,7 +460,18 @@ export function stadt(node,waehle){
   const gleich=!intro&&!start&&welt===state.welt&&s?.id===state.id&&vorher
   s=state;start=intro
   if(welt!==s.welt){szene();besitz=''}
-  const sign=s.land.map(q=>q.id+':'+q.level).join()+s.bahn
+  if(!gleich){zoom=1;halt=false;höhe=.9;zahlung=null;feier=0;sterne.visible=muenzen.visible=false;fokus=0}
+  wachstum=start?1:Math.min(1,.14+s.land.reduce((n,q)=>n+(q.id<0?0:1+q.level),0)/20)
+  lichtziel=[.04,.18,.49,.98,.67][((s.runde||1)-1)%5]
+  if(welt===3||welt===7)lichtziel=.7+.3*lichtziel
+  if(!gleich||spar){entwicklung=wachstum;abend=lichtziel}
+  sonne.set(klima[welt][3])
+  if(bewegung&&!spar&&s.log?.[0]?.startsWith(s.leute[bewegung.id].name+' zahlt ')){
+   const i=s.leute[bewegung.id].pos,inhaber=s.leute[s.land[i].id]
+   const ort=i=>{const [x,z]=P(i,6.31);return new T.Vector3(x,1.5,z)}
+   if(inhaber)zahlung={t:performance.now()+1260,a:ort(i),b:ort(inhaber.pos)}
+  }
+  const sign=s.land.map(q=>q.id+':'+q.level).join()+s.bahn+'|'+s.leute.map(p=>p.firma?.farbe).join()
   if(sign!==besitz||!gleich){
    effekt=null;bauplatz=-1;kran.visible=ring.visible=splitter.visible=false
    if(gleich&&!spar){
@@ -305,16 +482,19 @@ export function stadt(node,waehle){
    ausbau();besitz=sign
    vorher=s.land.map(({id,level})=>({id,level}))
   }
+  schilder.visible=!start
   for(const [i,m] of labels.entries()){
-   m.visible=!start
    const q=s.land[i]
-   if(m.userData.besitzer===q.id)continue
-   m.userData.besitzer=q.id
-   const map=m.material.map,g=map.image.getContext('2d')
+   const logo=['◆','★','♛','♥','☀','✦'][s.leute[q.id]?.firma?.logo]||''
+   if(m.besitzer===q.id&&m.logo===logo)continue
+   m.logo=logo
+   m.besitzer=q.id
+   const g=kachel.getContext('2d')
    g.clearRect(0,0,112,72);g.fillStyle=q.id<0?'#10223deb':farben[q.id];g.beginPath();g.roundRect(3,4,106,64,22);g.fill()
-   g.fillStyle=q.id<0?sand:stahl;g.font='bold 44px sans-serif';g.textAlign='center';g.fillText(icons[i]||String(i).padStart(2,'0'),56,53)
-   map.needsUpdate=true
-   const [x,z]=P(i,7.55);m.position.set(x,.62,z)
+   g.fillStyle=q.id<0?sand:stahl;g.font=logo?'bold 37px sans-serif':'bold 44px sans-serif';g.textAlign='center';g.fillText(icons[i]||logo+String(i).padStart(2,'0'),56,logo?49:53)
+   const ctx=atlas.getContext('2d')
+   ctx.clearRect(m.u*112,m.v*72,112,72)
+   ctx.drawImage(kachel,m.u*112,m.v*72);tafel.needsUpdate=true
   }
   if(bewegung&&!spar)animation={...bewegung,t:performance.now(),von:winkel}
   else animation=null
@@ -336,12 +516,12 @@ export function stadt(node,waehle){
  // Weiche Kamerafahrt zur Baustelle. Handbewegungen haben Vorrang.
  let fokus=0,fx=0,fz=0,vorherAktiv=false
  document.addEventListener('visibilitychange',()=>{
-  finger=null;vorherAktiv=false;langsam=0;neu=true
+  kontakte.clear();finger=null;vorherAktiv=false;langsam=0;neu=true
  })
  function bild(t){
   requestAnimationFrame(bild)
   if(!s||document.hidden||!hoch||!breite)return
-  const dt=t-letzter,aktiv=!!effekt||fokus>.001||!!animation||Math.abs(ziel-winkel)>.001||finger
+  const dt=t-letzter,aktiv=!!feier||!!zahlung||Math.abs(entwicklung-wachstum)>.002||Math.abs(abend-lichtziel)>.002||!!effekt||fokus>.001||!!animation||Math.abs(ziel-winkel)>.001||finger
   if(!neu&&dt<(aktiv?14:spar?1000:start?45:60))return
   // Nur auf aufeinanderfolgende langsame Bewegungsbilder reagieren.
   if(aktiv&&vorherAktiv&&dt>39)langsam+=dt>80?3:1
@@ -349,7 +529,7 @@ export function stadt(node,waehle){
   vorherAktiv=!!aktiv
   if(langsam>9&&ratio>.91){ratio=Math.max(.9,ratio-.2);langsam=0;groesse()}
   neu=false;letzter=t;zeit+=Math.min(dt,60)*.001
-  if(start&&!spar)ziel+=Math.min(dt,65)*.000034
+  if((start||feier&&!halt)&&!spar)ziel+=Math.min(dt,65)*(feier?.00054:.000034)
   if(animation&&t-animation.t>1480)animation=null
   const u=animation?Math.max(0,(t-animation.t)/1000):2
   const fahrt=weich((u-.51)/.92)
@@ -369,8 +549,15 @@ export function stadt(node,waehle){
   cam.position.z+=fz*fokus*.88
   cam.position.y+=fokus*.64
   if(effekt)ablauf(t)
-  const nacht=s.welt===7||s.welt===3||s.runde%5===4
-  himmel.intensity=nacht?.52:.94;licht.intensity=nacht?.36:.81;licht.color.set(nacht?'#c99aff':klima[welt][3])
+  const tempo=1-Math.exp(-Math.min(dt,80)*.0032)
+  entwicklung+=(wachstum-entwicklung)*tempo;zentrum.scale.y=entwicklung
+  abend+=(lichtziel-abend)*tempo
+  himmel.intensity=.64-.25*abend;licht.intensity=.62-.3*abend
+  licht.color.copy(sonne).lerp(daemmerung,Math.min(1,abend*2)).lerp(mond,Math.max(0,abend*2-1))
+  lampen.visible=abend>.14;lampen.material.opacity=abend
+  leute.rotation.y=zeit*.135;wellen.rotation.y=zeit*.028
+  if(zahlung)geld(t)
+  if(feier)fest(t)
   wuerfel.visible=u<.77
   if(wuerfel.visible){
    wuerfel.quaternion.copy(cam.quaternion)
@@ -393,9 +580,12 @@ export function stadt(node,waehle){
    const mass=j===s.zug?1.25:.9
    f.scale.set(1+feder,1-feder,1+feder).multiplyScalar(mass)
   })
-  wagen.forEach((o,j)=>{const a=zeit*.47+j*1.047;o.position.set(Math.sin(a)*5.34,0,Math.cos(a)*5.34);o.rotation.y=a})
-  zug.visible=s.bahn||start;zug.position.x=5.2-(zeit*1.98)%12
-  boot.position.set(9.81*Math.sin(.22*zeit),-.46,9.81*Math.cos(.22*zeit));boot.rotation.y=zeit*.22;boot.rotation.x=spar?0:.048*Math.sin(zeit*2.7)
+  rad.visible=s.land[7].id>=0&&s.land[7].level>0
+  if(rad.visible){radSitz.rotation.z=zeit*.6;radSitz.scale.setScalar(.79+.1*s.land[7].level)}
+  verkehr.rotation.y=zeit*.47
+  zug.visible=s.bahn||start;zug.position.x=3.86-(zeit*1.98)%10.1
+  const kurs=1.35*Math.sin(.17*zeit)
+  boot.position.set(9.81*Math.sin(kurs),-.46,9.81*Math.cos(kurs));boot.rotation.y=kurs;boot.rotation.x=spar?0:.048*Math.sin(zeit*2.7)
   wetter.visible=!spar&&(welt===4||s.runde%5===3)
   if(wetter.visible){
    for(let j=0;j<180;j++){
@@ -404,28 +594,46 @@ export function stadt(node,waehle){
    }
    regen.attributes.position.needsUpdate=true
   }
-  gl.render(sc,cam)
+  ausrichten();gl.render(sc,cam)
  }
- node.onpointerdown=e=>{if(!start){finger=[e.clientX,e.clientY,winkel,höhe];node.setPointerCapture(e.pointerId)}}
+ const kontakte=new Map()
+ let abstand=0
+ const distanz=()=>{const [a,b]=kontakte.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+ node.onpointerdown=e=>{
+  if(start||kontakte.size>=2)return
+  kontakte.set(e.pointerId,[e.clientX,e.clientY]);node.setPointerCapture(e.pointerId)
+  if(kontakte.size===2){finger=null;abstand=distanz();halt=true}
+  else finger=[e.clientX,e.clientY,winkel,höhe]
+ }
  node.onpointermove=e=>{
+  if(!kontakte.has(e.pointerId))return
+  kontakte.set(e.pointerId,[e.clientX,e.clientY])
+  if(kontakte.size===2){
+   const d=distanz()
+   if(abstand>0)zoom=Math.max(.85,Math.min(2.4,zoom*d/abstand))
+   abstand=d;neu=true;return
+  }
   if(!finger)return
   const dx=e.clientX-finger[0],dy=e.clientY-finger[1]
   if(Math.abs(dx)+Math.abs(dy)<6)return
   halt=true;ziel=finger[2]+dx*.009;höhe=Math.min(1.47,Math.max(.54,finger[3]+dy*.005));neu=true
  }
- node.onlostpointercapture=node.onpointercancel=()=>finger=null
+ node.onlostpointercapture=node.onpointercancel=e=>{if(kontakte.delete(e.pointerId))finger=null}
  node.onpointerup=e=>{
+  if(!kontakte.delete(e.pointerId))return
   if(!finger)return
   const f=finger;finger=null
   if(Math.hypot(e.clientX-f[0],e.clientY-f[1])>8)return
   const r=node.getBoundingClientRect(),ray=new T.Raycaster()
   ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},cam)
   const v=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-.2),new T.Vector3())
-  if(v&&Math.hypot(v.x,v.z)>5.5)waehle((Math.round(Math.atan2(v.x,v.z)*18/tau)+18)%18)
+  if(v&&Math.hypot(v.x,v.z)>5.5&&Math.hypot(v.x,v.z)<8.6)waehle((Math.round(Math.atan2(v.x,v.z)*18/tau)+18)%18)
  }
  node.addEventListener('webglcontextrestored',()=>{neu=true})
  requestAnimationFrame(bild)
- return {anzeigen,zoom(){zoom=zoom===1?1.49:1;neu=true},reset(){halt=false;animation=null;zoom=1;höhe=.9;ziel=-A(s.leute[s.zug].pos);neu=true}}
+ return {anzeigen,feiern(){if(!spar){halt=false;feier=performance.now();zoom=1;neu=true}},
+  ansehen(i){halt=true;ziel=winkel+Math.atan2(Math.sin(-A(i)-winkel),Math.cos(-A(i)-winkel));zoom=1.25;höhe=.77;neu=true},
+  zoom(){zoom=zoom===1?1.49:1;neu=true},reset(){halt=false;animation=null;zoom=1;höhe=.9;ziel=-A(s.leute[s.zug].pos);neu=true}}
 }
 function einfach(node,waehle){
  const g=node.getContext('2d')
