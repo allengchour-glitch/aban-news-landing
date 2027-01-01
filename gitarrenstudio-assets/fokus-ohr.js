@@ -46,7 +46,7 @@ window.FokusOhr=(()=>{
       return a;
     }
     const erkannt=r.griffe.filter(k=>k!=='?');
-    if(r.typ==='frei')a.griffe=r.griffe.slice();
+    if(r.typ==='frei'||r.mitGriffen)a.griffe=r.griffe.slice();
     const fehler=erkannt.find(k=>k!==r.ziel);
     a.akkord=(r.typ==='akkord'?fehler:null)||erkannt.at(-1)||'?';
     if(a.akkord!=='?')Object.assign(a,{saite:'',cents:null,hz:null});
@@ -210,7 +210,7 @@ window.FokusOhr=(()=>{
       }
       if(r.typ!=='stimmen')aufschlaege(r,zeit);
       if(runde!==r)return;
-      if(r.typ!=='rhythmus'){
+      if(r.typ!=='rhythmus'||r.mitGriffen){
         // Keine Tonhöhen aus Daniels Vorspiel übernehmen. Der Stimmer
         // bestätigt einen Ton erst nach zwei unabhängigen Messzeitpunkten.
         if(r.pitch&&zeit>.10&&zeit<=r.dauer){
@@ -221,7 +221,7 @@ window.FokusOhr=(()=>{
           }
         }
         if(runde!==r)return;
-        if(r.typ==='akkord'||r.typ==='frei'){
+        if(r.typ==='akkord'||r.typ==='frei'||r.mitGriffen){
           while(r.griffe.length<r.zeiten.length){
             const i=r.griffe.length,an=r.zeiten[i];
             const dauer=Math.min(.42,p.length/rate-.05,(r.zeiten[i+1]??r.dauer)-an);
@@ -236,7 +236,7 @@ window.FokusOhr=(()=>{
       }
       if(fertig)beenden(auswerten(r));
     }
-    function hoere({dauer,akkord,zeiten=[],typ='frei',onTon,ab}){
+    function hoere({dauer,akkord,zeiten=[],typ='frei',onTon,ab,mitGriffen=false}){
       beenden(abbruch());
       if(!aktiv()||!(dauer>0&&Number.isFinite(dauer)))return Promise.resolve(abbruch());
       const soll=zeiten.filter(t=>Number.isFinite(t)&&t>=0&&t<dauer).sort((a,b)=>a-b);
@@ -244,10 +244,10 @@ window.FokusOhr=(()=>{
         // Web Audio terminiert die Eins. Langsame UI-Bilder dürfen den Anfang
         // weder hinter die Eins verschieben noch den Einzähler mitbewerten.
         const start=Number.isFinite(ab)?ab:ctx.currentTime;
-        const r=runde={resolve,soll,typ,onTon,dauer,start,ziel:akkord,
+        const r=runde={resolve,soll,typ,onTon,mitGriffen,dauer,start,ziel:akkord,
           zeiten:[],griffe:[],bis:0,puffer:new Float32Array(sitzung.analyse.fftSize),
           pitch:['stimmen','frei'].includes(typ)?window.Tuner.detector(rate,sitzung.analyse.fftSize):null};
-        if((typ==='akkord'||typ==='frei')&&r.puffer.length<rate*.52){
+        if((typ==='akkord'||typ==='frei'||mitGriffen)&&r.puffer.length<rate*.52){
           r.lang=new Float32Array(Math.ceil(rate*.58));r.gelesen=0;
         }
         r.wache=setTimeout(()=>{if(runde===r)stop()},(start-ctx.currentTime+dauer)*1000+1500);
