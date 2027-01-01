@@ -39,7 +39,7 @@ const grifftext={
 };
 let kurs=P.lektion(),takt=0,bpm=kurs.bpm,stand={tage:[],runden:0,sauber:0},fortgesetzt=false;
 let bild,ohr,stimme,aufnahme,kontext,ansage=true,mikro=true,kamera='auto',laeuft=false;
-let endlos=false;
+let endlos=false,befehlssprache='de-DE';
 let wiederholungen=3,emZeige=false,stimmId='',rundeninfo='';
 function runde(){
  return rundeninfo?rundeninfo+' · '+stelle():stelle();
@@ -52,6 +52,19 @@ function warten(n,ms){
    const zeit=setTimeout(()=>{wartend=null;ok()},Math.max(0,ms));
    wartend=()=>{clearTimeout(zeit);ab(abbruch)};
  });
+}
+// Die Audiouhr kann unter Last langsamer laufen als der Browser-Timer.
+// Die letzte Note darf weder vom Einzählen noch vom nächsten Vorspiel abgeschnitten werden.
+async function bisTon(n,bis){
+ let zeit=Sound.audible(),still=0;
+ while(bis-zeit>.003){
+   await warten(n,Math.max(12,(bis-zeit)*1000));
+   pruefen(n);
+   const neu=Sound.audible();
+   still=neu>zeit?0:still+1;
+   if(still>=3||kontext.state==='closed')throw Error('Audiouhr steht');
+   zeit=neu;
+ }
 }
 function blick(modus){bild?.kamera(kamera==='auto'?modus:kamera)}
 function stelle(){
@@ -68,6 +81,9 @@ function knopf(label,extras=false){
  el('Nochmal').title=endlos?'Wiederholung beenden':'Im Wechsel hören und nachspielen';
  el('Nochmal').querySelector('span').textContent=endlos?'Schleife an':'Hören & nachspielen';
  root.classList.toggle('laeuft',laeuft);
+ const mic=el('Sprache');
+ if(laeuft&&(window.SpeechRecognition||window.webkitSpeechRecognition))el('Stimme').before(mic);
+ else if(mic.parentNode!==el('Form'))eingabe.before(mic);
 }
 function mikroText(){
  const an=ohr?.aktiv;
@@ -251,7 +267,7 @@ async function spielen(n,plan,kameraWunsch='rechts'){
  const start=await Sound.vorspiel(klang,[],null,{etude:true});pruefen(n);
  if(start===null)throw Error('Kein Ton');
  blick(kameraWunsch);bild.spielen(plan,start);raster(plan,start);
- await warten(n,(start+plan.dauer-Sound.audible())*1000+85);pruefen(n);
+ await bisTon(n,start+plan.dauer+.085);pruefen(n);
  rasterAus();
 }
 async function schueler(n,plan,typ){
@@ -276,7 +292,7 @@ async function schueler(n,plan,typ){
   pruefen(n);
   if(meister&&!wert.abbruch)wert={...wert,zeiten:wert.zeiten.map(t=>t-versatz)};
   if(wert.abbruch){wert=null;mikroText();hinweis('Mikrofon unterbrochen. Wir üben ohne Wertung weiter.')}
- }else await warten(n,1000*(eins+plan.dauer-Sound.audible()));
+ }else await bisTon(n,eins+plan.dauer);
  pruefen(n);rasterAus();meldung('Korrektur');return wert;
 }
 async function stimmen(n,einzeln){
@@ -436,10 +452,41 @@ async function stunde(n,sofort=false){
  }
  return treffer?treffer+(treffer===1?' Durchgang':' Durchgänge')+' im Ziel.':'Ohne Bewertung mitgespielt.';
 }
+let kursstimme;
+function stimmeLaden(){
+ if(window.FokusKursstimme||window.FokusPortabel)return;
+ if(!kursstimme)kursstimme=new Promise(fertig=>{
+   const script=document.createElement('script');
+   const url=document.querySelector('script[data-kursstimme]')?.dataset.kursstimme;
+   if(!url){fertig();return}
+   script.src=url;
+   script.onload=script.onerror=()=>fertig();
+   document.head.append(script);
+ });
+ return kursstimme;
+}
+async function erklaeren(n){
+ const e=FokusMeister.finde(kurs.et);
+ const langsam=FokusEtueden.plan(e,kurs.chords,Math.max(40,Math.round(bpm*.75)));
+ const ansicht=e.gruppe==='technik'?'links':'rechts';
+ bild.griff(kurs.chords[0]);
+ kopf('Erklärung',e.titel,'Worauf es ankommt');
+ await sag(n,e.warum);
+ blick(ansicht);kopf('Technik',kurs.chords.join(' → '),e.titel);
+ await sag(n,e.technik,'langsam');
+ kopf('Ich spiele vor','Langsam · '+Math.round(30/langsam.step)+' BPM',e.titel,legende(e));
+ await spielen(n,langsam,ansicht);
+ kopf('Hörvergleich',e.titel,'Deine Selbstkontrolle');
+ await sag(n,e.kontrolle);
+ kopf('Ich spiele vor',kurs.chords.join(' → '),stelle(),legende(e));
+ await spielen(n,meisterPlan(),ansicht);
+ return e.kontrolle;
+}
 function meister(quelle=kurs,gruppe){
+ stimmeLaden();
  blatt('Fortgeschritten');
- FokusMeister.auswahl(el('Inhalt'),quelle,quelle===kurs?takt:0,(k,tempo)=>{
-   auswahl(k);bpm=tempo;starten();
+ FokusMeister.auswahl(el('Inhalt'),quelle,quelle===kurs?takt:0,(k,tempo,erklaerung=false)=>{
+   auswahl(k);bpm=tempo;starten(erklaerung?'vertiefen':'lernen');
  },gruppe);
 }
 function meisterPlan(){
@@ -469,6 +516,7 @@ async function meistern(n,sofort){
  bild.griff(kurs.chords[0]);
  if(!sofort&&!test){
    kopf('Dein Ziel',e.titel,stelle());
+   if(!FokusMeister.bestwert(kurs))await sag(n,e.warum);
    await sag(n,e.tipp);
  }
  for(let rundeNr=1;rundeNr<=soll;rundeNr++){
@@ -587,8 +635,18 @@ async function starten(modus='lernen',daten){
      if(!ok){mikro=false;hinweis('Kein Mikrofon. Du kannst ohne Bewertung mitspielen.')}
    }
    mikroText();
+   if(kurs.et&&!endlos&&['lernen','vertiefen'].includes(modus)){
+     await Promise.race([stimmeLaden(),new Promise(ok=>setTimeout(ok,1500))]);pruefen(n);
+   }
    let fazit='';
-   if(endlos){
+   if(modus==='vertiefen'){
+     speichern();fazit=await erklaeren(n);
+   }else if(modus==='begriff'){
+     kopf('Guitar English',daten[0],'Englisch hören');
+     await sag(n,daten[0],'englisch');
+     kopf('Daniel erklärt',daten[0],'Auf Deutsch');
+     await sag(n,daten[1]);fazit=daten.join(' · ');
+   }else if(endlos){
      speichern();await hoerenSpielen(n);
    }else if(modus==='idee'){
      if(ohr.aktiv){
@@ -817,11 +875,24 @@ function zeigeProfil(neu){
 }
 function speichernOptionen(){
  try{
-   localStorage.setItem(speicher+'.unterricht',JSON.stringify({wiederholungen,emZeige,stimmId}));
+   localStorage.setItem(speicher+'.unterricht',JSON.stringify({wiederholungen,emZeige,stimmId,befehlssprache}));
  }catch{hinweis('Diese Einstellungen gelten bis zum Schliessen.')}
 }
 function fingersatz(mitZeige){
  emZeige=mitZeige;bild?.emZeige?.(emZeige);speichernOptionen();
+}
+function spracheWaehlen(lang){
+ befehlssprache=lang;
+ const b=el('Sprache'),en=lang==='en-US';
+ b.title=en?'Speak to Daniel · English':'Mit Daniel sprechen · Deutsch';
+ b.setAttribute('aria-label',b.title);
+ b.dataset.lang=en?'EN':'DE';
+ speichernOptionen();
+}
+function begriffe(){
+ blatt('Guitar English');
+ element('p','Tippe einen Begriff an. Daniel spricht ihn auf Englisch und erklärt die Technik auf Deutsch. Ohne passende Gerätestimme liest du mit.');
+ for(const wort of FokusEnglisch.begriffe)taste(wort[0],()=>starten('begriff',wort));
 }
 function ablauf(){
  blatt('So übst du');
@@ -845,6 +916,8 @@ function ablauf(){
     fingersatz(v);text('SatzText',grifftipp('Em'));
  });
  element('p',grifftipp('Em')).id='fSatzText';
+ gruppe('Sprache für deine Wünsche',[['de-DE','Deutsch','fLangDE'],['en-US','English','fLangEN']],befehlssprache,spracheWaehlen);
+ taste('Englische Begriffe anhören',begriffe);
  const label=element('label','Stimme');label.htmlFor='fStimmwahl';
  const wahl=element('select','');wahl.id='fStimmwahl';
  function stimmliste(){
@@ -936,7 +1009,7 @@ function tikLink(s){
  try{return Songlink.lesen(fund[1].replace(/[).!?,;:…]+$/,'')).url}catch{}
 }
 function wunsch(s){
- const t=s.trim().replace(/^(hey )?daniel[ ,]+/i,'');
+ let t=s.trim().replace(/^(hey )?daniel[ ,]+/i,'');
  if(!t)return;
  eingabe.blur();eingabe.value='';fuellung();
  if(laeuft||aufnahme)pause();
@@ -944,7 +1017,17 @@ function wunsch(s){
  if(tik){link(tik);return}
  const u=t.match(/(?:https?:\/\/|www\.|youtu\.be\/|youtube\.com\/|suno\.com\/)\S+/i);
  if(u){link(u[0]);return}
+ const w=FokusEnglisch.lesen(t);
+ if(w.fehlt){hinweis('Für diesen Akkord habe ich noch kein passendes Griffbild.');return}
+ if(w.wort){starten('begriff',w.wort);return}
+ t=w.text;
  const a=P.normal(t);
+ if(/^(englischebegriffe|guitarenglish|englishterms|gitarrenenglisch)$/.test(a)){begriffe();return}
+ if(/^(kurserklaren|erklarung|erklarmirdas|erklaremirdieubung|profierklarung)$/.test(a)){
+   if(kurs.et)starten('vertiefen');
+   else starten('antwort',kurs.pattern==='einmal'?grifftipp(kurs.chords[takt]):erklaerung());
+   return;
+ }
  if(/^(fortgeschrittene?|profi|meisterklasse|timing|wechsel|griffwechsel|fingerstyleprofi|prufung)$/.test(a)){
    meister(a==='prufung'?{...kurs,pruefung:true}:kurs,/wechsel/.test(a)?'technik':a==='timing'?'timing':a==='fingerstyleprofi'?'finger':undefined);return;
  }
@@ -1002,7 +1085,7 @@ function befehl(){
    try{
     bereit().catch(()=>{});
     const r=aufnahme=new Erkennung();
-    r.lang='de-DE';r.continuous=false;r.interimResults=false;
+    r.lang=befehlssprache;r.continuous=false;r.interimResults=false;
     r.onresult=e=>{
       if(r!==aufnahme)return;
       const s=e.results[0]?.[0]?.transcript||'';
@@ -1010,13 +1093,17 @@ function befehl(){
     };
     r.onerror=()=>{if(r===aufnahme){spracheAus();hinweis('Ich konnte dich nicht verstehen. Tippe deinen Wunsch ein.')}};
     r.onend=()=>{if(r===aufnahme){spracheAus();hinweis()}};
-    r.start();el('Sprache').setAttribute('aria-pressed','true');hinweis('Ich höre deinen Wunsch …');
+    r.start();el('Sprache').setAttribute('aria-pressed','true');hinweis(befehlssprache==='en-US'?'Listening …':'Ich höre deinen Wunsch …');
    }catch{spracheAus();hinweis('Die Spracherkennung ist hier nicht verfügbar.')}
  };
  if(sprachhinweis){an();return}
  blatt('Sag mir deinen Wunsch');
  element('p','Für diesen Wunsch kann dein Browser deine Stimme an seinen Spracherkennungsdienst senden. Beim Gitarrenspiel bleibt die Auswertung auf deinem Gerät.');
- taste('Jetzt sprechen',()=>{sprachhinweis=true;an()},'fHaupt');
+ for(const [lang,titel,id] of [['de-DE','Deutsch','fSpeakDE'],['en-US','English','fSpeakEN']]){
+   taste(titel,()=>{spracheWaehlen(lang);sprachhinweis=true;an()},lang===befehlssprache?'fHaupt':'').id=id;
+ }
+ element('p','„Hören und nachspielen“ · “Listen and play”');
+ taste('Englische Begriffe anhören',begriffe);
  taste('Lieber tippen',()=>{fenster.close();eingabe.focus()});
 }
 let zurueck='';
@@ -1072,6 +1159,7 @@ try{
  if([1,2,3,5].includes(optionen?.wiederholungen))wiederholungen=optionen.wiederholungen;
  emZeige=optionen?.emZeige===true;
  if(typeof optionen?.stimmId==='string'&&optionen.stimmId.length<=512)stimmId=optionen.stimmId;
+ if(optionen?.befehlssprache==='en-US')spracheWaehlen('en-US');
 }catch{}
 stimmschalter();
 el('Mikro').onclick=()=>{

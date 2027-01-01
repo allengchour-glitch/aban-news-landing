@@ -310,3 +310,13 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
  #fokus .fTasten #fStart:has(+ #fNochmal:not([hidden])){padding:0 4px;gap:4px;font-size:14px}
  #fokus .fTasten #fWeiter{padding:0;min-width:44px}
 }
+
+#fokus .fKopf #fSprache{position:relative;padding:0;color:var(--mint)}
+#fokus .fKopf:has(#fSprache) #fProfil{display:none}
+#fokus .fKopf #fSprache[aria-pressed=true]{background:var(--mint);color:#092017}
+#fokus #fSprache[data-lang=EN]{position:relative}
+#fSprache[data-lang=EN]::after{content:'EN';position:absolute;bottom:0;right:0;background:#123c32;color:var(--mint);font-size:10px;padding:0 3px;border-radius:4px}
+#fmDetail{border:1px solid #415c53;border-radius:13px;padding:0 12px;margin:8px 0;color:#effff9}
+#fmDetail summary{font-size:14px;font-weight:750;cursor:pointer;padding:11px 0}
+#fmKurs #fmHoeren{width:100%;background:var(--mint);color:#07271b}
+#fmKurs #fmDetail p{margin:10px 0}
