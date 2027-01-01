@@ -150,3 +150,11 @@ mkdir -p $Z/werkzeug/titelfotos
 for f in katerste.py titelblatt.py galidx.py varbild.py erstbild.mjs; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
 for f in mzt_tit.json sk_tit.json mdall_tit.json kl_tit.json emo_tit.json wb_tit.json mzt_opt.json sk_opt.json md_opt.json kl_opt.json emo_opt.json wb_opt.json uz_tag.json kat3_tag.json eb1.json eb2.json mzg_voll.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in erstbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# Ergaenzung 01.01. 20:25 UTC: Auswahl lesbar, Ein-Wort-Namen, Ladegeraete
+mkdir -p $Z/werkzeug/auswahl
+for f in mischgr.py mischles.mjs mischfix.mjs usopt.mjs usplan.py codeputz.py codeputz2.py uhrwerte.py wortwerte.py zollfix.mjs plugpruef.mjs einmalig.py; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
+[ -f varstapel.py ] && cp varstapel.py $Z/werkzeug/titelfotos/
+for f in ew1_tit.json ew2_tit.json ew3_tit.json ewf_tit.json ewn_tit.json lg_tit.json mg1_tit.json tm_tit.json ewopt_opt.json cp_opt.json cp2_opt.json us_opt.json uhr_opt.json wort_opt.json zoll_opt.json nurgr_opt.json lg_opt.json ew_tags.json mg_tags.json lg_erst.json eb5.json tm_plan.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in mischvar.json mischvar4.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+rm -f $Z/sicherung/liste-klein20.json; (cd $Z && git checkout -- sicherung/liste-kl_kat.json sicherung/liste-kl_tit.json)
