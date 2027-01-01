@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import runpy
 import shutil
 import sys
 import tempfile
@@ -330,7 +331,10 @@ def pruefe_notfallformular(daten: bytes) -> None:
         # Bei Kontrollkästchen kann die sichtbare Markierung (/AS) vom
         # Feldwert abweichen. Auch beim Zurücksetzen muss das Formular leer bleiben.
         widgets = [ref.get_object() for seite in pdf.pages for ref in seite.get("/Annots", [])]
-        belegung = Counter((w.get("/FT"), w.get("/V"), w.get("/DV"), w.get("/AS")) for w in widgets)
+        # /F 4 = sichtbar und druckbar. Nur mehrzeilige Textfelder tragen
+        # das Flag 4096. Schreibschutz, versteckte und gesperrte Felder stoppen.
+        belegung = Counter((w.get("/FT"), w.get("/Ff"), w.get("/V"), w.get("/DV"), w.get("/AS"))
+                           for w in widgets)
         passend = (
             pdf.metadata.title == "Der Notfall-Ordner — Vorsorge-Dossier zum Ausfüllen"
             and len(pdf.pages) == 15
@@ -338,9 +342,10 @@ def pruefe_notfallformular(daten: bytes) -> None:
                     and abs(float(s.mediabox.height) - 842) <= 1
                     and s.get_contents().get_data().strip() for s in pdf.pages)
             and set(felder) == {f"f{i:03d}" for i in range(1, 234)}
-            and all(w.get("/Subtype") == "/Widget" for w in widgets)
+            and all(w.get("/Subtype") == "/Widget" and w.get("/F") == 4 for w in widgets)
             and {w.get("/T") for w in widgets} == set(felder)
-            and belegung == {("/Tx", "", "", None): 216, ("/Btn", "/Off", None, "/Off"): 17}
+            and belegung == {("/Tx", 0, "", "", None): 211, ("/Tx", 4096, "", "", None): 5,
+                             ("/Btn", 0, "/Off", None, "/Off"): 17}
         )
     except Exception:
         raise ValueError("Notfall-Formular nicht lesbar") from None
@@ -358,7 +363,7 @@ def hat_produktdatei(paket: zipfile.ZipFile) -> bool:
     )
 
 
-def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...], spickzettel: Path | None = None) -> None:
+def pruefe_paketinhalt(archiv: Path | BytesIO, pflichtdateien: tuple[str, ...], spickzettel: Path | None = None) -> None:
     """Das fertige ZIP vor dem Austausch prüfen. Keine internen Pfade ausgeben."""
     with zipfile.ZipFile(archiv) as paket:
         dateien = Counter(e.filename for e in paket.infolist() if not e.is_dir())
@@ -382,6 +387,31 @@ def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...], spickzette
             raise ValueError("Kuratierte Produktquelle ohne Produktdatei")
 
 
+def notfall_paket(produkt: dict, lang: str) -> bytes:
+    """Nur die leere Vorlage im Speicher bauen. Kein Export nach downloads/packs."""
+    if (lang != "de" or produkt.get("slug") != "notfall-ordner" or produkt.get("standalone") is not True
+            or produkt.get("bundle") or produkt.get("available", True) is not True):
+        raise ValueError("Notfall-Ordner braucht eine deutsche Einzelfreigabe")
+    if _curated_dir("notfall-ordner", lang).exists():
+        raise ValueError("Manuelle Kopien des Notfall-Ordners vor dem Bau entfernen")
+    pdf = BytesIO()
+    generator = REPO / "produkt-imperium/generate_notfallordner.py"
+    runpy.run_path(str(generator))["bauen"](probe=False, ziel=pdf)
+    archiv = BytesIO()
+    with zipfile.ZipFile(archiv, "w", compression=zipfile.ZIP_DEFLATED) as paket:
+        paket.writestr("notfall-ordner.pdf", pdf.getvalue())
+        paket.writestr("LIESMICH.txt", (
+            "Der Notfall-Ordner · aban news\n\n"
+            "Entpacke das ZIP und öffne die PDF-Datei in einem PDF-Programm mit Formularfunktion.\n"
+            "Bewahre das leere Original auf. Speichere deine Einträge in einer privaten Kopie.\n"
+            "Öffne die Kopie erneut und prüfe, ob die Einträge erhalten sind. "
+            "Du kannst das Formular auch auf A4 ausdrucken.\n"
+            "Trage keine PINs oder Passwörter ein. Notiere nur, wo der Zugang hinterlegt ist.\n"
+        ))
+    pruefe_paketinhalt(archiv, PFLICHTDATEIEN_DE["notfall-ordner"])
+    return archiv.getvalue()
+
+
 def build_single(slug: str, lang: str = "de", *, require_curated: bool | None = None,
                  kit_title: str | None = None) -> Path:
     """Jedes Paket frisch bauen; entfernte Quellen dürfen nicht weiterleben."""
@@ -395,6 +425,8 @@ def build_single(slug: str, lang: str = "de", *, require_curated: bool | None = 
         require_curated = bool(products[0].get("standalone"))
         if not require_curated:
             kit_title = branchen_titel(products[0])
+    if slug == "notfall-ordner":
+        raise ValueError("Notfall-Ordner nur im geschützten Paketbau ausgeben")
     pflicht = PFLICHTDATEIEN_DE.get(slug, ()) if lang == "de" else ()
     if pflicht and not require_curated:
         raise ValueError("Eigenständiges Produkt darf nicht als Branchen-Kit gebaut werden")
@@ -589,6 +621,12 @@ def main() -> int:
     sub = (args.lang + "/") if args.lang != "de" else ""
     built = 0
     for slug in singles:
+        if slug == "notfall-ordner":
+            # Der Shop-Abgleich prüft die Lieferbarkeit vor der Stripe-Zuordnung.
+            # Der allgemeine Artefakt-Export darf dabei kein Formular erhalten.
+            notfall_paket(products[slug], args.lang)
+            print("✓ Notfall-Ordner im Speicher geprüft. Ausgabe nur im geschützten Seitenbau.")
+            continue
         title = None if slug in standalone else branchen_titel(products[slug])
         zip_path = build_single(slug, args.lang, require_curated=(slug in standalone), kit_title=title)
         built += 1

@@ -1,5 +1,29 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Deutscher Notfall-Ordner im geschützten Paketbau
+
+GEMESSEN am 01.01.2027 mit einem privaten Testkatalog. Der frühere
+Paketbau scheiterte ohne manuell kopierte PDF-Datei. Die Formularprüfung
+liess sogar die schreibgeschützte Fassung durch. Jetzt baut der vorhandene
+Generator die leere Vollversion im Speicher. Die Vorprüfung des Shops
+legt kein ZIP im allgemeinen Export ab. Nur der geschützte Seitenbau
+übernimmt das geprüfte Einzelpaket. Die englische Ausgabe bleibt getrennt.
+
+GEMESSEN lokal mit einer temporären Kopie der Kataloge. Alle 52 bisherigen
+Pakete behielten ihre Inhalte. Die separate Testfreigabe fügte genau ein
+Paket mit Anleitung, 15 A4-Seiten und 233 ausfüllbaren Feldern hinzu.
+Bei fehlendem Generator, Leseprobe, ausgefüllten oder gesperrten Feldern
+blieb das letzte geprüfte Paket erhalten. Nach Korrektur gelang die
+Freigabe mit simulierten Zahlungsantworten.
+
+Zum Wiederanlauf die Ursache im Generator oder in der Python-Umgebung
+beheben. Manuelle Kopien ausserhalb der Produktquelle privat sichern.
+In einer frischen Umgebung die Pakete aus `automation/requirements-notfall.txt`
+installieren, danach `python3 -I -B tools/pruefe_notfall_lieferung.py` und
+`node tools/pruefe_notfall_kaufziel.mjs` ausführen. Keine Vollversion
+einchecken. Katalogfreigabe und eigener deutscher Stripe-Link mit
+passender Rückkehrseite fehlen weiterhin. Keine echte Bestellung.
+
 ## Einzelkits im KI-Werkzeug
 
 GEMESSEN am 01.01.2027 in Chromium mit Kopien der öffentlichen Seiten.
