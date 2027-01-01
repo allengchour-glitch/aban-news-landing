@@ -117,3 +117,16 @@ for f in st_T.json st_tit.json st_w.json st_tag.json st_bwv.json st_bw2v.json st
 for f in varaus-vorher.jsonl artfr-vorher.jsonl art-vorher.jsonl bildweg-vorher.jsonl kat-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl varmedia-vorher.jsonl teilen-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 # st_drf*.json und sperrnach-vorher.jsonl nicht: Artikel, die Marken nachahmen
+# 01.01.2027 nachts: Nagel-Bereich ganz durchgesehen (Bildtafel je Kategorie), 87 überschriebene Namen zurück
+for f in katblatt.py zoomwahl.py zurueck89.mjs nl_q.py kn_q.py; do [ -f $f ] && cp $f $Z/werkzeug/namen/; done
+for f in zur89.json cord_opt.json nag_q.json nag_opt.json nl_q.json nl_opt.json nl_bwv.json nz_q.json nz_opt.json nz_tag.json nbit_q.json nbit_opt.json n93_q.json n95_q.json nc8_bwv.json na_q.json na_opt.json na_tag.json kn_q.json kn_opt.json kn_tag.json kn_bwv.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in zurueck89-vorher.jsonl varaus-vorher.jsonl bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl varmedia-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# *_dr*.json nicht: Artikel ohne Nachweis oder mit fremder Marke
+# 01.01.2027 spät: Auswahl von Hand für 141 Artikel, EU-Ausführung für 32 Geräte, 173 Namen und Texte dazu
+mkdir -p $Z/werkzeug/auswahl
+for f in cjkeys.mjs cjvarbild.py eusku.mjs arlauf.sh hand_neu.py viele_hand.py ar2_opt.py ar_t1.py ar_t2.py ar_t3.py arfakt.mjs hblatt.py teil3.py pidq.mjs; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
+for f in ar1_q.json ar2_q.json ar3_q.json ar1_opt.json ar2_opt.json ar3_opt.json eusku.json eubild_kurz.json eubild_neu.json foehn_neu.json rollo_kurz.json pg_q.json pg_opt.json pg_bwv.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+cp ar_ledger.txt $Z/listen/auswahl-ledger-0101.txt
+for f in bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl varmedia-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# ar_fakt.jsonl, ar_keys.jsonl, viele_keys.jsonl (Lieferantendaten) und eusku_aus.json (Kosten) nicht; aw*_dr.json nicht
