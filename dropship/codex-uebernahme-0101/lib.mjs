@@ -62,9 +62,19 @@ export function pruefe(entwurf = {}, produkt = null, { verboten = null, maxTitel
 }
 
 /** Was tatsächlich geschrieben würde — leer, wenn der Shop schon so steht. */
+/**
+ * Shopify speichert einen SEO-Titel, der dem Produkttitel gleicht, als LEER und gibt ihn als
+ * `null` zurück. Ohne diese Normalform meldet das Rücklesen ewig «weicht ab», obwohl alles steht.
+ * Gemessen 1.1.2027 an 20 Modeartikeln; steht auch im Projektgedächtnis vom 17.11.2026.
+ */
+export function seoTitelStand(produkt = {}) {
+  const gesetzt = produkt.seo?.title || '';
+  return gesetzt || String(produkt.title ?? '');
+}
+
 export function aenderung(entwurf = {}, produkt = {}) {
   const felder = {};
-  const seoTitelAlt = produkt.seo?.title || '';
+  const seoTitelAlt = seoTitelStand(produkt);
   const seoTextAlt = produkt.seo?.description || '';
   if (String(entwurf.titel).trim() !== produkt.title) felder.title = String(entwurf.titel).trim();
   const sT = String(entwurf.seo_titel).trim(), sB = String(entwurf.seo_text).trim();
