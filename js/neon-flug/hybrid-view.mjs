@@ -1,6 +1,8 @@
-import { fleet } from "./fleet.mjs?v=4d8b2dca8f4b";
-import { FastFlightView } from "./fast-view.mjs?v=e6c165c79795";
-import { FlightView as WebGLFlightView } from "./view.mjs?v=290514cfff9f";
+import { AdaptiveScale } from "./timing.mjs?v=ee99b5d9a1ea";
+import { SpaceView } from "./space-view.mjs?v=2e5e9505b8d2";
+import { fleet } from "./fleet.mjs?v=4adeebcf4442";
+import { FastFlightView } from "./fast-view.mjs?v=71f0b51f292c";
+import { FlightView as WebGLFlightView } from "./view.mjs?v=506140f8b914";
 export class FlightView {
   constructor(container) {
     this.container = container;
@@ -17,27 +19,75 @@ export class FlightView {
     return this.active === this.fast ? this.fast.backend : null;
   }
   quality(mode) {
+    this.scale = new AdaptiveScale();
+    if (mode === "auto" && navigator.maxTouchPoints) this.scale.scale = 0.85;
+    this.mode = mode;
     this.warning = "";
-    if (mode === "high") {
+    {
       try {
-        if (!this.high) this.high = new WebGLFlightView(this.container);
+        if (!this.high) this.high = new WebGLFlightView(this.container, mode);
         this.active = this.high;
-        this.high.quality("high");
+        this.high.quality(mode);
       } catch {
         this.active = this.fast;
         this.fast.quality("auto");
         this.warning =
           "3D ist hier nicht verfügbar. Der Schnellmodus bleibt aktiv.";
       }
-    } else {
-      this.active = this.fast;
-      this.fast.quality(mode);
     }
     this.fast.canvas.hidden = this.active !== this.fast;
     if (this.high)
       this.high.renderer.domElement.hidden = this.active !== this.high;
   }
   update(...args) {
+    const free = args[0]?.mode === "orbit" && args[0]?.space;
+    if (this.freeMode !== !!free) {
+      this.freeMode = !!free;
+      if (this.orbit) this.orbit.overlay.hidden = !free;
+      if (!free) this.quality(this.mode);
+    }
+    if (free) {
+      if (!this.high) {
+        const q = this.mode;
+        this.quality("high");
+        this.mode = q;
+        if (!this.high) {
+          document.getElementById("fatalText").textContent =
+            "Für den freien Flug brauchst du WebGL. Wähle einen Streckenmodus im Hangar.";
+          document.getElementById("fatal").hidden = false;
+          return;
+        }
+      }
+      const r = this.high.renderer;
+      this.active = this.high;
+      if (!this.fast.canvas.hidden) this.fast.canvas.hidden = true;
+      if (r.domElement.hidden) r.domElement.hidden = false;
+      if (!this.orbit) this.orbit = new SpaceView(r);
+      if (this.orbit.overlay.hidden) this.orbit.overlay.hidden = false;
+      this.orbit.full = this.mode === "high";
+      this.orbit.low =
+        this.mode === "low" ||
+        (this.mode === "auto" && this.scale.scale <= 0.7);
+      if (this.mode === "auto" && args[2] === "game")
+        this.scale.sample(args[3]);
+      const cap =
+        this.mode === "high"
+          ? 2
+          : this.mode === "low"
+            ? 0.55
+            : this.scale.scale;
+      const ratio = Math.min(
+        cap,
+        devicePixelRatio,
+        Math.sqrt(
+          (this.mode === "high" ? 3686400 : 1600000) /
+            (innerWidth * innerHeight),
+        ),
+      );
+      if (r.getPixelRatio() !== ratio) r.setPixelRatio(ratio);
+      this.orbit.update(args[0], args[1], args[3], this.reduced);
+      return;
+    }
     this.active.reduced = this.reduced;
     const [state, local] = args;
     const space =
@@ -57,6 +107,6 @@ export class FlightView {
     this.active.update(...args);
   }
   burst(...args) {
-    this.active.burst(...args);
+    if (!this.freeMode) this.active.burst(...args);
   }
 }

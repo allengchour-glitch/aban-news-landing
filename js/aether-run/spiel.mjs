@@ -4,7 +4,7 @@
 // (Geist/Woche sind lokal auf diesem Gerät – und sagen das auch).
 
 import { Lauf, STUFEN, medailleFuer } from './kern.mjs?v=1';
-import { Welt, WELTEN } from './welt.mjs?v=1';
+import { Welt, WELTEN } from './welt.mjs?v=2';
 import { Eingabe } from './eingabe.mjs?v=1';
 import { Ton } from './ton.mjs?v=1';
 import { ladeProfil, speichereProfil, vermerkeLauf } from './profil.mjs?v=1';

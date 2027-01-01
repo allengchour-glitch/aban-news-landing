@@ -1079,5 +1079,4346 @@
    "Y Letter": "Y",
    "Z Letter": "Z"
   }
+ },
+ "bestickte-make-up-tasche-mit-buchstaben-621900": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Buchstabe"
+  },
+  "werte": {
+   "Black Set": "Schwarz",
+   "Pink Set": "Rosa",
+   "Blue Set": "Blau",
+   "A": "A",
+   "B": "B",
+   "C": "C",
+   "D": "D",
+   "E": "E",
+   "F": "F",
+   "G": "G",
+   "H": "H",
+   "I": "I",
+   "J": "J",
+   "K": "K",
+   "L": "L",
+   "M": "M",
+   "N": "N",
+   "O": "O",
+   "P": "P",
+   "Q": "Q",
+   "R": "R",
+   "S": "S",
+   "T": "T",
+   "U": "U",
+   "V": "V",
+   "W": "W",
+   "X": "X",
+   "Y": "Y",
+   "Z": "Z"
+  }
+ },
+ "digitale-kuchenwaage-aus-edelstahl-dbbe7b": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Wägebereich"
+  },
+  "werte": {
+   "White": "Weiss",
+   "Black": "Schwarz",
+   "Gray": "Grau",
+   "Grey": "Grau",
+   "Blue": "Blau",
+   "Green": "Grün",
+   "Red": "Rot",
+   "Yellow": "Gelb",
+   "Pink": "Rosa",
+   "Purple": "Violett",
+   "Orange": "Orange",
+   "Brown": "Braun",
+   "Khaki": "Khaki",
+   "Beige": "Beige",
+   "Navy Blue": "Marineblau",
+   "Navy": "Marineblau",
+   "Light Blue": "Hellblau",
+   "Gold": "Gold",
+   "Silver": "Silber",
+   "Dark Blue": "Dunkelblau",
+   "Dark Green": "Dunkelgrün",
+   "Dark green": "Dunkelgrün",
+   "Dark Purple": "Dunkelviolett",
+   "Coffee": "Kaffeebraun",
+   "Wine red": "Weinrot",
+   "5KG1g": "bis 5 kg",
+   "5kg 1g": "bis 5 kg",
+   "10KG1g": "bis 10 kg",
+   "10kg 1g": "bis 10 kg",
+   "15kg 1g": "bis 15 kg"
+  }
+ },
+ "18k-gold-bicolor-pigstone-ring-616300": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "No 6": "52 (US 6)",
+   "No 7": "54 (US 7)",
+   "No 8": "57 (US 8)",
+   "No 9": "60 (US 9)",
+   "No.6": "52 (US 6)",
+   "No.7": "54 (US 7)",
+   "No.8": "57 (US 8)",
+   "No.9": "60 (US 9)",
+   "Gold White Diamond": "Gold mit klaren Steinen",
+   "Gold Lvzuan": "Gold mit grünen Steinen"
+  }
+ },
+ "ring-2-karat-gold-platin-rosa-gold-507712": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "No 6": "52 (US 6)",
+   "No 7": "54 (US 7)",
+   "No 8": "57 (US 8)",
+   "No 9": "60 (US 9)",
+   "No.6": "52 (US 6)",
+   "No.7": "54 (US 7)",
+   "No.8": "57 (US 8)",
+   "No.9": "60 (US 9)",
+   "2carats gold": "Goldfarben",
+   "2carats rose gold": "Roségoldfarben",
+   "2carats platinum": "Silberfarben"
+  }
+ },
+ "retro-eisgrau-blau-schmetterling-haarclip-613300": {
+  "namen": {
+   "Color": "Ausführung"
+  },
+  "werte": {
+   "15mm Ring": "Ring, 15 mm",
+   "15mm Stud Earrings": "Ohrstecker, 15 mm",
+   "20mm Stud Earrings": "Ohrstecker, 20 mm",
+   "23mm Ring": "Ring, 23 mm",
+   "37mm Side Clip": "Haarspange, 37 mm",
+   "47mm Hair Clip With Box": "Haarspange mit Box, 47 mm",
+   "47mm Side Clip": "Haarspange, 47 mm",
+   "59mm Side Clip": "Haarspange, 59 mm",
+   "59mm Side Clip With Box": "Haarspange mit Box, 59 mm",
+   "Brooch": "Brosche"
+  }
+ },
+ "massage-twisting-disk-fur-fitness-und-gewichts-253056": {
+  "nur": "^(Grey|Blue|Green|Orange|Gray smart|Green smart|Blue smart|Silver gray 3D massage|Sakura powder 3D massage|Azure 3D massage|(Blue|Green|Orange) upgrade with drawstring)$",
+  "namen": {
+   "Color": "Ausführung"
+  },
+  "werte": {
+   "Grey": "Grau",
+   "Blue": "Blau",
+   "Green": "Grün",
+   "Orange": "Orange",
+   "Gray smart": "Grau, mit Zähler",
+   "Green smart": "Grün, mit Zähler",
+   "Blue smart": "Blau, mit Zähler",
+   "Silver gray 3D massage": "Silbergrau, mit Massagenoppen",
+   "Sakura powder 3D massage": "Rosa, mit Massagenoppen",
+   "Azure 3D massage": "Hellblau, mit Massagenoppen",
+   "Blue upgrade with drawstring": "Blau, mit Zugbändern",
+   "Green upgrade with drawstring": "Grün, mit Zugbändern",
+   "Orange upgrade with drawstring": "Orange, mit Zugbändern"
+  }
+ },
+ "zusammenklappbarer-carbon-trekkingstock-110-cm-625500": {
+  "nur": "Pair Folding",
+  "namen": {
+   "Color": "Länge"
+  },
+  "werte": {
+   "105CM Pair Folding": "105 cm, 1 Paar",
+   "110CM Pair Folding": "110 cm, 1 Paar",
+   "130CM Pair Folding": "130 cm, 1 Paar"
+  }
+ },
+ "soft-und-hartdraht-parallelverbinder-625400": {
+  "namen": {
+   "Specifications": "Ausführung"
+  },
+  "werte": {
+   "LT412 Blue": "Blau, 1 Stück",
+   "LT412 Orange": "Orange, 1 Stück",
+   "LT412 Orange  10PCS": "Orange, 10 Stück"
+  }
+ },
+ "abnehmbare-kunstnagel-fur-schwangere-801536": {
+  "namen": {
+   "style": "Grösse"
+  },
+  "werte": {
+   "2423Kindergarten XS": "XS",
+   "2423Kindergarten S": "S",
+   "2423Kindergarten M": "M",
+   "2423Kindergarten L": "L"
+  }
+ },
+ "signalgenerator-fur-reine-sinuswellen-304512": {
+  "namen": {
+   "Specification Model": "Ausführung"
+  },
+  "werte": {
+   "Standard Sinusoidal FM": "Sinus, Standard",
+   "Square Wave Not Adjustable": "Rechteck, fest eingestellt",
+   "ZK 001": "Modell ZK-001"
+  }
+ },
+ "nahlineal-set-fur-patchwork-und-naharbeiten-608200": {
+  "namen": {
+   "Specifications": "Ausführung"
+  },
+  "werte": {
+   "11set Ruler": "11er-Set Lineale",
+   "90 ° Three set": "3er-Set Dreiecke, 90 Grad",
+   "90 ° Set Square 6 Inches": "Dreieck 15 cm (6 Zoll)",
+   "90 ° Set Square 8 Inches": "Dreieck 20 cm (8 Zoll)",
+   "90 ° Set Square 10 Inches": "Dreieck 25 cm (10 Zoll)",
+   "4 Stck": "4er-Set",
+   "5 Stck": "5er-Set",
+   "Set A": "Set A",
+   "6inch square cutting ruler": "Quadratlineal 15 cm (6 Zoll)"
+  }
+ },
+ "nachtsicht-hd-netzwerk-heimkamera-40c9ae": {
+  "nur": "^EU",
+  "namen": {
+   "format": "Speicher"
+  },
+  "werte": {
+   "EU": "ohne Speicherkarte",
+   "EU 16G": "mit 16-GB-Karte",
+   "EU 32G": "mit 32-GB-Karte",
+   "EU 64G": "mit 64-GB-Karte"
+  }
+ },
+ "neon-wandleuchte-moon-cloud-605600": {
+  "nur": "^(Moon Cloud|Mountain|Gear|BLUE MOON|Be Kind|Dog|GAME ON)",
+  "namen": {
+   "Light Color": "Motiv",
+   "Power": "Ausführung"
+  },
+  "werte": {
+   "Moon Cloud 43.5X30cm": "Mond mit Wolke, 44 × 30 cm",
+   "Mountain 43X20cm": "Berge, 43 × 20 cm",
+   "Gear 34X28cm": "Zahnrad, 34 × 28 cm",
+   "BLUE MOON 35.5X31CM": "Blauer Mond, 36 × 31 cm",
+   "Be Kind 35.8X17.8cm": "Schriftzug «Be Kind», 36 × 18 cm",
+   "Dog 35X25": "Hund, 35 × 25 cm",
+   "GAME ON": "Schriftzug «Game On»",
+   "5v Dimmable": "dimmbar, USB",
+   "5V USB": "USB"
+  }
+ },
+ "sofa-kissenbezug-aus-wildlederimitat-127680": {
+  "ohne": "^125grey",
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "121 Lotus Root Pink": "Altrosa",
+   "123 Leather Red": "Rotbraun",
+   "125 Gray Blue": "Graublau",
+   "24 Yellow Brown": "Gelbbraun",
+   "26 Pearl White": "Perlweiss",
+   "3 Navy Blue": "Marineblau",
+   "41 Silver Gray": "Silbergrau",
+   "7 Beige": "Beige",
+   "72 Olive Green": "Olivgrün",
+   "76 Yellow": "Gelb",
+   "84 Gray Coffee Color": "Graubraun",
+   "45x45cm": "45 × 45 cm"
+  }
+ },
+ "landliches-sofa-kissen-052160": {
+  "namen": {
+   "Color": "Farbe",
+   "Pillowcase size": "Grösse",
+   "style": "Ausführung"
+  },
+  "werte": {
+   "C 1 Matcha": "Matcha-Grün, Muster 1",
+   "C 1 brick red": "Ziegelrot, Muster 1",
+   "C 1 gray": "Grau, Muster 1",
+   "C 1 khaki": "Khaki, Muster 1",
+   "C 1 off white": "Naturweiss, Muster 1",
+   "C 2 Matcha": "Matcha-Grün, Muster 2",
+   "C 2 brick red": "Ziegelrot, Muster 2",
+   "C 2 gray": "Grau, Muster 2",
+   "C 2 khaki": "Khaki, Muster 2",
+   "C 2 off white": "Naturweiss, Muster 2",
+   "30x50cm": "30 × 50 cm",
+   "45x45cm": "45 × 45 cm",
+   "A pillowcase": "nur Bezug",
+   "Pillowcases and pillow c": "mit Füllung"
+  }
+ },
+ "nordisch-minimalistisches-kissenbezug-set-601600": {
+  "namen": {
+   "Color": "Muster",
+   "Style": "Ausführung"
+  },
+  "werte": {
+   "MZ 1963A": "Muster A",
+   "MZ 1963B": "Muster B",
+   "MZ 1963C": "Muster C",
+   "Single Pillowcase": "nur Bezug",
+   "Pillow": "mit Füllung"
+  }
+ },
+ "erddruck-kissenbezug-620288": {
+  "namen": {
+   "Color": "Farbe",
+   "Power Specifications": "Grösse"
+  },
+  "werte": {
+   "Blue": "Blau",
+   "Green": "Grün",
+   "US 51x92cm": "51 × 92 cm",
+   "US 51x76cm": "51 × 76 cm"
+  }
+ },
+ "holzoptik-diffusor-3d6200": {
+  "nur": "-EU",
+  "namen": {
+   "Color": "Farbe",
+   "Style": "Ausführung"
+  },
+  "werte": {
+   "Deep wood grain": "Dunkles Holz",
+   "Light wood grain": "Helles Holz",
+   "EU": "ohne WLAN",
+   "EU WiFi": "mit WLAN"
+  }
+ },
+ "olfilterbehalter-304-edelstahl-grosser-filter-628800": {
+  "namen": {
+   "Specifications": "Ausführung"
+  },
+  "werte": {
+   "1.8L": "1,8 l, Form 1",
+   "2.2L": "2,2 l, Form 1",
+   "Style2 1.5L": "1,5 l, Form 2, mit Korb",
+   "Style2 2L": "2 l, Form 2, mit Korb",
+   "Style2 1.5L Without Basket": "1,5 l, Form 2, ohne Korb",
+   "Style2 2L Without Basket": "2 l, Form 2, ohne Korb"
+  }
+ },
+ "boho-jacquard-kissenbezug-45-45-cm-632500": {
+  "namen": {
+   "Color": "Muster",
+   "Size": "Ausführung"
+  },
+  "werte": {
+   "Brick Red Flowers": "Ziegelrot, fein gestreift",
+   "Rahman A": "Orientalisches Muster",
+   "45x45cm Single Pillowcase": "nur Bezug",
+   "45x45cm Pillowcase Pillow Core": "mit Füllung"
+  }
+ },
+ "plusch-kissenbezug-fur-den-winter-631100": {
+  "namen": {
+   "Color": "Muster",
+   "Specifications": "Ausführung"
+  },
+  "werte": {
+   "Chain Camel": "Kettenmuster, Beige",
+   "Nai Fu Bai": "Noppen, Naturweiss",
+   "Mountain And River Gray": "Zebramuster, Schwarz und Weiss",
+   "Khaki Poplin Velvet": "Fellimitat, Khaki",
+   "Khaki Fleece": "Fellimitat, Beige, länglich",
+   "Arched Story": "Bogenmuster, Braun",
+   "Frost": "Kleines Muster, Beige",
+   "Chain White": "Kettenmuster, Weiss",
+   "Stay cozy": "Schriftzug «Stay cozy»",
+   "Pillowcase Only": "nur Bezug",
+   "Non woven fabric pillow inner": "mit Füllung, Vliesbezug",
+   "Brushed Fabric Pillow Core": "mit Füllung, Stoffbezug"
+  }
+ },
+ "gemusterter-kissenbezug-aus-flanell-004416": {
+  "ohne": "^Oubei",
+  "namen": {
+   "style": "Farbe",
+   "Size": "Grösse und Ausführung"
+  },
+  "werte": {
+   "A": "Graublau mit Ornament",
+   "B": "Dunkelbraun mit Ornament",
+   "C": "Orange mit Zierstreifen",
+   "D": "Creme",
+   "E": "Dunkelbraun mit Zierstreifen",
+   "F": "Royalblau mit Ornament",
+   "G": "Royalblau mit Zierstreifen",
+   "H": "Graublau mit Zierstreifen",
+   "I": "Orange mit Ornament",
+   "30X50cm jacket only": "30 × 50 cm, nur Bezug",
+   "30X50cm jacket inner core only": "30 × 50 cm, mit Füllung",
+   "50x50cm jacket only": "50 × 50 cm, nur Bezug",
+   "50x50cm jacket inner core": "50 × 50 cm, mit Füllung"
+  }
+ },
+ "led-neonlicht-mit-pilz-muster-609300": {
+  "ohne": "^Z12",
+  "namen": {
+   "Specifications": "Motiv",
+   "Power": "Ausführung"
+  },
+  "werte": {
+   "Z9 33x31cm": "Blau, 33 × 31 cm",
+   "Z0 33x31cm": "Gelb, 33 × 31 cm",
+   "Z10 33x31cm": "Pink, 33 × 31 cm",
+   "Z11 23x22cm": "Blau und Weiss, 23 × 22 cm",
+   "Z12 20x20cm": "Weiss mit Gesicht, 20 × 20 cm",
+   "Z13 22x23cm": "Gelb mit bunten Punkten, 22 × 23 cm",
+   "Z14 22x23cm": "Türkis und Gelb, 22 × 23 cm",
+   "Adjustable Brightness": "Helligkeit einstellbar",
+   "Unadjustable Brightness": "feste Helligkeit"
+  }
+ },
+ "led-lichterkette-icicle-3-5-m-96-lampen-559040": {
+  "nur": "-EU",
+  "namen": {
+   "Color": "Lichtfarbe"
+  },
+  "werte": {
+   "Warm light": "Warmweiss",
+   "White light": "Kaltweiss",
+   "Color light": "Bunt",
+   "Blue light": "Blau"
+  }
+ },
+ "leselampe-mit-augen-schutz-und-farb-wechsel-5d8171": {
+  "nur": "monochrome.*-EU",
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "Black monochrome warm light": "Schwarz",
+   "White monochrome warm light": "Weiss",
+   "Silver monochrome warm light": "Silber"
+  }
+ },
+ "netzwerk-uberwachungskamera-mit-nachtsicht-108-8f239f": {
+  "nur": "EU",
+  "namen": {
+   "Style": "App"
+  },
+  "werte": {
+   "Cloud Ant EU": "App CloudAnt",
+   "Graffiti EU": "App Tuya"
+  }
+ },
+ "ausziehbare-kuchenarmatur-aus-geburstetem-kupf-440896": {
+  "namen": {
+   "style": "Ausführung"
+  },
+  "werte": {
+   "Pull type with chassis": "Kupferfarben, mit Bodenplatte",
+   "Regular draw": "Kupferfarben",
+   "Gun ash": "Dunkelgrau"
+  }
+ },
+ "futterautomat-fur-katzen-hunde-6-l-473664": {
+  "nur": "-EU$",
+  "ohne": "set",
+  "namen": {
+   "Color": "Farbe",
+   "style": "Ausführung"
+  },
+  "werte": {
+   "White": "Weiss",
+   "Dark green": "Dunkelgrün",
+   "Peacock blue": "Petrolblau",
+   "Key version": "mit Tasten",
+   "App version": "mit App",
+   "Video version": "mit App und Kamera"
+  }
+ },
+ "filmscanner-fur-35-mm-filme-mit-2-4-zoll-displ-1d9803": {
+  "nur": "^EU( 16G| 32G)?$",
+  "namen": {
+   "Model": "Speicher"
+  },
+  "werte": {
+   "EU": "ohne Speicherkarte",
+   "EU 16G": "mit 16-GB-Karte",
+   "EU 32G": "mit 32-GB-Karte"
+  }
+ },
+ "golfkeil-nutwerkzeug-11-cm-a904f5": {
+  "ohne": " 1$",
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "White": "Weiss",
+   "Purple": "Violett",
+   "Gold": "Gold",
+   "Blue": "Blau",
+   "Silver": "Silber",
+   "Red": "Rot",
+   "Black": "Schwarz",
+   "New Black": "Schwarz, neue Form",
+   "New Golden": "Gold, neue Form",
+   "New Red": "Rot, neue Form",
+   "New Silver": "Silber, neue Form",
+   "New Blue": "Blau, neue Form"
+  }
+ },
+ "kissenhulle-aus-baumwoll-canvas-398b01": {
+  "nur": "^[AB] Set$",
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "A Set": "Gelb und Weiss",
+   "B Set": "Blau und Weiss",
+   "CR05 45x45": "Gelb und Weiss, 45 × 45 cm",
+   "CR06 30X50": "Gelb und Weiss, 30 × 50 cm",
+   "CR01 45x45": "Blau und Weiss, 45 × 45 cm",
+   "CR04 30X50": "Blau und Weiss, 30 × 50 cm"
+  }
+ },
+ "led-gesichtsmaske-mit-7-lichtfarben-805f1a": {
+  "nur": "EU$",
+  "namen": {
+   "style": "Farbe"
+  },
+  "werte": {
+   "Gold EU": "Gold",
+   "Rose goldEU": "Roségold",
+   "EU": "Weiss"
+  }
+ },
+ "mini-beamer-b11-h723-mit-autofokus-622900": {
+  "nur": "-EU-",
+  "namen": {
+   "style": "Auflösung"
+  },
+  "werte": {
+   "H723 720P": "720p",
+   "H723 1080P": "1080p"
+  }
+ },
+ "herzform-sitzkissen-mit-kissen-68-x-54-cm-629500": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Ausführung"
+  },
+  "werte": {
+   "Autumn Gardenia Heart Pleat": "Senfgelb",
+   "Xidian Xinlan": "Weinrot",
+   "Pillow 40cm × 35cm": "Herzkissen, 40 × 35 cm",
+   "Chair Cushion 68cm × 54cm": "Stuhlkissen, 68 × 54 cm"
+  }
+ },
+ "boho-kissenbezug-aus-baumwolle-45-x-45-cm-006400": {
+  "namen": {
+   "Color": "Muster und Grösse",
+   "Size": "Ausführung"
+  },
+  "werte": {
+   "Bend 30 X50cm": "Wellen, 30 × 50 cm",
+   "Egger 45 X45cm": "Rauten, 45 × 45 cm",
+   "Iris 45 X45cm": "Knoten, 45 × 45 cm",
+   "Without Pillow Core": "nur Bezug",
+   "Including Pillow Core": "mit Füllung"
+  }
+ },
+ "lithium-akkuladegerat-mit-2-steckplatzen-5db703": {
+  "nur": "-EU$",
+  "namen": {
+   "Style": "Für Akkus"
+  },
+  "werte": {
+   "M12 18C": "M12 und M18",
+   "M18": "M18"
+  }
+ },
+ "doppelkinnmassagegerat-fur-hals-045568": {
+  "namen": {
+   "style": "Menge"
+  },
+  "werte": {
+   "A": "1 Stück",
+   "2PC A": "2 Stück"
+  }
+ },
+ "sport-bh-mit-frontreissverschluss-fur-plus-siz-998272": {
+  "namen": {
+   "Color": "Farbe",
+   "Underwear size": "Grösse"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Laguna": "Lagunenblau",
+   "Light lvory": "Elfenbein",
+   "Pink lychee": "Lychee-Rosa",
+   "Rhino Grey": "Grau",
+   "Size4": "S (US 4)",
+   "Size6": "M (US 6)",
+   "Size8": "L (US 8)",
+   "Size10": "XL (US 10)"
+  }
+ },
+ "yogamatte-aus-tpe-183-x-61-cm-8-mm-517184": {
+  "namen": {
+   "Color": "Farbe",
+   "format": "Dicke"
+  },
+  "werte": {
+   "White": "Weiss",
+   "Black": "Schwarz",
+   "Gray": "Grau",
+   "Grey": "Grau",
+   "Blue": "Blau",
+   "Green": "Grün",
+   "Red": "Rot",
+   "Yellow": "Gelb",
+   "Pink": "Rosa",
+   "Purple": "Violett",
+   "Orange": "Orange",
+   "Brown": "Braun",
+   "Khaki": "Khaki",
+   "Beige": "Beige",
+   "Navy Blue": "Marineblau",
+   "Navy": "Marineblau",
+   "Light Blue": "Hellblau",
+   "Gold": "Gold",
+   "Silver": "Silber",
+   "Dark Blue": "Dunkelblau",
+   "Dark Green": "Dunkelgrün",
+   "Dark green": "Dunkelgrün",
+   "Dark Purple": "Dunkelviolett",
+   "Coffee": "Kaffeebraun",
+   "Wine red": "Weinrot",
+   "Grass green grey": "Grün und Grau",
+   "1830610 8mm": "8 mm",
+   "183x61x6mm": "6 mm"
+  }
+ },
+ "schlusselkappe-aus-silikon-mit-tiermotiv-238912": {
+  "ohne": "^Game cat",
+  "namen": {
+   "Color": "Motiv"
+  },
+  "werte": {
+   "Black White Ghost": "Gespenster, Schwarz und Weiss",
+   "Demon Angel": "Teufel und Engel",
+   "Fairy Unicorn": "Einhorn",
+   "Blue Phantom": "Blaues Gespenst",
+   "Frozen white snow bear dog": "Weisser Bär und Hund",
+   "Pig Chicken": "Schwein und Huhn",
+   "Dinosaur Shark": "Dinosaurier und Hai",
+   "Chicken Kitty": "Huhn und Katze",
+   "Big Face Cat": "Katze, grosses Gesicht",
+   "Ice Cream": "Glace",
+   "Happy Planet": "Planet",
+   "Fox Shrine": "Fuchs",
+   "Gung Frog": "Frosch",
+   "Game cat": "Katze, schwarz",
+   "MOE Nebula": "Sternennebel",
+   "Twin Bear": "Zwei Bären",
+   "Shiba Inu": "Shiba Inu",
+   "Fat Chirp": "Runder Vogel",
+   "Glow in the dark Ghos": "Gespenst, leuchtet im Dunkeln",
+   "Wideeyed Meow Meow": "Katze, grosse Augen",
+   "Lotus root duck": "Ente"
+  }
+ },
+ "kleine-bemalte-vogel-fensterdeko-599552": {
+  "namen": {
+   "Size": "Verpackung",
+   "style": "Anzahl Vögel"
+  },
+  "werte": {
+   "Foam bag": "Schaumbeutel",
+   "Cowhide bag": "Papiertasche",
+   "Opp bag": "Folienbeutel",
+   "Seven": "7 Vögel",
+   "Four": "4 Vögel",
+   "Four metal": "4 Vögel aus Metall",
+   "Seven metal": "7 Vögel aus Metall",
+   "Six birds": "6 Vögel",
+   "Mix Packing Set": "gemischtes Set"
+  }
+ },
+ "schreibfeder-mit-metallverpackung-blau-schwarz-043648": {
+  "namen": {
+   "quantity": "Ausführung"
+  },
+  "werte": {
+   "Single black core": "Stift mit schwarzer Mine",
+   "Single blue core": "Stift mit blauer Mine",
+   "Single 5 black cores": "Stift mit 5 schwarzen Minen",
+   "Single 5 Blue cores": "Stift mit 5 blauen Minen",
+   "2 black refills in metal gift": "Metallbox, 2 schwarze Minen",
+   "Two blue refills in metal gift": "Metallbox, 2 blaue Minen",
+   "High grade gift box 2 black re": "Geschenkbox, 2 schwarze Minen",
+   "High grade gift box 2 blue cor": "Geschenkbox, 2 blaue Minen"
+  }
+ },
+ "sofakissen-im-vintage-stil-45-x-45-cm-441536": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Ausführung"
+  },
+  "werte": {
+   "Mocha 45x45cm": "Mokka",
+   "Tan Fenghua 45x45cm": "Hellbraun",
+   "Vertical Beam Coffee 45x45cm": "Kaffeebraun",
+   "Yangmei Tree Milk Tea 45x45cm": "Milchtee-Beige",
+   "Single Pillowcase": "nur Bezug",
+   "Pillow case and pillow core": "mit Füllung"
+  }
+ },
+ "sofadecke-aus-flanell-mit-streifenmuster-603900": {
+  "namen": {
+   "Color": "Muster",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Striped Pattern": "Streifen",
+   "Tattoo Fun Tattoo": "Grafikmuster",
+   "Wave Stripes": "Wellenstreifen",
+   "180x130cm": "180 × 130 cm",
+   "180x150cm": "180 × 150 cm",
+   "180x180cm": "180 × 180 cm",
+   "180x200cm": "180 × 200 cm",
+   "180x230cm": "180 × 230 cm",
+   "180x260cm": "180 × 260 cm",
+   "180x280cm": "180 × 280 cm",
+   "180x300cm": "180 × 300 cm",
+   "180x340cm": "180 × 340 cm",
+   "180x360cm": "180 × 360 cm",
+   "180x380cm": "180 × 380 cm",
+   "180x420cm": "180 × 420 cm",
+   "180x480cm": "180 × 480 cm"
+  }
+ },
+ "mechanische-gaming-tastatur-mit-farbbildschirm-613800": {
+  "ohne": "^2LT75",
+  "namen": {
+   "Style": "Farbe"
+  },
+  "werte": {
+   "LT75 Qingyue": "Hellblau und Petrol",
+   "LT75 Sea Salt": "Weiss, Blau und Violett",
+   "1LT75 Youling": "Weiss, Mint und Grau",
+   "LT75 Shadow": "Schwarz"
+  }
+ },
+ "kissenbezug-aus-baumwolle-mit-fullung-4343c9": {
+  "namen": {
+   "Color": "Muster"
+  },
+  "werte": {
+   "Gebus": "Retro-Blüten",
+   "1 Lofi": "Blöcke auf Dunkelblau",
+   "2 Lofi": "Blöcke auf Creme",
+   "Langley": "Streifen, Rosa und Braun",
+   "1 Hannes": "Kieselsteine auf Creme",
+   "2 Hannes": "Kieselsteine auf Dunkelblau",
+   "Morocco": "Zickzack, Blau, länglich"
+  }
+ },
+ "schnabler-set-aus-edelstahl-6-stuck-d68ca7": {
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Matt Black": "Schwarz, matt",
+   "Red gold": "Rot und Gold",
+   "Silver": "Silber",
+   "Black Gold A": "Schwarz und Gold, Form A",
+   "Black silver A": "Schwarz und Silber, Form A",
+   "Blue gold A": "Blau und Gold, Form A",
+   "Gold A": "Gold, Form A",
+   "Pink gold A": "Rosa und Gold, Form A",
+   "Powder silver A": "Rosa und Silber, Form A",
+   "Rose gold A": "Roségold, Form A",
+   "White gold A": "Weiss und Gold, Form A",
+   "Black Gold B": "Schwarz und Gold, Form B",
+   "Black silver B": "Schwarz und Silber, Form B",
+   "Blue gold B": "Blau und Gold, Form B",
+   "Gold B": "Gold, Form B",
+   "Pink gold B": "Rosa und Gold, Form B",
+   "Powder silver B": "Rosa und Silber, Form B",
+   "Rose gold B": "Roségold, Form B",
+   "White gold B": "Weiss und Gold, Form B"
+  }
+ },
+ "digitale-kuchenwaage-aus-kunststoff-992620": {
+  "namen": {
+   "style": "Wägebereich"
+  },
+  "werte": {
+   "5kg x 0.1g": "bis 5 kg, auf 0,1 g genau",
+   "3kg x 0.1g": "bis 3 kg, auf 0,1 g genau",
+   "10kg x 1g": "bis 10 kg, auf 1 g genau"
+  }
+ },
+ "lippenstift-set-in-schachtel-4-farben-6a1459": {
+  "namen": {
+   "Style": "Farben"
+  },
+  "werte": {
+   "Set A": "Set A",
+   "Set B": "Set B"
+  }
+ },
+ "thermobeker-aus-edelstahl-590-ml-157696": {
+  "namen": {
+   "Color": "Motiv"
+  },
+  "werte": {
+   "A1 20oz": "Motiv 1",
+   "A2 20oz": "Motiv 2",
+   "A3 20oz": "Motiv 3",
+   "A4 20oz": "Motiv 4",
+   "A5 20oz": "Motiv 5",
+   "A6 20oz": "Motiv 6",
+   "A7 20oz": "Motiv 7",
+   "A8 20oz": "Motiv 8",
+   "A9 20oz": "Motiv 9",
+   "A10 20oz": "Motiv 10",
+   "A11 20oz": "Motiv 11",
+   "A12 20oz": "Motiv 12",
+   "A13 20oz": "Motiv 13",
+   "A14 20oz": "Motiv 14",
+   "A15 20oz": "Motiv 15",
+   "A16 20oz": "Motiv 16",
+   "A17 20oz": "Motiv 17"
+  }
+ },
+ "simulierter-seiden-satin-schal-mit-druck-799040": {
+  "namen": {
+   "Color": "Muster"
+  },
+  "werte": {
+   "F53XSD22090032 orange": "Nr. 32, Orange",
+   "F53XSD22090031 green": "Nr. 31, Grün",
+   "F53XSD22090141 green": "Nr. 141, Grün",
+   "F53XSD22090142 orange": "Nr. 142, Orange",
+   "F53XSD22090143 brick red": "Nr. 143, Ziegelrot",
+   "F53XSD22090011 red": "Nr. 11, Rot",
+   "F53XSD22090012 yellow": "Nr. 12, Gelb",
+   "F53XSD22090013 blue": "Nr. 13, Blau",
+   "F53XSD22090023 sea blue": "Nr. 23, Meerblau",
+   "F53XSD22090021 orange yellow": "Nr. 21, Orange und Gelb",
+   "F53XSD22090022 blue white": "Nr. 22, Blau und Weiss",
+   "F53XSD22090042 apricot blue": "Nr. 42, Apricot und Blau",
+   "F53XSD22090043 red yellow": "Nr. 43, Rot und Gelb",
+   "F53XSD220900272 pink edge": "Nr. 272, Rand Rosa",
+   "F53XSD22090071 blue edge": "Nr. 71, Rand Blau",
+   "F53XSD22090081 red edge": "Nr. 81, Rand Rot",
+   "F53XSD22090082 blue edge": "Nr. 82, Rand Blau",
+   "F53XSD22090151 yellow": "Nr. 151, Gelb",
+   "F53XSD22090152 pink": "Nr. 152, Rosa",
+   "F53XSD22090161 red": "Nr. 161, Rot",
+   "F53XSD22090162 blue": "Nr. 162, Blau",
+   "F53XSD22090112white": "Nr. 112, Weiss",
+   "F53XSD22090171 orange": "Nr. 171, Orange",
+   "F53XSD22090181 blue yellow": "Nr. 181, Blau und Gelb",
+   "F53XSD22090131 military green": "Nr. 131, Olivgrün",
+   "F53XSD22090191 blue": "Nr. 191, Blau",
+   "F53XSD22090053white": "Nr. 53, Weiss",
+   "F53XSD22090052 blue": "Nr. 52, Blau",
+   "F53XSD22090201black": "Nr. 201, Schwarz",
+   "F53XSD22090202white": "Nr. 202, Weiss",
+   "F53XSD2209021white Blue yellow": "Nr. 21, Weiss, Blau und Gelb",
+   "F53XSD22090091 red edge": "Nr. 91, Rand Rot",
+   "F53XSD22090092khaki edge": "Nr. 92, Rand Khaki",
+   "F53XSD22090221 orange yellow": "Nr. 221, Orange und Gelb",
+   "F53XSD22090132 egg yolk": "Nr. 132, Dottergelb",
+   "F53XSD22090133 orange": "Nr. 133, Orange"
+  }
+ },
+ "elektrisches-gesichtsmassagegerat-mit-kopfband-498752": {
+  "namen": {
+   "style": "Ausführung"
+  },
+  "werte": {
+   "White Buzzer Model": "Weiss, mit Signalton",
+   "Pink BUZZER": "Rosa, mit Signalton",
+   "White English": "Weiss, mit englischer Ansage",
+   "Pink English": "Rosa, mit englischer Ansage"
+  }
+ },
+ "trinkflasche-mit-integriertem-handyfach-fur-sp-0a5415": {
+  "namen": {
+   "Color": "Farbe",
+   "Model": "Für Handy"
+  },
+  "werte": {
+   "White": "Weiss",
+   "Black": "Schwarz",
+   "Gray": "Grau",
+   "Grey": "Grau",
+   "Blue": "Blau",
+   "Green": "Grün",
+   "Red": "Rot",
+   "Yellow": "Gelb",
+   "Pink": "Rosa",
+   "Purple": "Violett",
+   "Orange": "Orange",
+   "Brown": "Braun",
+   "Khaki": "Khaki",
+   "Beige": "Beige",
+   "Navy Blue": "Marineblau",
+   "Navy": "Marineblau",
+   "Light Blue": "Hellblau",
+   "Gold": "Gold",
+   "Silver": "Silber",
+   "Dark Blue": "Dunkelblau",
+   "Dark Green": "Dunkelgrün",
+   "Dark green": "Dunkelgrün",
+   "Dark Purple": "Dunkelviolett",
+   "Coffee": "Kaffeebraun",
+   "Wine red": "Weinrot",
+   "Iphone 6p": "iPhone 6 Plus",
+   "Iphone 6 6s 7": "iPhone 6, 6s und 7"
+  }
+ },
+ "kunstliche-wimpern-mit-flacher-basis-472576": {
+  "namen": {
+   "Size": "Länge",
+   "style": "Dicke und Schwung"
+  },
+  "werte": {
+   "8mm": "8 mm",
+   "9mm": "9 mm",
+   "10mm": "10 mm",
+   "11mm": "11 mm",
+   "0.15mm C": "0,15 mm, Schwung C",
+   "0.15mm C\t": "0,15 mm, Schwung C",
+   "0.15mm D": "0,15 mm, Schwung D",
+   "0.15mm D\t": "0,15 mm, Schwung D",
+   "0.20mm C": "0,20 mm, Schwung C",
+   "0.20mm C\t": "0,20 mm, Schwung C",
+   "0.20mm D": "0,20 mm, Schwung D",
+   "0.20mm D\t": "0,20 mm, Schwung D"
+  }
+ },
+ "schlusselhulle-in-wildleder-optik-fur-porsche-612300": {
+  "namen": {
+   "Color": "Form und Farbe"
+  },
+  "werte": {
+   "A2156 Tundra Green": "Form A, Tundragrün",
+   "A2938 Dark Gray": "Form A, Dunkelgrau",
+   "A2940 Brown": "Form A, Braun",
+   "A2969 Orange": "Form A, Orange",
+   "A4175 Sky Blue": "Form A, Himmelblau",
+   "A4978 Titanium Gray": "Form A, Titangrau",
+   "A4996 Bright Red": "Form A, Leuchtend Rot",
+   "A6406 Nitroblue": "Form A, Kräftiges Blau",
+   "A6406 Nitrogen Blue": "Form A, Kräftiges Blau",
+   "A6601 Purple": "Form A, Violett",
+   "A9002 Carbon Black": "Form A, Schwarz",
+   "A9051 Cool Green": "Form A, Kühles Grün",
+   "A9073 Dark Green": "Form A, Dunkelgrün",
+   "B2156 Tundra Green": "Form B, Tundragrün",
+   "B2938 Dark Gray": "Form B, Dunkelgrau",
+   "B2940 Brown": "Form B, Braun",
+   "B2969 Orange": "Form B, Orange",
+   "B4175 Sky Blue": "Form B, Himmelblau",
+   "B4978 Titanium Gray": "Form B, Titangrau",
+   "B4996 Bright Red": "Form B, Leuchtend Rot",
+   "B6406 Nitroblue": "Form B, Kräftiges Blau",
+   "B6406 Nitrogen Blue": "Form B, Kräftiges Blau",
+   "B6601 Purple": "Form B, Violett",
+   "B9002 Carbon Black": "Form B, Schwarz",
+   "B9051 Cool Green": "Form B, Kühles Grün",
+   "B9073 Dark Green": "Form B, Dunkelgrün"
+  }
+ },
+ "wollschal-in-grautonen-100-210-cm-602800": {
+  "ohne": "^Solid Color Black",
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "Gray Wool": "Grau meliert",
+   "Khaki Wool": "Khaki meliert",
+   "Coffee": "Kaffeebraun",
+   "Gray Purple": "Grau und Violett",
+   "Green Brown": "Grün und Braun",
+   "Solid Black": "Schwarz",
+   "Solid Color Blue": "Blau",
+   "Light Gray": "Hellgrau gemustert",
+   "Border Gray": "Grau mit Bordüre",
+   "Border Beige": "Beige mit Bordüre",
+   "Green Plaid": "Grün kariert",
+   "White": "Weiss",
+   "Solid Color Bean Green": "Bohnengrün",
+   "Solid Color Turmeric": "Kurkumagelb",
+   "Solid Mustard Yellow": "Senfgelb",
+   "Solid Color Sapphire Blue": "Saphirblau",
+   "Solid Color Navy Blue": "Marineblau",
+   "Solid Color Light Gray": "Hellgrau",
+   "Solid Dark Red": "Dunkelrot"
+  }
+ },
+ "metall-kristall-spiegel-tablett-aus-acryl-607300": {
+  "ohne": "Square Crystal Tray Silver\\s+$",
+  "namen": {
+   "Item No": "Ausführung"
+  },
+  "werte": {
+   "Crystal Disc 25cm Silver": "Rund, 25 cm, Silber",
+   "Crystal Disc 25cm Gold": "Rund, 25 cm, Gold",
+   "Changhong Glass Tray S Gold": "Glastablett S, Gold",
+   "Changhong Glass Tray S Silver": "Glastablett S, Silber",
+   "Changhong Glass Tray M Silver": "Glastablett M, Silber",
+   "Square Crystal Tray Silver": "Eckig, Silber",
+   "Square Crystal Tray gold": "Eckig, Gold",
+   "Square Crystal Tray Gold 20cm": "Eckig, 20 cm, Gold"
+  }
+ },
+ "smart-pet-spielball-usb-ladefunktion-e3c949": {
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "A blue": "Blau, Form A",
+   "blue": "Blau",
+   "green": "Grün",
+   "yellow": "Gelb"
+  }
+ },
+ "sitzlucken-organizer-9e8e33": {
+  "nur": "-2-",
+  "namen": {
+   "Color": "Farbe",
+   "quantity": "Menge",
+   "Style": "Seite"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Balck": "Schwarz",
+   "Beige": "Beige",
+   "Beign": "Beige",
+   "Grey": "Grau",
+   "Brown": "Braun",
+   "1": "1 Stück",
+   "2": "2 Stück",
+   "Main driving copilot": "Fahrer und Beifahrer",
+   "Main driving": "Fahrerseite",
+   "Copilot": "Beifahrerseite"
+  }
+ },
+ "yg220-projektor-1080p-4fbc50": {
+  "nur": "-EU",
+  "namen": {
+   "Color": "Farbe",
+   "Plugs Type": "Ausführung"
+  },
+  "werte": {
+   "White": "Weiss",
+   "Yellow": "Gelb",
+   "YELLOW": "Gelb",
+   "EU": "ohne Akku",
+   "EU BATTERY": "mit Akku"
+  }
+ },
+ "joystick-aufsatz-fur-ps5-controller-624300": {
+  "ohne": "^TMR joystick$",
+  "namen": {
+   "Style": "Ausführung"
+  },
+  "werte": {
+   "Carbon Film Rocker": "Sensor mit Kohleschicht",
+   "TMR Joystick": "TMR-Magnetsensor"
+  }
+ },
+ "umhangetasche-fur-reisen-polyester-unter-20-l-023b74": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Dark gray": "Dunkelgrau",
+   "Deep Gray": "Dunkelgrau",
+   "Blue": "Blau",
+   "Light Grey": "Hellgrau",
+   "Light gray": "Hellgrau"
+  }
+ },
+ "hund-sweater-aus-baumwolle-fur-kleine-hunde-9001cf": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Blac": "Schwarz",
+   "Khaki": "Khaki",
+   "Black Adult": "Schwarz, für Menschen",
+   "Khaki Adult": "Khaki, für Menschen",
+   "One size": "Einheitsgrösse"
+  }
+ },
+ "monochrome-kaschmir-schal-mit-knoten-a66df8": {
+  "ohne": "^(Orange1style|purple)-",
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "Army Green": "Olivgrün",
+   "Baby powder": "Babyrosa",
+   "Beige": "Beige",
+   "Black": "Schwarz",
+   "Blood tooth": "Apricot",
+   "Camel": "Camel",
+   "Dark brown": "Dunkelbraun",
+   "Dark green": "Dunkelgrün",
+   "Deep hemp gray": "Dunkelgrau meliert",
+   "Denim Blue": "Jeansblau",
+   "Hemp gray": "Hellgrau meliert",
+   "Jujube": "Rotbraun",
+   "Khaki": "Khaki",
+   "Light beige": "Hellbeige",
+   "Light gray": "Hellgrau",
+   "Light purple": "Flieder",
+   "Milk white": "Milchweiss",
+   "Navy": "Marineblau",
+   "Nude": "Nude",
+   "Orange": "Orange",
+   "Pink": "Rosa",
+   "Purple": "Violett",
+   "Red": "Rot",
+   "Red skin": "Altrosa",
+   "Rose red": "Pink",
+   "Royal blue": "Königsblau",
+   "Turmeric": "Kurkumagelb",
+   "Watermelon red": "Melonenrot",
+   "Wine red": "Weinrot",
+   "Yellow": "Gelb"
+  }
+ },
+ "leichte-canvas-umhangetasche-fur-herren-377152": {
+  "namen": {
+   "style": "Motiv"
+  },
+  "werte": {
+   "1 Style": "Motiv 1",
+   "2 Style": "Motiv 2",
+   "3 Style": "Motiv 3",
+   "4 Style": "Motiv 4",
+   "5 Style": "Motiv 5",
+   "6 Style": "Motiv 6",
+   "7 Style": "Motiv 7",
+   "8 Style": "Motiv 8",
+   "9 Style": "Motiv 9",
+   "10 Style": "Motiv 10",
+   "11 Style": "Motiv 11",
+   "12 Style": "Motiv 12",
+   "13 Style": "Motiv 13",
+   "14 Style": "Motiv 14",
+   "15 Style": "Motiv 15",
+   "16 Style": "Motiv 16",
+   "17 Style": "Motiv 17",
+   "18 Style": "Motiv 18",
+   "19Style": "Motiv 19",
+   "20Style": "Motiv 20",
+   "21Style": "Motiv 21",
+   "22Style": "Motiv 22",
+   "23Style": "Motiv 23",
+   "24Style": "Motiv 24",
+   "25Style": "Motiv 25",
+   "26Style": "Motiv 26",
+   "27Style": "Motiv 27",
+   "28Style": "Motiv 28",
+   "29Style": "Motiv 29",
+   "30Style": "Motiv 30",
+   "31Style": "Motiv 31",
+   "32Style": "Motiv 32",
+   "33Style": "Motiv 33",
+   "34Style": "Motiv 34",
+   "35Style": "Motiv 35",
+   "36Style": "Motiv 36",
+   "37Style": "Motiv 37",
+   "38Style": "Motiv 38",
+   "39Style": "Motiv 39",
+   "40Style": "Motiv 40",
+   "41Style": "Motiv 41",
+   "42Style": "Motiv 42",
+   "43Style": "Motiv 43",
+   "44Style": "Motiv 44",
+   "45Style": "Motiv 45",
+   "46Style": "Motiv 46",
+   "47Style": "Motiv 47",
+   "48Style": "Motiv 48",
+   "49Style": "Motiv 49",
+   "50Style": "Motiv 50",
+   "51Style": "Motiv 51",
+   "52Style": "Motiv 52",
+   "53Style": "Motiv 53",
+   "54Style": "Motiv 54",
+   "55Style": "Motiv 55",
+   "56Style": "Motiv 56",
+   "57Style": "Motiv 57",
+   "58Style": "Motiv 58",
+   "59Style": "Motiv 59",
+   "60Style": "Motiv 60",
+   "61Style": "Motiv 61",
+   "62Style": "Motiv 62",
+   "63Style": "Motiv 63",
+   "64Style": "Motiv 64",
+   "65Style": "Motiv 65",
+   "66Style": "Motiv 66",
+   "67Style": "Motiv 67",
+   "68Style": "Motiv 68"
+  }
+ },
+ "kopftuch-aus-modal-baumwolle-mit-marmor-print-609900": {
+  "namen": {
+   "Color": "Muster"
+  },
+  "werte": {
+   "02style": "Muster 2",
+   "170x70cm": "170 × 70 cm",
+   "03style": "Muster 3",
+   "04style": "Muster 4",
+   "05style": "Muster 5",
+   "06style": "Muster 6",
+   "07style": "Muster 7",
+   "08style": "Muster 8",
+   "09style": "Muster 9",
+   "10style": "Muster 10",
+   "11style": "Muster 11",
+   "12style": "Muster 12",
+   "13style": "Muster 13",
+   "14style": "Muster 14",
+   "15style": "Muster 15",
+   "16style": "Muster 16",
+   "17style": "Muster 17",
+   "18style": "Muster 18",
+   "19style": "Muster 19",
+   "20style": "Muster 20",
+   "21style": "Muster 21",
+   "22style": "Muster 22",
+   "23style": "Muster 23",
+   "24style": "Muster 24",
+   "25style": "Muster 25",
+   "26style": "Muster 26",
+   "27style": "Muster 27",
+   "28style": "Muster 28",
+   "29style": "Muster 29",
+   "30style": "Muster 30",
+   "31style": "Muster 31",
+   "32style": "Muster 32",
+   "33style": "Muster 33",
+   "34style": "Muster 34",
+   "35style": "Muster 35",
+   "36style": "Muster 36",
+   "37stylestyle": "Muster 37",
+   "38style": "Muster 38",
+   "39style": "Muster 39",
+   "40style": "Muster 40",
+   "41style": "Muster 41",
+   "42style": "Muster 42",
+   "43style": "Muster 43",
+   "44style": "Muster 44",
+   "45style": "Muster 45",
+   "46style": "Muster 46",
+   "47style": "Muster 47",
+   "48style": "Muster 48",
+   "49style": "Muster 49",
+   "50style": "Muster 50",
+   "51style": "Muster 51",
+   "52style": "Muster 52",
+   "53style": "Muster 53",
+   "54style": "Muster 54",
+   "55style": "Muster 55",
+   "56style": "Muster 56",
+   "57style": "Muster 57",
+   "58style": "Muster 58",
+   "59style": "Muster 59",
+   "60style": "Muster 60",
+   "61style": "Muster 61",
+   "62style": "Muster 62",
+   "63style": "Muster 63",
+   "64style": "Muster 64"
+  }
+ },
+ "modisches-damenkleid-mit-digitaldruck-617300": {
+  "namen": {
+   "Specifications": "Muster",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "B16QQCD4CXDN9P": "Dunkelblau mit Zweigen",
+   "S": "S",
+   "M": "M",
+   "L": "L",
+   "XL": "XL",
+   "2XL": "2XL",
+   "3XL": "3XL",
+   "4XL": "4XL",
+   "5XL": "5XL",
+   "6XL": "6XL",
+   "B16QKG23Q1ZXAN ": "Grün mit Rosen",
+   "B16QKG23Q1ZXAN": "Grün mit Rosen",
+   "B16QQNB3HRFUDR": "Creme mit Blüten",
+   "B16QQNB3FA7Y7D  ": "Hellblau mit gelben Blüten",
+   "B16QQNB3FA7Y7D": "Hellblau mit gelben Blüten",
+   "B16QQNB3LYFG57 ": "Weiss mit rosa Blüten",
+   "B16QQNB3LYFG57": "Weiss mit rosa Blüten",
+   "B16QQNB3HRFTE8": "Flieder mit Zweigen",
+   "B16QQNB3HRFVVP": "Graublau mit Blüten",
+   "B16QQHJ3T3L7WY": "Grau mit rosa Blüten"
+  },
+  "ohne": "^(B16QKG23Q1ZXAN|B16QQNB3HRFTE81)-"
+ },
+ "armband-aus-edelstahl-verschiedene-farben-635100": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Buchstabe"
+  },
+  "werte": {
+   "Silver": "Silberfarben",
+   "A style": "A",
+   "B style": "B",
+   "C style": "C",
+   "D style": "D",
+   "E style": "E",
+   "F style": "F",
+   "G style": "G",
+   "H Style": "H",
+   "I Style": "I",
+   "J Style": "J",
+   "K Style": "K",
+   "L Style": "L",
+   "M Style": "M",
+   "N Style": "N",
+   "O Style": "O",
+   "P Style": "P",
+   "Q Style": "Q",
+   "R Style": "R",
+   "S Style": "S",
+   "T Style": "T",
+   "U Style": "U",
+   "V Style": "V",
+   "W Style": "W",
+   "XStyle": "X",
+   "Y Style": "Y",
+   "Z Style": "Z",
+   "Rose Gold": "Roségoldfarben",
+   "Gold": "Goldfarben"
+  }
+ },
+ "regenbogen-zirkonia-ring-aus-edelstahl-600000": {
+  "namen": {
+   "Color": "Farbe",
+   "Number of birthstones": "Anzahl Steine",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "Silver": "Silberfarben",
+   "2pcs": "2 Steine",
+   "No 5": "49 (US 5)",
+   "No 6": "52 (US 6)",
+   "No 7": "54 (US 7)",
+   "No 8": "57 (US 8)",
+   "No 9": "60 (US 9)",
+   "No 10": "62 (US 10)",
+   "3pcs": "3 Steine",
+   "4pcs": "4 Steine",
+   "5pcs": "5 Steine",
+   "6pcs": "6 Steine",
+   "Rose Gold": "Roségoldfarben",
+   "Gold": "Goldfarben"
+  }
+ },
+ "sonnenblumenring-618600": {
+  "namen": {
+   "Specifications": "Ausführung",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "Pure Steel Color 02405": "Breit, silberfarben",
+   "5": "49 (US 5)",
+   "6": "52 (US 6)",
+   "7": "54 (US 7)",
+   "8": "57 (US 8)",
+   "9": "60 (US 9)",
+   "10": "62 (US 10)",
+   "11": "65 (US 11)",
+   "12": "67 (US 12)",
+   "13": "70 (US 13)",
+   "Pure Gold 02406": "Breit, goldfarben",
+   "Steel Color 1": "Schmal, silberfarben",
+   "Gold 1 Style": "Schmal, goldfarben",
+   "Steel Color 3 Models": "Stern, silberfarben"
+  }
+ },
+ "titanstahl-ring-mit-emaille-und-grossem-edelst-621500": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "Golden White Dripping Oil": "Gold, weisse Emaille",
+   "No 6": "52 (US 6)",
+   "No 7": "54 (US 7)",
+   "No 8": "57 (US 8)",
+   "No 9": "60 (US 9)",
+   "No 10": "62 (US 10)",
+   "Golden Blue And Yellow Diamond": "Gold, blaue Emaille, gelber Stein",
+   "Golden Green Blue Diamond": "Gold, grüne Emaille, blauer Stein",
+   "Golden Green Red Diamond": "Gold, grüne Emaille, roter Stein",
+   "Golden Red Dripping Oil": "Gold, rote Emaille",
+   "Golden Red And Blue Diamond": "Gold, rote Emaille, blauer Stein",
+   "Golden Dark Red Dripping Oil": "Gold, dunkelrote Emaille",
+   "Steel Red Dripping Oil": "Silber, rote Emaille",
+   "Steel Blue Dripping Oil": "Silber, blaue Emaille",
+   "Steel Green Dripping Oil": "Silber, grüne Emaille",
+   "Steel Dark Red Dripping Oil": "Silber, dunkelrote Emaille",
+   "Steel Black Diamond": "Silber, schwarzer Stein"
+  }
+ },
+ "herz-ring-604200": {
+  "namen": {
+   "Color": "Farbe",
+   "Number of birthstones": "Anzahl Steine",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "Silver": "Silberfarben",
+   "2pcs": "2 Steine",
+   "No 5": "49 (US 5)",
+   "No 6": "52 (US 6)",
+   "No 7": "54 (US 7)",
+   "No 8": "57 (US 8)",
+   "No 9": "60 (US 9)",
+   "No 10": "62 (US 10)",
+   "3pcs": "3 Steine",
+   "4pcs": "4 Steine",
+   "5pcs": "5 Steine",
+   "Rose Gold": "Roségoldfarben",
+   "Gold": "Goldfarben"
+  }
+ },
+ "multikant-stahlkombi-ringset-633800": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Anzahl Steine",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "Gold": "Goldfarben",
+   "Five Birthstone Stones": "5 Steine",
+   "Size 5": "49 (US 5)",
+   "Size 6": "52 (US 6)",
+   "Size 7": "54 (US 7)",
+   "Size 8": "57 (US 8)",
+   "Size 9": "60 (US 9)",
+   "Size 10": "62 (US 10)",
+   "Size 11": "65 (US 11)",
+   "Silver": "Silberfarben",
+   "1 Birthstone Stones": "1 Stein",
+   "2 Birthstone Stones": "2 Steine",
+   "3 Birthstone Stones": "3 Steine",
+   "4 Birthstone Stones": "4 Steine",
+   "6 Birthstone Stones": "6 Steine",
+   "7 Birthstone Stones": "7 Steine"
+  }
+ },
+ "muttertags-ring-mit-rohstein-621600": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Anzahl Steine",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "Silver": "Silberfarben",
+   "1 birthstone": "1 Stein",
+   "5": "49 (US 5)",
+   "6": "52 (US 6)",
+   "7": "54 (US 7)",
+   "8": "57 (US 8)",
+   "9": "60 (US 9)",
+   "10": "62 (US 10)",
+   "11": "65 (US 11)",
+   "2 birthstone": "2 Steine",
+   "3 birthstone": "3 Steine",
+   "4 birthstone": "4 Steine",
+   "Gold": "Goldfarben",
+   "Rose Gold": "Roségoldfarben"
+  }
+ },
+ "armband-hohles-herz-mit-zirkonia-630600": {
+  "namen": {
+   "Month": "Monat Stein 1",
+   "style": "Monat Stein 2"
+  },
+  "werte": {
+   "January": "Januar",
+   "A July": "Juli",
+   "A August": "August",
+   "A September": "September",
+   "A October": "Oktober",
+   "A November": "November",
+   "A December": "Dezember",
+   "February": "Februar",
+   "March": "März",
+   "April": "April",
+   "May": "Mai",
+   "June": "Juni",
+   "July": "Juli",
+   "August": "August",
+   "September": "September",
+   "October": "Oktober",
+   "November": "November",
+   "December": "Dezember"
+  }
+ },
+ "herzarmband-mit-zirkonia-steinen-603000": {
+  "namen": {
+   "Month": "Monat Stein 1",
+   "style": "Monat Stein 2"
+  },
+  "werte": {
+   "January": "Januar",
+   "A January": "Januar",
+   "A February": "Februar",
+   "A March": "März",
+   "A April": "April",
+   "A May": "Mai",
+   "A June": "Juni",
+   "February": "Februar",
+   "March": "März",
+   "April": "April",
+   "May": "Mai",
+   "June": "Juni",
+   "July": "Juli",
+   "August": "August",
+   "September": "September",
+   "October": "Oktober",
+   "November": "November",
+   "December": "Dezember"
+  }
+ },
+ "eleganter-valentinstag-ring-im-quadrat-design-636800": {
+  "namen": {
+   "style": "Farbe",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "Rose Gold 3 Stones": "Roségoldfarben, 3 Steine",
+   "Size 5": "49 (US 5)",
+   "Size 6": "52 (US 6)",
+   "Size 7": "54 (US 7)",
+   "Size 8": "57 (US 8)",
+   "Size 9": "60 (US 9)",
+   "Size 10": "62 (US 10)",
+   "Size 11": "65 (US 11)",
+   "Rose Gold 6 Stones": "Roségoldfarben, 6 Steine",
+   "White Gold 3 Stones": "Silberfarben, 3 Steine",
+   "White Gold 6 Stones": "Silberfarben, 6 Steine",
+   "Yellow Gold 3 Stones": "Goldfarben, 3 Steine",
+   "Yellow Gold 6 Stones": "Goldfarben, 6 Steine"
+  }
+ },
+ "goldener-armband-605400": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Buchstabe"
+  },
+  "werte": {
+   "Gold": "Goldfarben",
+   "A": "A",
+   "B": "B",
+   "C": "C",
+   "D": "D",
+   "E": "E",
+   "F": "F",
+   "G": "G",
+   "H": "H",
+   "I": "I",
+   "J": "J",
+   "K": "K",
+   "L": "L",
+   "M": "M",
+   "N": "N",
+   "O": "O",
+   "P": "P",
+   "Q": "Q",
+   "R": "R",
+   "S": "S",
+   "T": "T",
+   "U": "U",
+   "V": "V",
+   "W": "W",
+   "X": "X",
+   "Y": "Y",
+   "Z": "Z",
+   "Silver": "Silberfarben"
+  }
+ },
+ "blumenmuster-kissenbezug-454016": {
+  "namen": {
+   "style": "Muster",
+   "Pillowcase size": "Grösse und Ausführung"
+  },
+  "werte": {
+   "1 Style": "Muster 1",
+   "45x45 Coreless": "45 × 45 cm, nur Bezug",
+   "45*45cm with core": "45 × 45 cm, mit Füllung",
+   "50x50 Coreless": "50 × 50 cm, nur Bezug",
+   "50x50 with core": "50 × 50 cm, mit Füllung",
+   "55x55 Coreless": "55 × 55 cm, nur Bezug",
+   "55x55 with core": "55 × 55 cm, mit Füllung",
+   "40x40 Coreless": "40 × 40 cm, nur Bezug",
+   "40x40 with core": "40 × 40 cm, mit Füllung",
+   "30x45 Coreless": "30 × 45 cm, nur Bezug",
+   "30x45 with core": "30 × 45 cm, mit Füllung",
+   "30x50 Coreless": "30 × 50 cm, nur Bezug",
+   "30x50 with core": "30 × 50 cm, mit Füllung",
+   "2 Style": "Muster 2",
+   "3 Style": "Muster 3",
+   "4 Style": "Muster 4",
+   "5 Style": "Muster 5",
+   "6 Style": "Muster 6",
+   "7 Style": "Muster 7",
+   "8 Style": "Muster 8"
+  }
+ },
+ "stretch-sofakappe-619500": {
+  "namen": {
+   "Color": "Muster",
+   "Size": "Ausführung"
+  },
+  "werte": {
+   "Feather Leaf Green": "Federn, Graugrün",
+   "1PCs Recliner Cover": "nur Bezug",
+   "2PCS Recliner Cover Pillowcase": "mit Kissenbezug",
+   "Leaves Without Flowers": "Blätter, Gelb und Schwarz",
+   "Plain Lotus": "Grau mit feinen Linien",
+   "Space time": "Geometrisch, Schwarz und Gold",
+   "Blue Rose": "Rosen auf Dunkelblau",
+   "Simple Style": "Dreiecke, Gelb und Grau",
+   "Simple Gray": "Grau mit Zweigen",
+   "Simple White": "Weiss mit Zweigen",
+   "Jianling": "Linien auf Anthrazit",
+   "Geometry": "Geometrisch, Orange und Grau",
+   "Royal": "Schwarz und Weiss gemustert",
+   "Black Marble": "Schwarz marmoriert",
+   "Black And White Wings": "Schwarz mit Federn",
+   "Ancient Rhyme": "Ornament, Petrol und Schwarz",
+   "Marble": "Weiss marmoriert",
+   "Zebra": "Zebramuster",
+   "Aijia": "Blätter, Hellgrün und Schwarz",
+   "Emerald Green": "Smaragdgrün",
+   "Black": "Schwarz",
+   "Gray": "Grau",
+   "Wine Red": "Weinrot",
+   "Brown": "Dunkelbraun",
+   "Bright Gray": "Hellgrau",
+   "Beige": "Beige",
+   "Dark Gray": "Dunkelgrau",
+   "Native Gold": "Ockergelb",
+   "Purple": "Violett",
+   "Ye Informed": "Blüten auf Hellgrün",
+   "Diamond Lattice": "Rautengitter, Grau und Weiss",
+   "Crack": "Grau mit weissen Linien",
+   "Style": "Grün mit goldenen Linien",
+   "Ye Yun": "Blätter, Türkis auf Weiss"
+  }
+ },
+ "digitales-olgemalde-blumen-zum-selbermalen-985216": {
+  "namen": {
+   "Color": "Motiv",
+   "Painting size": "Grösse"
+  },
+  "werte": {
+   "A": "Motiv A",
+   "40x50cm": "40 × 50 cm",
+   "50x65cm": "50 × 65 cm",
+   "60x75cm": "60 × 75 cm",
+   "B": "Motiv B",
+   "C": "Motiv C",
+   "D": "Motiv D",
+   "E": "Motiv E",
+   "F": "Motiv F",
+   "G": "Motiv G",
+   "H": "Motiv H",
+   "I": "Motiv I",
+   "J": "Motiv J",
+   "K": "Motiv K",
+   "L": "Motiv L",
+   "M": "Motiv M",
+   "N": "Motiv N",
+   "O": "Motiv O",
+   "P": "Motiv P",
+   "Q": "Motiv Q",
+   "R": "Motiv R",
+   "S": "Motiv S",
+   "T": "Motiv T",
+   "U": "Motiv U",
+   "V": "Motiv V",
+   "W": "Motiv W",
+   "X": "Motiv X"
+  }
+ },
+ "samt-kissenbezug-im-skandinavischen-stil-673984": {
+  "namen": {
+   "style": "Farbe",
+   "Pillowcase size": "Grösse"
+  },
+  "werte": {
+   "A": "Hellblau",
+   "30x50cm": "30 × 50 cm",
+   "45x45cm": "45 × 45 cm",
+   "60x60cm": "60 × 60 cm",
+   "B": "Türkis",
+   "C": "Graublau",
+   "D": "Petrol",
+   "E": "Dunkelblau",
+   "F": "Grün",
+   "G": "Dunkelgrün",
+   "H": "Gelb",
+   "I": "Naturweiss",
+   "J": "Mintgrau",
+   "K": "Dunkelgrau",
+   "L": "Hellrosa",
+   "Brick red": "Ziegelrot",
+   "Turmeric": "Ockergelb",
+   "Pink": "Lachsrosa",
+   "Deep purple": "Dunkelviolett"
+  },
+  "ohne": "^Brick red-30"
+ },
+ "weihnachtsbaum-wandbehang-fur-kinder-012672": {
+  "namen": {
+   "style": "Motiv",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "1": "Motiv 1",
+   "95x73cm": "95 × 73 cm",
+   "150x130cm": "150 × 130 cm",
+   "200x150cm": "200 × 150 cm",
+   "2": "Motiv 2",
+   "3": "Motiv 3",
+   "4": "Motiv 4",
+   "5": "Motiv 5",
+   "6": "Motiv 6",
+   "7": "Motiv 7",
+   "8": "Motiv 8",
+   "9": "Motiv 9",
+   "10": "Motiv 10",
+   "11": "Motiv 11",
+   "12": "Motiv 12",
+   "13": "Motiv 13",
+   "14": "Motiv 14",
+   "15": "Motiv 15",
+   "16": "Motiv 16",
+   "17": "Motiv 17",
+   "18": "Motiv 18",
+   "19": "Motiv 19",
+   "20": "Motiv 20",
+   "21": "Motiv 21",
+   "22": "Motiv 22"
+  }
+ },
+ "japanisches-dekokissen-fur-sofa-und-bett-197632": {
+  "namen": {
+   "Color": "Motiv"
+  },
+  "werte": {
+   "Bagel Night Watch": "Kraniche und Masken",
+   "Blooming": "Blüten auf Schwarz",
+   "Clouds dance": "Kraniche auf Hellblau",
+   "Floating Beauty": "Frau im Kimono",
+   "Flower clusters": "Bunte Chrysanthemen",
+   "Jin Lang Fei Xiao": "Goldene Wellen auf Schwarz",
+   "Kanagawa Surfing": "Grosse Welle",
+   "Kobayashi Ischa": "Schriftzeichen auf Graublau",
+   "Leap over the stars": "Kranichborte auf Dunkelblau",
+   "Mingyue Dongsheng": "Wellen vor gelbem Mond",
+   "Moon Dance Wave": "Wellen vor blauem Mond",
+   "Moon tide": "Welle mit Mond auf Graugrün",
+   "More than every year": "Fische auf Dunkelblau",
+   "Rising luck": "Berg Fuji auf Dunkelblau",
+   "Ruihe Xiaguang": "Kranich im Kreis",
+   "Seto Inland Sea": "Welle mit roter Sonne",
+   "Soar": "Kraniche auf Schwarz",
+   "Ukiyo Waves": "Wellenlinien auf Anthrazit",
+   "White night dew": "Reiher auf Dunkelblau",
+   "Wind and water": "Wellenmotiv auf Grau",
+   "Xianyun Yehe": "Kraniche auf Petrol"
+  },
+  "nur": "45x45cm without core$"
+ },
+ "polster-fur-stuhle-845632": {
+  "namen": {
+   "Color": "Buchstabe",
+   "style": "Form",
+   "Size": "Stoff"
+  },
+  "werte": {
+   "A": "Buchstabe A",
+   "Square": "eckig",
+   "40X40 cashmere": "weicher Flauschstoff",
+   "40X40 cotton linen": "Baumwoll-Leinen-Mix",
+   "Round": "rund",
+   "B": "Buchstabe B",
+   "C": "Buchstabe C",
+   "D": "Buchstabe D",
+   "E": "Buchstabe E",
+   "F": "Buchstabe F",
+   "G": "Buchstabe G",
+   "H": "Buchstabe H",
+   "I": "Buchstabe I",
+   "J": "Buchstabe J",
+   "K": "Buchstabe K",
+   "L": "Buchstabe L",
+   "M": "Buchstabe M",
+   "N": "Buchstabe N",
+   "O": "Buchstabe O",
+   "P": "Buchstabe P",
+   "Q": "Buchstabe Q",
+   "R": "Buchstabe R",
+   "S": "Buchstabe S",
+   "T": "Buchstabe T",
+   "U": "Buchstabe U",
+   "V": "Buchstabe V",
+   "W": "Buchstabe W",
+   "X": "Buchstabe X",
+   "Y": "Buchstabe Y",
+   "Z": "Buchstabe Z"
+  }
+ },
+ "dekokissen-mit-modernen-geometrischen-mustern-078592": {
+  "namen": {
+   "Color": "Muster",
+   "Size": "Grösse und Ausführung"
+  },
+  "werte": {
+   "Quicksand ripple": "Marmoriert, Hellgrau",
+   "45x45cmPillow": "45 × 45 cm, mit Füllung",
+   "45x45cmPillowcase": "45 × 45 cm, nur Bezug",
+   "50x50cmPillow": "50 × 50 cm, mit Füllung",
+   "50x50cmPillowcase": "50 × 50 cm, nur Bezug",
+   "55x55cmPillow": "55 × 55 cm, mit Füllung",
+   "55x55cmPillowcase": "55 × 55 cm, nur Bezug",
+   "Geometric leather pattern": "Geometrisch, Beigegrau",
+   "Geometric concave convex patte": "Geometrisch, Grau",
+   "Diamond grid grey": "Rautengitter, Grau",
+   "Fan pattern grey": "Fächermuster, Grau",
+   "Black knight": "Schwarz mit Wellenlinien",
+   "Modern grey gold": "Zickzack, Grau und Gold",
+   "Quicksand splicing": "Marmoriert mit Goldstreifen",
+   "Leather pattern splicing": "Geometrisch mit Goldstreifen",
+   "Black knight splicing": "Schwarz mit Wellen und Goldstreifen",
+   "Gold leather strip": "Schwarz mit goldenem Kreuz"
+  }
+ },
+ "diamantstickerei-497664": {
+  "namen": {
+   "style": "Motiv",
+   "Painting style": "Steinform",
+   "Painting size": "Grösse"
+  },
+  "werte": {
+   "A": "Motiv A",
+   "Round": "runde Steine",
+   "30x40cm": "30 × 40 cm",
+   "40x50cm": "40 × 50 cm",
+   "Square": "eckige Steine",
+   "B": "Motiv B",
+   "C": "Motiv C",
+   "D": "Motiv D",
+   "E": "Motiv E",
+   "F": "Motiv F",
+   "G": "Motiv G",
+   "H": "Motiv H",
+   "I": "Motiv I",
+   "J": "Motiv J",
+   "K": "Motiv K",
+   "L": "Motiv L",
+   "M": "Motiv M",
+   "N": "Motiv N",
+   "O": "Motiv O",
+   "P": "Motiv P",
+   "Q": "Motiv Q"
+  }
+ },
+ "wandbehang-mit-druckmotiv-35fa82": {
+  "namen": {
+   "Color": "Motiv",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "5 style": "Motiv 5",
+   "150×130cm": "150 × 130 cm",
+   "18 style": "Motiv 18",
+   "200X150cm": "200 × 150 cm",
+   "13 style": "Motiv 13",
+   "150×230cm": "150 × 230 cm",
+   "9 style": "Motiv 9",
+   "150×100cm": "150 × 100 cm",
+   "21 style": "Motiv 21",
+   "10 style": "Motiv 10",
+   "8 style": "Motiv 8",
+   "6 style": "Motiv 6",
+   "12 style": "Motiv 12",
+   "16 style": "Motiv 16",
+   "1 style": "Motiv 1",
+   "2 style": "Motiv 2",
+   "4 style": "Motiv 4",
+   "3 style": "Motiv 3",
+   "7 style": "Motiv 7",
+   "17 style": "Motiv 17",
+   "11 style": "Motiv 11",
+   "19 style": "Motiv 19",
+   "14 style": "Motiv 14",
+   "20 style": "Motiv 20",
+   "15 style": "Motiv 15"
+  }
+ },
+ "schutzhulle-fur-nintendo-switch-03e496": {
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "Grey": "Grau",
+   "Style1": "Motiv 1",
+   "Style2": "Motiv 2",
+   "Style3": "Motiv 3",
+   "Style4": "Motiv 4",
+   "Style5": "Motiv 5",
+   "Style6": "Motiv 6",
+   "Style7": "Motiv 7",
+   "Style8": "Motiv 8",
+   "Style9": "Motiv 9",
+   "Style10": "Motiv 10",
+   "Style11": "Motiv 11",
+   "Style12": "Motiv 12",
+   "Style13": "Motiv 13",
+   "Style14": "Motiv 14",
+   "Style15": "Motiv 15",
+   "Style16": "Motiv 16",
+   "Style17": "Motiv 17",
+   "Style18": "Motiv 18",
+   "Style19": "Motiv 19",
+   "Style20": "Motiv 20",
+   "Style21": "Motiv 21",
+   "Style22": "Motiv 22",
+   "Style23": "Motiv 23",
+   "Style24": "Motiv 24",
+   "Style25": "Motiv 25",
+   "Style26": "Motiv 26",
+   "Style27": "Motiv 27",
+   "Style28": "Motiv 28",
+   "Style29": "Motiv 29",
+   "Style30": "Motiv 30",
+   "Blue soft": "Blau, weich",
+   "Black soft": "Schwarz, weich",
+   "Blue Pink": "Blau und Rosa",
+   "Pink": "Rosa",
+   "Black": "Schwarz",
+   "Purple Green": "Violett und Grün",
+   "Pink Green": "Rosa und Grün",
+   "Purple Pink": "Violett und Rosa",
+   "Pink soft": "Rosa, weich",
+   "Blue": "Blau",
+   "Grey soft": "Grau, weich"
+  }
+ },
+ "hund-jacke-581056": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "DZ270 black": "Weste mit Taschen, Schwarz",
+   "S": "S",
+   "M": "M",
+   "L": "L",
+   "XL": "XL",
+   "2XL": "2XL",
+   "DZ271 red": "Weste mit Taschen, Rot",
+   "DZ272 Army Green": "Weste mit Taschen, Olivgrün",
+   "DZ273 Blue": "Jacke mit Kapuze, Blau",
+   "DZ274 red": "Jacke mit Kapuze, Rot",
+   "DZ275 Army Green": "Jacke mit Kapuze, Olivgrün",
+   "DZ276 black": "Weste mit Geschirr, Schwarz",
+   "DZ277 red": "Weste mit Geschirr, Rot",
+   "DZ278 Army Green": "Weste mit Geschirr, Olivgrün"
+  }
+ },
+ "aluminium-dekoration-rund-20-20-cm-629200": {
+  "namen": {
+   "Style": "Motiv",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Style 001": "Motiv 1",
+   "With Accessories 20x20x08cm": "20 × 20 cm, mit Zubehör",
+   "No Accessories 20x20x08mm": "20 × 20 cm, ohne Zubehör",
+   "With Accessories 30x30x08cm": "30 × 30 cm, mit Zubehör",
+   "No Accessories 30x30x08cm": "30 × 30 cm, ohne Zubehör",
+   "Style 002": "Motiv 2",
+   "Style 003": "Motiv 3",
+   "Style 004": "Motiv 4",
+   "Style 005": "Motiv 5",
+   "Style 006": "Motiv 6",
+   "Style 007": "Motiv 7",
+   "Style 008": "Motiv 8",
+   "Style 009": "Motiv 9",
+   "Style 010": "Motiv 10",
+   "Style 011": "Motiv 11",
+   "Style 012": "Motiv 12",
+   "Style 013": "Motiv 13",
+   "Style 014": "Motiv 14"
+  }
+ },
+ "kreuzhalterung-fur-optische-achsen-doppelloch-82cdc7": {
+  "namen": {
+   "Color": "Bauart",
+   "Size": "Bohrungen"
+  },
+  "werte": {
+   "Reducing": "zwei verschiedene Bohrungen",
+   "16x20mm": "16 × 20 mm",
+   "10x12mm": "10 × 12 mm",
+   "Same path": "zwei gleiche Bohrungen",
+   "25x25mm": "25 × 25 mm",
+   "10x14mm": "10 × 14 mm",
+   "40x40mm": "40 × 40 mm",
+   "16x16mm": "16 × 16 mm",
+   "12x15mm": "12 × 15 mm",
+   "12x25mm": "12 × 25 mm",
+   "35x35mm": "35 × 35 mm",
+   "18x20mm": "18 × 20 mm",
+   "10x15mm": "10 × 15 mm",
+   "30x30mm": "30 × 30 mm",
+   "25x35mm": "25 × 35 mm",
+   "15x25mm": "15 × 25 mm",
+   "20x25mm": "20 × 25 mm",
+   "8x10mm": "8 × 10 mm",
+   "16x18mm": "16 × 18 mm",
+   "25x30mm": "25 × 30 mm",
+   "32x32mm": "32 × 32 mm",
+   "10x20mm": "10 × 20 mm",
+   "12x16mm": "12 × 16 mm",
+   "8x8mm": "8 × 8 mm",
+   "12x14mm": "12 × 14 mm",
+   "8x12mm": "8 × 12 mm",
+   "20x30mm": "20 × 30 mm",
+   "25x40mm": "25 × 40 mm",
+   "30x40mm": "30 × 40 mm",
+   "12x12mm": "12 × 12 mm",
+   "20x20mm": "20 × 20 mm",
+   "12x20mm": "12 × 20 mm",
+   "16x25mm": "16 × 25 mm",
+   "18x25mm": "18 × 25 mm",
+   "20x40mm": "20 × 40 mm",
+   "10x16mm": "10 × 16 mm",
+   "20x35mm": "20 × 35 mm",
+   "8x15mm": "8 × 15 mm",
+   "13x13mm": "13 × 13 mm",
+   "15x15mm": "15 × 15 mm",
+   "8x16mm": "8 × 16 mm",
+   "8x20mm": "8 × 20 mm",
+   "15x20mm": "15 × 20 mm",
+   "10x10mm": "10 × 10 mm",
+   "30x35mm": "30 × 35 mm"
+  }
+ },
+ "weltkarte-diamond-painting-set-927936": {
+  "namen": {
+   "style": "Motiv",
+   "Painting style": "Steinform",
+   "Painting size": "Grösse"
+  },
+  "werte": {
+   "A": "Motiv A",
+   "Round": "runde Steine",
+   "40x55cm": "40 × 55 cm",
+   "50x70cm": "50 × 70 cm",
+   "Square": "eckige Steine",
+   "B": "Motiv B",
+   "C": "Motiv C",
+   "D": "Motiv D",
+   "E": "Motiv E",
+   "F": "Motiv F",
+   "G": "Motiv G",
+   "H": "Motiv H",
+   "I": "Motiv I",
+   "J": "Motiv J",
+   "K": "Motiv K",
+   "L": "Motiv L",
+   "M": "Motiv M",
+   "N": "Motiv N",
+   "O": "Motiv O",
+   "P": "Motiv P",
+   "Q": "Motiv Q",
+   "R": "Motiv R",
+   "S": "Motiv S",
+   "T": "Motiv T",
+   "U": "Motiv U",
+   "V": "Motiv V",
+   "W": "Motiv W",
+   "X": "Motiv X"
+  }
+ },
+ "orientalischer-robenstoff-aus-dubai-616000": {
+  "namen": {
+   "style": "Farbe",
+   "Dimensions": "Länge"
+  },
+  "werte": {
+   "1colour": "Farbe 1",
+   "1M": "1 m",
+   "2M": "2 m",
+   "3M": "3 m",
+   "4M": "4 m",
+   "2colour": "Farbe 2",
+   "3colour": "Farbe 3",
+   "4colour": "Farbe 4",
+   "5colour": "Farbe 5",
+   "6colour": "Farbe 6",
+   "7colour": "Farbe 7",
+   "8colour": "Farbe 8",
+   "9colour": "Farbe 9",
+   "10colour": "Farbe 10",
+   "11colour": "Farbe 11",
+   "12colour": "Farbe 12",
+   "13colour": "Farbe 13",
+   "14colour": "Farbe 14",
+   "15colour": "Farbe 15",
+   "16colour": "Farbe 16",
+   "17colour": "Farbe 17",
+   "18colour": "Farbe 18",
+   "19colour": "Farbe 19",
+   "20colour": "Farbe 20"
+  },
+  "hinweis": "Die Farbnummern stehen auf der Farbkarte in den Fotos."
+ },
+ "8-teiliges-dino-geschirrset-fur-kinder-789248": {
+  "namen": {
+   "Color": "Farbe",
+   "format": "Umfang"
+  },
+  "werte": {
+   "Y2": "Flieder",
+   "A": "Holz- und Silikonbesteck, Snackdeckel",
+   "B": "Holz- und Silikonbesteck",
+   "C": "Holzbesteck, Snackdeckel",
+   "D": "Holzbesteck",
+   "E": "Silikonbesteck, Snackdeckel",
+   "F": "Silikonbesteck",
+   "Y3": "Hellgrün",
+   "Y4": "Apricot",
+   "Y5": "Hellblau",
+   "Y10": "Dunkelblau",
+   "Y11": "Gelb",
+   "Y12": "Koralle",
+   "Y15": "Sandbraun",
+   "Y18": "Graublau",
+   "Y19": "Altrosa",
+   "Y20": "Taupe",
+   "Y21": "Rauchblau",
+   "Y23": "Weiss",
+   "Y25": "Orange",
+   "Y26": "Rosa"
+  }
+ },
+ "silikonarmband-fur-apple-watch-6-locher-862464": {
+  "namen": {
+   "style": "Farbe",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "A": "Schwarz und Rosa",
+   "38to40ms": "38 bis 40 mm, S",
+   "42to44ms": "42 bis 44 mm, S",
+   "42to44mL": "42 bis 44 mm, L",
+   "38to40mL": "38 bis 40 mm, L",
+   "B": "Schwarz und Grau",
+   "C": "Schwarz und Violett",
+   "D": "Dunkelgrün und Türkis",
+   "E": "Dunkelblau und Rosa",
+   "F": "Dunkelblau und Türkis",
+   "G": "Schwarz und Orange",
+   "I": "Schwarz und Rot",
+   "J": "Violett und Schwarz",
+   "K": "Schwarz und Blau",
+   "L": "Schwarz und Neongelb",
+   "M": "Dunkelblau und Weiss",
+   "N": "Schwarz und Mint",
+   "Q": "Bordeaux und Schwarz",
+   "R": "Weiss und Schwarz",
+   "S": "Bordeaux und Hellrosa",
+   "T": "Gelb und Weiss",
+   "U": "Weiss und Rosa"
+  },
+  "nur": "^[ABCDEFGIJKLMNQRSTU]-"
+ },
+ "cotton-bettwasche-set-610800": {
+  "namen": {
+   "Pattern": "Farbe",
+   "Size Specification": "Bettgrösse"
+  },
+  "werte": {
+   "White": "Weiss",
+   "1.2m Fitted Sheet": "120 cm, Spannbettlaken",
+   "1.2m Flat Sheet": "120 cm, Leintuch",
+   "1.5m Fitted Sheet": "150 cm, Spannbettlaken",
+   "1.5m Flat Sheet": "150 cm, Leintuch",
+   "1.8m Fitted Sheet": "180 cm, Spannbettlaken",
+   "1.8m Flat Sheet": "180 cm, Leintuch",
+   "1.8m Plus Fitted Sheet": "180 cm XL, Spannbettlaken",
+   "1.8m Plus Flat Sheet": "180 cm XL, Leintuch",
+   "Light Blue": "Hellblau",
+   "Pink Jade Color": "Rosa",
+   "Khaki": "Khaki",
+   "Denim Blue": "Jeansblau",
+   "Light Gray": "Hellgrau",
+   "Dark Gray": "Dunkelgrau",
+   "Water Green": "Wassergrün",
+   "Rubber Red": "Altrot",
+   "Light Purple": "Flieder",
+   "Bright Yellow": "Hellgelb"
+  }
+ },
+ "haartrockner-mit-mehreren-funktionen-713344": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Verpackung"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Color box": "Kartonbox",
+   "Gift box": "Geschenkbox",
+   "Green": "Grün",
+   "Grey": "Grau",
+   "Purple": "Violett",
+   "Red": "Rot",
+   "Silver": "Silberfarben",
+   "White": "Weiss",
+   "Gift box 3 air nozzle": "Geschenkbox, 3 Düsen"
+  },
+  "nur": "-EU-"
+ },
+ "leinen-baumwollstoff-fur-vorhange-und-kissen-836800": {
+  "namen": {
+   "Color": "Farbe",
+   "Dimensions": "Länge"
+  },
+  "werte": {
+   "Color1": "Farbe 1",
+   "3m": "3 m",
+   "4m": "4 m",
+   "Color2": "Farbe 2",
+   "Color3": "Farbe 3",
+   "Color4": "Farbe 4",
+   "Color5": "Farbe 5",
+   "Color6": "Farbe 6",
+   "Color7": "Farbe 7",
+   "Color8": "Farbe 8",
+   "Color9": "Farbe 9",
+   "Color10": "Farbe 10",
+   "Color11": "Farbe 11",
+   "Color12": "Farbe 12",
+   "Color13": "Farbe 13",
+   "Color14": "Farbe 14",
+   "Color15": "Farbe 15",
+   "Color16": "Farbe 16",
+   "Color17": "Farbe 17",
+   "Color18": "Farbe 18",
+   "Color19": "Farbe 19",
+   "Color20": "Farbe 20",
+   "Color21": "Farbe 21",
+   "Color22": "Farbe 22",
+   "Color23": "Farbe 23",
+   "Color24": "Farbe 24",
+   "Color25": "Farbe 25",
+   "Color26": "Farbe 26",
+   "Color27": "Farbe 27",
+   "Color28": "Farbe 28",
+   "Color29": "Farbe 29",
+   "Color30": "Farbe 30",
+   "Color31": "Farbe 31",
+   "Color32": "Farbe 32",
+   "Color33": "Farbe 33",
+   "Color34": "Farbe 34",
+   "Color35": "Farbe 35",
+   "Color36": "Farbe 36",
+   "Color37": "Farbe 37",
+   "Color38": "Farbe 38",
+   "Color39": "Farbe 39",
+   "Color40": "Farbe 40"
+  },
+  "hinweis": "Die Farbnummern stehen auf den Farbkarten in den Fotos."
+ },
+ "abstraktes-wandbild-aus-aluminiumlegierung-614400": {
+  "namen": {
+   "Specifications": "Motiv",
+   "Size": "Grösse und Rahmen"
+  },
+  "werte": {
+   "A": "Motiv A",
+   "50x 70 PS Wooden Frame Canvas": "50 × 70 cm, Rahmen in Holzoptik, Leinwand",
+   "50x 70 Gold Frame Canvas": "50 × 70 cm, Goldrahmen, Leinwand",
+   "50x 70 Gold Frame Porcelain": "50 × 70 cm, Goldrahmen, Glanzdruck",
+   "60x 80 PS Wooden Frame Canvas": "60 × 80 cm, Rahmen in Holzoptik, Leinwand",
+   "60x 80 Gold Frame Canvas": "60 × 80 cm, Goldrahmen, Leinwand",
+   "60x 80 Gold Frame Porcelain": "60 × 80 cm, Goldrahmen, Glanzdruck",
+   "B": "Motiv B",
+   "C": "Motiv C",
+   "D": "Motiv D",
+   "E": "Motiv E",
+   "F": "Motiv F",
+   "G": "Motiv G",
+   "H": "Motiv H",
+   "I": "Motiv I",
+   "J": "Motiv J",
+   "K": "Motiv K",
+   "L": "Motiv L",
+   "M": "Motiv M",
+   "N": "Motiv N",
+   "O": "Motiv O",
+   "P": "Motiv P"
+  }
+ },
+ "wandbild-golf-stadion-gerahmt-40-60-cm-639300": {
+  "namen": {
+   "Specifications": "Motiv",
+   "Size": "Grösse und Rahmen"
+  },
+  "werte": {
+   "A": "Motiv A",
+   "30x40 Black Frame": "30 × 40 cm, schwarzer Rahmen",
+   "30x40 Gold Frame": "30 × 40 cm, Goldrahmen",
+   "40x60 Black Frame": "40 × 60 cm, schwarzer Rahmen",
+   "40x60 White Frame": "40 × 60 cm, weisser Rahmen",
+   "40x60 Gold Frame": "40 × 60 cm, Goldrahmen",
+   "40x60 Wood Color Frame": "40 × 60 cm, Rahmen in Holzfarbe",
+   "50x70 Black Frame": "50 × 70 cm, schwarzer Rahmen",
+   "50x70 White Frame": "50 × 70 cm, weisser Rahmen",
+   "50x70 Gold Frame": "50 × 70 cm, Goldrahmen",
+   "50x70 Wood Color Frame": "50 × 70 cm, Rahmen in Holzfarbe",
+   "60x90 Black Frame": "60 × 90 cm, schwarzer Rahmen",
+   "60x90 White Frame": "60 × 90 cm, weisser Rahmen",
+   "60x90 Gold Frame": "60 × 90 cm, Goldrahmen",
+   "60x90 Wood Color Frame": "60 × 90 cm, Rahmen in Holzfarbe",
+   "B": "Motiv B",
+   "C": "Motiv C",
+   "D": "Motiv D"
+  }
+ },
+ "pilz-pflanzen-wandbehang-569472": {
+  "namen": {
+   "Color": "Motiv",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "A": "Motiv A",
+   "95X75CMStar light": "95 × 75 cm, mit Lichterkette",
+   "150X100CMStar light": "150 × 100 cm, mit Lichterkette",
+   "150X130CMStar light": "150 × 130 cm, mit Lichterkette",
+   "200X150CMStar light": "200 × 150 cm, mit Lichterkette",
+   "95X75CMInstallation package": "95 × 75 cm, mit Befestigung",
+   "150X100CMInstallation package": "150 × 100 cm, mit Befestigung",
+   "150X130CMInstallation package": "150 × 130 cm, mit Befestigung",
+   "200X150CMInstallation package": "200 × 150 cm, mit Befestigung",
+   "B": "Motiv B",
+   "C": "Motiv C",
+   "D": "Motiv D",
+   "E": "Motiv E",
+   "F": "Motiv F",
+   "G": "Motiv G",
+   "H": "Motiv H",
+   "I": "Motiv I",
+   "J": "Motiv J",
+   "K": "Motiv K",
+   "L": "Motiv L"
+  }
+ },
+ "wandverkleidung-aus-stoff-780160": {
+  "namen": {
+   "Color": "Motiv"
+  },
+  "werte": {
+   "TAP001": "Motiv 1",
+   "TAP002": "Motiv 2",
+   "TAP003": "Motiv 3",
+   "TAP004": "Motiv 4",
+   "TAP005": "Motiv 5",
+   "TAP006": "Motiv 6",
+   "TAP007": "Motiv 7",
+   "TAP008": "Motiv 8",
+   "TAP009": "Motiv 9",
+   "TAP010": "Motiv 10",
+   "TAP011": "Motiv 11",
+   "TAP012": "Motiv 12",
+   "TAP013": "Motiv 13",
+   "TAP014": "Motiv 14",
+   "TAP015": "Motiv 15",
+   "TAP016": "Motiv 16",
+   "TAP017": "Motiv 17",
+   "TAP018": "Motiv 18",
+   "TAP019": "Motiv 19",
+   "TAP020": "Motiv 20",
+   "TAP021": "Motiv 21",
+   "TAP022": "Motiv 22",
+   "TAP023": "Motiv 23",
+   "TAP024": "Motiv 24",
+   "TAP025": "Motiv 25",
+   "TAP026": "Motiv 26",
+   "TAP027": "Motiv 27",
+   "TAP028": "Motiv 28",
+   "TAP029": "Motiv 29",
+   "TAP030": "Motiv 30",
+   "TAP031": "Motiv 31",
+   "TAP032": "Motiv 32",
+   "TAP033": "Motiv 33",
+   "TAP034": "Motiv 34",
+   "TAP035": "Motiv 35",
+   "TAP036": "Motiv 36",
+   "TAP037": "Motiv 37",
+   "TAP038": "Motiv 38",
+   "TAP039": "Motiv 39",
+   "TAP040": "Motiv 40",
+   "TAP041": "Motiv 41",
+   "TAP042": "Motiv 42",
+   "TAP043": "Motiv 43",
+   "TAP044": "Motiv 44",
+   "TAP045": "Motiv 45",
+   "TAP046": "Motiv 46",
+   "TAP047": "Motiv 47",
+   "TAP048": "Motiv 48",
+   "TAP049": "Motiv 49",
+   "TAP050": "Motiv 50",
+   "TAP051": "Motiv 51",
+   "TAP052": "Motiv 52",
+   "TAP053": "Motiv 53",
+   "TAP054": "Motiv 54",
+   "TAP055": "Motiv 55",
+   "TAP056": "Motiv 56",
+   "TAP057": "Motiv 57",
+   "TAP058": "Motiv 58",
+   "TAP059": "Motiv 59",
+   "TAP060": "Motiv 60",
+   "TAP061": "Motiv 61",
+   "TAP062": "Motiv 62",
+   "TAP063": "Motiv 63",
+   "TAP064": "Motiv 64",
+   "TAP065": "Motiv 65",
+   "TAP066": "Motiv 66",
+   "TAP067": "Motiv 67",
+   "TAP068": "Motiv 68",
+   "TAP069": "Motiv 69",
+   "TAP070": "Motiv 70",
+   "TAP071": "Motiv 71",
+   "TAP072": "Motiv 72",
+   "TAP073": "Motiv 73",
+   "TAP074": "Motiv 74",
+   "TAP075": "Motiv 75",
+   "TAP076": "Motiv 76",
+   "TAP077": "Motiv 77",
+   "TAP078": "Motiv 78",
+   "TAP079": "Motiv 79",
+   "TAP080": "Motiv 80",
+   "TAP081": "Motiv 81",
+   "TAP082": "Motiv 82",
+   "TAP083": "Motiv 83",
+   "TAP084": "Motiv 84",
+   "TAP085": "Motiv 85",
+   "TAP086": "Motiv 86",
+   "TAP087": "Motiv 87",
+   "TAP088": "Motiv 88",
+   "TAP089": "Motiv 89",
+   "TAP090": "Motiv 90",
+   "TAP091": "Motiv 91",
+   "TAP092": "Motiv 92",
+   "TAP093": "Motiv 93",
+   "TAP094": "Motiv 94",
+   "TAP095": "Motiv 95",
+   "TAP096": "Motiv 96",
+   "TAP097": "Motiv 97",
+   "TAP098": "Motiv 98",
+   "TAP099": "Motiv 99"
+  }
+ },
+ "vertikaljalousie-vertikaler-traum-weiss-353664": {
+  "namen": {
+   "Size": "Grösse und Aufhängung"
+  },
+  "werte": {
+   "100cmx220cm hook": "100 × 220 cm, Haken",
+   "100cmx220cm punching": "100 × 220 cm, Ösen",
+   "100cmx220cm Korean discount": "100 × 220 cm, Faltenband",
+   "100cmx240cm hook": "100 × 240 cm, Haken",
+   "100cmx240cm punching": "100 × 240 cm, Ösen",
+   "100cmx240cm Korean discount": "100 × 240 cm, Faltenband",
+   "100cmx250cm hook": "100 × 250 cm, Haken",
+   "100cmx250cm punching": "100 × 250 cm, Ösen",
+   "100cmx250cm Korean discount": "100 × 250 cm, Faltenband",
+   "130cmx220cm hook": "130 × 220 cm, Haken",
+   "130cmx220cm punching": "130 × 220 cm, Ösen",
+   "130cmx220cm Korean discount": "130 × 220 cm, Faltenband",
+   "130cmx230cm hook": "130 × 230 cm, Haken",
+   "130cmx230cm punching": "130 × 230 cm, Ösen",
+   "130cmx230cm Korean discount": "130 × 230 cm, Faltenband",
+   "130cmx240cm hook": "130 × 240 cm, Haken",
+   "130cmx240cm punching": "130 × 240 cm, Ösen",
+   "130cmx240cm Korean discount": "130 × 240 cm, Faltenband",
+   "130cmx250cm hook": "130 × 250 cm, Haken",
+   "130cmx250cm punching": "130 × 250 cm, Ösen",
+   "130cmx250cm Korean discount": "130 × 250 cm, Faltenband",
+   "130cmx270cm hook": "130 × 270 cm, Haken",
+   "130cmx270cm punching": "130 × 270 cm, Ösen",
+   "130cmx270cm Korean discount": "130 × 270 cm, Faltenband",
+   "150cmx220cm hook": "150 × 220 cm, Haken",
+   "150cmx220cm punching": "150 × 220 cm, Ösen",
+   "150cmx220cm Korean discount": "150 × 220 cm, Faltenband",
+   "150cmx230cm hook": "150 × 230 cm, Haken",
+   "150cmx230cm punching": "150 × 230 cm, Ösen",
+   "150cmx230cm Korean discount": "150 × 230 cm, Faltenband",
+   "150cmx240cm hook": "150 × 240 cm, Haken",
+   "150cmx240cm punching": "150 × 240 cm, Ösen",
+   "150cmx240cm Korean discount": "150 × 240 cm, Faltenband",
+   "150cmx250cm hook": "150 × 250 cm, Haken",
+   "150cmx250cm punching": "150 × 250 cm, Ösen",
+   "150cmx250cm Korean discount": "150 × 250 cm, Faltenband",
+   "150cmx270cm hook": "150 × 270 cm, Haken",
+   "150cmx270cm punching": "150 × 270 cm, Ösen",
+   "150cmx270cm Korean discount": "150 × 270 cm, Faltenband",
+   "200cmx220cm hook": "200 × 220 cm, Haken",
+   "200cmx220cm punching": "200 × 220 cm, Ösen",
+   "200cmx220cm Korean discount": "200 × 220 cm, Faltenband",
+   "200cmx230cm hook": "200 × 230 cm, Haken",
+   "200cmx230cm punching": "200 × 230 cm, Ösen",
+   "200cmx230cm Korean discount": "200 × 230 cm, Faltenband",
+   "200cmx240cm hook": "200 × 240 cm, Haken",
+   "200cmx240cm punching": "200 × 240 cm, Ösen",
+   "200cmx240cm Korean discount": "200 × 240 cm, Faltenband",
+   "200cmx250cm hook": "200 × 250 cm, Haken",
+   "200cmx250cm punching": "200 × 250 cm, Ösen",
+   "200cmx250cm Korean discount": "200 × 250 cm, Faltenband",
+   "200cmx270cm hook": "200 × 270 cm, Haken",
+   "200cmx270cm punching": "200 × 270 cm, Ösen",
+   "200cmx270cm Korean discount": "200 × 270 cm, Faltenband",
+   "250cmx220cm hook": "250 × 220 cm, Haken",
+   "250cmx220cm punching": "250 × 220 cm, Ösen",
+   "250cmx220cm Korean discount": "250 × 220 cm, Faltenband",
+   "250cmx230cm hook": "250 × 230 cm, Haken",
+   "250cmx230cm punching": "250 × 230 cm, Ösen",
+   "250cmx230cm Korean discount": "250 × 230 cm, Faltenband",
+   "250cmx240cm hook": "250 × 240 cm, Haken",
+   "250cmx240cm punching": "250 × 240 cm, Ösen",
+   "250cmx240cm Korean discount": "250 × 240 cm, Faltenband",
+   "250cmx250cm hook": "250 × 250 cm, Haken",
+   "250cmx250cm punching": "250 × 250 cm, Ösen",
+   "250cmx250cm Korean discount": "250 × 250 cm, Faltenband",
+   "250cmx270cm hook": "250 × 270 cm, Haken",
+   "250cmx270cm punching": "250 × 270 cm, Ösen",
+   "250cmx270cm Korean discount": "250 × 270 cm, Faltenband",
+   "270cmx220cm hook": "270 × 220 cm, Haken",
+   "270cmx220cm punching": "270 × 220 cm, Ösen",
+   "270cmx220cm Korean discount": "270 × 220 cm, Faltenband",
+   "270cmx230cm hook": "270 × 230 cm, Haken",
+   "270cmx230cm punching": "270 × 230 cm, Ösen",
+   "270cmx230cm Korean discount": "270 × 230 cm, Faltenband",
+   "270cmx240cm hook": "270 × 240 cm, Haken",
+   "270cmx240cm punching": "270 × 240 cm, Ösen",
+   "270cmx240cm Korean discount": "270 × 240 cm, Faltenband",
+   "270cmx250cm hook": "270 × 250 cm, Haken",
+   "270cmx250cm punching": "270 × 250 cm, Ösen",
+   "270cmx250cm Korean discount": "270 × 250 cm, Faltenband",
+   "270cmx270cm hook": "270 × 270 cm, Haken",
+   "270cmx270cm punching": "270 × 270 cm, Ösen",
+   "270cmx270cm Korean discount": "270 × 270 cm, Faltenband",
+   "310cmx250cm hook": "310 × 250 cm, Haken",
+   "310cmx250cm punching": "310 × 250 cm, Ösen",
+   "310cmx250cm Korean discount": "310 × 250 cm, Faltenband",
+   "310cmx270cm hook": "310 × 270 cm, Haken",
+   "310cmx270cm punching": "310 × 270 cm, Ösen",
+   "310cmx270cm Korean discount": "310 × 270 cm, Faltenband"
+  }
+ },
+ "tutu-samt-bettwasche-4-teilig-878528": {
+  "namen": {
+   "Color": "Farbe",
+   "Bedding Size": "Bettgrösse"
+  },
+  "werte": {
+   "Bean": "Altrosa",
+   "1.2m": "120 cm, Bezug 150 × 200 cm",
+   "1.5m": "150 cm, Bezug 200 × 230 cm",
+   "1.5mbed": "150 cm, mit Spannbettlaken",
+   "1.8m": "180 cm, Bezug 200 × 230 cm",
+   "1.8mbed": "180 cm, mit Spannbettlaken",
+   "2.0m": "200 cm, Bezug 220 × 240 cm",
+   "Dark green": "Dunkelgrün",
+   "Green": "Grün",
+   "Paste x gray": "Altrosa und Grau",
+   "Pink x jade": "Rosa und Jade",
+   "Water": "Wasserblau",
+   "White x pink": "Weiss und Rosa",
+   "Yellow": "Gelb"
+  }
+ },
+ "duschvorhang-aus-polyester-mit-landschaftsmust-879744": {
+  "namen": {
+   "Color": "Motiv",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "A1": "Schwarze Tropfen",
+   "B1": "80 × 180 cm",
+   "B2": "100 × 180 cm",
+   "B3": "120 × 180 cm",
+   "B4": "150 × 180 cm",
+   "B5": "180 × 180 cm",
+   "B6": "180 × 200 cm",
+   "B7": "100 × 180 cm, dick",
+   "B8": "120 × 180 cm, dick",
+   "B9": "150 × 180 cm, dick",
+   "B10": "180 × 180 cm, dick",
+   "B11": "180 × 200 cm, dick",
+   "A2": "Eiffelturm auf Ornament",
+   "A3": "Weltkarte mit Skyline",
+   "A4": "Eiffelturm, bunt",
+   "A5": "Blütenherz"
+  }
+ },
+ "lustiges-hunde-kopfkissen-074432": {
+  "namen": {
+   "style": "Motiv",
+   "Pillowcase size": "Grösse"
+  },
+  "werte": {
+   "A": "Hund A",
+   "33X38CM": "33 × 38 cm",
+   "Hand in pillow": "Kissen zum Händewärmen",
+   "B": "Hund B",
+   "38X48CM": "38 × 48 cm",
+   "C": "Hund C",
+   "D": "Hund D",
+   "E": "Hund E",
+   "F": "Hund F",
+   "G": "Hund G",
+   "H": "Hund H",
+   "I": "Hund I",
+   "J": "Hund J",
+   "K": "Hund K",
+   "L": "Hund L",
+   "M": "Hund M",
+   "N": "Hund N"
+  }
+ },
+ "samt-kissen-fur-ihr-sofa-d5417c": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse",
+   "style": "Ausführung"
+  },
+  "werte": {
+   "Gray": "Grau",
+   "30×50cm": "30 × 50 cm",
+   "No Core": "nur Bezug",
+   "Beige": "Beige",
+   "50×50cm": "50 × 50 cm",
+   "Core": "mit Füllung",
+   "Coffee": "Kaffeebraun",
+   "45×45cm": "45 × 45 cm",
+   "Orange": "Orange",
+   "Green": "Grün",
+   "60×60cm": "60 × 60 cm",
+   "Peacock": "Pfauenblau",
+   "A Green": "Grün, hell",
+   "Red": "Rot",
+   "Blue": "Blau",
+   "Pink": "Rosa"
+  }
+ },
+ "tischtuch-mit-botanischem-blumenmuster-619700": {
+  "namen": {
+   "Color": "Muster",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Classical White": "Creme mit schwarzem Muster",
+   "60x60cm": "60 × 60 cm",
+   "85x85cm": "85 × 85 cm",
+   "90x130cm": "90 × 130 cm",
+   "100x140cm": "100 × 140 cm",
+   "110x110cm": "110 × 110 cm",
+   "110x170cm": "110 × 170 cm",
+   "140x140cm": "140 × 140 cm",
+   "140x180cm": "140 × 180 cm",
+   "140x200cm": "140 × 200 cm",
+   "140x220cm": "140 × 220 cm",
+   "Tieze Lan Branch": "Creme mit schwarzem Rand",
+   "Flower": "Creme mit Blütenrand",
+   "Horizontal Coffee Pattern": "Creme, fein gestreift",
+   "Naritari": "Folklore, bunt",
+   "Jade Feather Dream": "Grosse schwarze Rosen",
+   "Floral Trace Plains": "Creme mit kleinen Motiven",
+   "Lily Of The Valley Said": "Gezeichnete Blüten",
+   "Luosa Creek At Dusk": "Schwarze Blütenzweige"
+  }
+ },
+ "grosses-gaming-mauspad-mit-rutschfestem-boden-868672": {
+  "namen": {
+   "Color": "Motiv",
+   "Capacity size": "Grösse"
+  },
+  "werte": {
+   "A1": "Motiv 1",
+   "300x700mm": "300 × 700 mm",
+   "300x800mm": "300 × 800 mm",
+   "350x900mm": "350 × 900 mm",
+   "400x700mm": "400 × 700 mm",
+   "400x800mm": "400 × 800 mm",
+   "400x900mm": "400 × 900 mm",
+   "500x1000mm": "500 × 1000 mm",
+   "A2": "Motiv 2",
+   "A3": "Motiv 3",
+   "A4": "Motiv 4",
+   "A5": "Motiv 5",
+   "A6": "Motiv 6",
+   "A7": "Motiv 7",
+   "A8": "Motiv 8",
+   "A9": "Motiv 9",
+   "A10": "Motiv 10",
+   "A11": "Motiv 11"
+  },
+  "nur": "(300x700|300x800|350x900|400x700|400x800|400x900|500x1000)mm$"
+ },
+ "hunderegenmantel-mit-beinabdeckung-wasserdicht-610900": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Star River": "Grau",
+   "3XL": "3XL",
+   "4XL": "4XL",
+   "5XL": "5XL",
+   "6XL": "6XL",
+   "7XL": "7XL",
+   "8XL": "8XL",
+   "9XL": "9XL",
+   "Sea Salt": "Blau",
+   "Warm Sunshine": "Gelb und Weinrot",
+   "Daizi": "Violett",
+   "Starry River Velvet": "Grau, gefüttert",
+   "Sea Salt Velvet": "Blau, gefüttert",
+   "Warm Yang Velvet": "Gelb und Weinrot, gefüttert",
+   "Purple Velvet": "Violett, gefüttert"
+  }
+ },
+ "bettwasche-set-aus-mink-velours-herbst-winter-604100": {
+  "namen": {
+   "Pattern": "Farbe",
+   "Dimensions": "Bettgrösse"
+  },
+  "werte": {
+   "Colorful": "Bunt, Pastell",
+   "1.5 M Flat Sheet": "150 cm, Bezug 200 × 230 cm",
+   "1.8 M Flat Sheet": "180 cm, Bezug 200 × 230 cm",
+   "2 M Flat Sheet": "200 cm, Bezug 220 × 240 cm",
+   "Grass Green": "Grasgrün",
+   "Elegant Pink": "Zartrosa",
+   "Lake Blue": "Seeblau",
+   "Cameo Brown": "Mauve",
+   "Rose Red": "Pink",
+   "Navy Blue": "Marineblau",
+   "Peach Pink": "Kräftiges Rosa",
+   "Bright Red": "Leuchtend Rot",
+   "Light Gray": "Hellgrau",
+   "Bright Yellow": "Leuchtend Gelb",
+   "Beige": "Cremebeige",
+   "Light Blue": "Hellblau",
+   "Coffee": "Kaffeebraun",
+   "Off White": "Naturweiss",
+   "Dark Gray": "Dunkelgrau",
+   "Camel": "Camel",
+   "Purple": "Violett",
+   "Colorful Green": "Neongrün und Grau"
+  }
+ },
+ "dekobild-katze-aluminiumrahmen-30-50-cm-613100": {
+  "namen": {
+   "Specifications": "Motiv",
+   "Size": "Grösse und Rahmen"
+  },
+  "werte": {
+   "A Cat Fat Home": "Motiv A",
+   "30cm Embossed Film Black Frame": "30 × 30 cm, Reliefdruck, schwarzer Rahmen",
+   "30cm Embossed Film Gold Frame": "30 × 30 cm, Reliefdruck, Goldrahmen",
+   "30cm Crystal Porcelain Black": "30 × 30 cm, Glanzdruck, schwarzer Rahmen",
+   "30cm Crystal Porcelain Gold": "30 × 30 cm, Glanzdruck, Goldrahmen",
+   "40cm Embossed Film Black Frame": "40 × 40 cm, Reliefdruck, schwarzer Rahmen",
+   "40cm Embossed Film Gold Frame": "40 × 40 cm, Reliefdruck, Goldrahmen",
+   "40cm Crystal Porcelain Black": "40 × 40 cm, Glanzdruck, schwarzer Rahmen",
+   "40cm Crystal Porcelain Gold": "40 × 40 cm, Glanzdruck, Goldrahmen",
+   "50cm Embossed Film Black Frame": "50 × 50 cm, Reliefdruck, schwarzer Rahmen",
+   "50cm Embossed Film Gold Frame": "50 × 50 cm, Reliefdruck, Goldrahmen",
+   "50cm Crystal Porcelain Black": "50 × 50 cm, Glanzdruck, schwarzer Rahmen",
+   "50cm Crystal Porcelain Gold": "50 × 50 cm, Glanzdruck, Goldrahmen",
+   "Type B Cat Fat Home Run": "Motiv B",
+   "C Cat Fat Home Run": "Motiv C",
+   "D Cat Fat Home Run": "Motiv D"
+  }
+ },
+ "schlusselanhanger-aus-kunstleder-10er-set-617800": {
+  "namen": {
+   "Color": "Motiv"
+  },
+  "werte": {
+   "Style 1": "Motiv 1",
+   "Style 2": "Motiv 2",
+   "Style 3": "Motiv 3",
+   "Style 4": "Motiv 4",
+   "Style 5": "Motiv 5",
+   "Style 6": "Motiv 6",
+   "Style 7": "Motiv 7",
+   "Model 8": "Motiv 8",
+   "Style 9": "Motiv 9",
+   "Style 10": "Motiv 10",
+   "Style 11": "Motiv 11",
+   "Style 12": "Motiv 12",
+   "Style 13": "Motiv 13",
+   "Model 14": "Motiv 14",
+   "Style 15": "Motiv 15",
+   "Style 16": "Motiv 16",
+   "Style 17": "Motiv 17",
+   "Style 18": "Motiv 18",
+   "Style 19": "Motiv 19",
+   "Style 20": "Motiv 20",
+   "Style 21": "Motiv 21",
+   "Style 22": "Motiv 22",
+   "Style 23": "Motiv 23",
+   "Style 24": "Motiv 24",
+   "Style 25": "Motiv 25",
+   "Style 26": "Motiv 26",
+   "Style 27": "Motiv 27",
+   "Style 28": "Motiv 28",
+   "Style 29": "Motiv 29",
+   "Style 30": "Motiv 30",
+   "Style 31": "Motiv 31",
+   "Style 32": "Motiv 32",
+   "Style 33": "Motiv 33",
+   "Style 34": "Motiv 34",
+   "Style 35": "Motiv 35",
+   "Style 36": "Motiv 36",
+   "Style 37": "Motiv 37",
+   "Style 38": "Motiv 38",
+   "Style 39": "Motiv 39",
+   "Style 40": "Motiv 40",
+   "Style 41": "Motiv 41",
+   "Style 42": "Motiv 42",
+   "Style 43": "Motiv 43",
+   "Style 44": "Motiv 44",
+   "Style 45": "Motiv 45",
+   "Style 46": "Motiv 46",
+   "Style 47": "Motiv 47",
+   "Style 48": "Motiv 48",
+   "Style 49": "Motiv 49",
+   "Style 50": "Motiv 50",
+   "Style 51": "Motiv 51",
+   "Style 52": "Motiv 52"
+  }
+ },
+ "edelstahl-vakuumflasche-mit-trinkhalm-43-cm-b46f26": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Inhalt"
+  },
+  "werte": {
+   "13 Color": "Farbe 13",
+   "40oz": "1,2 Liter",
+   "5 Color": "Farbe 5",
+   "15 Color": "Farbe 15",
+   "21 Color": "Farbe 21",
+   "32oz": "950 ml",
+   "7 Color": "Farbe 7",
+   "16 Color": "Farbe 16",
+   "4 Color": "Farbe 4",
+   "24 Color": "Farbe 24",
+   "26 Color": "Farbe 26",
+   "12 Color": "Farbe 12",
+   "2 Color": "Farbe 2",
+   "1 Color": "Farbe 1",
+   "18 Color": "Farbe 18",
+   "8 Color": "Farbe 8",
+   "11 Color": "Farbe 11",
+   "14 Color": "Farbe 14",
+   "17 Color": "Farbe 17",
+   "27 Color": "Farbe 27",
+   "9 Color": "Farbe 9",
+   "3 Color": "Farbe 3",
+   "10 Color": "Farbe 10",
+   "23 Color": "Farbe 23",
+   "19 Color": "Farbe 19",
+   "6 Color": "Farbe 6",
+   "25 Color": "Farbe 25",
+   "28 with cup": "Farbe 28, mit Becher",
+   "20 Color": "Farbe 20",
+   "22 Color": "Farbe 22"
+  }
+ },
+ "turkisgruner-herzhalsring-mit-pave-steinen-631600": {
+  "namen": {
+   "Style": "Ausführung",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "1 Style": "Modell 1",
+   "No 5": "49 (US 5)",
+   "No 6": "52 (US 6)",
+   "No 7": "54 (US 7)",
+   "No 8": "57 (US 8)",
+   "No 9": "60 (US 9)",
+   "No 10": "62 (US 10)",
+   "2 Style": "Modell 2",
+   "3 Style": "Modell 3",
+   "4 Style": "Modell 4",
+   "5 Style": "Modell 5",
+   "6 Style": "Modell 6",
+   "7 Style": "Modell 7",
+   "8 Style": "Modell 8",
+   "9 Style": "Modell 9"
+  }
+ },
+ "halskette-mit-schildkroten-anhanger-und-strass-749696": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Ringgrösse"
+  },
+  "werte": {
+   "White": "Klar",
+   "number 6": "52 (US 6)",
+   "number7": "54 (US 7)",
+   "number 8": "57 (US 8)",
+   "number 9": "60 (US 9)",
+   "number 10": "62 (US 10)",
+   "Yellow": "Gelb",
+   "Red": "Rot",
+   "Purple": "Violett",
+   "Green": "Grün",
+   "Black": "Schwarz",
+   "Colour": "Regenbogen, dunkel",
+   "Aqua blue": "Aquablau",
+   "Royal blue": "Königsblau",
+   "Champagne": "Champagner",
+   "Olive green": "Hellgrün",
+   "Pink": "Rosa",
+   "Red green": "Rot und Grün",
+   "Rose yellow": "Pink und Gelb",
+   "Turquoise": "Türkis",
+   "Pink yellow": "Rosa und Gelb"
+  }
+ },
+ "gefutterte-hundejacke-aus-baumwolle-958656": {
+  "namen": {
+   "Color": "Farbe",
+   "size": "Grösse"
+  },
+  "werte": {
+   "Blue": "Blau",
+   "10": "Nr. 10",
+   "12": "Nr. 12",
+   "14": "Nr. 14",
+   "16": "Nr. 16",
+   "18": "Nr. 18",
+   "20": "Nr. 20",
+   "22": "Nr. 22",
+   "24": "Nr. 24",
+   "26": "Nr. 26",
+   "Pink": "Rosa",
+   "Yellow": "Gelb",
+   "Coffee": "Kaffeebraun",
+   "Orange": "Orange"
+  }
+ },
+ "damen-sportshorts-aus-nylon-643976": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse",
+   "Style": "Schnitt"
+  },
+  "werte": {
+   "Bean curd": "Altrosa",
+   "S": "S",
+   "A": "kurz",
+   "Green": "Grün",
+   "M": "M",
+   "B": "halblang, mit Handytasche",
+   "C": "halblang",
+   "Blue": "Blau",
+   "Grey": "Grau",
+   "XL": "XL",
+   "Black": "Schwarz",
+   "L": "L"
+  }
+ },
+ "beadengarn-satin-a-linien-abendkleid-752256": {
+  "namen": {
+   "Color": "Farbe",
+   "size": "Grösse"
+  },
+  "werte": {
+   "White": "Weiss",
+   "2": "32 (US 2)",
+   "4": "34 (US 4)",
+   "6": "36 (US 6)",
+   "8": "38 (US 8)",
+   "10": "40 (US 10)",
+   "12": "42 (US 12)",
+   "14": "44 (US 14)",
+   "16": "46 (US 16)",
+   "Gold": "Goldfarben",
+   "Navy Blue": "Marineblau",
+   "Pink": "Rosa",
+   "Light Purple": "Flieder",
+   "Silver": "Silberfarben"
+  }
+ },
+ "heringechenille-sofa-bezug-katzenresistent-601900": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Ausführung"
+  },
+  "werte": {
+   "Retro Green": "Retro-Grün",
+   "Single": "1 Sitz",
+   "Double": "2 Sitze",
+   "Three": "3 Sitze",
+   "Four People": "4 Sitze",
+   "Five People": "5 Sitze",
+   "Left Noble Consort's Rank": "Ecksofa, Liege links",
+   "Right Noble Consort Rank": "Ecksofa, Liege rechts",
+   "Single Without Armrest": "1 Sitz, ohne Armlehne",
+   "Orange Coffee": "Orangebraun",
+   "Blue": "Blau",
+   "Light Gray": "Hellgrau",
+   "Dark Gray": "Dunkelgrau",
+   "Apricot": "Apricot"
+  }
+ },
+ "rutschfeste-fleckenresistente-kuchenmatte-638300": {
+  "namen": {
+   "Color": "Muster",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "QYSC 1036": "Rauten, Beige und Grün",
+   "40X60cm": "40 × 60 cm",
+   "45X70cm": "45 × 70 cm",
+   "45X75cm": "45 × 75 cm",
+   "50X80cm": "50 × 80 cm",
+   "40X120cm": "40 × 120 cm",
+   "45X140cm": "45 × 140 cm",
+   "45X150cm": "45 × 150 cm",
+   "50X160cm": "50 × 160 cm",
+   "QYSC 1037": "Ornament, Ocker",
+   "QYSC 1038": "Ornament, Rot und Blau",
+   "QYSC 1039": "Ornament, Türkis",
+   "QYSC 1040": "Ornament, Beere und Blau",
+   "QYSC 1043": "Ornament, Schwarz und Weiss",
+   "QYSC 1045": "Ornament, Blau und Creme",
+   "1045 Set": "Ornament, Blau und Creme",
+   "50X80 And 50X160": "2er-Set, 50 × 80 und 50 × 160 cm",
+   "4X60and40X120cm": "2er-Set, 40 × 60 und 40 × 120 cm"
+  }
+ },
+ "echtleder-watch-armband-fur-apple-watch-593920": {
+  "namen": {
+   "Color": "Farbe",
+   "Dimensions": "Für Uhr"
+  },
+  "werte": {
+   "Pink": "Rosa",
+   "38mm123 general purpose": "38 mm, Serie 1 bis 3",
+   "42mm123 general purpose": "42 mm, Serie 1 bis 3",
+   "40mm456 generation SE": "40 mm, Serie 4 bis 6 und SE",
+   "44mm456 generation SE": "44 mm, Serie 4 bis 6 und SE",
+   "41mm Series78 generation": "41 mm, Serie 7 und 8",
+   "45mm Series 78generation": "45 mm, Serie 7 und 8",
+   "49mmUltra": "49 mm, Ultra",
+   "Orange": "Orange",
+   "Yellow": "Gelb",
+   "Black": "Schwarz",
+   "Off white": "Naturweiss",
+   "Dark Blue": "Dunkelblau",
+   "Grayish brown": "Graubraun",
+   "Brown": "Braun"
+  }
+ },
+ "americanischer-weihnachtsmann-rundteppich-120-620400": {
+  "namen": {
+   "Color": "Motiv",
+   "Size": "Durchmesser"
+  },
+  "werte": {
+   "Style 1": "Motiv 1",
+   "100X100cm": "100 cm",
+   "120X120cm": "120 cm",
+   "140X140cm": "140 cm",
+   "160X160cm": "160 cm",
+   "180X180cm": "180 cm",
+   "200X200cm": "200 cm",
+   "Style 2": "Motiv 2",
+   "Style 3": "Motiv 3",
+   "Style 4": "Motiv 4",
+   "Style 5": "Motiv 5",
+   "Style 6": "Motiv 6",
+   "Style 7": "Motiv 7",
+   "Style 8": "Motiv 8",
+   "Style 9": "Motiv 9",
+   "Style 10": "Motiv 10",
+   "Style 11": "Motiv 11",
+   "Style 12": "Motiv 12"
+  }
+ },
+ "polka-dot-velvet-sitzkissenbezug-660200": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Black Dot": "Schwarz gepunktet",
+   "70x70cm": "70 × 70 cm",
+   "70x90cm": "70 × 90 cm",
+   "70x120cm": "70 × 120 cm",
+   "70x150cm": "70 × 150 cm",
+   "70x180cm": "70 × 180 cm",
+   "70x210cm": "70 × 210 cm",
+   "70x240cm": "70 × 240 cm",
+   "70x260cm": "70 × 260 cm",
+   "70x280cm": "70 × 280 cm",
+   "90x70cm": "90 × 70 cm",
+   "90x90cm": "90 × 90 cm",
+   "90x120cm": "90 × 120 cm",
+   "90x160cm": "90 × 160 cm",
+   "90x180cm": "90 × 180 cm",
+   "90x210cm": "90 × 210 cm",
+   "90x240cm": "90 × 240 cm",
+   "90x260cm": "90 × 260 cm",
+   "90x280cm": "90 × 280 cm",
+   "90x300cm": "90 × 300 cm",
+   "90x320cm": "90 × 320 cm",
+   "90x340cm": "90 × 340 cm",
+   "90x360cm": "90 × 360 cm",
+   "110x110cm": "110 × 110 cm",
+   "110x160cm": "110 × 160 cm",
+   "Gray Dot": "Grau gepunktet",
+   "Brown Point": "Braun gepunktet",
+   "Green Dot": "Grün gepunktet"
+  }
+ },
+ "lendenkissen-mit-krone-plusch-56-x-36-cm-980348": {
+  "namen": {
+   "Color": "Farbe und Form",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Pink rectangle": "Rosa, Rechteck",
+   "S": "S",
+   "Black crown": "Schwarz, Krone",
+   "L": "L",
+   "White crown": "Weiss, Krone",
+   "Pink star": "Rosa, Stern",
+   "Black star": "Schwarz, Stern",
+   "Blue star": "Blau, Stern",
+   "Blue love": "Blau, Herz",
+   "Pink crown": "Rosa, Krone",
+   "White moon": "Weiss, Mond",
+   "Blue cloud": "Blau, Wolke",
+   "White cloud": "Weiss, Wolke",
+   "White star": "Weiss, Stern",
+   "Pink moon": "Rosa, Mond",
+   "Blue crown": "Blau, Krone",
+   "Pink love": "Rosa, Herz",
+   "Blue moon": "Blau, Mond",
+   "White rectangle": "Weiss, Rechteck",
+   "White love": "Weiss, Herz",
+   "Blue rectangle": "Blau, Rechteck",
+   "Black rectangle": "Schwarz, Rechteck",
+   "Pink cloud": "Rosa, Wolke"
+  }
+ },
+ "kissenbezuge-mit-weihnachtsmotiven-4-stuck-533568": {
+  "namen": {
+   "Color": "Motiv"
+  },
+  "werte": {
+   "Style 6": "Motiv 6",
+   "Style 7": "Motiv 7",
+   "Model 8": "Motiv 8",
+   "Style 9": "Motiv 9",
+   "Style 10": "Motiv 10",
+   "11": "Motiv 11",
+   "Style 12": "Motiv 12",
+   "Style 13": "Motiv 13",
+   "Model 14": "Motiv 14",
+   "Style 15": "Motiv 15",
+   "Style 16": "Motiv 16",
+   "Style 17": "Motiv 17",
+   "Style 18": "Motiv 18",
+   "Style 19": "Motiv 19",
+   "Style 20": "Motiv 20",
+   "Style 21": "Motiv 21",
+   "Style 22": "Motiv 22",
+   "Style 23": "Motiv 23",
+   "24": "Motiv 24",
+   "Style 25": "Motiv 25",
+   "Style 26": "Motiv 26",
+   "Style 27": "Motiv 27",
+   "Style 28": "Motiv 28",
+   "Style 29": "Motiv 29",
+   "Style 30": "Motiv 30",
+   "Style 31": "Motiv 31",
+   "Style 32": "Motiv 32",
+   "Style 33": "Motiv 33",
+   "Style 34": "Motiv 34",
+   "Style 35": "Motiv 35",
+   "Style 36": "Motiv 36",
+   "Style 37": "Motiv 37",
+   "38": "Motiv 38",
+   "Style 39": "Motiv 39",
+   "Style 40": "Motiv 40",
+   "Style 41": "Motiv 41",
+   "Style 42": "Motiv 42",
+   "Style 43": "Motiv 43",
+   "Style 44": "Motiv 44",
+   "45": "Motiv 45",
+   "Style 46": "Motiv 46",
+   "Style 47": "Motiv 47",
+   "Style 48": "Motiv 48",
+   "Style 49": "Motiv 49",
+   "Style 50": "Motiv 50",
+   "Style 51": "Motiv 51",
+   "Style 52": "Motiv 52",
+   "Style 53": "Motiv 53",
+   "Style 54": "Motiv 54",
+   "Style 55": "Motiv 55",
+   "Style 56": "Motiv 56",
+   "Style 57": "Motiv 57",
+   "Style 58": "Motiv 58",
+   "Style 59": "Motiv 59",
+   "Style 60": "Motiv 60",
+   "Style 61": "Motiv 61",
+   "Style 62": "Motiv 62",
+   "Style 63": "Motiv 63",
+   "Style 64": "Motiv 64",
+   "Style 65": "Motiv 65",
+   "Style 66": "Motiv 66",
+   "Style 67": "Motiv 67",
+   "Style 68": "Motiv 68",
+   "Style 69": "Motiv 69",
+   "Style 70": "Motiv 70",
+   "Style 71": "Motiv 71",
+   "Style 72": "Motiv 72",
+   "Style 73": "Motiv 73",
+   "Style 74": "Motiv 74",
+   "Style 75": "Motiv 75",
+   "Style 76": "Motiv 76",
+   "Style 77": "Motiv 77",
+   "Style 78": "Motiv 78",
+   "Style 79": "Motiv 79",
+   "Style 80": "Motiv 80",
+   "Linen 43": "Motiv 43, Leinen"
+  }
+ },
+ "hollow-knit-hundemantel-363264": {
+  "namen": {
+   "style": "Muster",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "A": "Zopfmuster mit blauer Schleife",
+   "XS": "XS",
+   "S": "S",
+   "M": "M",
+   "L": "L",
+   "XL": "XL",
+   "B": "Zopfmuster mit brauner Schleife",
+   "C": "Zopfmuster mit karierter Schleife",
+   "D": "Gelb mit Erdbeeren",
+   "E": "Rosa mit Blüten",
+   "F": "Grün mit Blüten",
+   "G": "Rosa kariert",
+   "H": "Rosa kariert, hell",
+   "I": "Gelb kariert",
+   "J": "Rosa mit Hasen",
+   "K": "Hellblau mit Hasen",
+   "L.": "Rosa mit Kirschen",
+   "M.": "Blau und Rot mit Acht",
+   "N": "Rot mit Herz",
+   "O": "Rot kariert",
+   "P": "Rot mit weisser Schleife",
+   "Q": "Rosa mit grauer Schleife",
+   "R": "Gelb mit Gänseblümchen",
+   "T": "Pink mit Kirschen"
+  }
+ },
+ "laptop-schutzhulle-aus-pc-337344": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Für Modell"
+  },
+  "werte": {
+   "A": "Farbe A",
+   "A1932orA2179orA2337": "A1932 und A2179 und A2337",
+   "A1706orA1708orA1989orA2159": "A1706 und A1708 und A1989 und A2159",
+   "A1707orA1990": "A1707 und A1990",
+   "A1369orA1466": "A1369 und A1466",
+   "A1370orA1465": "A1370 und A1465",
+   "A1534": "A1534",
+   "A1425orA1502": "A1425 und A1502",
+   "A1398": "A1398",
+   "A2141": "A2141",
+   "A2251orA2289orA2338": "A2251 und A2289 und A2338",
+   "B": "Farbe B",
+   "C": "Farbe C",
+   "D": "Farbe D",
+   "E": "Farbe E",
+   "F": "Farbe F",
+   "G": "Farbe G"
+  }
+ },
+ "grosse-schreibtischunterlage-aus-gummi-066048": {
+  "namen": {
+   "style": "Motiv",
+   "Size": "Grösse",
+   "Capacity size": "Dicke"
+  },
+  "werte": {
+   "X1781": "Motiv 1",
+   "700x300mm": "700 × 300 mm",
+   "3mm": "3 mm",
+   "4mm": "4 mm",
+   "5mm": "5 mm",
+   "800x300mm": "800 × 300 mm",
+   "900x400mm": "900 × 400 mm",
+   "1000x500mm": "1000 × 500 mm",
+   "X1782": "Motiv 2",
+   "X1783": "Motiv 3",
+   "X1784": "Motiv 4",
+   "X1785": "Motiv 5",
+   "X1786": "Motiv 6",
+   "X1787": "Motiv 7",
+   "X1788": "Motiv 8"
+  }
+ },
+ "notizbuch-mit-weichem-einband-416-seiten-931264": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Seiten",
+   "capacity": "Umfang"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "All blank pages": "blanko",
+   "200pages": "200 Seiten",
+   "416pages": "416 Seiten",
+   "Cornell Inside Page": "Cornell-Raster",
+   "Horizontal line inside page": "liniert",
+   "Blue": "Blau",
+   "Brown": "Braun",
+   "Forest Green": "Waldgrün",
+   "Green": "Grün",
+   "Pink": "Rosa",
+   "Red": "Rot",
+   "Rose Red": "Pink",
+   "Yellow": "Gelb"
+  }
+ },
+ "kupferring-mit-zirkonia-und-unregelmassiger-fo-636700": {
+  "namen": {
+   "Size": "Ringgrösse",
+   "Dimensions": "Steinfarbe"
+  },
+  "werte": {
+   "5": "49 (US 5)",
+   "1 Birthstone": "Granatrot",
+   "2 Birthstone": "Violett",
+   "3 Birthstone": "Hellblau",
+   "4 Birthstone": "Klar",
+   "5 Birthstone": "Grün",
+   "6 Birthstone": "Flieder",
+   "7 Birthstone": "Rubinrot",
+   "8 Birthstone": "Hellgrün",
+   "9 Birthstone": "Blau",
+   "10 Birthstone": "Rosa",
+   "6": "52 (US 6)",
+   "7": "54 (US 7)",
+   "8": "57 (US 8)",
+   "9": "60 (US 9)",
+   "10": "62 (US 10)",
+   "11": "65 (US 11)",
+   "12": "67 (US 12)",
+   "13": "70 (US 13)"
+  }
+ },
+ "abstrakte-kissen-fur-sofa-und-bett-609700": {
+  "namen": {
+   "Style": "Muster",
+   "Size": "Ausführung"
+  },
+  "werte": {
+   "Houndstooth": "Hahnentritt",
+   "Pillowcase Without Core": "nur Bezug",
+   "Pillowcase with pillow core": "mit Füllung",
+   "Line Black Line": "Schwarze Linien",
+   "Embroidered Human Body": "Gezeichnete Figur",
+   "Checkerboard": "Schachbrett",
+   "Finland Flower": "Grosse Blumen auf Schwarz",
+   "Line Square": "Schlaufenlinie",
+   "Teddy Plush Face": "Gesicht auf Teddystoff",
+   "Teddy": "Bogenlinie auf Teddystoff",
+   "Bamboo Leaves": "Bambusblätter",
+   "Maze Forest": "Zweige, Schwarz und Weiss",
+   "Black And White Stripes": "Weiche Streifen",
+   "Striped Rectangular": "Weiche Streifen, länglich",
+   "Black Striped Square": "Feine Streifen, dunkel",
+   "White Striped Square": "Feine Streifen, hell",
+   "Black Pencil Pattern": "Meliert, quer gestreift",
+   "Pencil Pattern Rectangular": "Meliert, länglich",
+   "Wave Square": "Zickzack",
+   "Woven Pattern Black Hem": "Kleines Webmuster mit Rand",
+   "Black And White Large Stripes": "Breite Streifen",
+   "Big Houndstooth": "Grosser Hahnentritt",
+   "Corn Wool": "Beige, gerippt",
+   "Gray Linen Pattern": "Leinenoptik, gestreift",
+   "Messy Lines": "Feine Linien",
+   "Irregular Lines Rectangular": "Feine Linien, länglich",
+   "White Building Blocks": "Weiss mit schwarzen Vierecken",
+   "Black Building Blocks": "Schwarz mit weissen Vierecken",
+   "Pumpkin Large": "Kürbisform, gross",
+   "Pumpkin Medium": "Kürbisform, mittel"
+  }
+ },
+ "koreanischer-blumenkissenbezug-aus-baumwollgaz-638200": {
+  "namen": {
+   "Pattern": "Muster",
+   "Size Specification": "Grösse"
+  },
+  "werte": {
+   "Rouge": "Rouge",
+   "Pillowcase 48×74cm": "48 × 74 cm",
+   "Pillowcase 30×50cm": "30 × 50 cm",
+   "Cuckoo": "Azalee",
+   "Pudding Rabbit": "Pudding-Hase",
+   "Cherry": "Kirschen",
+   "Good Cat": "Katze",
+   "Rose": "Rosen",
+   "Dream Forest": "Traumwald",
+   "Bee Bear": "Bienenbär",
+   "Hisbiscus": "Hibiskus",
+   "Camellia": "Kamelie",
+   "Little Gray Rabbit": "Grauer Hase",
+   "New Bud": "Knospen",
+   "Pier Duck": "Ente",
+   "Sheep Baa": "Schäfchen",
+   "Primrose": "Primel",
+   "Ziwei": "Kreppmyrte",
+   "Vine": "Ranken",
+   "Jialan": "Gardenie",
+   "Rainbow Beans": "Bunte Bohnen",
+   "Berry": "Beeren",
+   "Camellia Rabbit": "Kamelie mit Hase",
+   "Bath Bear": "Badender Bär",
+   "Olive": "Oliven",
+   "Lemon": "Zitronen",
+   "Hyacinth": "Hyazinthe",
+   "Stars": "Sterne",
+   "Chizhi Sweetheart": "Herzchen",
+   "Brown Sugar Boba": "Bubble Tea",
+   "Purple Perilla": "Violette Blätter",
+   "Flowers": "Blumen",
+   "Flower Stream Noodles": "Blütenranke, Rosa",
+   "Ballet Girl": "Balletttänzerin",
+   "Hot Air Balloon": "Heissluftballon",
+   "Cappuccino": "Cappuccino",
+   "Blue Star Flower": "Blaue Sternblumen",
+   "Freesia": "Freesie",
+   "Chrysanthemum": "Chrysantheme",
+   "Peony": "Pfingstrose",
+   "Starry Sky": "Sternenhimmel",
+   "Pansy": "Stiefmütterchen",
+   "Blue Snowflake": "Blaue Schneeflocken",
+   "Purple Clover": "Violetter Klee",
+   "Phalaenopsis": "Orchidee",
+   "Springtime Little Lamb": "Lämmchen im Frühling",
+   "Wind Chime Flower": "Maiglöckchen",
+   "Chamomile": "Kamille",
+   "Platycodon Grandiflorum": "Glockenblume",
+   "Wan Tang": "Wasserpflanzen",
+   "Fennel": "Fenchel"
+  }
+ },
+ "magnetisches-silikon-armband-fur-smartwatches-604700": {
+  "namen": {
+   "Color": "Farbe",
+   "Specifications": "Für Uhrengrösse"
+  },
+  "werte": {
+   "Oxford Pink With Starlight": "Altrosa und Polarstern",
+   "38to40to41mm": "38, 40 und 41 mm",
+   "42to44to45to49mm": "42, 44, 45 und 49 mm",
+   "Starlight With Oxford Pink": "Polarstern und Altrosa",
+   "Official Glittering Powder": "Zartrosa",
+   "Starlight With Orange": "Polarstern und Orange",
+   "Dark Green With Orange": "Dunkelgrün und Orange",
+   "Orange With Starlight": "Orange und Polarstern",
+   "Mint With Light Yellow": "Hellgrün und Gelb",
+   "White With Black": "Weiss und Schwarz",
+   "Mist Blue With Starlight Color": "Nebelblau und Polarstern",
+   "Official Purple With Orange": "Violett und Orange",
+   "Silt With Mist Blue": "Sandrosa und Nebelblau",
+   "Pink Sand With Orange": "Sandrosa und Orange",
+   "Antique White With Mist Blue": "Antikweiss und Nebelblau",
+   "Light Yellow With Mist Blue": "Hellgelb und Nebelblau",
+   "Black With Wine Red": "Schwarz und Weinrot",
+   "Berry Purple With Orange": "Beere und Orange",
+   "Oxford Powder With Rose Gray": "Altrosa und Rosagrau",
+   "Milk Tea With Chocolate": "Milchtee und Schokobraun",
+   "Rock Cyan With Orange": "Blaugrau und Orange",
+   "Pink": "Rosa",
+   "Obsidian Gray With Black": "Anthrazit und Schwarz",
+   "Stone Lotus Blue With Orange": "Graugrün und Orange",
+   "Black With Orange": "Schwarz und Orange",
+   "Black With Yellow": "Schwarz und Gelb",
+   "Black": "Schwarz",
+   "Gray With Orange": "Grau und Orange",
+   "Gray With Wine Red": "Grau und Weinrot",
+   "Wine Red With Black": "Weinrot und Schwarz",
+   "Army Green": "Olivgrün",
+   "Milk Tea With Rock White": "Milchtee und Steinweiss",
+   "Milk Tea Color": "Milchtee",
+   "Light Purple With Mist Blue": "Flieder und Nebelblau",
+   "Light Purple With Orange": "Flieder und Orange",
+   "Chocolate": "Schokobraun",
+   "Chocolate With Black": "Schokobraun und Schwarz",
+   "Navy Blue": "Marineblau",
+   "Midnight Blue": "Mitternachtsblau",
+   "Starlight Color": "Polarstern",
+   "Red": "Rot",
+   "Smokey Violet With Starlight": "Rauchviolett und Polarstern",
+   "Smoky Purple": "Rauchviolett",
+   "Light Mint With Starlight": "Hellmint und Polarstern"
+  }
+ },
+ "hundemantel-golden-retriever-labrador-anti-rab-246720": {
+  "namen": {
+   "Color": "Modell",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Triangle Dralon": "Schwarz, mit Rollkragen",
+   "No7": "Nr. 7",
+   "XL": "XL",
+   "No8": "Nr. 8",
+   "XXXL": "XXXL",
+   "M": "M",
+   "XXL": "XXL",
+   "L": "L",
+   "No11": "Nr. 11",
+   "No9": "Nr. 9",
+   "No10": "Nr. 10",
+   "No 12": "Nr. 12",
+   "Black T Hooded": "Schwarz, mit Tasche",
+   "Black Plus Velvet": "Schwarz, gefüttert",
+   "97 Fleece False Two Piece": "Schriftzug 1977, Fleece",
+   "Black, Hoodie": "Schwarz, mit Kapuze",
+   "97 Sweater Fake Two Pieces": "Schriftzug 1977, Sweatstoff"
+  }
+ },
+ "klebe-bh-einlagen-mit-push-up-effekt-623900": {
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Körbchengrösse"
+  },
+  "werte": {
+   "Bright Skin Airplane Box": "Helle Haut",
+   "A": "A",
+   "B": "B",
+   "C": "C",
+   "D": "D",
+   "Black Airplane Box": "Schwarz",
+   "Milk skin  Airplane Box": "Sehr helle Haut",
+   "Light coffee Airplane Box": "Hellbraun",
+   "Dark coffee Airplane Box": "Dunkelbraun",
+   "Skin Airplane Box": "Haut",
+   "Medium skin Airplane Box": "Mittlere Haut"
+  },
+  "nur": "Airplane Box"
+ },
+ "hangematte-mit-moskitonetz-260-140-cm-1cbefa": {
+  "namen": {
+   "Color": "Farbe und Grösse"
+  },
+  "werte": {
+   "260x140cm black": "Schwarz, 260 × 140 cm",
+   "300x200cm black": "Schwarz, 300 × 200 cm",
+   "300x200 cm Fruit green": "Apfelgrün, 300 × 200 cm",
+   "260x140cm Dark green": "Dunkelgrün, 260 × 140 cm",
+   "260x140cmBlue": "Blau, 260 × 140 cm",
+   "260x140cm Blue white": "Blau und Weiss, 260 × 140 cm",
+   "300x200cm Gray orange": "Grau und Orange, 300 × 200 cm",
+   "280x150cm green white": "Grün und Weiss, 280 × 150 cm",
+   "300x200cm army green": "Olivgrün, 300 × 200 cm",
+   "260x140cm Fruit green": "Apfelgrün, 260 × 140 cm",
+   "280x150cm army green": "Olivgrün, 280 × 150 cm",
+   "260x140cm army green": "Olivgrün, 260 × 140 cm",
+   "260x140cm pink": "Rosa, 260 × 140 cm",
+   "260x140cmSky blue": "Himmelblau, 260 × 140 cm",
+   "260x140cmGray blue": "Grau und Blau, 260 × 140 cm",
+   "260x140cmGray orange": "Grau und Orange, 260 × 140 cm"
+  },
+  "nur": "^(260x140cm(Blue|Gray blue|Gray orange|Sky blue)|260x140cm (Blue white|Dark green|Fruit green|army green|black|pink)|280x150cm (army green|green white)|300x200 ?cm .*)$"
+ },
+ "gesticktes-kissenbezug-382272": {
+  "namen": {
+   "Color": "Muster",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Childlike": "Retro-Blüten, bunt",
+   "45x 45 Pillow Cover": "45 × 45 cm",
+   "30x 50 Pillow Cover": "30 × 50 cm",
+   "Elegant Beige": "Farbblöcke auf Creme",
+   "Elegant Dark Blue": "Farbblöcke auf Dunkelblau",
+   "Fanxin Beige": "Bögen auf Beige",
+   "Fanxin Dark Blue": "Bögen auf Dunkelblau",
+   "Impression Orange Yellow": "Formen, Orange",
+   "Impression Green": "Formen, Grün",
+   "City Pool Yellow": "Ranken, Gelb und Rot",
+   "City Blue": "Ranken, Blau",
+   "Looking Back Brick Red": "Rauten, Altrosa",
+   "Looking Back Gray": "Rauten, Grau",
+   "Clouds Lake Blue": "Zickzack, Hellblau",
+   "Clouds Dark Blue": "Zickzack, Dunkelblau",
+   "Creative Space": "Formen, Petrol",
+   "Simple Time": "Farbblöcke, Grün und Grau",
+   "Ink Rhyme": "Streifen, Grün und Schwarz",
+   "Recall Coffee": "Feine Linien, Braun",
+   "Recall Pink": "Feine Linien, Rosa",
+   "Style Pink": "Kreuzmuster, Koralle",
+   "Style Lake Blue": "Kreuzmuster, Hellblau",
+   "Style Deep Coffee": "Kreuzmuster, Dunkelbraun",
+   "Style Camel": "Kreuzmuster, Ockergelb",
+   "Domi Series Type A": "Ethno, Quadrat",
+   "Multi Meter Series B Style": "Ethno, Kreise",
+   "Multi Meter Series C Style": "Ethno, Zickzack",
+   "Multi Meter Series D Style": "Ethno, Raute",
+   "Wonderful Love Rectangle": "Bunte Bögen, länglich",
+   "Long Striped Rectangle": "Streifen, länglich",
+   "Style Pink Rectangle": "Kreuzmuster, Koralle, länglich",
+   "Style Lake Blue Rectangle": "Kreuzmuster, Hellblau, länglich",
+   "Style Deep Coffee Rectangle": "Kreuzmuster, Dunkelbraun, länglich",
+   "Style Camel Rectangle": "Kreuzmuster, Ockergelb, länglich",
+   "Trendy Rectangle": "Zickzack auf Dunkelblau, länglich",
+   "Yellow Rectangle": "Dreiecke, Gelb, länglich",
+   "Lake Blue Rectangular": "Dreiecke, Hellblau, länglich"
+  }
+ },
+ "chiffon-schleier-mit-perlen-667456": {
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "1Snow White": "1 Schneeweiss",
+   "2Cream White": "2 Cremeweiss",
+   "3 Pearl White": "3 Perlweiss",
+   "4 Pear White": "4 Birnenweiss",
+   "5 Almond White": "5 Mandelweiss",
+   "6 Ivory White": "6 Elfenbein",
+   "7 Milk Apricot": "7 Milchapricot",
+   "8 Linen": "8 Leinen",
+   "9 Cinnamon": "9 Zimt",
+   "10 Vanilla Yellow": "10 Vanillegelb",
+   "11 Reed Yellow": "11 Schilfgelb",
+   "12 Milk Tea": "12 Milchtee",
+   "13 Light Khaki": "13 Helles Khaki",
+   "14 Pink Yellow": "14 Rosagelb",
+   "15 Khaki Gray": "15 Khakigrau",
+   "16 Nude Pink": "16 Nude-Rosa",
+   "17 Umber": "17 Umbra",
+   "18 Brick Brown": "18 Ziegelbraun",
+   "19 Willow Leaf Green": "19 Weidengrün",
+   "20 Avocado Color": "20 Avocado",
+   "21 Wasabi Green": "21 Wasabigrün",
+   "22 Green Mustard Green": "22 Senfgrün",
+   "23 Olive Yellow": "23 Olivgelb",
+   "24 Olive": "24 Oliv",
+   "25 Military Green": "25 Militärgrün",
+   "26 Pine And Bamboo Color": "26 Bambusgrün",
+   "27 Pine Leaf Color": "27 Kieferngrün",
+   "28 Grass Yellow": "28 Grasgelb",
+   "29 Spring Willow": "29 Frühlingsgrün",
+   "30 Matcha": "30 Matcha",
+   "31 Goose Yellow": "31 Gänsegelb",
+   "32 Mustard Yellow": "32 Senfgelb",
+   "33 Sunflower": "33 Sonnenblume",
+   "34 Walnut Yellow": "34 Walnussgelb",
+   "35 Honey Orange": "35 Honigorange",
+   "36 Golden Tea Orange": "36 Teegold",
+   "37 Azure": "37 Azurblau",
+   "38 Ethereal Blue": "38 Zartblau",
+   "39 Pearl Blue": "39 Perlblau",
+   "40 Thousand Grass Blue": "40 Graublau",
+   "41 Don't Forget Blue": "41 Vergissmeinnicht",
+   "42 Dew Blue": "42 Taublau",
+   "43 Stone Washed Blue": "43 Waschblau",
+   "44 Morandi": "44 Gedecktes Blau",
+   "45 Haze Blue": "45 Dunstblau",
+   "46 Powder Green": "46 Pudergrün",
+   "47 Water Light Onion": "47 Hellgrün",
+   "48 Emerald Green": "48 Smaragdgrün",
+   "49 Summer Bamboo": "49 Bambus",
+   "50 Thin Onion Greenpale Green": "50 Lauchgrün",
+   "51 Mint Green": "51 Mintgrün",
+   "52 Mint Blue": "52 Mintblau",
+   "53 Agate Green": "53 Achatgrün",
+   "54 Emerald": "54 Smaragd",
+   "55 Honey Orange": "55 Honiggelb",
+   "56 Cream Orange": "56 Cremeorange",
+   "57 Coral": "57 Koralle",
+   "58 Dutch Pink": "58 Holländisch Rosa",
+   "59 Red Peach Soil": "59 Pfirsichrot",
+   "60 Wheat Color": "60 Weizen",
+   "61 Red Coral": "61 Rote Koralle",
+   "62 Sun Orange": "62 Sonnenorange",
+   "63 Crimson": "63 Karminrot",
+   "64 Hemerocallis": "64 Taglilie",
+   "65 Marigold Orange": "65 Ringelblume",
+   "66 Pure Orange": "66 Orange",
+   "67 Orange Red": "67 Orangerot",
+   "68 Maple Leaf Red": "68 Ahornrot",
+   "69 Begonia Red": "69 Begonienrot",
+   "70 Strawberry Red": "70 Erdbeerrot",
+   "71 Rust Red": "71 Rostrot",
+   "72 Lihua Red": "72 Tiefrot",
+   "73 Rose Gray": "73 Rosagrau",
+   "74 Thin Vine Pink": "74 Hellrosa",
+   "75 Peach Blossom": "75 Pfirsichblüte",
+   "76 Wild Rose": "76 Wildrose",
+   "77 Rose": "77 Rose",
+   "78 Coral Red": "78 Korallenrot",
+   "79 Begonia Pink": "79 Begonienrosa",
+   "80 Cherry Blossom": "80 Kirschblüte",
+   "81 Changchun Pink": "81 Zartrosa",
+   "82 Morning Purple": "82 Morgenviolett",
+   "83 Flower De Luce": "83 Schwertlilie",
+   "84 Lavender": "84 Lavendel",
+   "85 Lilac Purple": "85 Flieder",
+   "86 Western Pink": "86 Kräftiges Rosa",
+   "87 Thin Rattan Purple": "87 Blassviolett",
+   "88 Crystal Purple": "88 Kristallviolett",
+   "89 Violet": "89 Veilchen",
+   "90 Amethyst Blue": "90 Amethystblau",
+   "91 Gull Gray": "91 Möwengrau",
+   "92 Gray Like Agate": "92 Achatgrau",
+   "93 Smoky Gray": "93 Rauchgrau",
+   "94 Smoky Gray": "94 Rauchgrau, dunkel",
+   "95 Ultramarine Blue": "95 Ultramarin",
+   "96 Deep Haze Blue": "96 Dunkles Dunstblau",
+   "97 Night Blue": "97 Nachtblau",
+   "98 Indigo": "98 Indigo",
+   "99 French Blue": "99 Französisch Blau"
+  }
+ },
+ "herrenarmbanduhr-multifunktional-623900": {
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "3022 Black Belt": "Schwarz, glattes Band",
+   "3022 Brown Belt": "Dunkelbraun, glattes Band",
+   "3022 Khaki Belt": "Hellbraun, glattes Band",
+   "3022 Gray Belt": "Grau, glattes Band",
+   "3022 Red Tread Belt": "Schwarz mit roter Naht",
+   "3022 Black Nylon Strap": "Schwarz, Textilband",
+   "3022 Green Nylon Strap": "Grün, Textilband",
+   "3022 Blue Nylon Strap": "Blau, Textilband",
+   "3022 Brown Nylon Strap": "Braun, Textilband",
+   "3022 Rubber Band": "Schwarz, Gummiband"
+  },
+  "nur": "^3022 (.* Belt|(Black|Green|Blue|Brown) Nylon Strap|Rubber Band)$"
+ },
+ "kugelkettchen-halskette-632800": {
+  "namen": {
+   "style": "Buchstabe"
+  },
+  "werte": {
+   "A": "A",
+   "B": "B",
+   "C": "C",
+   "D": "D",
+   "E": "E",
+   "F": "F",
+   "G": "G",
+   "H": "H",
+   "I": "I",
+   "J": "J",
+   "K": "K",
+   "L": "L",
+   "M": "M",
+   "N": "N",
+   "O": "O",
+   "P": "P",
+   "Q": "Q",
+   "R": "R",
+   "S": "S",
+   "T": "T",
+   "U": "U",
+   "V": "V",
+   "W": "W",
+   "X": "X",
+   "Y": "Y",
+   "Z": "Z"
+  },
+  "nur": "-January$"
+ },
+ "mecca-bauklotz-623200": {
+  "ohne": "^Set1$",
+  "namen": {
+   "Color": "Modell"
+  },
+  "werte": {
+   "Saudi Arabia Mai": "Kaaba",
+   "Set2": "Kaaba und Felsendom",
+   "Set3": "Kaaba, Felsendom und Moschee"
+  }
+ },
+ "naturliche-magnetische-wimpern-langlebig-618900": {
+  "nur": "W Upgrade$",
+  "namen": {
+   "Specifications": "Modell"
+  },
+  "werte": {
+   "Soft Silk Black": "Modell 1",
+   "Pudding Black": "Modell 2",
+   "Very Black Night": "Modell 3",
+   "Cold Fog Black": "Modell 4",
+   "Ice Crystal Black": "Modell 5",
+   "MM01": "Modell 6",
+   "MM06": "Modell 7",
+   "W01": "Modell 8",
+   "W02": "Modell 9",
+   "W03": "Modell 10",
+   "W04": "Modell 11",
+   "W05": "Modell 12",
+   "W06": "Modell 13",
+   "W Upgrade": "W Upgrade"
+  }
+ },
+ "hd-wasserdichter-endoskop-mit-bildschirm-b72685": {
+  "nur": "^(A )?(1|5|10)M-Dual lens$",
+  "namen": {
+   "Style": "Ausführung",
+   "Model": "Kamera"
+  },
+  "werte": {
+   "1M": "Pistolengriff, Kabel 1 m",
+   "5M": "Pistolengriff, Kabel 5 m",
+   "10M": "Pistolengriff, Kabel 10 m",
+   "A 1M": "Handgerät, Kabel 1 m",
+   "A 5M": "Handgerät, Kabel 5 m",
+   "A 10M": "Handgerät, Kabel 10 m",
+   "Dual lens": "zwei Linsen"
+  }
+ },
+ "seilzug-trainingsgerat-mit-kletterseil-0c1d1d": {
+  "namen": {
+   "Color": "Ausführung"
+  },
+  "werte": {
+   "Set 1": "Set mit Stange und Umlenkrolle",
+   "Set 2": "Set mit Stange, Umlenkrolle und Trizepsseil",
+   "Color biceps muscle rope 70cm": "Trizepsseil 70 cm, Schwarz und Rot",
+   "Color biceps muscle rope 90cm": "Trizepsseil 90 cm, Schwarz und Rot",
+   "Double head": "Trizepsseil mit zwei Enden, Schwarz",
+   "Single head": "Zugseil mit einem Ende, Schwarz"
+  },
+  "nur": "^Set [12]$"
+ },
+ "massagepistole-mit-4-aufsatzen-e7b240": {
+  "nur": "^EU-",
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "EU": "EU",
+   "A2 lucid": "Transparent",
+   "Black": "Schwarz",
+   "Carbon fiber": "Carbon-Optik",
+   "Silver": "Silber",
+   "EVA box": "EVA-Koffer"
+  }
+ },
+ "kidus-80-beech-holzbausteine-e44eef": {
+  "namen": {
+   "Color": "Ausführung"
+  },
+  "werte": {
+   "Type2": "Bunt, 80 Stück im Eimer",
+   "100blocks original": "Natur, 100 Stück"
+  }
+ },
+ "mosaik-puzzle-set-17-8-8-cm-909120": {
+  "ohne": "^Benz",
+  "namen": {
+   "Color": "Modell"
+  },
+  "werte": {
+   "G63 Black Knight": "Geländewagen, Schwarz matt",
+   "G63 Mairui white": "Geländewagen, Weiss",
+   "G63 Mairui black": "Geländewagen, Schwarz mit Dachträger",
+   "AMG GTR": "Sportwagen, Grau und Gelb",
+   "Flaming Horse Orange": "Geländewagen, Orange",
+   "Land Rover Defender": "Geländewagen, Grau",
+   "Defender": "Expeditionswagen, Gelb",
+   "Discovery4": "Familien-SUV, Dunkelgrau",
+   "Kuluze V2": "Geländewagen, Gelb und Weiss",
+   "Tantu 4X4 Blue": "Pick-up, Blau",
+   "Tantu 4X4 yellow": "Pick-up, Gelb"
+  }
+ },
+ "led-mini-steuerung-mit-anschlusskabeln-625600": {
+  "namen": {
+   "Color": "Ausführung"
+  },
+  "werte": {
+   "HGLRCLEDMINI38mm": "4 Leisten zu 38 mm mit Steuerung",
+   "HGLRCLEDLite25mm": "4 Leisten zu 25 mm mit Steuerung",
+   "LED Mini Controller": "nur Steuerung",
+   "HGLRC": "HGLRC"
+  }
+ },
+ "katzenstreu-filterbeutel-mit-zugband-7-stuck-654700": {
+  "namen": {
+   "Style": "Ausführung",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Set 1": "6 mit Löchern, 1 ohne",
+   "Set 2": "7 ohne Löcher",
+   "S": "S, 79 × 46 cm",
+   "L": "L, 94 × 46 cm"
+  }
+ },
+ "gehause-lichtblende-fur-netzteilabdeckung-734784": {
+  "ohne": "^ROG",
+  "namen": {
+   "style": "Ausführung"
+  },
+  "werte": {
+   "Musical note pattern  30cm": "Blende mit Notenmuster, 30 cm",
+   "Musical note pattern  32cm": "Blende mit Notenmuster, 32 cm",
+   "Standard controller": "nur Steuerung mit Fernbedienung",
+   "Synchronous controller": "nur Steuerung, mit Mainboard-Anschluss"
+  }
+ },
+ "metallarmband-mit-doppelreihigen-strasssteinen-292800": {
+  "schnitt": "^(.+?)\\s*-(\\d+-\\d+.*)$",
+  "namen": {
+   "Color": "Farbe",
+   "style": "Für Uhrengrösse"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Rose gold": "Roségold",
+   "Silver": "Silber",
+   "38-40MM": "38 und 40 mm",
+   "42-44MM": "42 und 44 mm",
+   "Black ": "Schwarz"
+  }
+ },
+ "katzen-und-hundeneckband-735360": {
+  "schnitt": "^(.+?)\\s*-(\\d+-\\d+.*)$",
+  "namen": {
+   "Size": "Halsumfang"
+  },
+  "werte": {
+   "Brown": "Braun",
+   "20-23cm": "20 bis 23 cm",
+   "23-26cm": "23 bis 26 cm",
+   "26-29cm": "26 bis 29 cm",
+   "29-35cm": "29 bis 35 cm"
+  }
+ },
+ "corn-fleece-tatami-kissen-c3c548": {
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "Brown": "Braun",
+   "Pea green": "Erbsengrün",
+   "Blue": "Blau",
+   "Navy Blue": "Marineblau",
+   "Pink": "Rosa",
+   "Light Blue": "Hellblau",
+   "Orange": "Orange",
+   "48×48cm": "48 × 48 cm",
+   "48x48cm": "48 × 48 cm"
+  }
+ },
+ "atmungsaktiver-keramik-blumentopf-aus-lila-ton-607900": {
+  "nur": "^(Gao Lan Medium|Gao Lan Large|Galant Large|Gao Lan Super Large|Blue High Blue Medium|Blue High Blue Large|Blue Galant Large|Blue Oversized|Light Green High Blue Medium|Light Green High Blue Large|Light Green Extra Large|Light Green Oversized|Yellow High Blue Medium|Yellow High Blue Large|Yellow Galant Large|Yellow Oversized)-",
+  "namen": {
+   "Color": "Farbe und Grösse"
+  },
+  "werte": {
+   "Gao Lan Medium": "Braun, 17 × 25 cm",
+   "Gao Lan Large": "Braun, 20,5 × 27 cm",
+   "Galant Large": "Braun, 23,5 × 29,5 cm",
+   "Gao Lan Super Large": "Braun, 26 × 32 cm",
+   "Blue High Blue Medium": "Blau, 17 × 25 cm",
+   "Blue High Blue Large": "Blau, 20,5 × 27 cm",
+   "Blue Galant Large": "Blau, 23,5 × 29,5 cm",
+   "Blue Oversized": "Blau, 26 × 32 cm",
+   "Light Green High Blue Medium": "Graugrün, 17 × 25 cm",
+   "Light Green High Blue Large": "Graugrün, 20,5 × 27 cm",
+   "Light Green Extra Large": "Graugrün, 23,5 × 29,5 cm",
+   "Light Green Oversized": "Graugrün, 26 × 32 cm",
+   "Yellow High Blue Medium": "Ockergelb, 17 × 25 cm",
+   "Yellow High Blue Large": "Ockergelb, 20,5 × 27 cm",
+   "Yellow Galant Large": "Ockergelb, 23,5 × 29,5 cm",
+   "Yellow Oversized": "Ockergelb, 26 × 32 cm",
+   "Medium Purple Sand": "Ton"
+  }
+ },
+ "memory-cotton-schmetterlingskissen-mit-gelschi-61e6eb": {
+  "ohne": "^2XGel",
+  "namen": {
+   "Color": "Farbe",
+   "Dimensions": "Grösse"
+  },
+  "werte": {
+   "Gel Navy": "Marineblau, mit Gel",
+   "Blue": "Blaue Gelfläche, ohne Bezug",
+   "Gel Grey": "Grau, mit Gel",
+   "Navy": "Marineblau",
+   "Silver Grey": "Silbergrau",
+   "Gel Purple": "Violett, mit Gel",
+   "Coffee": "Braun",
+   "Beige": "Beige",
+   "Gel Beige": "Beige, mit Gel",
+   "Gel White": "Weiss, mit Gel",
+   "Purple": "Violett",
+   "50X30cm": "50 × 30 cm",
+   "50x30x10cm": "50 × 30 cm",
+   "50×30×10cm": "50 × 30 cm",
+   "60X34cm": "60 × 34 cm",
+   "60x40x11cm": "60 × 40 cm",
+   "60×40×11cm": "60 × 40 cm"
+  }
+ },
+ "wasserdichter-rucksack-aus-nylon-20-35-l-946368": {
+  "ohne": "^Purplish Red-",
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Red": "Rot",
+   "Wine Red": "Pink",
+   "Purple": "Violett",
+   "Black": "Schwarz",
+   "Khaki": "Khaki",
+   "Brown": "Dunkelbraun",
+   "Lake Blue": "Türkis",
+   "Sapphire Blue": "Marineblau",
+   "Gray": "Grau",
+   "Army Color": "Olivgrün",
+   "Purplish Red": "Beere",
+   "Light Purple": "Helles Violett",
+   "T1368": "Klein, 27 × 37 cm",
+   "T0989": "Mittel, 31 × 42 cm",
+   "T1377": "Gross, 33 × 47 cm"
+  }
+ },
+ "malset-mit-zeichenbrett-fur-kinder-241344": {
+  "ohne": "^8rowsof",
+  "namen": {
+   "Color": "Malvorlagen"
+  },
+  "werte": {
+   "8rows of paints 8pens 1ap": "Hasen und Tiere",
+   "8rows of pigments 8pens 1pa": "Fische und Tiere",
+   "8rows of pigments 8pens 1pb": "Mädchen und Puppen",
+   "19X27CM": "19 × 27 cm",
+   "50pictures": "50 Bilder"
+  }
+ },
+ "3d-masken-stativ-aus-umweltfreundlichem-kunsts-440a59": {
+  "nur": "-100pcs$",
+  "namen": {
+   "Color": "Grösse",
+   "Quantity": "Menge"
+  },
+  "werte": {
+   "X2 1": "Gross, 11 × 9 cm",
+   "X2 3": "Klein, 10 × 8 cm",
+   "100pcs": "100 Stück"
+  }
+ },
+ "armbanduhr-mit-doppelkalender-quarz-658200": {
+  "namen": {
+   "Color": "Farbe",
+   "Style": "Modell"
+  },
+  "werte": {
+   "Black Authentic Leather Blue": "Schwarz, Zifferblatt Blau",
+   "Black Authentic Leather Gold": "Schwarz, Zifferblatt Schwarz",
+   "Brown Leather And Blue Surface": "Braun, Zifferblatt Blau",
+   "Brown Leather Black Surface": "Braun, Zifferblatt Schwarz",
+   "Brown Leather Gold Surface": "Braun, Zifferblatt Gold",
+   "Brown Leather White Surface": "Braun, Zifferblatt Weiss",
+   "Male Style": "Herrenmodell, gross",
+   "Female Style": "Damenmodell, klein"
+  }
+ },
+ "herren-chronograph-mit-metallband-und-datumsan-610000": {
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "2383J Gold": "Gold",
+   "2383JH Gold Black Chain": "Schwarz mit goldenen Zeigern",
+   "2383Y Silver": "Silber",
+   "2383YH Silver Black Chain": "Schwarz mit silbernen Zeigern"
+  }
+ },
+ "sternenhimmel-projektor-29-cm-ef9320": {
+  "namen": {
+   "Color": "Ausführung",
+   "style": "Anschluss"
+  },
+  "werte": {
+   "Black": "Bausatz, warmweisses Licht",
+   "New Talent does not rotate": "Dreifarbig, in vier Stufen dimmbar",
+   "USB": "USB"
+  }
+ },
+ "drahtloser-beamer-232256": {
+  "nur": "-EU$",
+  "namen": {
+   "Specifications": "Speicher",
+   "Electrical outlet": "Stecker"
+  },
+  "werte": {
+   "2G Plus 16g": "2 GB RAM, 16 GB Speicher",
+   "4G Plus 32g": "4 GB RAM, 32 GB Speicher",
+   "EU": "EU"
+  }
+ },
+ "aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben": {
+  "nur": "-EU( WiFi)?$",
+  "namen": {
+   "Color": "Farbe",
+   "Style": "Ausführung"
+  },
+  "werte": {
+   "Deep wood grain": "Dunkles Holz",
+   "Light wood grain": "Helles Holz",
+   "EU": "ohne WLAN",
+   "EU WiFi": "mit WLAN"
+  }
+ },
+ "edelstahl-armreif-couleur-verstellbar-gold": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Buchstabe"
+  },
+  "werte": {
+   "Silver": "Silberfarben",
+   "Rose Gold": "Roségoldfarben",
+   "Gold": "Goldfarben",
+   "A style": "A",
+   "B style": "B",
+   "C style": "C",
+   "D style": "D",
+   "E style": "E",
+   "F style": "F",
+   "G style": "G",
+   "H Style": "H",
+   "I Style": "I",
+   "J Style": "J",
+   "K Style": "K",
+   "L Style": "L",
+   "M Style": "M",
+   "N Style": "N",
+   "O Style": "O",
+   "P Style": "P",
+   "Q Style": "Q",
+   "R Style": "R",
+   "S Style": "S",
+   "T Style": "T",
+   "U Style": "U",
+   "V Style": "V",
+   "W Style": "W",
+   "XStyle": "X",
+   "Y Style": "Y",
+   "Z Style": "Z"
+  }
+ },
+ "kuhlmatte-fur-hunde-katzen-ice-silk-selbstkuhlend-waschbar": {
+  "nur": "^(Blue|Gray|Pink|Brown|Grey|Dark Brown)-.*-1PCS$",
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse",
+   "quantity": "Menge"
+  },
+  "werte": {
+   "Blue": "Blau",
+   "Gray": "Hellgrau",
+   "Pink": "Rosa",
+   "Brown": "Braun",
+   "Grey": "Dunkelgrau mit Rand",
+   "Dark Brown": "Dunkelbraun mit Rand",
+   "XS": "XS, 40 × 30 cm",
+   "S": "S, 50 × 40 cm",
+   "M": "M, 62 × 50 cm",
+   "L": "L, 70 × 55 cm",
+   "XL": "XL, 100 × 75 cm",
+   "XXL": "XXL, 150 × 100 cm",
+   "1PCS": "1 Stück"
+  }
+ },
+ "glitzer-armband-aus-edelstahl-fur-apple-watch-495040": {
+  "nur": "^(Black|Gold|Rose Gold|Silver)-",
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Für Uhrengrösse",
+   "style": "Ausführung"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Gold": "Gold",
+   "Rose Gold": "Roségold",
+   "Silver": "Silber",
+   "38mm": "38 mm",
+   "40mm": "40 mm",
+   "42mm": "42 mm",
+   "44mm": "44 mm",
+   "Strap only": "nur Armband",
+   "Strap and case": "Armband und Gehäuserahmen"
+  }
+ },
+ "kunstleder-fur-taschen-und-tischsets-1-8-mm-stark-282240": {
+  "namen": {
+   "Color": "Typ",
+   "Dimensions": "Farbe laut Farbkarte"
+  },
+  "werte": {
+   "B288": "B288",
+   "Color1": "1 Schwarzblau",
+   "Color2": "2 Aubergine",
+   "Color3": "3 Dunkelblau",
+   "Color4": "4 Petrolblau",
+   "Color5": "5 Dunkelpetrol",
+   "Color6": "6 Dunkelgrau",
+   "Color7": "7 Graugrün",
+   "Color8": "8 Blaugrau",
+   "Color9": "9 Grauviolett",
+   "Color10": "10 Mauve",
+   "Color11": "11 Beere",
+   "Color12": "12 Altrosa dunkel",
+   "Color13": "13 Marineblau",
+   "Color14": "14 Weinrot",
+   "Color15": "15 Himbeerrot",
+   "Color16": "16 Rot",
+   "Color17": "17 Hellrot",
+   "Color18": "18 Pink",
+   "Color19": "19 Rostrot",
+   "Color20": "20 Flieder",
+   "Color21": "21 Taubengrau",
+   "Color22": "22 Jeansblau",
+   "Color23": "23 Hellblaugrau",
+   "Color24": "24 Hellblau",
+   "Color25": "25 Himmelblau",
+   "Color26": "26 Altrosa",
+   "Color27": "27 Rosa",
+   "Color28": "28 Hellrosa",
+   "Color29": "29 Rosa kühl",
+   "Color30": "30 Rotbraun",
+   "Color31": "31 Braun",
+   "Color32": "32 Rosa kräftig",
+   "Color33": "33 Rosabraun",
+   "Color34": "34 Taupe",
+   "Color35": "35 Sand",
+   "Color36": "36 Hellgrau",
+   "Color37": "37 Silbergrau",
+   "Color38": "38 Grau",
+   "Color39": "39 Weiss",
+   "Color40": "40 Reinweiss",
+   "Color41": "41 Violettgrau schimmernd",
+   "Color42": "42 Bronze schimmernd",
+   "Color43": "43 Blaugrau schimmernd",
+   "Color44": "44 Dunkelbraun"
+  }
+ },
+ "u-form-schwangerschaftsschlafkissen-e880a0": {
+  "nur": "^(C Blue|A Pink|Gray|A Yellow|A white|Purple|Blue|D Purple|A green|B Purple|C Pink|Sky blue|G Pink|B Blue|H Pink|Green|B Yellow|C Purple|Dark purple|A gray|E Blue|E Pink|C Yellow|F Pink|Orange|Blue grey|B white|J Pink|B Pink|Red|Brown|Dark gray|D gray|B gray|F blue)-1\\.5kg$",
+  "namen": {
+   "Color": "Farbe",
+   "style": "Gewicht"
+  },
+  "werte": {
+   "C Blue": "Hellblau mit Mond und Sternen",
+   "A Pink": "Pink und Hellblau",
+   "Gray": "Graublau",
+   "A Yellow": "Gelb und Braun",
+   "A white": "Weiss",
+   "Purple": "Flieder und Pink",
+   "Blue": "Hellblau und Pink",
+   "D Purple": "Flieder",
+   "A green": "Hellgrün",
+   "B Purple": "Violett",
+   "C Pink": "Koralle",
+   "Sky blue": "Himmelblau",
+   "G Pink": "Pink und Dunkelgrau",
+   "B Blue": "Blau mit Wolken",
+   "H Pink": "Pink mit Punkten",
+   "Green": "Grün",
+   "B Yellow": "Apricot",
+   "C Purple": "Flieder und Hellblau",
+   "Dark purple": "Dunkelviolett",
+   "A gray": "Hellgrau",
+   "E Blue": "Hellblau und Weiss",
+   "E Pink": "Rosa und Hellblau",
+   "C Yellow": "Gelb",
+   "F Pink": "Rosa und Violett",
+   "Orange": "Orange",
+   "Blue grey": "Hellgrau und Dunkelblau",
+   "B white": "Cremeweiss",
+   "J Pink": "Rosa mit Wolken",
+   "B Pink": "Hellrosa",
+   "Red": "Pinkrot",
+   "Brown": "Braun",
+   "Dark gray": "Dunkelgrau und Hellblau",
+   "D gray": "Hellgrau und Weiss",
+   "B gray": "Hellgrau und Rosa",
+   "F blue": "Türkis mit Hasen",
+   "1.5kg": "1,5 kg"
+  }
  }
 }

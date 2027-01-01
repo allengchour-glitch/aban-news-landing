@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { istTeil, urteilTeile } from './nur_zubehoer.mjs';
+let n = 0; const gl = (a, b, t) => { n++; assert.deepEqual(a, b, t); };
+for (const x of ['Nur Netzteil (EU)', 'Nur Deckel', 'Ersatzfilter 3 Stück', 'Leerer Karton', 'Karton', 'Verpackung', 'Color box', 'Filter', 'Filter 6 Stück', 'Weiss Filter', 'Pumpe', 'Düse 2', 'Kissenbezug', 'Tragetasche', 'Fernbedienung', 'Akku', 'Batterie 2000mAh', 'Kabel', 'Patrone', 'Kaminrohr', 'Schleifkopf', 'Bürstenkopf 2 Stück', 'Refill', 'Zubehörset', 'Accessories', 'Spare battery', 'Schutzhülle Schwarz']) gl(istTeil(x), true, x);
+for (const x of ['', 'Schwarz', 'Schwarz Akku', 'Weiss USB', 'Topf mit Deckel', 'Ohne Netzteil', 'Gerät und Netzteil', 'Set + Tasche', 'Kompletter Bausatz', 'Einzelne Bratpfanne', 'Nurbs', 'Filterkaffee', 'Grillbürste, Braun', 'Papierkorb', 'Griffbereit']) gl(istTeil(x), false, x);
+const v = (title, price, kaufbar, position, gramm) => ({ title, price: String(price), availableForSale: kaufbar, position, gramm });
+// Hauptprodukt ausverkauft
+gl(urteilTeile([v('Fritteuse Schwarz', 129.9, false, 1), v('Ersatzkorb', 15.9, true, 2)])?.art, 'hauptware-weg', 'Heissluftfritteuse');
+gl(urteilTeile([v('Plattform 3 m', 299, false, 1), v('Pumpe', 39.9, true, 2), v('Tragetasche', 29.9, true, 3)]), { art: 'hauptware-weg', kaufbar: ['Pumpe 39.9', 'Tragetasche 29.9'], weg: ['Plattform 3 m 299'] });
+gl(urteilTeile([v('Plattform', 60, false, 1), v('Pumpe', 39.9, true, 2)]), null, 'Teil zu teuer: kein klarer Fall'); gl(urteilTeile([v('Plattform', 299, false, 1), v('Pumpe', 39.9, true, 2), v('Plattform klein', 199, true, 3)])?.art, 'teil-zuerst', 'Hauptprodukt noch kaufbar, steht aber hinten');
+gl(urteilTeile([v('Plattform', 80, false, 1), v('Pumpe', 40, true, 2)])?.art, 'hauptware-weg', 'genau die Hälfte'); gl(urteilTeile([v('Rot', 80, false, 1), v('Blau', 30, true, 2)]), null, 'Farbe ist kein Teil'); gl(urteilTeile([v('Ersatzfilter', 80, false, 1), v('Filter', 30, true, 2)]), null, 'es gab nie ein Hauptprodukt');
+// Teil vorausgewählt
+gl(urteilTeile([v('Leerer Karton', 14.9, true, 1), v('Napf Weiss', 32.9, true, 2)]), { art: 'teil-zuerst', erst: 'Leerer Karton 14.9', daneben: ['Napf Weiss 32.9'] });
+gl(urteilTeile([v('Napf Weiss', 32.9, true, 2), v('Leerer Karton', 14.9, true, 1)])?.art, 'teil-zuerst', 'Reihenfolge nach Position'); gl(urteilTeile([v('Napf Weiss', 32.9, true, 1), v('Leerer Karton', 14.9, true, 2)]), null, 'Hauptprodukt vorn');
+gl(urteilTeile([v('Brunnen', 44.9, false, 1), v('Filter', 16.9, true, 2), v('Brunnen Grau', 45.9, true, 3)])?.art, 'teil-zuerst', 'erste kaufbare zählt'); gl(urteilTeile([v('Filter', 40, true, 1), v('Brunnen', 45, true, 2)]), null, 'fast gleich teuer');
+gl(urteilTeile([v('Weiss', 16.9, true, 1, 60), v('Rosa', 44.9, true, 2, 900), v('Grau', 45.9, true, 3, 900)])?.art, 'teil-zuerst', 'viel leichter und billiger: «Weiss» war die Filterpackung'); gl(urteilTeile([v('Weiss', 16.9, true, 1, 500), v('Rosa', 44.9, true, 2, 900)]), null, 'nicht viel leichter');
+gl(urteilTeile([v('Weiss', 16.9, true, 1, 0), v('Rosa', 44.9, true, 2, 900)]), null, 'Gewicht fehlt'); gl(urteilTeile([v('Klein', 16.9, true, 1, 60), v('Gross', 44.9, true, 2, 900)]), null, 'kleine Grösse'); gl(urteilTeile([v('30 cm', 16.9, true, 1, 60), v('90 cm', 44.9, true, 2, 900)]), null, 'Masse'); gl(urteilTeile([v('Rot / S', 16.9, true, 1, 60), v('Rot / XL', 44.9, true, 2, 900)]), null, 'Kleidergrösse');
+gl(urteilTeile([v('Blau', 60.9, true, 1, 100), v('6 Stk. Blau', 345.9, true, 2, 600)]), null, 'Grosspackung daneben'); gl(urteilTeile([v('Beige', 17.9, true, 1, 100), v('Beige, mit Rucksack', 57.9, true, 2, 900)]), null, 'Set daneben');
+gl(urteilTeile([v('Plattform', 299, false, 1), v('Pumpe', 39.9, true, 2), v('Pumpe 12', 160, true, 3)]), null, 'teuerstes Teil über der Hälfte'); gl(urteilTeile([v('Plattform', 299, false, 1), v('Pumpe', 20, true, 2), v('Blau', 30, true, 3)])?.art, 'teil-zuerst', 'nicht alle kaufbaren sind Teile'); gl(urteilTeile([v('Filter', 10, true, 1), v('Patrone', 40, true, 2)]), null, 'nur Teile zur Wahl');
+// Grenzen
+gl(urteilTeile([]), null); gl(urteilTeile(null), null); gl(urteilTeile([v('Filter', 10, true, 1)]), null, 'eine Ausführung'); gl(urteilTeile([v('A', 10, false, 1), v('Filter', 2, false, 2)]), null, 'nichts kaufbar'); gl(urteilTeile([v('Filter', 0, true, 1), v('Brunnen', 45, true, 2)]), null, 'Preis fehlt');
+console.log(`nur_zubehoer: ${n} Prüfungen ok`);

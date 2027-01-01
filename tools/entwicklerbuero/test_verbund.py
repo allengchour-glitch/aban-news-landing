@@ -210,6 +210,18 @@ fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href 
         self.schreiben('data/shop-products.json', json.dumps(self.shop))
         self.assertEqual(self.stand()['audit'], 'gefunden')
 
+    def test_workbook_aus_dem_seitenbau_nur_mit_aktueller_konfiguration(self):
+        config = (self.root / 'js/checkout-config.js').read_text()
+        tag = '<script src="/js/checkout-config.js"></script>'
+        block = f'<script data-checkout-config>\n{config}</script>'
+        gebaut = self.audit.replace(tag, block)
+        self.schreiben('ki-sichtbarkeit-audit.html', gebaut)
+        self.assertEqual(self.stand()['audit'], 'gefunden')
+        for falsch in (gebaut.replace(block, block + block), self.audit.replace(tag, '') + block,
+                       gebaut.replace(block, block.replace('AUDIT_BUY_URL', 'ALT_BUY_URL'))):
+            self.schreiben('ki-sichtbarkeit-audit.html', falsch)
+            self.assertEqual(self.stand()['audit'], 'abweichung')
+
     def test_workbook_braucht_verkaufsseite_mit_mailrueckfall_und_katalogzuweisung(self):
         for alt, neu in (
             ('mailto:hallo@abannews.com?subject=KI-Sichtbarkeits-Audit', 'mailto:hallo@abannews.com?subject=Monitor'),

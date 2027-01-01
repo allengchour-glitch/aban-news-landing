@@ -42,7 +42,7 @@ window.DanielCoach=(()=>{
   try{laut=localStorage.getItem(key)!=='aus'}catch(_){}
   let frei=false, begruesst=false, erklaert=false, spricht=null, gespraech='', unterbrochenBis=0, aktiv=false, zustand='', aktion='', ziel='', timer=0, ansage=0;
   const audio=new Audio(), augen=matchMedia('(prefers-reduced-motion: reduce)');
-  const still=()=>document.hidden||!frei||!laut;
+  const still=()=>document.documentElement.classList.contains('fokusAn')||document.hidden||!frei||!laut;
   const sauber=s=>String(s).toLowerCase().replace(/[^a-z0-9äöüß]+/g,' ').trim();
   const stueck=()=>window.Stuecke?.stand?.();
   const stand=()=>window.Studio?.stand?.()||{};
@@ -58,7 +58,7 @@ window.DanielCoach=(()=>{
     ton.querySelector('span').textContent=laut?'Stimme an':'Stimme aus';
     mic.setAttribute('aria-pressed',String(aktiv));
     mic.querySelector('span').textContent=aktiv?'Mikro aus':'Sprachsteuerung';
-    $('dcModus').textContent=spricht?'Spricht':aktiv?zustand==='listening'?'Hört zu':'Startet …':laut?'Dein Lehrer':'Leise';
+    $('dcModus').textContent=spricht?'Spricht':aktiv?zustand==='listening'?'Hört zu':'Startet …':laut?'KI-Lehrer':'Leise';
     bar.classList.toggle('dcRedet',!!spricht);
   }
   function gesicht(i){
@@ -311,7 +311,8 @@ window.DanielCoach=(()=>{
           raum?'Wähle eine Aufnahme oder einen Songlink.':
           wahl?'Welches Stück möchtest du lernen?':
           dialog?'Wie kann ich dir helfen?':
-          vorher?kurs.titel+' · '+kurs.bpm+' BPM':'Ich zeige dir die Übung oder ein ganzes Stück.';
+          kurs.kurs==='gitarre'&&kurs.nr===0?'Zähle bis vier. Spiele Kick und Tap im Wechsel.':
+          kurs.titel?kurs.titel+' · '+kurs.bpm+' BPM':'Was möchtest du heute spielen?';
         hinweis(text);
         if(vorher&&!still()&&!kritisch()&&(!dialog||griff||wahl)) {
           clearTimeout(ansage);
@@ -361,6 +362,7 @@ window.DanielCoach=(()=>{
   }
   // Ein Klick auf die bestehenden Studiotasten hat Vorrang vor einem spontanen Tipp.
   document.addEventListener('click',e=>{
+    if(document.documentElement.classList.contains('fokusAn'))return;
     clearTimeout(ansage);
     if(!frei&&e.isTrusted){
       freigeben();

@@ -1,0 +1,7 @@
+// Stellen in Ratgebern ersetzen: node artedit.mjs plan.json [{h,ers:[[alt,neu],...]}] LIVE=1 ; jede Stelle muss genau so oft vorkommen wie in n (Vorgabe 1)
+import { g } from '../tk/g.mjs'; import fs from 'fs'; const LIVE=process.env.LIVE==='1';const J=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const Z={ok:0,schon:0,fehler:0};const w=x=>x.replace(/\s+/g,'').replace(/&amp;/g,'&');
+const hol=async h=>(await g('query($q:String!){articles(first:5,query:$q){nodes{id handle title body translations(locale:"fr"){key}}}}',{q:'handle:'+h})).articles.nodes.find(a=>a.handle===h);
+for(const j of J){const a=await hol(j.h);if(!a){Z.fehler++;console.log('fehlt',j.h);continue}let d=a.body,schlecht=0;for(const [x,y,n=1] of j.ers){const k=d.split(x).length-1;if(k!==n){schlecht++;console.log('Stelle',k,'statt',n,'mal',j.h,x.slice(0,70).replace(/\n/g,' '));continue}d=d.split(x).join(y)}
+ if(schlecht){Z.fehler++;continue}if(d===a.body){Z.schon++;continue}console.log(j.h,a.body.length,'→',d.length,'fr:',a.translations.map(t=>t.key).join(',')||'keine');if(!LIVE){Z.ok++;continue}
+ fs.appendFileSync('art-vorher.jsonl',JSON.stringify({z:new Date().toISOString(),id:a.id,h:a.handle,body:a.body})+'\n');const r=(await g('mutation($id:ID!,$a:ArticleUpdateInput!){articleUpdate(id:$id,article:$a){userErrors{message}}}',{id:a.id,a:{body:d}})).articleUpdate.userErrors;if(r.length){Z.fehler++;console.log(j.h,r[0].message);continue}const n=await hol(j.h);if(w(n.body)===w(d))Z.ok++;else{Z.fehler++;console.log('Rücklesen anders',j.h)}}
+console.log(JSON.stringify(Z));

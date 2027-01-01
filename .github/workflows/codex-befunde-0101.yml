@@ -1,0 +1,56 @@
+name: Codex-Befunde 01.01.2027 lesen
+
+on:
+  workflow_dispatch:
+    inputs:
+      arten:
+        description: 'Befundarten, durch Komma getrennt (leer = alle)'
+        required: false
+        default: ''
+      grenze:
+        description: 'Höchstens so viele Produkte lesen'
+        required: false
+        default: '100'
+
+concurrency:
+  group: codex-befunde-0101
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  lauf:
+    name: Lauf
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            automation/lib
+            dropship/codex-befunde-0101
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regeln prüfen
+        run: node dropship/codex-befunde-0101/test.mjs
+      - name: Ist-Stand lesen
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          ARTEN_IN: ${{ inputs.arten }}
+          GRENZE_IN: ${{ inputs.grenze }}
+        run: |
+          ARTEN="$ARTEN_IN" GRENZE="$GRENZE_IN" AUSGABE=stand.json \
+            node dropship/codex-befunde-0101/lesen.mjs 2>&1 | tee protokoll.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codex-befunde-stand
+          path: |
+            protokoll.txt
+            stand.json
+          overwrite: true

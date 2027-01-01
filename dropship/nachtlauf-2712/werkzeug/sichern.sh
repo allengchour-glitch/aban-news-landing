@@ -1,0 +1,160 @@
+#!/bin/bash
+# Werkzeuge und Sicherungen ins Repo legen (keine Rohdaten des Lieferanten, keine Einkaufspreise)
+S=/tmp/claude-0/s/427061884732/scratchpad; Z=$S/wtsg/dropship/nachtlauf-2712
+mkdir -p $Z/werkzeug/bildmodell $Z/werkzeug/groessentabelle $Z/sicherung $Z/listen
+cd $S/gmc
+for f in artsetzen.mjs titeljob.py umfang.py properson.mjs groessefix.mjs varbild.mjs varblatt.py modebulk.mjs varbulk.mjs optsetzen.mjs entwurf5.mjs nurtag.mjs drcj.mjs sichern.sh zollname.mjs taschenjob.py namecheck.py kleinfix.mjs grammatik.py textholen.mjs zeigtext.py; do cp $f $Z/werkzeug/; done
+cp $S/tk/g.mjs $Z/werkzeug/g.mjs; cp $S/tk/hoch.mjs $Z/werkzeug/ 2>/dev/null
+for f in grholen.mjs grbild.py grladen.py grlesen.py grtafel.py grauswert.py grhtml.py grsetzen.mjs grschleife.sh grblatt.py grblatt2.py grersetzen.mjs grabgleich.py; do cp $f $Z/werkzeug/groessentabelle/; done
+cp $S/web2612/tafel.cjs $Z/werkzeug/groessentabelle/; cp $S/bildmodell/skripte/*.py $S/bildmodell/skripte/*.mjs $Z/werkzeug/bildmodell/; cp $S/bildmodell/konflikt.py $Z/werkzeug/bildmodell/
+for f in titel1 titel2 titel3 titel4 titel5 titel6 titel8 titel9 typo4 korr1 korr2 tasch1 tasch2 tasch3; do [ -f $f.txt ] && cp $f.txt $Z/listen/; done
+for f in p_mode p_konf p_um p_tasche p_schuh p_tkonf; do [ -f $S/bildmodell/$f.json ] && gzip -9 -n -c $S/bildmodell/$f.json > $Z/listen/$f.json.gz; done
+for f in art-vorher.jsonl gf-vorher.jsonl pp-vorher.jsonl opt-vorher.jsonl entwurf-vorher.jsonl nurtag-vorher.txt klein-vorher.jsonl remap-vorher.jsonl ring-vorher.jsonl teilen-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in grsetzen-ledger.txt gf-ledger.txt pp-ledger.txt; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in weg*.json gram_job.json klein[0-9]*.json titel*_job.json on1.json spez7.json tb1.json tb2.json tb3.json tb4.json typo*_job.json auto_job*.json tm_job.json textneu1.json bw*.json seosetz*.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+# Entwurfslisten (Marken, Recht) bewusst nicht im oeffentlichen Repo: der Stand steht als Tag am Artikel
+rm -f $Z/sicherung/liste-marke_*.json $Z/sicherung/liste-recht*.json
+mkdir -p $Z/werkzeug/texte
+for f in vokabel_regeln.mjs seotext.mjs textfix.mjs textliste.mjs vokdiff.mjs voktest.mjs seotest.mjs vokneu.mjs seobulk.mjs seotitelweg.mjs seoleer.mjs seoneu.mjs seoneu0.mjs seosetz.mjs andere.mjs anderecheck.mjs andere_fix.mjs phrasen.py podnamen.mjs podnamen.txt podcheck.mjs cjpunkte.mjs wort2.py wortpruef.py englisch.py zeig_en.py varz.mjs umlaut.json heil.py heil2.py heilfix.mjs satzfix.mjs kurzcheck.mjs bildweg.mjs bilder.mjs galerie.py gross.py gross2.py lupe.py markliste.py markocr.py markauswert.py nenn.mjs galerien.mjs optname.mjs tankini.mjs varliste.mjs tax.mjs bulkid.mjs titelbild.mjs putzen.mjs putzlauf.mjs putztest.mjs engsubj.py engsubj.json engsubjfix.mjs neublatt.py galblatt.py rechtpruef.mjs rechtpruef2.mjs suche.mjs; do [ -f $f ] && cp $f $Z/werkzeug/texte/; done
+for f in text-vorher.jsonl pod-vorher.jsonl andere-vorher.jsonl heil-vorher.jsonl seoleer-vorher.jsonl bildweg-vorher.jsonl titelbild-vorher.jsonl optname-vorher.jsonl putz-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+du -sh $Z
+# Ergaenzung 27.12. frueh: Pruefzeichen, seltene Woerter, Motivbilder, Schweizer-Lager-Texte
+for f in fortext.mjs export.mjs galraster.py galblatt.py neublatt.py zeig.mjs varbild.mjs putzen.mjs putzlauf.mjs titelbild.mjs markenbild.mjs engsubj.py engsubjfix.mjs rechtpruef.mjs rechtneu.mjs psahol.mjs psaocr.py psahin.mjs resteng.mjs bruderhol.py bruderlies.py slx.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in bruder.txt fort2.txt selt1.txt; do [ -f $f ] && cp $f $Z/listen/; done
+for f in bruder_job.json fort2_job.json bru_ohne_job.json tb5.json ue_job.json kor_job.json kor_opt.json k9_job.json vd_job.json vh_job.json tw_job.json tw_t.json slx_job.json selt1_neu.json ha_job.json schuhtitel.json psahin.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+# Ergaenzung 27.12. morgens: Materialangaben, Auswahl neu geordnet, Hinweise
+for f in textlauf.mjs optneu_plan.py optneu_regeln.py optneu.mjs varurl.mjs varblatt.py einzelbild.mjs cjein.mjs pelzcj.mjs pelzfix.py kaschreg.py kunstseide.py hinweis.mjs bildidx.mjs wahlschau.mjs modewort.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in mw1.txt mw2.txt s3.txt eis.txt; do [ -f $f ] && cp $f $Z/listen/; done
+for f in mw_live.json kasch_titel.json pelz_titel.json rest27.json eis_job.json mt_fix.json tk_fix.json f5_job.json s3_live.json satin1.json bk_t.json hinweis1.json hinweis2.json hinweis3.json tb7.json tb8.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+for f in optneu-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# Ergaenzung 27.12. vormittags: Uhren und Marken auf Fotos, Edelstein-Angaben, gemischte Auswahl geteilt
+for f in mosheet.py uhrblatt.py uhrzoom.py galzoom.py gross.mjs uhrgal.mjs uhrocr.py teilplan2.py teilen.mjs teilplan.py diaopt.py bst.mjs AUFTRAG_TITEL.md; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in s4.txt mw3.txt; do [ -f $f ] && cp $f $Z/listen/; done
+for f in s4_live.json mw3_live.json dia_t.json dia_text.json dia_opt_job.json teilplan_neu.json schweiz_text.json gen_t.json bst_opt.json bst_t.json t5_live.json t6_live.json t7_live.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+# Ergaenzung 27.12. mittags: Beschreibungen vom falschen Ding, Kategorien, Franzoesisch Fasnacht
+for f in neuschreiben.py altname.py textrest.py textbau.py texteinbau.py textfix1.py textneu.mjs anders.mjs uhrhit.py dro3.mjs katpruef.py AUFTRAG_TEXT.md; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in ../kat/AUFTRAG_KAT.md ../kat/katsetzen.mjs ../kat/katbau.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in rest5.json wid_t.json seo_setz9.json kat_job.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+for f in dro-vorher.jsonl kat-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+mkdir -p $Z/franzoesisch-fasnacht; for f in bauen.py setzen.mjs fr.json; do cp $S/frfas/$f $Z/franzoesisch-fasnacht/; done
+# Ergaenzung 27.12. nachmittags: Name gegen Foto (388 Artikel), Auswahl benannt, Farbe im Namen, Bereiche nachgetragen
+for f in vonhand.py frtext.mjs cjvoll.mjs gkver.py gkent.py gkbau.py pzprep.mjs pzblatt.py pzwahl.py pzpruef.py AUFTRAG_PZ.md farbtitel.py farbweg.py farbfix.py markneu.py markfast.py geplant.mjs varbild.mjs varjson.mjs varblatt.py varweg.mjs weg_idx.mjs skufix.mjs kltafel.py klbau.py h1bau.py h23bau.py gen59.py katfind.mjs optname.mjs seite.cjs schreib.sh topf2.mjs; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in gkdiff.mjs tagplus.mjs tagneu.mjs bereichplus.mjs menue.mjs ohneheim.py heim.py katdiff.mjs; do [ -f ../kat/$f ] && cp ../kat/$f $Z/werkzeug/kategorien/; done
+for f in gk_job.json farb_live.json gen59_tit.json h1_tit.json h23_tit.json kl_tit.json h1_kat.json h23_kat.json kl_kat.json on27.json skufix1.json h1_vw.json h23_vw.json q2_tit.json q2_kat.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+for f in varweg-vorher.jsonl skufix-vorher.jsonl optname-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl kat-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in um_l.json bplus_l.json heim_l.json gkd_l.json plus2.json; do [ -f ../kat/$f ] && gzip -9 -n -c ../kat/$f > $Z/sicherung/$f.gz; done
+# Ergaenzung 27.12. spaeter Nachmittag: zweite Haelfte Name gegen Foto, Buchstaben, Raucherbedarf, Auswahl nachgezogen
+for f in r2schreib.sh r2lint.py raucher.mjs raucherfix.mjs cjliste.mjs cjroh.mjs zoomlist.py galvoll.mjs planblatt.py zeig3.mjs lies.mjs ordne.mjs bildhol.mjs tausch277.mjs seitenprobe.cjs shot.cjs tagsetz.mjs optname.mjs varweg.mjs varblatt.py pzprep.mjs pzpruef.py AUFTRAG_PZ.md vonhand.py; do [ -f $f ] && cp $f $Z/werkzeug/; done
+for f in bereich_neu.mjs tagneu.mjs; do [ -f ../kat/$f ] && cp ../kat/$f $Z/werkzeug/kategorien/; done
+for f in r2_tit.json r2_kat.json r2_opt.json r2_vw.json r2_weg.json hemd_opt.json nach1_tit.json nach2_tit.json; do [ -f $f ] && cp $f $Z/sicherung/liste-$f; done
+[ -f wahl_hand.json ] && cp wahl_hand.json $Z/listen/auswahl-namen.json
+for f in raucher-vorher.jsonl varweg-vorher.jsonl optname-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl kat-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl entwurf-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in um2_ll.json bn2.json; do [ -f ../kat/$f ] && gzip -9 -n -c ../kat/$f > $Z/sicherung/$f.gz; done
+# Ergaenzung 27.12. Mittag: Ratgeber, alte Seiten, Valentinstag, Jahreszahl, Franzoesisch der Bestseller
+mkdir -p $Z/werkzeug/ratgeber $Z/werkzeug/valentinstag
+for f in textlive.mjs artmetaset.mjs artfrisch.mjs artseo.mjs artfr.mjs blockplan.mjs zuordnung.mjs texthand.py alt5.py alt7.py alt7stellen.py stilfix.py jahrweg.py frhand.mjs titelneu.txt titelkorr.txt seitenweg.mjs artweg.mjs kollweg.mjs koll60.mjs kq.mjs mischpr.py laserfix.mjs anzug.mjs zweibest.mjs wickel_text_fr.html lampe_text_fr.html fr18k.mjs frbulk.mjs frbody.mjs optfr.mjs redir6.mjs recht12.mjs versand.mjs sql.mjs magshot.cjs seitentest.cjs koll404.cjs artshot.cjs artlies.mjs artalle.mjs; do [ -f $f ] && cp $f $Z/werkzeug/ratgeber/; done
+for f in valkand.py valblatt.py valwahl.py valdat.mjs valgal.py valzoom.py valsamml.mjs valnach.mjs valfr.mjs valartikel.mjs vallink.mjs; do [ -f $f ] && cp $f $Z/werkzeug/valentinstag/; done
+for f in textlive-vorher.jsonl artmeta-vorher.jsonl frhand-vorher.jsonl seitenweg-vorher.jsonl artweg-vorher.jsonl kolltitel-vorher.jsonl laserfix-vorher.jsonl zweibest-vorher.jsonl recht12-vorher.jsonl optname-vorher.jsonl kat-vorher.jsonl entwurf-vorher.jsonl klein-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in kollweg-vorher.json anzug-vorher.json; do [ -f $f ] && cp $f $Z/sicherung/; done
+# Ergaenzung 27.12. Nachmittag: Google-Merchant-Bilder, Landeseiten der ChatGPT-Besucher, Wirkversprechen, Goldangaben
+mkdir -p $Z/werkzeug/landeseiten
+for f in gmclese.mjs gmcbild.py gal2.py bildkl.py landblatt.mjs landblatt.py gptland.mjs ringkat.mjs mainbild.mjs bildtausch.mjs tagweg.mjs kollordne.mjs gtext.mjs wirkscan.py wirkfix.py wirkhand.py wirkrest.py wirkrest2.py karat27.mjs karatscan.mjs goldlauf.mjs goldprobe.mjs wirktitel.mjs bruch2.py bruchfix.py frbulk.mjs autorab.mjs codenutz.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in gold7.json gold8.json gold9.json led2.json wirkhand.json wirk3.json wirk4.json karat27_hand.json bruch_job.json wirkrest_tit.json wirkh_tit.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in tagweg-vorher.jsonl kollordne-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl optname-vorher.jsonl karat27-vorher.jsonl varbild-weg-vorher.jsonl kat-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# entwurf-vorher.jsonl nicht: enthaelt Artikel ohne Nachweis
+# Ergaenzung 27.12. spaeter Nachmittag 2: Auswahlnamen, Gewichte in kg, Malsets, Artikelseiten der ChatGPT-Besucher
+for f in landprod.mjs landprodblatt.py optwort.py optreg.py uhrreg.py optbild.py wertblatt.py wahlvoll.mjs ersetz1.mjs skuname.py pfund.py malbau.py blattliste.py wb3.py mut_gold.py mut_wahl.py; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in land5.json land6.json land7.json skuopt.json skuopt2.json wb1.json wb3.json optreg_job.json milan_job.json wahlvoll_plan.json pfund_live.json malen_q2.json mal_tit.json band1.json band2.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in tagweg-vorher.jsonl kollordne-vorher.jsonl titelbild-vorher.jsonl bildweg-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl optname-vorher.jsonl karat27-vorher.jsonl kat-vorher.jsonl entwurf-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# Ergaenzung 27.12. 14:30: Auswahl, die nur Zubehoer ist; Reihenfolge; Bilder je Ausfuehrung
+for f in prod.mjs lies.mjs vsku.mjs gew.mjs bildzu.mjs opt1.mjs varweg.mjs varreihe.mjs bildjeausf.mjs kanalweg.mjs cjblatt.py cjbild.mjs cjdesc.mjs nurbox.mjs erstzub.py leicht.py export_v.mjs export_gew.mjs medl.mjs warte_gew.sh gal2.py wertblatt.py landprod.mjs landprodblatt.py vonhand.py textneu.mjs kleinfix.mjs optname.mjs entwurf5.mjs mainbild.mjs katsetzen.mjs bildweg.mjs export.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in busyplan.json becherplan.json zwei_q.json raus_q.json raus_opt.json rausweg.json l146_opt.json l146_q.json kn_weg.json kn_opt.json kn_reihe.json kn_q.json gr_weg.json gr_opt.json gr_reihe.json gr_q.json sch_opt.json sch_reihe.json sch_q.json sch_bild.json l3weg.json zweiweg.json nurzub_weg.json nurzub.json leicht.json erstzub.json stecktext.json landprod.json landprod200.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in opt1-vorher.jsonl bildzu-vorher.jsonl varweg-vorher.jsonl varreihe-vorher.jsonl bildjeausf-vorher.jsonl kanalweg-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 15 Uhr: englische Reste, Kissen, Landeseiten Rest, Mixer
+for f in englprobe.mjs kissenprobe.mjs teilprobe.mjs mixlive.mjs wahlvoll.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in l200_opt.json l201_opt.json l201_q.json l201_teil.json l201_reihe.json l201_bild.json l201_opt1.json fuenf_opt.json fuenf_q.json fuenf_reihe.json fuenf_bild.json ems_weg.json mix_weg.json mix_bildweg.json timer_opt.json timer_q.json engl_werte.json kissen.json teilprobe.json wahlvoll_plan.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in optname-vorher.jsonl teilen-vorher.jsonl opt1-vorher.jsonl varweg-vorher.jsonl bildjeausf-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 15 Uhr: abgebrochene Einkaeufe, Tastaturen, «Bild zeigt nur ein Teil»
+for f in galreihe.py bildkurz.mjs tastlayout.mjs tastbild.py tastalle.py sql.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+cp $S/bildmodell/skripte/teilbild.py $S/bildmodell/skripte/teilblatt.py $Z/werkzeug/bildmodell/ 2>/dev/null
+for f in ab1_opt.json ab1_q.json ab2_opt.json ab2_q.json ab2_bild.json ab2_reihe.json tastfix_opt.json tastfix_q.json tastfix_weg.json t87_opt.json t87_q.json layout.json v1_opt.json v1_q.json v1_reihe.json v1_weg.json v1_bildweg.json v2_opt.json v2_q.json v2_weg.json v2_bw.json v3_q.json v3_weg.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+gzip -9 -n -c $S/bildmodell/teilbild.json > $Z/listen/teilbild.json.gz
+for f in layout-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 16 Uhr: Fell-Namen, Mengen-Namen, Kategorie-Texte, Titelbilder 2
+for f in opts.mjs kattext.mjs rechtneu.mjs kollblatt.py; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in fell1_opt.json fell1_q.json fell1_teil.json fell2_tit.json fell2_txt.json fell3_q.json hund_weg.json hund_q.json v5_opt.json v5_q.json v5_weg.json v5_varweg.json q1_opt.json q1_q.json q1_teil.json q1_weg.json c1_opt.json c1_tit.json kattext1.json tb2.json tb3.json tb4.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in kattext-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 17 Uhr: 125+ Kategorie-Ratgeber, Pluesch-Kategorie, Franzoesisch von ChatGPT gegengelesen
+mkdir -p $Z/werkzeug/kategorietexte
+for f in kt/t[0-9]*.py kt/bau.py kt/bau2.py; do [ -f $f ] && cp $f $Z/werkzeug/kategorietexte/; done
+for f in frsetzen.mjs fakt2.mjs fakt3.mjs kolalle.mjs kolwort.mjs kolfakt.mjs plusort.mjs plutag.mjs tagpm.mjs plkat.py seite.cjs kattext.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in kattext[2-9]*.json fr2_plan.json pa_bw.json pa_opt.json pa_reihe.json menge_reihe.json codes.json duenn.json pl_plan.json pl_kat.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in kattext-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl bildweg-vorher.jsonl varreihe-vorher.jsonl kat-vorher.jsonl klein-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in plutag-ledger.txt tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 16:30 Uhr: weitere Ratgeber, offene UV-C-Geraete, Autolampen, «Handheld» raus aus den Spielkonsolen
+for f in aktivzahl.py regelhol.mjs katshot.cjs wortweg.mjs tagpm.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in kattext1[0-9].json uvq.json uv_tit.json hhq.json hh_opt.json hh_tit.json hh_w.json duenn_offen.json aktivzahl.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# 01.01.2027: Kosmetik ohne Wirkversprechen, Kategorie-Texte an den geschrumpften Bestand angepasst, Geschenkseiten nach Weihnachten, Menü
+for f in guidecheck.mjs aktivfrisch.mjs aktivliste.mjs rd.mjs katname.mjs menutitel.mjs menuit.mjs coltext.mjs collueb.mjs trstand.mjs sperrnach.mjs iplsuche.mjs suchtitel.mjs seh.cjs kattext.mjs bejob.py; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in kt/t[0-9]*.py kt/uebs*.py kt/bau2.py; do [ -f $f ] && cp $f $Z/werkzeug/kategorietexte/; done
+for f in be_txt.json be_tit.json iplq.json kattext1[0-9].json katname1.json menut1.json menuz1.json coltext1.json ueb_coll1.json ueb_it1.json aktivfrisch.json tagfix0101.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in kattext-vorher.jsonl katname-vorher.jsonl coltext-vorher.jsonl collueb-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# sperrnach-vorher.jsonl und drohnenplan.json nicht: Artikel ohne Nachweis
+# 01.01.2027 nachmittags: Ratgeber berichtigt, 956 Artikel umgezogen, 125 kaputte Namen, Feuerzeuge
+for f in artedit.mjs ratpreise.mjs ratlinks.mjs kopfwort.py umzug.mjs umzugscan.mjs haushaltumzug.py katvorbild.mjs coltit.mjs geaendert.mjs selten.py namfakt.mjs optvoll.mjs cjvar.mjs frprobe.mjs tagzeig.mjs varmedia.mjs feuprobe.mjs englrest.py englbau.py; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in art1.json umz2_tag.json umz4_tag.json haus_tag.json umz_kat.json haus_kat.json nx_q.json ny_q.json nx_opt.json ny_opt.json nx_tag.json nx_kat.json nx_kat2.json vm1.json kopfwort.json en*_q.json en*_tit.json en*_opt.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in art-vorher.jsonl varmedia-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl kat-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 01.01.2027 16 Uhr: 95 Namen mit englischen Resten, 25 doppelte Artikel zusammengelegt, Fitnessarmband, Rizinusöl-Ratgeber
+mkdir -p $Z/werkzeug/namen; for f in nx1.py nx2.py nx_tags.py en1.py en1_tags.py dp1.py en_kurz.py bildzoom.py varein.py galdicht.py doppelt.py doppelinfo.mjs doppelbesuch.mjs doppelweg.mjs varaus.mjs artfredit.mjs fb_neu.py schau.cjs; do [ -f $f ] && cp $f $Z/werkzeug/namen/; done
+for f in en1_opt.json en1_tag.json en1_kat.json en1_kat2.json en1_bw.json en1_bw2.json dp1_q.json dp1_opt.json dp_tag2.json doppelplan.json fb_q.json riz.json rizfr.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in doppelweg-vorher.jsonl varaus-vorher.jsonl artfr-vorher.jsonl art-vorher.jsonl bildweg-vorher.jsonl kat-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 01.01.2027 abends: 659 Namen am Foto, 144 Texte dazu, Uhrenfotos mit fremden Figuren, Grösse im Farbfeld, Kategorien nachgezogen
+for f in st_mat.py varall.py holgal.py galreihe.py cjvoll.mjs cjdesc.mjs cjschl.mjs schuhfix.mjs teilen2.mjs varzeig.mjs mischscan.py uhrinfo.mjs uhrscan.py leer404.mjs drafttags.mjs ziel1.mjs leerwert.mjs jsopt.cjs uf_neu.py uf_neu2.py uf_neu3.py uf_q.py st_plan.py st_w.py tx1.py tx2.py st_tags.py cxstand.mjs vonhand.py tagzeig.mjs umzug.mjs artedit.mjs artfredit.mjs; do [ -f $f ] && cp $f $Z/werkzeug/namen/; done
+cp $S/bildmodell/skripte/figuren.py $Z/werkzeug/bildmodell/ 2>/dev/null
+for f in st_T.json st_tit.json st_w.json st_tag.json st_bwv.json st_bw2v.json st_bw3v.json tx_q.json tx_tit.json uf_q.json uf_tit.json uf_opt.json teil2.json r241_q.json riz2.json riz3.json rizfr2.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in varaus-vorher.jsonl artfr-vorher.jsonl art-vorher.jsonl bildweg-vorher.jsonl kat-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl varmedia-vorher.jsonl teilen-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# st_drf*.json und sperrnach-vorher.jsonl nicht: Artikel, die Marken nachahmen
+# 01.01.2027 nachts: Nagel-Bereich ganz durchgesehen (Bildtafel je Kategorie), 87 überschriebene Namen zurück
+for f in katblatt.py zoomwahl.py zurueck89.mjs nl_q.py kn_q.py; do [ -f $f ] && cp $f $Z/werkzeug/namen/; done
+for f in zur89.json cord_opt.json nag_q.json nag_opt.json nl_q.json nl_opt.json nl_bwv.json nz_q.json nz_opt.json nz_tag.json nbit_q.json nbit_opt.json n93_q.json n95_q.json nc8_bwv.json na_q.json na_opt.json na_tag.json kn_q.json kn_opt.json kn_tag.json kn_bwv.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in zurueck89-vorher.jsonl varaus-vorher.jsonl bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl varmedia-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# *_dr*.json nicht: Artikel ohne Nachweis oder mit fremder Marke
+# 01.01.2027 spät: Auswahl von Hand für 141 Artikel, EU-Ausführung für 32 Geräte, 173 Namen und Texte dazu
+mkdir -p $Z/werkzeug/auswahl
+for f in cjkeys.mjs cjvarbild.py eusku.mjs arlauf.sh hand_neu.py viele_hand.py ar2_opt.py ar_t1.py ar_t2.py ar_t3.py arfakt.mjs hblatt.py teil3.py pidq.mjs; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
+for f in ar1_q.json ar2_q.json ar3_q.json ar1_opt.json ar2_opt.json ar3_opt.json eusku.json eubild_kurz.json eubild_neu.json foehn_neu.json rollo_kurz.json pg_q.json pg_opt.json pg_bwv.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+cp ar_ledger.txt $Z/listen/auswahl-ledger-0101.txt
+for f in bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl varmedia-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# ar_fakt.jsonl, ar_keys.jsonl, viele_keys.jsonl (Lieferantendaten) und eusku_aus.json (Kosten) nicht; aw*_dr.json nicht
+# 01.01.2027 spät, zweiter Teil: die letzten 28 Artikel ohne Auswahl, 9 Geräte fest auf eine Ausführung, 33 Namen und Texte
+for f in rest_hand.py letzte_hand.py ar_t4.py ar_t5.py cjkeys2.mjs eusku.mjs; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
+for f in ar5_q.json ar6_q.json ar7_q.json eusku2.json eusku3.json uz_final.json uz2_tag.json rb_kurz.json rc_kurz.json rd_kurz.json ruck_neu.json kuehl_neu.json vm_kl.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+cp ar_ledger.txt $Z/listen/auswahl-ledger-0101.txt
+for f in bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl varmedia-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# k15*.jsonl, rest_fakt.jsonl, lf.jsonl (Lieferantendaten), eusku2_*.json, eusku3_*.json (Kosten), aw4_dr.json, aw5_dr.json nicht
+# 01.01.2027 abends: Bildsuche nach heikler Ware, Namen des Lieferanten, Importsperre mit 22 neuen Gruppen
+mkdir -p $Z/werkzeug/heikel; for f in cjgefahr.mjs gefahrtreffer.py sperrprobe.mjs; do [ -f $f ] && cp $f $Z/werkzeug/heikel/; done
+cp $S/bildmodell/skripte/gefahrbild.py $S/mutsperr.py $Z/werkzeug/heikel/ 2>/dev/null; cat $S/bildmodell/fr[1-8].txt > $Z/werkzeug/heikel/fragen.txt
+cp ar_t6.py $Z/werkzeug/auswahl/
+for f in ar8_q.json ar8_opt.json re_kurz.json rf_kurz.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# aw6_dr.json, aw7_dr.json, aw8_dr.json, gefahr*.json, en8*.jsonl, ge*.jsonl, pelz.jsonl, schm*.jsonl, nerz.jsonl, sku_index.json, watt*.json nicht: Artikel ohne Nachweis, Lieferantendaten
+
+# Ergaenzung 01.01. abends: schwache Titelfotos, erste Seite der Landekategorien, Artikel mit Namen wie "Modell 2"
+mkdir -p $Z/werkzeug/titelfotos
+for f in katerste.py titelblatt.py galidx.py varbild.py erstbild.mjs; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
+for f in mzt_tit.json sk_tit.json mdall_tit.json kl_tit.json emo_tit.json wb_tit.json mzt_opt.json sk_opt.json md_opt.json kl_opt.json emo_opt.json wb_opt.json uz_tag.json kat3_tag.json eb1.json eb2.json mzg_voll.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in erstbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# Ergaenzung 01.01. 20:25 UTC: Auswahl lesbar, Ein-Wort-Namen, Ladegeraete
+mkdir -p $Z/werkzeug/auswahl
+for f in mischgr.py mischles.mjs mischfix.mjs usopt.mjs usplan.py codeputz.py codeputz2.py uhrwerte.py wortwerte.py zollfix.mjs plugpruef.mjs einmalig.py; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
+[ -f varstapel.py ] && cp varstapel.py $Z/werkzeug/titelfotos/
+for f in ew1_tit.json ew2_tit.json ew3_tit.json ewf_tit.json ewn_tit.json lg_tit.json mg1_tit.json tm_tit.json ewopt_opt.json cp_opt.json cp2_opt.json us_opt.json uhr_opt.json wort_opt.json zoll_opt.json nurgr_opt.json lg_opt.json ew_tags.json mg_tags.json lg_erst.json eb5.json tm_plan.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in mischvar.json mischvar4.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+rm -f $Z/sicherung/liste-klein20.json; (cd $Z && git checkout -- sicherung/liste-kl_kat.json sicherung/liste-kl_tit.json)

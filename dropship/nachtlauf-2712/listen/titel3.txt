@@ -1,0 +1,220 @@
+0|kl:midi,aline|Ärmelloses Midikleid mit weitem Rock|Leichtes Kleid ohne Ärmel mit rundem Ausschnitt und schwingendem Rock.
+1|kl:abend,maxi|One-Shoulder-Abendkleid mit Schlitz|Langes, glänzendes Kleid mit einer Schulter, Schleife und hohem Beinschlitz.
+2|kl:satin,midi,langarm|Satinkleid mit Volantsaum, Langarm|Figurbetontes Kleid mit langen Ärmeln und mehrlagigem Volant am Saum.
+3|kl:midi,business|Midikleid mit Cape-Ärmeln|Elegantes Kleid mit kurzem Cape über den Schultern und ausgestelltem Rock.
+4|kl:mini,ruesche,langarm|Kurzes Kleid mit Puffärmeln und Raffung|Figurbetontes Kleid mit langen Puffärmeln, seitlicher Raffung und Rüsche.
+5|kl:midi|Kleid mit V-Ausschnitt, vorne kürzer|Schwingendes Kleid mit kurzen Ärmeln: vorne knielang, hinten länger.
+6|kl:mini,figurbetont|Kurzes ärmelloses Kleid mit Raffung|Eng geschnittenes Kleid mit V-Ausschnitt und seitlicher Raffung.
+7|kl:maxi,abend,schulterfrei|Schulterfreies langes Abendkleid|Schmales, bodenlanges Kleid mit freien Schultern und ausgestelltem Saum.
+8|kl:maxi,abend,schulterfrei|Schulterfreies Ballkleid mit weitem Rock|Festliches Kleid mit Rüschen an den Schultern und weitem, bodenlangem Rock.
+9|kl:abend,maxi|Langes Abendkleid mit Strass|Schmales, langes Abendkleid mit Strass und Schleife.
+10|kl:maxi|Ärmelloses Maxikleid mit weitem Rock|Schlichtes, langes Kleid ohne Ärmel mit rundem Ausschnitt.
+11|kl:maxi,langarm,abend|Langes Kleid mit Perlen-Verzierung, Langarm|Bodenlanges Kleid mit langen Ärmeln und Perlen an Schulter und Ärmel.
+12|kl:maxi,abend|Langes Glitzerkleid mit weiten Ärmeln|Bodenlanges Kleid mit V-Ausschnitt, Glitzer und weiten, transparenten Ärmeln.
+13|kl:midi,blumen|Ärmelloses Kleid mit Blütenprint|Locker fallendes Kleid ohne Ärmel mit Blüten wie gemalt.
+14|kl:maxi,traeger|Langes Trägerkleid mit Schlitz|Schmales, langes Kleid mit Trägern und hohem Schlitz.
+15|kl:maxi,blumen,ruesche|Langes Kleid mit Rosen und Rüschen|Kleid mit Rosenprint, Schnürung am Rücken und gerüschtem Saum.
+16|kl:midi,business|Midikleid mit V-Ausschnitt und kurzen Ärmeln|Schlichtes Kleid mit betonter Taille und leicht ausgestelltem Rock.
+17|kl:midi,blumen|Midikleid mit Blumenprint und V-Ausschnitt|Romantisches Kleid mit kurzen Puffärmeln und weitem Rock.
+18|kl:mini,figurbetont|Kurzes Kleid mit Rosen-Muster|Eng geschnittenes, kurzes Kleid mit Flügelärmeln und Rosen im Stoff.
+19|kl:samt,midi|Samtkleid mit Stehkragen und V-Ausschnitt|Tailliertes Kleid aus samtigem Stoff mit Dreiviertelärmeln.
+20|kl:midi,langarm,gemustert|Midikleid mit kleinem Muster und Gürtel|Langärmliges Kleid mit Rundhals, Bindegürtel und Volantsaum.
+21|kl:maxi|Langes Neckholder-Kleid im Farbverlauf|Weit schwingendes, langes Kleid mit Neckholder und kräftigem Farbverlauf.
+22|kl:mini,traeger,figurbetont|Kurzes Neckholder-Kleid, figurbetont|Schlichtes, enges Kleid mit breitem Neckholder.
+23|kl:samt,mini,ruesche|Kurzes Samtkleid mit Rüschensaum|Lockeres Kleid aus samtigem Stoff mit V-Ausschnitt und langen Ärmeln.
+24|kl:midi,plissee|Ärmelloses Midikleid mit Faltenrock|Hemdblusenkleid ohne Ärmel mit plissiertem Rock und Taillenband.
+25|x|Hüfttuch aus Spitze mit Bindeband|Kurzer Überrock aus Spitze zum Binden, den du über Hose, Rock oder Bikini trägst.|v1
+26|ba:badeanzug|Badeanzug mit Rüschenträgern und Blumenmuster|Badeanzug mit tiefem V-Ausschnitt, Rüschen an den Trägern und Bindung am Rücken.
+27|ju|Gestreifter Jumpsuit mit weitem Bein|Luftiger, ärmelloser Einteiler mit weitem Bein und Taschen.
+28|kl:mini|Kurzes Neckholder-Kleid mit Ballonsaum|Kurzes Sommerkleid mit gekreuztem Neckholder und gerafftem Saum.
+29|hs|Warme Skihose mit Trägern|Gefütterte Skihose mit Trägern für Piste und Schlitteln.
+30|kl:mini,langarm,business|Kurzes Blazerkleid mit Knopfleiste|Tailliertes Kleid im Blazer-Schnitt mit langen Ärmeln und Knöpfen.
+31|ja:kunstfell,maentel-maentel|Langer Mantel aus Kunstfell|Kuscheliger, langer Mantel mit grossem Kragen.
+36|py:nachthemd|Langes Nachthemd mit Spitze|Bequemes, langes Nachthemd mit V-Ausschnitt, kurzen Ärmeln und Spitze.
+37|py:nachthemd|Langes Nachthemd mit Rüschen|Romantisches Nachthemd mit langen Ärmeln und Rüschen.
+38|py:nachthemd|Langes Nachthemd mit Blümchen|Nachthemd mit eckigem Ausschnitt, kurzen Ärmeln und kleinem Muster.
+40|py:nachthemd|Nachthemd mit Rüschensaum, Langarm|Weites Nachthemd mit langen Ärmeln und Volant am Saum.
+41|kl:mini,freizeit|Kurzes Kleid mit Rüschenkragen|Lockeres, kurzes Kleid mit Puffärmeln und Spitze am Saum.|v3
+43|py:nachthemd|Kurzes Nachthemd mit Spitze|Leichtes Nachthemd mit Trägern und Spitze am Ausschnitt.
+44|py:nachthemd|Nachthemd mit Karomuster und Spitze|Nachthemd mit eckigem Ausschnitt, kurzen Ärmeln und Spitze.
+45|kl:mini,langarm|Lockeres Kleid mit Rüschensaum, Langarm|Weites, kurzes Kleid mit Knöpfen am Ausschnitt und Volant.
+46|kl:maxi,langarm|Langes warmes Kleid mit hohem Kragen|Langes, weites Kleid mit hohem Kragen, Knöpfen und langen Ärmeln.
+47|pu:oversize,grob|Oversize-Strickpullover mit bunten Streifen|Übergrosser Strickpullover mit leuchtenden Streifen, der auch als kurzes Kleid geht.
+48|pu:rollkragen|Langer Rollkragenpullover mit Seitenschlitzen|Lang geschnittener Pullover mit hohem Kragen, schön über Leggings und schmalen Jeans.
+49|kl:midi,freizeit|Hemdblusenkleid mit kurzen Ärmeln|Schlichtes Kleid mit Hemdkragen und Knopfleiste.|v2
+52|to:neckholder|Neckholder-Top mit Punkten|Leichtes Top mit hohem Kragen, Punkten und freiem Rücken.
+53|kl:mini,freizeit|Gestreiftes Hemdblusenkleid|Lockeres Kleid mit Knopfleiste, Kragen und Längsstreifen.|v2
+55|ro:midi|Ausgestellter Rock mit hohem Bund|Schlichter Rock, der oben schmal sitzt und unten schwingt.
+56|ro:midi|Midirock mit Blumenmuster|Weiter Rock mit elastischem Bund und Blumen.
+57|ro:midi|Halblanger Rock mit Blumenprint|Luftiger Rock mit Kordelzug und grossen Blüten.
+58|ro:midi|Midirock mit Stickerei und Schlitz|Leichter Rock mit gestickten Blüten und seitlichem Schlitz.
+59|ro:maxi|Langer Stufenrock mit Leopardenmuster|Weit schwingender Rock mit mehreren Stufen.
+60|ro:maxi|Langer weiter Rock mit Taschen|Fliessender, langer Rock mit hohem Bund und Seitentaschen.
+61|ro:midi|Rock mit Zipfelsaum und Leopardenmuster|Leichter Rock mit asymmetrischem Saum.
+62|ro:midi|Rock mit Kreis-Spitze und Zipfelsaum|Auffälliger Rock mit runden Spitzenmotiven.
+63|ro:maxi|Langer Netzrock mit Blumen|Durchscheinender, langer Rock mit Blumenprint und Futter.
+64|ro:midi|Schmaler Midirock|Schlichter, schmaler Rock mit hohem Bund.
+65|ro:maxi|Langer Rock mit grossem Blumenmuster|Schmal geschnittener, langer Rock mit ausgestelltem Saum.
+66|ro:midi|Rock mit Zipfelsaum in Wildlederoptik|Asymmetrischer Rock mit Bindedetail.
+67|ro:jeans,midi|Jeansrock mit Knopfleiste und Gürtel|Klassischer Jeansrock in A-Linie mit Taschen.
+68|ro:maxi|Langer Rock mit hohem Beinschlitz|Fliessender, langer Rock mit Schlitz.
+69|ro:mini|Cargo-Minirock mit Rüschen|Kurzer Rock mit aufgesetzten Taschen und Rüschen am Saum.
+70|ro:maxi|Langer Chiffonrock mit Blumenprint|Leichter, langer Rock mit Blumen und Volant.
+71|ro:maxi|Langer Paillettenrock mit hohem Bund|Glitzernder, schmaler Rock für Fest und Silvester.
+72|ro:mini|Minirock mit zwei Volants|Kurzer, gestufter Rock mit breitem Bund.
+73|ro:mini|Weisser Petticoat aus Tüll|Bauschiger Unterrock aus Tüll für Kleid, Tanz und Kostüm.
+74|ro:jeans,midi|Langer Jeansrock, figurbetont|Schmaler Jeansrock mit Stretch und Schlitz am Rücken.
+76|ro:mini|Minirock mit Rüschenstufen|Kurzer, bauschiger Rock mit mehreren Lagen Rüschen.
+81|hs:weit|Weite Cord-Latzhose|Lässige Latzhose aus Cord mit verstellbaren Trägern.
+82|?hs|Schwarze Latzhose im Retro-Look|Gerade geschnittene Latzhose mit verstellbaren Trägern.
+84|?hs|Latzhose mit Stickerei im Used-Look|Robuste Latzhose mit vielen Taschen.
+85|ju:sport|Kurzer Sport-Einteiler ohne Ärmel|Enger, dehnbarer Einteiler für Yoga und Training.
+87|kl:business,figurbetont|Etuikleid mit Gürtel und kurzen Ärmeln|Schmales Kleid mit Rundhals und Gürtel fürs Büro.
+90|ro:mini|Rock mit eingenähten Shorts|Kurzer Rock mit hohem Bund und Kordelzug. Darunter sitzen Shorts.
+91|ro:midi|Langer Cordrock mit Falten|Weiter Rock aus Cord mit hohem Bund.
+92|ro:mini|Minirock mit Innenhose und Schlitz|Kurzer Rock mit eingenähter Innenhose.
+94|ro:mini|Sport-Rock mit Innenhose|Kurzer, dehnbarer Rock mit eingenähten Shorts.
+95|ro:mini|Tennisrock mit Innenhose|Schwingender Sportrock mit breitem Bund und Innenhose.
+96|hs|Gefütterte Leggings mit angenähtem Rock|Warme Leggings und kurzer Rock in einem Teil.
+97|sh:jeans|Jeansshorts mit kariertem Überrock|Kurze Jeans mit angesetzten, karierten Stoffbahnen.
+99|ro:maxi|Langer gestreifter Rock|Weit schwingender, langer Rock mit Querstreifen.|v6
+100|bo|Neckholder-Body mit Raffung|Ärmelloser Body mit Neckholder und tiefem Ausschnitt.
+101|bo|Trägerbody mit eckigem Ausschnitt|Dehnbarer Body mit breiten Trägern, auch im 2er-Pack erhältlich.
+102|Hhs:cargo|Cargohose im Vintage-Look|Weite Hose mit aufgesetzten Taschen und verwaschener Optik.
+103|Hhs:cargo|Cargohose mit Bändern im Techwear-Stil|Hose mit engem Bund am Knöchel, Taschen und Zierbändern.
+104|Hhs:cargo|Cargohose mit Taschen und Farbakzent|Leichte Hose mit aufgesetzten Taschen und buntem Einsatz.
+105|Hhs:cargo|Gefütterte Cargohose für Herren|Warme Hose mit Fleece-Futter und Seitentaschen.
+106|Hhs:outdoor|Wanderhose mit abnehmbaren Beinen|Leichte Outdoorhose, die du per Reissverschluss zu Shorts kürzt.
+107|Hhs:outdoor,cargo|Outdoorhose mit vielen Taschen|Robuste Hose für Wandern, Arbeit und Freizeit.
+108|kl:maxi,traeger|Langes Trägerkleid mit gerafftem Oberteil|Schlichtes, langes Kleid mit Trägern und weitem Rock.
+109|Hpo:kurzarm|Poloshirt aus Baumwolle, Kurzarm|Klassisches Poloshirt mit Kragen und Knopfleiste.
+110|Hpo:kurzarm|Poloshirt mit Kontrastkante|Kurzärmliges Poloshirt mit feinem Streifen am Kragen.
+111|bo|Body-Bluse mit weiten Ärmeln|Bluse mit angenähtem Body: Sie sitzt glatt und rutscht nicht aus der Hose.
+112|bo|Trägerbody in Satin-Optik|Glänzendes Oberteil mit feinen Trägern und Body-Schnitt.
+113|bo|Ärmelloser Body mit Spitze|Eleganter Body mit Stehkragen, Spitze und Drapierung.
+114|bo|Kurzarm-Body mit Cut-out|Enger Body mit kurzen Ärmeln und Ausschnitt an der Brust.
+115|ba:badeanzug|Badeanzug mit V-Ausschnitt und Rüschen|Einteiliger Badeanzug mit Rüschen an den Schultern.
+116|ju|Weite Cord-Latzhose im Retro-Look|Lockere Latzhose aus Cord mit Trägern und Taschen.
+119|ju|Ärmelloser Jumpsuit mit Muster|Weiter Einteiler mit V-Ausschnitt und Taschen.
+120|se:sport,hose|Yoga-Set: Trägertop und lange Leggings|Zweiteiliges Sport-Set mit hohem Bund. Der Saum lässt sich nach Mass zuschneiden.
+121|x|Blazer oder weite Hose mit Leopardenmuster|Zweireihiger Blazer und passende weite Hose. Du bestellst jedes Teil einzeln und in deiner Grösse.|v2|w=Farbe:Jacke=Nur Blazer;;Hose=Nur Hose|on=Farbe:Teil
+122|Hbl|Herren-Sakko mit Blüten-Muster und Schalkragen|Festliches Sakko mit glänzendem Muster und einem Knopf. Geliefert wird die Jacke, ohne Hose.
+123|Hbl|Einreihiges Herren-Sakko mit zwei Knöpfen|Klassisches Sakko mit Reverskragen. Geliefert wird die Jacke, ohne Hose.
+124|Hbl|Herren-Sakko mit Kontrast-Details|Schmal geschnittenes Sakko mit Reverskragen. Geliefert wird die Jacke, ohne Hose.
+125|Hbl|Schmales Herren-Sakko mit Stretch|Leichtes, dehnbares Sakko für Büro und Freizeit. Geliefert wird die Jacke, ohne Hose.
+126|Hbl|Herren-Sakko, Weste oder Set mit Streifen|Du wählst Sakko, Weste oder beides zusammen. Eine Hose ist nicht dabei.|w=Farbe:Caramel Jacket=Nur Sakko;;Zuckerkaffee Weste=Nur Weste;;Set=Sakko und Weste|on=Farbe:Teile
+127|Hbl|Herren-Sakko mit Nadelstreifen|Schmales Sakko mit Reverskragen. Geliefert wird die Jacke, ohne Hose.
+128|Hbl|Leichtes Herren-Sakko im Leinen-Look|Ungefüttertes, luftiges Sakko für Frühling und Sommer. Geliefert wird die Jacke, ohne Hose.|w=Farbe:Leinen Weiss=Weiss;;Leinenfarbe=Naturbeige;;Leinenblau=Hellblau;;Leinenschwarz=Schwarz
+129|Hbl|Freizeit-Sakko für Herren|Sportliches Sakko zu Jeans und T-Shirt. Geliefert wird die Jacke, ohne Hose.
+130|Hbl|Herren-Sakko, Slim Fit|Schmales Sakko für Büro und Anlass. Geliefert wird die Jacke, ohne Hose.
+132|Hbl|Kurzarm-Sakko für Herren|Leichtes Sakko mit kurzen Ärmeln für warme Tage. Geliefert wird die Jacke, ohne Hose.
+133|Hbl|Herren-Sakko mit Reverskragen|Einreihiges, helles Sakko. Geliefert wird die Jacke, ohne Hose.
+137|kl:mini,schulterfrei,spitze|Kurzes trägerloses Kleid mit Spitze|Corsagen-Kleid mit Spitze und ausgestelltem Rock.
+139|py:nachthemd|Nachthemden mit Sternen im 3er-Set, Langarm|Drei bequeme Nachthemden mit V-Ausschnitt, Knöpfen und langen Ärmeln in drei Farben. Du wählst die Farbkombination.|w=Farbe:SetA=Weinrot, Rosa, Grau;;SetB=Weinrot, Blau, Grün;;SetC=Weinrot, Grün, Grau;;SetD=Rosa, Blau, Grün|on=Farbe:Farbkombination
+141|fam|Weihnachtspyjama für die ganze Familie|Zweiteiliger Pyjama im Partnerlook für Eltern und Kinder.
+144|Hhe:kurzarm|Kurzarmhemd mit Stehkragen und «faith»-Motiv|Lockeres Hemd im Leinen-Look mit Schlitz-Ausschnitt und kleinem Kreuz-Schriftzug auf der Brust.|w=Farbe:Sax=Blau;;Sac=Braun;;Sad=Hellgrün;;Saf=Grau mit Anker;;SAB=Grau;;Sar=Salbeigrün;;Saq=Olivgrün;;Sat=Weiss;;Sal=Altrosa
+145|Hhe:langarm,business|Herrenhemd, Slim Fit, Langarm|Schmal geschnittenes Hemd mit Kragen und Knopfleiste.
+146|Hho|Kapuzenshirt mit Patchwork-Print|Leichtes Langarmshirt mit Kapuze und buntem Muster.
+147|Hts:kurzarm|Herren-T-Shirt mit Struktur|Glattes, leichtes T-Shirt mit Rundhals für warme Tage.
+150|ro:mini|Sport-Rock mit Innenhose und Schlitz|Kurzer Rock mit hohem Bund und eingenähten Shorts.
+164|x|Pyjama-Set für Mädchen, zweiteilig|Weiches Set aus Oberteil und langer Hose zum Schlafen.
+167|Hsp|Schwimmshirt und lange Schwimmhose für Herren|Zweiteiler zum Schwimmen und für den Wassersport, der auch vor Sonne schützt.|v3
+170|Hsw|Sweatshirt mit Schlitz-Ausschnitt für Herren|Lockeres Sweatshirt mit Waffelstruktur und Rundhals.
+171|kl:midi,figurbetont|Ärmelloses Kleid mit V-Ausschnitt, figurbetont|Enges, dehnbares Kleid, das die Figur formt.
+174|ho|Kapuzenpullover mit Ethno-Muster|Taillierter Hoodie mit grosser Kapuze und Knöpfen am Saum.
+175|kl:strand|Strand-Poncho mit Kapuze|Weiter Überwurf mit Kapuze für Strand und Badi.
+176|to:crop|Perlen-Top für Festival und Strand|Auffälliges Top aus bunten Perlen. Geliefert wird das Oberteil.|v2
+183|sw|Kurzes Fleece-Sweatshirt mit Reissverschluss|Weiches, kurzes Oberteil mit Stehkragen und Kordelzug.|v2
+184|sp|Sport-Top mit kurzem Reissverschluss|Dehnbares Oberteil für Yoga und Training. Geliefert wird das Top, ohne Hose.|v4
+186|Hwe:strick-anzug|Anzugweste für Herren|Klassische Weste mit V-Ausschnitt und Knopfleiste.
+187|we|Lange ärmellose Blazer-Weste|Lang geschnittene Weste mit Reverskragen, schön über Rollkragen und Bluse.
+188|Hja:winter|Gefütterte Herrenjacke mit Stehkragen|Warme Winterjacke mit Fleece-Futter und Reissverschluss.
+189|Hwe|Herrenweste mit Kapuze und Taschen|Leichte Weste mit Kapuze, Druckknöpfen und grossen Taschen.
+190|Hja:winter|Gesteppte Winterjacke für Herren|Warme Steppjacke mit Fleece-Futter und Stehkragen.
+191|we|Fleece-Weste mit Muster für Damen|Weiche, ärmellose Weste mit Reissverschluss.
+192|ja:maentel-maentel|Zweireihiger Damenmantel, halblang|Klassischer, weit geschnittener Mantel mit Reverskragen.
+193|we|Gestrickte Weste mit Taschen|Kuschelige, offene Weste im Zopfmuster.
+194|Hbl|Samt-Sakko mit Schalkragen|Elegantes Sakko aus samtigem Stoff für Fest und Hochzeit.
+195|Hbl|Leichte Jacke mit Reverskragen im Leinen-Look|Ungefütterte, luftige Jacke mit Taschen für Frühling und Sommer.
+198|ja:winter,kapuze,stepp|Gesteppter Wintermantel mit Kapuze|Warmer Steppmantel mit grosser Kapuze.
+199|Hja|Herrenjacke im Woll-Look mit Kragen|Kurze, warme Jacke mit Kragen und Taschen.
+200|ja:winter,kapuze,stepp|Langer Steppmantel mit Kapuze|Warmer, langer Wintermantel mit Reissverschluss.
+201|Hwe|Jeansweste mit Kapuze für Herren|Ärmellose Jeansjacke mit abgesetzter Kapuze.
+202|ja:stepp,kapuze|Leichte Steppjacke mit Kapuze|Dünne, warme Jacke, die sich klein zusammenlegen lässt.
+203|bl|Ärmellose Bluse in Westenform|Taillierte Bluse mit Stehkragen und Knöpfen.
+206|kl:mini,freizeit|Kurzarm-Kleid mit Linien-Print|Locker sitzendes Kleid mit Rundhals und kurzen Ärmeln.
+207|kl:mini,blumen,sommer|Ärmelloses Sommerkleid mit Blumensaum|Luftiges Kleid ohne Ärmel mit Blüten am Saum.
+208|kl:abend,maxi|Ballkleid mit 3D-Blüten und Tüllrock|Märchenhaftes, bodenlanges Kleid mit weitem Rock.
+210|kl:maxi|Langes Kleid mit Jeans-Oberteil und Punkten|Ärmelloses Kleid mit Knopfleiste und schwingendem Rock.
+215|kl:maxi|Langes Neckholder-Kleid mit Ornament-Print|Schmales, langes Kleid mit Neckholder.
+216|kl:mini,blumen,langarm|Kurzes Blumenkleid mit langen Ärmeln|Romantisches Kleid mit betonter Taille und schwingendem Rock.
+217|kl:mini,traeger,blumen|Kurzes Trägerkleid mit Blümchen|Leichtes Sommerkleid mit feinen Trägern.
+218|kl:schulterfrei,mini|Schulterfreies Kleid mit Punkten|Figurbetontes Kleid mit freien Schultern und Schleifen.
+219|kl:mini,langarm|Glitzer-Minikleid aus Netzstoff mit Unterkleid|Transparentes Kleid mit Perlen-Glitzer, dazu ein Trägerkleid als Unterkleid.
+221|kl:midi,blumen|Midikleid mit Blumenprint und Kragen|Schwingendes Kleid mit kurzen Ärmeln und betonter Taille.
+223|ro:mini|Satinrock mit Ballonsaum|Kurzer, bauschiger Rock mit elastischem Bund.
+224|ro:midi|Chiffonrock mit Rüschensaum und Schleife|Leichter Rock mit hohem Bund.
+225|se:rock|Zweiteiler: Langarmshirt und kurzer Rock|Set aus schmalem Oberteil und A-Linien-Rock, auf Wunsch gefüttert.
+226|to:schulterfrei|Bandeau-Top mit Streifen, asymmetrisch|Trägerloses Oberteil mit spitzem Saum.|v1
+229|se:hose|Zweiteiler: weites Oberteil und weite Hose|Lockeres Set mit Dreiviertelärmeln und elastischem Bund.
+230|Hhs:arbeit|Arbeits-Latzhose mit vielen Taschen|Robuste Latzhose für Werkstatt, Bau und Garten.
+231|ja:maentel-maentel,trench|Langer Damenmantel mit kariertem Futter|Weiter, langer Mantel mit Reverskragen.|v1
+233|Hja:jeans|Jeansjacke für Herren mit Brusttaschen|Klassische Jeansjacke mit Kragen und Knöpfen im Used-Look.|v3
+235|kl:business,figurbetont|Etuikleid mit kurzen Ärmeln|Schmales Kleid fürs Büro mit Rundhals.
+237|Hhe:kurzarm,business|Kurzarmhemd mit Kontrastkante|Hemd mit Kragen, Knopfleiste und farbigen Bündchen.
+238|ca|Gestreifter Cardigan mit Knöpfen|Lockere Strickjacke mit V-Ausschnitt und Streifen.
+239|ca|Dicker Strick-Cardigan mit grossen Knöpfen|Warme, grob gestrickte Jacke mit Rundhals.
+240|Hhe:langarm|Langarmhemd mit Zierstreifen|Schlichtes Baumwollhemd mit feinen Streifen an der Knopfleiste.
+242|Hhe:kurzarm,leinen|Kurzarmhemd aus Baumwolle und Leinen|Luftiges Hemd mit Kragen und Brusttasche.
+243|?ho|Kapuzenpullover mit dicker Katze im Vintage-Look|Schwerer, weiter Hoodie mit verwaschener Optik und lustigem Katzen-Print.
+244|Hho:fleece|Gefütterter Kapuzenpullover|Warmer Hoodie mit weichem Futter und kleinem Motiv.
+245|ca:kapuze|Strickjacke mit Kapuze im Norweger-Muster|Warme, lange Strickjacke mit Knöpfen und Taschen.
+246|Hhe:langarm|Gestreiftes Langarmhemd mit Kragen|Klassisches Hemd mit feinen Streifen.|v4
+247|Hsp|Funktionsshirt mit Kapuze|Enges, schnell trocknendes Shirt für Training und Laufen.
+248|ho|Kapuzenpullover mit Wal-Print|Weiter Hoodie mit Bauchtasche.
+249|Hho|Kapuzenpullover mit Waffelstruktur|Schlichter Hoodie mit Kordelzug und Bauchtasche.
+250|bl|Samtbluse mit Kragen|Glänzende Bluse aus samtigem Stoff.
+251|Hho|Zweifarbiger Kapuzenpullover mit kurzem Zip|Hoodie mit Waffelstruktur und Halbreissverschluss.
+252|?ho|Weiter Kapuzenpullover mit Rückenprint|Oversize-Hoodie mit grossem Print auf dem Rücken.
+253|Hpo:langarm|Strick-Poloshirt, Langarm|Feines Poloshirt aus Strick mit Kragen.
+254|Hhe:kariert,langarm|Kariertes Langarmhemd mit zwei Brusttaschen|Hemd mit Kragen und Knopfleiste, offen als leichte Jacke tragbar.|v2
+255|Hho:fleece|Fleece-Hoodie mit kurzem Reissverschluss|Warmer Kapuzenpullover mit Bauchtasche.
+256|Hhe:langarm|Lockeres Langarmhemd mit Brusttaschen|Weites Hemd, das du offen oder geschlossen trägst.
+257|ho:fleece|Weiter Kapuzenpullover mit Fleece-Futter|Warmer Hoodie mit Bauchtasche.
+259|ca:kapuze|Strickjacke mit Kapuze und Weihnachtsmotiv|Lange, warme Strickjacke mit Tannen und Schneeflocken.
+260|bl|Bluse mit Blumenprint und weiten Ärmeln|Leichte Bluse, die auch vor der Sonne schützt.
+261|to:strick|Ärmelloses Strick-Top mit Wellensaum|Feines Strick-Top mit Lochmuster.
+263|Hja:hemdjacke|Hemdjacke aus Cord|Weiche Hemdjacke mit Kragen und Brusttasche.
+265|Hja:hemdjacke|Hemdjacke aus Baumwolle|Lockere Jacke mit Kragen, Knopfleiste und Taschen.
+271|Hho|Kapuzenpullover mit doppelter Knopfreihe|Schmal geschnittener Hoodie im Marine-Stil.|v2
+272|to:strick|Ärmelloses Häkel-Top mit Lochmuster|Luftiges Top mit Rundhals.
+274|to:cami|Trägertop mit eingearbeiteten Cups|Schmales Top mit feinen Trägern, das du ohne BH tragen kannst.
+278|to|Ärmelloses Shirt mit Rundhals|Locker fallendes Shirt mit Biesen am Ausschnitt.
+279|ho|Kapuzenpullover mit Landschafts-Print|Lockerer Hoodie mit Wal und Bergen.
+281|Hja:hemdjacke|Hemdjacke mit Brusttasche|Robuste Hemdjacke mit Kragen und Knopfleiste.
+283|to:strick|Ärmelloses Strick-Top mit Rundhals|Schlichtes Top aus Strick.
+284|bl|Samtbluse mit V-Ausschnitt und Knöpfen|Weiche Bluse aus samtigem Stoff mit langen Ärmeln.
+285|Hca|Strickjacke mit Stehkragen für Herren|Feine Strickjacke mit Knopfleiste.
+291|to:strick,tank|Ärmelloses Strick-Top mit Zopfmuster|Schmales Top mit Rundhals.
+293|to:strick|Ärmelloses Häkel-Top mit Spitze|Kurzes Top mit Lochmuster.
+294|to:neckholder|Neckholder-Top in Satin-Optik|Elegantes Top mit tiefem V-Ausschnitt und freiem Rücken.
+296|ca:kapuze|Strickjacke mit Kapuze im Farbverlauf|Warme Strickjacke mit Norweger-Muster.
+301|Hhe:langarm|Fransenhemd für Herren|Auffälliges Hemd mit Fransen im ganzen Stoff.
+302|to:crop|Trägertop mit Haken-Verschluss|Kurzes Top mit breiten Trägern und eckigem Ausschnitt.
+303|to:strick|Strick-Top mit Erdbeeren und Lochmuster|Luftiges Top mit Flügelärmeln.
+304|Hsp|UV-Shirt mit Kapuze für Herren|Dünnes Langarmshirt für Wandern, Angeln und Wassersport.
+305|Hhe:langarm|Weites Langarmhemd mit Brusttaschen|Lässiges Hemd, offen als leichte Jacke tragbar.
+307|Hsp|Langarmshirt mit Kapuze und Daumenloch|Schmales Funktionsshirt für Sport und Sonne.
+309|Hhe:kurzarm|Kurzarmhemd aus Strick mit Rautenmuster|Strickhemd im Retro-Look mit Knopfleiste.
+310|bl|Samtbluse mit V-Ausschnitt, Langarm|Lockere Bluse aus samtigem Stoff.
+311|he|Fransen-Bluse in Wildlederoptik|Hemdbluse im Western-Stil mit langen Fransen.
+312|Hpu|Pullover mit Hemdkragen im Preppy-Stil|Lockerer Strickpullover mit eingesetztem Kragen.
+313|Hja:kapuze|Schlupfjacke mit Kapuze und grosser Tasche|Leichte Jacke zum Überziehen mit Bauchtasche.
+314|Hhe:kariert,langarm|Kariertes Langarmhemd, locker geschnitten|Weites Karohemd mit Brusttasche.
+315|Hhe:kariert,langarm|Kariertes Hemd mit Stickerei am Rücken|Langarmhemd mit auffälliger Stickerei.
+319|?ho|Kapuzenpullover mit Taschen im Workwear-Stil|Schwerer Hoodie mit Ziernähten.
+322|ja|Kurze Plüschjacke mit Reissverschluss|Weiche, kurze Jacke mit Rundhals.
+324|Hts:tanktops|Ärmelloses Shirt mit kleinem Schriftzug|Schlichtes Tanktop für Training und Sommer.
+326|Hsw|Sweatshirt mit Kragen und kurzem Zip|Weites Sweatshirt mit Halbreissverschluss.
+327|bl|Ärmellose Bluse im Leinen-Look|Luftige Bluse mit Kragen und kurzer Knopfleiste.
+328|sc|Grosser Schal mit Muster und Fransen|Warmer Schal, 200 × 65 cm, der sich auch als Poncho umlegen lässt.

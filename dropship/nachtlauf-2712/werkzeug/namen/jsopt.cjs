@@ -1,0 +1,5 @@
+// Auswahl im Shop: node jsopt.cjs handle …
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({locale:'de-CH',userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36',viewport:{width:390,height:844}});const p=await c.newPage();await p.goto('https://luxestyle.ch/',{waitUntil:'domcontentloaded'});
+for(const h of process.argv.slice(2)){const j=await p.evaluate(async h=>{const r=await fetch('/products/'+h+'.js');if(!r.ok)return r.status;const d=await r.json();return d.options.map(o=>o.name+': '+o.values.join(' / '))},h);console.log(h,JSON.stringify(j).slice(0,500));
+await p.goto('https://luxestyle.ch/products/'+h,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1500);const w=await p.evaluate(()=>[...document.querySelectorAll('variant-picker label, .variant-option label, fieldset label')].map(l=>l.innerText.trim()+(l.querySelector('input[aria-disabled=true],input[disabled]')||l.className.includes('unavail')?'(x)':'')).filter(Boolean).slice(0,40));console.log('   Seite:',w.join(' | ').slice(0,500))}
+await b.close()})()

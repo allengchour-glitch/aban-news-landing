@@ -1,0 +1,7 @@
+// Besuche und Verkäufe der doppelten Artikel (90 Tage)
+import {g} from '../tk/g.mjs';import fs from 'fs';const J=JSON.parse(fs.readFileSync('doppelt.json','utf8'));const O=JSON.parse(fs.readFileSync('doppelinfo.json','utf8'));
+const Q=async q=>{const r=(await g('query($q:String!){r:shopifyqlQuery(query:$q){tableData{columns{name} rows} parseErrors}}',{q})).r;if(r.parseErrors?.length)throw new Error(JSON.stringify(r.parseErrors).slice(0,300));const R=typeof r.tableData.rows==='string'?JSON.parse(r.tableData.rows):r.tableData.rows;return R};
+const B={};const R=await Q("FROM sessions SHOW sessions WHERE landing_page_path STARTS WITH '/products/' GROUP BY landing_page_path SINCE -120d UNTIL today ORDER BY sessions DESC LIMIT 10000");for(const r of R){const a=Array.isArray(r)?r:Object.values(r);const h=String(a[0]).replace('/products/','').split('?')[0];B[h]=(B[h]||0)+Number(a[1])}
+const S={};const V=await Q("FROM sales SHOW net_items_sold GROUP BY product_id SINCE -250d UNTIL today ORDER BY net_items_sold DESC LIMIT 1000");for(const r of V){const a=Array.isArray(r)?r:Object.values(r);S[String(a[0])]=Number(a[1])}
+console.log('Seiten mit Besuch',Object.keys(B).length,'Artikel mit Verkauf',Object.keys(S).length);
+for(const r of J){const f=h=>`${(B[h]||0)}x besucht, ${S[O[h]?.id.split('/').pop()]||0} verkauft, CHF ${O[h]?.variants.nodes[0]?.price}, ★${O[h]?.rating?.value||0}`;console.log(r.ta.slice(0,34).padEnd(34),'|',f(r.ha),'||',f(r.hb))}

@@ -235,7 +235,7 @@ def skript(h: str) -> str:
     return h if pos < 0 else h[:pos] + SKRIPT + "\n" + h[pos:]
 
 
-def main() -> int:
+def main(*, auswahl: set[str] | None = None) -> int:
     dry = "--dry" in sys.argv
     try:
         kat = produkte()
@@ -250,6 +250,8 @@ def main() -> int:
     for praefix, zuordnung, einleitung in familien():
         geaendert = 0
         for slug, aliase in zuordnung.items():
+            if auswahl is not None and slug not in auswahl:
+                continue
             p = kat.get(slug)
             if not p:
                 continue
@@ -272,7 +274,7 @@ def main() -> int:
 
     ohne = [s for s in set(list(KIT2BRANCH) + list(KIT2SICHT) + list(KIT2THEMA)
                            + [ALLGEMEIN_KIT])
-            if kat.get(s) and not kat[s].get("buy")]
+            if (auswahl is None or s in auswahl) and kat.get(s) and not kat[s].get("buy")]
     print(f"✔ Kauf-Kasten auf {gesamt} Seiten"
           + (f" · {len(ohne)} Kits ohne Kauf-Link (Fallback Shop)" if ohne else ""))
     return 0

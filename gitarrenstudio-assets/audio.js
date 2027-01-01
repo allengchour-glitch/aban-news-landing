@@ -629,6 +629,6 @@
     for(const node of playing)if(node.vorgabe&&node.at<=t&&node.end>t)return true;
     return false;
   }
-  window.Sound = Object.freeze({klang,tab, gewicht, unlock, griff, vorspiel, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
+  window.Sound = Object.freeze({klang,tab, gewicht, unlock, kontext:()=>ctx, griff, vorspiel, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
     bewegungszeit, paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();

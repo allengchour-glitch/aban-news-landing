@@ -1,0 +1,3 @@
+// Entwuerfe mit Suchwort und ihren Sperr-Tags: node drafttags.mjs "title:*Handy* …"
+import {g} from '../tk/g.mjs';
+for(const q of process.argv.slice(2)){let a=null,n=0;do{const {products:p}=await g('query($q:String!,$a:String){products(first:100,query:$q,after:$a){nodes{handle title tags updatedAt} pageInfo{hasNextPage endCursor}}}',{q,a});for(const x of p.nodes){const t=x.tags.filter(t=>/nicht-live|recht-|entwurf|dublette/.test(t));if(t.length&&n<40){console.log(x.updatedAt.slice(0,10),x.handle.slice(0,70),'|',x.title.slice(0,60),'|',t.join(','));n++}}a=p.pageInfo.hasNextPage?p.pageInfo.endCursor:null}while(a&&n<40)}

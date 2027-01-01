@@ -1,0 +1,8 @@
+// Plan: Werbezeile in der Suchbeschreibung durch einen Satz aus der eigenen Beschreibung ersetzen (nur Plan, schreibt nichts in den Shop)
+import fs from 'fs';import readline from 'readline';import {neu} from './seotext.mjs';
+const W=/bei LuxeStyle – Schweizer Online-Shop|WELCOME10|Gratis-?Versand (?:in der Schweiz )?ab CHF|online kaufen bei LuxeStyle/;const VERBOT=/Versand|Rückgabe|Werktag|LuxeStyle|WELCOME|Rabatt|\bCHF\b|TWINT|Klarna|https?:|\b(?:18|14|24) ?K\b|925|heilt|Bakterien|Viren|medizin/i;
+const out=fs.createWriteStream('gtext_plan.jsonl');let n=0,w=0,kurz=0,verb=0,gleich=0;const L=[],B=[];
+for await(const l of readline.createInterface({input:fs.createReadStream('frisch2.jsonl')})){const d=JSON.parse(l);if(!d.handle)continue;n++;const s=d.seo?.description||'';if(!W.test(s))continue;w++;let t=neu('',d.descriptionHtml||'',d.title);if(VERBOT.test(t)){verb++;if(B.length<12)B.push(d.handle+' | '+t);continue}if(t.length<60){kurz++;continue}if(t===s){gleich++;continue}out.write(JSON.stringify({id:d.id,h:d.handle,t:d.title,alt:s,neu:t})+'\n');L.push([d.handle,t])}
+await new Promise(r=>out.end(r));const lang=L.map(x=>x[1].length).sort((a,b)=>a-b);console.log('aktiv',n,'mit Werbezeile',w,'Plan',L.length,'zu kurz',kurz,'heikles Wort',verb,'| Länge Median',lang[lang.length>>1],'max',lang.at(-1));
+const D=new Map();for(const x of L)D.set(x[1],(D.get(x[1])||0)+1);console.log('gleiche Texte',[...D.values()].filter(x=>x>1).reduce((a,b)=>a+b,0));
+let z=7;for(let i=0;i<26;i++){z=(z*48271)%2147483647;const x=L[z%L.length];console.log('-',x[1])}console.log('--- heikel');B.forEach(x=>console.log(x));

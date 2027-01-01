@@ -1,4 +1,4 @@
-import { clamp, movePilot } from "./core.mjs?v=fa2f351e1ba1";
+import { clamp, movePilot } from "./core.mjs?v=804ee8b3473c";
 
 // Begrenzte Nachholung statt Zeitverlust bei Frames unter 20 FPS.
 export function frameTime(elapsed) {
@@ -59,7 +59,10 @@ export class AdaptiveScale {
     if (!Number.isFinite(dt) || dt <= 0 || dt > 1) return null;
     this.settle += dt;
     if (this.settle < 1) return null;
-    this.slow = dt > 1 / 38 ? this.slow + dt : Math.max(0, this.slow - dt * 2);
+    this.slow =
+      dt > 1 / 38
+        ? this.slow + Math.min(dt, 0.12)
+        : Math.max(0, this.slow - dt * 0.55);
     this.fast = dt < 1 / 55 ? this.fast + dt : 0;
     if (this.slow >= 0.8 && this.scale > 0.6) {
       this.scale = Math.max(0.6, this.scale - 0.15);
@@ -91,5 +94,49 @@ export class SnapshotGate {
     if (!Number.isSafeInteger(seq) || seq <= this.last) return false;
     this.last = seq;
     return true;
+  }
+}
+
+// Nur für die Gastansicht. Bei Paketverlust nach höchstens 70 ms anhalten.
+// Die Simulation und alle Treffer bleiben beim Host.
+export function orbitFrame(state, local, pilot, time) {
+  const dt = clamp(time - state.t, 0, 0.07);
+  if (state.duel?.restart > 0) return { ...state, t: time };
+  const advance = (p, v, t) => ({
+    ...p,
+    x: p.x + v.x * t,
+    y: p.y + v.y * t,
+    z: p.z + v.z * t,
+  });
+  const players = state.players.map((p, i) =>
+    i === local ? pilot : p.hp ? advance(p, p.vel, dt) : p,
+  );
+  const space = state.space;
+  return {
+    ...state,
+    t: time,
+    players,
+    space: {
+      ...space,
+      bolts: space.bolts.map((b) => advance(b, b.v, Math.min(dt, b.life))),
+      foes: space.foes.map((e, i) =>
+        e.hp ? advance(e, e.f, dt * (19 + i * 1.3)) : e,
+      ),
+    },
+  };
+}
+
+// Exakte Dämpfung für ein zwischen zwei Bildern gleichmäßig bewegtes Kameraziel.
+// So bleibt der Abstand bei einem Wechsel zwischen 30, 60 und 120 Hz konstant.
+export function followCamera(position, previous, next, dt) {
+  if (!(dt > 0)) return;
+  const k = 14 * dt,
+    decay = Math.exp(-k),
+    lag = -Math.expm1(-k) / k;
+  for (const axis of ["x", "y", "z"]) {
+    position[axis] =
+      next[axis] +
+      (position[axis] - previous[axis]) * decay -
+      (next[axis] - previous[axis]) * lag;
   }
 }

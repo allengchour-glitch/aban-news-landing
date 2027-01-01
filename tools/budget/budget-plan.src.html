@@ -125,11 +125,14 @@ button.x{padding:6px 10px;color:var(--muted)}
       +(jr.length?'<table><thead><tr><th>Posten</th><th>Rechnung</th><th>pro Monat</th></tr></thead><tbody>'+jr.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+chf(+p.betrag)+' '+({quartal:"pro Quartal",halbjahr:"pro Halbjahr",jahr:"pro Jahr"}[p.takt])+'</td><td>'+chf(E.monatlich(p))+'</td></tr>'}).join("")+'</tbody></table>':'<p class="klein">Keine nicht-monatlichen Posten eingetragen.</p>');
     h+='<h2 style="margin-top:18px">6 · Muss, Kann, Sparen</h2><div class="balken" role="img" aria-label="Aufteilung des Einkommens">'
       +'<i style="width:'+Math.min(100,r.anteile.bedarf*100)+'%;background:var(--b1)"></i><i style="width:'+Math.min(100,r.anteile.wunsch*100)+'%;background:var(--b2)"></i><i style="width:'+Math.min(100,r.anteile.sparen*100)+'%;background:var(--b3)"></i></div>'
-      +'<div class="leg"><span style="--c:var(--b1)">Muss '+pz(r.anteile.bedarf)+'</span><span style="--c:var(--b2)">Kann '+pz(r.anteile.wunsch)+'</span><span style="--c:var(--b3)">Sparen inkl. Überschuss '+pz(r.anteile.sparen)+'</span></div>'
+      +'<div class="leg"><span style="--c:var(--b1)">Muss '+pz(r.anteile.bedarf)+'</span><span style="--c:var(--b2)">Kann '+pz(r.anteile.wunsch)+'</span><span style="--c:var(--b3)">Sparen möglich '+pz(r.anteile.sparen)+'</span></div>'
       +'<p class="klein">Faustregel 50/30/20: etwa die Hälfte für Muss, 30 % für Kann, 20 % für Sparen. In der Schweiz liegt „Muss“ wegen Miete und Krankenkasse oft höher, dann muss „Kann“ kleiner werden.</p>';
+    h+='<p>Du hast <b>'+chf(r.gruppen.sparen)+'</b> zum Sparen eingeplant. Nach Muss und Kann bleiben dafür höchstens <b>'+chf(r.sparMonat)+'</b> pro Monat.</p>';
     var mb=r.monateBisReserve;
     h+='<h2 style="margin-top:18px">7 · Notreserve</h2><p>Ziel: drei Monate Muss-Ausgaben, also <b>'+chf(r.reserveZiel)+'</b>. '
-      +(mb===0?'<b class="gut">Erreicht.</b> Alles darüber kannst du investieren oder Schulden tilgen.':mb===null?'Mit dem aktuellen Budget ist sie nicht erreichbar, zuerst muss das Budget aufgehen.':'Mit '+chf(r.gruppen.sparen+Math.max(r.rest,0))+' pro Monat hast du sie in etwa <b>'+mb+' Monat'+(mb===1?'':'en')+'</b> zusammen, wenn du den Überschuss wirklich sparst.')+'</p>';
+      +(mb===0?'<b class="gut">Erreicht.</b> Dein aktuelles Guthaben deckt das Ziel.'
+        :mb===null?'Nach Muss und Kann bleibt derzeit nichts für den Aufbau der Notreserve übrig.'
+        :'Wenn du die gesamten '+chf(r.sparMonat)+' pro Monat für die Notreserve zurücklegst, erreichst du das Ziel in <b>'+mb+' Monat'+(mb===1?'':'en')+'</b>. Was du etwa in die Säule 3a einzahlst oder zusätzlich tilgst, fehlt für die Reserve.')+'</p>';
     h+='<h2 style="margin-top:18px">8 · Die grössten Posten</h2><table><tbody>'+r.posten.slice(0,5).map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+chf(p.monat)+' / Monat</td><td>'+pz(p.monat/r.einnahmen)+'</td></tr>'}).join("")+'</tbody></table>'
       +'<div class="leiste noprint"><button id="csv">Budget als CSV (Excel)</button><button onclick="window.print()">Drucken / als PDF</button></div>';
     box.innerHTML=h;

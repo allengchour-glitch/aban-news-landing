@@ -1,0 +1,125 @@
+  {%- comment -%} lx-audit-0711: 07.11.2026 GEMESSEN: 0 von 120 zufälligen Produkten haben eine französische Übersetzung, /fr/ zeigt deutschen Text. Nicht übersetzte Seiten bleiben aus dem Index (Nutzer sehen sie weiter). Startseite und Seiten unberührt. Rücknahme: diesen Block löschen. {%- endcomment -%}
+  {%- if request.locale.primary == false -%}
+    {%- if template.name == 'product' or template.name == 'collection' or template.name == 'article' or template.name == 'blog' -%}
+      {%- assign lx_nonprimary_indexable = false -%}
+      {%- if request.locale.iso_code == 'fr' and template.name == 'article' and article.id == 1001547137409 -%}
+        {%- assign lx_nonprimary_indexable = true -%}
+      {%- endif -%}
+      {%- if request.locale.iso_code == 'fr' and template.name == 'product' and product.id == 15521256604033 -%}
+        {%- assign lx_nonprimary_indexable = true -%}
+      {%- endif -%}
+      {%- if request.locale.iso_code == 'fr' and template.name == 'product' -%}
+        {%- case product.id -%}
+          {%- when 15469992706433 -%}
+            {%- if product.title == 'Sac banane holographique doré' and product.description contains 'Portez ce sac banane' and page_title contains 'Sac banane' and page_description contains 'ce sac banane' -%}
+              {%- assign lx_nonprimary_indexable = true -%}
+            {%- endif -%}
+          {%- when 15469992837505 -%}
+            {%- if product.title == 'Sac à dos transparent Clarity' and product.description contains 'Pour le carnaval' and page_title contains 'Sac à dos' and page_description contains 'sac à dos Clarity' -%}
+              {%- assign lx_nonprimary_indexable = true -%}
+            {%- endif -%}
+          {%- when 15469992935809 -%}
+            {%- if product.title == 'Sac bandoulière holographique rose vif' and product.description contains 'À la Street Parade' and page_title contains 'Sac bandoulière' and page_description contains 'Un sac rose vif' -%}
+              {%- assign lx_nonprimary_indexable = true -%}
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endif -%}
+      {%- unless lx_nonprimary_indexable -%}
+        <meta name="robots" content="noindex, follow">
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+<!-- ==== -->
+  <!-- luxe-conversion-pack -->
+<style>
+/* Judge.me: leere Sterne-Zeile verstecken (0 Reviews signalisiert "nie gekauft") */
+.jdgm-prev-badge[data-number-of-reviews="0"]{display:none!important}
+/* Gratisversand-Balken */
+.luxe-ship-bar{margin:10px 0;padding:10px 12px;background:#f6f3ee;border-radius:10px;font-size:13.5px;line-height:1.4}
+.luxe-ship-bar .track{height:7px;background:#e4ddd2;border-radius:4px;margin-top:7px;overflow:hidden}
+.luxe-ship-bar .fill{height:100%;background:linear-gradient(90deg,#b99a5f,#2eaf46);border-radius:4px;transition:width .4s}
+</style>
+<script>
+(function(){
+  var SCHWELLE=5000, VERSAND=490, letzt=null; // Tarif ab 50 (22.10.2026, vorher Entscheid D: 40.50) (gratis_schwelle_setzen.py). Davor 09.09.2026 GEMESSEN (/cart/shipping_rates.json, CH 3123): /* 05.09.2026 ZURÜCK auf 50: Profilregel «gratis ≥45» prüft den Korb NACH Rabatt, und der 49er-Automatik-Rabatt kombiniert NICHT mit «2+ Artikel −10%» — gemessen 2×24.90=49.80 → 44.82 → CHF 7. Bei 4900 versprach der Balken einem 2er-Korb von 49.80 Gratis-Versand, den die Kasse nicht gab. 50 ist die einzige Zahl, die in JEDEM Korb wahr ist (50×0.9=45). */ // CHF 49 in Rappen — 2026-08-31 LIVE GEMESSEN: der Automatik-Rabatt
+  // «Gratis-Versand ab CHF 49» ist ACTIVE (der 65er EXPIRED). Vorher stand hier 5000 mit einem
+  // Kommentar vom 09.08. — der 49er-Rabatt kam SPAETER; einem Korb mit CHF 49.90 sagte der
+  // Balken «noch CHF 0.10», obwohl der Versand laengst gratis war (221 Produkte kosten genau
+  // 49.00–49.90). Ein Kommentar ist ein Datum, kein Beweis — vor jeder Aenderung den Rabatt
+  // LIVE abfragen. Alter Kommentar (09.08.): entsprach der TATSAECHLICH greifenden
+  // Versandregel (im Profil sind 50 und 65 aktiv, Shopify nimmt die guenstigere). Mit 6500 zeigte
+  // der Balken einem Kunden bei CHF 52 noch "13 Franken bis Gratis-Versand", obwohl er ihn schon hatte.
+  function render(cart){
+    letzt=cart;
+    document.querySelectorAll('.luxe-ship-bar').forEach(function(el){el.remove();});
+    var anchors=document.querySelectorAll('cart-items-component, .cart-items, cart-drawer .drawer__content, #cart-drawer');
+    if(!anchors.length||!cart||cart.item_count===0)return;
+    var el=document.createElement('div');el.className='luxe-ship-bar';
+    // LUX-WARENKORB-EINIG (09.10.2026, automation/warenkorb_einig.py) — derselbe Rechenweg wie cart-summary:
+    // gratis, sobald der Betrag NACH Rabatt >= 50.00 (Tarif seit 22.10.2026; vorher 45); «noch X» = 50 - Warenwert
+    // VOR Rabatt, weil jeder weitere Artikel «2+ Artikel -10%» ausloest. Gemessen 09.10.: 1x 39.90 zeigte hier «noch 5.10», darunter
+    // «noch 10.10»; wer 5.90 dazulegt, hat 45.80 Ware -> 41.22 -> die Kasse verlangte (bei Tarif 45) CHF 7.
+    // LUX-CHLAGER-KORB (13.10.2026, Entscheid C): traegt JEDE Position das Zeichen profil-ch-lager, rechnet die Kasse in der Schweiz
+    // 0.00 (Profil «CH-Lager»). Das Zeichen kennt nur Liquid -> eigene Ansicht /cart?view=lux-chlager (templates/cart.lux-chlager.liquid)
+    // liefert alle_chlager; faellt sie aus, gilt /cart.js (ohne Zeichen = Regel oben, nie zu frueh gratis).
+    // Faellt die Ansicht aus (gemessen 13.10.: Cloudflare-Pruefseite statt JSON fuer unsere IP), gilt das vom Server gerenderte
+    // Merkmal der Warenkorb-Zusammenfassung (cart-summary, data-lux-alle-chlager) — sonst sagte der Balken «+ CHF 7», darunter «Gratis».
+    var chlDom=document.querySelector('.lux-gratisversand[data-lux-alle-chlager="1"]');
+    var sub=cart.items_subtotal_price, tot=(cart.total_price!=null?cart.total_price:sub),
+        chl=(cart.alle_chlager===true)||(cart.alle_chlager===undefined&&!!chlDom);
+    var keinMr=(cart.kein_mr===true)||(cart.kein_mr===undefined&&!!document.querySelector('.lux-gratisversand[data-lux-kein-mr="1"]')); /* LX-MR-0312: seit 27.10.2026 gibt es Mengenrabatt nur noch auf Ware mit Tag mengenrabatt-a/-b; ohne solche Ware zaehlt der Warenwert 1:1 */
+    var gratis=chl||tot>=5000, rest=gratis?0:(keinMr?Math.max(0,5000-tot):Math.max(5556-sub, Math.floor(((5000-tot)*10+8)/9)));
+    if(!gratis&&(cart.kein_mr!==undefined?cart.wickel===true:!!document.querySelector('.lux-gratisversand[data-lux-wickel="1"]')))rest=Math.max(5883-(cart.original_total_price||sub),Math.floor(((5000-tot)*20+16)/17)); /* LX-WICKEL-KOMBI-2212: Rizinusoel-Wickel im Korb = bis 15 % statt 10 % */
+    var end=((tot+(gratis?0:VERSAND))/100).toFixed(2);
+    var dig=0;(cart.items||[]).forEach(function(i){if(i.requires_shipping===false)dig+=(i.final_line_price||0);}); /* LX-DIGITAL2-0312: digitale Ware (Geschenkkarte) zaehlt nicht zur Gratis-Schwelle — gemessen 03.12. (draftOrderCalculate): Ware 17.90 + Karte 50 → Kasse nur «Standard 7.00» */
+    if(cart.requires_shipping===false){el.innerHTML='📧 <strong>Digitale Zustellung per E-Mail</strong> · keine Versandkosten · Du zahlst <strong>CHF '+(tot/100).toFixed(2)+'</strong>';} /* LX-DIGITAL-0312: nur Geschenkkarte(n) im Korb → keine Versandrechnung */
+    else if(dig>0){var totS=tot-dig; /* LX-DIGITAL2-0312: Karte + Ware: nur die Ware zaehlt */
+      if(totS>=5000){el.innerHTML='🎉 <strong>Gratis-Versand gesichert</strong> · Geschenkkarte nicht eingerechnet · Du zahlst <strong>CHF '+(tot/100).toFixed(2)+'</strong>';}
+      else{el.innerHTML='🚚 Noch <strong>CHF '+((5000-totS)/100).toFixed(2)+'</strong> Ware bis zum Gratis-Versand (ab CHF 50 nach Rabatt, Geschenkkarten zählen nicht mit)'+
+      '<div class="track"><div class="fill" style="width:'+Math.min(100,Math.round(totS/5000*100))+'%"></div></div>'+
+      '<div style="margin-top:6px;color:#5b5346">Aktuell CHF '+(tot/100).toFixed(2)+' + CHF '+(VERSAND/100).toFixed(2)+' Versand = <strong style="color:#2b2b2b">CHF '+((tot+VERSAND)/100).toFixed(2)+'</strong></div>';}}
+    else if(chl){el.innerHTML='🎉 <strong>Gratis-Versand in der Schweiz</strong> · Ware ab Schweizer Lager · Du zahlst <strong>CHF '+end+'</strong>';}
+    else if(gratis){el.innerHTML='🎉 <strong>Gratis-Versand gesichert</strong> · Du zahlst <strong>CHF '+end+'</strong>';}
+    else{
+      el.innerHTML='🚚 Noch <strong>CHF '+(rest/100).toFixed(2)+'</strong> bis zum Gratis-Versand (ab CHF 50 nach Rabatt)'+
+      '<div class="track"><div class="fill" style="width:'+Math.min(100,Math.round(sub/5000*100))+'%"></div></div>'+
+      '<div style="margin-top:6px;color:#5b5346">Aktuell CHF '+(tot/100).toFixed(2)+' + CHF '+(VERSAND/100).toFixed(2)+
+      ' Versand = <strong style="color:#2b2b2b">CHF '+end+'</strong></div>';}
+    anchors[0].parentNode.insertBefore(el,anchors[0]);
+  }
+  function refresh(){fetch('/cart?view=lux-chlager',{credentials:'same-origin',headers:{'Accept':'application/json'}})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .catch(function(){return fetch('/cart.js').then(function(r){return r.json();});})
+    .then(render).catch(function(){});}
+  // Wettlauf (13.10.2026): Der Drawer zeichnet sich nach einer Aenderung neu und kann den Balken dabei entfernen. Fehlt er, obwohl
+  // Ware im Korb liegt, wird er aus dem letzten Stand neu gesetzt; die naechste Abfrage (350 ms nach /cart/…) bringt die Zahlen.
+  var _lxT=null;
+  new MutationObserver(function(){if(_lxT)return;_lxT=setTimeout(function(){_lxT=null;
+    if(letzt&&letzt.item_count>0&&!document.querySelector('.luxe-ship-bar'))render(letzt);},250);})
+    .observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',refresh);
+  document.addEventListener('cart:update',refresh);
+  document.addEventListener('cart:change',refresh);
+  var _f=window.fetch;window.fetch=function(){var p=_f.apply(this,arguments);
+    try{var u=String(arguments[0]);if(u.indexOf('/cart/')>-1){p.then(function(){setTimeout(refresh,350)});}}catch(e){}
+    return p;};
+})();
+</script>{% if request.locale.iso_code == 'fr' %}<script>/* LX-FR-WARENKORB-0312 (Auszug) */
+(function(){
+  var T=[
+    ['Digitale Zustellung per E-Mail','Livraison numérique par e-mail'],
+    [' · keine Versandkosten · Du zahlst ',' · sans frais de livraison · Vous payez '],
+    [' · Geschenkkarte nicht eingerechnet · Du zahlst ',' · carte cadeau non comptée · Vous payez '],
+    ['Gratis-Versand gesichert','Livraison gratuite acquise'],
+    ['Gratis-Versand in der Schweiz','Livraison gratuite en Suisse'],
+    [' · Ware ab Schweizer Lager · Du zahlst ',' · articles de l’entrepôt suisse · Vous payez '],
+    ['🚚 Noch <strong>','🚚 Encore <strong>'],
+    ['</strong> Ware bis zum Gratis-Versand (ab CHF 50 nach Rabatt, Geschenkkarten zählen nicht mit)','</strong> d’articles pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais, les cartes cadeaux ne comptent pas)'],
+    ['</strong> bis zum Gratis-Versand (ab CHF 50 nach Rabatt)','</strong> pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais)'],
+    ['Aktuell CHF ','Actuellement CHF '],
+    [' Versand = ',' de frais de livraison =&nbsp;'],
+    [' · Du zahlst ',' · Vous payez ']
+  ];
+  window.__T=T;
+})();
+</script>{% endif %}

@@ -47,6 +47,7 @@
         case "wand": spiel("wand", 0.8 * v, x, y); break;
         case "dash": spiel("dash", 0.85 * v, x, y); break;
         case "segel": spiel("segel", 0.7 * v, x, y); break;
+        case "trick": spiel(e.n > 2 ? "takt2" : "takt1", 0.77 * v, x, y); break;
         case "land": k = klemm(-e.v / 27, 0, 1); if (k > 0.9) spiel("landhart", 0.8 * v, x, y); else spiel("land" + bodenArt(h), (0.35 + 0.65 * k) * v, x, y); break;
         case "feder": spiel("feder", v, x, y); ruf("juhu", i, 0.35, 0.7, x); break;
         case "wackelt": spiel("wackelt", 0.8, x, y); break;

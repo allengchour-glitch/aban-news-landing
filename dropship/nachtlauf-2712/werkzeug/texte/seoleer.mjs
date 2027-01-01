@@ -1,0 +1,5 @@
+// Google-Text neu aus der Beschreibung bauen, wenn er nur der Titel ist oder leer. LIVE=1
+import {g} from '../tk/g.mjs';import fs from 'fs';import {neu} from './seotext.mjs';const LIVE=process.env.LIVE==='1';
+const H=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const Z={ok:0,nein:0,fehler:0};const B=[];
+await Promise.all([0,1,2,3].map(async w=>{for(let i=w;i<H.length;i+=4){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id status title descriptionHtml seo{title description}}}',{h:H[i]});if(!p||p.status!=='ACTIVE'){Z.nein++;continue}const alt=p.seo.description||'';const n=neu('',p.descriptionHtml,p.title);if(!n||n.length<50||n===alt){Z.nein++;continue}if(B.length<8)B.push(p.title.slice(0,40)+' => '+n);if(!LIVE){Z.ok++;continue}fs.appendFileSync('seoleer-vorher.jsonl',JSON.stringify({h:H[i],id:p.id,seo:p.seo})+'\n');const r=(await g('mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}',{p:{id:p.id,seo:{title:p.seo.title||undefined,description:n}}})).productUpdate;r.userErrors.length?Z.fehler++:Z.ok++}}));
+console.log(B.join('\n'));console.log(JSON.stringify(Z));

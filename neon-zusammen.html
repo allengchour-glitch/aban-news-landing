@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-zusammen" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -119,8 +119,14 @@
   #endeZurueck{display:none}#ov.result #endeZurueck{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:12px;margin-top:8px;text-align:center;text-decoration:none;border:1px solid #4c6256;border-radius:7px;background:none;color:#d7e5d8;font-size:13px;font-weight:700;cursor:pointer}
 
 </style>
-<script src="/js/arcade.js?v=2612"></script>
-<script defer src="/js/arcade-chat.js?v=1"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<script src="/js/arcade-licht.js?v=225baa9c3d1d"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 </head>
 <body>
 <div id="hud">
@@ -161,7 +167,7 @@
     <section class="entry-copy">
       <div class="eyebrow">FÜR ZWEI · VIER KAMMERN · EIN TEAM</div>
       <h1 id="entryTitle">Tempel<br><em>der Zwei</em></h1>
-      <p id="entryDescription">Entfacht ein uraltes Herz. Öffnet Tore zusammen, verbindet eure Kräfte und überlistet den Wächter.</p>
+      <p id="entryDescription">Öffnet zusammen die Tore zum Tempelherz.</p>
       <div class="element-pair"><span><b>🔥 Ember</b> verbrennt Ranken</span><span><b>💧 Aqua</b> erweckt Pflanzen</span></div>
       <button class="big haupt" data-zweit type="button" onclick="location.href='/spiele.html#zu=zusammen'">Zu zweit spielen <span>→</span></button>
       <div class="entry-alternatives"><button id="startBtn">Solo mit Figurenwechsel</button></div>
@@ -173,7 +179,7 @@
         <div class="join-row"><button class="ghost" id="tHostBtn">Raum öffnen</button><button class="ghost" id="coopBtn">Mitspieler suchen</button></div>
         <div class="join-row"><label class="sr-only" for="tCode">Raumcode mit vier Buchstaben</label><input id="tCode" type="text" maxlength="4" placeholder="RAUMCODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="ghost" id="tJoinBtn">Beitreten</button></div>
       </details>
-      <p data-zweit><a href="/tempel-kampagne.html" style="color:#f2d49c;font-weight:700">Neu: Die Kampagne mit 25 Leveln und fünf Wächtern</a></p>
+      <p data-zweit><a href="/tempel-kampagne.html" style="color:#f2d49c;font-weight:700">Neu: Die Kampagne mit 27 Leveln und fünf Wächtern</a></p>
       <div class="entry-foot">WASD / Pfeile · E Aktion · Q Wechsel<br>Am Handy: bewegen mit dem linken Daumen</div>
     </section>
   </div>
@@ -196,14 +202,14 @@
 </div></div>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
-<script src="/js/tempel-zwei/world.js"></script>
+<script src="/js/tempel-zwei/world.js?v=406bfb09b301"></script>
 <script src="/js/tempel-zwei/heroes.js"></script>
 <script src="/js/tempel-zwei/props.js?v=a963faa848f8"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=2"></script>
 <script src="/js/mp.js?v=duo6"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=5"></script>
+<script src="/js/koop-wechsel.js?v=8"></script>
 <script>
 (function(){
 "use strict";
@@ -228,7 +234,9 @@ try{var gl=renderer.getContext(),gpuInfo=gl.getExtension("WEBGL_debug_renderer_i
 renderer.setSize(W,H);
 var tuneTempleGraphics=AbanSchaerfe(function(stufe){renderer.setPixelRatio(stufe);},{start:templeScale,hoechstens:templeMax});
 renderer.outputEncoding=THREE.sRGBEncoding;document.body.insertBefore(renderer.domElement,document.getElementById("hud"));
-var scene=new THREE.Scene();scene.background=new THREE.Color(0x15252e);scene.fog=new THREE.Fog(0x15252e,30,92);
+var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-zusammen");
+scene.background=new THREE.Color(0x15252e);scene.fog=new THREE.Fog(0x15252e,30,92);
 var camera=new THREE.PerspectiveCamera(56,W/H,0.1,220);
 var BASE_HFOV=56*Math.PI/180; /* #45 horizontale Sicht als Invariante (Rätsel x=±6 bleiben sichtbar) */
 function fitFov(){var a=W/H;var vf=56;if(a<1){vf=2*Math.atan(Math.tan(BASE_HFOV/2)/a)*180/Math.PI;vf=Math.min(vf,82);}camera.fov=vf;camera.aspect=a;camera.setViewOffset(W,H,0,-Math.round(H*(a<1?.06:.05)),W,H); /* rückt das Feld unter die Leiste */camera.updateProjectionMatrix();}
@@ -432,7 +440,7 @@ function pulseHud(){var g=document.getElementById("gems");g.classList.remove("pu
 function updHud(){document.getElementById("gems").textContent="💎 "+gemN+"/7";updObjectives();}
 
 /* Gemeinsamer Fortschritt wächst nur: Events bleiben auch nach Wiederverbindung erhalten. */
-function collectGem(i,fromNet){var gg=gems[i];if(!gg||gg.got)return;gg.got=true;gg.pop=0.35;gemN++;sfx(760,0.12,"triangle",0.05,1100);spark(gg.x,1.1,gg.z,0xffe0a0,12);pulseHud();updHud();if(NETON&&net&&!fromNet)net.send({t:"gem",i:i});}
+function collectGem(i,fromNet){var gg=gems[i];if(!gg||gg.got)return;gg.got=true;gg.pop=0.35;gemN++;globalThis.Sternpass?.punkt();sfx(760,0.12,"triangle",0.05,1100);spark(gg.x,1.1,gg.z,0xffe0a0,12);pulseHud();updHud();if(NETON&&net&&!fromNet)net.send({t:"gem",i:i});}
 function sharedProgress(){return {gates:gates.map(function(g){return g.userData.open;}),actions:[!vines.userData.alive,plant.userData.grown,lever.userData.pulled,lever2.userData.pulled,altF.userData.lit,altW.userData.lit],gems:gems.map(function(g){return g.got;})};}
 function mergeProgress(s){if(!s)return;var ids=["vines","plant","lever","lever2","altarF","altarW"];if(Array.isArray(s.actions))ids.forEach(function(id,i){if(s.actions[i]===true)applyById(id);});if(Array.isArray(s.gates))gates.forEach(function(g,i){if(s.gates[i]===true)openGate(g,null,true);});if(Array.isArray(s.gems))gems.forEach(function(g,i){if(s.gems[i]===true)collectGem(i,true);});updObjectives();}
 function writeText(id,text){var el=document.getElementById(id);if(el.textContent!==text)el.textContent=text;}
@@ -719,7 +727,11 @@ function frame(now){if(wechselBeendet)return;_rafId=requestAnimationFrame(frame)
     var e=plant.userData.tw,ez=1-Math.pow(1-e,3);plant.scale.set(1+1.6*ez,1+3.2*ez,1+1.6*ez);plant.position.y=1.0+0.6*ez;lever2.position.y=1.6+1.8*ez;}
   for(var gi=0;gi<gems.length;gi++){var gm=gems[gi];
     if(gm.got){if(gm.pop>0){gm.pop-=dt;var ps=1+(0.35-gm.pop)*5;gm.m.scale.setScalar(Math.max(0.01,ps));gm.m.position.y+=dt*2.4;gm.m.material.transparent=true;gm.m.material.opacity=Math.max(0,gm.pop/0.35);if(gm.pop<=0)gm.m.visible=false;}continue;} /* #52 Pickup-Pop */
-    gm.m.rotation.y+=dt*2.2;gm.m.position.y=1.0+Math.sin(t*2.4+gm.ph)*0.12;}
+    var nah=Math.min(Math.hypot(chars[0].x-gm.x,chars[0].z-gm.z),Math.hypot(chars[1].x-gm.x,chars[1].z-gm.z));
+    var staerke=Math.max(0,1-nah/5);
+    gm.m.rotation.y+=dt*(2.2+staerke*3);
+    gm.m.position.y=1.0+Math.sin(t*2.4+gm.ph)*0.12;
+    gm.m.scale.setScalar(1+staerke*.28);}
   for(var si=_spk.length-1;si>=0;si--){var S=_spk[si];S.life-=dt;
     if(S.life<=0){scene.remove(S.m);S.m.material.dispose();_spk.splice(si,1);continue;}
     S.vy-=7*dt;S.m.position.x+=S.vx*dt;S.m.position.y+=S.vy*dt;S.m.position.z+=S.vz*dt;S.m.rotation.y+=dt*8;S.m.material.opacity=Math.min(1,S.life*2.4);}

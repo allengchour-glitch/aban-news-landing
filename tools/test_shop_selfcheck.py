@@ -251,7 +251,8 @@ class PreisabgleichTest(unittest.TestCase):
 
 
 class LieferTest(unittest.TestCase):
-    kaufweg_dateien = ('_headers', 'sw.js', 'js/kit-preis.js', 'js/checkout-config.js',
+    seiten = ('danke-kit.html', 'en/danke-kit.html', 'ki-sichtbarkeit-audit.html')
+    kaufweg_dateien = ('_headers', 'sw.js', 'js/kit-preis.js', 'js/kit-download.js', 'js/checkout-config.js',
                        'functions/api/kit-download.js')
 
     def setUp(self):
@@ -259,17 +260,23 @@ class LieferTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.site = self.root / '_site'
-        (self.root / 'tools').mkdir()
+        (self.root / 'tools/entwicklerbuero').mkdir(parents=True)
+        register = Path('tools/entwicklerbuero/verbund.py')
+        shutil.copyfile(check.REPO / register, self.root / register)
         shutil.copyfile(check.__file__, self.root / 'tools/shop_selfcheck.py')
         shutil.copyfile(anzeigen.__file__, self.root / 'tools/shop_jsonld.py')
-        for rel in ('shop.html', 'danke-kit.html', 'en/shop.html', 'en/danke-kit.html'):
-            (self.site / rel).parent.mkdir(parents=True, exist_ok=True)
-            (self.site / rel).touch()
+        for rel in self.seiten:
+            (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(check.REPO / rel, self.root / rel)
+        (self.site / 'en').mkdir(parents=True)
         for basis in (self.root, self.site):
             (basis / 'js').mkdir()
             (basis / 'functions/api').mkdir(parents=True)
             for rel in self.kaufweg_dateien:
-                (basis / rel).write_text('aktuell')
+                if rel in ('js/kit-download.js', 'js/checkout-config.js'):
+                    shutil.copyfile(check.REPO / rel, basis / rel)
+                else:
+                    (basis / rel).write_text('aktuell')
             (basis / 'data').mkdir()
             (basis / 'downloads/kits').mkdir(parents=True)
         self.pakete = {}
@@ -297,6 +304,9 @@ class LieferTest(unittest.TestCase):
             shutil.copyfile(self.root / datei, self.site / datei)
 
     def pruefe(self, erwartet, salt=' nur-test '):
+        # Wie beim Seitenbau mit frischen Rückkehrseiten beginnen.
+        for rel in self.seiten:
+            shutil.copyfile(self.root / rel, self.site / rel)
         # Den echten Build ab der letzten Bearbeitung von _site ausführen.
         build = (check.REPO / 'build-pages.sh').read_text()
         ende = build.split(' --bericht _site/buero-reparatur.json\n', 1)[1]
@@ -308,6 +318,61 @@ class LieferTest(unittest.TestCase):
         self.assertEqual('Dateien im Deploy' in lauf.stdout, erwartet == 0)
 
     def test_nur_freigegebene_pakete_erforderlich(self):
+        self.pruefe(0)
+
+    def test_pruefung_startet_vor_support_ohne_externes_downloadskript(self):
+        skript = (check.REPO / 'js/kit-download.js').read_text()
+        self.pruefe(0)
+        for rel in ('danke-kit.html', 'en/danke-kit.html'):
+            html = (self.site / rel).read_text()
+            self.assertNotIn('/js/kit-download.js', html)
+            self.assertEqual(html.count(f'<script data-kit-download>\n{skript}</script>'), 1)
+            self.assertLess(html.index('function kitDownload('), html.index('fetch(api,'))
+            self.assertLess(html.index('pruefen();'), html.index('mailto:'))
+
+    def test_workbook_laesst_den_katalog_nicht_auf_ein_externes_skript_warten(self):
+        self.pruefe(0)
+        config = (check.REPO / 'js/checkout-config.js').read_text()
+        html = (self.site / 'ki-sichtbarkeit-audit.html').read_text()
+        self.assertNotIn('/js/checkout-config.js', html)
+        block = f'<script data-checkout-config>\n{config}</script>'
+        self.assertEqual(html.count(block), 1)
+        self.assertLess(html.index(block), html.index('window.ABAN_CHECKOUT.AUDIT_BUY_URL'))
+
+    def test_workbook_stoppt_bei_falscher_konfiguration_bis_zur_korrektur(self):
+        seite = self.root / 'ki-sichtbarkeit-audit.html'
+        original = seite.read_text()
+        tag = '<script src="/js/checkout-config.js"></script>'
+        for ersatz in ('', tag + tag):
+            seite.write_text(original.replace(tag, ersatz))
+            self.pruefe(1)
+        seite.write_text(original.replace(tag, '') + tag)
+        self.pruefe(1)
+        seite.write_text(original)
+        config = (check.REPO / 'js/checkout-config.js').read_text()
+        for defekt in ('', 'window.ABAN_CHECKOUT = {};', config + '/* </ScRiPt> */',
+                       config.replace('AUDIT_BUY_URL:', 'AUDIT_BUY_URL: "",\n  AUDIT_BUY_URL:')):
+            for basis in (self.root, self.site):
+                (basis / 'js/checkout-config.js').write_text(defekt)
+            self.pruefe(1)
+        for basis in (self.root, self.site):
+            shutil.copyfile(check.REPO / 'js/checkout-config.js', basis / 'js/checkout-config.js')
+        self.pruefe(0)
+
+    def test_fehlerhafte_einbettung_stoppt_die_lieferung_bis_zur_korrektur(self):
+        seite = self.root / 'en/danke-kit.html'
+        quelle = seite.read_text()
+        tag = '<script src="/js/kit-download.js"></script>'
+        for ersatz in ('', tag + tag):
+            seite.write_text(quelle.replace(tag, ersatz))
+            self.pruefe(1)
+        seite.write_text(quelle)
+        for defekt in ('', 'const ende = "</ScRiPt>";'):
+            for basis in (self.root, self.site):
+                (basis / 'js/kit-download.js').write_text(defekt)
+            self.pruefe(1)
+        for basis in (self.root, self.site):
+            shutil.copyfile(check.REPO / 'js/kit-download.js', basis / 'js/kit-download.js')
         self.pruefe(0)
 
     def test_fehlende_oder_veraltete_datei_im_kaufweg(self):
@@ -322,6 +387,7 @@ class LieferTest(unittest.TestCase):
                 self.pruefe(0)
 
     def test_vorschau_ohne_pakete_prueft_trotzdem_die_kaufkarten(self):
+        self.pruefe(1, salt='')  # Aus einer früheren Ausgabe übernommene Pakete.
         for paket in self.pakete.values():
             paket.unlink()
         self.pruefe(0, salt='')

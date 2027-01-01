@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="wortbruecke" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,14 +73,31 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
   .bridge .mid{min-width:65px}.bridge .slots{letter-spacing:2px}.bridge .plus{font-size:1rem}
 }
 </style>
-<script src="/js/arcade.js?v=2412"></script>
-<link rel="stylesheet" href="/assets/arcade/paper.css">
+<script src="/js/arcade.js?v=831e85268f37"></script>
+<link rel="stylesheet" href="/assets/arcade/paper.css?v=63ab378aa018">
+<style data-spielfeld>
+.bridge{position:relative;padding-bottom:20px}
+.bridge::after{content:"";position:absolute;inset:auto 4% 0;height:16px;border-top:3px solid #97551d;background:radial-gradient(ellipse at bottom,transparent 57%,#b97334 59% 68%,transparent 70%) center/25% 100%}
+.bridge .word{background-image:linear-gradient(112deg,#ffedcc36,transparent 70%);box-shadow:0 4px #c79957,0 7px 12px #562e141c}
+.bridge .mid{box-shadow:inset 0 3px 5px #9d49221f}
+</style>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<style>
+main .bridge{background:linear-gradient(165deg,#ffe6a8,#fff8da 53%,#ace3d6 80%,#4eacb0);padding-bottom:30px}
+main .bridge::before{content:"";position:absolute;bottom:16px;left:4%;width:92%;height:7px;background:repeating-linear-gradient(90deg,#f7bd63 0 7px,#924e2a 7px 9px);border-radius:3px;transform-origin:left;transform:scaleX(var(--bau,0))}
+@media(prefers-reduced-motion:no-preference){main .bridge::before{transition:transform .48s ease}}
+</style>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wortbrücke · tägliches Kompositum-Rätsel</span></header>
 <main>
   <h1>Wortbrücke</h1>
-  <p class="lead">Welches Wort passt hinter das linke und vor das rechte Wort? <span id="puzzlenr"></span></p>
+  <p class="lead">Welches Wort verbindet beide? <span id="puzzlenr"></span></p>
 
   <div class="bridge">
     <span class="word" id="left">—</span>
@@ -90,7 +107,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
     <span class="word" id="right">—</span>
   </div>
 
-  <p class="lead">Neues Rätsel um 00:00 UTC · Fortschritt bleibt auf diesem Gerät erhalten.</p>
+  <p class="lead">Täglich neu · 00:00 UTC</p>
   <div id="msg" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <div id="play">
@@ -98,7 +115,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
       <input id="guess" type="text" autocomplete="off" autocapitalize="characters" placeholder="Brücken-Wort…" aria-label="Brücken-Wort" spellcheck="false" enterkeyhint="go" maxlength="20">
       <button class="btn" id="go" type="submit">Raten</button>
     </form>
-    <button class="btn ghost" id="hint">💡 Hinweis (Buchstabe)</button>
+    <button class="btn ghost" id="hint">Buchstabe zeigen</button>
   </div>
 
   <div class="stats">
@@ -137,29 +154,41 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
   function norm(s){return (s||"").toUpperCase().replace(/Ä/g,"AE").replace(/Ö/g,"OE").replace(/Ü/g,"UE").replace(/ß/g,"SS").replace(/[^A-Z]/g,"");}
 
   var dayNo=Math.floor(Date.now()/864e5);
+  var duell=parent!==window&&new URLSearchParams(location.search).get("duo")==="1";
+  if(duell)dayNo=Number(new URLSearchParams(location.search).get("seed"))>>>0;
   var idx=((dayNo%P.length)+P.length)%P.length;
   var cur=P[idx], LEFT=cur[0], ANS=cur[1], RIGHT=cur[2];
-  document.getElementById("puzzlenr").textContent="(Rätsel #"+(dayNo+1)+")";
+  document.getElementById("puzzlenr").textContent=duell?"":("(Rätsel #"+(dayNo+1)+")");
+  if(duell){
+    document.querySelector("header").hidden=true;
+    document.querySelector(".stats").style.display="none";
+    var stil=document.createElement("style");
+    stil.textContent="header,.cta,footer{display:none!important}";
+    document.head.append(stil);
+  }
   document.getElementById("left").textContent=LEFT;
   document.getElementById("right").textContent=RIGHT;
 
+  if(duell)document.querySelectorAll(".lead")[1].textContent="Duell · Weniger Versuche gewinnen. Jeder Hinweis zählt extra.";
   var SK="aban_brk", st=load();
   var tries=0, hints=0, revealed=0, done=false;
 
-  function load(){try{var o=JSON.parse(localStorage.getItem(SK)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch(e){return {};}}
+  function load(){if(duell)return {};try{var o=JSON.parse(localStorage.getItem(SK)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch(e){return {};}}
   function saveProgress(){
     if(done)return;
     st.progress={day:dayNo,tries:tries,hints:hints,revealed:revealed,draft:document.getElementById("guess").value};save();
   }
-  function save(){try{localStorage.setItem(SK,JSON.stringify(st));}catch(e){}}
+  function save(){if(duell)return;try{localStorage.setItem(SK,JSON.stringify(st));}catch(e){}}
 
   function renderSlots(){
     var s="";
     for(var i=0;i<ANS.length;i++){s+= i<revealed ? ANS[i] : "_";}
     document.getElementById("slots").textContent=s;
+    document.querySelector(".bridge").style.setProperty("--bau",revealed/ANS.length);
   }
   function setMsg(t){document.getElementById("msg").textContent=t;}
-  function upStats(){document.getElementById("tries").textContent=tries;document.getElementById("hints").textContent=hints;document.getElementById("streak").textContent=st.lastDay<dayNo-1?0:(st.streak||0);}
+  function upStats(){
+    window.duellStand?.({zahl:tries+hints,wert:done?Math.max(1,1000000-tries-hints):0,ende:done});document.getElementById("tries").textContent=tries;document.getElementById("hints").textContent=hints;document.getElementById("streak").textContent=st.lastDay<dayNo-1?0:(st.streak||0);}
 
   function guess(){
     if(done)return;
@@ -172,13 +201,23 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
   }
   function hint(){
     if(done)return;
-    if(revealed<ANS.length-1){revealed++;hints++;renderSlots();upStats();setMsg("Ein weiterer Buchstabe ist aufgedeckt.");saveProgress();}
+    if(revealed<ANS.length-1){revealed++;hints++;renderSlots();verbindung(false);upStats();setMsg("Ein weiterer Buchstabe ist aufgedeckt.");saveProgress();}
     else{setMsg("Fast alles verraten — jetzt raten! 😄");}
   }
+  function verbindung(geloest){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const worte=document.querySelectorAll('.bridge .word');
+    worte.forEach((el,i)=>{
+      if(!el.animate||(!geloest&&i!==1))return;
+      el.animate([{translate:(i-1)*6+'px 0'},{translate:'0 -4px',boxShadow:'0 6px 0 #ad7947,0 0 17px #ffbd4caa',offset:.5},{translate:'0 0'}],{duration:360,delay:geloest?i*85:0});
+    });
+  }
   function win(){
+    if(st.day!==dayNo){globalThis.Sternpass?.punkt(hints?1:tries===1?3:2);verbindung(true);}
     done=true;
     document.getElementById("play").classList.add("hide");
     document.getElementById("slots").textContent=ANS;
+    document.querySelector(".bridge").style.setProperty("--bau",1);
     setMsg("");
     // Serie nur bei „heute zum ersten Mal gelöst"
     if(st.day!==dayNo){

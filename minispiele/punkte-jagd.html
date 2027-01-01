@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="punkte-jagd" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -119,9 +119,24 @@
   .hidden { display: none !important; }
   .go-label { font-size: 15px; color:#8090a5; font-weight:700; }
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<style data-spielfeld>
+.field{background-image:radial-gradient(#fff9 1px,transparent 1.6px),radial-gradient(#2b628827 1px,transparent 2px),radial-gradient(ellipse at center,#fff4,transparent);background-size:37px 43px,59px 65px,100% 100%}
+.field .star{filter:drop-shadow(0 3px 1px #b65f0f9c) drop-shadow(0 0 10px #fff494)}
+</style>
+<link rel="preload" href="/assets/minispiele/figuren/stern.png" as="image">
+<link rel="stylesheet" href="/css/spielbilder.css?v=0d02f58d52c3">
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<style data-finale>
+.field .star:before{content:"";position:absolute;inset:-4px;border:2px dashed #fff9b9;border-radius:50%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.field .star:before{animation:visier .7s ease-out both}@keyframes visier{from{scale:1.6;opacity:0}to{scale:1;opacity:.68}}}
+</style>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 </head>
 <body>
 <button class="backbtn" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -145,8 +160,7 @@
   <div class="overlay" id="startOv">
     <div class="card">
       <h1>🌟 Punkte-Jagd</h1>
-      <p class="sub">Zwei Spieler, ein Gerät!<br>Auf jeder Hälfte springt ein Stern umher.<br><b>Tippe ihn schnell an</b> – schon kommt der nächste.</p>
-      <p class="sub">Wer in <b>30 Sekunden</b> mehr Sterne fängt, gewinnt!</p>
+      <p class="sub">Tippe in 30 Sekunden so viele Sterne wie möglich.</p>
       <p class="go-label">🔴 oben &nbsp;•&nbsp; 🔵 unten</p>
       <div style="margin-top:10px;font-size:11px;opacity:.6"><a href="/impressum.html" style="color:inherit">Impressum</a> · <a href="/datenschutz.html" style="color:inherit">Datenschutz</a></div>
       <button class="bigbtn" id="startBtn">Los geht's!</button>
@@ -166,13 +180,13 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
-<script src="/js/minispiele-mix/duo.js?v=2"></script>
+<script src="/js/minispiele-mix/duo.js?v=939d4d2dcea8"></script>
 <script>
 (function(){
   "use strict";
   const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
 
-  var STARS = ["⭐","🌟","✨","💫"];
+
   var GAME_SECONDS = 30;
 
   var fieldTop = document.getElementById("fieldTop");
@@ -205,7 +219,7 @@
     }
     var el = document.createElement("div");
     el.className = "star pop";
-    el.textContent = STARS[Math.floor(Math.random()*STARS.length)];
+    el.innerHTML='<img draggable="false" style="pointer-events:none" width="100%" height="100%" src="/assets/minispiele/figuren/stern.png" alt="Stern">';
     var w = field.clientWidth, h = field.clientHeight;
     var m = 42; // margin so star stays fully inside
     var x = rand(m, Math.max(m+1, w-m));

@@ -1,6 +1,11 @@
 {
   "id":"/gitarrenstudio",
-  "start_url":"/gitarrenstudio#drumming",
+  "start_url":"/gitarrenstudio",
+  "share_target":{
+    "action":"/gitarrenstudio",
+    "method":"GET",
+    "params":{"title":"titel","text":"geteilt","url":"songurl"}
+  },
   "scope":"/gitarrenstudio",
   "display":"standalone",
   "lang":"de-CH",

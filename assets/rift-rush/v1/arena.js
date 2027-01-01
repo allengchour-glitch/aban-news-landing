@@ -542,6 +542,26 @@ const Stage = (() => {
       for(const p of [0,.22,.78,1]) vignette.addColorStop(p,p===0 || p===1?'#06062051':'#06062000');
       box(c,vignette,0,0,W,H);
       const r=rng(76543+k);
+      // Pro Arena ein eigener Lichteinfall. Strahlen und Staub bleiben im Kulissen-Cache.
+      const lightX=[960,244,1010,600,227,950,399,842][k];
+      const tint=['#ffeaaa','#50cfff','#ffa83a','#acfaff','#fe94d4','#fff9a4','#ade4de','#cf9bff'][k];
+      const dust=rng(4729+k);
+      c.save();
+      c.globalCompositeOperation='lighter';
+      light(c,lightX,80,350,230,tint+'41');
+      for(let i=0;i<18;i++){
+        const start=lightX+dust()*190-95;
+        const end=start+(640-lightX)*.73+dust()*540-270;
+        const beam=c.createLinearGradient(start,0,end,floor);
+        beam.addColorStop(0,tint+'12');beam.addColorStop(1,tint+'00');
+        c.fillStyle=beam;c.beginPath();c.moveTo(start,0);c.lineTo(start+8,0);
+        c.lineTo(end+14+dust()*80,floor);c.lineTo(end,floor);c.fill();
+      }
+      for(let i=0;i<88;i++){
+        const y=dust()*floor,x=lightX+(dust()-.5)*(190+y*.55)+(640-lightX)*y/floor;
+        box(c,tint+'65',x,y,1+dust()*2,1);
+      }
+      c.restore();
       if(k===0) rail(c);
       light(c,W/2,floor,970,108,bloom);
       c.translate(0,floor); surface(c,k,W,r,true);
@@ -776,6 +796,7 @@ const Stage = (() => {
       }
     }
   }
+  const reduziert=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function draw(ctx,index,img,pieces,t,low,sky=0) {
     ctx.save();
     const scene=scenery(index,img);
@@ -790,6 +811,44 @@ const Stage = (() => {
       if(index===5) forestSky(ctx,t);
       if(index===6) graveyard(ctx,t);
       if(index===7) nightSky(ctx,t);
+    }
+    // Gebrochene Spiegelung der Kulisse auf dem Arenaboden.
+    if(!low){
+      ctx.save();
+      for(let y=0;y<H-floor;y+=4){
+        const d=y/(H-floor);
+        ctx.globalAlpha=.29*(1-d)*(index===3?1:.62);
+        ctx.drawImage(scene,0,floor-y*2-8,W,8,Math.sin(y*32+t*.8)*d*9,floor+y,W,4);
+      }
+      ctx.restore();
+    }
+    if(!low){
+      // Licht der schwebenden Plattformen auf dem Boden der jeweiligen Arena.
+      const tint=['#53cfff55','#ff466455','#ffae4855','#4dfbfa55','#b895ff55','#a7ff7555','#95ace855','#f780e755'][index];
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      for(const p of pieces){
+        if(p.hp<=0 || p.y>=floor) continue;
+        ctx.globalAlpha=Math.max(.16,1-(floor-p.y)/H)*(.84+.16*Math.sin(t*2+p.x));
+        light(ctx,p.x+p.w*.5,floor+9,p.w*.68,16,tint);
+        light(ctx,p.x+p.w*.5,p.y+10,p.w*.58,20,tint);
+      }
+      ctx.restore();
+    }
+    // Dünne Reflexe folgen den Kanten der schwebenden Plattformen.
+    if(!low && !reduziert){
+      ctx.save();ctx.globalCompositeOperation='lighter';
+      for(const p of pieces){
+        const x=p.x+p.w*(.5+.42*Math.sin(t*1.7+p.x));
+        const y=floor+5+(floor-p.y)*.065;
+        for(let i=0;i<6;i++){
+          ctx.globalAlpha=(6-i)*.058;
+          ctx.fillStyle=index===2?'#ffe78e':'#bdecff';
+          const w=(7-i)*5;
+          ctx.fillRect(x-w/2+Math.sin(i*12+t*4)*8,y+i*4,w,1.5);
+        }
+      }
+      ctx.restore()
     }
     for(const p of pieces) platform(ctx,index,p,t,low);
     weather(ctx,index,t,low,sky);

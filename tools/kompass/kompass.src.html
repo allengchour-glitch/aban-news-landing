@@ -221,8 +221,9 @@ function rechnen(){
   // Schritt 1
   if(!b.einnahmen){$("b-out").innerHTML='<p class="urteil">Trag oben deinen Nettolohn ein.</p>'}
   else $("b-out").innerHTML='<div class="kacheln"><div class="kachel"><b>Monatlich zurücklegen</b><div class="zahl">'+chf(b.rueckstellung)+'</div>für Rechnungen, die nicht monatlich kommen</div>'
-    +'<div class="kachel"><b>'+(b.rest>=0?"Bleibt frei":"Fehlt")+'</b><div class="zahl '+(b.rest>=0?"gut":"rot")+'">'+chf(Math.abs(b.rest))+'</div>pro Monat, nach allem</div>'
+    +'<div class="kachel"><b>'+(b.rest>=0?"Bleibt frei":"Fehlt")+'</b><div class="zahl '+(b.rest>=0?"gut":"rot")+'">'+chf(Math.abs(b.rest))+'</div>pro Monat, vor den Kreditraten aus Schritt 3</div>'
     +'<div class="kachel"><b>Muss · Kann · Sparen</b><div class="zahl">'+Math.round(b.anteile.bedarf*100)+' · '+Math.round(b.anteile.wunsch*100)+' · '+Math.round(b.anteile.sparen*100)+'</div>Prozent vom Einkommen (Richtwert 50 · 30 · 20)</div></div>'
+    +'<p class="klein">Die Sparquote zeigt, was nach Muss und Kann höchstens übrig bleibt. Die Kreditraten aus Schritt 3 berücksichtigt der Gesamtplan in Schritt 4.</p>'
     +(b.wohnquote>1/3?'<p class="urteil warn">Die Wohnkosten liegen bei '+Math.round(b.wohnquote*100)+' % des Einkommens. Ab einem Drittel wird jedes Budget eng, darum lohnt sich Schritt 2 besonders.</p>':'');
   // Schritt 2
   var m=r.miete;
@@ -265,7 +266,8 @@ function rechnen(){
   if(r.zuLang)h+='<p class="urteil warn">Mit '+chf(r.frei)+' pro Monat dauert der Plan länger als 50 Jahre. Das ist kein Plan: Budget prüfen, mit dem Gläubiger eine tiefere Rate oder einen tieferen Zins verhandeln oder die kostenlose Schuldenberatung (schulden.ch) kontaktieren.</p>';
   // Zeitleiste mit Legende (keine abgeschnittenen Beschriftungen)
   var zeit=r.schritte.filter(function(s){return s.von!=null&&s.bis!=null&&s.bis>=s.von});
-  if(zeit.length&&!r.zuLang){var ende=zeit[zeit.length-1].bis;
+  // Die letzte Rate kann mitten in der längeren Sparphase liegen.
+  if(zeit.length&&!r.zuLang){var ende=r.ziel;
     h+='<div class="zeit" aria-hidden="true"><div class="spur">'+zeit.map(function(s){var l=(s.von-1)/ende*100,w=(s.bis-s.von+1)/ende*100;return '<i style="left:'+l+'%;width:'+w+'%;background:'+FARBE[s.art]+'"></i>'}).join("")+'</div>'
      +'<div class="ach"><span>'+K.monatName(startD,0)+'</span><span>'+K.monatName(startD,ende-1)+'</span></div>'
      +'<div class="leg">'+zeit.map(function(s){return '<span style="--c:'+FARBE[s.art]+'">'+esc(s.titel.split(" (")[0])+'</span>'}).join("")+'</div></div>';}
@@ -275,10 +277,25 @@ function rechnen(){
     if(s.art==="miete")t=s.sicher?'Herabsetzungsbegehren schreiben (Mietzins-Paket, Ordner „2 Mietzins“) und per Einschreiben schicken. Du kannst <b>'+chf(s.proMonat)+'</b> weniger pro Monat verlangen, ab dem nächstmöglichen Termin. Der Vermieter hat 30 Tage Zeit. Lehnt er ab oder antwortet nicht, kannst du innert 30 Tagen an die Schlichtungsbehörde gelangen (kostenlos).'
       :'Höchstens <b>'+chf(s.proMonat)+'</b> pro Monat, solange Festlegungsdatum und Teuerungsindex fehlen (Schritt 2). Der Plan rechnet darum noch nicht mit diesem Geld.';
     if(s.art==="rueck")t='Dauerauftrag über <b>'+chf(s.proMonat)+'</b> auf ein separates Konto. Davon bezahlst du Steuern, Franchise und alle Jahresrechnungen, ohne dass das Budget kippt.';
-    if(s.art==="start")t='Jeden Monat <b>'+chf(s.proMonat)+'</b> auf das Sparkonto, bis '+chf(s.ziel)+' (ein Monat Fixkosten) bereitliegen. So wird eine kaputte Waschmaschine nicht zur neuen Schuld. Die Kreditraten laufen in dieser Zeit normal weiter.';
-    if(s.art==="schuldenA")t='Die Raten tilgen die Schulden schon während du die Start-Reserve aufbaust. Extra-Zahlungen braucht es nicht.';
-    if(s.art==="schulden")t='<b>'+chf(s.proMonat)+'</b> pro Monat in die Schulden: alle Raten wie bisher, der Rest zusätzlich auf <b>'+esc(r.reihenfolge[0])+'</b>. Ist eine Schuld getilgt, rollt ihre Rate auf die nächste. Reihenfolge: '+r.reihenfolge.map(esc).join(" → ")+'.'+(s.ersparnis?' Spart <b>'+chf(s.ersparnis)+'</b> Zins gegenüber nur den heutigen Raten.':'')+' Vor der ersten Extra-Zahlung beim Kreditgeber nachfragen, ob vorzeitige Rückzahlung kostenlos ist.';
-    if(s.art==="voll")t='Die frei gewordenen Raten bleiben gespart: <b>'+chf(s.proMonat)+'</b> pro Monat, bis '+chf(s.ziel)+' (drei Monate Fixkosten) auf dem Konto sind.';
+    if(s.art==="start"){
+      t='Lege einen Monat Fixkosten zurück ('+chf(s.ziel)+'). ';
+      t+=s.proMonat?'Spare zunächst <b>'+chf(s.proMonat)+'</b> pro Monat.':'Bis zur letzten Rate bleibt kein Geld zum Sparen übrig.';
+      if(hatS)t+=' Solange noch Schulden offen sind, fliesst jede frei gewordene Rate in die nächste Schuld.';
+    }
+    if(s.art==="schuldenA"){
+      t='Die laufenden Raten reichen zur Tilgung aus.';
+      if(s.restRate>=0.5)t+=' Im letzten Monat bleiben zusätzlich <b>'+chf(s.restRate)+'</b> für die Reserve.';
+      t+=' Ab '+K.monatName(startD,s.bis)+' kannst du <b>'+chf(s.proMonat)+'</b> pro Monat sparen.';
+    }
+    if(s.art==="schulden"){
+      t='Zahle von <b>'+chf(s.proMonat)+'</b> pro Monat zuerst die fälligen Raten. ';
+      t+=r.reihenfolge.length===1?'Nutze den Rest für <b>'+esc(r.reihenfolge[0])+'</b>, soweit noch etwas offen ist.'
+        :'Verteile den Rest auf <b>'+r.reihenfolge.map(esc).join(" → ")+'</b> in der gezeigten Reihenfolge. Überspringe getilgte Schulden.';
+      if(s.restRate>=0.5)t+=' Nach der letzten Zahlung bleiben <b>'+chf(s.restRate)+'</b> übrig. Lege davon so viel zurück, wie noch zur Notreserve fehlt.';
+      if(s.ersparnis)t+=' Du sparst <b>'+chf(s.ersparnis)+'</b> Zins gegenüber den heutigen Raten.';
+      t+=' Frage vor der ersten Extra-Zahlung beim Kreditgeber nach, ob die vorzeitige Rückzahlung kostenlos ist.';
+    }
+    if(s.art==="voll")t='Spare <b>'+chf(s.proMonat)+'</b> pro Monat, bis '+chf(s.ziel)+' (drei Monate Fixkosten) auf dem Konto sind.';
     if(s.art==="frei")t='<b>'+chf(s.proMonat)+'</b> pro Monat für deine Ziele: Säule 3a, Investieren, Ferien, Eigenheim. Die Rückstellungen laufen weiter.';
     h+='<li style="--c:'+FARBE[s.art]+'"><div class="wann">'+wann(s)+'</div><h3>'+esc(s.titel)+'</h3>'+t+'</li>';
   });

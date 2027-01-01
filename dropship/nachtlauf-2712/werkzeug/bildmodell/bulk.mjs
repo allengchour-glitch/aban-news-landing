@@ -1,0 +1,5 @@
+// Bulk: alle aktiven Artikel mit Titelbild, Kategorie, Tags -> aktiv.jsonl
+import {g} from '../../tk/g.mjs';import {writeFileSync} from 'fs';const s=ms=>new Promise(r=>setTimeout(r,ms));
+const q=`{products(query:"status:active"){edges{node{id handle title productType tags totalInventory category{fullName} featuredMedia{... on MediaImage{id image{url width height}}} mediaCount{count} priceRangeV2{minVariantPrice{amount}}}}}}`;
+const r=await g('mutation($q:String!){bulkOperationRunQuery(query:$q){bulkOperation{id status} userErrors{message}}}',{q});console.log(JSON.stringify(r.bulkOperationRunQuery));const id=r.bulkOperationRunQuery.bulkOperation?.id;if(!id)process.exit(1);
+for(;;){await s(5000);const x=(await g('query($i:ID!){n:node(id:$i){... on BulkOperation{status errorCode objectCount url}}}',{i:id})).n;console.log(x.status,x.objectCount);if(x.status==='COMPLETED'){writeFileSync(process.argv[2],Buffer.from(await (await fetch(x.url)).arrayBuffer()));break}if(['FAILED','CANCELED'].includes(x.status)){console.log(x.errorCode);process.exit(2)}}

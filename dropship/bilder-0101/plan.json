@@ -1,0 +1,77 @@
+{
+ "bilder": [
+  {
+   "id": "gid://shopify/Product/15449123455361",
+   "titel": "Porenreiniger mit Wasser und Saugfunktion",
+   "weg": [
+    2,
+    3,
+    5
+   ],
+   "bleiben": 2,
+   "grund": "Drei Bilder versprechen eine Wirkung: «Say goodbye to strawberry nose» mit Vorher-Nachher-Poren, «Reduce acne», «Blackheads are gone», «Lifting and firming»."
+  },
+  {
+   "id": "gid://shopify/Product/15458625094017",
+   "titel": "Kopfmassagegerät mit Luftkissen",
+   "weg": [
+    3,
+    4
+   ],
+   "bleiben": 3,
+   "grund": "Bild 3 nennt «heat therapy» und «Soothe sore neck» am Akupunkturpunkt — eine Heilaussage. Bild 4 ist zudem eine Dublette von Bild 2."
+  },
+  {
+   "id": "gid://shopify/Product/15497431122305",
+   "titel": "Gesichtspflege-Set mit Kollagen",
+   "weg": [
+    1,
+    4
+   ],
+   "bleiben": 2,
+   "grund": "Beide Bilder werben mit «WHITEN ANTI-AGING» und «Whiten the skin» — eine Wirkungs- und Aufhellungsaussage."
+  },
+  {
+   "id": "gid://shopify/Product/16736598196615",
+   "titel": "Rückenkissen mit Gurten",
+   "weg": [
+    3
+   ],
+   "bleiben": 3,
+   "grund": "Englisches Werbe-Overlay über einer Wirbelsäulen-Grafik; die drei Produktfotos bleiben."
+  },
+  {
+   "id": "gid://shopify/Product/16613823840647",
+   "titel": "ARGB-LED-Streifen für PC-Gehäuse",
+   "weg": [
+    4
+   ],
+   "bleiben": 3,
+   "grund": "Zeigt ein fremdes Markenprodukt: ein ASUS-ROG-Mainboard mit lesbarem Logo."
+  }
+ ],
+ "texte": [
+  {
+   "id": "gid://shopify/Product/15500934054273",
+   "titel": "Sonnenblumen-Halskrause",
+   "grund": "Der Text versprach Heilung. Ein Halskragen hält das Tier von der Stelle fern, mehr nicht.",
+   "ersetzungen": [
+    [
+     "unterstützt so eine ungestörte Heilung",
+     "sorgt dafür, dass die Stelle in Ruhe bleibt"
+    ]
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15449178472833",
+   "titel": "Weicher Halskragen für Katzen",
+   "grund": "Der Text versprach Heilung. Ein Halskragen hält das Tier von der Stelle fern, mehr nicht.",
+   "ersetzungen": [
+    [
+     "ermöglicht so eine ungestörte Heilung",
+     "lässt Wunde und Verband in Ruhe"
+    ]
+   ]
+  }
+ ]
+}

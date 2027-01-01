@@ -1,0 +1,27 @@
+0|x|Karierter Familien-Pyjama mit Rentier|Preis pro Teil: Jede Person wird einzeln bestellt. Wähle Person und Grösse und lege für jedes Familienmitglied einen Pyjama in den Warenkorb.
+4|ba:bikini|Bikini-Oberteil mit bunten Trägern|Bequemes Bikini-Oberteil mit V-Ausschnitt und breiten, gemusterten Trägern. Geliefert wird das Oberteil, ohne Höschen.
+5|ju:playsuit|Kurzer Einteiler mit Schriftzug, ärmellos|Eng anliegender, kurzer Einteiler mit Neckholder und Schriftzug «I am bad I am sassy».
+8|kl:business,langarm|Blazerkleid, zweireihig, Langarm|Elegantes Kleid im Mantelschnitt mit Reverskragen und zwei Knopfreihen.
+9|ju|One-Shoulder-Jumpsuit mit Print|Auffälliger Einteiler mit einer Schulter, Rüsche und schmalem Bein.
+10|ju:sport|Kurzer Sport-Einteiler mit offenem Rücken|Dehnbarer Einteiler mit kurzen Ärmeln und Shorts für Yoga und Training.
+11|Hhe:kurzarm,leinen|Kurzarmhemd mit Stehkragen im Leinen-Look|Luftiges Hemd zum Überziehen mit kurzer Knopfleiste. Geliefert wird das Hemd.
+12|Hsp|Kraftsport-Einteiler mit Print|Enger Einteiler für Gewichtheben, Ringen und Fitness.
+13|bl|Bluse im chinesischen Stil mit Blumenprint|Bluse mit Stehkragen, Knebelknöpfen und Dreiviertelärmeln. Geliefert wird das Oberteil.
+15|kl:mini,langarm,business|Kurzes Blazerkleid mit Drapierung|Figurbetontes Kleid mit Reverskragen, langen Ärmeln und Raffung.
+16|se:rock|Zweiteiler: trägerloses Top und langer Rock|Festliches Set aus Bandeau-Top mit Band am Rücken und schmalem, langem Rock.
+19|kl:midi|Weisses Kleid mit Häkelspitze und Puffärmeln|Lockeres Kleid mit Spitzenkragen und bauschigen Dreiviertelärmeln.
+20|Hja|Kurze Herrenjacke im Workwear-Stil|Robuste Jacke mit Kragen, Knöpfen und aufgesetzten Taschen. Geliefert wird die Jacke, ohne Hose.
+21|Hja|Leichte Kimono-Jacke für Herren|Luftige, offene Jacke mit weiten, halblangen Ärmeln. Geliefert wird die Jacke.
+22|kl:maxi|Langes Kleid mit V-Ausschnitt und Knopfleiste|Dunkles Kleid mit kurzen Puffärmeln, betonter Taille und weitem Rock.
+23|kl:mini|Tenniskleid mit eingenähten Shorts|Dehnbares Kleid mit Trägern und Faltenrock, darunter kurze Shorts.
+26|Hhe:kurzarm|Schwarzes Kurzarmhemd mit Stehkragen|Schlichtes Hemd mit Brusttaschen. Geliefert wird das Hemd, ohne Hose.
+28|se:rock|Zweiteiler: Rollkragen-Top und langer Netzrock|Schmales Langarm-Top mit hohem Kragen und durchscheinender, langer Rock.
+29|x|Kellnerinnen-Kostüm im Dirndl-Stil|Kostüm mit Kleid, Haarreif und Halsband für Fasnacht, Oktoberfest und Mottoparty.|w=Farbe:1360Red=Rot
+30|x|Geburts-Set: Morgenmantel, Pucktuch, Stirnband|Morgenmantel für Mama, dazu Pucktuch und Stirnband für das Baby im gleichen Blumenmuster. Schön als Geschenk zur Geburt.|v3|w=Farbe:Pink=Rosa Blumen
+31|kl:schulterfrei|Weites schulterfreies Kleid mit Print|Luftiges Oversize-Kleid mit freien Schultern und Zipfelsaum.
+34|ju|Schulterfreier Jumpsuit mit weiten Ärmeln|Lockerer Einteiler mit Carmen-Ausschnitt und Gummibund am Knöchel.
+35|ju:playsuit|Kurzer Romper mit Trägern und Taschen|Lässiger, kurzer Einteiler, der wie ein Kleid fällt und Shorts darunter hat.
+36|kl:freizeit|Hauskleid mit Rundhals und halblangen Ärmeln|Bequemes, weites Kleid für zu Hause.
+37|se:hose|Hosenanzug mit Blüten: Blazer und Schlaghose|Auffälliges Set aus Blazer mit plastischen Blüten und ausgestellter Hose.
+39|Hsp|Schwimmshirt oder lange Schwimmhose für Herren|Langarm-Schwimmshirt und passende lange Hose. Du bestellst jedes Teil einzeln.|w=Farbe:Dunkelviolettes Oberteil=Nur Oberteil;;Schwarze Hose=Nur Hose|on=Farbe:Teil
+40|Hhe:jeans-cord,langarm|Jeanshemd mit zwei Brusttaschen|Langarmhemd aus Jeansstoff im Used-Look. Geliefert wird ein Hemd.

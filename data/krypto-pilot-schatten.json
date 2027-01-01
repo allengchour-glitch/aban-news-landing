@@ -1420,6 +1420,120 @@
     "BTC": 2.5e-05,
     "ETH": 2.7e-05
    }
+  },
+  {
+   "stand": "2026-12-26",
+   "kapital": 10455.56,
+   "rendite": -0.000137,
+   "maerkte": {
+    "BTC": {
+     "kurs": 49297.64,
+     "hebel": -0.546
+    },
+    "ETH": {
+     "kurs": 1578.08,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 4.3e-05,
+    "ETH": -1.3e-05
+   }
+  },
+  {
+   "stand": "2026-12-27",
+   "kapital": 10457.72,
+   "rendite": 0.000207,
+   "maerkte": {
+    "BTC": {
+     "kurs": 49236.99,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1577.55,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 2.7e-05,
+    "ETH": -1.1e-05
+   }
+  },
+  {
+   "stand": "2026-12-28",
+   "kapital": 10457.72,
+   "rendite": 0.0,
+   "maerkte": {
+    "BTC": {
+     "kurs": 48965.03,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1572.89,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 8.8e-05,
+    "ETH": 8.1e-05
+   }
+  },
+  {
+   "stand": "2026-12-29",
+   "kapital": 10457.72,
+   "rendite": 0.0,
+   "maerkte": {
+    "BTC": {
+     "kurs": 48033.08,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1536.23,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 0.000112,
+    "ETH": 3.4e-05
+   }
+  },
+  {
+   "stand": "2026-12-30",
+   "kapital": 10457.72,
+   "rendite": 0.0,
+   "maerkte": {
+    "BTC": {
+     "kurs": 49938.2,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1594.56,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 0.000133,
+    "ETH": 0.000109
+   }
+  },
+  {
+   "stand": "2026-12-31",
+   "kapital": 10456.14,
+   "rendite": -0.000151,
+   "maerkte": {
+    "BTC": {
+     "kurs": 49323.19,
+     "hebel": -0.605
+    },
+    "ETH": {
+     "kurs": 1597.61,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 0.000161,
+    "ETH": 0.000182
+   }
   }
  ],
  "start": "2026-10-11",
@@ -2845,6 +2959,120 @@
    "funding": {
     "BTC": 2.5e-05,
     "ETH": 2.7e-05
+   }
+  },
+  {
+   "stand": "2026-12-26",
+   "kapital": 10487.37,
+   "rendite": -0.000399,
+   "maerkte": {
+    "BTC": {
+     "kurs": 49297.64,
+     "hebel": -0.546
+    },
+    "ETH": {
+     "kurs": 1578.08,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 4.3e-05,
+    "ETH": -1.3e-05
+   }
+  },
+  {
+   "stand": "2026-12-27",
+   "kapital": 10486.68,
+   "rendite": -6.6e-05,
+   "maerkte": {
+    "BTC": {
+     "kurs": 49236.99,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1577.55,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 2.7e-05,
+    "ETH": -1.1e-05
+   }
+  },
+  {
+   "stand": "2026-12-28",
+   "kapital": 10487.27,
+   "rendite": 5.6e-05,
+   "maerkte": {
+    "BTC": {
+     "kurs": 48965.03,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1572.89,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 8.8e-05,
+    "ETH": 8.1e-05
+   }
+  },
+  {
+   "stand": "2026-12-29",
+   "kapital": 10487.78,
+   "rendite": 4.9e-05,
+   "maerkte": {
+    "BTC": {
+     "kurs": 48033.08,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1536.23,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 0.000112,
+    "ETH": 3.4e-05
+   }
+  },
+  {
+   "stand": "2026-12-30",
+   "kapital": 10488.63,
+   "rendite": 8.1e-05,
+   "maerkte": {
+    "BTC": {
+     "kurs": 49938.2,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1594.56,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 0.000133,
+    "ETH": 0.000109
+   }
+  },
+  {
+   "stand": "2026-12-31",
+   "kapital": 10485.07,
+   "rendite": -0.00034,
+   "maerkte": {
+    "BTC": {
+     "kurs": 49323.19,
+     "hebel": -0.605
+    },
+    "ETH": {
+     "kurs": 1597.61,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": 0.000161,
+    "ETH": 0.000182
    }
   }
  ]

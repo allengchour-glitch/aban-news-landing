@@ -9,7 +9,7 @@
   if (global === global.parent && lsGet("arcadeVisibleV1") &&
       !document.querySelector('script[src^="/js/arcade-presence.js"]')) {
     var presence = document.createElement("script");
-    presence.src = "/js/arcade-presence.js?v=6";
+    presence.src = "/js/arcade-presence.js?v=11";
     document.head.appendChild(presence);
   }
 
@@ -200,6 +200,12 @@
         }
       }
     }
+    if(back && window.parent!==window){
+      // Der Rahmen stellt die Navigation bereit.
+      document.querySelectorAll("#aban-recht,body>footer,.card>div:has(>a[href*='impressum'])").forEach(function(el){
+        el.style.setProperty("display","none","important");
+      });
+    }
     // Rift Rush hat oben schon «Alle Spiele»: die Leiste lag dort auf den Kämpfer-Reitern.
     if (window.parent !== window || document.getElementById("pName") || document.body.dataset.menue === "eigen") return;
     var heading = document.querySelector("#start h1,#ov h1,main h1,header h1");
@@ -218,7 +224,7 @@
       bar.appendChild(el);
       return el;
     }
-    item("‹ Spiele","arcHome","/spiele.html");
+    item(back ? "Zur Spieleseite" : "‹ Spiele","arcHome","/spiele");
     if (track) {
       var music = item("♫ An","arcMusic");
       music.title = "Hintergrundmusik";
@@ -237,14 +243,28 @@
       box.className = "arcadeBox";
       box.style.cssText = "background:linear-gradient(#badef4,#fdf9ef 54%);color:#182c48;border:2px solid white;border-radius:24px;padding:20px";
       item("Minispiele","arcMini","/minispiele/index.html");
-      item("Zu zweit online","arcZwei","/spiele.html#zu=" + game).title = "Auf zwei Handys spielen";
-      item("Weiter","arcClose").onclick = function () { box.close(); };
+      var online = item("Öffentlich spielen","arcZwei");
+      online.onclick = function () {
+        import("/js/arcade-suche.mjs?v=1").then(function(mod){return mod.suchen(game,online);})
+          .catch(function(){location.assign("/spiele?suche="+game);});
+      };
+      item("Weiterspielen","arcClose").onclick = function () { box.close(); };
       var title = document.createElement("strong");
       title.textContent = document.title.split("|")[0];
       title.style.cssText="display:block;text-align:center;font:700 18px system-ui;margin:6px 0 14px";
       box.appendChild(badge.cloneNode(true));
       box.appendChild(title);
       box.appendChild(bar);
+      // Rechtliche Links im Menü erreichbar halten, ohne das Spielfeld zu überdecken.
+      var links=document.querySelector("#aban-recht,body>footer, .card>div:has(>a[href*='impressum'])");
+      if(links){
+        var fuss=document.createElement("nav");
+        fuss.className="arcLinks";
+        links.querySelectorAll("a").forEach(function(link){fuss.appendChild(link.cloneNode(true));});
+        box.appendChild(fuss);
+        links.hidden=true;
+        links.style.setProperty("display","none","important");
+      }
       document.body.appendChild(box);
       // Auch vor dem Start erreichbar, selbst wenn die Startkarte das ganze Spielfeld abdeckt.
       var look = document.createElement("style");
@@ -260,6 +280,7 @@
         :is(#ovStart,#startScreen,#startOv,#startOverlay,#startO,#start)>.card button:active{transform:translateY(3px);box-shadow:0 2px 0 #092445}
       `;
       document.head.appendChild(look);
+      bar.className="arcAktionen";
       back.classList.add("arcMenuBtn");
       if (back.parentElement.matches(".topbar,.top")) {
         var spacer = document.createElement("span");
@@ -269,7 +290,14 @@
       document.body.appendChild(back);
       document.documentElement.classList.add("mit-menue"); // Platz für den Knopf, siehe maulwurf.html
       back.textContent = "☰ Menü";
-      back.onclick = function () { box.showModal(); };
+      back.setAttribute("aria-label","Spielmenü öffnen");
+      back.onclick = function () {
+        if(global.Sternpass?.karte && innerHeight>=550){
+          global.Sternpass.karte(title);
+          box.firstElementChild.style.setProperty("display","none","important");
+        }
+        box.showModal();
+      };
     }
     else heading.after(bar);
     if (heading && heading.closest("#menu")) bar.style.justifyContent = "flex-start";

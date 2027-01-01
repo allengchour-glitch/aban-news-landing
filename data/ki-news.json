@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T10:56:46Z",
+ "stand": "2027-01-01T12:42:52Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,84 +18,84 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "BDI: Lage der Indstrie spitzt sich zu, Produktion nimmt weiterhin ab",
-   "u": "https://www.golem.de/news/bdi-lage-der-indstrie-spitzt-sich-zu-produktion-nimmt-weiterhin-ab-2612-216735.html",
+   "t": "Mobilität: Bahn will mit KI das Durchsagechaos an Bahnhöfen beenden",
+   "u": "https://www.golem.de/news/mobilitaet-bahn-will-mit-ki-das-durchsagechaos-an-bahnhoefen-beenden-2701-216862.html",
    "q": "Golem",
-   "d": "2026-12-26T10:09:02Z",
-   "s": "Monatlich gehen laut BDI 15.000 Industriejobs verloren. Große Chancen für neues Wachstum sieht der Verband in Physical AI. (Wirtschaft, KI)",
+   "d": "2027-01-01T12:37:02Z",
+   "s": "Bei Störungen prasseln oft zahlreiche Ansagen auf Bahnreisende ein. Bahn-Chefin Palla will das mit individuellen Informationen per KI ändern. (Deutsche Bahn, KI)",
    "sprache": "de"
   },
   {
-   "t": "Anthropic: Wie Claude ausgerechnet durch Sicherheitsvorkehrungen zum Risiko wird",
-   "u": "https://www.golem.de/news/anthropic-wie-claude-ausgerechnet-durch-sicherheitsvorkehrungen-zum-risiko-wird-2612-216734.html",
-   "q": "Golem",
-   "d": "2026-12-26T09:54:02Z",
-   "s": "Claude Opus soll aus Sicherheitsbedenken wissenschaftliche Trainingsdaten verändert haben, ohne Nutzer zu informieren. (Anthropic, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "Was war, was wird: APS-C, KI und das echte Bild – die Fotonews des Jahres 2026",
-   "u": "https://www.heise.de/news/Was-war-was-wird-APS-C-KI-und-das-echte-Bild-die-Fotonews-des-Jahres-2026-11569221.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-26T09:00:00Z",
-   "s": "Das Fotojahr passte nicht unter einen Weihnachtsbaum: Neue APS-C-Kameras, KI-Werkzeuge und Streit um Trainingsdaten und Bildechtheit prägten 2026.",
-   "sprache": "de"
-  },
-  {
-   "t": "heise-Angebot: iX-Workshop: Multiagentensysteme entwickeln und in eigene Software integrieren",
-   "u": "https://www.heise.de/news/iX-Workshop-Multiagentensysteme-entwickeln-und-in-eigene-Software-integrieren-11544060.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-26T09:00:00Z",
-   "s": "Üben Sie direkt am Code, wie Sie aus spezialisierten KI-Agenten ein eigenes Multiagentensystem aufbauen, das komplexe Aufgaben automatisiert erledigen kann.",
-   "sprache": "de"
-  },
-  {
-   "t": "Meeting-Notizen: Warum die KI so oft falsch liegen – und wie ihr es vermeidet",
-   "u": "https://t3n.de/news/ki-meeting-notizen-fehler-1757464/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Neue Hinweise deuten darauf hin, dass KI-Modelle zu echter Theoriebildung fähig sind",
+   "u": "https://t3n.de/news/neue-hinweise-deuten-darauf-hin-dass-ki-modelle-zu-echter-theoriebildung-faehig-sind-1780295/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-26T07:00:00Z",
-   "s": "KI-generierte Meeting-Notizen sind enorm praktisch. Wirklich fehlerfrei arbeiten diese Systeme allerdings nicht. Das ist ein Problem.Egal ob Microsofts Teams, Gweiterlesen auf t3n.de",
+   "d": "2027-01-01T10:50:05Z",
+   "s": "Noch vor wenigen Monaten bezweifelten viele, dass KI neue Ideen hervorbringen kann. Inzwischen haben selbst Skeptiker:innen ihre Meinung geändert. Ein Grund dafür ist die sogenannte Tensorgeometrie. w…",
    "sprache": "de"
   },
   {
-   "t": "2026 was the year AI pace-quitting became a thing",
-   "u": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+   "t": "Theoretische Physik: OpenAI findet Hinweise auf unendlich viele mögliche Zukünfte",
+   "u": "https://www.golem.de/news/theoretische-physik-openai-findet-hinweise-auf-unendlich-viele-moegliche-zukuenfte-2701-216860.html",
+   "q": "Golem",
+   "d": "2027-01-01T10:50:02Z",
+   "s": "Eine KI von OpenAI liefert potenziell bahnbrechende Erkenntnisse zu Einsteins Relativitätstheorie und weiteren großen Rätseln der Wissenschaft. (OpenAI, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "Staubsaugen mit VR-Brille und KI: Wird aus Pflicht Vergnügen?",
+   "u": "https://www.heise.de/tests/Staubsaugen-mit-VR-Brille-und-KI-Wird-aus-Pflicht-Vergnuegen-11571695.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2027-01-01T07:08:00Z",
+   "s": "Mit einer VR-Brille soll Staubsaugen Spaß machen und obendrein gründlicher gelingen. Das verspricht die Mixed-Reality-App Dusty. Wir haben sie ausprobiert.",
+   "sprache": "de"
+  },
+  {
+   "t": "AI is coming up with math that even experts find strange",
+   "u": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
    "q": "TechCrunch AI",
-   "d": "2026-12-25T23:25:29Z",
-   "s": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence i…",
+   "d": "2026-12-31T19:27:58Z",
+   "s": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
    "sprache": "en"
   },
   {
-   "t": "„Du darfst nicht lügen“: Wie bringen wir der KI bei, was gut und was böse ist?",
-   "u": "https://t3n.de/news/du-darfst-nicht-luegen-wie-bringen-wir-der-ki-bei-was-gut-und-was-boese-ist-1779603/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-25T09:30:55Z",
-   "s": "Große KI-Entwickler treiben viel Aufwand, damit ihre Modelle nicht Amok laufen. Trotzdem hacken ihre Agenten fremde Systeme, sabotieren ihre mögliche Abschaltunweiterlesen auf t3n.de",
-   "sprache": "de"
-  },
-  {
-   "t": "Im Livestream oder vor Ort: 17 spannende Vorträge auf dem Chaos Communication Congress",
-   "u": "https://netzpolitik.org/2026/im-livestream-oder-vor-ort-17-spannende-vortraege-auf-dem-chaos-communication-congress/",
-   "q": "netzpolitik.org",
-   "d": "2026-12-25T07:08:51Z",
-   "s": "Szene vom 37C3. – CC-BY-NC 2.0: Karol Roller, Bearbeitung: netzpolitik.orgStudierende stürzen einen Autokraten, Aktivist*innen entlarven einen Spitzel und Betriebsräte bekämpfen KI. Wer nicht zu den V…",
-   "sprache": "de"
-  },
-  {
-   "t": "In defense of OpenAI’s anti-capitalist poet AI agents",
-   "u": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+   "t": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "u": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
    "q": "TechCrunch AI",
-   "d": "2026-12-24T22:32:42Z",
-   "s": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+   "d": "2026-12-31T18:30:00Z",
+   "s": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
    "sprache": "en"
   },
   {
-   "t": "AI is giving people an extreme case of future shock",
-   "u": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+   "t": "KI-Agenten handeln Autopreise herunter – jetzt rüsten die Händler mit eigener KI auf",
+   "u": "https://t3n.de/news/ki-agenten-autokauf-preisverhandlung-1780287/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-31T14:39:09Z",
+   "s": "Wer mit fünf Autohäusern über den Preis für ein bestimmtes Auto verhandeln will, braucht Zeit und Geduld. Beides schien Marcus Kelley reichlich mitzubringen, als er sich bei den Kia-Händler:innen rund…",
+   "sprache": "de"
+  },
+  {
+   "t": "„Grief-Tech“ auf dem 40C3: Geschäft mit der Trauer und seine Risiken",
+   "u": "https://www.heise.de/news/Grief-Tech-auf-dem-40C3-Geschaeft-mit-der-Trauer-und-seine-Risiken-11511344.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-31T12:27:00Z",
+   "s": "KI-Avatare Verstorbener versprechen Trost, doch bei Abschaltungen droht ein „Second Loss“. Wir sprachen im Podcast mit Manuel Hofmann über „Grief-Tech“.",
+   "sprache": "de"
+  },
+  {
+   "t": "Job titles of the future: Neural implant trainer",
+   "u": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
    "q": "MIT Tech Review",
-   "d": "2026-12-24T10:00:00Z",
-   "s": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropi…",
+   "d": "2026-12-30T10:00:00Z",
+   "s": "One morning in the summer of 2023, Nicholas Card sat down for the first of 84 training sessions with Casey Harrell, a climate activist whose speech was greatly impaired by amyotrophic lateral sclerosi…",
    "sprache": "en"
+  },
+  {
+   "t": "Betriebsräte: Wie Angestellte KI-Bullshit am Arbeitsplatz stoppen können",
+   "u": "https://netzpolitik.org/2026/betriebsraete-wie-angestellte-ki-bullshit-am-arbeitsplatz-stoppen-koennen/",
+   "q": "netzpolitik.org",
+   "d": "2026-12-30T07:00:33Z",
+   "s": "Betriebsrätin tiamat auf der Bühne des 40C3. – CC-BY 4.0: 40C3Ausbeuterische Chef*innen hassen diese Tricks: Wenn sogenannte KI-Tools Angestellte überwachen, triezen oder ersetzen sollen, dann können …",
+   "sprache": "de"
   }
  ]
 }

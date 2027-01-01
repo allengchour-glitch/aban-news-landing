@@ -1,0 +1,342 @@
+{
+ "stand": "2026-12-26",
+ "hinweis": "Kundin muesste etwas angeben, der Shop fragt es nicht ab. Entscheid des Besitzers offen.",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15495108952449",
+   "handle": "armband-mit-farbigem-zirkon-und-geburtsstein-605300",
+   "titel": "Armband mit farbigem Zirkon und Geburtsstein",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15523907240321",
+   "handle": "bubble-armband-aus-bronzelegierung-zum-kombini-628000",
+   "titel": "Bubble Armband aus Bronzelegierung zum Kombinieren",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15497646178689",
+   "handle": "damen-geburtsstein-ring-627800",
+   "titel": "Damen Geburtsstein-Ring",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15495131169153",
+   "handle": "diy-armband-mit-buchstaben-anhanger-601800",
+   "titel": "DIY Armband mit Buchstaben-Anhänger",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15521534083457",
+   "handle": "diy-armband-mit-herzanhanger-aus-edelstahl-607600",
+   "titel": "DIY-Armband mit Herzanhänger aus Edelstahl",
+   "grund": "Foto oder eigenes Motiv noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15491417244033",
+   "handle": "diy-buchstaben-halskette-aus-edelstahl-614200",
+   "titel": "DIY Buchstaben-Halskette aus Edelstahl",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15465843982721",
+   "handle": "diy-buchstaben-ring-mit-offenem-mund-630200",
+   "titel": "DIY Buchstaben-Ring mit offenem Mund",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15491624927617",
+   "handle": "diy-retro-halskette-mit-buchstabe-diamant-639600",
+   "titel": "DIY Retro Halskette mit Buchstabe & Diamant",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15431537000833",
+   "handle": "edelstahl-armband-tresor-doppellagig-mit-charms-silber",
+   "titel": "Edelstahl-Armband «Trésor» · Doppellagig mit Charms, Silber",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15431537033601",
+   "handle": "edelstahl-halskette-goutte-tropfen-anhanger-silber",
+   "titel": "Edelstahl-Halskette «Goutte» · Tropfen-Anhänger, Silber",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/16656660201863",
+   "handle": "eissiegel-aus-rosenholz-mit-messingkopf-621900",
+   "titel": "Eissiegel aus Rosenholz mit Messingkopf",
+   "grund": "Foto oder eigenes Motiv noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15453623910785",
+   "handle": "eleganter-valentinstag-ring-im-quadrat-design-636800",
+   "titel": "Eleganter Valentinstag-Ring im Quadrat-Design",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15496427209089",
+   "handle": "faltbarer-diamant-kombinationsring-619600",
+   "titel": "Faltbarer Diamant-Kombinationsring",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15421167108481",
+   "handle": "geburtsstein-armband-pois-zarte-kette-mit-steinen",
+   "titel": "Geburtsstein-Armband «Pois» · zarte Kette mit Steinen",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15495191495041",
+   "handle": "geburtsstein-blumenring-fur-mutter-625500",
+   "titel": "Geburtsstein-Blumenring für Mütter",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15468387664257",
+   "handle": "geburtsstein-ring-624700",
+   "titel": "Geburtsstein Ring",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15471536177537",
+   "handle": "geburtsstein-ring-dezember-606900",
+   "titel": "Geburtsstein Ring Dezember",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15496427340161",
+   "handle": "geburtsstein-ring-mit-zirkonia-627400",
+   "titel": "Geburtsstein Ring mit Zirkonia",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15495237370241",
+   "handle": "geburtsstein-ring-schlicht-elegant-618200",
+   "titel": "Geburtsstein Ring – schlicht & elegant",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15484389753217",
+   "handle": "geburtsteinsring-608100",
+   "titel": "Geburtsteinsring · Damen",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15501883965825",
+   "handle": "gold-name-armband-626500",
+   "titel": "Gold-Name-Armband",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15503089631617",
+   "handle": "handgemachtes-leder-lettering-fur-hunde-id-39e7dd",
+   "titel": "Handgemachtes Leder-Lettering für Hunde-ID",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15496579744129",
+   "handle": "herrenring-mit-quadratischem-stein-638700",
+   "titel": "Herrenring mit quadratischem Stein",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15520299024769",
+   "handle": "herzarmband-mit-zirkonia-steinen-603000",
+   "titel": "Herzarmband mit Zirkonia-Steinen",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/16654371127687",
+   "handle": "herzfoto-armband-mit-geburtsstein-605900",
+   "titel": "Herzfoto-Armband mit Geburtsstein",
+   "grund": "Foto oder eigenes Motiv noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15454003659137",
+   "handle": "holz-anhanger-diy-pfotenmotiv-285952",
+   "titel": "Holz-Anhänger DIY Pfotenmotiv",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15503236104577",
+   "handle": "holzpuzzle-buchstaben-formen-zahlen-571136",
+   "titel": "Holzpuzzle: Buchstaben, Formen & Zahlen",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15501916799361",
+   "handle": "hunde-kollektion-5c7bf0",
+   "titel": "Hunde-Kollektion",
+   "grund": "Motiv oder Rasse nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15502307426689",
+   "handle": "hundehalsband-mit-schriftzug-60c17d",
+   "titel": "Hundehalsband mit Schriftzug",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15500900041089",
+   "handle": "komfort-kollier-309056",
+   "titel": "Komfort-Kollier",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15495139131777",
+   "handle": "korb-aus-baumwollseil-mit-buchstaben-stickerei-602800",
+   "titel": "Korb aus Baumwollseil mit Buchstaben-Stickerei",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15496579023233",
+   "handle": "kupfer-armband-625900",
+   "titel": "Kupfer Armband",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15487654920577",
+   "handle": "kupferring-mit-geburtsstein-fur-damen-615500",
+   "titel": "Kupferring mit Geburtsstein für Damen",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15503146713473",
+   "handle": "luminous-handkurbel-fotoalbum-maschine-603300",
+   "titel": "Luminous Handkurbel-Fotoalbum-Maschine",
+   "grund": "Foto oder eigenes Motiv noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15510333882753",
+   "handle": "mini-bubble-armband-kupfer-vergoldet-606500",
+   "titel": "Mini Bubble-Armband – Kupfer, vergoldet",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15495237239169",
+   "handle": "muttertags-ring-mit-rohstein-621600",
+   "titel": "Muttertags-Ring mit Rohstein",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15498942644609",
+   "handle": "nagelmalerei-set-086464",
+   "titel": "Nagelmalerei-Set",
+   "grund": "Foto oder eigenes Motiv noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15501883343233",
+   "handle": "personliches-schmuckarmband-620000",
+   "titel": "Persönliches Schmuckarmband",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15501925450113",
+   "handle": "reflektierende-halsband-identifikationsplakett-31c087",
+   "titel": "Reflektierende Halsband-Identifikationsplakette",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15495237468545",
+   "handle": "retro-ring-mit-geburtssteinen-605600",
+   "titel": "Retro Ring mit Geburtssteinen",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15509378695553",
+   "handle": "rucksack-mit-tierfoto-print-5d5b98",
+   "titel": "Rucksack mit Tierfoto-Print",
+   "grund": "Motiv oder Rasse nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15452618588545",
+   "handle": "set-aura-geburtstags-geschenkset",
+   "titel": "Geburtstags-Geschenkset «Aura» · 3-teilig",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15506065457537",
+   "handle": "verstellbares-sportarmband-mit-botschaft-619900",
+   "titel": "Verstellbares Sportarmband mit Botschaft",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15452618719617",
+   "handle": "set-eternita-ring-stack",
+   "titel": "Ring-Stack-Set «Eternità» · 2-teilig",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15523906814337",
+   "handle": "buchstaben-armband-aus-edelstahl-604700",
+   "titel": "Buchstaben-Armband aus Edelstahl",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/16615278739847",
+   "handle": "buchstaben-armband-aus-kupfer-638600",
+   "titel": "Buchstaben-Armband aus Kupfer",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15523907568001",
+   "handle": "armband-mit-26-buchstaben-und-geflochtenem-sei-626300",
+   "titel": "Armband mit 26 Buchstaben und geflochtenem Seil",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15521462157697",
+   "handle": "buntes-buchstaben-armband-611000",
+   "titel": "Buntes Buchstaben-Armband",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15517582492033",
+   "handle": "armband-hohles-herz-mit-zirkonia-630600",
+   "titel": "Armband «Hohles Herz» mit Zirkonia · Gravur für die Herzensschwester",
+   "grund": "Geburtsstein oder Steinfarbe nicht waehlbar"
+  },
+  {
+   "id": "gid://shopify/Product/15501883703681",
+   "handle": "armband-mit-buchstaben-anhanger-616300",
+   "titel": "Armband mit Buchstaben-Anhänger",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15447586144641",
+   "handle": "edelstahlring-mit-buchstaben-616300",
+   "titel": "Edelstahlring mit Buchstaben",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15495129989505",
+   "handle": "armband-mit-buchstaben-design-625100",
+   "titel": "Armband mit Buchstaben-Design",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15487310791041",
+   "handle": "edler-buchstabenarmband-617300",
+   "titel": "Edler Buchstabenarmband",
+   "grund": "Name, Text oder Datum noetig"
+  },
+  {
+   "id": "gid://shopify/Product/15491989438849",
+   "handle": "herz-halskette-mit-buchstaben-aus-edelstahl-600100",
+   "titel": "Herz-Halskette mit Buchstaben aus Edelstahl",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/15467222696321",
+   "handle": "strassbesetztes-letter-pendant-601900",
+   "titel": "Buchstaben-Anhänger mit Strass",
+   "grund": "Anzahl waehlbar, die Buchstaben nicht"
+  },
+  {
+   "id": "gid://shopify/Product/16743016726919",
+   "handle": "personalisierte-buchstabenlampe-aus-holz-097984",
+   "titel": "Personalisierte Buchstabenlampe aus Holz",
+   "grund": "Name, Text oder Datum noetig"
+  }
+ ]
+}

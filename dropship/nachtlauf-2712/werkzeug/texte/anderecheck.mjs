@@ -1,0 +1,7 @@
+// Dieselben Fehler in Sammlungen, Seiten, Artikeln suchen (nur lesen)
+import fs from 'fs';import {html,text,setzeUml,UMLAUTFALSCH} from './vokabel_regeln.mjs';import {abgeschnitten} from './seotext.mjs';const UML=JSON.parse(fs.readFileSync('umlaut.json','utf8'));setzeUml(UML);
+const uml=t=>{let s=t||'';for(const [a,b] of UMLAUTFALSCH)s=s.replace(a,b);return s.replace(/(?<![\p{L}\d])\p{L}*(?:ae|oe|ue|Ae|Oe|Ue)\p{L}*/gu,w=>UML[w]??w)};
+const Z={};const B=[];for(const l of fs.readFileSync('andere.jsonl','utf8').split('\n')){if(!l)continue;const x=JSON.parse(l);const t=x.title,b=x.descriptionHtml??x.body??'',st=x.seo?.title??x.st?.value??'',sd=x.seo?.description??x.sd?.value??'';const z=k=>{Z[x.art+'.'+k]=(Z[x.art+'.'+k]||0)+1};
+ const T=s=>[...(s||'').matchAll(/>([^<]+)</g)].map(m=>m[1]);if(uml(t)!==t){z('titel');B.push([x.art,x.handle,'titel',t,uml(t)])}const b2=html(b.startsWith('<')?b:'<p>'+b+'</p>','Mode');const b1=b.startsWith('<')?b:'<p>'+b+'</p>';if(b2!==b1){z('text');const a=T(b1),c=T(b2);for(let i=0;i<a.length;i++)if(a[i]!==c[i]){B.push([x.art,x.handle,'text',a[i].slice(0,200),(c[i]||'').slice(0,200)]);break}}
+ if(uml(st)!==st){z('st');B.push([x.art,x.handle,'st',st,uml(st)])}if(uml(sd)!==sd){z('sd');B.push([x.art,x.handle,'sd',sd,uml(sd)])}if(sd&&abgeschnitten(sd)){z('sd-ab');B.push([x.art,x.handle,'sd-ab',sd,''])}if(!sd)z('sd-leer')}
+console.log(JSON.stringify(Z));fs.writeFileSync('andere_befund.json',JSON.stringify(B));for(const b of B.slice(0,45))console.log(b.join(' | ').slice(0,420));

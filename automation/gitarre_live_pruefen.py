@@ -1,0 +1,98 @@
+"""Nach dem Upload die öffentliche Gitarrenstunde im mobilen Chrome prüfen."""
+import hashlib
+import os
+from pathlib import Path
+import re
+import shutil
+import time
+
+from playwright.sync_api import sync_playwright
+
+DOMAIN = "https://abannews.com"
+PFAD = "/gitarrenstudio"
+DATEIEN = re.compile(r'gitarrenstudio-assets/fokus[-a-z]*\.(?:js|css)\?v=[a-f0-9]{10}(?=")')
+
+
+def pruefe(bedingung, fehler):
+    if not bedingung:
+        raise RuntimeError(fehler)
+
+
+def versionen(html):
+    return set(DATEIEN.findall(html))
+
+
+def dateien_pruefen(request, soll):
+    """Der Seitenbau ergänzt HTML. Die Versionen der Unterrichtsmodule bleiben gleich."""
+    for datei in sorted(soll):
+        antwort = request.get(f"{DOMAIN}/{datei}", max_redirects=0, timeout=20000)
+        pruefe(antwort.status == 200, f"{datei} meldet HTTP {antwort.status}")
+        version = hashlib.sha256(antwort.body()).hexdigest()[:10]
+        antwort.dispose()
+        pruefe(version == datei.split("?v=")[1], f"Abweichender Stand für {datei}")
+
+
+def unterricht(browser, soll, revision):
+    # Keine Offline-Kopie, keine gespeicherten Profile und kein echtes Mikrofon.
+    context = browser.new_context(
+        viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True,
+        service_workers="block", reduced_motion="reduce", locale="de-CH",
+    )
+    try:
+        seite = context.new_page()
+        seite.set_default_timeout(20000)
+        seite.route("https://**/*", lambda r: (
+            r.continue_() if r.request.url.startswith(DOMAIN + "/") else r.abort()
+        ))
+        for zusatz in ("", "?daniel=" + revision):
+            antwort = seite.goto(DOMAIN + PFAD + zusatz, wait_until="domcontentloaded", timeout=45000)
+            pruefe(antwort and antwort.status == 200, f"Unterricht meldet HTTP {antwort and antwort.status}")
+            pruefe(seite.url == DOMAIN + PFAD + zusatz, "Unerwartete Weiterleitung")
+            pruefe(versionen(antwort.text()) == soll, "Andere Versionen auf der öffentlichen Seite")
+            seite.locator("html.fokusAn #fokus #fStart").wait_for()
+            pruefe(seite.locator("#fBilanz").count() == 1, "Auswertung fehlt")
+        dateien_pruefen(context.request, soll)
+        seite.tap("#fMenu")
+        seite.locator("#fBlatt[open] #fMeister").wait_for()
+        seite.tap("#fZu")
+        for knopf in ("#fMikro", "#fStimme"):
+            if seite.get_attribute(knopf, "aria-pressed") == "true":
+                seite.tap(knopf)
+            pruefe(seite.get_attribute(knopf, "aria-pressed") == "false", "Stummschaltung fehlgeschlagen")
+        seite.tap("#fStart")
+        seite.locator("#fTakt:visible").wait_for()
+        pruefe(seite.evaluate("Sound.kontext()?.state === 'running'"), "Die Audiouhr steht")
+        seite.wait_for_function("() => document.getElementById('fZustand').textContent === 'Zum Nachspielen'")
+        seite.tap("#fStart")
+        seite.locator('#fZustand:text-is("Pause")').wait_for()
+        pruefe(seite.locator("#fBilanz").is_hidden(), "Wertung ohne Messung")
+    finally:
+        context.close()
+
+
+def main():
+    soll = versionen(Path("gitarrenstudio.html").read_text(encoding="utf-8"))
+    pruefe(any("/fokus.js?" in v for v in soll) and any("/fokus.css?" in v for v in soll),
+           "Die lokale Referenz ist unvollständig")
+    revision = os.environ["GITHUB_SHA"][:9]
+    pruefe(re.fullmatch("[0-9a-f]{9}", revision), "Ungültige Revision")
+    with sync_playwright() as api:
+        browser = api.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"),
+                                      args=["--disable-webgl"])
+        # Edge-Knoten können für wenige Sekunden noch die vorige Ausgabe liefern.
+        for pause in (0, 10, 30):
+            time.sleep(pause)
+            try:
+                unterricht(browser, soll, revision)
+                break
+            except Exception:
+                if pause == 30:
+                    raise
+                print("Veröffentlichung noch nicht bestätigt. Erneuter Abruf mit frischem Profil.", flush=True)
+        browser.close()
+    print(f"::notice::abannews.com/gitarrenstudio · HTTP 200 mit und ohne Versionslink · {revision} · "
+          f"{len(soll)} Dateiprüfsummen · Menü, Vorspiel, Nachspielen und Pause bestanden")
+
+
+if __name__ == "__main__":
+    main()

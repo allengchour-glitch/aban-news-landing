@@ -1,0 +1,6 @@
+// [{h, st?:null|string, sd?:string, handle?}] Google-Titel/-Text direkt setzen (st null = leeren, sd "" = neu aus Beschreibung), Handle mit Weiterleitung. LIVE=1
+import {g} from '../tk/g.mjs';import fs from 'fs';import {neu} from './seotext.mjs';const LIVE=process.env.LIVE==='1';const J=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const Z={ok:0,fehler:0,fehlt:0};
+for(const j of J){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id status title descriptionHtml seo{title description}}}',{h:j.h});if(!p){Z.fehlt++;console.log('fehlt',j.h);continue}
+ const sd=j.sd===''?neu('',p.descriptionHtml,p.title):(j.sd??p.seo.description??undefined);const st=j.st===null?'':(j.st??p.seo.title??undefined);console.log(p.title,'| T:',st,'| D:',sd,j.handle?'| '+j.handle:'');if(!LIVE){Z.ok++;continue}
+ fs.appendFileSync('seoleer-vorher.jsonl',JSON.stringify({h:j.h,id:p.id,seo:p.seo,handle:j.h})+'\n');const r=(await g('mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}',{p:{id:p.id,seo:{title:st,description:sd},...(j.handle?{handle:j.handle,redirectNewHandle:true}:{})}})).productUpdate;r.userErrors.length?(Z.fehler++,console.log(r.userErrors[0].message)):Z.ok++}
+console.log(JSON.stringify(Z));

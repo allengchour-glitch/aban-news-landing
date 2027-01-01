@@ -5,7 +5,7 @@ window.ABAN_SHOP_EN = [
   {
     "slug": "en-alle-kits",
     "title": "All AI Starter Kits (Bundle)",
-    "desc": "Every industry kit together — much cheaper than buying separately.",
+    "desc": "19 industry PDFs in one ZIP file. All kits share the same 5 prompts and the same checklist. Choose a single kit if you only need one industry.",
     "price": "€39",
     "buy": "https://buy.stripe.com/aFa9AVgOOa7icQL0wd5wI0Y",
     "bundle": true
@@ -13,7 +13,7 @@ window.ABAN_SHOP_EN = [
   {
     "slug": "en-aerzte",
     "title": "AI Starter Kit for Doctors \u0026 Practices",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price": "€12",
     "buy": "https://buy.stripe.com/8x26oJgOO93e6snen35wI0r"
   },
@@ -90,56 +90,56 @@ window.ABAN_SHOP_EN = [
   {
     "slug": "en-kosmetikstudios",
     "title": "AI Starter Kit for Beauty \u0026 Nail Salons",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price": "€12",
     "buy": "https://buy.stripe.com/28E14p1TUgvGdUPen35wI0D"
   },
   {
     "slug": "en-kfz-werkstaetten",
     "title": "AI Starter Kit for Auto Repair Shops",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price": "€12",
     "buy": "https://buy.stripe.com/28E4gB566bbm1834Mt5wI0E"
   },
   {
     "slug": "en-maler",
     "title": "AI Starter Kit for Painters \u0026 Decorators",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price": "€12",
     "buy": "https://buy.stripe.com/3cIbJ3eGGcfqeYT1Ah5wI0F"
   },
   {
     "slug": "en-hotels",
     "title": "AI Starter Kit for Hotels \u0026 Guesthouses",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price": "€12",
     "buy": "https://buy.stripe.com/3cIaEZ4227Za5oj6UB5wI0G"
   },
   {
     "slug": "en-physiotherapeuten",
     "title": "AI Starter Kit for Physiotherapy Practices",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price": "€12",
     "buy": "https://buy.stripe.com/fZudRb1TU6V62c7gvb5wI0H"
   },
   {
     "slug": "en-reinigungsfirmen",
     "title": "AI Starter Kit for Cleaning Companies",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price": "€12",
     "buy": "https://buy.stripe.com/4gM3cxcyycfq7wrfr75wI0I"
   },
   {
     "slug": "en-garten-landschaftsbau",
     "title": "AI Starter Kit for Landscaping \u0026 Gardening",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price": "€12",
     "buy": "https://buy.stripe.com/cNi28taqq6V66sn1Ah5wI0J"
   },
   {
     "slug": "en-goldschmiede",
     "title": "AI Starter Kit for Goldsmiths \u0026 Jewellers",
-    "desc": "Cheat sheet + proven prompts + data-protection checklist.",
+    "desc": "Industry PDF, 5 general prompts and a 5-point checklist.",
     "price": "€12",
     "buy": "https://buy.stripe.com/14A14paqq5R24kf7YF5wI0K"
   },

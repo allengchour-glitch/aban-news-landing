@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="wort-des-tages" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -73,8 +73,25 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
   .stats{margin:2px 0}
 }
 </style>
-<script src="/js/arcade.js?v=2412"></script>
-<link rel="stylesheet" href="/assets/arcade/paper.css">
+<script src="/js/arcade.js?v=831e85268f37"></script>
+<link rel="stylesheet" href="/assets/arcade/paper.css?v=63ab378aa018">
+<style data-spielfeld>
+#board .tile{border-radius:9px;background-image:linear-gradient(155deg,#ffffff20,transparent 57%);box-shadow:inset 0 -3px #25140614,0 2px 3px #41160912}
+#board .tile.filled{border-color:#b07a41;box-shadow:inset 0 -3px #c7995726,0 1px 5px #9d49222b}
+#kb .key{box-shadow:inset 0 -3px #160f0a20,0 1px 2px #41160918}
+#kb .key:active{transform:translateY(2px);box-shadow:none}
+</style>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<style>
+#board .tile.filled:not(.ok,.no,.mid){box-shadow:inset 0 2px #fff,inset 0 -4px #ebd7ad,0 3px #84502866;background:linear-gradient(142deg,#fffef5,#ffe8af);color:#29211e}
+#board .tile:is(.mid,.no){box-shadow:inset 0 3px #fff3,inset 0 -4px #17132c2b,0 2px #321c0b45;text-shadow:0 1px 2px #382d1a77}
+#kb .key:active{translate:0 2px;box-shadow:inset 0 3px 4px #35232a36}
+</style>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wort des Tages · tägliches Worträtsel</span></header>
@@ -91,7 +108,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
   </div>
   <div id="kb" role="group" aria-label="Bildschirmtastatur"></div>
 
-  <small style="margin:8px auto;text-align:center">Nur A–Z · Dein Fortschritt bleibt auf diesem Gerät.</small>
+  <small style="margin:8px auto;text-align:center">Nur A–Z</small>
   <aside class="cta" id="endcta" style="display:none">
     <strong id="ctah">Stark gelöst! 🎉</strong>
     <p>Magst du täglich 5 Minuten KI ohne Hype — für Selbstständige? Gratis, werktäglich.</p>
@@ -111,10 +128,20 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
   var WORDSET={}; WORDS.forEach(function(w){WORDSET[w]=1;});
   var EPOCH=Date.UTC(2026,0,1);
   var today=new Date(); var dayNo=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-EPOCH)/864e5);
+  var duell=parent!==window&&new URLSearchParams(location.search).get("duo")==="1";
+  if(duell)dayNo=Number(new URLSearchParams(location.search).get("seed"))>>>0;
   var idx=((dayNo%WORDS.length)+WORDS.length)%WORDS.length;
   var TARGET=WORDS[idx];
-  document.getElementById("puzzlenr").textContent="(Rätsel #"+(dayNo+1)+")";
+  document.getElementById("puzzlenr").textContent=duell?"":("(Rätsel #"+(dayNo+1)+")");
+  if(duell){
+    document.querySelector("header").hidden=true;
+    document.querySelector(".stats").style.display="none";
+    var stil=document.createElement("style");
+    stil.textContent="header,.cta,footer{display:none!important}";
+    document.head.append(stil);
+  }
 
+  if(duell)document.querySelector(".lead").textContent="Duell · 6 Versuche. Weniger Versuche gewinnen.";
   var LS="aban_wdt", SK="aban_wdt_stats";
   var state=load(); var stats=loadStats();
   var guesses=state.guesses, row=guesses.length, done=guesses.indexOf(TARGET)!==-1||row>=6, cur=done?"":state.cur;
@@ -163,6 +190,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
     paint(row,cur,false);
     guesses.push(cur);
     var won=cur===TARGET;
+    window.duellStand?.({zahl:guesses.length,wert:won?7-guesses.length:0,ende:won||guesses.length===6});
     save();
     if(won){win();}
     else{row++;cur="";if(row>=6){lose();}else{save();}}
@@ -174,12 +202,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
     for(i=0;i<5;i++){if(res[i]==="ok")continue;if(tcount[guess[i]]>0){res[i]="mid";tcount[guess[i]]--;}}
     for(i=0;i<5;i++){(function(i){var t=tiles[ri][i];var d=instant||reducedMotion?0:i*180;
       setTimeout(function(){t.textContent=guess[i];t.classList.add("pop");t.classList.add(res[i]);
+        if(!instant&&!reducedMotion&&t.animate){
+          var farbe=res[i]==="ok"?"#168658":res[i]==="mid"?"#c17d19":"#66625d";
+          t.animate([{boxShadow:"inset 0 0 0 0 #fff0"},{boxShadow:"inset 0 3px 0 #ffffff80,0 4px 10px "+farbe+"80",offset:.36},{boxShadow:getComputedStyle(t).boxShadow}],{duration:350});
+        }
         t.setAttribute("aria-label","Versuch "+(ri+1)+", Buchstabe "+(i+1)+": "+guess[i]+", "+({ok:"richtige Stelle",mid:"andere Stelle",no:"nicht enthalten"})[res[i]]);
         var ke=keyEls[guess[i]];if(ke){if(res[i]==="ok")ke.className="key ok";else if(res[i]==="mid"&&!ke.classList.contains("ok"))ke.className="key mid";else if(res[i]==="no"&&!ke.classList.contains("ok")&&!ke.classList.contains("mid"))ke.className="key no";ke.setAttribute("aria-label",guess[i]+", "+(ke.classList.contains("ok")?"richtige Stelle":ke.classList.contains("mid")?"andere Stelle":"nicht enthalten"));}
         setTimeout(function(){t.classList.remove("pop");},120);
       },d);})(i);}
   }
-  function win(){done=true;save();bumpStats(true,guesses.length);var wr=row;
+  function win(){globalThis.Sternpass?.punkt(guesses.length<=3?3:guesses.length===4?2:1);done=true;save();bumpStats(true,guesses.length);var wr=row;
     if(!reducedMotion)setTimeout(function(){for(var i=0;i<5;i++){(function(i){setTimeout(function(){var t=tiles[wr][i];if(t){t.classList.remove("dance");void t.offsetWidth;t.classList.add("dance");}},i*80);})(i);}},760);
     setTimeout(function(){msg(["Genial!","Stark!","Sehr gut!","Gut!","Geschafft!","Puh, knapp!"][guesses.length-1]||"Geschafft!");finish(true);},900);}
   function lose(){done=true;save();bumpStats(false,0);setTimeout(function(){msg("Lösung: "+TARGET);finish(false);},900);}
@@ -203,7 +235,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
   function shake(){if(reducedMotion)return;tiles[row].forEach(function(t){t.style.transform="translateX(-4px)";setTimeout(function(){t.style.transform="";},120);});}
 
   function load(){
-    var empty={guesses:[],cur:""};
+    var empty={guesses:[],cur:""};if(duell)return empty;
     try{
       var o=JSON.parse(localStorage.getItem(LS)||"{}");
       if(!o||o.day!==dayNo||!Array.isArray(o.guesses))return empty;
@@ -215,9 +247,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
       return {guesses:valid,cur:typeof o.cur==="string"&&/^[A-Z]{0,5}$/.test(o.cur)?o.cur:""};
     }catch(e){return empty;}
   }
-  function save(){try{localStorage.setItem(LS,JSON.stringify({day:dayNo,row:row,guesses:guesses,done:done,cur:done?"":cur}));}catch(e){}}
+  function save(){if(duell)return;try{localStorage.setItem(LS,JSON.stringify({day:dayNo,row:row,guesses:guesses,done:done,cur:done?"":cur}));}catch(e){}}
   function loadStats(){try{var o=JSON.parse(localStorage.getItem(SK)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch(e){return {};}}
-  function bumpStats(won,tries){
+  function bumpStats(won,tries){if(duell)return;
     stats.played=(stats.played||0)+1;
     if(won){stats.wins=(stats.wins||0)+1;stats.streak=(stats.lastDay===dayNo-1?(stats.streak||0):0)+1;}
     else{stats.streak=0;}

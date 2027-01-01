@@ -10,11 +10,9 @@
 }
 
 /* 1. Kein Layout-Shift: Bühne reserviert ihr Format, bevor Canvas/Avatar lädt */
-.stage #photo{
-  aspect-ratio:16/10;
-  contain:layout paint;
-}
-.stage #photo canvas{max-width:100%;height:auto;display:block}
+/* .buehnenMass reserviert die Höhe je Kamera. Die Tasten für
+   Vollbild und Erklärung ragen in den Titelbereich hinein. */
+.stage #photo canvas{max-width:100%}
 
 /* Akkord-Anzeige darf die Figur nicht verdecken: unten angedockt, halbtransparent */
 .stage #treffer{pointer-events:none}
@@ -32,9 +30,7 @@ button:active{transform:scale(.97)}
 
 /* 3. Handy: einspaltig, sinnvolle Reihenfolge Bühne → Steuerung → Stunde → Lektionen */
 @media (max-width:820px){
-  .layout{display:flex;flex-direction:column}
-  .layout .left{order:1}
-  .layout #sidebar{order:2;width:auto}
+  /* Das Kursraster aus studio.css hält auch die Bühne auf Bildschirmbreite. */
   /* Touch-Ziele mindestens 44 px, Mindest-Schrift 14 px in Bedienelementen */
   .layout button,.layout select,.layout a.medium{min-height:44px}
   .layout .controls button,.layout .speed button{min-width:44px}

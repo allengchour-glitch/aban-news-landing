@@ -1,0 +1,4 @@
+// Titel, Auswahl, Text kurz: node uhrinfo.mjs handle …
+import {g} from '../tk/g.mjs';
+for(const h of process.argv.slice(2)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id title status tags createdAt descriptionHtml options{name values} variants(first:30){nodes{title sku price media(first:1){nodes{id}}}} category{fullName}}}',{h});if(!p){console.log(h,'FEHLT');continue}
+console.log('## '+h+' | '+p.title+' | '+p.status+' | '+(p.category?.fullName||'').split(' > ').slice(-1));console.log('   ',p.options.map(o=>o.name+': '+o.values.join('/')).join(' ; ').slice(0,260));console.log('   ',p.variants.nodes.slice(0,8).map(v=>v.title+'='+v.price+'='+(v.media.nodes[0]?.id||'').slice(-5)).join(' ; '));console.log('   ',p.descriptionHtml.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,700))}

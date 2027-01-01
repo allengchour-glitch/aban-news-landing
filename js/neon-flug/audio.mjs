@@ -1,3 +1,4 @@
+import { diff, right, len } from "./space.mjs?v=3f9388df0744";
 export class FlightAudio extends window.ArcadeMixer {
   constructor(settings) {
     super("perihelion-v1", settings.sound !== false);
@@ -57,8 +58,65 @@ export class FlightAudio extends window.ArcadeMixer {
       );
     }
   }
+  spatial(state, p) {
+    const c = this.ctx,
+      t = c.currentTime,
+      a = state.space;
+    const pan = (source, pos) => {
+      const d = diff(pos, p),
+        project = (u) => d.x * u.x + d.y * u.y + d.z * u.z;
+      const node = c.createPanner();
+      node.panningModel = "HRTF";
+      node.refDistance = 28;
+      node.setPosition(project(right(p)), project(p.up), -project(p.f));
+      source.connect(node).connect(this.fx);
+      return node;
+    };
+    for (const e of a.fx) {
+      if (e.id <= this.lastFX || state.t - e.t > 0.35 || e.kind === "gate")
+        continue;
+      const spark = e.kind === "spark",
+        dur = spark ? 0.15 : 1.15;
+      const src = c.createBufferSource(),
+        filter = c.createBiquadFilter(),
+        vol = c.createGain();
+      src.buffer = this.noise;
+      src.loop = true;
+      filter.frequency.value = spark ? 4200 : 2150;
+      filter.frequency.exponentialRampToValueAtTime(spark ? 180 : 62, t + dur);
+      vol.gain.value = spark ? 0.19 : 0.96;
+      vol.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      src.connect(filter).connect(vol);
+      pan(vol, e);
+      src.start();
+      src.stop(t + dur);
+    }
+    this.lastFX = a.serial;
+    if (t < (this.nextPass || 0)) return;
+    for (const e of a.foes) {
+      if (!e.hp || len(diff(e, p)) > 32) continue;
+      const tone = c.createOscillator(),
+        vol = c.createGain();
+      tone.type = "triangle";
+      tone.frequency.value = 315;
+      tone.frequency.exponentialRampToValueAtTime(52, t + 0.68);
+      vol.gain.value = 0.0001;
+      vol.gain.linearRampToValueAtTime(0.15, t + 0.13);
+      vol.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
+      tone.connect(vol);
+      pan(vol, e);
+      tone.start();
+      tone.stop(t + 0.71);
+      this.nextPass = t + 0.88;
+      break;
+    }
+  }
   update(active, state, local) {
-    this.select(state.mode === "assault" ? "perihelion-v1" : "nachthimmel");
+    this.select(
+      ["assault", "orbit"].includes(state.mode)
+        ? "perihelion-v1"
+        : "nachthimmel",
+    );
     if (!this.enabled || !this.ctx || !this.engine) return;
     if (active !== this.playing) {
       this.play(active);
@@ -71,8 +129,12 @@ export class FlightAudio extends window.ArcadeMixer {
     const boost = p.dash > 0 || state.overdrive > 0;
     if (this.run === state.runId) {
       if (state.shotSerial > this.shots) this.effect("shoot");
-      if (state.kills > this.kills) this.effect("kill");
+      if (!state.space && state.kills > this.kills) this.effect("kill");
       if (p.dash > 0 && !this.dashing) this.effect("dash");
+    }
+    if (state.space) {
+      if (this.run !== state.runId) this.lastFX = 0;
+      this.spatial(state, p);
     }
     this.dashing = p.dash > 0;
     if (active && state.mode === "assault" && !this.settings.reduced) {
@@ -89,7 +151,11 @@ export class FlightAudio extends window.ArcadeMixer {
     if (t < this.next) return;
     this.next = t + 0.08;
     this.air.frequency.setTargetAtTime(
-      boost ? 1750 : 340 + Math.abs(p.x) * 22,
+      boost
+        ? 1750
+        : state.space
+          ? 130 + p.speed * 18
+          : 340 + Math.abs(p.x) * 22,
       t,
       0.12,
     );

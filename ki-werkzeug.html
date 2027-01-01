@@ -83,6 +83,12 @@ a{color:var(--amber-dk)}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--amber-dk);color:#fff;padding:10px;border-radius:8px}
 header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+@media(max-width:720px){
+  header.site{position:static}
+  header.site .wrap{flex-direction:column;gap:10px}
+  header.site .wrap>span{flex-wrap:wrap;justify-content:center}
+  header.site .btn{padding:9px 12px}
+}
 .brand{font-weight:800;color:var(--amber);text-decoration:none}
 .btn{display:inline-block;background:var(--amber-dk);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;border:0;cursor:pointer;font-size:.95rem}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -150,6 +156,11 @@ textarea{min-height:84px;resize:vertical}
 .pro li{padding-left:26px;position:relative;color:var(--ink2);font-size:.95rem}
 .pro li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
 .pro .note{color:var(--muted);font-size:.85rem;margin-top:12px}
+#pro-buy:not([href]){display:none}
+.kit-kauf{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.kit-kauf h3{font-size:1.1rem}
+.kit-kauf p{margin:5px 0 12px;color:var(--ink2)}
+.kit-kauf .btn{max-width:100%;min-height:44px;overflow-wrap:anywhere;text-align:center}
 .upsell{display:none;margin-top:16px;background:var(--okbg);border:1px solid var(--amber-lt);border-radius:14px;padding:14px 16px}
 .upsell.show{display:block}
 .upsell b{color:var(--amber-dk)}
@@ -380,7 +391,7 @@ footer a{color:var(--muted)}
 
   <!-- PRO / KAUFBUTTON -->
   <section class="pro" id="pro">
-    <h2>Mehr brauchen? <span style="color:var(--amber-dk)">Pro</span> freischalten</h2>
+    <h2>Mehr brauchen? <span id="pro-title" style="color:var(--amber-dk)">Pro</span> freischalten</h2>
     <p class="price"><b id="pro-price">CHF 9.90</b> / Monat &middot; jederzeit kündbar</p>
     <p id="pro-tier-note" class="note" style="margin:.1rem 0 .7rem"></p>
     <ul>
@@ -389,12 +400,10 @@ footer a{color:var(--muted)}
       <li>Alle 4 Sprachen: DE · EN · FR · IT</li>
       <li>Verlauf speichern &amp; als PDF exportieren</li>
       <li>Längere Texte &amp; Bulk (mehrere auf einmal)</li>
-      <li>Branchen-Kit inklusive (Prompts + Checkliste)</li>
     </ul>
-    <a class="btn big" id="pro-buy" href="/shop.html">Pro freischalten →</a>
-    <a class="btn ghost big" href="/shop.html" style="margin-left:8px">Erst Branchen-Kit ansehen (CHF 12)</a>
+    <a class="btn big" id="pro-buy"><span id="pro-name">Pro</span> freischalten →</a>
+    <p class="note" id="pro-note">Für den Abo-Kauf und den Kit-Download aktiviere JavaScript und lade die Seite neu.</p>
     <p class="note" style="margin-top:.7rem">Keine Zeit zum Texten? <a href="/texte-service.html" style="font-weight:700">Wir schreiben deine Texte für dich fertig →</a></p>
-    <p class="note" id="pro-note">Hinweis: Der Kauf-Knopf wird gerade fertig eingerichtet. Bis dahin führt er in unseren Shop. Die Pro-Version nutzt echte KI — das heißt, dein Text wird kurz an einen KI-Dienst geschickt, der ihn schreibt (das steht dann klar dabei).</p>
     <div class="unlock" style="margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)">
       <label for="pro-unlock-code" style="font-size:.85rem;color:var(--muted)">Schon gekauft? Freischalt-Code eingeben:</label>
       <div style="display:flex;gap:.4rem;max-width:360px;margin-top:.35rem">
@@ -402,6 +411,11 @@ footer a{color:var(--muted)}
         <button id="pro-unlock-go" type="button" class="btn ghost">Freischalten</button>
       </div>
       <p id="pro-unlock-msg" class="note" style="margin-top:.4rem"></p>
+    </div>
+    <div class="kit-kauf">
+      <h3>Branchen-Kit ohne Abo</h3>
+      <p>Einmal kaufen und als ZIP herunterladen. Das Kit enthält ein Branchen-PDF, fünf Prompts und eine Checkliste. Den Preis siehst du im Shop.</p>
+      <a class="btn ghost" id="kit-link" href="/shop">Alle Branchen-Kits ansehen</a>
     </div>
   </section>
 
@@ -475,7 +489,29 @@ footer a{color:var(--muted)}
   // Cloudflare-Worker erzwungen wird (Client ist umgehbar) — hier nur als Vertrag/Default:
   const PRO_AI_DAILY_CAP = 50;          // max. echte-KI-Generierungen/Tag pro Pro-Nutzer
 
-  const BRANCHEN = ["Friseur / Barbershop","Restaurant / Café","Bäckerei / Konditorei","Kosmetik / Nagelstudio","Fitness / Yoga","KFZ-Werkstatt","Handwerk (Maler, Elektriker, …)","Einzelhandel / Laden","Online-Shop","Praxis / Therapie","Immobilien / Makler","Hotel / Pension","Floristik","Fotografie","Beratung / Coaching","Reinigung / Gebäudeservice","Garten / GaLaBau","Tierservice","Schmuck / Juwelier","Mein Betrieb (andere)"];
+  // Nur passende Einzelkits verlinken. Die Ratgeber haben teils andere Branchen.
+  const BRANCHEN = new Map([
+    ["Friseur / Barbershop", "friseure"],
+    ["Restaurant / Café", "gastronomie"],
+    ["Bäckerei / Konditorei", null],
+    ["Kosmetik / Nagelstudio", "kosmetikstudios"],
+    ["Fitness / Yoga", "fitnessstudios"],
+    ["KFZ-Werkstatt", "kfz-werkstaetten"],
+    ["Handwerk (Maler, Elektriker, …)", "handwerker"],
+    ["Einzelhandel / Laden", null],
+    ["Online-Shop", null],
+    ["Praxis / Therapie", null],
+    ["Immobilien / Makler", "immobilienmakler"],
+    ["Hotel / Pension", "hotels"],
+    ["Floristik", null],
+    ["Fotografie", "fotografen"],
+    ["Beratung / Coaching", "coaches"],
+    ["Reinigung / Gebäudeservice", "reinigungsfirmen"],
+    ["Garten / GaLaBau", "garten-landschaftsbau"],
+    ["Tierservice", null],
+    ["Schmuck / Juwelier", "goldschmiede"],
+    ["Mein Betrieb (andere)", null]
+  ]);
 
   // ---- Helfer -------------------------------------------------------------
   const $ = function(id){ return document.getElementById(id); };
@@ -499,8 +535,14 @@ footer a{color:var(--muted)}
   // 2 Stufen nach Branche: Standard 9.90 / Pro+ 19.90 (regulierte Branchen). Preis +
   // Kauf-Link aktualisieren sich nach gewählter Branche. (Pro-Status bleibt global.)
   function isPlusBranche(b){ return PROPLUS_BRANCHEN.indexOf(b) > -1; }
-  function updateProTier(branche){
+  const kitLink = $("kit-link"), shop = kitLink.getAttribute("href"), alleKits = kitLink.textContent;
+  function updateOffers(branche){
+    var slug = BRANCHEN.get(branche);
+    kitLink.href = slug ? shop + "#kit-" + slug : shop;
+    kitLink.textContent = slug ? "Kit ansehen · " + branche : alleKits;
+
     var plus = isPlusBranche(branche);
+    $("pro-title").textContent = plus ? "Pro+" : "Pro";
     var price = $("pro-price"); if(price) price.textContent = plus ? "CHF 19.90" : "CHF 9.90";
     var price2 = $("pro-price-2"); if(price2) price2.textContent = plus ? "CHF 19.90" : "CHF 9.90";
     var tn = $("pro-tier-note");
@@ -509,7 +551,13 @@ footer a{color:var(--muted)}
       : "";
     if(!isPro()){
       var buy = $("pro-buy"); var link = plus ? STRIPE_PROPLUS_LINK : STRIPE_PRO_LINK;
-      if(buy && link) buy.href = link;
+      if(buy && link){
+        buy.href = link;
+        if($("pro-name")) $("pro-name").textContent = $("pro-title").textContent;
+        $("pro-note").textContent = "Monatliches Abo über Stripe. Du kannst jederzeit kündigen.";
+      } else if(buy) {
+        buy.removeAttribute("href");
+      }
     }
   }
 
@@ -526,12 +574,12 @@ footer a{color:var(--muted)}
 
   // ---- Branchen-Selects füllen -------------------------------------------
   [ $("t-branche"), $("p-branche") ].forEach(function(sel){
-    BRANCHEN.forEach(function(b){ var o=document.createElement("option"); o.value=b; o.textContent=b; sel.appendChild(o); });
+    BRANCHEN.forEach(function(kit, b){ var o=document.createElement("option"); o.value=b; o.textContent=b; sel.appendChild(o); });
   });
 
   // Preis-Stufe folgt der gewählten Branche (im jeweils aktiven Tab)
-  $("t-branche").addEventListener("change", function(){ updateProTier(this.value); });
-  $("p-branche").addEventListener("change", function(){ updateProTier(this.value); });
+  $("t-branche").addEventListener("change", function(){ updateOffers(this.value); });
+  $("p-branche").addEventListener("change", function(){ updateOffers(this.value); });
 
   // ---- Tabs ---------------------------------------------------------------
   function selectTab(which){
@@ -540,10 +588,21 @@ footer a{color:var(--muted)}
     $("tab-plan").setAttribute("aria-selected", !isText);
     $("panel-text").hidden = !isText;
     $("panel-plan").hidden = isText;
-    updateProTier((isText ? $("t-branche") : $("p-branche")).value);
+    updateOffers((isText ? $("t-branche") : $("p-branche")).value);
   }
-  $("tab-text").addEventListener("click", function(){ selectTab("text"); });
-  $("tab-plan").addEventListener("click", function(){ selectTab("plan"); });
+  ["text", "plan"].forEach(function(tab){
+    $("tab-" + tab).addEventListener("click", function(){
+      selectTab(tab);
+      // Für den Rückweg nur den aktiven Reiter merken, keine Eingaben.
+      try { history.replaceState({ ...history.state, kwTab: tab }, ""); } catch(e){}
+    });
+  });
+  window.addEventListener("pageshow", function(){
+    // Der Browser kann die Auswahl nach pageshow ohne change wiederherstellen.
+    setTimeout(function(){
+      selectTab(history.state?.kwTab === "plan" ? "plan" : "text");
+    }, 0);
+  });
 
   // ---- Dynamisches Label / Felder je Texttyp ------------------------------
   var LABELS = {
@@ -760,11 +819,8 @@ footer a{color:var(--muted)}
     });
   }
 
-  // ---- Pro-Button: echter Stripe-Checkout (Link je Stufe via updateProTier) ----
-  if(STRIPE_PRO_LINK){
-    $("pro-note").textContent = "Sichere Zahlung über Stripe. Jederzeit kündbar. Nach dem Kauf schaltet sich Pro automatisch frei.";
-  }
-  updateProTier($("t-branche").value);
+  // ---- Pro-Button: echter Stripe-Checkout (Link je Stufe via updateOffers) ----
+  updateOffers($("t-branche").value);
 
   // ---- Pro freischalten: Rückkehr vom Checkout (?pro=ok) ODER Freischalt-Code ----
   try{

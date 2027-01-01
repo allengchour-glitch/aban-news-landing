@@ -19,7 +19,9 @@
     B.weg = function () { karts.forEach(function (k) { k.K.weg(); k.spur.weg(); k.licht.weg(); }); karts.length = 0; if (marke) { marke.geometry.dispose(); marke.material.dispose(); marke = null; } if (B.geist) { B.geist.K.weg(); B.geist = null; } if (A) A.weg(); if (E) E.weg(); A = E = scene = null; };
     /* def: Strecke, liste: [{kart, lack, fahrer, anzug}], ich: eigener Platz oder -1 */
     B.lade = function (strecke, liste, ich, gd) {
-      B.weg(); scene = B.scene = new T.Scene(); St = B.St = strecke; A = B.A = root.RallyeWelt(T, W, D, scene, strecke, { klein: klein }); E = B.E = root.RallyeEffekte(T, W, scene, { klein: klein }); G.u.kraft.value = A.F.kraft; G.u.ecke.value = 0.6; B.ich = ich === undefined ? 0 : ich;
+      B.weg(); scene = B.scene = new T.Scene();
+      if (!opt.ruhig) root.AbanLicht?.(T, scene, "prisma-rallye");
+      St = B.St = strecke; A = B.A = root.RallyeWelt(T, W, D, scene, strecke, { klein: klein }); E = B.E = root.RallyeEffekte(T, W, scene, { klein: klein }); G.u.kraft.value = A.F.kraft; G.u.ecke.value = 0.6; B.ich = ich === undefined ? 0 : ich;
       liste.forEach(function (l, i) { var K = root.RallyeKart(T, W, scene, { kart: l.kart, lack: l.lack, fahrer: l.fahrer, anzug: l.anzug, nr: i, fern: i !== B.ich && klein }); if (l.chef) chefschmuck(K, l.chef); karts.push({ gr: l.chef ? 1.34 : 1, chef: l.chef, K: K, spur: E.spur(46, 0.92, false), licht: E.spur(20, 0.75, true), s: 0, q: 0, h: 0, y: 0, hebe: 0, roll: 0, x: 0, z: 0, an: 0 }); });
       marke = null; if (karts[B.ich]) { marke = new T.Mesh(new T.OctahedronGeometry(0.34, 0), W.licht("#ffd84a", "float f=pow(1.-abs(dot(normalize(vN),normalize(cameraPosition-vP))),1.2);c.a=.55+f*.45;", {})); marke.material.depthTest = false; marke.renderOrder = 95; marke.frustumCulled = false; marke.scale.set(1, 1.7, 1); scene.add(marke); }
       B.geist = gd ? geist(gd) : null; kopf = null; geschosse.forEach(function (m) { m.visible = false; }); geschosse = []; fallen = {}; B.groesse(); return A;

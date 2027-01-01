@@ -317,6 +317,8 @@ def main(deploy=False, vorschau=False, stripe_link=None, stripe_kaufziele=False)
             ok.append(f"ZIP-Zuordnungen geprüft (DE {len(de)}, EN {len(en)})")
     elif deploy:
         fail.append("ZIP-Zuordnung im Deploy ohne DOWNLOAD_SALT nicht prüfbar")
+    elif vorschau and (kits_dir.is_symlink() or kits_dir.is_file() or any(kits_dir.glob("*"))):
+        fail.append("Vorschau ohne Schlüssel enthält ungeprüfte Paketdateien")
     else:
         warn.append("DOWNLOAD_SALT nicht gesetzt → Hash-Namen der ZIPs nicht geprüft "
                     "(lokal optional; im CI/Cloudflare ist das Secret entscheidend)")

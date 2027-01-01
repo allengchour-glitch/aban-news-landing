@@ -1,0 +1,5 @@
+// Bestellnummer auf die richtige CJ-Ausfuehrung stellen (EU-Stecker usw.): node skufix.mjs liste.json ; [[handle,sku]] ; nur bei genau einer Ausfuehrung; LIVE=1
+import {g} from '../tk/g.mjs';import fs from 'fs';const LIVE=process.env.LIVE==='1';
+for(const [h,sku] of JSON.parse(fs.readFileSync(process.argv[2],'utf8'))){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id status variants(first:3){nodes{id sku}}}}',{h});const V=p.variants.nodes;
+ if(V.length!==1){console.log(h,'nicht genau eine Ausfuehrung',V.length);continue}console.log(h,V[0].sku,'→',sku);if(!LIVE||V[0].sku===sku)continue;fs.appendFileSync('skufix-vorher.jsonl',JSON.stringify([h,V[0].id,V[0].sku,sku])+'\n');
+ const r=(await g('mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$p,variants:$v){productVariants{sku} userErrors{message}}}',{p:p.id,v:[{id:V[0].id,inventoryItem:{sku}}]})).productVariantsBulkUpdate;console.log('  ',r.userErrors[0]?.message||r.productVariants[0].sku)}

@@ -1,0 +1,235 @@
+@font-face{font-family:Titan;src:url(/js/neon-jump/schrift/titan-one.woff2);font-display:swap}
+@font-face{font-family:Baloo;src:url(/js/neon-jump/schrift/baloo-2.woff2);font-weight:400 800;font-display:swap}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{--gold:#ffce56;--gruen:#073e36;--weiss:#fffbea;--oben:max(10px,env(safe-area-inset-top));--unten:max(10px,env(safe-area-inset-bottom))}
+body{background:#087b80;color:var(--weiss);font:650 16px/1.2 Baloo,system-ui;overscroll-behavior:none;overflow:hidden}
+main{height:100dvh;width:100vw;position:relative;isolation:isolate;background:linear-gradient(#02263324,transparent 20%,transparent 82%,#021b2c44),url(see.webp) center top/cover;user-select:none}
+@media (min-aspect-ratio:1/1){main{background-size:100% 100%}}
+header{position:absolute;top:var(--oben);left:12px;right:12px;display:flex;align-items:center;gap:7px;max-width:920px;margin:auto}
+button,.rund{background:#196354;border:1px solid #ffffff32;color:var(--weiss);border-radius:16px;padding:9px 13px;font:750 16px/1.12 Baloo,system-ui;cursor:pointer;touch-action:manipulation;min-height:44px;box-shadow:0 3px 0 #062e2bdd,inset 0 1px #ffffff26;transition:transform .15s,filter .2s}
+button:hover,.rund:hover{filter:brightness(1.13)}
+button:active,.rund:active{transform:translateY(2px)}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
+.rund{display:grid;place-items:center;background:#073934ee;border-radius:50%;width:44px;height:44px;font:22px Titan,sans-serif;padding:0;text-decoration:none}
+a.rund{font:bold 39px/.9 system-ui;padding-bottom:6px}
+#logos,#bahn{margin-right:auto}
+#logos{font:19px Titan,sans-serif;text-shadow:0 2px 5px #11312c,1px 1px #053532}
+#logos em{color:#ffe179}
+#bahn{background:#063733e8;padding:6px 17px;border:1px solid #ffffff42;border-radius:17px;max-width:60%}
+#bahn small{font-size:12px;display:block;letter-spacing:1.2px;color:#ffe283;font-weight:800}
+#bahn strong{display:block;font:clamp(14px,4vw,20px) Titan,sans-serif}
+#feld{position:absolute;inset:calc(var(--oben) + 83px) 0 calc(var(--unten) + 168px);touch-action:none;cursor:crosshair}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.start #feld{top:24%;bottom:calc(127px + var(--unten));cursor:auto}
+#titel{position:absolute;top:max(calc(var(--oben) + 58px),11%);width:100%;text-align:center;transform:rotate(-5deg) skew(-7deg);filter:drop-shadow(0 6px 0 #073831) drop-shadow(0 5px 12px #09273966);pointer-events:none}
+h1{font:400 min(15.2vw,10dvh,104px)/1 Titan,sans-serif;letter-spacing:-.055em;color:#fffbe4;-webkit-text-stroke:.125em #06382f;paint-order:stroke fill}
+h1 i{font-style:normal;color:var(--gold)}
+#titel span{display:inline-block;letter-spacing:3px;color:#ffed9c;background:#053c35;padding:5px 16px 8px;font-size:13px;font-weight:800;border-radius:16px 16px 0 0}
+.glas,dialog{background:linear-gradient(150deg,#0e5549f7,#052f2efc);box-shadow:0 9px 28px #06211c66,inset 0 2px #ffffff21;border:1px solid #fff8d548;border-radius:25px;color:var(--weiss)}
+.glas{position:absolute;bottom:var(--unten);left:10px;right:10px;margin:auto;width:min(440px,100% - 20px);padding:12px}
+.gold{background:linear-gradient(#ffe889,#ffc041);color:#1f3924;box-shadow:0 4px 0 #ca7621,0 6px 6px #021f255e,inset 0 2px #fff3be;border:1px solid #ffdb79;font:400 17px Titan,sans-serif}
+#online{width:100%;font-size:22px;min-height:52px}
+#online span{float:right}
+.paar,.zeile{display:flex;align-items:center;gap:8px}
+.paar{margin:12px 0 9px}.paar>*{flex:1}
+#rekord{text-align:center;font-size:14px;color:#d2eedc}
+#punkte{position:absolute;top:calc(var(--oben) + 58px);left:6px;right:6px;display:flex;justify-content:center;gap:4px}
+#punkte span{max-width:47%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#073630e3;box-shadow:0 2px 5px #092d284d;border-radius:16px;padding:5px 9px;font-size:14px}
+#punkte:has(span:nth-child(3)) span{padding:5px 6px;font-size:13px}
+#punkte .dran{color:#0a3a2c;background:#fff2bc}
+#punkte i{font-style:normal;margin-right:4px;text-shadow:0 0 2px #092d28}
+#info{position:absolute;top:33%;left:50%;transform:translateX(-50%) rotate(-4deg);border-radius:16px;padding:11px 18px;background:#fff6d4;color:#093e35;text-align:center;font:21px Titan,sans-serif;pointer-events:none;box-shadow:0 5px #17352d;width:max-content;max-width:92%}
+#pult{padding:9px 13px 13px}
+.zeile{justify-content:space-between}
+#zug{color:#ffe28b;font-weight:800}#karte{background:none;box-shadow:none;min-height:32px;padding:3px 10px;font-size:14px}
+#tipp{color:#d9efe1;font-size:14px;margin:3px 0;min-height:17px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset{padding:0;border:0;min-width:0}
+#steuerung button{padding:6px;min-width:42px}
+#spin{font-size:14px;width:22%}
+dialog{margin:auto;padding:23px;width:min(404px,94%);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#051b29aa;backdrop-filter:blur(4px)}
+h2{font:26px Titan,sans-serif;color:#ffde81;margin-bottom:13px}
+dialog p{margin:8px 0;line-height:1.35}
+dialog button{width:100%;margin-top:10px}
+table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:4px 2px;border-bottom:1px solid #ffffff30}
+th{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe589}
+table:has(th:nth-child(5)){table-layout:fixed;font-size:14px}
+tfoot{background:#062e26;color:#ffde81}
+@media(max-width:359px){#pult{padding-inline:9px}.zeile{gap:4px}#steuerung button{min-width:37px}.paar button{font-size:14px}#tipp{font-size:13px}}
+@media(max-height:670px) and (orientation:portrait){#titel{top:54px}#titel span{display:none}.start #feld{top:20%;bottom:150px}#tipp{font-size:12px}#feld{top:94px;bottom:168px}}
+@media(orientation:landscape) and (max-height:640px){
+ .glas{width:40%;max-width:340px;left:auto;right:4%}
+ #feld,.start #feld{inset:9px 46% 10px 0}
+ header{inset:var(--oben) 4% auto auto;width:40%;max-width:340px}
+ #titel{width:46%;right:1%;top:20%}h1{font-size:min(7vw,14dvh)}#titel span{display:none}
+ #punkte{right:4%;left:auto;width:40%}#info{left:27%}
+ .paar button{font-size:14px}#pult{padding:7px 10px 12px}
+ #steuerung button{min-width:34px;font-size:14px}.zeile{gap:4px}
+ #tipp{font-size:12px}#logos{font-size:14px}#bahn{padding:5px}#bahn strong{font-size:14px}
+}
+@media(max-height:390px) and (orientation:landscape){.glas,header,#punkte{width:46%;right:1%}#titel{top:22%}#feld,.start #feld{right:47%}#rekord{display:none}#tipp{margin:0}#punkte{top:64px}}
+body{background:#0c454e url(simulation.webp) center/cover}
+main{background:linear-gradient(#11243a45,transparent 32%,transparent 75%,#12304977)}
+.inStadt body,.inStadt{background:transparent}
+#kulisse{position:fixed;inset:0;border:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity 1s;filter:saturate(1.26) contrast(1.13)}
+#kulisse.da{opacity:1}
+.raum #feld{inset:0;cursor:grab}
+.raum #feld:active{cursor:grabbing}
+#sicht{position:absolute;top:calc(var(--oben) + 94px);right:11px;min-height:34px;padding:7px 11px;font-size:14px;background:#073934ef}
+@media(orientation:landscape) and (max-height:640px){.raum #feld{right:45%}#sicht{left:10px;right:auto;top:var(--oben)}}
+#stadtblick[aria-pressed=true]::before{content:'● ';color:#5debb2}
+#sicht:not([hidden]){display:flex;align-items:center;background:#fffbef;color:#143f36;border:1px solid #fffce4;box-shadow:0 3px 12px #1e271d36;gap:1px;padding:3px;border-radius:24px;min-height:0}
+#sicht button{padding:6px 10px;min-height:34px;box-shadow:none;color:#17483f;background:transparent;border:0;border-radius:20px;font-weight:800;font-size:14px}
+#sicht button[aria-pressed=true]{background:#12665b;color:white}
+/* Farben und Bedienelemente der Siedlung. */
+.aktiv header .rund,.aktiv #bahn,#stadtblick,#pult{color:#123b34;background:#fffdf3f7;border:1px solid #fff8df;box-shadow:0 3px 12px #29251633}
+.aktiv #bahn small,#tipp{color:#51685b}
+.aktiv #bahn strong{font:800 clamp(14px,4.2vw,20px)/1.04 Georgia,serif}
+.aktiv #karte{background:#e2ede2;color:#124b43;border-color:#c9ddce}
+.aktiv #zug{color:#105b50}
+#stadtblick[aria-pressed=true]::before{color:#128165}
+@media(max-height:670px) and (orientation:portrait){#sicht:not([hidden]){top:calc(var(--oben) + 87px)}.raum .aktiv #feld{bottom:56px}}
+
+#hilfe{font:700 21px/1 system-ui}
+#optionen #stadtblick{position:static;font-size:16px}
+#punkte span:only-child{display:none}
+@media(max-width:760px),(max-height:640px){
+ #punkte{display:none}
+ .aktiv #bahn{padding:5px 10px;flex:1;max-width:none;min-width:0}
+ #bahn small{letter-spacing:.5px;font-size:11px;white-space:nowrap}
+ .aktiv #bahn strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ header .rund{flex:none}
+ #pult{padding:7px 12px 12px;border-radius:21px}
+ #pult #karte{min-height:40px;white-space:nowrap;flex:none;border-radius:16px;padding:5px 10px}
+ #zug{overflow-wrap:anywhere;line-height:1.12;font-size:16px}
+ #tipp{margin:0;font-weight:600}
+ #steuerung button{min-width:44px;min-height:46px}
+ #sicht button{min-height:38px;min-width:50px;padding:6px 14px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .raum .aktiv #sicht:not([hidden]){top:calc(var(--oben) + 54px);left:50%;right:auto;transform:translateX(-50%)}
+ #pult{bottom:max(8px,env(safe-area-inset-bottom))}
+ .aktiv header{gap:6px}
+}
+@media(max-width:359px),(orientation:landscape) and (max-height:400px){
+ #pult{padding:5px 8px 9px}
+ #zug{font-size:14px}
+ #steuerung button{min-width:42px;min-height:42px}
+ #pult #karte{font-size:13px;padding:4px 7px}
+ #sicht button{min-width:43px;padding-inline:8px}
+ .paar button{padding-inline:4px}
+}
+@media(orientation:landscape) and (max-height:640px){
+ .aktiv header,.aktiv #pult{width:45%;right:max(2%,env(safe-area-inset-right));gap:4px}
+ .aktiv #bahn{padding:5px}
+ .aktiv #sicht{left:auto;right:max(2%,env(safe-area-inset-right));top:calc(var(--oben) + 53px);width:45%;max-width:340px}
+ .aktiv #sicht button{flex:1;padding-inline:4px}
+ .aktiv #bahn strong{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:360px){
+ .aktiv #bahn small{font-size:10px;letter-spacing:0}
+ .aktiv #bahn strong{font-size:13px}
+ .aktiv #sicht button{min-height:34px}
+}
+
+/* Kraftanzeige am Ball und mobiles Bedienfeld. */
+#pult{padding:10px 122px 13px 14px;min-height:138px;color:#fffbed;
+ background:repeating-linear-gradient(118deg,#ffffff03 0 1px,transparent 1px 5px),linear-gradient(125deg,#17594b,#092e2c 78%);
+ border:1px solid #fff4c882;box-shadow:0 3px 14px #06231e55,inset 0 0 0 4px #082e293b}
+#pult #zug{color:#fff7dd}
+#pult #karte{min-height:36px;background:#062d2c80;color:#ffe39d;border:1px solid #ffd88660;font-size:13px}
+#pult #tipp{color:#c5e2d6;margin:2px 0 7px;font-size:13px}
+#steuerung #spin{flex:1;white-space:nowrap}
+#zugbild{--grad:0deg;position:absolute;pointer-events:none;color:#fff3c6}
+#zugbild span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#zugbild{z-index:6;pointer-events:none;transform:translate(-50%,-50%);background:none;box-shadow:none;border:0;width:90px;height:90px}
+#zugbild i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 225deg,#9effd8,#ffdb62 155deg,#ff7834 270deg,transparent 270deg);mask:radial-gradient(transparent 52%,black 54% 64%,transparent 66%) intersect,conic-gradient(from 225deg,black var(--grad),transparent 0)}
+#zugbild:before{content:'';position:absolute;inset:2px;border:10px solid #092e2de8;border-radius:50%}
+#zugbild span{bottom:-9px;background:#092e2d;color:#ffe298;padding:2px 10px;border-radius:16px;font-size:17px}
+@media(max-width:365px),(orientation:landscape) and (max-height:640px){
+ #pult{padding:7px 97px 10px 9px;min-height:120px}
+ #pult #karte{font-size:12px;padding-inline:5px}
+ #pult #tipp{font-size:12px}
+}
+.bahnpreis{text-align:center;border-radius:18px;padding:8px;background:#062e2a}
+.bahnpreis p{margin:3px 0;color:#ffedbd;font-weight:800}
+.bahnpreis p:last-child{font-size:14px;color:#d4f2df}
+.bahnpreis span{display:inline-block;color:#9dbcb2;font:36px/1.2 system-ui;padding:0 4px}
+.bahnpreis span:nth-child(2){font-size:46px;animation-delay:.12s}
+.bahnpreis span:nth-child(3){animation-delay:.24s}
+.bahnpreis .verdient{color:#ffcf5d;text-shadow:0 3px 0 #ae6618}
+@media(prefers-reduced-motion:no-preference){
+ .verdient{animation:stern .38s cubic-bezier(.2,1.65,.5,1) backwards}
+ @keyframes stern{from{transform:scale(.1) rotate(-36deg);opacity:0}}
+}
+#auswahl #kurz,#pult #duocup{color:#ffe9ab;background:#103c38;border:1px solid #e5c37188;width:100%;font-weight:750}
+#pult #duocup{padding:4px 3px;min-height:32px;font-size:13px;margin:3px 0 6px}
+#auswahl #kurz{min-height:40px}
+@media(max-height:660px){#auswahl #rekord{display:none}}
+#auswahl #reise,#kurse button{background:#05756c;color:#fff5cb;border:1px solid #98ead6;font-weight:850}
+#auswahl #reise{background:linear-gradient(125deg,#03796d,#06615b);min-height:40px}
+#pult{padding:9px 14px 11px;min-height:0}
+#kurse:not([hidden]){display:flex;gap:6px;margin:4px 0}
+#pult #kurse button{min-height:38px;margin:0;width:50%;font-size:14px;padding:3px}
+#pult #steuerung{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:0}
+#pult #los{position:static;inset:auto;transform:none;border-radius:0;box-shadow:none;background:none;border:0;width:auto;height:auto;font:800 15px/1.25 Baloo,system-ui;cursor:default}
+#pult #spin{flex:none;padding:6px 12px;min-height:39px;font-size:14px}
+#pult #tipp{margin:1px 0}
+#zugbild{background:none}
+@media(max-height:500px){#pult{padding:5px 8px}#pult #los{font-size:12px}#pult #spin{padding:3px 5px}}
+
+@media(max-width:375px){.aktiv header{gap:4px;left:6px;right:6px}.aktiv header .rund{width:39px;height:41px;min-height:41px}.aktiv #bahn{padding:5px 6px}.aktiv #bahn strong{font-size:13px}.aktiv #bahn small{font-size:10px}}
+.weltwahl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 4px}
+.weltwahl button{position:relative;isolation:isolate;overflow:hidden;padding:49px 8px 10px;margin:0;text-align:left;font-size:16px;background:linear-gradient(170deg,var(--himmel),var(--land) 65%);color:white;text-shadow:0 1px 3px #0007}
+.weltwahl button:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 72% 23%,#fff5ba 0 10px,#ffdc9940 11px,transparent 28px)}
+.weltwahl button:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff9,var(--land) 55%);clip-path:polygon(0 31%,18% 17%,28% 27%,43% 10%,78% 40%,100% 23%,100% 100%,0 100%)}
+.weltwahl small{display:block;font-size:12px;margin-top:5px;color:#fff1c8}
+[data-welt="0"]{--himmel:#8bcded;--land:#244062}
+[data-welt="1"]{--himmel:#ffadbe;--land:#9b3857}
+[data-welt="2"]{--himmel:#947aff;--land:#392778}
+.weltwahl [data-welt="2"]:after{clip-path:polygon(0 17%,10% 17%,10% 39%,20% 39%,20% 6%,31% 6%,31% 27%,48% 27%,48% 13%,57% 13%,57% 43%,81% 43%,81% 27%,100% 27%,100% 100%,0 100%)}
+[data-welt="3"]{--himmel:#ff912d;--land:#84281b}
+[data-welt="4"]{--himmel:#334285;--land:#191733}
+.weltwahl [data-welt="4"]:after{clip-path:ellipse(74% 64% at 30% 90%)}
+[data-welt="5"]{--himmel:#10c4c6;--land:#006453}
+.weltwahl [data-welt="5"]:after{clip-path:ellipse(85% 69% at 81% 93%)}
+.weltwahl [data-welt="6"]{order:-1;--himmel:#ffb689;--land:#543256}
+#spiel #pult #los{cursor:pointer;color:#e4fff6;padding:5px 0;min-width:0}
+.weltwahl [data-welt="7"]{order:-1;--himmel:#ff98b4;--land:#235c54}
+.weltwahl [data-welt="8"]{order:-1;--himmel:#93e8ff;--land:#214576}
+.weltwahl [data-welt="9"]{order:-1;--himmel:#7558f6;--land:#2a1850}
+#sicht:has(#gesamt:not([hidden])) button{font-size:13px;padding-inline:6px;white-space:nowrap}
+#parkStart{width:100%;background:#0b3d39;color:#ffe29a;border-color:#ffd48288;min-height:40px}
+#parkTitel{margin-right:auto;background:#093c38ed;border-radius:24px;padding:11px 16px}
+.raum .park #feld{inset:0}
+#park{padding:10px 12px;text-align:center}
+#park .zeile button{padding:6px;flex:auto;font-size:15px}
+#cart[aria-pressed=true]{color:#093c38;background:#93ffe1}
+#station{width:100%;margin:9px auto 5px}
+#parkInfo{font-size:14px;color:#ccf2db}
+.parkliste{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#inhalt .parkliste button{margin:0;padding:10px 5px;font-size:15px;overflow-wrap:anywhere}
+.parkliste small{display:block;color:#ffe194;margin-top:4px}
+#pult #kurse button{flex:1;width:auto}
+@media(orientation:landscape) and (max-height:640px){#park{width:40%;left:auto} .raum .park #feld{right:41%}}
+
+#spiel:not(.park) #garderobe{display:none}
+.park header{gap:5px}
+.park #parkTitel{font-size:15px;padding:9px}
+@media(orientation:landscape) and (max-height:640px){.park header{width:auto;left:8px;right:auto}.park #park{max-height:76dvh;overflow:auto}}
+#feuerwerk{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#feuerwerk i{position:absolute;width:5px;height:5px;border-radius:50%;opacity:0;animation:funke .8s ease-out;box-shadow:0 -46px #ffcf44,21px -37px #fff,40px -22px #74ffc3,46px 0 #ff7658,40px 22px #fff,21px 37px #ffcf44,0 46px #fff,-21px 37px #74ffc3,-40px 22px #ffcf44,-46px 0 #fff,-40px -22px #ff8666,-21px -37px #fff}
+@keyframes funke{0%{opacity:0;transform:scale(.05)}12%{opacity:1}100%{opacity:0;transform:translateY(24px) scale(1.65)}}
+#park .zeile:has(#parkEinladen:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#park .zeile:has(#parkEinladen:not([hidden])) button{min-height:38px}
+#parkEinladen{color:#123933;background:#95f3d2}
+
+#filmStop{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--oben) + 85px);white-space:nowrap;background:#113931ed;color:white;z-index:8}
+.park #parkTitel{white-space:nowrap;min-width:0;font-size:14px}
+#park #station{overflow-wrap:anywhere;font-size:clamp(16px,4.7vw,21px)}
+#parkInfo{line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:360px){.park header{gap:3px}.park #parkTitel{font-size:13px;padding:6px}#park .zeile button{font-size:14px}}
+@media(orientation:landscape) and (max-height:480px){#filmStop{top:auto;bottom:calc(var(--unten) + 12px);left:26%;font-size:14px}}

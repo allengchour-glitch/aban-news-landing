@@ -9,10 +9,10 @@ Bildschirm ausfüllbar UND druckbar). Das ist ein VERKAUFS-Produkt:
     python3 generate_notfallordner.py            # Vollversion  -> ausgabe/notfall-ordner.pdf
     python3 generate_notfallordner.py --probe    # Leseprobe    -> ausgabe/notfall-ordner-leseprobe.pdf
 
-⚠️ Das Repo ist ÖFFENTLICH. Die Vollversion liegt deshalb git-ignoriert in
-ausgabe/ und wird von Hand zu Lemon Squeezy hochgeladen (Checkout-Link in
-js/checkout-config.js -> NOTFALL_BUY_URL). NUR die Leseprobe (Titel + Anleitung
-+ Notfall-Seite) darf nach /downloads/ kopiert und committet werden.
+Das Repo ist öffentlich. Nur die Leseprobe darf veröffentlicht werden.
+Der manuelle Aufruf schreibt in das ignorierte Verzeichnis ausgabe/.
+Der geschützte deutsche Paketbau erzeugt das leere Formular im Speicher.
+Katalog und Kaufziel müssen separat freigegeben werden.
 
 Kein Rechtsrat: Der Ordner organisiert Informationen; für Vollmachten,
 Patientenverfügung und Testament verweist er auf offizielle Stellen.
@@ -53,7 +53,7 @@ class Ordner:
                  seite_wort="Seite", probe_wort="LESEPROBE",
                  dok_titel="Der Notfall-Ordner — Vorsorge-Dossier zum Ausfüllen",
                  version=None):
-        self.c = canvas.Canvas(str(pfad), pagesize=A4)
+        self.c = canvas.Canvas(str(pfad) if isinstance(pfad, Path) else pfad, pagesize=A4)
         self.c.setTitle(dok_titel)
         self.c.setAuthor("aban news · abannews.com")
         self.probe = probe
@@ -463,9 +463,11 @@ def s_jahrescheck(o):
     o.hinweis("Fertig ist besser als perfekt: Ein zu 70 % ausgefüllter Ordner, den deine Liebsten finden, schlägt jeden perfekten Plan, der nie entstanden ist.")
 
 
-def bauen(probe):
-    OUT.mkdir(exist_ok=True)
-    ziel = OUT / ("notfall-ordner-leseprobe.pdf" if probe else "notfall-ordner.pdf")
+def bauen(probe, *, ziel=None):
+    manuell = ziel is None
+    if manuell:
+        OUT.mkdir(exist_ok=True)
+        ziel = OUT / ("notfall-ordner-leseprobe.pdf" if probe else "notfall-ordner.pdf")
     o = Ordner(ziel, probe=probe)
     s_titel(o)
     s_anleitung(o)
@@ -500,7 +502,8 @@ def bauen(probe):
         o.abstand(4)
         o.text("Vollversion: abannews.com/notfall-ordner.html", fett=True, farbe=AMBER_DK, gr=12)
     o.fertig()
-    print("OK %s (%d Seiten, %d Felder)" % (ziel, o.seite, o._feld))
+    if manuell:
+        print("OK %s (%d Seiten, %d Felder)" % (ziel, o.seite, o._feld))
 
 
 if __name__ == "__main__":

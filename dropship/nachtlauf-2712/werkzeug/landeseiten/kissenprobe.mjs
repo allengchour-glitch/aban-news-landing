@@ -1,0 +1,3 @@
+import {auswahlDeutsch} from '../wtsg/automation/lib/auswahl_deutsch.mjs';import fs from 'fs';import readline from 'readline';let n=0,m=0;const O=[];
+for await(const l of readline.createInterface({input:fs.createReadStream('frisch4.jsonl')})){const d=JSON.parse(l);if(!d.handle||!/kissen/i.test(d.title))continue;const w=auswahlDeutsch({...d,options:d.options.map(o=>({name:o.name,values:o.optionValues.map(v=>v.name)}))}).filter(x=>/Bezug|Füllung/i.test(x.neu));if(!w.length)continue;n++;m+=w.length;O.push(d.title.slice(0,34)+' | '+w.slice(0,4).map(x=>x.alt+' → '+x.neu).join(' ; '))}
+console.log(n,'Artikel',m,'Werte');for(let i=0;i<O.length;i+=Math.ceil(O.length/45))console.log(O[i].slice(0,260));

@@ -2,7 +2,7 @@
   {
     "slug": "aerzte",
     "title": "KI-Starter-Kit für Ärzte & Praxen",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price_cents": 1200,
     "currency": "chf"
   },
@@ -79,63 +79,63 @@
   {
     "slug": "kosmetikstudios",
     "title": "KI-Starter-Kit für Kosmetik- & Nagelstudios",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price_cents": 1200,
     "currency": "chf"
   },
   {
     "slug": "kfz-werkstaetten",
     "title": "KI-Starter-Kit für KFZ-Werkstätten",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price_cents": 1200,
     "currency": "chf"
   },
   {
     "slug": "maler",
     "title": "KI-Starter-Kit für Maler & Lackierer",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price_cents": 1200,
     "currency": "chf"
   },
   {
     "slug": "hotels",
     "title": "KI-Starter-Kit für Hotels & Pensionen",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price_cents": 1200,
     "currency": "chf"
   },
   {
     "slug": "physiotherapeuten",
     "title": "KI-Starter-Kit für Physiotherapie-Praxen",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price_cents": 1200,
     "currency": "chf"
   },
   {
     "slug": "reinigungsfirmen",
     "title": "KI-Starter-Kit für Reinigungsfirmen",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price_cents": 1200,
     "currency": "chf"
   },
   {
     "slug": "garten-landschaftsbau",
     "title": "KI-Starter-Kit für Garten- & Landschaftsbau",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price_cents": 1200,
     "currency": "chf"
   },
   {
     "slug": "goldschmiede",
     "title": "KI-Starter-Kit für Goldschmiede & Juweliere",
-    "desc": "Spickzettel + erprobte Prompts + Datenschutz-Checkliste.",
+    "desc": "Branchen-PDF, 5 allgemeine Prompts und eine Checkliste mit 5 Prüfpunkten.",
     "price_cents": 1200,
     "currency": "chf"
   },
   {
     "slug": "alle-kits",
     "title": "Alle KI-Starter-Kits (Bundle)",
-    "desc": "Alle Branchen-Kits zusammen — deutlich günstiger als einzeln. Spickzettel, Prompts & Checklisten für jede Branche.",
+    "desc": "19 Branchen-PDFs in einer ZIP-Datei. Alle Kits enthalten dieselben 5 Prompts und dieselbe Checkliste. Für eine Branche reicht das Einzelkit.",
     "price_cents": 3900,
     "currency": "chf",
     "bundle": true
@@ -143,7 +143,7 @@
   {
     "slug": "prompt-bibliothek",
     "title": "KI-Prompt-Bibliothek für DACH-Solopreneure",
-    "desc": "100+ erprobte Prompts zum Kopieren — Akquise, Kunden, Marketing, Admin & Recherche. Branchen-übergreifend, ehrlich, ohne Hype.",
+    "desc": "41 Prompts für Akquise, Kundenservice, Marketing, Texte, Organisation und Recherche. Branchen-übergreifend einsetzbar, mit Platzhaltern und Checkliste.",
     "price_cents": 1400,
     "currency": "chf",
     "standalone": true
@@ -151,7 +151,7 @@
   {
     "slug": "vorlagen-set",
     "title": "Fertige Text-Vorlagen für Solopreneure",
-    "desc": "40 sofort nutzbare Vorlagen für Angebote, Mails, Rechnungen & Absagen. Kopieren, Platzhalter ersetzen, abschicken.",
+    "desc": "16 Vorlagen für Angebote, Kundenmails, Rechnungsfragen, Absagen und Kontaktpflege. Ersetze die Platzhalter und prüfe den Text mit der Checkliste. Ohne KI nutzbar.",
     "price_cents": 1400,
     "currency": "chf",
     "standalone": true

@@ -270,7 +270,7 @@ if (typeof document !== 'undefined') {
         } catch (_) { /* Vorlesen optional */ }
       };
 
-      /* Knopf neben dem vorhandenen «Erklärung»-Knopf (#voice) */
+      /* Vertiefung unter «Mehr», ausserhalb der 3D-Leinwand */
       const voice = $('voice');
       if (voice && voice.parentNode && !$('erkTief')) {
         const b = document.createElement('button');
@@ -278,7 +278,9 @@ if (typeof document !== 'undefined') {
         b.innerHTML = '<svg><use href="#speaker"/></svg>Tiefer erklärt';
         b.title = 'Vertiefte Erklärung für Fortgeschrittene (Theorie, Technik, Musikalität)';
         b.onclick = () => { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); };
-        voice.parentNode.insertBefore(b, voice.nextSibling);
+        const menue = document.querySelector('#mehr .mehrListe');
+        if (menue) menue.prepend(b);
+        else voice.parentNode.insertBefore(b, voice.nextSibling);
       }
 
       /* Etüden-Dialog: «Warum & Technik»-Auszug (Schicht 2+3) je Profi+-Etüde */

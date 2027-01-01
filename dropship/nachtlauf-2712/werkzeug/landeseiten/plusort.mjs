@@ -1,0 +1,9 @@
+import {g} from '../tk/g.mjs';import fs from 'fs';const LIVE=process.env.LIVE==='1';
+const {c}=await g('{c:collectionByHandle(handle:"pluesch-kuscheltiere"){id sortOrder products(first:250){nodes{id handle title tags status totalInventory variants(first:1){nodes{sku availableForSale}}}}}}');const A=c.products.nodes;const F=p=>/fortura/i.test(p.variants.nodes[0]?.sku||'');
+const alt=A.filter(p=>!F(p));if(!LIVE)console.log(alt.map(p=>p.handle.slice(0,42)+' | '+p.title).join('\n'));
+const raus=/wandtuch|decke|bezug|kissen|teppich|schlüsselanhänger|hausschuh|rucksack/i;
+const W=['Husky mit Geschirr','Panda, 80','Berner Sennenhund, 25','Fuchs, 20','Elefant, 30','Koala mit Blatt','Schneeeule, 27','Löwe, 35','Hochlandrind','Alpaka','Panda, 25','Luchs, 27','Faultier, 18','Känguru Mama','Giraffe','Seelöwe','Pinguin mit Jungem','Schildkröte, 30','Husky, 30','Igel','Robbe','Erdmännchen','Waschbär, 26','Retriever','Border Collie','Delfin, 29','Hase, braun','Tiger, braun, 66','Eisbär, 25','Kuh mit Glocke'];
+const vorn=[];for(const w of W){const p=A.find(p=>F(p)&&p.title.includes(w)&&p.variants.nodes[0].availableForSale&&!vorn.includes(p));if(p)vorn.push(p)}
+const rest=A.filter(p=>!vorn.includes(p)),rf=rest.filter(F),ra=rest.filter(p=>!F(p)&&!raus.test(p.title)),rr=rest.filter(p=>!F(p)&&raus.test(p.title));
+const mix=[];let i=0,j=0;const v2=[...vorn];while(v2.length||j<ra.length){if(v2.length)mix.push(v2.shift());if(v2.length)mix.push(v2.shift());if(j<ra.length)mix.push(ra[j++])}mix.push(...rf,...rr);console.log('Reihe',mix.length,A.length,mix.slice(0,12).map(p=>p.title).join(' | '));console.log('ans Ende:',rr.map(p=>p.title).join(' | '));
+if(LIVE){for(let k=0;k<mix.length;k+=250){const r=await g('mutation($i:ID!,$m:[MoveInput!]!){collectionReorderProducts(id:$i,moves:$m){job{id} userErrors{message}}}',{i:c.id,m:mix.slice(k,k+250).map((p,n)=>({id:p.id,newPosition:String(k+n)}))});console.log(JSON.stringify(r.collectionReorderProducts))}}process.exit(0)

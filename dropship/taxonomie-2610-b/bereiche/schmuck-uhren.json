@@ -203,12 +203,13 @@
    ],
    "g_nicht": [],
    "titel_muss": [
-    "personalis|gravur|graviert|(^|[^a-zäöüß])namen|initial|buchstaben"
+    "personalis|gravur|graviert|(^|[^a-zäöüß])namen|initial|buchstabe"
    ],
    "titel_nicht": [
     "(^|[^a-zäöüß])(smart|herzfrequenz|bluetooth|fitness|tracker|fernbedienung|nfc|schrittzähl)",
     "gesundheitsring|blutsauerstoff|stressüberwachung",
-    "(^|[^a-zäöüß])diy(?![a-zäöüß])"
+    "(^|[^a-zäöüß])diy(?![a-zäöüß])",
+    "ohne gravur"
    ],
    "beschreibung": "Ringe mit Gravur, Namen oder Buchstaben als persönliches Geschenk."
   },
@@ -545,7 +546,7 @@
    ],
    "g_nicht": [],
    "titel_muss": [
-    "personalis|gravur|graviert|(^|[^a-zäöüß])namen|initial|buchstaben"
+    "personalis|gravur|graviert|(^|[^a-zäöüß])namen|initial|buchstabe"
    ],
    "titel_nicht": [
     "(^|[^a-zäöüß])diy(?![a-zäöüß])",
@@ -554,7 +555,8 @@
     "(^|[^a-zäöüß])(hunde?|katzen|haustier)-?(halskette|halsband|kette)",
     "für taschen|anstecker|modellanhänger|kampfjet|antistatik|beret|ornament|spacer|-bead(?![a-zäöüß])|(^|[^a-zäöüß])beads?(?![a-zäöüß])",
     "^(?!.*(^|[^a-zäöüß])oder(?![a-zäöüß]))(?:.*(^|[^a-zäöüß])(halskette|halsketten|kette|ketten|armband|armbänder|armreif|ohrringe?|ohrstecker|ring|ringe|fusskette) ?(und|&|\\+|,|·) ?(halskette|halsketten|kette|ketten|armband|armbänder|armreif|ohrringe?|ohrstecker|ring|ringe|fusskette)(?![a-zäöüß])|.*schmuck-?set|.*set aus .*(halskette|armband|ohrring))",
-    "lampe|(^|[^a-zäöüß])ohr(hänger|ringe?|stecker)(?![a-zäöüß])|taille(n|-)|bh-?kette|rücken-?(kette|schmuck)|körper-?(schmuck-?)?kette|körperschmuck|körperkette|anhänger-perlen|schmuckmaterial|(^|[^a-zäöüß])uhr(en)?-?,|geschenkset uhr|armband-? ?(&|und) ?halsketten|armketten-set|kette (und|&) armband|anhänger-armband(?![a-zäöüß])"
+    "lampe|(^|[^a-zäöüß])ohr(hänger|ringe?|stecker)(?![a-zäöüß])|taille(n|-)|bh-?kette|rücken-?(kette|schmuck)|körper-?(schmuck-?)?kette|körperschmuck|körperkette|anhänger-perlen|schmuckmaterial|(^|[^a-zäöüß])uhr(en)?-?,|geschenkset uhr|armband-? ?(&|und) ?halsketten|armketten-set|kette (und|&) armband|anhänger-armband(?![a-zäöüß])",
+    "ohne gravur"
    ],
    "beschreibung": "Halsketten mit Gravur, Namen oder Buchstaben als persönliches Geschenk."
   },
@@ -850,13 +852,14 @@
    ],
    "g_nicht": [],
    "titel_muss": [
-    "personalis|gravur|graviert|(^|[^a-zäöüß])namen|initial|buchstaben"
+    "personalis|gravur|graviert|(^|[^a-zäöüß])namen|initial|buchstabe"
    ],
    "titel_nicht": [
     "(^|[^a-zäöüß])(smart|herzfrequenz|bluetooth|fitness|tracker|fernbedienung|nfc|schrittzähl)",
     "(^|[^a-zäöüß])diy(?![a-zäöüß])",
     "für taschen|anstecker|modellanhänger|kampfjet|antistatik|beret|ornament|spacer|-bead(?![a-zäöüß])|(^|[^a-zäöüß])beads?(?![a-zäöüß])",
-    "^(?!.*(^|[^a-zäöüß])oder(?![a-zäöüß]))(?:.*(^|[^a-zäöüß])(halskette|halsketten|kette|ketten|armband|armbänder|armreif|ohrringe?|ohrstecker|ring|ringe|fusskette) ?(und|&|\\+|,|·) ?(halskette|halsketten|kette|ketten|armband|armbänder|armreif|ohrringe?|ohrstecker|ring|ringe|fusskette)(?![a-zäöüß])|.*schmuck-?set|.*set aus .*(halskette|armband|ohrring))"
+    "^(?!.*(^|[^a-zäöüß])oder(?![a-zäöüß]))(?:.*(^|[^a-zäöüß])(halskette|halsketten|kette|ketten|armband|armbänder|armreif|ohrringe?|ohrstecker|ring|ringe|fusskette) ?(und|&|\\+|,|·) ?(halskette|halsketten|kette|ketten|armband|armbänder|armreif|ohrringe?|ohrstecker|ring|ringe|fusskette)(?![a-zäöüß])|.*schmuck-?set|.*set aus .*(halskette|armband|ohrring))",
+    "ohne gravur"
    ],
    "beschreibung": "Armbänder mit Namen, Buchstaben oder Gravur als persönliches Geschenk."
   },

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-realm" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex"> <!-- Archiv seit 24.12.2026: spiele-dev/WILDNIS-PARK-ARCHIV.md -->
@@ -164,8 +164,15 @@ html,body{height:100%;overflow:hidden;background:#05060f;color:#eaf0ff;font-fami
   #tSkB{right:154px;bottom:86px}
 }
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/arcade-licht.js?v=225baa9c3d1d"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 </head>
 <body>
 <div id="wrap"></div>
@@ -224,8 +231,8 @@ html,body{height:100%;overflow:hidden;background:#05060f;color:#eaf0ff;font-fami
 <div id="start" class="overlay edition" data-game="neon-realm" style="--scene:url('/assets/arcade/neon-realm.svg')">
   <div class="kicker">aban news · Open-World-Action-RPG</div>
   <h1>Neon Realm</h1>
-  <p>Das Reich ist zerbrochen. Erkunde <b>vier Zonen</b>, erfülle die Quests der Dorfbewohner, sammle <b>Loot mit Seltenheitsstufen</b>, lerne Skills — und wecke am Ende den <b>NEXUS</b>, um das Reich zu einen. Dein Fortschritt wird gespeichert.</p>
-  <div class="keys"><span><b>WASD</b> laufen</span><span><b>LEER</b> Kombo · halten ⚡</span><span><b>Q</b> Puls</span><span><b>R/F/C/V</b> Skills</span><span><b>SHIFT</b> Roll</span><span><b>G</b> Spott</span><span><b>E</b> Reden</span><span><b>I</b>/<b>T</b> Menüs</span></div>
+  <p>Erkunde vier Zonen und besiege die Wächter.</p>
+  <details><summary>Steuerung</summary>  <div class="keys"><span><b>WASD</b> laufen</span><span><b>LEER</b> Kombo · halten ⚡</span><span><b>Q</b> Puls</span><span><b>R/F/C/V</b> Skills</span><span><b>SHIFT</b> Roll</span><span><b>G</b> Spott</span><span><b>E</b> Reden</span><span><b>I</b>/<b>T</b> Menüs</span></div></details>
   <div style="letter-spacing:.3em;font-size:.8rem;color:#a9b8ff;text-transform:uppercase;margin:4px 0 8px">Wähle deinen Helden</div>
   <div id="classRow">
     <button class="ccard" data-cls="held"><span class="ce">⚡</span><b>Held</b><small>Allrounder</small></button>
@@ -277,7 +284,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,IS_COARSE?1.5:2));renderer.setS
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;
 document.getElementById("wrap").appendChild(renderer.domElement);
-var scene=new THREE.Scene();scene.background=new THREE.Color(0x070818);scene.fog=new THREE.Fog(0x070818,52,318);
+var scene=new THREE.Scene();window.AbanLicht?.(THREE,scene,"neon-realm");scene.background=new THREE.Color(0x070818);scene.fog=new THREE.Fog(0x070818,52,318);
 var camera=new THREE.PerspectiveCamera(55,W/H,0.1,900);
 addEventListener("resize",function(){W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);try{rtScene.setSize(W,H);bw=Math.max(1,W>>1);bh=Math.max(1,H>>1);rtA.setSize(bw,bh);rtB.setSize(bw,bh);}catch(e){}});
 function mat(c,e,i){return new THREE.MeshStandardMaterial({color:c,emissive:e!==undefined?e:c,emissiveIntensity:i!==undefined?i:0.8,flatShading:true});}
@@ -791,7 +798,7 @@ function renderSkills(){
   ab.appendChild(an);st.appendChild(ab);
 }
 function gainXp(v){var lv0=G.lvl;G.xp+=v;
-  while(G.xp>=G.xpNeed){G.xp-=G.xpNeed;G.lvl++;G.sp++;G.xpNeed=Math.round(G.xpNeed*1.35);
+  while(G.xp>=G.xpNeed){G.xp-=G.xpNeed;G.lvl++;G.sp++;window.Sternpass?.punkt();G.xpNeed=Math.round(G.xpNeed*1.35);
     G.maxhp+=8;G.hp=playerMaxHp();G.maxen+=3;G.en=playerMaxEn();G.atk+=1;} // Zuwachs + voller HP/EN-Refill als Belohnung (unverändert grosszügig)
   if(G.lvl>lv0)levelUpFx(lv0,G.lvl);
   updHUD();}

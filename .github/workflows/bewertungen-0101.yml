@@ -1,0 +1,85 @@
+name: "Bewertungen im strukturierten Block pruefen 01.01.2027"
+
+# Handstart, kein Zeitplan. NUR LESEN — dieser Lauf ändert nichts am Shop.
+#
+# GEMESSEN am 1.1.2027 an der Wasserwellen-Lampe: Die Produktseite zeigt ein echtes
+# Judge.me-Badge (4,25 Sterne aus 8 Bewertungen), aber der strukturierte Datenblock
+# (JSON-LD) trägt kein aggregateRating. Google und KI-Einkaufshilfen lesen diesen Block —
+# echter Sozialbeweis verpufft also. Dieser Lauf misst, wie viele Produkte betroffen sind.
+
+on:
+  workflow_dispatch:
+    inputs:
+      grenze:
+        description: 'Wie viele Produkte in der Stichprobe (Seite wird abgerufen)'
+        default: '25'
+      neu:
+        description: 'Bulk-Abfrage neu fahren statt Zwischenspeicher (1 ja, 0 nein)'
+        default: '0'
+      was:
+        description: 'messen (Produkte zaehlen) oder theme (Theme-Dateien lesen)'
+        default: 'messen'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bewertungen-0101
+  cancel-in-progress: false
+
+jobs:
+  lesen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            automation/lib/
+            dropship/bewertungen-0101/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Regeln prüfen
+        run: node dropship/bewertungen-0101/test.mjs
+
+      - name: Lauf
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          GRENZE: ${{ inputs.grenze }}
+          NEU: ${{ inputs.neu }}
+          WAS: ${{ inputs.was }}
+        run: |
+          set +e
+          if [ "$WAS" = "theme" ]; then
+            node dropship/bewertungen-0101/theme.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          else
+            node dropship/bewertungen-0101/messen.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          fi
+          exit 0
+
+      - name: Protokoll sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bewertungen-0101
+          path: ${{ runner.temp }}/protokoll.txt
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 90
+
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          {
+            echo "### Bewertungen im strukturierten Block"
+            echo '```'
+            tail -n 60 "$RUNNER_TEMP/protokoll.txt" 2>/dev/null || echo "kein Protokoll"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

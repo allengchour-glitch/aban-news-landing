@@ -1,0 +1,24 @@
+name = "menschheit-inseln"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+minify = true
+
+[[durable_objects.bindings]]
+name = "STAEDTE"
+class_name = "Insel"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Insel"]
+
+[[ratelimits]]
+name = "NEUE"
+namespace_id = "71261"
+simple = { limit = 2, period = 60 }
+
+[[ratelimits]]
+name = "LOGIN"
+namespace_id = "71262"
+simple = { limit = 45, period = 60 }

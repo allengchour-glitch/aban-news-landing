@@ -1,0 +1,43 @@
+// Franzoesische Fassungen der heute geaenderten Ratgeber nachziehen: [LIVE=1] node frhand.mjs
+import {g} from '../tk/g.mjs';import fs from 'fs';const LIVE=process.env.LIVE==='1';
+const S=JSON.parse(fs.readFileSync('artseo.json','utf8')).a;const id=h=>S.find(a=>a.handle.startsWith(h)).id;
+const KE='<a href="/fr/collections/kartenhalter-kartenetuis">',C=(h,t)=>`<a href="/fr/collections/${h}">${t}</a>`;
+const faq=F=>'\n<!-- lx-faq -->\n<h2>Questions fréquentes</h2>'+F.map(([q,a])=>`<h3>${q}</h3><p>${a}</p>`).join('')+'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:F.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))})+'</script>\n<!-- /lx-faq -->';
+const T=[
+['reise-gadgets-2026-7',{},[
+ ['<h2>2. Portefeuille fin RFID — CHF 49.90</h2><p>En voyage, les vols par RFID sont fréquents. Un portefeuille avec protection RFID protège vos cartes. Plus fin qu\'une carte de crédit. Cuir véritable. <a href="/fr/collections/portemonnaie">Voir ici</a>.</p>','<h2>2. Porte-cartes fin</h2><p>En route, deux cartes, la carte d\'identité et un peu d\'argent liquide suffisent. Un porte-cartes fin se glisse dans la poche avant du pantalon, plus difficile d\'accès pour les pickpockets. '+KE+'Voir ici</a>.</p>'],
+ ['à part, dans le portefeuille fin','à conserver séparément du porte-monnaie'],
+ ['Une bonne bouteille isotherme, un portefeuille RFID et un set de cubes de rangement — cela fait environ 100 francs, mais chaque voyage en sera meilleur.','Une bonne bouteille isotherme, un porte-cartes fin et un set de cubes de rangement vous serviront à chaque voyage.'],
+ ['Un portefeuille avec protection RFID protège vos cartes contre les vols par RFID, fréquents en voyage. Il est en cuir véritable et plus fin qu\'une carte de crédit ordinaire.','Gardez les cartes près du corps, par exemple dans un porte-cartes fin placé dans la poche avant, et conservez une carte de secours séparément. En cas de perte, faites bloquer la carte tout de suite auprès de la banque.']]],
+['manner-geschenke-unter-50',{},[
+ ['<h2>1. Portefeuille fin RFID — CHF 49.90</h2><p>Le cadeau qui sert tous les jours. <strong>Plus fin qu\'une carte de crédit</strong>, protection RFID, cuir pleine fleur. Dans un élégant coffret cadeau. Mon conseil : le cadeau pour homme le plus apprécié de notre boutique. <a href="/fr/collections/portemonnaie">Voir ici</a>.</p>','<h2>1. Porte-cartes fin</h2><p>Un cadeau qu\'il aura en main tous les jours. Un étui fin pour les cartes et quelques billets se remarque à peine dans la poche. '+KE+'Voir les porte-cartes</a>.</p>'],
+ ['<li> <strong>Set classique :</strong> portefeuille fin + montre pour homme = CHF 68.80</li>',''],
+ ['un portefeuille fin avec protection RFID, une montre classique','un porte-cartes fin, une montre classique']]],
+['9-geschenkideen-fur-frauen',{},[
+ ['La tendance TikTok 2026. Quartz rose et jade véritables, dans un élégant coffret cadeau.','Rouleau et pierre Gua Sha pour un massage du visage le matin. Conservés au réfrigérateur, ils sont agréablement frais.'],
+ ['un set rouleau de jade et Gua Sha en quartz rose et jade véritables, dans un élégant coffret cadeau','un set composé d\'un rouleau de jade et d\'une pierre Gua Sha']]],
+['geschenke-unter-30-franken',{},[
+ ['Un café à deux, un souvenir de randonnée ou un chargeur à emporter.','Un café à deux, un souvenir de randonnée ou un nouveau bracelet pour la montre.'],
+ ['<h2>Un chargeur pour sa montre</h2> <p>L’anneau permet d’attacher ce petit chargeur à un trousseau de clés. Les photos montrent une Apple Watch. Vérifiez la compatibilité avec le modèle exact avant de commander.</p> <p><a href="/fr/products/mobil-portable-ladestation-639900?variant=56104938733953">Voir le chargeur et les modèles illustrés</a> · CHF 18.90</p>','<h2>Un nouveau bracelet pour sa montre</h2>\n<p>Un nouveau bracelet redonne de l’allure à la montre de tous les jours. Vérifiez avant l’achat le modèle et la largeur.</p>\n<p><a href="/fr/collections/armbaender-apple-watch">Voir les bracelets pour Apple Watch</a></p>']]],
+['atherische-ole-guide-schweiz',{title:'Huiles essentielles : quel parfum pour quel moment ?',meta_title:'Huiles essentielles : quel parfum choisir ? | LuxeStyle',meta_description:"Lavande le soir, menthe poivrée le matin : comment sentent les huiles essentielles, combien de gouttes suffisent et quelles précautions prendre."},
+`<p>Les huiles essentielles sont des substances parfumées issues de plantes. Elles rendent une pièce agréable, mais ce ne sont pas des médicaments : elles ne guérissent rien et ne remplacent aucun traitement. Voici comment sentent les plus connues et à quel moment elles conviennent.</p>
+<h2>Les parfums les plus connus</h2>
+<table><tr><th>Huile</th><th>Son parfum</th><th>Convient bien</th></tr><tr><td>Lavande</td><td>doux, fleuri</td><td>le soir, dans la chambre</td></tr><tr><td>Menthe poivrée</td><td>frais, vif</td><td>le matin, en télétravail</td></tr><tr><td>Orange</td><td>sucré, fruité</td><td>au salon, quand on reçoit</td></tr><tr><td>Citronnelle</td><td>frais, citronné</td><td>à la cuisine et à la salle de bain</td></tr><tr><td>Romarin</td><td>herbacé, net</td><td>au bureau</td></tr><tr><td>Arbre à thé</td><td>âpre, épicé</td><td>avec parcimonie, à la salle de bain</td></tr><tr><td>Eucalyptus</td><td>puissant, frais</td><td>par temps froid, peu de temps et en aérant</td></tr></table>
+<h2>Le bon dosage</h2>
+<p>Commencez par deux à trois gouttes pour 100 ml d'eau dans le ${C('aroma-diffuser-duftlampen',"diffuseur d'arômes")}. Après trente minutes, le nez s'habitue au parfum. Ajouter de l'huile ne sert alors à rien, faire une pause si.</p>
+<h2>Des mélanges pour commencer</h2>
+<ul><li>Deux gouttes de lavande et une goutte d'orange pour le soir</li><li>Une goutte de menthe poivrée et deux gouttes de citronnelle pour le matin</li><li>Une goutte de romarin et deux gouttes d'orange pour l'après-midi</li></ul>
+<h2>Les précautions</h2><ul><li>Ne jamais appliquer pur sur la peau et ne pas avaler.</li><li>Avec de jeunes enfants, des chats ou des oiseaux à la maison, mieux vaut renoncer aux huiles essentielles. L'huile d'arbre à thé est toxique pour les chats.</li><li>Pendant la grossesse et en cas d'asthme, demandez d'abord l'avis d'un médecin.</li><li>Fermez bien les flacons et gardez-les hors de portée des enfants.</li></ul>
+<h2>Par quoi commencer</h2>
+<p>Un <a href="/fr/products/6er-set-atherische-ole-16061b">set de six huiles essentielles</a> de 10 ml chacune suffit pour découvrir ce que vous aimez. Ensuite, ne rachetez que les parfums que vous utilisez vraiment.</p>
+`,[['Que sont les huiles essentielles ?','Des substances parfumées extraites de plantes, par exemple de fleurs, de feuilles ou d\'écorces. Elles sont très concentrées, quelques gouttes suffisent.'],['Combien de gouttes mettre dans le diffuseur ?','Deux à trois gouttes pour 100 ml d\'eau suffisent pour commencer.'],['Les huiles essentielles sont-elles dangereuses pour les chats ?','Oui, surtout l\'huile d\'arbre à thé, toxique pour les chats. Avec un chat à la maison, mieux vaut y renoncer.'],['Peut-on appliquer une huile essentielle pure sur la peau ?','Non. Non diluée, elle peut irriter la peau.']]]];
+const rx=s=>new RegExp(s.trim().split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*'),'g');let fe=0;
+for(const [h,meta,E,F] of T){const i=id(h);const {t}=await g('query($i:ID!){t:translatableResource(resourceId:$i){translatableContent{key digest value} translations(locale:"fr"){key value}}}',{i});
+ const alt=t.translations.find(x=>x.key==='body_html').value;let neu=alt;
+ if(typeof E==='string'){const m=alt.match(/<!-- lx-produkte -->[\s\S]*?<!-- \/lx-produkte -->/);neu=E+(m?m[0]:'')+faq(F)}
+ else for(const [a,b] of E){const r=rx(a),n=(neu.match(r)||[]).length;if(!n){console.log('NICHT GEFUNDEN',h,'|',a.slice(0,90));fe++;continue}neu=neu.replace(r,()=>b)}
+ console.log(h,alt.length,'->',neu.length,/49\.90/.test(neu)?'49.90 noch da':'');if(!LIVE||fe)continue;
+ fs.appendFileSync('frhand-vorher.jsonl',JSON.stringify({z:new Date().toISOString(),i,h,tr:t.translations})+'\n');
+ const TR=[['body_html',neu],...Object.entries(meta)].map(([k,v])=>({locale:'fr',key:k,value:v,translatableContentDigest:t.translatableContent.find(x=>x.key===k)?.digest})).filter(x=>x.translatableContentDigest);
+ const r=(await g('mutation($i:ID!,$t:[TranslationInput!]!){r:translationsRegister(resourceId:$i,translations:$t){userErrors{message}}}',{i,t:TR})).r;console.log('  gesetzt',TR.map(x=>x.key).join(),JSON.stringify(r.userErrors))}
+if(fe)process.exit(1);

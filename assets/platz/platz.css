@@ -1,0 +1,77 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;background:radial-gradient(ellipse at 50% 28%,#123945,#070f1b 74%);color:#f8f4e3;font:700 16px system-ui;overscroll-behavior:none}
+body[data-spiel=kaefigkick]{background:radial-gradient(ellipse at top,#422359,#0c0c20 73%)}
+main{height:100vh;height:100dvh;max-width:570px;margin:auto;display:grid;grid-template-rows:56px minmax(0,1fr) 98px;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);position:relative}
+header,footer,.reihe{display:flex;align-items:center;gap:8px;justify-content:space-between}
+button,a,#pad{font:inherit;cursor:pointer;text-decoration:none;color:inherit;border:1px solid #c2fafa32;background:#172b3d;min-height:44px;border-radius:16px;display:grid;place-items:center;padding:0 12px;touch-action:none}
+button:active,a:active{transform:scale(.96)}
+header a,header button{font-size:24px;min-width:44px}
+#stand{font:900 26px system-ui;letter-spacing:3px;white-space:pre;color:#fff}
+#zeit{color:#fbd38e;font-variant-numeric:tabular-nums}
+#feld{height:auto;width:auto;max-height:100%;max-width:100%;aspect-ratio:36/55;place-self:center;touch-action:none;border-radius:19px;box-shadow:0 14px 38px #0007}
+#start,#ende{position:absolute;bottom:0;left:0;right:0;padding:45px 18px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#081422fa 18%,#081422);text-align:center;max-height:calc(100% - 55px);overflow:auto}
+h1,h2{font:italic 1000 clamp(32px,10vw,56px)/1 system-ui;letter-spacing:-2px;margin:10px 0;text-transform:uppercase;text-shadow:1px 3px #00565e}
+small{color:#55eddc;text-transform:uppercase;font-size:11px;letter-spacing:2px}
+p{font-size:14px;color:#d2dfea;line-height:1.45;margin:12px auto;max-width:345px}
+.gold{color:#122332;background:linear-gradient(#ffe795,#ffbd46);border-color:#fce5a2;box-shadow:0 4px #ab6024;font-weight:900}
+.reihe>*{flex:1;padding:0 4px;font-size:14px}
+.reihe{margin:10px 0}
+#online{background:#53e4cf;color:#0a2330}
+#status{position:absolute;top:41%;left:50%;transform:translate(-50%,-50%);background:#06112eea;padding:9px 16px;border-radius:20px;white-space:nowrap;color:#ffdc81;pointer-events:none}
+#status:empty,[hidden]{display:none!important}
+#pad{flex:1;min-width:70px;overflow:hidden;background:#091725;position:relative}
+#pad,footer button{height:68px;border-radius:26px}
+#pad:before{position:absolute;content:'◀　　　　　 ▶';color:#72ffdf55}
+#knopf{background:radial-gradient(circle at 40% 30%,#bcfff9,#16bcac);color:#094050;display:grid;place-items:center;width:47px;height:47px;border-radius:100%;font-size:22px}
+#schuss{width:30%;font-weight:900}
+#ende button{width:100%}
+@media(max-height:490px){main{grid-template-rows:48px 1fr;max-width:none}footer{position:absolute;bottom:12px;left:10px;right:10px}#pad{max-width:19%}#schuss{width:18%}#sprint{position:absolute;right:0;bottom:80px}#start{max-width:365px;left:auto}#feld{width:min(100vw,calc((100dvh - 52px)*.654))}}
+/* Den oberen Rand für den Chat freihalten, damit der Ball sichtbar bleibt. */
+#arcadeChat.spielchat{top:calc(6px + env(safe-area-inset-top));right:max(9px,calc(50% - 274px))}
+body:not(.duo) header{padding-right:52px}
+@media(max-width:365px){#stand{font-size:20px;letter-spacing:1px}#zeit{font-size:13px}header{gap:3px}.reihe>*{font-size:13px}#sprint{padding:0 7px}}
+#start nav{display:flex;gap:4px;border-radius:17px;padding:4px;background:#0b1929f5;box-shadow:0 4px 22px #030b16a6}
+#start nav a{flex:1;padding:2px 0;font-size:clamp(11px,3.45vw,15px);background:none;border:0;color:#c8dfed}
+#start nav a[aria-current]{background:#51ecce;color:#0a2834}
+#lokal{width:100%}
+[data-spiel=schnippkick] main{grid-template-rows:56px minmax(0,1fr) 78px}
+[data-spiel=schnippkick] footer{flex-wrap:wrap;align-content:center;gap:7px;font-size:14px}
+#ansage{color:#52f4d7}
+#kraft{width:100%;height:10px;order:3;accent-color:#ffce70}
+@media(max-height:490px){[data-spiel=schnippkick] footer{width:20%;font-size:12px}}
+#hilfe{min-height:40px;height:40px;border-radius:12px;padding:0 9px;font-size:13px}
+#hilfe[aria-pressed=true]{color:#67ffe4;background:#0d3a40}
+@media(max-width:360px){#ansage{font-size:12px}}
+#platz{position:relative;grid-area:2/1;place-self:center;aspect-ratio:36/55;width:min(100%,calc((100dvh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*36/55))}
+#platz #feld,#platz #arena{position:absolute;inset:0;width:100%;height:100%}
+#arena{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:36/55;pointer-events:none;border-radius:19px}
+#sicht,#wmonline,#wmstand{font-size:14px;color:#72f4d6;padding:0 8px;min-height:38px}
+#wmstand{max-width:44%;font-size:12px;line-height:1.08}
+#wm{color:#ffdb82;background:#433025}
+#tafel{background:#0a2233;border:1px solid #467582;color:#fff4db;border-radius:24px;width:min(92%,390px);padding:20px;text-align:center}
+#tafel::backdrop{background:#030a19bd}
+#tafel h2,#ende:has(.tabelle) h2{font-size:clamp(21px,6.4vw,31px);letter-spacing:-1px}
+#details{display:grid;gap:12px}
+#details select{width:100%;padding:12px;color:white;border-radius:12px;background:#163a48;font:700 16px system-ui}
+.tabelle table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:10px;border-spacing:0}
+.tabelle td{text-align:right;padding:3px 6px}
+.tabelle td:first-child{text-align:left}
+.tabelle .eigen{color:#68ffdf;background:#133f49}
+.tabelle tr:first-child{color:#ffda79}
+.tabelle tr:nth-child(3) td{border-bottom:1px dashed #688995}
+#ende:has(.tabelle){background:#081422fa;border-radius:20px;padding-top:14px}
+#ende:has(.tabelle) #noch{position:sticky;bottom:0}
+@media(max-height:490px){#arena{width:min(100vw,calc((100dvh - 52px)*.654))}#wmstand{max-width:100%}}
+#wmstand span{display:block;color:#ffe497;font-size:10px}
+#wmstand{padding:4px;line-height:1.22}
+[data-spiel=schnippkick] footer:has(#wmstand:not([hidden])){display:grid;grid-template-columns:1.7fr 1fr auto;gap:4px}
+[data-spiel=schnippkick] footer:has(#wmstand:not([hidden])) #kraft{grid-column:1/-1}
+[data-spiel=schnippkick] footer:has(#wmstand:not([hidden])) #wmstand{max-width:none}
+@media(max-height:490px){[data-spiel=schnippkick] footer:has(#wmstand:not([hidden])){display:flex}}
+[data-spiel=schnippkick] main{grid-template-columns:minmax(0,1fr)}
+#arena{min-width:0;min-height:0}
+@media(max-height:490px) and (orientation:landscape){
+ [data-spiel=schnippkick] main{grid-template-rows:48px minmax(0,1fr)}
+ [data-spiel=schnippkick] #platz{width:min(51vw,calc((100dvh - 50px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*36/55));height:auto}
+ [data-spiel=schnippkick] #start{max-width:49%;padding-top:22px}
+}

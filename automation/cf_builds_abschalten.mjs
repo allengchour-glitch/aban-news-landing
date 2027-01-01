@@ -27,10 +27,12 @@ console.log(`Repository: ${repo}`);
 console.log(`Skripte:    ${skripte.join(", ")}`);
 console.log(trocken ? "Modus:      Trockenlauf (SCHARF=1 loescht wirklich)\n" : "Modus:      SCHARF — Bau-Ausloeser werden geloescht\n");
 
-const bericht = await bauAusloeserAbschalten({ konto, token, skripte, repo, trocken });
+const checks = process.env.CF_CHECKS ? JSON.parse((await import("node:fs")).readFileSync(process.env.CF_CHECKS, "utf8")) : [];
+const bericht = await bauAusloeserAbschalten({ konto, token, skripte, repo, trocken, checks });
 console.log(berichtText(bericht, trocken));
 
 const fehler = bericht.filter((r) => r.fehler).length;
 const geloescht = bericht.reduce((n, r) => n + r.geloescht.length, 0);
 console.log(`\nZusammen: ${geloescht} Bau-Ausloeser geloescht, ${fehler} Skript(e) nicht lesbar.`);
-process.exit(fehler ? 1 : 0);
+if (fehler) console.error("Cloudflare prüft die Rechte Workers Metadata Read-Only und Workers CI Read bzw. Write. Konto und Token prüfen.");
+process.exitCode = fehler || bericht.some((r) => r.loeschFehler) ? 1 : 0;

@@ -103,7 +103,7 @@ export function optionsArt(name, werte) {
  * @param {{vid:string,key:string}[]} varianten
  * @returns {{ok:true, namen:string[], zeilen:{vid:string,werte:string[]}[]} | {ok:false, grund:string}}
  */
-export function zerlegeOptionen(keyNames, varianten) {
+export function zerlegeOptionen(keyNames, varianten, extra = {}) {
   const namen = String(keyNames || '').split('-').map(s => s.trim()).filter(Boolean);
   if (!namen.length) return { ok: false, grund: 'keine Optionsnamen bei CJ' };
   if (namen.length > 3) return { ok: false, grund: `mehr als 3 Optionen (${namen.length})` };
@@ -112,7 +112,16 @@ export function zerlegeOptionen(keyNames, varianten) {
 
   const teilen = v => String(v.key).trim().split('-').map(s => s.trim());
   let zeilen;
-  if (namen.length === 1) {
+  if (extra.schnitt) {
+    // Von Hand geprüfter Schnitt («^(.+?)\\s*-(\\d.*)$»): für Werte, die selbst einen Bindestrich tragen («Black -38-40MM»). Eine Gruppe je Option, jede Variante muss passen.
+    const re = new RegExp(extra.schnitt);
+    zeilen = [];
+    for (const v of varianten) {
+      const m = re.exec(String(v.key).trim());
+      if (!m || m.length - 1 !== namen.length || m.slice(1).some(w => !String(w || '').trim())) return { ok: false, grund: `Schnitt von Hand passt nicht auf «${v.key}»` };
+      zeilen.push({ vid: v.vid, werte: m.slice(1).map(w => w.trim()) });
+    }
+  } else if (namen.length === 1) {
     zeilen = varianten.map(v => ({ vid: v.vid, werte: [String(v.key).trim()] }));
   } else {
     const direkt = varianten.filter(v => teilen(v).length === namen.length);
@@ -242,7 +251,9 @@ export function baueAuswahl(zerlegung, extra = {}) {
   const behalten = [];
   namen.forEach((name, i) => {
     const werte = [...new Set(zeilen.map(z => z.werte[i]))];
-    if (werte.length === 1) { hinweise.push({ name, wert: werte[0] }); return; }
+    // Auch «48×48cm» neben «48x48cm» ist keine Auswahl, wenn die Hand beide gleich nennt (01.01.2027, Sitzkissen).
+    const gleich = w => extra.hand?.werte?.[w] ?? w;
+    if (new Set(werte.map(gleich)).size === 1) { hinweise.push({ name, wert: werte[0] }); return; }
     let art = optionsArt(name, werte);
     if (art === 'groesse' && (/length|l[äa]nge|dimension/i.test(name) || werte.every(x => GROESSE_RE.test(String(x).trim())))) art = 'abmessung';
     // «Color: A, B, C, D, E, F» sind Modelle, keine Farben — als «Farbe: A» liest es keine Kundin (26.10.2026, MTB-Lampe live).

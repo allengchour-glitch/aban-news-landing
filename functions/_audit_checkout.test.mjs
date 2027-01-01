@@ -25,7 +25,7 @@ function pruefe(wert, name) {
 }
 
 async function lauf(katalog, { zentral = '', ohneConfig = false, status = 200, netzfehler = false, jsonfehler = false, antwort,
-                               config = {}, angebot = produkt, sichtbar = boxPreis } = {}) {
+                               controller = AbortController, config = {}, angebot = produkt, sichtbar = boxPreis } = {}) {
   const b = { target: '', rel: '', textContent: initialText, _href: new URL(initialHref, base).href,
     setAttribute(name, value) { this[name] = String(value); },
     removeAttribute(name) { this[name] = ''; } };
@@ -47,7 +47,7 @@ async function lauf(katalog, { zentral = '', ohneConfig = false, status = 200, n
   const document = { getElementById: id => elemente[id],
     querySelector: sel => sel === '.buybox .price' && sichtbar ? {firstChild:{nodeValue:sichtbar}} : null };
   b.focus = () => { document.activeElement = b; };
-  vm.runInNewContext(source, { window, URL, document, AbortController,
+  vm.runInNewContext(source, { window, URL, document, AbortController: controller,
     setTimeout(fn, ms) { zeit.set(fn, ms); return fn; }, clearTimeout(fn) { zeit.delete(fn); },
     fetch: async (url, options) => {
       calls.push({ url, options });
@@ -206,6 +206,30 @@ for (const katalog of [[], [own, own], [{...own, price:'€19'}], [own, {...own,
   const h = await lauf(katalog);
   pruefe(h.hilfe.hidden && !h.bestellung.hidden && !h.zeit.size, 'Keine Ausweichroute bei unklarer Zuordnung');
 }
+// Auch ohne Abbruchsignal gilt die Frist bis zum Lesen des Antworttexts.
+for (const controller of [null, class { constructor() { throw new Error('Kein Abbruchsignal'); } }]) {
+  const direkt = await lauf([own], {controller});
+  checkout(direkt, own.buy, 'Browser ohne Abbruchsignal', own.price);
+  let spaet;
+  const h = await lauf([], { controller, antwort: nr => nr === 1
+    ? {ok:true, json:() => new Promise(resolve => { spaet = resolve; })}
+    : {ok:true, json:async () => [own]} });
+  const [[timeout, ms] = []] = h.zeit;
+  pruefe(ms === 8000 && h.calls.length === 1 && !h.calls[0].options.signal,
+    'Zeitgrenze auch ohne Abbruchsignal');
+  if (!timeout) continue;
+  timeout();
+  await weiter();
+  pruefe(!h.hilfe.hidden && !h.bestellung.hidden && !h.zeit.size, 'Hilfe nach Zeitablauf ohne Signal');
+  h.knopf.click();
+  h.knopf.click();
+  await weiter();
+  spaet([{...own, buy:'https://demo.invalid/alt'}]);
+  await weiter();
+  pruefe(h.calls.length === 2 && !h.zeit.size && h.hilfe.hidden, 'Genau eine manuelle Wiederholung ohne Signal');
+  checkout(h, own.buy, 'Verspätete Antwort ohne Signal verworfen', own.price);
+}
+
 for (const [name, neu] of [['Erholung', [own]], ['Preiswechsel', [{...own, price:'€19'}]],
                            ['Doppelte Zuordnung', [own, own]], ['Drosselung', null]]) {
   let spaet;

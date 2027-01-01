@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests für vorlagen_artikel.py ohne Netz."""
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vorlagen_artikel as va
 
@@ -83,4 +83,38 @@ ok(len(va.rueckmeldung(["x" * 5000])) < 900, "rueckmeldung: lange Fehler werden 
 # Schleife: drei Versuche, der Fehler des Vorversuchs steht im Prompt der folgenden (Quelltextprüfung)
 quelle = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vorlagen_artikel.py"), encoding="utf-8").read()
 ok("for versuch in (1, 2, 3):" in quelle and "rueckmeldung(fehler) if versuch > 1" in quelle, "main: drei Versuche mit Rückmeldung ab dem zweiten")
+# --- Erreichbarkeit (30.12.2026): eine alte Regel «/vorlagen -> /vorlagen-set.html» verdeckte die Übersicht seit ihrem Start
+WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ok(va.verdeckt("/vorlagen  /vorlagen-set.html  301", ["vorlagen.html"]) == ["/vorlagen -> /vorlagen-set.html"], "verdeckt: Regel ohne .html trifft die Seite")
+ok(va.verdeckt("/vorlagen.html /x 301", ["vorlagen.html"]) != [], "verdeckt: Regel mit .html trifft die Seite")
+ok(va.verdeckt("/vorlage-* /x 301", ["vorlage-offerte-maler.html"]) != [], "verdeckt: Platzhalter * trifft")
+ok(va.verdeckt("/:seite /x 302", ["vorlagen.html"]) != [], "verdeckt: benannter Platzhalter trifft")
+ok(va.verdeckt("# /vorlagen /x 301\n\n/vorlagen", ["vorlagen.html"]) == [], "verdeckt: Kommentar und unvollständige Zeile zählen nicht")
+ok(va.verdeckt("/vorlagen-set /x 301\n/vorlage /x 301\n/alt/vorlagen /x 301\n/:a/:b /x 301\n/en/* /x 301", ["vorlagen.html"]) == [], "verdeckt: andere Adressen bleiben frei")
+ok(va.verdeckt("/* /404.html 404", ["vorlagen.html"]) == [] and va.verdeckt("/* /x", ["vorlagen.html"]) != [], "verdeckt: Code 404 wendet Cloudflare nicht an, ohne Code gilt 302")
+themenliste = json.load(open(os.path.join(WURZEL, "data", "vorlagen-themen.json"), encoding="utf-8"))
+regeln = open(os.path.join(WURZEL, "_redirects"), encoding="utf-8").read()
+seiten = ["vorlagen.html"] + [f"vorlage-{t['slug']}.html" for t in themenliste]
+ok(va.verdeckt(regeln, seiten) == [], "_redirects verdeckt eine Vorlagen-Seite: " + "; ".join(va.verdeckt(regeln, seiten)))
+# --- Themenliste: keine Dubletten, vollständige Angaben (hier reiht die Seitenfabrik neue Themen ein)
+ok(len({t["slug"] for t in themenliste}) == len(themenliste), "Themenliste: doppelter Slug")
+ok(len({t["titel"].casefold() for t in themenliste}) == len(themenliste), "Themenliste: doppelter Titel")
+for t in themenliste:
+    ok(all(isinstance(t.get(f), str) and t[f].strip() for f in ("slug", "titel", "branche", "branche_kurz", "art", "werkzeug")), f"Themenliste: Angabe fehlt bei {t.get('slug')}")
+    ok(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", t["slug"]) is not None, f"Themenliste: Slug nur a-z, 0-9, Bindestrich: {t['slug']}")
+    ok(t["art"] in dict(va.ARTEN), f"Themenliste: Art «{t['art']}» fehlt in ARTEN")
+# --- Übersicht: nach Art gruppiert, nennt nur, was es gibt, und führt zum bezahlten Set weiter
+zwei = [{"slug": "offerte-maler", "titel": "Offerte Maler", "art": "offerte"}, {"slug": "nachfassen-maler", "titel": "Nachfassen Maler", "art": "nachfassen"},
+        {"slug": "terminabsage-maler", "titel": "Termin Maler", "art": "terminabsage"}]
+u1 = va.uebersicht(zwei, {"vorlage-offerte-maler.html"})
+ok(re.findall(r"<h2>(.*?)</h2>", u1) == ["Offerten"] and "Zurzeit hier: Offerten." in u1, "Übersicht nennt keine Art ohne Seite")
+u3 = va.uebersicht(zwei, {f"vorlage-{t['slug']}.html" for t in zwei})
+ok(u3.index("<h2>Offerten</h2>") < u3.index("<h2>Nachfass-Mails</h2>") < u3.index("<h2>Termine absagen oder verschieben</h2>"), "Übersicht: Gruppen in fester Reihenfolge")
+ok("Offerten, Nachfass-Mails und Termine absagen oder verschieben" in u3, "Übersicht: Einleitung zählt die vorhandenen Arten auf")
+ok(all(u3.count(f'href="/vorlage-{t["slug"]}.html"') == 1 for t in zwei), "Übersicht: jede Seite genau einmal verlinkt")
+ok('href="/vorlagen-set.html"' in u1, "Übersicht: Weg zum Vorlagen-Set bleibt")
+ok(len(re.search(r'name="description" content="([^"]*)"', va.uebersicht(themenliste, set(seiten))).group(1)) <= 160, "Übersicht: Beschreibung höchstens 160 Zeichen, auch wenn alles da ist")
+ok("vorlage-ohne-art.html" in va.uebersicht([{"slug": "ohne-art", "titel": "Ohne Art"}], {"vorlage-ohne-art.html"}), "Übersicht: Thema ohne bekannte Art geht nicht verloren")
+vorhandene = {f for f in os.listdir(WURZEL) if re.fullmatch(r"vorlage-[a-z0-9-]+\.html", f)}
+ok(set(re.findall(r'href="/(vorlage-[a-z0-9-]+\.html)"', open(os.path.join(WURZEL, "vorlagen.html"), encoding="utf-8").read())) == vorhandene, "vorlagen.html führt nicht genau die vorhandenen Vorlagen-Seiten")
 print(f"ok Prüfungen Vorlagen-Artikel: {n}")

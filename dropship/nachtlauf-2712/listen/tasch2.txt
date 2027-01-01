@@ -1,0 +1,61 @@
+3|br|Taktische Brusttasche für Freizeit und Sport
+5|ha|Damen-Handtasche mit Tuch am Griff, 30 cm
+13|um|Canvas-Tasche mit Griffen und Schultergurt
+14|br|Brusttasche mit Zahlenschloss und USB-Anschluss
+15|br|Vintage-Brusttasche aus Rindsleder für Herren|v2
+16|ge|Kleines Damen-Portemonnaie mit Blumen-Verschluss
+20|rl|Hartschalen-Rucksack für Laptops, 20–35 Liter|v1
+24|ha|Damen-Schultertasche mit Schmetterling
+32|rr|Business-Reiserucksack, 20–35 Liter
+33|rj|Grosser Rucksack für Schule und Studium|v1
+35|rw|Grosser Trekkingrucksack, 70 Liter|v1
+36|rs|Kleiner, leichter Rucksack für jeden Tag
+38|hu|Taktische Hüfttasche mit abnehmbarem Gurt
+39|um|Herren-Umhängetasche mit zwei Fronttaschen
+43|hu|Taktische Hüft- und Umhängetasche für Outdoor
+45|br|Schlichter Umhängerucksack mit einem Gurt für Herren
+47|um|Umhängetasche im Street-Style mit Schnallen
+48|br|Reise-Brusttasche mit USB-Anschluss
+51|ha|Damen-Handtasche mit Überschlag und Schultergurt
+54|rr|Grosser Reiserucksack mit vielen Fächern|v3
+57|um|Kleine Leder-Umhängetasche in Zylinderform|v1
+58|br|Brusttasche mit X-Print|v3
+60|ha|Geflochtene Schultertasche in Lederoptik
+62|rs|Rucksack mit Katzen-Muster|v4
+64|rl|Laptop- und Schulrucksack, wasserabweisend, 36–55 Liter
+65|um|Kleine Herren-Umhängetasche im Querformat|v2|t=lizenz-nicht-bewerben
+68|rs|Rucksack mit 3D-Tierkopf in Lederoptik|v1
+71|rl|Flacher Laptop-Rucksack aus Nylon, 14–15 Zoll
+72|rj|Grosser Schulrucksack, auch als Umhängetasche|v3
+78|um|Herren-Umhängetasche mit vielen Aussenfächern
+81|rt|Grosser Tarn-Rucksack für Trekking und Outdoor
+83|br|Hartschalen-Brusttasche mit Zahlenschloss|v3
+87|la|Laptop-Umhängetasche mit Trolley-Schlaufe
+90|um|Taktische Umhängetasche, 20–35 Liter
+94|ak|Business-Tasche aus Canvas mit Schultergurt|v1
+98|rs|Damen-Rucksack in Lederoptik, auch als Schultertasche|v1
+102|ka|Reisepass-Etui mit RFID-Schutz und Handschlaufe
+104|hu|Hüft- und Umhängetasche im Street-Style, Schwarz|v1
+105|um|Herren-Umhängetasche im Querformat mit Griff
+109|rt|Taktischer Reiserucksack, 25 bis 35 Liter
+110|ka|Kartenetui mit Perlen-Armband und Quaste
+113|um|Herren-Umhängetasche aus Leder in Halbmondform|v1
+116|br|Trendige Brust- und Beintasche für Outdoor
+118|hu|Weiche Hüft- und Brusttasche aus Plüsch
+121|br|Sportliche Herren-Brusttasche im Querformat|v5
+122|br|Herren-Brusttasche mit Tragegriff, wasserabweisend
+128|re|Grosse Reisetasche mit Schuhfach und Schultergurt|v2
+129|rs|Rucksack in Buchform «Holy Bible»|v3
+143|x|Glitzer-Etui für Fahrzeugausweis und Papiere
+144|ge|Damen-Portemonnaie mit ausgestanztem Blatt-Muster
+145|ha|Kleine Damen-Schultertasche in Stroh-Optik
+148|x|Friseur-Gürteltasche für Scheren und Kämme|w=Farbe:P017Schwarz=Schwarz,P017Braun=Braun,P017Grün=Grün,P017Khaki=Khaki
+151|ge|Kleine Damen-Portemonnaies mit Handschlaufe
+156|rr|Wasserabweisender Herren-Rucksack für Reisen|v1
+161|rw|Leichter Rucksack zum Wandern und Velofahren
+162|rl|Business-Rucksack mit Flechtmuster|v1
+183|ha|Kleine Handtasche mit Nieten, matt
+184|rs|Kleiner Damen-Rucksack, auch als Schultertasche|v3
+188|sh|Damen-Shopper mit Griffen und Schultergurt
+189|re|Reisetasche und Kleidersack in einem|v2
+198|rs|Rucksack mit 3D-Tigerkopf in Lederoptik|v1

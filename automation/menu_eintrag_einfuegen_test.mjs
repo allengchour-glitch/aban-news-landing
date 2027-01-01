@@ -1,5 +1,5 @@
 // Tests der reinen Menü-Umbau-Logik. Gegenproben: ein vergessener Eintrag muss auffallen. Zusammenfassung am ENDE.
-import { eingabeAus, einfuegen, unterschiede } from './menu_eintrag_einfuegen.mjs';
+import { eingabeAus, einfuegen, unterschiede, flacheListe, uebersetzungenAlle, verloreneUebersetzungen, entfernen } from './menu_eintrag_einfuegen.mjs';
 let ok = 0, fehl = 0;
 const ist = (name, wert, soll) => { const a = JSON.stringify(wert), b = JSON.stringify(soll); if (a === b) ok++; else { fehl++; console.log('FEHLER', name, '\n  ist  ', a, '\n  soll ', b); } };
 
@@ -42,6 +42,29 @@ ist('Gegenprobe: vertauschte Reihenfolge wird gemeldet', unterschiede(baum, vert
 // Gegenprobe: verlorene dritte Ebene fällt auf
 const flach = JSON.parse(JSON.stringify(zurueck)); flach[1].items.find(x => x.title === 'Basteln & DIY').items = [];
 ist('Gegenprobe: verlorene dritte Ebene wird gemeldet', unterschiede(baum, flach).fehlend.length, 1);
+
+// 27.12.2026: zuerst einfügen, Tippfehler bei NACH, keine Sprach-Adresse bei Collections, Übersetzungen
+ist('NACH=^ setzt an den Anfang', einfuegen(e, { eltern: 'Wohnen & Garten', nach: '^', neu })[1].items[0].title, 'Tassen & Becher');
+fehler = ''; try { einfuegen(e, { eltern: 'Wohnen & Garten', nach: 'Kueche', neu }); } catch (x) { fehler = x.message; }
+ist('Gegenprobe: unbekanntes NACH wirft', /NACH/.test(fehler), true);
+ist('Adresse und Collection bleiben beide erhalten (die Taxonomie-Werkzeuge erkennen Einträge an der Adresse)', [e[0].url, e[0].resourceId, e[1].items[2].items[0].url], [baum[0].url, baum[0].resourceId, 'https://luxestyle.ch/collections/malen']);
+const g = n => `gid://shopify/MenuItem/${n}`, viele = Array.from({ length: 130 }, (_, k) => ({ id: g(k), items: [] })); viele[0].items = [{ id: g(900), items: [] }];
+ist('flache Liste zählt alle Ebenen', flacheListe(viele).length, 131);
+let abrufe = 0; const q0 = async (_, v) => { abrufe++; return { translatableResourcesByIds: { nodes: v.i.map(x => ({ resourceId: x, translations: /\/(5|900)$/.test(x) ? [{ key: 'title', value: 'Oui' }] : [] })) } }; };
+const uv = await uebersetzungenAlle(q0, viele);
+ist('Übersetzungen in Portionen, nur Einträge mit Wert', [abrufe, [...uv.keys()]], [2, [g(900), g(5)]]);
+ist('verloren: fehlender und geänderter Wert', verloreneUebersetzungen(uv, new Map([[g(5), [{ locale: 'fr', key: 'title', value: 'Non' }]]])).map(x => x.id), [g(900), g(5)]);
+ist('nichts verloren', verloreneUebersetzungen(uv, uv).length, 0);
+
+// Entfernen
+const B = [{ title: 'Highlights', items: [{ title: 'Neu', items: [] }, { title: 'Premium', items: [] }] }, { title: 'Schmuck', items: [{ title: 'Ketten', items: [{ title: 'Silber', items: [] }, { title: 'Gold', items: [] }] }] }];
+const nachWeg = entfernen(B, ['Highlights > Premium', 'Schmuck > Ketten > Silber']);
+ist('zwei Einträge weg, Rest unverändert', [nachWeg[0].items.map(x => x.title), nachWeg[1].items[0].items.map(x => x.title)], [['Neu'], ['Gold']]);
+ist('Vorlage bleibt unberührt', B[0].items.length, 2);
+const wirft = (...p) => { try { entfernen(B, p); return ''; } catch (x) { return x.message; } };
+ist('Gegenprobe: falscher Pfad, fehlender Eintrag und Eintrag mit Unterpunkten werfen', [/nicht gefunden/.test(wirft('Uhren > Premium')), /0 Einträge/.test(wirft('Highlights > Rabatt')), /Unterpunkte/.test(wirft('Schmuck > Ketten'))], [true, true, true]);
+ist('Gegenprobe: doppelter Titel wirft', (() => { try { entfernen([{ title: 'A', items: [] }, { title: 'A', items: [] }], ['A']); return ''; } catch (x) { return /2 Einträge/.test(x.message); } })(), true);
+ist('ELTERN als Pfad: dritte Ebene', einfuegen(B, { eltern: 'Schmuck > Ketten', nach: 'Silber', neu: { title: 'Perlen', items: [] } })[1].items[0].items.map(x => x.title), ['Silber', 'Perlen', 'Gold']);
 
 console.log(`${ok} ok, ${fehl} Fehler`);
 process.exit(fehl ? 1 : 0);

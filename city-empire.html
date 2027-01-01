@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="aban-nav" content="off">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a1c2e">
+<title>City Empire · Deine Stadt, dein Imperium | Aban Arcade</title>
+<meta name="description" content="Ersteigere Grundstücke, baue Hotels und entwickle eine 3D-Hafenstadt mit deinen Freunden. Acht Städte, bis zu sechs Personen, nur Spielgeld.">
+<link rel="canonical" href="https://abannews.com/city-empire">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/city-empire/spiel.css?v=25f975af46d3">
+<script defer src="/js/vendor/three.min.js"></script>
+<script defer data-ort="city-empire" src="/js/arcade-licht.js?v=225baa9c3d1d"></script>
+<script defer src="/js/spielmenue.js?v=d97c7b6bfb06"></script>
+<script defer src="/js/arcade-presence.js?v=7bd14b0e644f"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<script type="module" src="/js/city-empire/spiel.mjs?v=bfc26c20bea2"></script>
+</head>
+<body>
+<main>
+<header><a id="weg" href="/spiele.html" target="_top" aria-label="Alle Spiele">‹</a><b id="marke">ABAN &nbsp; / &nbsp; CITY EMPIRE</b><button id="hilfe" aria-label="Spielregeln">?</button><button id="ton" aria-label="Ton" aria-pressed="true">♫</button></header>
+<div id="welt"><canvas aria-label="Stadtplan mit 18 Feldern. Zum Drehen und Neigen wischen."></canvas></div>
+<section id="start">
+ <div class="logo"><span>◆ &nbsp; ABAN &nbsp; ◆</span><h1>City <em>Empire</em></h1></div>
+ <div class="menue">
+  <div class="ort"><button id="links" aria-label="Vorige Stadt">‹</button><strong id="stadt">Zürich</strong><button id="rechts" aria-label="Nächste Stadt">›</button></div>
+  <div class="paar"><button class="gold" id="neu">Partie starten</button><button id="freunde">Freundesstadt</button></div>
+  <div class="paar"><a id="online" href="/spiele.html?einladen=cityempire">Freunde einladen</a><a href="/spiele.html?suche=cityempire">Öffentlich spielen</a></div>
+  <div class="paar"><button id="gruppe">Tisch für 3–6</button><button id="laden" hidden>Fortsetzen</button></div>
+ </div>
+</section>
+<section id="spiel" hidden>
+ <div id="leiste"></div>
+ <div id="kamera"><button id="zentrieren" aria-label="Kamera zurücksetzen">◎</button><button id="zoom" aria-label="Zoom">＋</button></div>
+ <div id="meldung" role="status"></div>
+ <div id="pult"><div id="daten"></div><h2 id="titel"></h2><p id="info"></p><div id="aktionen"></div>
+ <nav><button id="besitz">Besitz</button><button id="journal">Markt</button><button id="wechsel">Menü</button></nav></div>
+</section>
+<dialog><div class="zeile"><h2 id="thema"></h2><button id="zu" aria-label="Schließen">×</button></div><div id="blatt"></div></dialog>
+</main></body></html>
