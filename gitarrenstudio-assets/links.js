@@ -30,6 +30,22 @@ data.poses.C=[
   8.87050935,36.99360013,-17.76127262,-57.77260143,
   4,...data.poses.A.slice(13)
 ];
+// Em 022000 in der Einzelstunde. Der freie Zeigefinger krümmt sich
+// vor der Griffbrettkante. So bleibt die leere G-Saite auch im Bild frei.
+// Beim Wechsel zu E-Dur bleiben Mittel- und Ringfinger auf A2 und D2.
+data.poses.EmFrei=[
+  7.465,66.103,-27.733,-100.85,
+  ...data.poses.E.slice(4)
+];
+// Alternativer Fingersatz mit Zeige- und Mittelfinger im zweiten Bund.
+// Die ganze Hand rückt 1,5 cm zum Korpus, beide freien Finger folgen.
+data.poses.EmZeige=[
+  9.29,31.669,-23.297,-73.387,
+  .628,42.965,-42.453,-94.484,
+  -5.632,68.143,-17.458,-76.708,
+  -1.797,66.734,8.444,-37.691,
+  -1.5,0
+];
 // E-Dur 022100 ergänzt bei Em den Zeigefinger auf der G-Saite.
 data.poses.EDur=[
   4.18009686,44.59768698,-45.11875414,-87.95378792,
