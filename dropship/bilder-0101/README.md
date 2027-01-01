@@ -62,3 +62,26 @@ Ausführungen es gibt und ob eine europäische darunter ist. Erkennung am CJ-Var
 Der Lauf schreibt nichts. Ergebnis als Artefakt `messung.json`.
 
 Erst danach lässt sich entscheiden: Variante nachziehen, Produkt zurückstellen oder nichts tun.
+
+## Ergebnis 1.1.2027
+
+**Bilder, LIVE 53182094459:** 9 Bilder gelöst (Porenreiniger 3, Kopfmassagegerät 2,
+Gesichtspflege-Set 2, Rückenkissen 1, ARGB-Streifen 1), je Produkt frisch zurückgelesen.
+Gegenprobe 53187488393: fünf von fünf «schon erledigt».
+
+**Texte, LIVE 53187677425:** zwei Halskragen ohne «ungestörte Heilung», zurückgelesen
+«kein Wirkungswort mehr».
+
+**Rücknahme:** Modus `zurueck`, Teil `bilder` oder `texte`. Die Sicherung liegt in
+`sicherung.json` im Repo, nicht nur im Artefakt — der Workflow kopiert sie zu Beginn
+jedes Laufs als Startwert.
+
+**Drei Fehler, die erst der Betrieb zeigte:**
+1. Nach dem Löschen zeigen die Bildnummern des Plans auf andere, gesunde Bilder. Ein
+   zweiter Schreiblauf hätte beim Rückenkissen ein echtes Produktfoto gelöst; gehalten
+   hat nur die Restzahl-Sperre.
+2. Der Workflow las die Sicherung nur aus dem Temp-Ordner, nie die im Repo. Darum konnte
+   die Erledigt-Prüfung nichts erkennen.
+3. Der Plan nannte die Ersetzungen `paare`, der Code liest `ersetzungen`. Die Ersetzung
+   lief ins Leere, und der Lauf meldete es als inhaltliche Ablehnung — ein leerer Plan
+   gilt jetzt als Planfehler und sagt das.
