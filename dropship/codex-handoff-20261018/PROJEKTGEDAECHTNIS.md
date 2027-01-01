@@ -1,3 +1,30 @@
+# 02.01.2027 · WOOP_HETZNER_20270102_R564
+
+[Chat-Auftrag und Befund](https://drive.google.com/file/d/12N_lby6t60MR72ugfF7q4yLE4l8Qsiwb/view). Nachtrag ausserhalb der Tagesabrufe. R560 bleibt der letzte reguläre Lauf. Weder Bestellabfrage noch Kennzahlenabruf. R562 und R563 bleiben als Verlauf erhalten.
+
+## VORLAUF · Freigabe im Chat vom 02.01.
+
+Der Inhaber hat die einmalige Textausnahme für genau die fünf Vorschläge mit Link nach erfolgreicher Prüfung bestätigt. [T-Rex, Bär, Frettchen und Kamel](https://drive.google.com/file/d/1dP-VkLkzhsoBG7xASRuhhdp6RSVkvJoH/view) für 03., 05., 06. und 07.01., [Hut](https://drive.google.com/file/d/1a_DBV6hpD4ZMGmXkMJ65YgfnX0kkcjYa/view) für 09.01., je 11 Uhr Zürich. Ausschliesslich WoopSocial 210007068004843520, Threads luxestyle.ch 210009771783225344. Keine Übertragung auf andere Inhalte oder spontane Ersatztermine. Exakte Texte, Produkt- und Varianten-IDs, Fotos, Termine und aktueller Prüfstand in ARBEITSSTAND.json unter addendum564.VORLAUF.channels.
+
+- Fünf öffentliche Links, Fotoabgleich, CHF-Preis, Formularvariante und Bestellknopf bestanden. Die vier Plüschtiere sind mit dem jeweiligen Termin um 10 Uhr UTC ohne Warnung technisch validiert. Korrektur zu R563 für den 09.01. Der grüne Hut hat das Shop-Tag kostuem. Zusätzlich zu kanal_sperren und rueckhol immer social_pause, social_tor und Saisonregeln mit vollständigen Tags und Termin anwenden. Sperre erhalten. Der Sportwagen aus Klemmbausteinen steht nur als separater Ersatzvorschlag zur Entscheidung. Nie beide einplanen.
+- 39 Kanalbeiträge mit allen elf Originalen abgeglichen, zehn Medien. Elf unveränderte Termine am 02., 04. und 08.01., 27 Entwürfe, ein früherer PUBLISHED. TikTok ohne Termin, YouTube fehlt. Fünf Tage bleiben ohne bestätigte Termine. Keine Schreibversuche für die fünf Texte. Metricool 6227837 verlangt erneute Anmeldung. Der interne Plan und die Halteliste reichen als Ausschluss für die bis 10.01. gemeldete Gefahr von Doppelposts nicht aus. [Muse, Runde 2](https://drive.google.com/file/d/1SDnsSSbXpolDrZrC4-gn2fqyN3EqW8fG/view) für die fehlenden vier Zeitfenster. Keine dritte Anfrage.
+- Im nächsten regulären Lauf zuerst den 03.01. prüfen. Vor einer Planung die jüngste Entscheidung, Originale, vollständige Historie samt Altbestand, Sperren, Konten, öffentlichen Produktdaten und die vorgesehene Differenz aktuell prüfen. Unklare Termine sperren. Nur den frühesten unabhängig belegten, zulässigen Termin mit unverändertem Text vor Fälligkeit validieren und per SCHEDULE_FOR_LATER einplanen. Höchstens einer je Kanal und Lauf. Jeden Versuch und Status getrennt belegen. Nachlesen mit postId, Kanal-ID, Konto, Text, Medien und Termin. Keine Wiederholung bei Unklarheit, kein Nachholen. Übergabe der offenen Fälle einmalig im regulären Lauf 03.01. um 19 Uhr, Rollenwechsel um 21 Uhr Zürich.
+
+## LUXE_KI_20270101 · §32
+
+Im bestehenden Auftrag sind sechs interne KI-Rollen gespeichert und zurückgelesen. Dieselben Zeitfenster um 08, 14 und 19 Uhr Zürich. Eine gemeinsame Datenbasis, kein zusätzlicher Abruf, keine eigenständigen Schreibrechte, keine neuen Kosten. Nur die jeweils zuständige Stelle kann konkret genehmigte Schritte ausführen. Diese Dokumentation erteilt keine Rechte.
+
+- **Vorlauf und Social Media** · Mit einem gemeinsamen Kalenderstand je Kanal bis Ende des siebten Folgetags prüfen. Aktive Termine schützen, erste sichere Lücke vorbereiten, fällige Zustellung je ID nachlesen.
+- **Verkauf** · Am ersten offenen Ziel Produkt, Variante, CHF-Preis und Kaufweg abgleichen. Bei gleicher Eignung belegtes Schweizer Lager vorziehen. Keine Nachrichten und keine Bestellaktion.
+- **SEO** · DE/FR und tatsächliches Suchziel mit vorhandenen Tagesdaten prüfen. Je Befund nur die belegte Änderung vorschlagen.
+- **Redaktion und Gestaltung** · Für die erste freie Lücke genau einen Entwurf auf Grundlage echter Produktbelege erstellen oder passenden Entwurf fortsetzen. Keine Kopien, Credits oder Ersatzfilme.
+- **Qualitätsprüfung** · Unabhängig Fakten, Produktfotos, IDs, Rechte, Freigabe, Sperren und ältere Konflikte kontrollieren. Ungeklärtes offenlassen und nichts selbst freigeben.
+- **Serverprüfung** · Nur den bisherigen Puls, den jüngsten Tagesbeleg und Namen offener Aufträge lesen. Überfällige Belege und Direktaufträge markieren. Keine Warteschlange ausführen.
+
+## Hetzner
+
+[Prüfpaket v3](https://drive.google.com/file/d/1CIBdoDTQBOTESsbiGuJmHosmx3MR1nIo/view) · SHA-256 `b9ace2fbb94878adfb04812de8698e44b3a8e626c878ed84752a781bb94a5317`. Für eine Erstinstallation diese Fassung verwenden. 31 lokale Tests und Prüfung beider systemd-Dateien bestanden. Die Vorprüfung verwirft defekte oder unvollständige Betriebsbelege vor dem Schreiben. Cloud ohne aktives systemd. Serverzugang offen, [Muse Runde 2](https://drive.google.com/file/d/1GukO1P5I-5IAhJ9GprlG3K3uojntbCha/view) bereits erteilt. Jüngster sichtbarer Puls und Tagesbeleg 03.11.2026, 38 offene JSON-Dateien, davon zehn alte Pinterest-Direktaufträge. Keine Installation und kein Dienststart. Erst nach eindeutiger Hostprüfung und autorisiertem Zugang den lokalen Prüfdienst einrichten und den Erstbericht sowie den ersten regulären Lauf getrennt belegen. Kein Altstart.
+
 # 02.01.2027 · WOOP_HETZNER_20270102_R563
 
 Chat-Nachtrag zum Jahreswechsel vom 1. auf den 2. Januar. R562, §32 und sämtliche Schutzregeln bleiben erhalten. Letzter regulärer Lauf R560. Keine erneute Bestellabfrage und keine Vorwegnahme des Tagesabrufs. Die drei internen KI-Aufgaben sind für die bestehenden Zeitfenster eingerichtet. Nächster regulärer Termin 02.01. um 08 Uhr Zürich.
