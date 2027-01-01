@@ -133,6 +133,9 @@ jobs:
       - name: Rechtsrisiko-Regeln pruefen
         run: node dropship/recht-entwurf-0101/test.mjs
 
+      - name: Landing-Page-Regeln pruefen
+        run: node dropship/landingpage-0101/test.mjs
+
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 
