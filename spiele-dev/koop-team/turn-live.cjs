@@ -62,62 +62,112 @@ function schritt(s){phase=s;console.log(s)}
   const peer=await p.locator('#log').getByText(gast?/A-[a-f0-9]{20}/:/B-[a-f0-9]{20}/).first().innerText();
   assert(!peer.includes(netz));
   console.log('Verschiedene Netzpräfixe bestätigt');
-  schritt('Chat empfangen, Mikrofon starten');
-  await p.tap('#mikro');
-  async function messen(){
-    return p.evaluate(async()=>{
-      let ton=0,daten=0;
-      for(const pc of window.verbindungen){
-        if(pc.connectionState!=='connected')continue;
-        const stats=await pc.getStats();
-        for(const s of stats.values()){
-          if(s.type==='transport'&&s.selectedCandidatePairId){
-            const pair=stats.get(s.selectedCandidatePairId);
-            if(stats.get(pair.localCandidateId)?.candidateType!=='relay'||stats.get(pair.remoteCandidateId)?.candidateType!=='relay')throw Error('Direkter Weg');
-            if(pair.bytesReceived>0&&pair.bytesSent>0)daten++;
-          }
-          if(s.type==='inbound-rtp'&&s.kind==='audio')ton+=s.totalAudioEnergy||0;
-        }
+  const stadt='https://abannews.com/city-empire'
+  async function profil(name,hash=''){
+    const c=await browser.newContext({viewport:{width:370,height:805},isMobile:true,hasTouch:true,serviceWorkers:'block'})
+    await c.route('**/api/arcade-online*',r=>r.abort())
+    await c.addInitScript(name=>{
+      localStorage.setItem('abanProfile',JSON.stringify({aktiv:'p1',liste:[{id:'p1',name,bild:0,online:false}]}))
+      navigator.share=async obj=>{window.link=obj.url}
+      const PC=RTCPeerConnection
+      window.pcs=[]
+      window.RTCPeerConnection=class extends PC{
+        constructor(cfg){super({...cfg,iceTransportPolicy:'relay'});pcs.push(this)}
       }
-      return {ton,daten};
-    });
+      if(window===top){
+        let api
+        Object.defineProperty(window,'MP',{configurable:true,get(){return api},set(v){
+          api=v
+          const f=v.joinMehr
+          v.joinMehr=(...args)=>{
+            const w=f(...args)
+            w.onMessage(m=>{if(m?.art==='stadt')window.stand=m.stand})
+            return w
+          }
+          const h=v.mehrHost
+          v.mehrHost=(...args)=>{
+            const w=h(...args),send=w.sendAn
+            w.sendAn=(k,m)=>{if(m.art==='stadt')window.stand=m.stand;send(k,m)}
+            return w
+          }
+        }})
+      }
+    },name)
+    const t=await c.newPage()
+    t.setDefaultTimeout(95000)
+    t.on('pageerror',e=>console.log(name,e.name))
+    await t.goto(stadt+hash,{waitUntil:'domcontentloaded'})
+    return t
   }
-  async function tonprobe(){
-    const vorher=await messen();
-    for(let i=0;i<25;i++){
-      await p.waitForTimeout(1000);
-      const jetzt=await messen();
-      if(jetzt.daten>=2&&jetzt.ton>vorher.ton){console.log('Relay für Daten und frischen Ton bestätigt');return}
-    }
-    throw Error('Tonprobe');
+  const tap=(u,t)=>u.getByText(t,{exact:true}).first().tap()
+  let x,y,hash
+  schritt('Vier Spieler · Einladung')
+  if(!gast){
+    x=await profil('Mia')
+    await x.tap('#gruppe')
+    await tap(x,'Einladungslink teilen')
+    hash=await x.evaluate(()=>new URL(link).hash)
+    await lobby('Tisch'+hash)
+    await x.locator('#blatt').filter({hasText:'Tom'}).waitFor()
+    y=await profil('Ada',hash)
+    await x.locator('#blatt').filter({hasText:'Ada'}).waitFor()
+    await lobby('Drei')
+    await x.locator('#blatt').filter({hasText:'Jan'}).waitFor()
+    await tap(x,'Spiel einstellen')
+    await x.getByRole('combobox',{name:'Karte'}).selectOption('1')
+    await tap(x,'Stadt eröffnen')
+  }else{
+    const einladung=await p.locator('#log').getByText(/Tisch#tisch=/).first().innerText()
+    hash=einladung.match(/#tisch=[a-f0-9]{32}\.[A-Z]{4}\.\d/)[0]
+    x=await profil('Tom',hash)
+    await warten('Drei')
+    y=await profil('Jan',hash)
   }
-  await tonprobe();
-  await lobby('Ton bereit '+Number(gast));await warten('Ton bereit '+Number(!gast));
-  schritt('Neon Racer');
-  if(!gast){await p.tap('#pick');await p.tap('[data-game=racer]')}
-  await p.waitForFunction(()=>KoopRaum.spiel==='racer');
-  await p.waitForTimeout(3000);
-  schritt('Wechsel zu Neon Jump');
-  if(!gast){await p.tap('#fold');await p.tap('#duoWechsel');await p.tap('[data-game=sprung]')}
-  else await p.getByText('Gemeinsam wechseln',{exact:true}).tap();
-  await p.waitForFunction(()=>KoopRaum.spiel==='sprung');
-  const senden=async t=>{await p.tap('#duoText');await p.fill('#duoInput',t);await p.tap('#duoSenden');await p.tap('#duoZu')};
-  const lesen=async t=>{await p.tap('#duoText');await p.locator('#duoLog').getByText(t).first().waitFor({timeout:90000});await p.tap('#duoZu')};
-  schritt('App-Wechsel simulieren');
+  const beide=fn=>Promise.all([x,y].map(fn))
+  await beide(u=>u.waitForSelector('canvas[aria-label*="24 Feldern"]'))
+  schritt('4 Plätze · 24 Felder')
+  async function ziehen(u){
+    await tap(u,'Würfeln')
+    const kauf=u.locator('#aktionen button').filter({hasText:/^Kaufen/}),ende=u.getByText('Zug beenden',{exact:true})
+    await kauf.or(ende).first().waitFor()
+    if(await kauf.count())await kauf.first().tap()
+    await ende.tap()
+  }
   if(gast){
-    const tab=await ctx.newCDPSession(p);
-    await p.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});
-    await ctx.setOffline(true);
-    await tab.send('Page.setWebLifecycleState',{state:'frozen'});
-    await p.waitForTimeout(35000);
-    await tab.send('Page.setWebLifecycleState',{state:'active'});
-    await ctx.setOffline(false);
-    await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))});
-    await senden('Zurück');await lesen('Willkommen');
-  }else{await lesen('Zurück');await senden('Willkommen')}
-  schritt('Ton nach Rückkehr');
-  await tonprobe();
-  await senden('Fertig '+Number(gast));await lesen('Fertig '+Number(!gast));
-  await p.waitForTimeout(2000);
-  schritt('Erfolgreich');
-})().catch(e=>{console.error(phase,e.name);process.exitCode=1}).finally(()=>browser?.close());
+    await x.getByText('Würfeln',{exact:true}).waitFor()
+    schritt('App-Wechsel · 20 Sekunden')
+    const tab=await x.context().newCDPSession(x)
+    await x.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))})
+    await x.context().setOffline(true)
+    await tab.send('Page.setWebLifecycleState',{state:'frozen'})
+    await x.waitForTimeout(20000)
+    await tab.send('Page.setWebLifecycleState',{state:'active'})
+    await x.context().setOffline(false)
+    await x.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))})
+    await x.waitForTimeout(1500)
+  }
+  await ziehen(x);await ziehen(y)
+  await beide(u=>u.locator('#daten').filter({hasText:'Runde 2 / 30'}).waitFor())
+  const stand=()=>beide(u=>u.evaluate(()=>{const s=window.stand;return [s.id,s.rev,s.land,s.leute.map(p=>[p.name,p.pos,p.geld]),s.zug,s.runde]}))
+  const vorher=await stand()
+  assert.deepEqual(...vorher)
+  assert.equal(vorher[0][2].length,24)
+  assert.equal(vorher[0][3].length,4)
+  schritt('Runde 2 · Konten und Grundstücke stimmen überein')
+  await lobby('Stand '+Number(gast))
+  await warten('Stand '+Number(!gast))
+  if(!gast){
+    await x.tap('#wechsel');await tap(x,'Spiel wechseln');await tap(x,'Neon Jump starten')
+  }
+  await beide(u=>u.waitForFunction(()=>document.querySelector('.gastspiel iframe')?.contentWindow?.NeonJump?.netz?.zustand().team?.length===4))
+  schritt('Neon Jump · 4 Spieler')
+  await lobby('Jump '+Number(gast));await warten('Jump '+Number(!gast))
+  if(gast){await y.waitForTimeout(3500);await tap(y,'Zurück zur Stadt')}
+  await beide(u=>u.waitForSelector('.gastspiel',{state:'detached'}))
+  assert.deepEqual(await stand(),vorher)
+  await lobby('Zurück '+Number(gast));await warten('Zurück '+Number(!gast))
+  if(!gast)await ziehen(x)
+  else await x.getByText('Würfeln',{exact:true}).waitFor()
+  await lobby('Ende '+Number(gast));await warten('Ende '+Number(!gast))
+  schritt('Stand erhalten · weiterer Zug erfolgreich')
+})().catch(e=>{console.error(phase,e.name,e.message.split('\n')[0].replace(/tisch=.*/i,'').slice(0,90));process.exitCode=1}).finally(()=>browser?.close())
