@@ -81,9 +81,16 @@ for (const e of PLAN.vorziehen) {
   const vorher = p.media.nodes.length;
   const a = await q(SCHIEBEN, { id: e.id, moves: [m] });
   if (fehlerRaus(a.productReorderMedia?.mediaUserErrors, 'Schieben')) continue;
-  await warten(2500);
-  const neu = await lesen(e.id);
-  const schlecht = nachPruefen(neu.media.nodes, e.neuesErstes, vorher);
+  // productReorderMedia läuft als Job weiter. Mitten darin fehlt ein Bild zeitweise
+  // (GEMESSEN 1.1.2027, Lauf 53192147758: «12 vorher, 11 jetzt», eine Minute später
+  // waren es wieder 12). Darum mehrfach nachlesen, bis der Stand ruhig ist.
+  let schlecht = null;
+  for (let v = 0; v < 6; v++) {
+    await warten(3000);
+    const neu = await lesen(e.id);
+    schlecht = nachPruefen(neu.media.nodes, e.neuesErstes, vorher);
+    if (!schlecht) break;
+  }
   if (schlecht) { console.error(`   ✗ ${schlecht}`); process.exitCode = 3; continue; }
   console.log('   ✓ vorgezogen und zurückgelesen'); getan++;
 }
