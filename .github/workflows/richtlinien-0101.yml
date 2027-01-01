@@ -2,6 +2,16 @@ name: Richtlinien-Sperren lesen 01.01.2027
 
 on:
   workflow_dispatch:
+    inputs:
+      was:
+        description: 'lesen = Produktdaten, referenz = Vergleichsprodukte, pruefen/schreiben/zurueck = Kategorie richtigstellen'
+        type: choice
+        default: lesen
+        options: [lesen, referenz, pruefen, schreiben, zurueck]
+      tag:
+        description: 'Nur bei referenz: Sortier-Tag der Vergleichsprodukte'
+        type: string
+        default: sort-rucksaecke
 
 permissions:
   contents: read
@@ -25,12 +35,29 @@ jobs:
         with:
           node-version: '22'
       - name: Produktdaten der gesperrten Produkte lesen
+        if: inputs.was == 'lesen'
         env:
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
           SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
           AUS: ${{ runner.temp }}/richtlinien-daten.json
         run: node dropship/richtlinien-0101/lesen.mjs
+      - name: Kategorie richtigstellen
+        if: inputs.was != 'lesen'
+        env:
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          MODUS: ${{ inputs.was }}
+          TAG: ${{ inputs.tag }}
+        run: node dropship/richtlinien-0101/kategorie.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: richtlinien-sicherung
+          path: dropship/richtlinien-0101/sicherung-kategorie.json
+          if-no-files-found: ignore
+          overwrite: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
