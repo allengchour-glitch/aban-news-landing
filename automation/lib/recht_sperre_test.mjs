@@ -72,5 +72,41 @@ nein('Schwarze Lederstiefel mit weichem Sohlenabsatz', '24er Set Schwarze Schmet
   'Ultraschall Mückenarmband für Outdoor', 'Elektrische Mückenfalle für Innenräume', 'Magnetischer Insektenschutz für Türen', 'Köder-Set für Süss- und Salzwasser', 'Nylon-Fischköder-Tasche – 39×23×15 cm', 'Ozon-Luftreiniger für Kühlschrank', 'UV-Desinfektionsbox', 'Microneedling Derma Roller 0.25 mm', 'Microneedling Anti-Falten Serum',
   'Handgelenk-Ventilator mit Spiegel', 'Pestizid-Entferner für Obst und Gemüse', 'Drohnen-Rucksack', 'Ersatz-Propeller für Drohne', 'Hundehalsband aus Leder', 'Kabelloser Milbensauger mit UV-Licht für Matratze und Sofa', 'Detektor für versteckte Kameras & Wanzen', 'Wasserfester Abdeckstift für Tattoos und Muttermale',
   'Tätowier-Mustercreme – temporär, wasserfest', 'Zahnbürsten-Desinfektor', 'Weisse Zahnpasta mit Minze', 'Lasercut-Bausatz aus Holz', 'Brettspiele für 4 Personen', 'Regenjacke in Radarblau', 'Clip für Führerschein', 'Babyphone mit Fernzugriff und Gegensprechfunktion', 'BT56 FM Transmitter mit Bluetooth-Freisprechfunktion', 'Lehrmodell rheumatischer Handflächenläsionen', 'Laser-Zeiger für Nivelliergerät', 'Insekten-Köder zum Angeln', 'Tattoo-Farbe temporär, abwaschbar', 'UV-Ozon-Desinfektionsbox für Unterwäsche');
+// Abend 01.01.2027: Funde der Bildsuche. «Titel | Name des Lieferanten», so wie die Import-Prüfung fragt
+ja('kindersitz-quelle', 'Kindersitz-Tischchen, abnehmbar und waschbar | Child Safety Seat Car Convenient Dining Chair Removable And Washable Baby Safety Seat', 'Tragbarer Essstuhl für Babys | Portable Dining Chair Removable And Washable Baby Safety Seat', 'Sitz | Booster Seat for Kids', 'Sitz | Portable car seat for child');
+ja('ohrloch', 'Ohrlochpistole mit Markierstift', 'Ohrlochstech-Set mit Ohrsteckern', 'Set | Stainless Steel Stud Ear Piercing Gun', "Set | Get One's Ears Pierced Tool Set");
+ja('starthilfe', '12V Starthilfe Power Bank 500A', 'Auto Luftpumpe mit Notstarter 100W', 'Pumpe | New Car Air Pump With Jump-start Power Supply');
+ja('hautfleck', 'Muttermal-Entferner mit Nadeln', 'Warzenstift', 'Kosmetikstift | Electric beauty instrument pen mini spot scanning', 'Stift | Mole Removal Pen', 'Stift | Skin Tag Remover');
+n++; assert.equal(rechtSperre({ title: 'Kosmetikstift', description: '<p>Für die Muttermal-Entfernung.</p>' })[0]?.kennung, 'hautfleck');
+ja('lasergravur', 'Mini CNC Lasergravurmaschine 1000 mW', 'Maschine | 1000mW cnc laser cutter mini', 'Maschine | Laser Engraver High Speed');
+ja('haarfarbe', 'Haarfärbekamm, 400 ml', 'Haarfarbe Kastanie', 'Haartönung', 'Kamm | Household Hair Dye Comb', 'Creme | Hair Coloring Cream');
+ja('werkstattchemie', 'Rostlöser-Spray', 'Kontaktspray 100 ml', 'Spray | Rust Cleaner Spray', 'Mittel | Kitchen Degreaser');
+ja('tierchemie', 'Anti-Knabber Spray für Haustiere', 'Mittel | Changing Color Agent Used For Pets', 'Spray | Pet Dog Anti-Chewing Training Spray', 'Farbe | Dog Hair Dye');
+ja('starkmagnete', 'Magnetisches Minenfeld-Brettspiel', 'Magnetkugeln 5 mm', 'Spiel | Magnetic Battle Board Game For Kids', 'Spiel | Magnetic Effect Chess', 'Kugeln | Neocube');
+ja('wirkpflaster', 'Pflaster | Dopamine Patches', 'NAD Patch', 'Detox-Pflaster für die Füsse', 'Schlafpflaster');
+ja('augenvernebler', 'Augenpflege-Spraygerät', 'Nano-Feuchtigkeits-Sprüher für Augen', 'Gerät | Eye Sprayer Face Spray', 'Halter | Nebulizer Mask', 'Verneblermaske aus Gummi');
+ja('waffenzubehoer', '30 mm Zielklammer für optisches Visier', 'Halter | 30mm Optical Sight Mount', 'Schiene | Picatinny Rail', 'Zweibein, klappbar', 'Halter | Rifle Bipod');
+ja('flammbrenner', 'Unkrautbrenner mit 2 m Gasschlauch', 'Brenner | Weed Torch', 'Lötbrenner', 'Propane Burner');
+ja('ohrloch', 'Zange | Ear Piercer', 'Piercing-Pistole'); ja('lasergravur', 'Maschine | CNC Laser DIY'); ja('werkstattchemie', 'Rostentferner 500 ml', 'Entfetter für die Küche'); ja('tierchemie', 'Bitterspray für Hunde');
+ja('starkmagnete', 'Magnetische Kugeln, 216 Stück', 'Kugeln | Magnetic Balls 5mm', 'Kugeln | Bucky Balls'); ja('waffenzubehoer', 'Zielfernrohr 4x32', 'Rotpunktvisier', 'Weaver-Schiene 20 mm'); ja('flammbrenner', 'Flammenwerfer für den Garten');
+nein('Multifunktionaler Bohrlochfinder für Holzarbeiten', 'Ohrstecker nach dem Piercing-Set | Nachsorge', 'Starthilfekabel 3 m', 'Tasche | Car Seat Organizer For Kids Car Seat', 'Spieltuch | Baby Car Seat Toy', 'Nackenkissen | Child Car Seat Pillow',
+  'Herrenuhr mit Magnetkugeln auf zwei Kreisbahnen', 'Magnetische Bausteine, 60 bis 120 Teile', 'Magnetkugeln-Armband', 'Haarkreide-Kämme in sechs Farben', 'Pinsel für Haarfarbe', 'Schale | Hair Dye Brush And Bowl', 'Barbiepuppe mit Haarfarbe', 'Rostentferner-Bürste aus Messing',
+  'Hundepullover, zweibeinig, Baumwolle', 'Aroma-Diffuser | Aroma nebulizer mask', 'Schutzbrille für Laser Cutter', 'Elektrischer Handbrenner mit Lichtbogen', 'Kostüm mit Zielfernrohr', 'Kissen fürs Auto | Household Automobile Seat Cushion For Children', 'Fleckenstift für Kleider | Stain Spot Cleaner Pen');
+
+// Zweite Runde der Bildsuche, 01.01.2027: harmloser deutscher Name, eindeutiger Name beim Lieferanten
+ja('selbstverteidigung', 'Anhänger | Self-defense Flashlight Keychain', 'Anhänger | Creative Anti-wolf Suit', 'Selbstverteidigung: Anhänger-Set');
+ja('abhoergeraet', 'Mini Sprachrekorder 8GB | Mini Hidden Voice Recorder Professional Digital', 'Kamera | Spy Camera 1080p', 'Uhr mit versteckter Kamera', 'Spionage-Brille', 'Stift | Spy Pen', 'Stick | Voice Recorder Mini Digital U Disk Audio Recorder With Mic', 'USB Audio Recorder 8GB');
+ja('babytrage', 'Babytrage ergonomisch', 'Multifunktionaler Babysitz', 'Multifunktionaler Babysitz | Front Hugging Multifunctional Baby Sitting Stool', 'Hüftsitz mit Gurt', 'Trage | Infant Carrier', 'Gurt | Hip Seat for Newborns');
+ja('schwimmhilfe', 'Schwimmgürtel für Kinder', 'Schwimmlernhilfe', 'Schwimmflügel mit Motiv', 'Gürtel | Auxiliary Teaching Tool For Children To Learn To Swim', 'Gürtel | Swimming Belt');
+ja('drohne-quelle', 'Flieger | Foldable Drone 4K', 'Helikopter | Heifeng Reconnaissance UAV Helicopter', 'Flieger | Quadcopter Fighter Jet', 'Flieger | Remote-Controlled With Obstacle Avoidance Capabilities', 'Flieger | Obstacle Avoidance Helicopter', 'Mini-Falt-Helikopter mit Kamera');
+ja('signalaufkleber', 'Antennenaufkleber für Mobiltelefone', 'Sticker | No Signal Network Booster Traffic Booster');
+ja('haushaltschemie', 'WC-Reinigungstabletten · 10 Stück', 'Waschblätter, 3 in 1', 'Bodenreiniger-Tabs fürs Putzwasser', 'Multifunktions-Schaumreiniger', 'Kristall-Lusterreiniger', 'Festes Autowachs für weissen Lack', 'Hartwachs-Versiegelung', 'Kratzer-Reparaturwachs', 'Weisses Mehrzweck-Lithiumfett', 'Notfall-Reifendichtmittel',
+  'Steinreinigungspulver', 'Mittel | Laundry Sheets', 'Mittel | Down Jacket Cleaning Agent', 'Mittel | Multi-purpose Foam Cleaner', 'Mittel | Car Wax', 'Mittel | Leather Coating', 'Mittel | Scratch Repair Wax', 'Mittel | Tire Sealant', 'Mittel | Headlamp Repair Agent', 'Mittel | White Lithium Grease', 'Mittel | Toilet Effervescent Tablets');
+ja('kinderschminke', 'Kinder Make-up Set', 'Schminkkoffer mit Zubehör für Kinder', "Set | Kids' Makeup Princess Cosmetic Handbag", "Set | Children's Cosmetics Suit");
+ja('echtfell', 'Schlüsselanhänger Hase | Rabbit Fur Bow Bunny Car Key Ring', 'Mütze aus echtem Fuchsfell', 'Kragen | Raccoon Fur Collar');
+nein('Boxsack für Selbstverteidigung und Kampfsport', 'Detektor für versteckte Kameras', 'Detektor | Anti-Spy Hidden Camera Signal Detector', 'Tragetuch für kleine Hunde | Pet Carrier Sling', 'Babytragetasche', 'Kinder-Sling-Jumper mit Elch-Motiv', 'Schwimmgürtel nach EN 13138', 'Schwimmgürtel für Hunde',
+  'Rucksack für Drohnen | Drone Bag', 'UAV LED-Warnleuchten für DJI Drohnen', 'ToolkitRC C4 UAV LiPo Balance-Ladegerät', 'RC-Helikopter mit Gyro', 'WLAN-Verstärker | Wifi Signal Booster', 'Wachserhitzer für Hartwachs mit Deckel', 'Behälter für Waschmittel', 'Gesichtsschaumreiniger', 'Waschmaschinen-Matte', 'Schminktisch aus Holz für Kinder | Wooden Kids Makeup Table',
+  'Make-up-Pinsel für Mädchen', 'Kragen aus Kunstfell | Faux Rabbit Fur Collar', 'Fusselroller | Rabbit Hair Removal Brush', 'Kissen in Fuchsfell-Optik', 'Kissen | Imitation Rabbit Fur');
+
 n++; assert.equal(new Set(REGELN.map(r => r[0])).size, REGELN.length);
 console.log(`recht_sperre: ${n} Prüfungen ok`);

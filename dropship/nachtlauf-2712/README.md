@@ -226,6 +226,16 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 
 **Für den Inhaber gemessen:** Rund 1 300 aktive Kosmetik-Verbrauchsartikel (Creme, Lippenstift, Lidschatten, Foundation), nur 72 nennen Inhaltsstoffe im Text. Das ist eine Grundsatzfrage und nicht Sache einer Sitzung.
 
+## Teil 12: 01.01.2027 ab 19:45 UTC, Bildsuche nach heikler Ware
+
+**Anlass:** Auf der Bildtafel der Make-up-Sets lag ein Stift zum Wegbrennen von Muttermalen, der «Elektrischer Kosmetikstift» hiess. Ein Wortfilter findet so etwas nie. Darum 180 englische Bildbeschreibungen («a child car seat», «a stun gun», «a mole removal pen») gegen 65 592 Titelfotos gehalten (`werkzeug/heikel/gefahrbild.py`, Fragen in `fragen.txt`) und die englischen Namen des Lieferanten abgefragt (`cjgefahr.mjs`, `gefahrtreffer.py`).
+
+**92 Artikel vorsorglich aus dem Verkauf**, jeder mit Sperr-Tag und Weiterleitung, alle zurückgelesen: Warengruppen, die eine Zulassung, eine Prüfnorm oder vollständige Angaben brauchen und bei denen der Nachweis fehlt (Kindersicherheit, Medizinprodukte, Gasgeräte, Fluggeräte, Kosmetik für Kinder, Putz- und Autochemie, Fell ohne Deklaration). Fast alle trugen einen harmlosen Namen.
+
+**Importsperre erweitert** (`automation/lib/recht_sperre.mjs`): 22 neue Gruppen, die auch den englischen Namen des Lieferanten lesen, denn die Import-Prüfung gibt «Titel | Name des Lieferanten» hinein. 493 Prüfungen, 140 eingebaute Fehler alle erkannt, am ganzen Katalog gefahren: nur die gewollten Treffer.
+
+**Für den Inhaber gemessen: Geräte mit viel Leistung.** Das Starkstrominspektorat schreibt ([ESTI, Fragen zur Marktüberwachung](https://www.esti.admin.ch/de/themen/faq/elektrische-erzeugnisse-marktueberwachung), gelesen 01.01.2027): In der Schweiz dürfen Geräte nur mit Schweizer Stecker oder, bis 2,5 Ampere (rund 575 Watt), mit flachem Eurostecker verkauft werden. Andere Stecker führen «unmittelbar» zu einem Verkaufsverbot, ausser ein fester Adapter ist montiert. Rund 135 aktive Artikel nennen mehr als 575 Watt: Föhne, Warmluftbürsten, Heizlüfter, Wasserkocher, Grills, Fritteusen. Der Lieferant bietet dafür nur «EU». Nicht geändert, das ist ein Entscheid des Inhabers.
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -299,3 +309,6 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 61. **«EU» beim Lieferanten kann ein loser Zwischenstecker sein.** Zeigt das Foto einen Adapter neben dem Gerät, hat das Gerät keinen passenden Stecker.
 62. **Das Gewicht verrät, was im Paket liegt.** «Malen nach Zahlen, mit Rahmen» wog 230 Gramm, die gerahmte Fassung 830. Geliefert wird also die gerollte Leinwand.
 63. **Fotos von Ausführungen können um eins verschoben sein.** Bei der Kühlmatte zeigte «Dinosaurier» Astronauten und «Abenteuer im All» ein graues Tuch. Solche Muster weglassen, statt zu raten.
+64. **Ein Foto lügt seltener als ein übersetzter Name.** Ein Kindersitz hiess «Tischchen». Heikle Warengruppen am Bild suchen, nicht nur am Wort.
+65. **Jede Sperre braucht den Namen des Lieferanten.** Deutsch steht da, was die Übersetzung verstanden hat; Englisch steht da, was es ist.
+66. **Eine Gegenprobe zählt nur, wenn der Ausgang grün war.** Meine erste meldete «alles erkannt», weil der Test schon vorher rot war.

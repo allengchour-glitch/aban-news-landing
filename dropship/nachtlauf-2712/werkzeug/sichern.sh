@@ -137,3 +137,10 @@ cp ar_ledger.txt $Z/listen/auswahl-ledger-0101.txt
 for f in bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl varmedia-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 # k15*.jsonl, rest_fakt.jsonl, lf.jsonl (Lieferantendaten), eusku2_*.json, eusku3_*.json (Kosten), aw4_dr.json, aw5_dr.json nicht
+# 01.01.2027 abends: Bildsuche nach heikler Ware, Namen des Lieferanten, Importsperre mit 22 neuen Gruppen
+mkdir -p $Z/werkzeug/heikel; for f in cjgefahr.mjs gefahrtreffer.py sperrprobe.mjs; do [ -f $f ] && cp $f $Z/werkzeug/heikel/; done
+cp $S/bildmodell/skripte/gefahrbild.py $S/mutsperr.py $Z/werkzeug/heikel/ 2>/dev/null; cat $S/bildmodell/fr[1-8].txt > $Z/werkzeug/heikel/fragen.txt
+cp ar_t6.py $Z/werkzeug/auswahl/
+for f in ar8_q.json ar8_opt.json re_kurz.json rf_kurz.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# aw6_dr.json, aw7_dr.json, aw8_dr.json, gefahr*.json, en8*.jsonl, ge*.jsonl, pelz.jsonl, schm*.jsonl, nerz.jsonl, sku_index.json, watt*.json nicht: Artikel ohne Nachweis, Lieferantendaten
