@@ -1,6 +1,6 @@
-import {servergast,serverkarte,serverliste} from './serverstadt.js?v=c99a4f696657'
+import {servergast,serverkarte,serverliste} from './serverstadt.js?v=10c9952ddf1a'
 import {freunde} from '../v18/duo.js?v=17e7248ec6e3'
-import {kompass} from './kompass.js?v=cbe321c46209'
+import {kompass} from './kompass.js?v=643117dac758'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
 import {gast,id,tab,liste,entfernen,anmelden,wieder,abmelden,sichern,rueckmeldung} from '../v1/welten.js'
@@ -98,7 +98,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=d38d57139b06',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=5f7b42b35c1c',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -226,10 +226,10 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   knopf.hidden=false
   l.querySelector('h2').textContent='Spielstart unterbrochen'
   text.textContent=msg||'Prüfe deine Verbindung und starte die Welt erneut.'
-  l.querySelector('.spur').hidden=true
+  l.querySelector('.spur').hidden=true;l.classList.add('lbFehler')
   if(!l.isConnected){
    const p=document.querySelector('#splash p')
-   if(p){p.parentNode.hidden=false;p.parentNode.append(knopf);p.textContent=text.textContent}
+   if(p){const bild=$('splash');bild.hidden=false;bild.append(knopf);p.textContent=text.textContent}
   }
  }
  if(modus&&modus!=='nacht')document.documentElement.setAttribute('data-'+modus,'')
@@ -258,7 +258,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
    clearTimeout(hilfe);knopf.hidden=true
    if(!aktiv)hilfe=setTimeout(()=>{knopf.hidden=false},12000)
   },
-  haupt,alt,filme:()=>import('../v21/filme.js?v=1daecb1b3777'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=ec5145ee7558':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=486a9eb41617'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=0d3a7e4712d4':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
@@ -276,7 +276,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
    const s=document.createElement('style')
    s.textContent=stil
    document.head.appendChild(s)
-   $('startstil').remove()
+   $('startstil').remove();$('lbStil').remove()
    document.body.innerHTML=inhalt
    document.querySelector('#splash p').textContent='Der Spielstand wird vorbereitet …'
    document.querySelector('#splash').append(knopf)
@@ -284,7 +284,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=d38d57139b06',import.meta.url)
+ script.src=new URL('./welt.js?v=5f7b42b35c1c',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }

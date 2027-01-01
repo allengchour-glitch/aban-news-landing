@@ -3,7 +3,7 @@ import {Spiel,hash,gueltig,lesen,oeffne,limit} from './server.mjs'
 import {Runde} from './raum.mjs'
 
 const erlaubte=['https://abannews.com','https://www.abannews.com']
-const antwort=(status,msg,origin='')=>Response.json({ok:status===200,msg},{status,headers:{
+const antwort=(status,msg,origin='',version)=>Response.json({ok:status===200,msg,version},{status,headers:{
  'Cache-Control':'no-store','Access-Control-Allow-Origin':origin,'Vary':'Origin',
  'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET, POST, OPTIONS'
 }})
@@ -16,7 +16,7 @@ export default {
   if(app)url.pathname=url.pathname.slice(7)
   const pfad=url.pathname
   const o=req.headers.get('origin')
-  if(pfad==='/status'&&req.method==='GET')return antwort(200,'Menschheit 1',erlaubte.includes(o)?o:'')
+  if(pfad==='/status'&&req.method==='GET')return antwort(200,'Menschheit 1',erlaubte.includes(o)?o:'','bb072b5c85dc')
   if(!erlaubte.includes(o))return antwort(403,'Herkunft')
   if(req.method==='OPTIONS')return antwort(200,'',o)
   const stadt=pfad.match(/^\/empire\/([a-f0-9]{32})(\/neu)?$/)
