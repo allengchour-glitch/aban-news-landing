@@ -75,3 +75,16 @@ dialog::backdrop{background:#0412209e}
  #start .menue{padding-bottom:16px}
  #neu,#freunde{font-size:14px;min-height:44px}
 }
+.skyline{height:82px;background:radial-gradient(circle at 77% 38%,#fff7cf 0 10px,transparent 11px),linear-gradient(#153863,#cd7784 64%,#ffbd79);display:flex;align-items:end;justify-content:center;gap:3px;border-radius:10px;overflow:hidden}
+.skyline span{width:9%;border-top:4px solid var(--firma);background:repeating-linear-gradient(90deg,#193356 0 4px,transparent 4px 7px),repeating-linear-gradient(#193356 0 5px,#ffdb89 5px 8px)}
+#pult.auktion{border-color:#ffc061;background:linear-gradient(125deg,#482842,#17283e)}
+#pult.wurf #aktionen .gold{min-height:51px;font-size:19px;letter-spacing:.015em}
+#pult.wurf #aktionen .gold::before{content:'⚄';font-size:26px;margin-right:9px}
+#pult h2{font-size:clamp(18px,5.2vw,22px)}
+#kamera button{border:1px solid #a8f3e461;box-shadow:0 2px 7px #04162755}
+@media(prefers-reduced-motion:no-preference){
+ #pult.auktion #info{animation:gebot .34s ease-out}
+ #aktionen .gold{animation:angebot .21s ease-out}
+ @keyframes angebot{from{transform:translateY(4px);opacity:.7}}
+ @keyframes gebot{from{color:#ffe3a2;transform:translateX(6px)}}
+}
