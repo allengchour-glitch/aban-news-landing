@@ -88,3 +88,15 @@ dialog::backdrop{background:#0412209e}
  @keyframes angebot{from{transform:translateY(4px);opacity:.7}}
  @keyframes gebot{from{color:#ffe3a2;transform:translateX(6px)}}
 }
+
+/* Hafenpanorama */
+.siegel{display:block;width:min(55vw,248px);margin:0 auto 5px;color:var(--gelb)}
+.ort strong{color:#fff3d3;background:linear-gradient(90deg,transparent,#091a30ee 19% 81%,transparent);padding:7px 2px}
+.menue button:not(.gold){box-shadow:inset 0 1px #fff2,inset 0 -3px #04152955}
+@media(orientation:portrait){
+ #start{background:linear-gradient(#061427ef,#32243c9c 24%,transparent 43%,transparent 58%,#051426 90%)}
+ body:has(#arcadeChat.spielchat) header{padding-right:49px}
+ #arcadeChat.spielchat{top:var(--oben)}
+ #marke{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
+@media(max-height:695px),(orientation:landscape){.siegel{display:none}}

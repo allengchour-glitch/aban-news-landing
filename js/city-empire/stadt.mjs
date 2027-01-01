@@ -272,6 +272,42 @@ export function stadt(node,waehle){
    B('#ff803c',x+.258*d,.412,z,.112,.059,.067)
   }
  }
+ // Gezackte Silhouette mit unregelmäßiger Schneegrenze, ohne zusätzliche Texturen.
+ let panorama
+ const felsmaterial=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
+ function gebirge(){
+  const punkte=[],toene=[]
+  function dreieck(a,b,c,ton){
+   punkte.push(...a,...b,...c)
+   const f=new T.Color(ton).multiplyScalar(.82+los()*.24)
+   for(let j=0;j<3;j++)toene.push(f.r,f.g,f.b)
+  }
+  for(let i=0;i<21;i++){
+   const x=i%11*3.28-16.4+los(),fern=i<11
+   const z=fern?-17.8:-13.8-los(),h=(fern?2.7:1.35)+los()*(welt===4?4.3:3.55)
+   const spitze=[x+los()*1.5-.75,h,z-.28]
+   const rand=[],hang=[],schnee=[]
+   for(let j=0;j<11;j++){
+    const a=tau*j/11,r=2.03+los()*1.12
+    const fuss=[x+Math.sin(a)*r,-.75,z+Math.cos(a)*r*.73]
+    const stufe=t=>fuss.map((v,k)=>v+(spitze[k]-v)*t)
+    rand.push(fuss);hang.push(stufe(.21+los()*.23));schnee.push(stufe(.56+los()*.29))
+   }
+   const wald=welt===5?'#206451':fern?'#4a7180':'#244959'
+   const stein=welt===5?'#53925c':fern?'#8299ad':'#476b85'
+   for(let j=0;j<11;j++){
+    const k=(j+1)%11
+    dreieck(rand[j],rand[k],hang[j],wald);dreieck(hang[j],rand[k],hang[k],wald)
+    dreieck(hang[j],hang[k],schnee[k],stein);dreieck(hang[j],schnee[k],schnee[j],stein)
+    dreieck(schnee[j],schnee[k],spitze,welt===5?'#93bf67':j%3?'#ffe9d0':'#cce2fa')
+   }
+  }
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(punkte,3))
+  geo.setAttribute('color',new T.Float32BufferAttribute(toene,3))
+  geo.computeVertexNormals()
+  panorama=new T.Mesh(geo,felsmaterial);sc.add(panorama)
+ }
  function szene(){
   weg(insel);weg(zentrum);welt=s.welt;seed=welt+876
   const [wasser,land,rot]=klima[welt]
@@ -280,13 +316,24 @@ export function stadt(node,waehle){
   R('#172d49',0,-.38,0,8.62,.63,8.62);R(sand,0,-.056,0,8.57,.09,8.57)
   R(land,0,0,0,8.43,.09,8.43);R('#546477',0,.055,0,5.8,.045,5.8)
   R(land,0,.068,0,4.95,.04,4.95)
+  // Helle Messingkante und vertiefte Felder.
+  R('#f8c474',0,-.19,0,8.64,.067,8.64,0,true)
+  R('#162e42',0,-.41,0,8.65,.292,8.65)
   for(let i=0;i<84;i++){
    const [x,z]=P(i*18/84,5.36);B('#fff4ce',x,.09,z,.23,.018,.04,A(i*18/84))
   }
   for(let i=0;i<18;i++){
    const a=A(i),[x,z]=P(i,7)
-   B(stahl,x,.087,z,2.18,.14,2.13,a)
-   B(frei(i)?['#b2d4aa','#91c1a4','#99c7b9'][Math.floor(i/3)%3]:rot,x,.165,z,2.08,.06,2.04,a)
+   B('#153043',x,.087,z,2.18,.14,2.13,a)
+   B('#ffdda1',x,.139,z,2.132,.061,2.096,a)
+   B(frei(i)?['#83b893','#79ac89','#83b2b3'][Math.floor(i/3)%3]:rot,x,.165,z,2.08,.06,2.04,a)
+   if(frei(i)){
+    // Wege und vier eingelassene Ecksteine auf unbebauten Grundstücken.
+    B('#e3d3ad',x,.198,z,.22,.006,1.99,a)
+    B('#e3d3ad',x,.198,z,2.03,.006,.22,a)
+    B('#f6e7bb',x,.203,z,.49,.008,.49,a+Math.PI/4)
+    B('#608d79',x,.209,z,.325,.008,.325,a+Math.PI/4)
+   }
    // Kaimauer, Poller und Überwege an den vier Sonderfeldern.
    const [kaiX,kaiZ]=P(i,8.46)
    B('#a97857',kaiX,.062,kaiZ,2.92,.11,.19,a)
@@ -457,15 +504,21 @@ export function stadt(node,waehle){
    }
    R(gold,0,3.44,-1,.4,.65,.4,0,true);teil(dach,stahl,0,3.97,-1,.76,.5,.76)
   }else haus(0,-1,1.18,welt===1?5.63:4.45,'#77d4ef',0,true)
-  for(let i=0;i<17;i++){
-   const x=i*1.87-15,z=-12-los()*4,h=.84+los()*3.95
-   if([0,4,5].includes(welt)){
-    teil(dach,['#295977','#407389','#38757e'][i%3],x,h/2-.6,z,2.62,h,2.5,i*.79)
-    if(welt!==5)teil(dach,'#e1f8ff',x,h*.83-.59,z,1.03,.36*h,.96,i*.79)
-   }else{
-    B('#315367',x,-.36,z,2.32,.89,2.64)
-    B('#83a593',x,.09,z,2.32,.06,2.64)
-    haus(x,z,1.28,h,'#536787',0)
+  if(panorama){sc.remove(panorama);panorama.geometry.dispose();panorama=null}
+  if([0,4,5].includes(welt))gebirge()
+  else{
+   // Durchgehende Uferpromenade statt frei stehender Sockel im Wasser.
+   B('#375066',0,-.38,-14.8,37,.9,7.2)
+   B('#59748b',0,.082,-14.8,37,.045,7.18)
+   B(sand,0,.12,-11.22,37,.077,.085)
+   for(let i=0;i<24;i++){
+    const x=i*1.5-17.25,z=-12.8-los()*1.5,h=.82+los()*4.45
+    haus(x,z,1.08+los()*.29,h,i%3?'#677591':rot,0,i%7===3)
+    if(i%2)gruen(x,-11.65,.75+los()*.26)
+    else{
+     B(stahl,x,.49,-11.49,.057,.76,.057)
+     O(gold,x,.9,-11.49,.132,.141,.132,0,true)
+    }
    }
   }
   insel=fertig();insel.add(grund);beleuchten(insel);beleuchten(zentrum);sc.add(insel)
@@ -477,6 +530,8 @@ export function stadt(node,waehle){
    const [x,z]=P(q.i,7),f=farben[q.id],a=A(q.i)
    const akzent=[f,'#fff4d8','#cc713e','#189f9e','#b5a0ff'][s.leute[q.id]?.firma?.farbe]||f
    B(f,x,.217,z,2.09,.08,2.06,a,true)
+   B('#284355',x,.239,z,1.94,.039,1.94,a)
+   B('#e2c897',x,.248,z,1.85,.024,1.85,a)
    const [mx,mz]=P(q.i-.32,7.48)
    B(stahl,mx,.75,mz,.039,1,.039)
    B(f,mx+.2*Math.cos(a),1.13,mz-.2*Math.sin(a),.42,.24,.046,a,true)
@@ -620,7 +675,7 @@ export function stadt(node,waehle){
  const ecken=new T.BufferAttribute(new Float32Array(18*12),3)
  const uv=[],index=[],kante=new T.Vector3(),blick=new T.Quaternion()
  for(let i=0;i<18;i++){
-  const [x,z]=P(i,7.79),u=i%6,v=Math.floor(i/6),n=i*4
+  const [x,z]=P(i,7.92),u=i%6,v=Math.floor(i/6),n=i*4
   labels.push({x,z,u,v})
   for(let k=0;k<4;k++)uv.push((u+k%2)/6,1-(v+Math.floor(k/2))/3)
   index.push(n,n+2,n+1,n+1,n+2,n+3)
@@ -659,9 +714,16 @@ export function stadt(node,waehle){
  const verkehr=fertig();sc.add(verkehr)
  for(let j=0;j<6;j++){
   R(stahl,0,.12,0,.4,.16,.4);R(farben[j],0,.29,0,.35,.24,.35)
+  R(gold,0,.212,0,.401,.045,.401)
+  R('#fff5cf',0,.405,0,.331,.042,.331)
   O(farben[j],0,.69,0,.36,.51,.35);O(sand,0,1.09,0,.32,.33,.32)
   R(farben[j],0,1.33,.04,.38,.13,.4);B(stahl,0,1.07,.28,.36,.12,.09)
   for(const d of [-1,1])O('#fff9cb',d*.088,1.09,.338,.032,.043,.03,0,true)
+  for(const d of [-1,1]){
+   O('#ff876a',d*.18,1.001,.248,.047,.029,.04)
+   O(gold,d*.304,1.081,0,.065,.09,.073)
+   B('#fff0d0',d*.078,.86,.224,.103,.07,.058,d*.27)
+  }
   B('#77452e',0,.973,.295,.091,.026,.034)
   B(stahl,0,.56,0,.53,.09,.54)
   B(gold,0,.56,.28,.11,.09,.026)
@@ -782,6 +844,9 @@ export function stadt(node,waehle){
  kranz.rotation.x=-Math.PI/2
  sc.add(kranz)
  const vorlauf=new T.Vector3()
+ // Bernsteinfarbener Positionszeiger, fest mit der Figur verbunden.
+ const pfeil=new T.Mesh(new T.OctahedronGeometry(.145),new T.MeshBasicMaterial({color:0xffdc68}))
+ sc.add(pfeil)
  function folgen(){
   halt=false;rueckkehr=0
   ziel=naechsterWinkel(-A(s.leute[s.zug].pos))
@@ -830,8 +895,15 @@ export function stadt(node,waehle){
    m.logo=logo
    m.besitzer=q.id
    const g=kachel.getContext('2d')
-   g.clearRect(0,0,112,72);g.fillStyle=q.id<0?'#10223deb':farben[q.id];g.beginPath();g.roundRect(3,4,106,64,22);g.fill()
-   g.fillStyle=q.id<0?sand:stahl;g.font=logo?'bold 37px sans-serif':'bold 44px sans-serif';g.textAlign='center';g.fillText(icons[i]||logo+String(i).padStart(2,'0'),56,logo?49:53)
+   g.clearRect(0,0,112,72)
+   const grund=g.createLinearGradient(0,0,0,72)
+   grund.addColorStop(0,'#27445c');grund.addColorStop(1,'#071329')
+   g.beginPath();g.roundRect(4,6,104,60,19)
+   g.fillStyle=grund;g.fill();g.lineWidth=4
+   g.strokeStyle=q.id<0?'#dfba7f':farben[q.id];g.stroke()
+   g.fillStyle=q.id<0?'#fff3cf':farben[q.id]
+   g.font=logo?'900 39px sans-serif':'900 46px sans-serif';g.textAlign='center'
+   g.fillText(icons[i]||logo+String(i).padStart(2,'0'),56,logo?49:53,94)
    const ctx=atlas.getContext('2d')
    ctx.clearRect(m.u*112,m.v*72,112,72)
    ctx.drawImage(kachel,m.u*112,m.v*72);tafel.needsUpdate=true
@@ -892,7 +964,7 @@ export function stadt(node,waehle){
   const grad=nah?1-weich((t-effekt.t-1690)/720):0
   if(!finger)fokus+=(grad-fokus)*(1-Math.exp(-Math.min(dt,60)*.005))
   if(fokus<.001||start||spar)fokus=0
-  const k=breite/hoch,h=start?Math.max(5,6.6/k):Math.max(8.34,9.12/k)/(zoom+1.08*fokus)
+  const k=breite/hoch,h=start?Math.max(5.5,7.8/k):Math.max(8.34,9.12/k)/(zoom+1.08*fokus)
   cam.left=-h*k;cam.right=h*k;cam.top=h;cam.bottom=-h;cam.updateProjectionMatrix()
   const a=start?.59:höhe-.14*fokus
   cam.position.set(-32*Math.sin(winkel)*Math.cos(a),32*Math.sin(a),32*Math.cos(winkel)*Math.cos(a))
@@ -912,7 +984,7 @@ export function stadt(node,waehle){
   fluss.value=spar?0:zeit
   strahl.value.copy(sonne).lerp(mond,abend)
   richtung.value.set(Math.sin(winkel),-Math.cos(winkel))
-  himmel.intensity=.67-.26*abend;licht.intensity=.69-.32*abend
+  himmel.intensity=.61-.21*abend;licht.intensity=.76-.35*abend
   licht.color.copy(sonne).lerp(daemmerung,Math.min(1,abend*2)).lerp(mond,Math.max(0,abend*2-1))
   fenster.emissiveIntensity=.14+.58*abend
   lampen.visible=abend>.14;lampen.material.opacity=abend
@@ -928,7 +1000,7 @@ export function stadt(node,waehle){
    dice.position.y=v<.7?1.65*4*(v/.7)*(1-v/.7):.28*4*((v-.7)/.3)*(1-(v-.7)/.3)
    dice.scale.setScalar((.55+.45*weich(u/.1))*(1-weich((u-.63)/.14)))
   }
-  kranz.visible=false
+  pfeil.visible=kranz.visible=false
   // In der orthografischen Ansicht bleibt die Projektion beim Verschieben
   // entlang der Blickachse gleich. So verdecken hohe Häuser die Figur nicht.
   vorlauf.set(0,0,6).applyQuaternion(cam.quaternion)
@@ -947,6 +1019,9 @@ export function stadt(node,waehle){
    f.position.set(x,.25+hub*.66+(j===s.zug&&!spar?.075+.065*Math.sin(zeit*4):0),z)
    if(j===s.zug){
     f.position.add(vorlauf)
+    pfeil.visible=true;pfeil.position.copy(f.position)
+    pfeil.position.y+=2.56+(spar?0:.077*Math.sin(zeit*3.7))
+    pfeil.scale.set(1.14,1.51,1.14);pfeil.rotation.y=spar?0:zeit*2.4
     kranz.visible=true;kranz.position.set(x,.32,z).add(vorlauf)
     kranz.scale.setScalar(spar?1:1+.06*Math.sin(zeit*4))
    }
