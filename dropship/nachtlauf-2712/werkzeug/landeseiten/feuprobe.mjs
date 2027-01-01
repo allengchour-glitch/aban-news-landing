@@ -1,0 +1,2 @@
+import {rechtSperre} from '/tmp/claude-0/s/427061884732/scratchpad/wtsg/automation/lib/recht_sperre.mjs';import fs from 'fs';let n=0;
+for(const l of fs.readFileSync('frisch6.jsonl','utf8').split('\n')){if(!l)continue;const j=JSON.parse(l);if(!j.title)continue;n++;const r=rechtSperre({title:j.title}).filter(x=>x.kennung===process.argv[2]);if(r.length)console.log(j.handle,'|',j.title)}console.log(n)

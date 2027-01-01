@@ -1,0 +1,61 @@
+import json
+E={}
+for l in open('frisch5.jsonl',encoding='utf8'):
+    j=json.loads(l)
+    if 'title' in j: E[j['handle']]=j
+S=lambda *t:['sort-'+x for x in t]
+N=S('kunstnaegel');NW=S('nagelschmuck-strass','nagelsticker-folien','nagelsticker-nail-art','nagelpflege-werkzeuge','manikuere-sets','nagellack-gel-lack','make-up','teint-make-up','puder-fixierspray')
+P={}
+def z(su,plus=(),minus=()):
+    H=[h for h in E if h.endswith(su)]
+    if len(H)!=1: print('nicht eindeutig',su,H);return
+    h=H[0];t=E[h]['tags'];p=[x for x in plus if x not in t];m=[x for x in minus if x in t]
+    if p or m: P[h]={'h':h,'plus':p,'minus':m,'t':E[h]['title'],'kat':(E[h].get('category') or {}).get('fullName')}
+for s in ('stellensky-effect-puder-619600','ten-glitzersteinen-10-stuck-977728','ker-astronaut-fur-die-hande-163456','nagelaufkleber-durchsichtig-390848','lstickers-mit-schmetterling-608200','manikure-set-schwarz-weiss-604500','hter-nude-cat-eye-nagellack-608800','-mandelform-mit-nagelkleber-626100','sparentes-gradient-nagelset-274945','nagelsticker-schwanensee-101184','nagellack-fur-herbst-winter-600100','agelsticker-navy-blue-short-310912','cat-eye-blumen-nagelglitzer-615200'): z(s,N,NW)
+T=S('trinkflaschen-thermosflaschen')
+for s in ('arer-tritan-strohhalmbecher-614900','trinkbecher-mit-strohhalm-603300','glasbecher-mit-teeinfuser-622200','edelstahl-trinkbecher-618300','entilator-und-spruhfunktion-617300'): z(s,T)
+z('katzen-tasse-612900',T,S('tassen-kaffeebecher'))
+z('s-gummiseil-fur-wassersport-626900',S('schwimmen-tauchen-wassersport'),S('werkzeug-beschlaege'))
+z('usb-ladefan-mit-befeuchtung-072128',S('ventilatoren'));z('kuhler-luftbefeuchter-602900',S('ventilatoren'))
+z('sandwichpfanne-fur-gasherde-889408',S('pfannen-woks'));z('apanische-tempura-fritteuse-032704',S('kochgeschirr','pfannen-woks'),S('fritteusen-kochfelder-oefen','haushaltsgeraete','kuechengeraete','kuechengeraete-weitere'))
+for s in ('telmeer-tischuhr-mit-pendel-780416','-farbwechsel-und-weissrausc-604600','liertem-sonnenaufgang-und-n-a55b66'): z(s,S('wecker-radiowecker'))
+L=S('bluetooth-lautsprecher-boxen','lautsprecher','kopfhoerer-audio')
+z('woofer-mit-touch-lichtlampe-824896',L,S('lampen'));z('t-bluetooth-und-farbwechsel-0b4bab',L,S('nachtlichter'));z('etooth-modell-mit-led-licht-622400',L)
+W=S('wandleuchten')
+z('ht-led-plexiglas-druckknopf-edbd08',W);z('wandleselampe-5730-led-432ef6',W,S('buero','schreibtischlampen'));z('ndleuchte-aus-zinklegierung-747e0c',S('wandleuchten','garten-aussenleuchten'),S('deko-objekte-accessoires'))
+z('arschneider-mit-keramikklin-701504',S());z('cheren-fur-haustiere-und-me-155584',S('haarschneider-trimmer'))
+for s in ('enreiniger-mit-saugfunktion-130d78','porenreiniger-120ml-361856','dbarer-vakuum-pore-reiniger-86c636'): z(s,S('porenreiniger-mitesser'),S('gesundheit-alltagshilfen'))
+for s in ('tor-ambiente-stimmungslicht-628800','ektor-aurora-stimmungslicht-612400'): z(s,S('beamer-heimprojektoren'),S('nachtlichter'))
+z('hisky-displaytisch-aus-holz-629800',S('regale-wandregale'));z('mwollkordel-deko-wandbehang-dd53f8',S('regale-wandregale'),S('wandteppiche-wandbehaenge'))
+z('bares-abtropfsieb-fur-kuche-373952',S('schneidebretter-bretter'));z('n-schneidebrett-fur-camping-624400',S('schneidebretter-bretter','schneidebretter-edelstahl-titan'))
+z('therapie-ollampe-ohne-feuer-75bcbd',S('aroma-diffuser-duftlampen'),S('lampen'));z('or-fur-den-schreibtisch-034944',S('luftbefeuchter-raumbefeuchter','luftbefeuchter-mini-usb'))
+z('ni-shaker-fur-frische-safte-ceeadb',S('kuechengeraete'));z('che-fruchtsaft-tasse-400-ml-16cbb4',S('kuechengeraete'),S('tassen-kaffeebecher'))
+z('gamepad-mit-lichtschwert-fu-643600',S('gamepads-controller'));z('abelloses-bluetooth-gamepad-236608',S('gamepads-controller'))
+z('s-holz-antik-flanell-blumen-f58702',S('schmuckaufbewahrung'),S('blumen-schmetterlingsschmuck','schmuck','vintage-retro-schmuck'));z('r-ballerina-schwan-aus-holz-634000',S('schmuckaufbewahrung'))
+z('winterkissen-622400',S('sofaueberzuege'),S('kissen'));z('multi-funktion-stifthalter-243328',S('makeuptools'));z('nganhaltendes-nagellack-set-609000',S('nagelfraeser-polierer'),S('make-up','nagellack-gel-lack'))
+z('ine-fur-nass-und-trockenbod-b6c899',S('staubsauger-saugroboter'));z('kuss-malerei-227e61',S('malen-nach-zahlen-sets'));z('wandverkleidung-aus-stoff-780160',S('wandteppiche-wandbehaenge'),S('bilderrahmen-wandtattoos-tapeten'))
+z('tallregalkorb-fur-die-kuche-617600',S('kuechenorganizer'),S('koerbe'));z('hen-organizer-aus-edelstahl-606100',S('lunchboxen-bento'));z('n-lippen-und-augenbrauen-pu-612300',S('make-up'))
+z('box-fur-kuche-und-bad-27-cm-29b1f6',S('kuechenorganizer'),S('vorratsdosen'));z('uchenmorser-aus-siliziumkar-616500',S('messerschaerfer'),S('siebe-muehlen-messhilfen'));z('r-mit-mikrofon-uhf-mikrofon-efb617',S('mikrofone'),S('kopfhoerer-ohrhoerer'))
+z('magnetischer-wimpernformer-627100',S('kuenstliche-wimpern','magnetische-wimpern'),S('makeuptools'));z('-in-1-glatt-und-stylingkamm-626800',S('glaetteisen-locken-foehn','glaetteisen-glaettkaemme'))
+z('zug-2er-set-sanft-zu-haut-haar',S('kissenbezuege'));z('ermorgen-teppichuberzug-607700',S('sofaueberzuege'),S('teppiche-fussmatten'))
+for s in ('ezug-mit-geometermuster-bebd02','skissenbezug-48-x-74-cm-622100','boho-kissenbezug-613800','mid-century-kissenbezug-608400','urs-kissenbezug-45x45-c-610300','ssenbezug-aus-kunstfell-637500','ug-aus-reiner-baumwolle-612100','ischen-stil-mit-ruschen-637600','enbezug-eiskuhlend-paar-613200'): z(s,S('kissenbezuege'),S('bettwaesche-bettbezuege','bettwaesche-satin-baumwolle'))
+z('sitzbezug-fur-haustiere-633400',S('tier-auto','autositzbezuege-auflagen'));z('z-polsterbezug-fur-sofa-605100',S('sofaueberzuege'));z('zelplatz-sitzkissen-dec-620600',S('sofaueberzuege'),S('sitzkissen'));z('hter-outdoor-sofa-bezug-613400',S('sofaueberzuege'))
+z('-smarter-richtungsanzei-585729');z('nnest-mit-engelsflugeln-350912',S('haustier','katzen','tier-betten-koerbe'),S('deko-objekte-accessoires'))
+z('ma-ball-mit-farbwechsel-600100');z('itan-mit-schale-und-tab-638300',S('geschirr','teller-schalen-geschirrsets'),S('deko-objekte-accessoires'))
+z('t-duft-und-feuchtigkeit-e87720',S('luftbefeuchter-raumbefeuchter'));z('feuchter-mit-nachtlicht-391296',S('luftbefeuchter-raumbefeuchter'));z('feuchter-mit-nachtlicht-636900',S('luftbefeuchter-raumbefeuchter'))
+z('keramik-essenstisch-501120',S('geschirr','teller-schalen-geschirrsets'));z('chtes-tablett-aus-stroh-613600')
+z('etrisches-sofa-deckchen-588608',S('decken-plaids'));z('lyester-mit-kissenbezug-628800',S('decken-plaids'));z('ett-mit-modernem-muster-617500',S('decken-plaids'),S('teppiche-fussmatten'));z('adecke-mit-blumenmuster-639800',S('decken-plaids','sofaueberzuege'),S('deko-objekte-accessoires'))
+z('cksitz-wasserdicht-600d-604200',S('haustier','hunde','tier-auto'));z('chen-grunes-blattmuster-605500',S('tischdecken-schuerzen'),S('deko-objekte-accessoires'));z('christbaumteppich-78-cm-258880',S('saison-weihnachtsdeko','saison-christbaumschmuck'),S('teppiche-fussmatten'))
+z('d-kissenhulle-im-landha-700160',S('tischdecken-schuerzen'));z('picnic-decke-3435e6',S('decken-plaids'))
+z('ppich-mit-spiegel-35-cm-b6c6f4',S('wanddeko'));z('spiegel-mit-touchscreen-858816',S('makeuptools'),S('schmuck'));z('webte-holzperlen-tapete-881152')
+z('kspiegel-fur-sportwagen-242048',S('motorrad-zubehoer-teile'),S('auto-karosserie-wetterschutz'));z('l-backform-mit-antihaft-e90860',S('waffeleisen-sandwichmaker-toaster'))
+z('are-kleiderleine-420-cm-5ef39e',S('waesche-buegeln-fusselentferner'),S('werkzeug-beschlaege'))
+z('-schluesselanhanger-614200',S('schmuck'),S('schluessel-taschenanhaenger'));z('intage-look-2226-mm-ea7ffa',S('uhrenarmbaender'))
+for s in ('-bluetooth-sportuhr-662784','herzfrequenzmessung-997056','nd-mit-herzfrequenz-609800','nduhr-mit-bluetooth-318912','isplay-herzfrequenz-415872','er-fur-sport-alltag-488af6','ay-und-temperaturme-658432'): z(s,S('fitness-tracker-smartbands'))
+z('ur-kinder-sport-bad-635700',S('kinder-sets-outfits'));z('ll-mit-blumenmuster-661440',S('kinder-baby-sets'),S('kinder-oberteile-kleider-hosen'));z('r-jogging-strampler-675800',S('kinder-baby-strampler','kinder-baby-strampler-bodys'),S('kinder-oberteile-kleider-hosen'))
+z('uflage-wassertasche-955840',S('rucksaecke','velo-lauf-trinkrucksaecke'));z('asche-outdoor-sport-610100',S('rucksaecke'));z('-segeltuch-in-khaki-981824',S('haustier','hunde'),S('canvas-canvas','canvas-vintage-rucksaecke'))
+z('huhe-aus-kunstleder-778304',S('herren-wanderschuhe'));z('p-schuhe-fur-herren-600800',S('herren-sneaker','herren-sneaker-high-top'));z('fur-ps5-und-zubehor-457024')
+z('dset-mit-power-bank-283456');z('mit-doppelten-haken-636000');z('fischerschirm-454465',S('regen-sonnenschirme'));z('oho-wandteppich-mit-quasten-611300')
+json.dump(list(P.values()),open('haus_tag.json','w'),ensure_ascii=False)
+print(len(P))
+for p in P.values(): print(p['t'][:50],'| +',' '.join(x[5:] for x in p['plus']),'| -',' '.join(x[5:] for x in p['minus']),'|',(p['kat'] or '-').split(' > ')[-1])

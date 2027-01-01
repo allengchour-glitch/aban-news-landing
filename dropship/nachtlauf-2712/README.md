@@ -178,6 +178,39 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 
 **Bitte nicht anfassen ohne Ja des Besitzers:** elf harmlose Artikel, die in der Drohnen-Welle mit auf Entwurf gingen (Propeller, Halter, drei Taschen). Sie tragen bewusst kein Sperr-Tag.
 
+## Teil 9: 01.01.2027 nachmittags, Artikel in die richtige Kategorie, kaputte Namen, Feuerzeuge
+
+| Was | Umfang | Stand |
+| --- | --- | --- |
+| Ratgeber | 9 berichtigt: drei Damen-Ratgeber empfahlen Herrenartikel, drei nannten Artikel, die nicht mehr im Verkauf sind, zwei alte Preise; 173 Ratgeber tragen jetzt die Liste, die der tägliche Lauf pflegt | live |
+| Artikel in die richtige Kategorie (`umzug.mjs`: rechnet die Tags mit dem heutigen Namen neu) | 956 Artikel (Blusen und Hemden aus den T-Shirts, Brusttaschen aus den Handtaschen, Press-on-Nägel, Kissenbezüge, Wecker, Lautsprecher), dazu 235 Shopify-Kategorien | live, zurückgelesen |
+| Namen wie «Wireless Simulator» oder «Mutes Bauchmuskel-Trainingsrad», die niemand versteht (`selten.py`) | 125 Artikel mit Foto und Datenblatt des Lieferanten neu benannt und beschrieben, 24 Auswahlnamen («Modell 1» → «Schwarz»), 56 Artikel umsortiert, 32 Shopify-Kategorien | live, zurückgelesen |
+| Namen mit mehreren englischen Resten («Loose Overalls», «New Crack Sneakers»), `englrest.py` | 95 Artikel, ohne die Artikel in den Paketen von ChatGPT; 20 Auswahlfelder umbenannt, 44 Artikel umsortiert, 19 Kategorien | live, zurückgelesen |
+| Doppelte Artikel mit derselben Lieferantennummer (`doppelt.py`, `doppelweg.mjs`) | 25 Paare, 16 davon mit zwei verschiedenen Preisen. Einer bleibt, der andere ist Entwurf mit Weiterleitung und Tag `dublette-original-…`. Bei zwei Kleidern mit Bewertungen blieb der bewertete, sonst der günstigere | live |
+| Fitnessarmband aus der Werbung | «Wasserdicht» aus Name und Text (kein Prüfwert), vier statt sechs Farben, auf den Fotos war Pikachu auf dem Bildschirm zu sehen: durch eine neutrale Uhranzeige ersetzt | live |
+| Rizinusöl-Ratgeber | sagt jetzt, dass es bei uns kein Öl in Flaschengrösse gibt, und verlinkt die Kategorie; deutsch und französisch | live |
+| Auswahlbilder | Grillkorb (1, 2, 3, 6 Stück zeigen jetzt die eigene Menge), Torx-Bit (zeigte den ganzen Satz statt den einzelnen Bit), Beisswurst (Foto zeigte Rot, geliefert wird Schwarz) | live |
+| Aus dem Verkauf, mit Weiterleitung | 3 Feuerzeuge mit Brennstoff (Kindersicherung nach HKV Art. 25 nicht belegt, eines in Löwenform), Garagentor-Sender auf US-Frequenz, Ohrreinigungsset, Massageball mit fremder Figur | live |
+| Importsperre | neu: Feuerzeuge mit Gas oder Benzin; 323 Prüfungen, am ganzen Katalog gefahren: nur die drei oben | im Repo |
+
+## Teil 10: 01.01.2027 abends, Namen am Foto fertig, Uhren und Grössen berichtigt
+
+| Was | Umfang | Stand |
+| --- | --- | --- |
+| Namen, die jede Ware meinen konnten («Casual Loose Fit Hemd», «Herren Freizeit Leder Schuhe») | 659 Artikel am Foto neu benannt, jeder Name im Katalog einmalig | live, zurückgelesen |
+| Texte, die dem neuen Namen widersprachen («Wollmantel» für eine Polyesterjacke, «Minirock» für einen langen Spitzenrock, «Traumfigur im Nu») | 144 neu geschrieben, Material und Grössen aus dem Datenblatt | live, zurückgelesen |
+| Kategorien nach dem Umbenennen (`umzug.mjs`, dann `st_tags.py` mit Handkorrekturen) | 347 Artikel: Loafer aus «Freizeitschuhe», Hemden aus «T-Shirts», Hoodies aus «Strickpullover» | live, zurückgelesen |
+| Auswahl mit Codes («XPKCS3», «Modell 7») | 46 Artikel, 214 Namen vom Foto der Ausführung | live |
+| Grösse im Farbfeld («Schwarz-Gr. 51» neben «38») | 36 Artikel mit 320 Ausführungen nach dem Schlüssel des Lieferanten getrennt (`schuhfix.mjs`), 5 weitere in Farbe und Grösse geteilt (`teilen2.mjs`); Liefernummern und Preise unverändert | live |
+| Uhrenfotos (8 435 Bilder von 997 Uhren) | auf sechs Uhren zeigte das Display fremde Figuren oder Firmenzeichen: durch eine neutrale Anzeige ersetzt oder gelöst | live |
+| Smartwatch-Texte | 17 neu: 12 versprachen kontaktloses Bezahlen. Eine «Smartwatch» war eine analoge Uhr und heisst jetzt so | live |
+| Telefonuhren ohne Angabe zu 4G | 9 aus dem Verkauf (in der Schweiz gibt es kein 2G und 3G mehr), dazu 56 ältere Entwürfe mit Weiterleitung versehen | live |
+| Fotos | 30 Artikel: falsches Titelbild, Fotos eines anderen Artikels, fremde Markenplakate | live |
+| Rizinusöl-Ratgeber | nannte zwei verschiedene Ölmengen, jetzt eine; deutsch und französisch | live |
+| Werkzeug der anderen Sitzung (`dropship/codex-uebernahme-0101`) | überspringt jetzt 104 Artikel, deren Name nach dem Entwurf von Hand geschrieben wurde (`seither-geaendert.json`) | im Repo |
+
+**Für die Entwürfe von ChatGPT gemessen (01.01., 16:25 UTC):** Von 4 459 Entwürfen steht bei 3 723 der vorgeschlagene Name schon im Shop. 172 sind seit dem Entwurf unverändert, 137 Artikel sind nicht im Verkauf, 307 Zeilen haben keinen Namen.
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -236,3 +269,11 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 46. **Wer eine ganze Kategorie beschreibt, liest sie zum ersten Mal richtig.** Fast jede zehnte kleine Kategorie hatte einen Artikel, der nicht verkauft werden sollte oder falsch hiess. Vor dem Schreiben `aktivliste.mjs` ansehen, nicht nur sieben Beispiele.
 47. **Rechts- und Alltagswissen altert.** «SRF nicht mehr über UKW» war bis November 2026 richtig und ist seither falsch. Solche Sätze vor dem Schreiben kurz nachschlagen.
 48. **Was klein ist, ist nicht automatisch ein Aquarium.** Becken unter 54 Litern sind in der Schweiz kein Zuhause für Fische; als Pflanzenbecken sind sie ehrlich verkauft.
+49. **Umbenennen verschiebt nichts.** Wer aus «T-Shirt» eine «Bluse» macht, muss danach `umzug.mjs` fahren: 641 Artikel standen nach früheren Namensläufen noch in der alten Kategorie.
+50. **Seltene Kopfwörter zeigen kaputte Namen.** Ein Name, dessen Hauptwort im ganzen Katalog höchstens viermal vorkommt, ist oft ein Übersetzungsunfall («Gaze Chicks», «Oktagonales Rücklicht», «Lernkit»). `selten.py` listet sie, das Foto entscheidet.
+51. **Zwei Artikel mit «Fell» oder «Haar» im Namen ehrlich lassen:** Der Nagelpinsel aus Nerzhaar ist ein Tierhaarpinsel und heisst auch so.
+52. **Steckt die Grösse im Farbfeld, war der Import schuld.** Raten hilft nicht: Der Schlüssel des Lieferanten sagt, was Farbe und was Grösse ist. «Heightfree» heisst dort MIT Erhöhung, nicht ohne.
+53. **Nach dem Namen kommt der Text, dann die Kategorie, dann das Foto.** Jeder fünfte Text redete nach dem Umbenennen noch von der alten Ware.
+54. **Fremde Figuren sitzen auf dem Display.** Eine Uhr kann im Text sauber sein und auf dem Foto eine bekannte Figur zeigen. Wer nur Titel prüft, findet das nie (`figuren.py`).
+55. **Zwei Sitzungen im selben Ratgeber ergeben zwei Wahrheiten.** Vor und nach einer Änderung den ganzen Artikel lesen, nicht nur die eigene Stelle.
+56. **Ein alter Entwurf ist kein neuer Auftrag.** Zwischen Entwurf und Übernahme kann jemand besser gearbeitet haben: zuerst mit dem Stand vergleichen, den der Entwurf gesehen hat.

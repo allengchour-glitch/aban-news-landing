@@ -66,11 +66,14 @@ const zeilen = dateien.flatMap(d => readFileSync(d, 'utf8').trim().split('\n').f
 console.log(`Eingabe ${dateien.length} Datei(en): ${zeilen.length} Zeilen${LIVE ? '' : ' (TROCKENLAUF)'}`);
 
 const sicherung = [], abgelehnt = [], fragen = [];
-let geprueft = 0, gleich = 0, geschrieben = 0, fehler = 0, uebersprungen = 0;
+let geprueft = 0, gleich = 0, geschrieben = 0, fehler = 0, uebersprungen = 0, ueberholt = 0;
+// Namen, die nach dem Entwurf von Hand am Foto geschrieben wurden: der aeltere Entwurf ueberschreibt sie nicht.
+const SEITHER = new Set(Object.keys(JSON.parse(readFileSync(new URL('./seither-geaendert.json', import.meta.url), 'utf8'))));
 
 for (const roh of zeilen.slice(0, GRENZE)) {
   const e = normalisiere(roh, seoTitel);
   if (e.ueberspringen) { uebersprungen++; continue; }
+  if (SEITHER.has(String(e.id).split('/').pop())) { ueberholt++; continue; }
   const name = e.handle || e.id;
   for (const m of e.melden || []) fragen.push(`${name}: ${Array.isArray(m) ? m.join(' — ') : m}`);
   let p;
@@ -94,7 +97,7 @@ for (const roh of zeilen.slice(0, GRENZE)) {
   geschrieben++;
 }
 
-console.log(`\nGeprüft und frei: ${geprueft} · schon im Soll: ${gleich} · geschrieben: ${geschrieben} · Fehler: ${fehler} · abgelehnt: ${abgelehnt.length} · keine Textzeile: ${uebersprungen}`);
+console.log(`\nGeprüft und frei: ${geprueft} · schon im Soll: ${gleich} · geschrieben: ${geschrieben} · Fehler: ${fehler} · abgelehnt: ${abgelehnt.length} · keine Textzeile: ${uebersprungen} · seither von Hand benannt: ${ueberholt}`);
 if (abgelehnt.length) { console.log('\nAbgelehnt:'); for (const a of abgelehnt.slice(0, 80)) console.log(`   ✗ ${a}`); }
 if (fragen.length) { console.log(`\nKlärungsfragen von Codex (${fragen.length}), erste 40 — sie ändern nichts:`); for (const f of fragen.slice(0, 40)) console.log(`   ? ${f}`); }
 if (LIVE && sicherung.length) console.log(`\nSicherung: ${SICHERUNG} (Rücknahme: ZURUECK=1 LIVE=1 SICHERUNG=${SICHERUNG})`);

@@ -1245,8 +1245,34 @@
  "roecke-fuer-maenner-guide": {
   "titel": "Röcke für Männer: Dein Guide zu Stil, Komfort und Vielfalt",
   "kategorien": [
-   "damen-roecke-midi",
-   "damen-roecke-plissee"
-  ]
+   "damen-roecke-plissee",
+   "damen-roecke-midi"
+  ],
+  "passt": "rock|jupe|röck",
+  "nicht": "kleid|mini|kurz|spitze"
+ },
+ "t-shirts-kaufen-damen-ratgeber": {
+  "titel": "T-Shirts kaufen: Ratgeber für Damen",
+  "kategorien": [
+   "damen-t-shirts"
+  ],
+  "nicht": "herren|kinder|baby",
+  "passt": "shirt"
+ },
+ "hoodies-kaufen-damen-guide": {
+  "titel": "Hoodies kaufen: Guide für Damen",
+  "kategorien": [
+   "damen-hoodies-sweatshirts"
+  ],
+  "nicht": "herren|kinder|baby",
+  "passt": "hoodie|sweatshirt|kapuzenpull"
+ },
+ "hosen-kaufen-damen-ratgeber": {
+  "titel": "Hosen kaufen: Ratgeber für Damen",
+  "kategorien": [
+   "damen-hosen"
+  ],
+  "nicht": "herren|kinder|baby|hemd|kleid|strand",
+  "passt": "hose(?!nträger)|leggings|culotte"
  }
 }

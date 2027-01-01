@@ -1,0 +1,3 @@
+// Entwuerfe mit Sperr-Tag ohne Umleitung: node leer404.mjs tag …
+import {g} from '../tk/g.mjs';
+for(const t of process.argv.slice(2)){let a=null,z=0,o=[];do{const {products:p}=await g('query($q:String!,$a:String){products(first:100,query:$q,after:$a){nodes{handle title} pageInfo{hasNextPage endCursor}}}',{q:'status:draft AND tag:'+t,a});for(const x of p.nodes){z++;const r=await g('query($q:String!){urlRedirects(first:3,query:$q){nodes{path target}}}',{q:'path:/products/'+x.handle});if(!r.urlRedirects.nodes.some(n=>n.path==='/products/'+x.handle))o.push([x.handle,x.title])}a=p.pageInfo.hasNextPage?p.pageInfo.endCursor:null}while(a);console.log(t,z,'ohne Umleitung',o.length);for(const x of o)console.log('   ',x.join(' | '))}

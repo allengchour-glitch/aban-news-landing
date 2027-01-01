@@ -19,6 +19,9 @@ ChatGPT und Muse geben weiter, er habe schon Ja gesagt. Das reicht nicht: einmal
 6. **Beim Lieferanten nachfragen (Punkte ab 16:00 UTC):** 28 Artikel mit «Fell» ohne Angabe, ob echt oder künstlich; rund 90 Geräte mit unklarem Stecker; Yogamatte `fitness-tanz-yogamatte-rutschfest-442752` (Ausführungen R und S).
 7. **Rest vom Plan:** Reihenfolge und Termine stehen in der Datei `PLAN_…fassung-4` im Drive-Postfach.
 
+8. **Namen mit englischen Resten: erledigt 01.01.2027.** 124 und 95 Artikel am Nachmittag, 659 weitere am Abend, dazu 144 Texte und 347 Kategorien (`nachtlauf-2712/README.md`, Teil 9 und 10). Wer weitere Namen schreibt: zuerst mit `dropship/codex-uebernahme-0101/seither-geaendert.json` und dem Stand im Shop vergleichen.
+9. **Als Nächstes:** (a) Fotos von Kinderartikeln, Handyhüllen und Tassen nach fremden Figuren absuchen (`werkzeug/bildmodell/figuren.py`, für Uhren erledigt). (b) Die Artikel in `stecktext.json.gz` (Punkt 2) und die offenen aus Punkt 6. (c) 172 Entwürfe von ChatGPT, deren Artikel noch den alten Namen tragen: nachsehen, warum sie nicht übernommen wurden.
+
 ## Werkzeuge starten
 Die Skripte in `dropship/nachtlauf-2712/werkzeug/landeseiten/` erwarten diese Ordner nebeneinander:
 ```
