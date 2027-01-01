@@ -82,6 +82,12 @@ a{color:var(--amber-dk)}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--amber-dk);color:#fff;padding:10px;border-radius:8px}
 header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+@media(max-width:720px){
+  header.site{position:static}
+  header.site .wrap{flex-direction:column;gap:10px}
+  header.site .wrap>span{flex-wrap:wrap;justify-content:center}
+  header.site .btn{padding:9px 12px}
+}
 .brand{font-weight:800;color:var(--amber);text-decoration:none}
 .btn{display:inline-block;background:var(--amber-dk);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;border:0;cursor:pointer;font-size:.95rem}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -148,6 +154,11 @@ textarea{min-height:84px;resize:vertical}
 .pro li{padding-left:26px;position:relative;color:var(--ink2);font-size:.95rem}
 .pro li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
 .pro .note{color:var(--muted);font-size:.85rem;margin-top:12px}
+#pro-buy:not([href]){display:none}
+.kit-kauf{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.kit-kauf h3{font-size:1.1rem}
+.kit-kauf p{margin:5px 0 12px;color:var(--ink2)}
+.kit-kauf .btn{max-width:100%;min-height:44px;overflow-wrap:anywhere;text-align:center}
 .upsell{display:none;margin-top:16px;background:var(--okbg);border:1px solid var(--amber-lt);border-radius:14px;padding:14px 16px}
 .upsell.show{display:block}
 .upsell b{color:var(--amber-dk)}
@@ -378,7 +389,7 @@ footer a{color:var(--muted)}
 
   <!-- PRO / BUY BUTTON -->
   <section class="pro" id="pro">
-    <h2>Besoin de plus ? Débloquez <span style="color:var(--amber-dk)">Pro</span></h2>
+    <h2>Besoin de plus ? Débloquez <span id="pro-title" style="color:var(--amber-dk)">Pro</span></h2>
     <p class="price"><b id="pro-price">CHF 9.90</b> / mois &middot; résiliable à tout moment</p>
     <p id="pro-tier-note" class="note" style="margin:.1rem 0 .7rem"></p>
     <ul>
@@ -387,12 +398,10 @@ footer a{color:var(--muted)}
       <li>Les 4 langues : DE · EN · FR · IT</li>
       <li>Enregistrer l’historique &amp; exporter en PDF</li>
       <li>Textes plus longs &amp; en lot (plusieurs à la fois)</li>
-      <li>Kit sectoriel inclus (prompts + liste de contrôle)</li>
     </ul>
-    <a class="btn big" id="pro-buy" href="/en/shop.html">Débloquer Pro →</a>
-    <a class="btn ghost big" href="/en/shop.html" style="margin-left:8px">Voir d’abord le kit sectoriel (CHF 12)</a>
+    <a class="btn big" id="pro-buy">Débloquer <span id="pro-name">Pro</span> →</a>
+    <p class="note" id="pro-note">Activez JavaScript et rechargez la page pour vous abonner ou télécharger un kit.</p>
     <p class="note" style="margin-top:.7rem">Pas le temps d’écrire ? <a href="/texte-service.html" style="font-weight:700">Nous rédigeons vos textes pour vous →</a></p>
-    <p class="note" id="pro-note">Remarque : le bouton d’achat est encore en cours de configuration. En attendant, il mène à notre boutique. La version Pro utilise une vraie IA — cela signifie que votre texte est brièvement envoyé à un service d’IA qui le rédige (ce qui est clairement indiqué).</p>
     <div class="unlock" style="margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)">
       <label for="pro-unlock-code" style="font-size:.85rem;color:var(--muted)">Déjà acheté ? Saisissez votre code de déblocage :</label>
       <div style="display:flex;gap:.4rem;max-width:360px;margin-top:.35rem">
@@ -400,6 +409,11 @@ footer a{color:var(--muted)}
         <button id="pro-unlock-go" type="button" class="btn ghost">Débloquer</button>
       </div>
       <p id="pro-unlock-msg" class="note" style="margin-top:.4rem"></p>
+    </div>
+    <div class="kit-kauf">
+      <h3>Kit en anglais sans abonnement</h3>
+      <p>Un seul paiement pour un fichier ZIP contenant un PDF pour votre secteur, cinq prompts et une liste de contrôle. Le prix figure dans la boutique en anglais.</p>
+      <a class="btn ghost" id="kit-link" href="/en/shop">Voir tous les kits en anglais</a>
     </div>
   </section>
 
@@ -469,7 +483,29 @@ footer a{color:var(--muted)}
   const PRO_UNLOCK_CODE  = "aban-pro";  // manual unlock code (until Stripe webhook is live)
   const PRO_AI_DAILY_CAP = 50;          // max real-AI generations/day per Pro user (enforced server-side)
 
-  const BRANCHEN = ["Salon de coiffure / Barbier","Restaurant / Café","Boulangerie / Pâtisserie","Beauté / Onglerie","Fitness / Yoga","Garage automobile","Artisanat (peintre, électricien, …)","Commerce / Boutique","Boutique en ligne","Cabinet / Thérapie","Immobilier / Agent","Hôtel / Chambre d’hôtes","Fleuriste","Photographie","Conseil / Coaching","Nettoyage / Services aux bâtiments","Jardinage / Paysagisme","Services pour animaux","Bijouterie / Joaillier","Mon entreprise (autre)"];
+  // Nur passende Einzelkits verlinken. Die Ratgeber haben teils andere Branchen.
+  const BRANCHEN = new Map([
+    ["Salon de coiffure / Barbier", "en-friseure"],
+    ["Restaurant / Café", "en-gastronomie"],
+    ["Boulangerie / Pâtisserie", null],
+    ["Beauté / Onglerie", "en-kosmetikstudios"],
+    ["Fitness / Yoga", "en-fitnessstudios"],
+    ["Garage automobile", "en-kfz-werkstaetten"],
+    ["Artisanat (peintre, électricien, …)", "en-handwerker"],
+    ["Commerce / Boutique", null],
+    ["Boutique en ligne", null],
+    ["Cabinet / Thérapie", null],
+    ["Immobilier / Agent", "en-immobilienmakler"],
+    ["Hôtel / Chambre d’hôtes", "en-hotels"],
+    ["Fleuriste", null],
+    ["Photographie", "en-fotografen"],
+    ["Conseil / Coaching", "en-coaches"],
+    ["Nettoyage / Services aux bâtiments", "en-reinigungsfirmen"],
+    ["Jardinage / Paysagisme", "en-garten-landschaftsbau"],
+    ["Services pour animaux", null],
+    ["Bijouterie / Joaillier", "en-goldschmiede"],
+    ["Mon entreprise (autre)", null]
+  ]);
 
   // ---- Helpers ------------------------------------------------------------
   const $ = function(id){ return document.getElementById(id); };
@@ -491,8 +527,14 @@ footer a{color:var(--muted)}
 
   // 2 tiers by industry: Standard 9.90 / Pro+ 19.90 (regulated). Price + buy link follow the industry.
   function isPlusBranche(b){ return PROPLUS_BRANCHEN.indexOf(b) > -1; }
-  function updateProTier(branche){
+  const kitLink = $("kit-link"), shop = kitLink.getAttribute("href"), alleKits = kitLink.textContent;
+  function updateOffers(branche){
+    var slug = BRANCHEN.get(branche);
+    kitLink.href = slug ? shop + "#kit-" + slug : shop;
+    kitLink.textContent = slug ? "Voir le kit en anglais · " + branche : alleKits;
+
     var plus = isPlusBranche(branche);
+    $("pro-title").textContent = plus ? "Pro+" : "Pro";
     var price = $("pro-price"); if(price) price.textContent = plus ? "CHF 19.90" : "CHF 9.90";
     var price2 = $("pro-price-2"); if(price2) price2.textContent = plus ? "CHF 19.90" : "CHF 9.90";
     var tn = $("pro-tier-note");
@@ -501,7 +543,13 @@ footer a{color:var(--muted)}
       : "";
     if(!isPro()){
       var buy = $("pro-buy"); var link = plus ? STRIPE_PROPLUS_LINK : STRIPE_PRO_LINK;
-      if(buy && link) buy.href = link;
+      if(buy && link){
+        buy.href = link;
+        if($("pro-name")) $("pro-name").textContent = $("pro-title").textContent;
+        $("pro-note").textContent = "Abonnement mensuel via Stripe. Résiliation possible à tout moment.";
+      } else if(buy) {
+        buy.removeAttribute("href");
+      }
     }
   }
 
@@ -518,10 +566,10 @@ footer a{color:var(--muted)}
 
   // ---- Fill industry selects ----------------------------------------------
   [ $("t-branche"), $("p-branche") ].forEach(function(sel){
-    BRANCHEN.forEach(function(b){ var o=document.createElement("option"); o.value=b; o.textContent=b; sel.appendChild(o); });
+    BRANCHEN.forEach(function(kit, b){ var o=document.createElement("option"); o.value=b; o.textContent=b; sel.appendChild(o); });
   });
-  $("t-branche").addEventListener("change", function(){ updateProTier(this.value); });
-  $("p-branche").addEventListener("change", function(){ updateProTier(this.value); });
+  $("t-branche").addEventListener("change", function(){ updateOffers(this.value); });
+  $("p-branche").addEventListener("change", function(){ updateOffers(this.value); });
 
   // ---- Tabs ---------------------------------------------------------------
   function selectTab(which){
@@ -530,10 +578,21 @@ footer a{color:var(--muted)}
     $("tab-plan").setAttribute("aria-selected", !isText);
     $("panel-text").hidden = !isText;
     $("panel-plan").hidden = isText;
-    updateProTier((isText ? $("t-branche") : $("p-branche")).value);
+    updateOffers((isText ? $("t-branche") : $("p-branche")).value);
   }
-  $("tab-text").addEventListener("click", function(){ selectTab("text"); });
-  $("tab-plan").addEventListener("click", function(){ selectTab("plan"); });
+  ["text", "plan"].forEach(function(tab){
+    $("tab-" + tab).addEventListener("click", function(){
+      selectTab(tab);
+      // Für den Rückweg nur den aktiven Reiter merken, keine Eingaben.
+      try { history.replaceState({ ...history.state, kwTab: tab }, ""); } catch(e){}
+    });
+  });
+  window.addEventListener("pageshow", function(){
+    // Der Browser kann die Auswahl nach pageshow ohne change wiederherstellen.
+    setTimeout(function(){
+      selectTab(history.state?.kwTab === "plan" ? "plan" : "text");
+    }, 0);
+  });
 
   // ---- Dynamic label per text type ----------------------------------------
   var LABELS = {
@@ -746,11 +805,8 @@ footer a{color:var(--muted)}
     });
   }
 
-  // ---- Pro button: real Stripe checkout (link per tier via updateProTier) ----
-  if(STRIPE_PRO_LINK){
-    $("pro-note").textContent = "Paiement sécurisé via Stripe. Résiliable à tout moment. Pro se débloque automatiquement après l’achat.";
-  }
-  updateProTier($("t-branche").value);
+  // ---- Pro button: real Stripe checkout (link per tier via updateOffers) ----
+  updateOffers($("t-branche").value);
 
   // ---- Unlock Pro: return from checkout (?pro=ok) OR unlock code ----
   try{
