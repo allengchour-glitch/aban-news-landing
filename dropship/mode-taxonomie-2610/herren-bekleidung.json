@@ -938,7 +938,7 @@
      "handle": "herren-jeans-destroyed",
      "titel": "Destroyed & Vintage",
      "titel_muss": [
-      "(^|[^a-zäöüß])(distress|destroy|ripped|zerrissen|vintage|washed|used|patchwork)"
+      "(^|[^a-zäöüß])(distress|destroy|ripped|zerrissen|vintage|washed|used|patchwork|rissen?(?![a-zäöüß])|flicken|(aus)?gewaschen|waschung|waschstreifen|batik|nieten)"
      ],
      "titel_nicht": [],
      "treffer": 39

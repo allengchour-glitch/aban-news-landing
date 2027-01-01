@@ -57,7 +57,7 @@ export const UNTERFILTER = {
     { handle: 'herren-jeans-loose', titel: 'Loose & Baggy', muss: [A('loose|baggy|weit|wide|relaxed|oversize')], nicht: [] },
     { handle: 'herren-jeans-slim', titel: 'Slim & Skinny', muss: [A('slim|skinny|schmal|eng(?![a-zäöüß])')], nicht: [] },
     { handle: 'herren-jeans-bootcut', titel: 'Bootcut & Flared', muss: [A('bootcut|flare|schlag')], nicht: [] },
-    { handle: 'herren-jeans-destroyed', titel: 'Destroyed & Vintage', muss: [A('distress|destroy|ripped|zerrissen|vintage|washed|used|patchwork')], nicht: [] },
+    { handle: 'herren-jeans-destroyed', titel: 'Destroyed & Vintage', muss: [A('distress|destroy|ripped|zerrissen|vintage|washed|used|patchwork|rissen?(?![a-zäöüß])|flicken|(aus)?gewaschen|waschung|waschstreifen|batik|nieten')], nicht: [] },
   ],
   'herren-hosen': [
     { handle: 'herren-hosen-cargo', titel: 'Cargohosen', muss: [A('cargo|multi-?pocket|taschen')], nicht: [] },

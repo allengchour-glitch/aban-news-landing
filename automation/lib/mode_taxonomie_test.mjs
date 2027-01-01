@@ -47,6 +47,10 @@ ist('Pulloverkleid ist kein Verkleidungs-Treffer (Wortmitte «verkleid»)', in_(
 
 // ── Filter: nur Produkte der Kategorie ──
 ist('Abendkleid steht im Filter Abendkleider', in_('damen-kleider-abend', P('Elegantes trägerloses Satin-Abendkleid', KL + 'Dresses')), true);
+ist('Paillettenkleid steht im Filter Abendkleider (neue deutsche Namen, 01.01.2027)', in_('damen-kleider-abend', P('Langes Paillettenkleid mit V-Ausschnitt, fünf Farben', KL + 'Dresses')), true);
+ist('Herrenjeans mit Rissen steht im Filter Destroyed', in_('herren-jeans-destroyed', P('Weite Herrenjeans mit Rissen, weiss oder schwarz', KL + 'Pants', ['herren'])), true);
+ist('Ausgewaschene Herrenjeans steht im Filter Destroyed', in_('herren-jeans-destroyed', P('Ausgewaschene Bootcut-Jeans für Herren, grau oder blau', KL + 'Pants', ['herren'])), true);
+ist('Gegenprobe: schlichte schwarze Herrenjeans steht nicht im Filter Destroyed', in_('herren-jeans-destroyed', P('Schwarze Jeans für Herren mit weitem Bein', KL + 'Pants', ['herren'])), false);
 ist('Gegenprobe: Sommerkleid steht nicht im Filter Abendkleider', in_('damen-kleider-abend', P('Leichtes Sommerkleid mit Blumen', KL + 'Dresses')), false);
 ist('Gegenprobe: ein Abend-Etui (kein Kleid) steht nicht im Filter', in_('damen-kleider-abend', P('Abendtasche mit Strass', 'Apparel & Accessories > Handbags, Wallets & Cases > Handbags')), false);
 

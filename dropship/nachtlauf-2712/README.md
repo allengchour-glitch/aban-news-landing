@@ -369,3 +369,64 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 73. **Umrechnen nur, wenn die Zahl plausibel ist.** «1313.3inch» war «13 bis 13,3 Zoll» und wäre fast «3336 cm» geworden. Ergebnisse der Rechnung überfliegen, nicht nur zählen.
 74. **«65 Zoll» für eine Suppenschale sind 6,5 Zoll.** Ein Komma geht beim Lieferanten leicht verloren. Masse gegen den Gegenstand halten.
 75. **Der Stecker auf dem Foto zählt für die Kundin.** Im Text stand «EU-Stecker», auf dem Hauptbild ein amerikanischer. Beides muss stimmen.
+
+## Teil 15: 01.01.2027 ab 22:10 Zürich, erste Seite der Landekategorien von Hand
+
+**Anlass:** ChatGPT schickt Leute auf Kategorien, nicht auf einzelne Artikel. Dort stehen die ersten 48 Artikel im Schaufenster. Alle folgenden Seiten habe ich Artikel für Artikel am Foto und am Lieferantentext durchgesehen (`werkzeug/titelfotos/katerste.py` zeigt die erste Seite als Bildtafel):
+
+Umhängetaschen Herren, Sets, Schlüsselhüllen, Hundepullover, Abendkleider, Satin- und Chiffonkleider, Satinblusen, Controller, Diffuser und Luftbefeuchter, Gliederketten, Ringe mit Zirkonia, Kerzenformen, LED-Masken, Auto-Duft.
+
+- **rund 400 Namen** neu, **rund 150 Texte** neu, **rund 90 Artikel** mit lesbarer Auswahl, 80 Titelfotos.
+- Hundepullover: Brustumfang, Rückenlänge und Gewicht je Grösse stehen jetzt im Text, soweit der Lieferant sie nennt. Vorher stand dort oft «100 % Wolle», belegt war nur Strick.
+- Abendkleider: US-Grössen mit Schweizer Entsprechung; ein Kleid führte XL unter einer zweiten Farbe «Rot 2».
+- Controller: Der Name sagt, für welches Gerät und ob mit Kabel, Funk oder USB-Empfänger. «Hühnchen-Griff» und «eat chicken» stammen aus dem chinesischen Namen eines Handyspiels.
+- Schlüsselhüllen: Automarke im Namen, soweit Lieferant oder Foto sie zeigen, und der Satz «Vergleiche Form und Tasten mit deinem Schlüssel».
+- **Vorsorglich auf Entwurf, 27 Artikel:** Duftöl, Duftkerzen und Duftsteine ohne Gefahrenangaben, zwei Geräte ohne belegten EU-Stecker, Ozongerät fürs Auto, Nachahmungen bekannter Modemarken bei Hundekleidung, Make-up-Set ohne Zutatenliste.
+- **Leere Werbewörter** aus 76 Texten genommen («Trend-Produkt, das viral geht»), «aus Silber» ohne Beleg bei 20 Schmuckstücken durch «aus Metall» ersetzt, Yards in Meter umgerechnet, acht Masse berichtigt («65 Zoll» für eine Suppenschale).
+
+Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Auswahlwert auf den anderen umhängen), `trend.py` und `textmass.py` schreiben Pläne für `wortweg.mjs`, `grossbild.mjs` holt ein einzelnes Foto gross.
+
+76. **Eine Kategorie ist ein Schaufenster.** Zwanzigmal «Jeans im Vintage-Look» nebeneinander hilft niemandem. Jeder Name auf der ersten Seite braucht ein Merkmal, das man auf dem Foto sieht.
+77. **Der Lieferant übersetzt «Strick» mit «Wool».** Wolle nur nennen, wenn eine Zusammensetzung dasteht.
+78. **Auch ein Hundepullover kann eine Markenkopie sein.** Vier weisse Balken am Ärmel oder «London England» auf Karo gehören nicht in den Shop.
+79. **Duftzugaben verstecken sich in der Auswahl.** «Weiss Set» war ein Diffuser mit Duftöl. Solche Sets im Foto der Ausführung ansehen.
+
+**Nachtrag Teil 15 (ab 22:40 Zürich): zeigt das Titelfoto, was geliefert wird?**
+
+- **Anlass:** Bei einer Hip-Hop-Uhr ohne Auswahl zeigte das Titelfoto die goldene, geliefert wird die schwarz-goldene. Rund 12 100 Artikel haben keine Auswahl.
+- **Verfahren** (`werkzeug/titelfotos/einfarb.mjs`, `einfarb_liste.py`, `farbgegen.py`, `farbblatt.py`): beim Lieferanten lesen, welche Ausführung unter der Artikelnummer steht, ihr Foto mit Titelfoto und Galerie vergleichen (Bildmodell und Farbverteilung je zur Hälfte), die Treffer als Tafel «Lieferant, Titelfoto, Vorschlag» von Hand durchsehen.
+- **Ergebnis der ersten 1 043 Artikel** (Text nennt mindestens zwei Farben): 751 mit genau einer Ausführung verglichen, **rund 290 Titelfotos ersetzt**. Häufig falsche Farbe (Mikrofon gold statt silber, Sofabezug schwarz statt gemustert, Rucksack grau statt schwarz), Rückseite, Verpackung oder Stoffstück statt Artikel.
+- **Nebenbei gefunden:** Artikel mit falschem Namen («Bühnenhintergrund» war eine Schärpe, «Rubbelbuch» nur der Stift, «Schmuckperlen» ein Anhänger, fünf «Hundemützen» waren Pullover, ein «Armband» eine 60 cm lange Halskette) und 20 Artikel, die vorsorglich auf Entwurf stehen.
+- **Läuft weiter:** Liste 2 (2 991 Artikel, Text nennt eine Farbe) und danach Liste 3 (7 380). Rund 10 Punkte je Artikel beim Lieferanten.
+- **Landekategorien dazu:** Jeans, Herrenuhren, Lockenstäbe, Gliederarmbänder, Stern-, Mond- und Kreuzschmuck, Kupfer- und Edelstahlarmbänder, Nachtlichter, Tier-Accessoires: rund 330 Namen, 150 Texte, rund 90 Artikel mit lesbarer Auswahl.
+- **Kategorieregeln angepasst** (`dropship/mode-taxonomie-2610`): Die nächtliche Sortierung kennt jetzt auch «mit Rissen», «Flicken», «gewaschen» (Herrenjeans) und «Paillettenkleid», «Glitzerkleid», «Tüllkleid» (Abendkleider). Sonst wären umbenannte Artikel aus ihren Kategorien gefallen.
+
+80. **Ohne Auswahl gilt: Das Titelfoto ist das Versprechen.** Gibt es nur eine Ausführung, muss genau sie vorne stehen.
+81. **Ein neuer Name braucht die Wörter, nach denen sortiert wird.** Vor dem Umbenennen ganzer Kategorien die Regel lesen oder erweitern.
+82. **«A» bis «L» waren zwölf Sternzeichen.** Codes in der Auswahl immer am Foto der Ausführung auflösen.
+
+**Teil 16 (ab 23:30 Zürich): gibt es den Artikel beim Lieferanten noch?**
+
+- **Fund:** Beim Lesen der Datenblätter für Creolen und Boho-Schmuck fehlten 10 von 139. Der Lieferant antwortet für sie «Product has been removed from shelves» (Code 1602002). Im Shop waren alle bestellbar.
+- **Nachgeprüft:** alle 531 Artikel der Nummernreihen CJLX212 bis CJLX299. **68 sind ausgelistet**, fast nur Ohrringe aus einer Reihe. Alle 68 stehen auf Entwurf (Tag `cj-ausgelistet`) und leiten auf eine passende Kategorie weiter.
+- **Läuft:** `werkzeug/lieferbar/regal2.mjs` prüft die ersten 24 Artikel jeder Kategorie, in die ChatGPT Leute schickt (4 919 Artikel), samt jeder einzelnen Ausführung. Die ersten 600 waren bis auf den Schmuck alle noch da.
+- **Falle im Messgerät:** Fragt man nach «nicht mehr im Regal» (1602002) noch mit der zweiten Nummernart nach, kommt «nicht gefunden» (1602001). Nur die erste eindeutige Antwort zählt.
+- **14 alte Artikel mit eigener Nummer** (`LX-…`, von Juni 2026: Regen-Diffuser, Projektionslampe, Strohtasche, Gua-Sha-Set …) haben keine Verknüpfung zu einem Lieferanten. Einer davon wurde im September von Hand beschafft und ging raus (#1020). Bei einer neuen Bestellung zuerst die Bezugsquelle suchen.
+- **Landekategorien dazu:** Creolen, Boho-Schmuck, Hausschuhe, Lenkradbezüge, Perlenarmbänder, Tierkleidung, Organizer, Wanddeko: rund 260 Namen, 100 Texte, rund 75 Artikel mit lesbarer Auswahl.
+
+83. **«Im Shop bestellbar» heisst nicht «lieferbar».** Bei jedem Blick ins Datenblatt die Antwort «ausgelistet» ernst nehmen und gleich die ganze Nummernreihe prüfen.
+84. **Einmal lesen, mehrfach nutzen:** Die Lieferprüfung speichert Name, Ausführungen und Datenblatt mit, daraus entstehen später die Texte.
+
+**Teil 17 (ab 00:05 Zürich): Schmuck, Wärme, Küche, Becher, Malen nach Zahlen**
+
+- **Schwache Namen finden:** `werkzeug/auswahl/schwach.py` liest den aktuellen Stand einer Kategorie und meldet Namen mit Werbewörtern, zu kurze Namen und Auswahllisten mit Kürzeln. So kamen die acht Schmuckkategorien (rund 150 Namen), Haushaltsgeräte, Küchen-Organizer, Teekannen, Thermobecher, Bad-Zubehör, Winterjacken und Wärmeartikel dran (rund 90 Namen, 30 Texte, 45 Auswahllisten).
+- **Malen nach Zahlen und Diamond Painting:** 163 Artikel nach dem Motiv benannt. Vorher hiessen sie «DIY Digital Painting Kit», «Komplett-Set» oder «Wohnzimmer Deko»; «Seepferdchen» waren galoppierende Pferde. In der Auswahl von 43 Artikeln steht jetzt «Eule» oder «Runde Steine» statt «Modell 7» oder «Kreis». 47 Titelfotos zeigen das Motiv statt der leeren Leinwand.
+- **Lose Perlenstränge** standen als «Perlenkette» bei den Halsketten. Ohne Verschluss ist es Bastelmaterial: neun Artikel umbenannt und zu Basteln verschoben.
+- **Vorsorglich auf Entwurf:** sieben Wärmegeräte (falsche Netzspannung, Netzbetrieb ohne Nachweis, Mikrostrom, Infrarot mit Heilversprechen), WC-Bürsten mit Reinigungsmittel ohne Gefahrenangaben, Sets, bei denen unklar ist, welches Motiv oder ob ein fertiger Artikel kommt, geschützte Figuren, eine ausgelistete Hundejacke, ein doppeltes Notizbuch.
+- **Lieferprüfung:** 1 700 von 4 919 Artikeln der Landekategorien gelesen, dort nur ein weiterer ausgelisteter Artikel. Der Rest läuft, sobald das Tageskontingent beim Lieferanten reicht.
+
+85. **«1 string» heisst Strang, nicht Kette.** Steht im Datenblatt «beads × 1 string», fehlt der Verschluss.
+86. **Auf der Packung lesen.** «DIY Sewing Kit» auf dem Foto heisst: Die Kundin muss selbst nähen. Der Shop versprach ein fertiges Stofftier.
+87. **Wer malt, sucht «Malen nach Zahlen» und das Motiv.** Ein englischer Setname bringt niemanden auf die Seite.
+88. **Zeigen alle Ausführungen dasselbe Foto, ist die Auswahl ein Ratespiel.** Auch der Lieferant hat dann oft nur ein Bild: lieber herausnehmen als raten.
+89. **`vonhand.py <name>` schreibt `<name>_kat.json` neu.** Eigene Kategorie-Listen darum anders benennen, sonst sind sie danach leer.

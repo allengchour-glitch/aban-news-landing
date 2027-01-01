@@ -441,7 +441,7 @@
      "handle": "damen-kleider-abend",
      "titel": "Abendkleider & festliche Kleider",
      "titel_muss": [
-      "(^|[^a-zäöüß])(abend|ballkleid|ball-?kleid|gala|abschlussball|festkleid|festlich|prom(?![a-zäöüß])|brautjungfer|hochzeit|trauzeugin)"
+      "(^|[^a-zäöüß])(abend|ballkleid|ball-?kleid|gala|abschlussball|festkleid|festlich|prom(?![a-zäöüß])|brautjungfer|hochzeit|trauzeugin|cocktail|paillettenkleid|glitzerkleid|tüllkleid)"
      ],
      "titel_nicht": [],
      "treffer": 109
@@ -2790,7 +2790,7 @@
      "handle": "herren-jeans-destroyed",
      "titel": "Destroyed & Vintage",
      "titel_muss": [
-      "(^|[^a-zäöüß])(distress|destroy|ripped|zerrissen|vintage|washed|used|patchwork)"
+      "(^|[^a-zäöüß])(distress|destroy|ripped|zerrissen|vintage|washed|used|patchwork|rissen?(?![a-zäöüß])|flicken|(aus)?gewaschen|waschung|waschstreifen|batik|nieten)"
      ],
      "titel_nicht": [],
      "treffer": 39

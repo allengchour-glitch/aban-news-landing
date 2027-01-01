@@ -158,3 +158,18 @@ for f in ew1_tit.json ew2_tit.json ew3_tit.json ewf_tit.json ewn_tit.json lg_tit
 for f in optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in mischvar.json mischvar4.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 rm -f $Z/sicherung/liste-klein20.json; (cd $Z && git checkout -- sicherung/liste-kl_kat.json sicherung/liste-kl_tit.json)
+# Ergaenzung 01.01. 22:45 Zuerich: erste Seite der Landekategorien von Hand
+for f in zusammen.mjs farbspalt.mjs; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
+for f in grossbild.mjs; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
+mkdir -p $Z/werkzeug/texte; for f in trend.py textmass.py wortweg.mjs vonhand.py; do [ -f $f ] && cp $f $Z/werkzeug/texte/; done
+for f in hp_tit.json ak_tit.json ak2_tit.json ks_tit.json ks2_tit.json gp_tit.json gp2_tit.json df_tit.json dft_tit.json bk_tit.json bkq_tit.json ts_tit.json tsq_tit.json ts3_tit.json rg_tit.json rgq_tit.json al_tit.json alq_tit.json kiq_tit.json vg_opt.json gpo_opt.json df_opt.json bk_opt.json ts_opt.json ts3_opt.json rg_opt.json al_opt.json kj_opt.json zs1.json trend_plan.json silber_plan.json eb6.json eb7.json eb8.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# Ergaenzung 02.01. nach Mitternacht Zuerich: zeigt das Titelfoto, was geliefert wird
+for f in einfarb.mjs einfarb_liste.py galgegen.py cjvbild.mjs mehrlive.mjs lebend.mjs; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
+for f in farbgegen.py farbblatt.py; do cp ../bildmodell/skripte/$f $Z/werkzeug/titelfotos/; done; cp ../bildmodell/skripte/einfarb_liste.py $Z/werkzeug/titelfotos/einfarb_gal.py
+for f in jn_tit.json uh_tit.json lst_tit.json sj_tit.json ku_tit.json nl_tit.json pr1_tit.json pr2_tit.json lst_opt.json sj_opt.json ku_opt.json nl_opt.json umz2_tag.json eb9.json eb10.json eb12.json eb13.json eb15.json eb16.json eb17.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# Ergaenzung 02.01. gegen 00:00 Zuerich: gibt es den Artikel beim Lieferanten noch, weitere Landekategorien
+mkdir -p $Z/werkzeug/lieferbar; for f in regalpruef.mjs regal2.mjs katvorn.mjs cjroh.mjs; do cp $f $Z/werkzeug/lieferbar/; done
+for f in bo_tit.json bo_opt.json lk_tit.json pt_tit.json ow_tit.json umz3_tag.json eb18.json eb19.json eb20.json eb21.json va40.json va41.json vm20.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# Ergaenzung 02.01. gegen 00:50 Zuerich: Schmuck, Waerme, Kueche, Becher, Malen nach Zahlen und Diamond Painting
+cp schwach.py livemini.mjs $Z/werkzeug/auswahl/; cp paare.py $Z/werkzeug/titelfotos/
+for f in sw1a_tit.json sw1b_tit.json kk1_tit.json ow_tag.json ps_tag.json ps3_tag.json ps3_tit.json ps4k.json wk_tit.json sw2_tit.json sw2_on2.json mnall_tit.json mnall_on.json mnall_bw.json mnall_tag.json mnk2.json eb22.json eb23.json eb24.json mnall_eb.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done

@@ -1,0 +1,6 @@
+// Artikel ohne Auswahl: welche Ausführung liefert der Lieferant? node einfarb.mjs liste.json aus.jsonl   (nur lesend, setzt fort)
+import {cjToken} from '../cjw/lib/cj_token.mjs';import fs from 'fs';import {strategien} from '../wtsg/automation/lib/fakten_block.mjs';
+const H=JSON.parse(fs.readFileSync(process.argv[2])),A=process.argv[3],T=await cjToken(),s=ms=>new Promise(r=>setTimeout(r,ms));const da=new Set(fs.existsSync(A)?fs.readFileSync(A,'utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l).h):[]);let n=0;
+for(const {h,sku} of H){if(da.has(h))continue;let d=null,grund='';for(const [art,w] of strategien(sku)){for(let i=0;i<8;i++){const r=await(await fetch('https://developers.cjdropshipping.com/api2.0/v1/product/query?'+art+'='+encodeURIComponent(w),{headers:{'CJ-Access-Token':T}})).json().catch(()=>({}));await s(1050);grund=String(r.code)+' '+String(r.message||'').slice(0,60);if(r.code===1600200)continue;if(r.code===1600201||/quota|limit/i.test(r.message||'')&&r.code!==1600200){console.log('STOPP',grund);process.exit(3)}d=r.data;break}if(d)break}
+fs.appendFileSync(A,JSON.stringify(d?{h,sku,k:d.productKeyEn,v:(d.variants||[]).map(v=>[v.variantSku,v.variantKey,v.variantImage||'']),b:d.productImageSet?d.productImageSet.length:0}:{h,sku,fehlt:grund})+'\n');if(++n%50===0)console.log(n,grund)}
+console.log('fertig',n);
