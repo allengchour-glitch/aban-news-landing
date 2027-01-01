@@ -16,6 +16,10 @@ on:
         type: choice
         options: [pruefen, schreiben, zurueck]
         default: pruefen
+      plan:
+        description: 'Pfad zum Plan (Vorgabe: dropship/hauptbild-0101/plan.json)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -64,6 +68,7 @@ jobs:
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
           MODUS: ${{ inputs.modus }}
+          PLAN: ${{ inputs.plan }}
           SICHERUNG: ${{ runner.temp }}/sicherung.json
         run: |
           set +e
