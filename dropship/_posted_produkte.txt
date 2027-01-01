@@ -1945,3 +1945,5 @@ slug:cjreel-cjly201185401az
 pid:16799572427143
 slug:v-ausschnitt-ruschenarmel-kleid-mit-blumenprin
 slug:kurze-steppjacke-mit-gerafftem-rundhals
+pid:16862517428615
+slug:hartes-etui-mit-tragegriff-und-polsterung

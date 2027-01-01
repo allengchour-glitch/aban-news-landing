@@ -747,3 +747,5 @@ gid://shopify/Product/16861575872903	leinwandtasche-aus-echtem-leder-6b2003	hohe
 gid://shopify/Product/16861713432967	vintage-geldclip-portemonnaie-aus-leder-961664	langes-portemonnaie-aus-rindsleder-mit-druckknopfen-961664	301
 gid://shopify/Product/16861746266503	u-form-massagekissen-mit-pu-leder-memory-foam-630300	nackenkissen-mit-massage-u-form-3-stufen-und-timer-630300	301
 gid://shopify/Product/16862224286087	lederschmuckdose-mit-gesteppter-kante-610500	schreibtisch-ablage-aus-rindsleder-20-14-cm-610500	301
+gid://shopify/Product/15450751959425	weisse-freizeit-halbschuhe-aus-leder-339648	halbschuhe-aus-spaltleder-zum-schnuren-fur-damen-339648	301
+gid://shopify/Product/15503148286337	litschi-lederimitat-mit-elastischem-boden-701632	kunstleder-mit-narbung-135-cm-breit-701632	301
