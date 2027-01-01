@@ -5,7 +5,7 @@ const icons={0:'⚓',6:'%',9:'🚆',12:'%'}
 export function stadt(node,waehle){
  const T=window.THREE
  let gl
- try{gl=new T.WebGLRenderer({canvas:node,alpha:true,antialias:devicePixelRatio<1.6,powerPreference:'low-power'})}catch{return einfach(node,waehle)}
+ try{gl=new T.WebGLRenderer({canvas:node,alpha:true,antialias:devicePixelRatio<1.6&&!matchMedia('(pointer:coarse)').matches,powerPreference:'low-power'})}catch{return einfach(node,waehle)}
  const sc=new T.Scene(),cam=new T.OrthographicCamera(-10,10,10,-10,.1,125)
  const licht=new T.DirectionalLight(0xffdfa7,.8),himmel=new T.HemisphereLight(0xfffaff,0x928299,.88)
  licht.position.set(-10,16,6);sc.add(licht,himmel)
@@ -218,11 +218,14 @@ export function stadt(node,waehle){
    last.position.set(1.08,4.56-laenge,0);last.visible=sek<1.73
    // Einzelne Etagen vom Fundament aus aufbauen. Am Ende Originalmatrizen einsetzen.
    const dach=.24+(h+.21)*weich((sek-.22)/1.46)
-   for(const {mesh,j,m} of bauteile){
+   for(const teil of bauteile){
+    const {mesh,j,m}=teil
     const y=m.elements[13],d=m.elements[5],unten=y-d/2
-    const f=Math.max(.0001,Math.min(1,(dach-unten)/d))
+    const f=sek>=1.7?1:Math.max(.0001,Math.min(1,(dach-unten)/d))
+    if(teil.stand===f)continue
+    teil.stand=f
     matrix.copy(m)
-    if(f<1&&sek<1.7){matrix.elements[5]=d*f;matrix.elements[13]=unten+d*f/2}
+    if(f<1){matrix.elements[5]=d*f;matrix.elements[13]=unten+d*f/2}
     mesh.setMatrixAt(j,matrix);mesh.instanceMatrix.needsUpdate=true
    }
   }
@@ -303,11 +306,15 @@ export function stadt(node,waehle){
    vorher=s.land.map(({id,level})=>({id,level}))
   }
   for(const [i,m] of labels.entries()){
-   const q=s.land[i],map=m.material.map,g=map.image.getContext('2d')
+   m.visible=!start
+   const q=s.land[i]
+   if(m.userData.besitzer===q.id)continue
+   m.userData.besitzer=q.id
+   const map=m.material.map,g=map.image.getContext('2d')
    g.clearRect(0,0,112,72);g.fillStyle=q.id<0?'#10223deb':farben[q.id];g.beginPath();g.roundRect(3,4,106,64,22);g.fill()
    g.fillStyle=q.id<0?sand:stahl;g.font='bold 44px sans-serif';g.textAlign='center';g.fillText(icons[i]||String(i).padStart(2,'0'),56,53)
    map.needsUpdate=true
-   const [x,z]=P(i,7.55);m.position.set(x,.62,z);m.visible=!start
+   const [x,z]=P(i,7.55);m.position.set(x,.62,z)
   }
   if(bewegung&&!spar)animation={...bewegung,t:performance.now(),von:winkel}
   else animation=null
@@ -327,13 +334,19 @@ export function stadt(node,waehle){
  }
  new ResizeObserver(groesse).observe(node);groesse()
  // Weiche Kamerafahrt zur Baustelle. Handbewegungen haben Vorrang.
- let fokus=0,fx=0,fz=0
+ let fokus=0,fx=0,fz=0,vorherAktiv=false
+ document.addEventListener('visibilitychange',()=>{
+  finger=null;vorherAktiv=false;langsam=0;neu=true
+ })
  function bild(t){
   requestAnimationFrame(bild)
   if(!s||document.hidden||!hoch||!breite)return
   const dt=t-letzter,aktiv=!!effekt||fokus>.001||!!animation||Math.abs(ziel-winkel)>.001||finger
   if(!neu&&dt<(aktiv?14:spar?1000:start?45:60))return
-  if(aktiv&&dt>39&&dt<140)langsam++;else langsam=Math.max(0,langsam-1)
+  // Nur auf aufeinanderfolgende langsame Bewegungsbilder reagieren.
+  if(aktiv&&vorherAktiv&&dt>39)langsam+=dt>80?3:1
+  else langsam=Math.max(0,langsam-1)
+  vorherAktiv=!!aktiv
   if(langsam>9&&ratio>.91){ratio=Math.max(.9,ratio-.2);langsam=0;groesse()}
   neu=false;letzter=t;zeit+=Math.min(dt,60)*.001
   if(start&&!spar)ziel+=Math.min(dt,65)*.000034
@@ -400,7 +413,7 @@ export function stadt(node,waehle){
   if(Math.abs(dx)+Math.abs(dy)<6)return
   halt=true;ziel=finger[2]+dx*.009;höhe=Math.min(1.47,Math.max(.54,finger[3]+dy*.005));neu=true
  }
- node.onpointercancel=()=>finger=null
+ node.onlostpointercapture=node.onpointercancel=()=>finger=null
  node.onpointerup=e=>{
   if(!finger)return
   const f=finger;finger=null
