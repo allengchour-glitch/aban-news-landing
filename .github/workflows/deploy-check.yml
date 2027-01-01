@@ -124,6 +124,9 @@ jobs:
       - name: Google-Overlay-Leser pruefen
         run: node dropship/gmc-overlay-0101/test.mjs
 
+      - name: Hauptbild-Vorziehen pruefen
+        run: node dropship/hauptbild-0101/test.mjs
+
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 
