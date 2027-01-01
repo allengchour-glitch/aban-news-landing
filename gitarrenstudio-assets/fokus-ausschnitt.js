@@ -5,7 +5,7 @@ window.FokusAusschnitt=(()=>{
  const S=FokusSong;
  const zeit=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const begrenze=(n,min,max)=>Math.min(max,Math.max(min,n));
- function create({blatt,wahl,datei,fenster,zurueck}){
+ function create({blatt,wahl,meister,datei,fenster,zurueck}){
    let song,stoppen,aufnahme,pausieren;
    const stopp=()=>{stoppen?.();stoppen=pausieren=null};
    function weg(){
@@ -53,6 +53,7 @@ window.FokusAusschnitt=(()=>{
          <select id="fsArt" aria-label="Übung für die Stelle"><option value="easy">Abschläge</option><option value="pop">Pop-Strumming</option><option value="zupfen">Zupfen</option></select>
          <button id="fsGriff">Einzelgriff</button>
        </div>
+       <button id="fsWechsel">Griffwechsel trainieren</button>
        <p class="fsHilfe">Schätzung pro 4/4-Takt. Tippe einen Akkord an, um ihn zu ändern. B entspricht B♭, H dem englischen B. Die Schlagmuster sind Übevorschläge.</p>
        <div class="fsZeile"><button id="fsDatei">Andere Datei</button><button id="fsWeg">Aufnahme entfernen</button></div>`;
      const $=id=>bereich.querySelector('#fs'+id);
@@ -110,6 +111,11 @@ window.FokusAusschnitt=(()=>{
        $('Ueben').textContent=teil?'Stelle ergänzen':'Üben · '+griffe.join('  ')+'   ›';
        $('Ueben').setAttribute('aria-label','Stelle üben mit Daniel · '+griffe.join(' '));
        $('Ueben').onclick=()=>starten(griffe,kapo,false);
+       $('Wechsel').hidden=teil||new Set(griffe).size<2;
+       $('Wechsel').onclick=()=>{
+         anhalten();zurueck.hidden=false;
+         meister({chords:griffe,kapo},'technik');
+       };
        $('Griff').disabled=s.gehoert.every(x=>x==='?');
        $('Griff').onclick=()=>{
          anhalten();
@@ -184,40 +190,57 @@ window.FokusAusschnitt=(()=>{
      aktualisieren(false);
    }
 
-   // Nur freigegebener Tab-Ton. Kein Bildschirmbild und kein Mikrofon im Recorder.
-   function teilen(uebernehmen,melden){
+   // Entweder Tab-Ton oder Mikrofon. Der Recorder erhält genau eine
+   // Tonspur, nie den Bildschirm. Späte Freigaben sofort wieder schliessen.
+   function teilen(uebernehmen,melden,mikro=false){
      if(aufnahme)return;
+     const art=mikro?'Mikrofon':'Tab-Ton',dauer=mikro?16:30;
      let abbruch=false,stream,rec,timer;
-     const fertig=()=>{
+     const sichtbar=()=>{
+       if(document.hidden){
+         abbrechen();
+         melden('Mikrofon beim Verlassen der Seite geschlossen.');
+       }
+     };
+     function fertig(){
+       document.removeEventListener('visibilitychange',sichtbar);
        clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());
        if(aufnahme===abbrechen)aufnahme=null;
-     };
-     function abbrechen(){abbruch=true;if(rec?.state==='recording')rec.stop();fertig()}
-     aufnahme=abbrechen;
+     }
      function ende(){if(rec?.state==='recording')rec.stop()}
-     melden('Wähle den Tab mit dem Lied und aktiviere «Tab-Audio teilen».');
-     navigator.mediaDevices.getDisplayMedia({audio:true,video:{displaySurface:'browser'},preferCurrentTab:false,
-       selfBrowserSurface:'exclude',systemAudio:'exclude',monitorTypeSurfaces:'exclude'}).then(s=>{
-       stream=s;
-       if(abbruch){fertig();return}
-       const bild=s.getVideoTracks()[0],ton=s.getAudioTracks()[0];
-       if(!ton||bild?.getSettings().displaySurface!=='browser')throw Error();
-       bild.stop();
+     function abbrechen(){abbruch=true;ende();fertig()}
+     aufnahme=abbrechen;
+     if(mikro)document.addEventListener('visibilitychange',sichtbar);
+     melden(mikro?'Mikrofon freigeben und das Lied laut abspielen.':'Wähle den Tab mit dem Lied und aktiviere «Tab-Audio teilen».',null,true);
+     async function start(){
+       stream=await (mikro?navigator.mediaDevices.getUserMedia({
+         audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false
+       }):navigator.mediaDevices.getDisplayMedia({
+         audio:true,video:{displaySurface:'browser'},preferCurrentTab:false,
+         selfBrowserSurface:'exclude',systemAudio:'exclude',monitorTypeSurfaces:'exclude'
+       }));
+       if(abbruch||!fenster.open){fertig();return}
+       const bild=stream.getVideoTracks()[0],ton=stream.getAudioTracks()[0];
+       if(!ton||!mikro&&bild?.getSettings().displaySurface!=='browser')throw Error();
+       bild?.stop();
        const teile=[];
        rec=new MediaRecorder(new MediaStream([ton]));
        rec.ondataavailable=e=>{if(e.data.size)teile.push(e.data)};
-       rec.onerror=()=>{abbrechen();melden('Tab-Ton nicht lesbar. Wähle eine eigene Datei.')};
+       rec.onerror=()=>{abbrechen();melden(art+' nicht lesbar. Wähle eine eigene Datei.')};
        rec.onstop=()=>{
-         fertig();if(abbruch)return;
+         fertig();if(abbruch||!fenster.open)return;
          if(!teile.length){melden('Kein Ton empfangen. Prüfe die Freigabe.');return}
-         uebernehmen(new File(teile,'Tab-Ton',{type:teile[0].type}));
+         uebernehmen(new File(teile,art,{type:teile[0].type}));
        };
        ton.onended=ende;
-       rec.start();timer=setTimeout(ende,30000);
-       melden('Tab-Ton läuft · höchstens 30 Sekunden',ende);
-     }).catch(()=>{
-       fertig();if(!abbruch)melden('Kein Tab mit Ton freigegeben. Probiere es mit einer eigenen Aufnahme.');
+       rec.start();timer=setTimeout(ende,dauer*1000);
+       melden(art+' läuft · höchstens '+dauer+' Sekunden',ende);
+     }
+     start().catch(()=>{
+       fertig();if(!abbruch)melden(mikro?'Kein Mikrofon freigegeben. Du kannst das Video als Datei wählen.':
+         'Kein Tab mit Ton freigegeben. Probiere es mit einer eigenen Aufnahme.');
      });
+     return abbrechen;
    }
    const schliessen=()=>{stopp();aufnahme?.()};
    fenster.addEventListener('close',schliessen);

@@ -5,7 +5,9 @@ export const welten=[
  ['New York','SoHo','Queens','Brooklyn','Midtown','Chelsea','Tribeca'],
  ['Tokio','Ginza','Shibuya','Akihabara','Asakusa','Ueno','Shinjuku'],
  ['Alpen','Talstation','Bergsee','Alpweide','Gipfel','Gletscher','Chaletdorf'],
- ['Tropen','Korallenriff','Lagune','Palmenstrand','Atoll','Sonnenbucht','Kap']
+ ['Tropen','Korallenriff','Lagune','Palmenstrand','Atoll','Sonnenbucht','Kap'],
+ ['Venedig','Rialto','San Marco','Lido','Murano','Dorsoduro','Burano'],
+ ['Nova','Helix','Orbit','Zenit','Aurora','Pulsar','Elysium']
 ]
 export const modi=['Blitz','Schnellspiel','Klassisch','Rangduell','Team 2 : 2','Endlos']
 export const namen=['Lou','Kai','Nova','Milo','Ada','Rio']

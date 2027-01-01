@@ -22,19 +22,19 @@ html.fokusAn body>:is(.mast,.layout,#danielPlatz,footer){display:none!important}
 #fStimme[aria-pressed=false]::after{content:'';position:absolute;width:27px;height:2px;background:#ffca9d;transform:rotate(46deg)}
 #fPult{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);padding:0 22px calc(env(safe-area-inset-bottom) + clamp(9px,1.6vh,22px));display:flex;flex-direction:column;gap:11px}
 #fAktion{text-align:center;text-shadow:0 2px 12px #0008;margin:0 auto 7px;max-width:100%;width:100%}
-#fLektion{display:block;color:var(--mint);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+#fLektion{display:block;color:var(--mint);font-weight:700;font-size:14px;letter-spacing:.01em;margin-bottom:6px}
 #fTitel{font-size:clamp(29px,3vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.13;text-wrap:balance;overflow-wrap:anywhere;color:white}
 #fText{margin:8px auto 0;font-size:clamp(15px,1.1vw,18px);font-weight:600;max-width:46ch;color:#f1f4ef;line-height:1.38;text-wrap:pretty;overflow-wrap:anywhere}
 #fText:empty{display:none}
 #fHinweis,#fKorrektur{font-size:14px;text-align:center;border-radius:12px;background:#132923ef;color:#deffdc;padding:8px 12px;width:fit-content;margin:0 auto;overflow-wrap:anywhere}
 #fKorrektur{margin-top:6px;font-size:16px;font-variant-numeric:tabular-nums}
 #fForm{height:56px;background:#142621db;backdrop-filter:blur(20px);border:1px solid #e4f3eb4a;border-radius:18px;display:flex;align-items:center;padding:4px;box-shadow:0 6px 28px #0014;gap:3px}
+#fForm[hidden]{display:none}
 #fForm:focus-within{border-color:var(--mint)}
-#fForm #fWunsch{font-size:16px;min-width:0;flex:1;border:none;background:transparent;color:#fff;outline:none;min-height:43px;padding:0 2px;box-shadow:none}
+#fForm #fWunsch{font-size:16px;min-width:0;flex:1;border:none;background:transparent;color:#fff;outline:none;min-height:43px;padding:0 10px;box-shadow:none}
 #fWunsch::placeholder{color:#c7d5cc}
 #fForm button{border:none;background:none;padding:0}
-#fForm #fSprache{color:var(--mint)}
-#fForm #fSprache[aria-pressed=true],#fForm #fLos{background:var(--mint);color:#0a2219;border-radius:14px}
+#fForm #fLos{background:var(--mint);color:#0a2219;border-radius:14px}
 .fTasten{display:flex;gap:8px;align-items:center}
 #fokus #fStart{flex:1;min-height:56px;background:var(--lim);color:#112614;font-weight:800;font-size:17px;border-radius:18px;box-shadow:0 6px 18px #0012}
 #fokus #fStart svg{stroke-width:2}
@@ -76,6 +76,7 @@ html.fokusAn #fZurStunde{display:none!important}
   #fPult{padding-inline:16px;gap:9px}
   #fTitel{font-size:clamp(25px,6.7vw,34px)}
   #fBild{background-size:150% auto;background-position:center 27%;background-color:#0c1513}
+  #fBild:has(#fModell:not([hidden])){background-image:linear-gradient(#0c1513,transparent 11%,transparent 70%,#0c1513),url(daniel-buehne.jpg);background-size:150vw 82vw,150% auto}
   #fVideo{width:94%;top:calc(72px + env(safe-area-inset-top))}
 }
 @media(max-height:685px){
@@ -97,7 +98,7 @@ html.fokusAn #fZurStunde{display:none!important}
   #fTakt{margin-left:0}
 }
 @media(orientation:landscape) and (max-height:530px){
-  #fPult{top:66px;bottom:auto;transform:none;max-height:calc(100dvh - 66px);width:46vw;overflow:auto;gap:6px;padding-bottom:5px}
+  #fPult{top:66px;bottom:auto;left:auto;right:0;transform:none;padding-inline:9px;max-height:calc(100dvh - 66px);width:46vw;overflow:auto;gap:6px;padding-bottom:5px}
   #fKopf,.fKopf{top:8px}
   #fBild{right:30%}
   #fForm,#fokus #fStart{height:46px;min-height:46px}
@@ -142,7 +143,7 @@ html.fokusAn #fZurStunde{display:none!important}
 }
 
 /* Der Profilknopf bleibt auch in der Vollbildstunde direkt erreichbar. */
-#fokus #fProfil{max-width:clamp(80px,26vw,175px);padding:0 13px;gap:6px;font-size:14px;color:#dcfaf1}
+#fokus #fProfil{max-width:clamp(80px,22vw,175px);padding:0 13px;gap:6px;font-size:14px;color:#dcfaf1}
 #fProfil span,#fZustand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fZustand{max-width:min(25vw,180px)}
 #fokus #fProfil svg{width:17px;height:17px}
@@ -167,18 +168,18 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
 #fInhalt .fGruppe button{flex:1;padding-inline:10px;justify-content:center}
 #fInhalt .fGruppe #fEm23,#fInhalt .fGruppe #fEm12{white-space:normal;text-align:center;line-height:1.26}
 #fInhalt label{width:100%;font-size:13px;font-weight:800;margin-top:9px;color:var(--mint)}
-#fInhalt #fAblauf{border-color:#87edd65c;background:#1c3731;color:#b6f4e2}
 @media(max-width:540px){
   #fokus .fKopf{gap:7px;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
   #fokus .fMarke{gap:7px}
-  #fokus #fProfil{padding:0 10px;font-size:13px}
+  #fokus #fProfil{padding:0}
+  #fProfil span{display:none}
+  #fokus #fProfil svg{width:20px;height:20px}
+  #fZustand{max-width:calc(100vw - 280px)}
 }
 @media(max-width:370px){
   #fokus .fKopf{gap:5px}
-  #fokus .fMarke span{width:34px;height:36px;border-radius:12px}
-  #fokus #fProfil svg{display:none}
-  #fokus #fProfil{max-width:23vw;font-size:12px;padding:0 8px}
-  #fZustand{font-size:11px}
+  #fokus .fMarke span{display:none}
+  #fZustand{font-size:11px;max-width:calc(100vw - 230px)}
   html.fokusAn #lernprofil{padding:15px}
   html.fokusAn #lernprofil button{font-size:13px;padding-inline:10px}
 }
@@ -220,3 +221,133 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
  #fsSong .fsZeile{gap:4px}
  #fsSong .fsRaster{grid-template-columns:1.07fr 1.1fr .72fr}
 }
+
+/* TikTok · Video und Unterricht bleiben in einem Dialog. */
+#fTik{flex:1 1 100%;min-width:0}
+#fTik .ftZeile{display:flex;align-items:center;gap:6px;margin:7px 0}
+#fTik .ftZeile :is(button,a){flex:1;justify-content:center;text-align:center;padding:8px 5px;line-height:1.3;font-size:13px}
+#fTik #fTikLaden,#fTik #fTikUeben{background:var(--lim);color:#132317;font-weight:800}
+#fTik #fTikMikro{background:#81e9cf;color:#102c23;font-weight:800}
+#fTik #fTikOriginal{color:var(--mint);background:none;border-color:#41675b}
+#fTik #fTikTab{font-size:13px;min-height:40px;padding:6px 12px;margin-top:4px}
+#fTik button:disabled{opacity:.58}
+#fTik p{line-height:1.45;font-size:13px;color:#c2d5cf}
+#fTik h3{font-size:15px;border-top:1px solid #36554a;padding-top:13px;margin-top:13px}
+#fTikFilm iframe{display:block;width:100%;height:clamp(235px,39dvh,450px);border:0;background:#07110e;border-radius:14px}
+#fTikDauer{flex:0 0 82px;margin:0}
+#fTikAkkorde{display:block;width:100%;margin:6px 0 8px;padding:9px 12px;min-height:46px;color:#fff;background:#0d1916;border:1px solid #65877b;border-radius:13px;font-size:16px}
+#fTikAkkorde::placeholder{color:#acbfb9}
+#fTik .ftZeile :focus-visible,#fTik #fTikAkkorde:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+
+/* Zwei 4/4-Takte, je eine Zeile mit Griff und acht Positionen. */
+#fokus #fTakt.fmTakte{display:grid;grid-template-columns:1.15fr repeat(8,minmax(0,1fr));gap:3px;margin-top:8px}
+#fTakt.fmTakte b{display:grid;place-items:center;color:#d9fae9;font-size:14px}
+#fTakt.fmTakte span{height:52px;font-size:17px;border-radius:8px;line-height:1.06;gap:2px}
+#fTakt.fmTakte span small{font-size:10px}
+#fTakt.fmTakte .fmBetont{box-shadow:inset 0 3px #ffce7f}
+#fTakt.fmTakte .fmGut{background:#69e4c9;color:#072721}
+#fTakt.fmTakte .fmFehlt{background:#ffb696;color:#331910}
+#fTakt.fmTakte .jetzt{background:var(--lim);color:#122017;outline:2px solid #fff8}
+#fmKurs{flex:1;min-width:0}
+#fmKurs .fmZeile,#fmListe{display:flex;gap:5px}
+#fmKurs button{font-size:13px;line-height:1.26;min-height:43px;text-align:center;justify-content:center;flex:1;padding:7px 5px}
+#fmListe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:11px 0;gap:6px}
+#fmListe button{flex-direction:column;align-items:flex-start;font-size:13px;text-align:left;padding:9px 10px}
+#fmListe button small{font-size:11px;opacity:.84}
+#fmKurs label{display:block}
+#fmKurs #fmWechsel{min-height:40px;max-width:100%;font-size:14px;padding:6px 10px;margin:4px 0}
+#fmKurs #fmListe button[aria-pressed=true]{background:#22493e;color:#bbffec;box-shadow:inset 0 0 0 1.5px var(--mint)}
+#fmAufgabe{padding:11px;border-radius:14px;background:#091b17;margin:10px 0}
+#fmStand,#fmKurs p{font-size:13px;line-height:1.4}
+#fmKurs #fmStand{color:#a9e7d4;font-size:12px}
+#fmZiel{font-weight:800;font-size:15px;color:#f6fff9}
+#fmVorschau>div{display:grid;grid-template-columns:1.4fr repeat(8,1fr);margin:4px 0;align-items:center}
+#fmVorschau strong{color:var(--mint);font-size:13px}
+#fmVorschau span{font-weight:700;text-align:center;color:#e1ebe8;border-left:1px solid #73968766}
+#fmVorschau .fmBetont{color:#ffce7f}
+#fmKurs #fmModus{padding:8px 0}
+#fmKurs #fmStart{width:100%;font-size:16px;min-height:48px}
+@media(max-height:610px){
+ #fokus #fTakt.fmTakte span{height:39px;font-size:14px;gap:0}
+ #fokus:has(#fTakt.fmTakte:not([hidden])) #fPult{gap:4px}
+ #fokus:has(#fTakt.fmTakte:not([hidden])) #fText{font-size:13px;line-height:1.1;margin:3px 0}
+}
+
+/* Start und Kurswahl. Selten gebrauchte Einstellungen bleiben eingeklappt. */
+#fWege,#fSongSuche{display:flex;gap:8px;width:100%}
+#fWege{gap:0;align-items:center;justify-content:space-around}
+#fokus #fWege button{min-width:0;background:none;border:0;border-radius:12px;color:#eaf4ed;font-size:14px;gap:7px;padding:0 10px}
+#fokus #fWege button[aria-expanded=true],#fokus #fWege button:hover{background:#e6fff013;color:var(--mint)}
+#fokus #fWege svg,#fokus #fMenu svg{width:19px;height:19px;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fokus #fWege svg{color:var(--mint)}
+#fokus #fMikro{font-size:12px;color:#c4d0cb}
+#fokus #fMikro:not(.aktiv)[aria-pressed=true] i{background:none;border:1.5px solid var(--mint);width:9px;height:9px}
+#fokus .fKopf #fProfil,#fokus .fKopf #fStimme,#fokus .fKopf #fSprache{background:#0b1b1799}
+#fokus .fKopf #fMenu{color:#14241c;background:var(--fg)}
+#fokus .fKopf #fMenu svg{width:22px;height:22px}
+#fokus.laeuft #fWege,#fokus:has(#fPuls:not([hidden])) #fWege,#fokus:has(#fsZurueck:not([hidden])) #fWege{display:none}
+#fSongSuche input{flex:1;min-width:0;background:#0a1915;color:#fff;border:1px solid #639686;border-radius:12px;padding:0 10px;font-size:16px}
+#fSongSuche input::placeholder{color:#b1ccc2}
+#fHauptmenue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+#fHauptmenue button{padding:9px 5px;justify-content:center;text-align:center;font-size:14px}
+#fInhalt:has(.fFach){gap:0}
+#fInhalt:has(.fFach)>h3{margin:18px 0 8px}
+#fInhalt .fFach{width:100%;margin:0;border-bottom:1px solid #314740;padding:0}
+#fInhalt .fFach summary{display:flex;align-items:center;gap:10px;cursor:pointer;color:#edf4f1;font-size:15px;font-weight:700;min-height:57px}
+#fInhalt .fFach summary:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+#fInhalt .fFach summary::-webkit-details-marker{display:none}
+#fInhalt .fFach summary small{color:#a9c4b9;font-size:13px;font-weight:550;margin-left:auto;font-variant-numeric:tabular-nums}
+#fInhalt .fFach summary:after{content:'';border:solid #abc7bc;border-width:0 2px 2px 0;transform:rotate(45deg);width:7px;height:7px;margin:-3px 4px 0;flex-shrink:0}
+#fInhalt .fFach[open] summary{color:var(--mint)}
+#fInhalt .fFach[open] summary:after{transform:rotate(225deg);margin-top:3px}
+#fInhalt .fFach>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 0 16px}
+#fInhalt .fFach>div>:not(button),#fInhalt .fFach button:only-child,#fInhalt .fFach button#fAutomatik,#fInhalt .fFach #fAutomatik+button,#fInhalt .fFach #fAblauf+div>button:first-of-type{grid-column:1/-1}
+#fInhalt .fFach button{font-size:13px;padding:8px;text-align:center}
+#fInhalt .fFach h3:first-child{margin-top:0}
+#fInhalt #fAutomatik{background:transparent;color:#eef7f2;justify-content:space-between;border:0;padding-inline:0;text-align:left}
+#fInhalt #fAutomatik:after{content:'';width:42px;height:24px;flex-shrink:0;border-radius:18px;background:radial-gradient(circle at 12px,#fff 8px,transparent 9px) #48615a}
+#fInhalt #fAutomatik[aria-pressed=true]:after{background:radial-gradient(circle at 30px,#11261b 8px,transparent 9px) var(--lim)}
+#fTempoLeiste{display:flex;align-items:center;gap:12px}
+#fTempoLeiste button{font-size:20px;font-variant-numeric:tabular-nums}
+#fTempoLeiste button:disabled{opacity:.5}
+#fTempoLeiste #fTempo{height:44px;min-width:0;flex:1;accent-color:var(--lim);cursor:pointer}
+#fsSong #fsWechsel{width:100%;margin-top:7px;border-color:#477e70;color:var(--mint);background:transparent}
+@media(max-width:370px),(orientation:landscape) and (max-width:790px){
+ #fokus #fWege button{padding:4px;font-size:13px;gap:4px}
+ #fokus #fWege svg{width:16px}
+ #fHauptmenue button{font-size:13px}
+ #fInhalt .fFach summary{gap:6px;font-size:14px}
+ #fInhalt .fFach summary small{font-size:12px}
+}
+@media(orientation:landscape) and (max-width:680px){
+ #fokus #fWege svg{display:none}
+}
+@media(max-height:610px){
+ #fokus #fWege button{min-height:44px}
+}
+
+/* Den Wechsel zwischen Vormachen und Nachspielen direkt an der Pausentaste anbieten. */
+#fokus .fTasten #fNochmal{padding:3px 9px;gap:6px;font-size:13px;line-height:1.12;min-width:110px}
+#fokus #fNochmal span{white-space:normal;max-width:6.5em;text-align:center}
+#fokus .fTasten #fNochmal[aria-pressed=true]{color:#062520;background:var(--mint)}
+#fokus .fTasten #fNochmal svg{width:19px;flex-shrink:0}
+@media(max-width:385px),(orientation:landscape) and (max-width:810px){
+ #fokus .fTasten{gap:5px}
+ #fokus .fTasten #fNochmal{padding:3px;gap:3px;min-width:102px;font-size:12px}
+ #fokus .fTasten #fStart:has(+ #fNochmal:not([hidden])){padding:0 4px;gap:4px;font-size:14px}
+ #fokus .fTasten #fWeiter{padding:0;min-width:44px}
+}
+
+@media(orientation:landscape) and (max-width:710px){
+ #fokus .fTasten #fNochmal{min-width:46px}
+ #fokus #fNochmal span{display:none}
+ #fModell{top:auto;bottom:6px}
+}
+#fokus .fKopf #fSprache{position:relative;padding:0;color:var(--mint)}
+#fokus .fKopf #fSprache[aria-pressed=true]{background:var(--mint);color:#092017}
+#fokus #fSprache[data-lang=EN]{position:relative}
+#fSprache[data-lang=EN]::after{content:'EN';position:absolute;bottom:0;right:0;background:#123c32;color:var(--mint);font-size:10px;padding:0 3px;border-radius:4px}
+#fmDetail{border:1px solid #415c53;border-radius:13px;padding:0 12px;margin:8px 0;color:#effff9}
+#fmDetail summary{font-size:14px;font-weight:750;cursor:pointer;padding:11px 0}
+#fmKurs #fmHoeren{width:100%;background:var(--mint);color:#07271b}
+#fmKurs #fmDetail p{margin:10px 0}
