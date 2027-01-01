@@ -24339,3 +24339,118 @@ gid://shopify/Product/16863768379783	8->1	Kurze Steppjacke mit Stehkragen
 gid://shopify/Product/16864009912711	114->0	Pumps mit Spitze und Blockabsatz
 gid://shopify/Product/16864509067655	17->0	Ultraschall-Gesichtspflegegerät mit Titan-Kopfdoppelkopf
 gid://shopify/Product/16864659145095	99->0	Uhr mit grossem Zifferblatt, Quarz
+gid://shopify/Product/15427229974913	13->0	Schweiz-Sticker «Edelwyss» · 1 Stück
+gid://shopify/Product/15427230007681	18->0	Schweiz-Sticker «Schwiizerchrüz» · 1 Stück
+gid://shopify/Product/15427230073217	9->0	Schweiz-Sticker «Fondue» · 1 Stück
+gid://shopify/Product/15427230105985	9->0	Schweiz-Sticker «Raclette» · 1 Stück
+gid://shopify/Product/15427230237057	9->0	Schweiz-Sticker «Hoi zäme» · 1 Stück
+gid://shopify/Product/15427230302593	8->0	Schweiz-Sticker «Murmeli» · 1 Stück
+gid://shopify/Product/15427235905921	8->0	Sticker «Grüner Alien» · 1 Stück
+gid://shopify/Product/15427235938689	10->0	Sticker «Alpaka» · 1 Stück
+gid://shopify/Product/15427236036993	20->0	Sticker «Anime-Augen» · 1 Stück
+gid://shopify/Product/15427236102529	16->0	Sticker «Berge mit Sonne» · 1 Stück
+gid://shopify/Product/15427236135297	29->0	Sticker «Gemüse» · 1 Stück
+gid://shopify/Product/15427236168065	27->0	Sticker «Axolotl» · 1 Stück
+gid://shopify/Product/15427236200833	56->1	Sticker «Vintage-Kamera» · 1 Stück
+gid://shopify/Product/15427236233601	40->0	Sticker «Café Roasters» · 1 Stück
+gid://shopify/Product/15427236266369	44->1	Sticker «Mountain Explorer» · 1 Stück
+gid://shopify/Product/15427236299137	37->0	Sticker «Musikfestival» · 1 Stück
+gid://shopify/Product/15427236364673	53->3	Sticker «Skate Crew» · 1 Stück
+gid://shopify/Product/15427236594049	8->0	Sticker «Donut» · 1 Stück
+gid://shopify/Product/15427236626817	15->0	Sticker «Baseball» · 1 Stück
+gid://shopify/Product/15427236692353	17->0	Sticker «Fledermaus» · 1 Stück
+gid://shopify/Product/15427236757889	8->0	Sticker «Bücherstapel» · 1 Stück
+gid://shopify/Product/15427236823425	33->0	Sticker «Boombox» · 1 Stück
+gid://shopify/Product/15427236888961	20->0	Sticker «Boxhandschuh» · 1 Stück
+gid://shopify/Product/15427236921729	20->0	Sticker «Burger» · 1 Stück
+gid://shopify/Product/15427236987265	22->0	Sticker «Kaktus im Sonnenuntergang» · 1 Stück
+gid://shopify/Product/15427237052801	15->1	Sticker «Musikkassette» · 1 Stück
+gid://shopify/Product/15427237216641	43->0	Sticker «Katze im Weltall» · 1 Stück
+gid://shopify/Product/15427237314945	18->2	Sticker «1. August» · 1 Stück
+gid://shopify/Product/15427237708161	17->0	Sticker «Chalet» · 1 Stück
+gid://shopify/Product/15427237937537	13->3	Sticker «Eidgenoss» · 1 Stück
+gid://shopify/Product/15427237970305	33->0	Sticker «Enzian» · 1 Stück
+gid://shopify/Product/15427238003073	9->1	Sticker «Es git nu eis Züri» · 1 Stück
+gid://shopify/Product/15427238035841	30->1	Sticker «Fasnachtsmaske» · 1 Stück
+gid://shopify/Product/15427238068609	10->2	Sticker «Feierabig» · 1 Stück
+gid://shopify/Product/15427238101377	14->0	Sticker «Fondue-Caquelon» · 1 Stück
+gid://shopify/Product/15427238396289	36->1	Sticker «Prosit» · 1 Stück
+gid://shopify/Product/15427238429057	9->1	Sticker «Sali zäme» · 1 Stück
+gid://shopify/Product/15427238527361	18->3	Sticker «Znüni» · 1 Stück
+gid://shopify/Product/15427238625665	8->0	Sticker «Chamäleon» · 1 Stück
+gid://shopify/Product/15427238691201	10->0	Sticker «Käse» · 1 Stück
+gid://shopify/Product/15427238723969	34->3	Sticker «Kirschkuchen» · 1 Stück
+gid://shopify/Product/15427238855041	20->0	Sticker «Cocktail» · 1 Stück
+gid://shopify/Product/15427238920577	20->0	Sticker «Kokosnuss» · 1 Stück
+gid://shopify/Product/15427239182721	19->0	Sticker «Gipfeli» · 1 Stück
+gid://shopify/Product/15427239215489	8->0	Sticker «Cupcake» · 1 Stück
+gid://shopify/Product/15427239248257	9->0	Sticker «Reh» · 1 Stück
+gid://shopify/Product/15427239281025	33->1	Sticker «D20-Würfel» · 1 Stück
+gid://shopify/Product/15427239379329	10->0	Sticker «Ente» · 1 Stück
+gid://shopify/Product/15427239510401	17->0	Sticker «Flamme» · 1 Stück
+gid://shopify/Product/15427239969153	33->0	Sticker «Pommes frites» · 1 Stück
+gid://shopify/Product/15427240001921	14->0	Sticker «Frosch» · 1 Stück
+gid://shopify/Product/15427240067457	29->0	Sticker «Gamer» · 1 Stück
+gid://shopify/Product/15427240100225	29->0	Sticker «Gaming-Headset» · 1 Stück
+gid://shopify/Product/15427240132993	25->0	Sticker «Gecko» · 1 Stück
+gid://shopify/Product/15427240165761	8->0	Sticker «Gespenst» · 1 Stück
+gid://shopify/Product/15427240198529	23->0	Sticker «Geschenk» · 1 Stück
+gid://shopify/Product/15427240264065	16->0	Sticker «Ziege» · 1 Stück
+gid://shopify/Product/15427240395137	8->0	Sticker «Kopfhörer» · 1 Stück
+gid://shopify/Product/15427240427905	31->1	Sticker «Igel» · 1 Stück
+gid://shopify/Product/15427240526209	42->0	Sticker «Einhorn» · 1 Stück
+gid://shopify/Product/15427240558977	9->0	Sticker «Hotdog» · 1 Stück
+gid://shopify/Product/15427240657281	13->0	Sticker «Eishockey» · 1 Stück
+gid://shopify/Product/15427240722817	15->0	Sticker «Känguru» · 1 Stück
+gid://shopify/Product/15427240853889	10->0	Sticker «Marienkäfer» · 1 Stück
+gid://shopify/Product/15427241247105	32->0	Sticker «Affe» · 1 Stück
+gid://shopify/Product/15427241542017	24->0	Sticker «Oktopus» · 1 Stück
+gid://shopify/Product/15427241607553	19->0	Sticker «Eule» · 1 Stück
+gid://shopify/Product/15427241640321	13->0	Sticker «Farbpalette» · 1 Stück
+gid://shopify/Product/15427241673089	18->0	Sticker «Palmeninsel» · 1 Stück
+gid://shopify/Product/15427241705857	9->0	Sticker «Pancakes» · 1 Stück
+gid://shopify/Product/15427241804161	66->1	Sticker «Peace» · 1 Stück
+gid://shopify/Product/15427241869697	10->0	Sticker «Pfau» · 1 Stück
+gid://shopify/Product/15427241902465	10->0	Sticker «Schwein» · 1 Stück
+gid://shopify/Product/15427242000769	29->0	Sticker «Tischtennis» · 1 Stück
+gid://shopify/Product/15427242099073	22->0	Sticker «Erde» · 1 Stück
+gid://shopify/Product/15427242230145	27->1	Sticker «Popcorn» · 1 Stück
+gid://shopify/Product/15427242262913	11->0	Sticker «Brezel» · 1 Stück
+gid://shopify/Product/15427242295681	44->0	Sticker «Kürbis» · 1 Stück
+gid://shopify/Product/15427242393985	19->1	Sticker «Waschbär» · 1 Stück
+gid://shopify/Product/15427242426753	17->0	Sticker «Regenbogen» · 1 Stück
+gid://shopify/Product/15427242459521	13->0	Sticker «Ramen» · 1 Stück
+gid://shopify/Product/15427242492289	15->0	Sticker «Roter Panda» · 1 Stück
+gid://shopify/Product/15427242525057	16->0	Sticker «Spielautomat» · 1 Stück
+gid://shopify/Product/15427242557825	50->0	Sticker «Retro-Sonnenuntergang» · 1 Stück
+gid://shopify/Product/15427242688897	16->0	Sticker «Weihnachtsmann» · 1 Stück
+gid://shopify/Product/15427242721665	24->0	Sticker «Satellit» · 1 Stück
+gid://shopify/Product/15427242819969	15->0	Sticker «Muschel» · 1 Stück
+gid://shopify/Product/15427242885505	22->0	Sticker «Schaf» · 1 Stück
+gid://shopify/Product/15427242918273	39->0	Sticker «Sternschnuppe» · 1 Stück
+gid://shopify/Product/15427242983809	48->0	Sticker «Ski Freedom» · 1 Stück
+gid://shopify/Product/15427243016577	13->0	Sticker «Faultier» · 1 Stück
+gid://shopify/Product/15427243049345	25->0	Sticker «Schmelzendes Lachgesicht» · 1 Stück
+gid://shopify/Product/15427243114881	10->0	Sticker «Smoothie» · 1 Stück
+gid://shopify/Product/15427243147649	8->0	Sticker «Schnecke» · 1 Stück
+gid://shopify/Product/15427243311489	11->0	Sticker «Spraydose» · 1 Stück
+gid://shopify/Product/15427243573633	10->0	Sticker «Schoggitafel» · 1 Stück
+gid://shopify/Product/15427243639169	17->0	Sticker «Taco» · 1 Stück
+gid://shopify/Product/15427243737473	15->0	Sticker «Nachtfalter» · 1 Stück
+gid://shopify/Product/15427243770241	16->1	Sticker «Rose True Love» · 1 Stück
+gid://shopify/Product/15427243803009	33->0	Sticker «Totenkopf mit Rosen» · 1 Stück
+gid://shopify/Product/15427243868545	12->0	Sticker «Schwalbe» · 1 Stück
+gid://shopify/Product/15427243901313	14->0	Sticker «Teleskop» · 1 Stück
+gid://shopify/Product/15427243934081	16->2	Sticker «Tennis» · 1 Stück
+gid://shopify/Product/15427244065153	14->0	Sticker «Breathe» · 1 Stück
+gid://shopify/Product/15427244163457	12->1	Sticker «Game Over» · 1 Stück
+gid://shopify/Product/15427244228993	57->1	Sticker «Good Vibes Only» · 1 Stück
+gid://shopify/Product/15427244589441	19->0	Sticker «Plant Powered» · 1 Stück
+gid://shopify/Product/15427244654977	12->3	Sticker «Stay Wild» · 1 Stück
+gid://shopify/Product/15427244786049	14->0	Sticker «Vegan» · 1 Stück
+gid://shopify/Product/15427244818817	15->3	Sticker «Wild & Free» · 1 Stück
+gid://shopify/Product/15427244917121	22->0	Sticker «Tukan» · 1 Stück
+gid://shopify/Product/15427244982657	21->1	Sticker «Vinyl-Schallplatte» · 1 Stück
+gid://shopify/Product/15427245015425	39->0	Sticker «Volleyball» · 1 Stück
+gid://shopify/Product/15427245048193	26->0	Sticker «Wolf» · 1 Stück
+gid://shopify/Product/15427283878273	8->2	Stofftasche «Enzian» mit blauer Blüte

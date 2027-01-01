@@ -27456,3 +27456,5 @@ gid://shopify/Product/16827072872839	Farbe	gid://shopify/ProductOptionValue/6037
 gid://shopify/Product/16800288670087	Menge	gid://shopify/ProductOptionValue/60387646570887	1PCS	1 Stück	2026-12-29T21:01Z
 gid://shopify/Product/16800288670087	Menge	gid://shopify/ProductOptionValue/60387646603655	2PCS	2 Stück	2026-12-29T21:01Z
 gid://shopify/Product/16853758476679	Farbe	gid://shopify/ProductOptionValue/60406782755207	Apricot-Petrol	Aprikose-Petrol	2026-12-30T18:17Z
+gid://shopify/Product/15455520850305	Farbe	gid://shopify/ProductOptionValue/58677913649543	Rosa blau Lotus Root Starch	Rosa-Blau-Altrosa	2027-01-01T08:27Z
+gid://shopify/Product/15455520850305	Farbe	gid://shopify/ProductOptionValue/58677913715079	Khaki rosa Lotus Root Starch	Khaki-Rosa-Altrosa	2027-01-01T08:27Z
