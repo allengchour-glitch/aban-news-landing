@@ -245,5 +245,17 @@
    "gid://shopify/MediaImage/78445398983047",
    "gid://shopify/MediaImage/78445399015815"
   ]
+ },
+ "bild:gid://shopify/Product/16800315539847": {
+  "titel": "Lippenstift-Set mit 6 samtmatten Farben",
+  "reihenfolge": [
+   "gid://shopify/MediaImage/78619430453639",
+   "gid://shopify/MediaImage/78619430519175",
+   "gid://shopify/MediaImage/78619430551943",
+   "gid://shopify/MediaImage/78619430584711",
+   "gid://shopify/MediaImage/78619430617479",
+   "gid://shopify/MediaImage/78619430650247",
+   "gid://shopify/MediaImage/78619430683015"
+  ]
  }
 }
