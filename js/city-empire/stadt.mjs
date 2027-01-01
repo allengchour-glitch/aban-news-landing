@@ -318,11 +318,33 @@ export function stadt(node,waehle){
   }
   if(u>=1){effekt=null;kran.visible=false;bauplatz=-1;bauteile.length=0}
  }
- const labels=[]
+ // Alle Schilder teilen sich eine Textur und werden zusammen gezeichnet.
+ const labels=[],atlas=document.createElement('canvas'),kachel=document.createElement('canvas')
+ atlas.width=672;atlas.height=216;kachel.width=112;kachel.height=72
+ const tafel=new T.CanvasTexture(atlas),flaeche=new T.BufferGeometry()
+ const ecken=new T.BufferAttribute(new Float32Array(18*12),3)
+ const uv=[],index=[],kante=new T.Vector3(),blick=new T.Quaternion()
  for(let i=0;i<18;i++){
-  const cv=document.createElement('canvas');cv.width=112;cv.height=72
-  const map=new T.CanvasTexture(cv),m=new T.Sprite(new T.SpriteMaterial({map,depthTest:false,depthWrite:false}))
-  m.scale.set(1.53,.99,1);m.renderOrder=5;sc.add(m);labels.push(m)
+  const [x,z]=P(i,7.79),u=i%6,v=Math.floor(i/6),n=i*4
+  labels.push({x,z,u,v})
+  for(let k=0;k<4;k++)uv.push((u+k%2)/6,1-(v+Math.floor(k/2))/3)
+  index.push(n,n+2,n+1,n+1,n+2,n+3)
+ }
+ flaeche.setIndex(index);flaeche.setAttribute('position',ecken)
+ flaeche.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ const schilder=new T.Mesh(flaeche,new T.MeshBasicMaterial({map:tafel,transparent:true,depthTest:false,depthWrite:false}))
+ schilder.frustumCulled=false;schilder.renderOrder=5;sc.add(schilder)
+ function ausrichten(){
+  if(!schilder.visible||blick.equals(cam.quaternion))return
+  blick.copy(cam.quaternion)
+  for(let k=0;k<4;k++){
+   kante.set(k%2?.765:-.765,k<2?.495:-.495,0).applyQuaternion(blick)
+   for(let i=0;i<18;i++){
+    const m=labels[i]
+    ecken.setXYZ(i*4+k,m.x+kante.x,.45+kante.y,m.z+kante.z)
+   }
+  }
+  ecken.needsUpdate=true
  }
  // Der ganze Verkehrskreis dreht sich als ein Objekt.
  for(let j=0;j<6;j++){
@@ -460,18 +482,19 @@ export function stadt(node,waehle){
    ausbau();besitz=sign
    vorher=s.land.map(({id,level})=>({id,level}))
   }
+  schilder.visible=!start
   for(const [i,m] of labels.entries()){
-   m.visible=!start
    const q=s.land[i]
    const logo=['◆','★','♛','♥','☀','✦'][s.leute[q.id]?.firma?.logo]||''
-   if(m.userData.besitzer===q.id&&m.userData.logo===logo)continue
-   m.userData.logo=logo
-   m.userData.besitzer=q.id
-   const map=m.material.map,g=map.image.getContext('2d')
+   if(m.besitzer===q.id&&m.logo===logo)continue
+   m.logo=logo
+   m.besitzer=q.id
+   const g=kachel.getContext('2d')
    g.clearRect(0,0,112,72);g.fillStyle=q.id<0?'#10223deb':farben[q.id];g.beginPath();g.roundRect(3,4,106,64,22);g.fill()
    g.fillStyle=q.id<0?sand:stahl;g.font=logo?'bold 37px sans-serif':'bold 44px sans-serif';g.textAlign='center';g.fillText(icons[i]||logo+String(i).padStart(2,'0'),56,logo?49:53)
-   map.needsUpdate=true
-   const [x,z]=P(i,7.79);m.position.set(x,.45,z)
+   const ctx=atlas.getContext('2d')
+   ctx.clearRect(m.u*112,m.v*72,112,72)
+   ctx.drawImage(kachel,m.u*112,m.v*72);tafel.needsUpdate=true
   }
   if(bewegung&&!spar)animation={...bewegung,t:performance.now(),von:winkel}
   else animation=null
@@ -571,7 +594,7 @@ export function stadt(node,waehle){
    }
    regen.attributes.position.needsUpdate=true
   }
-  gl.render(sc,cam)
+  ausrichten();gl.render(sc,cam)
  }
  const kontakte=new Map()
  let abstand=0
