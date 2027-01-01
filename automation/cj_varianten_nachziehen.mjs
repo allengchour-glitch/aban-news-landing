@@ -48,7 +48,7 @@ const LIMIT = Number(process.env.LIMIT || 10);
 const USD_CHF = Number(process.env.USD_CHF || 0.82435);
 const PLAN_DIR = process.env.PLAN_DIR || '/tmp/cj_varianten_plan';
 const LEDGER = process.env.LEDGER || 'dropship/cj_varianten_ledger.txt';
-// Von Hand geprüfte Namen je Produkt (26.12.2026): {handle: {werte:{CJ:Deutsch}, namen:{CJ-Option:Deutsch}, nur:'regex', ohne:'regex', hinweis:'Satz'}}.
+// Von Hand geprüfte Namen je Produkt (26.12.2026): {handle: {werte:{CJ:Deutsch}, namen:{CJ-Option:Deutsch}, nur:'regex', ohne:'regex', schnitt:'regex mit einer Gruppe je Option', hinweis:'Satz'}}.
 // Solche Produkte brauchen keine KI-Übersetzung und dürfen bis 100 Varianten haben; `nur`/`ohne` wählen die CJ-Varianten am Schlüssel aus.
 const HAND_DATEI = process.env.HAND_DATEI || new URL('../dropship/auswahl-handuebersetzt.json', import.meta.url);
 const HAND = existsSync(HAND_DATEI) ? JSON.parse(readFileSync(HAND_DATEI, 'utf8')) : {};
@@ -181,7 +181,7 @@ export async function plane({ q, cj, handle, tmp }) {
   const MAXV = hand ? 100 : Number(process.env.MAX_VARIANTEN || 40);
   if (vs.length > MAXV) return { handle, ergebnis: 'UEBERSPRUNGEN', grund: `viele CJ-Varianten (${vs.length} > ${MAXV}) — später, wenn das Tageskontingent reicht` };
 
-  const zer = zerlegeOptionen(c.productKeyEn, vs.map(v => ({ vid: v.vid, key: v.key })));
+  const zer = zerlegeOptionen(c.productKeyEn, vs.map(v => ({ vid: v.vid, key: v.key })), hand?.schnitt ? { schnitt: hand.schnitt } : {});
   let aw = baueAuswahl(zer, hand ? { hand } : {});
   let uebersetzung = null, kiAusfall = false;
   // KI bewusst aus (der Workflow setzt das, wenn der Probeaufruf scheitert: Guthaben leer, Schlüssel fehlt): Produkte mit unsicheren Werten gar nicht erst planen (spart die CJ-Frachtabfragen)

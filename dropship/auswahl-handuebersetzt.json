@@ -4895,5 +4895,530 @@
    "Z": "Z"
   },
   "nur": "-January$"
+ },
+ "mecca-bauklotz-623200": {
+  "ohne": "^Set1$",
+  "namen": {
+   "Color": "Modell"
+  },
+  "werte": {
+   "Saudi Arabia Mai": "Kaaba",
+   "Set2": "Kaaba und Felsendom",
+   "Set3": "Kaaba, Felsendom und Moschee"
+  }
+ },
+ "naturliche-magnetische-wimpern-langlebig-618900": {
+  "nur": "W Upgrade$",
+  "namen": {
+   "Specifications": "Modell"
+  },
+  "werte": {
+   "Soft Silk Black": "Modell 1",
+   "Pudding Black": "Modell 2",
+   "Very Black Night": "Modell 3",
+   "Cold Fog Black": "Modell 4",
+   "Ice Crystal Black": "Modell 5",
+   "MM01": "Modell 6",
+   "MM06": "Modell 7",
+   "W01": "Modell 8",
+   "W02": "Modell 9",
+   "W03": "Modell 10",
+   "W04": "Modell 11",
+   "W05": "Modell 12",
+   "W06": "Modell 13",
+   "W Upgrade": "W Upgrade"
+  }
+ },
+ "hd-wasserdichter-endoskop-mit-bildschirm-b72685": {
+  "nur": "^(A )?(1|5|10)M-Dual lens$",
+  "namen": {
+   "Style": "Ausführung",
+   "Model": "Kamera"
+  },
+  "werte": {
+   "1M": "Pistolengriff, Kabel 1 m",
+   "5M": "Pistolengriff, Kabel 5 m",
+   "10M": "Pistolengriff, Kabel 10 m",
+   "A 1M": "Handgerät, Kabel 1 m",
+   "A 5M": "Handgerät, Kabel 5 m",
+   "A 10M": "Handgerät, Kabel 10 m",
+   "Dual lens": "zwei Linsen"
+  }
+ },
+ "seilzug-trainingsgerat-mit-kletterseil-0c1d1d": {
+  "namen": {
+   "Color": "Ausführung"
+  },
+  "werte": {
+   "Set 1": "Set mit Stange und Umlenkrolle",
+   "Set 2": "Set mit Stange, Umlenkrolle und Trizepsseil",
+   "Color biceps muscle rope 70cm": "Trizepsseil 70 cm, Schwarz und Rot",
+   "Color biceps muscle rope 90cm": "Trizepsseil 90 cm, Schwarz und Rot",
+   "Double head": "Trizepsseil mit zwei Enden, Schwarz",
+   "Single head": "Zugseil mit einem Ende, Schwarz"
+  },
+  "nur": "^Set [12]$"
+ },
+ "massagepistole-mit-4-aufsatzen-e7b240": {
+  "nur": "^EU-",
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "EU": "EU",
+   "A2 lucid": "Transparent",
+   "Black": "Schwarz",
+   "Carbon fiber": "Carbon-Optik",
+   "Silver": "Silber",
+   "EVA box": "EVA-Koffer"
+  }
+ },
+ "kidus-80-beech-holzbausteine-e44eef": {
+  "namen": {
+   "Color": "Ausführung"
+  },
+  "werte": {
+   "Type2": "Bunt, 80 Stück im Eimer",
+   "100blocks original": "Natur, 100 Stück"
+  }
+ },
+ "mosaik-puzzle-set-17-8-8-cm-909120": {
+  "ohne": "^Benz",
+  "namen": {
+   "Color": "Modell"
+  },
+  "werte": {
+   "G63 Black Knight": "Geländewagen, Schwarz matt",
+   "G63 Mairui white": "Geländewagen, Weiss",
+   "G63 Mairui black": "Geländewagen, Schwarz mit Dachträger",
+   "AMG GTR": "Sportwagen, Grau und Gelb",
+   "Flaming Horse Orange": "Geländewagen, Orange",
+   "Land Rover Defender": "Geländewagen, Grau",
+   "Defender": "Expeditionswagen, Gelb",
+   "Discovery4": "Familien-SUV, Dunkelgrau",
+   "Kuluze V2": "Geländewagen, Gelb und Weiss",
+   "Tantu 4X4 Blue": "Pick-up, Blau",
+   "Tantu 4X4 yellow": "Pick-up, Gelb"
+  }
+ },
+ "led-mini-steuerung-mit-anschlusskabeln-625600": {
+  "namen": {
+   "Color": "Ausführung"
+  },
+  "werte": {
+   "HGLRCLEDMINI38mm": "4 Leisten zu 38 mm mit Steuerung",
+   "HGLRCLEDLite25mm": "4 Leisten zu 25 mm mit Steuerung",
+   "LED Mini Controller": "nur Steuerung",
+   "HGLRC": "HGLRC"
+  }
+ },
+ "katzenstreu-filterbeutel-mit-zugband-7-stuck-654700": {
+  "namen": {
+   "Style": "Ausführung",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Set 1": "6 mit Löchern, 1 ohne",
+   "Set 2": "7 ohne Löcher",
+   "S": "S, 79 × 46 cm",
+   "L": "L, 94 × 46 cm"
+  }
+ },
+ "gehause-lichtblende-fur-netzteilabdeckung-734784": {
+  "ohne": "^ROG",
+  "namen": {
+   "style": "Ausführung"
+  },
+  "werte": {
+   "Musical note pattern  30cm": "Blende mit Notenmuster, 30 cm",
+   "Musical note pattern  32cm": "Blende mit Notenmuster, 32 cm",
+   "Standard controller": "nur Steuerung mit Fernbedienung",
+   "Synchronous controller": "nur Steuerung, mit Mainboard-Anschluss"
+  }
+ },
+ "metallarmband-mit-doppelreihigen-strasssteinen-292800": {
+  "schnitt": "^(.+?)\\s*-(\\d+-\\d+.*)$",
+  "namen": {
+   "Color": "Farbe",
+   "style": "Für Uhrengrösse"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Rose gold": "Roségold",
+   "Silver": "Silber",
+   "38-40MM": "38 und 40 mm",
+   "42-44MM": "42 und 44 mm",
+   "Black ": "Schwarz"
+  }
+ },
+ "katzen-und-hundeneckband-735360": {
+  "schnitt": "^(.+?)\\s*-(\\d+-\\d+.*)$",
+  "namen": {
+   "Size": "Halsumfang"
+  },
+  "werte": {
+   "Brown": "Braun",
+   "20-23cm": "20 bis 23 cm",
+   "23-26cm": "23 bis 26 cm",
+   "26-29cm": "26 bis 29 cm",
+   "29-35cm": "29 bis 35 cm"
+  }
+ },
+ "corn-fleece-tatami-kissen-c3c548": {
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "Brown": "Braun",
+   "Pea green": "Erbsengrün",
+   "Blue": "Blau",
+   "Navy Blue": "Marineblau",
+   "Pink": "Rosa",
+   "Light Blue": "Hellblau",
+   "Orange": "Orange",
+   "48×48cm": "48 × 48 cm",
+   "48x48cm": "48 × 48 cm"
+  }
+ },
+ "atmungsaktiver-keramik-blumentopf-aus-lila-ton-607900": {
+  "nur": "^(Gao Lan Medium|Gao Lan Large|Galant Large|Gao Lan Super Large|Blue High Blue Medium|Blue High Blue Large|Blue Galant Large|Blue Oversized|Light Green High Blue Medium|Light Green High Blue Large|Light Green Extra Large|Light Green Oversized|Yellow High Blue Medium|Yellow High Blue Large|Yellow Galant Large|Yellow Oversized)-",
+  "namen": {
+   "Color": "Farbe und Grösse"
+  },
+  "werte": {
+   "Gao Lan Medium": "Braun, 17 × 25 cm",
+   "Gao Lan Large": "Braun, 20,5 × 27 cm",
+   "Galant Large": "Braun, 23,5 × 29,5 cm",
+   "Gao Lan Super Large": "Braun, 26 × 32 cm",
+   "Blue High Blue Medium": "Blau, 17 × 25 cm",
+   "Blue High Blue Large": "Blau, 20,5 × 27 cm",
+   "Blue Galant Large": "Blau, 23,5 × 29,5 cm",
+   "Blue Oversized": "Blau, 26 × 32 cm",
+   "Light Green High Blue Medium": "Graugrün, 17 × 25 cm",
+   "Light Green High Blue Large": "Graugrün, 20,5 × 27 cm",
+   "Light Green Extra Large": "Graugrün, 23,5 × 29,5 cm",
+   "Light Green Oversized": "Graugrün, 26 × 32 cm",
+   "Yellow High Blue Medium": "Ockergelb, 17 × 25 cm",
+   "Yellow High Blue Large": "Ockergelb, 20,5 × 27 cm",
+   "Yellow Galant Large": "Ockergelb, 23,5 × 29,5 cm",
+   "Yellow Oversized": "Ockergelb, 26 × 32 cm",
+   "Medium Purple Sand": "Ton"
+  }
+ },
+ "memory-cotton-schmetterlingskissen-mit-gelschi-61e6eb": {
+  "ohne": "^2XGel",
+  "namen": {
+   "Color": "Farbe",
+   "Dimensions": "Grösse"
+  },
+  "werte": {
+   "Gel Navy": "Marineblau, mit Gel",
+   "Blue": "Blaue Gelfläche, ohne Bezug",
+   "Gel Grey": "Grau, mit Gel",
+   "Navy": "Marineblau",
+   "Silver Grey": "Silbergrau",
+   "Gel Purple": "Violett, mit Gel",
+   "Coffee": "Braun",
+   "Beige": "Beige",
+   "Gel Beige": "Beige, mit Gel",
+   "Gel White": "Weiss, mit Gel",
+   "Purple": "Violett",
+   "50X30cm": "50 × 30 cm",
+   "50x30x10cm": "50 × 30 cm",
+   "50×30×10cm": "50 × 30 cm",
+   "60X34cm": "60 × 34 cm",
+   "60x40x11cm": "60 × 40 cm",
+   "60×40×11cm": "60 × 40 cm"
+  }
+ },
+ "wasserdichter-rucksack-aus-nylon-20-35-l-946368": {
+  "ohne": "^Purplish Red-",
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse"
+  },
+  "werte": {
+   "Red": "Rot",
+   "Wine Red": "Pink",
+   "Purple": "Violett",
+   "Black": "Schwarz",
+   "Khaki": "Khaki",
+   "Brown": "Dunkelbraun",
+   "Lake Blue": "Türkis",
+   "Sapphire Blue": "Marineblau",
+   "Gray": "Grau",
+   "Army Color": "Olivgrün",
+   "Purplish Red": "Beere",
+   "Light Purple": "Helles Violett",
+   "T1368": "Klein, 27 × 37 cm",
+   "T0989": "Mittel, 31 × 42 cm",
+   "T1377": "Gross, 33 × 47 cm"
+  }
+ },
+ "malset-mit-zeichenbrett-fur-kinder-241344": {
+  "ohne": "^8rowsof",
+  "namen": {
+   "Color": "Malvorlagen"
+  },
+  "werte": {
+   "8rows of paints 8pens 1ap": "Hasen und Tiere",
+   "8rows of pigments 8pens 1pa": "Fische und Tiere",
+   "8rows of pigments 8pens 1pb": "Mädchen und Puppen",
+   "19X27CM": "19 × 27 cm",
+   "50pictures": "50 Bilder"
+  }
+ },
+ "3d-masken-stativ-aus-umweltfreundlichem-kunsts-440a59": {
+  "nur": "-100pcs$",
+  "namen": {
+   "Color": "Grösse",
+   "Quantity": "Menge"
+  },
+  "werte": {
+   "X2 1": "Gross, 11 × 9 cm",
+   "X2 3": "Klein, 10 × 8 cm",
+   "100pcs": "100 Stück"
+  }
+ },
+ "armbanduhr-mit-doppelkalender-quarz-658200": {
+  "namen": {
+   "Color": "Farbe",
+   "Style": "Modell"
+  },
+  "werte": {
+   "Black Authentic Leather Blue": "Schwarz, Zifferblatt Blau",
+   "Black Authentic Leather Gold": "Schwarz, Zifferblatt Schwarz",
+   "Brown Leather And Blue Surface": "Braun, Zifferblatt Blau",
+   "Brown Leather Black Surface": "Braun, Zifferblatt Schwarz",
+   "Brown Leather Gold Surface": "Braun, Zifferblatt Gold",
+   "Brown Leather White Surface": "Braun, Zifferblatt Weiss",
+   "Male Style": "Herrenmodell, gross",
+   "Female Style": "Damenmodell, klein"
+  }
+ },
+ "herren-chronograph-mit-metallband-und-datumsan-610000": {
+  "namen": {
+   "Color": "Farbe"
+  },
+  "werte": {
+   "2383J Gold": "Gold",
+   "2383JH Gold Black Chain": "Schwarz mit goldenen Zeigern",
+   "2383Y Silver": "Silber",
+   "2383YH Silver Black Chain": "Schwarz mit silbernen Zeigern"
+  }
+ },
+ "sternenhimmel-projektor-29-cm-ef9320": {
+  "namen": {
+   "Color": "Ausführung",
+   "style": "Anschluss"
+  },
+  "werte": {
+   "Black": "Bausatz, warmweisses Licht",
+   "New Talent does not rotate": "Dreifarbig, in vier Stufen dimmbar",
+   "USB": "USB"
+  }
+ },
+ "drahtloser-beamer-232256": {
+  "nur": "-EU$",
+  "namen": {
+   "Specifications": "Speicher",
+   "Electrical outlet": "Stecker"
+  },
+  "werte": {
+   "2G Plus 16g": "2 GB RAM, 16 GB Speicher",
+   "4G Plus 32g": "4 GB RAM, 32 GB Speicher",
+   "EU": "EU"
+  }
+ },
+ "aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben": {
+  "nur": "-EU( WiFi)?$",
+  "namen": {
+   "Color": "Farbe",
+   "Style": "Ausführung"
+  },
+  "werte": {
+   "Deep wood grain": "Dunkles Holz",
+   "Light wood grain": "Helles Holz",
+   "EU": "ohne WLAN",
+   "EU WiFi": "mit WLAN"
+  }
+ },
+ "edelstahl-armreif-couleur-verstellbar-gold": {
+  "namen": {
+   "Color": "Farbe",
+   "style": "Buchstabe"
+  },
+  "werte": {
+   "Silver": "Silberfarben",
+   "Rose Gold": "Roségoldfarben",
+   "Gold": "Goldfarben",
+   "A style": "A",
+   "B style": "B",
+   "C style": "C",
+   "D style": "D",
+   "E style": "E",
+   "F style": "F",
+   "G style": "G",
+   "H Style": "H",
+   "I Style": "I",
+   "J Style": "J",
+   "K Style": "K",
+   "L Style": "L",
+   "M Style": "M",
+   "N Style": "N",
+   "O Style": "O",
+   "P Style": "P",
+   "Q Style": "Q",
+   "R Style": "R",
+   "S Style": "S",
+   "T Style": "T",
+   "U Style": "U",
+   "V Style": "V",
+   "W Style": "W",
+   "XStyle": "X",
+   "Y Style": "Y",
+   "Z Style": "Z"
+  }
+ },
+ "kuhlmatte-fur-hunde-katzen-ice-silk-selbstkuhlend-waschbar": {
+  "nur": "^(Blue|Gray|Pink|Brown|Grey|Dark Brown)-.*-1PCS$",
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Grösse",
+   "quantity": "Menge"
+  },
+  "werte": {
+   "Blue": "Blau",
+   "Gray": "Hellgrau",
+   "Pink": "Rosa",
+   "Brown": "Braun",
+   "Grey": "Dunkelgrau mit Rand",
+   "Dark Brown": "Dunkelbraun mit Rand",
+   "XS": "XS, 40 × 30 cm",
+   "S": "S, 50 × 40 cm",
+   "M": "M, 62 × 50 cm",
+   "L": "L, 70 × 55 cm",
+   "XL": "XL, 100 × 75 cm",
+   "XXL": "XXL, 150 × 100 cm",
+   "1PCS": "1 Stück"
+  }
+ },
+ "glitzer-armband-aus-edelstahl-fur-apple-watch-495040": {
+  "nur": "^(Black|Gold|Rose Gold|Silver)-",
+  "namen": {
+   "Color": "Farbe",
+   "Size": "Für Uhrengrösse",
+   "style": "Ausführung"
+  },
+  "werte": {
+   "Black": "Schwarz",
+   "Gold": "Gold",
+   "Rose Gold": "Roségold",
+   "Silver": "Silber",
+   "38mm": "38 mm",
+   "40mm": "40 mm",
+   "42mm": "42 mm",
+   "44mm": "44 mm",
+   "Strap only": "nur Armband",
+   "Strap and case": "Armband und Gehäuserahmen"
+  }
+ },
+ "kunstleder-fur-taschen-und-tischsets-1-8-mm-stark-282240": {
+  "namen": {
+   "Color": "Typ",
+   "Dimensions": "Farbe laut Farbkarte"
+  },
+  "werte": {
+   "B288": "B288",
+   "Color1": "1 Schwarzblau",
+   "Color2": "2 Aubergine",
+   "Color3": "3 Dunkelblau",
+   "Color4": "4 Petrolblau",
+   "Color5": "5 Dunkelpetrol",
+   "Color6": "6 Dunkelgrau",
+   "Color7": "7 Graugrün",
+   "Color8": "8 Blaugrau",
+   "Color9": "9 Grauviolett",
+   "Color10": "10 Mauve",
+   "Color11": "11 Beere",
+   "Color12": "12 Altrosa dunkel",
+   "Color13": "13 Marineblau",
+   "Color14": "14 Weinrot",
+   "Color15": "15 Himbeerrot",
+   "Color16": "16 Rot",
+   "Color17": "17 Hellrot",
+   "Color18": "18 Pink",
+   "Color19": "19 Rostrot",
+   "Color20": "20 Flieder",
+   "Color21": "21 Taubengrau",
+   "Color22": "22 Jeansblau",
+   "Color23": "23 Hellblaugrau",
+   "Color24": "24 Hellblau",
+   "Color25": "25 Himmelblau",
+   "Color26": "26 Altrosa",
+   "Color27": "27 Rosa",
+   "Color28": "28 Hellrosa",
+   "Color29": "29 Rosa kühl",
+   "Color30": "30 Rotbraun",
+   "Color31": "31 Braun",
+   "Color32": "32 Rosa kräftig",
+   "Color33": "33 Rosabraun",
+   "Color34": "34 Taupe",
+   "Color35": "35 Sand",
+   "Color36": "36 Hellgrau",
+   "Color37": "37 Silbergrau",
+   "Color38": "38 Grau",
+   "Color39": "39 Weiss",
+   "Color40": "40 Reinweiss",
+   "Color41": "41 Violettgrau schimmernd",
+   "Color42": "42 Bronze schimmernd",
+   "Color43": "43 Blaugrau schimmernd",
+   "Color44": "44 Dunkelbraun"
+  }
+ },
+ "u-form-schwangerschaftsschlafkissen-e880a0": {
+  "nur": "^(C Blue|A Pink|Gray|A Yellow|A white|Purple|Blue|D Purple|A green|B Purple|C Pink|Sky blue|G Pink|B Blue|H Pink|Green|B Yellow|C Purple|Dark purple|A gray|E Blue|E Pink|C Yellow|F Pink|Orange|Blue grey|B white|J Pink|B Pink|Red|Brown|Dark gray|D gray|B gray|F blue)-1\\.5kg$",
+  "namen": {
+   "Color": "Farbe",
+   "style": "Gewicht"
+  },
+  "werte": {
+   "C Blue": "Hellblau mit Mond und Sternen",
+   "A Pink": "Pink und Hellblau",
+   "Gray": "Graublau",
+   "A Yellow": "Gelb und Braun",
+   "A white": "Weiss",
+   "Purple": "Flieder und Pink",
+   "Blue": "Hellblau und Pink",
+   "D Purple": "Flieder",
+   "A green": "Hellgrün",
+   "B Purple": "Violett",
+   "C Pink": "Koralle",
+   "Sky blue": "Himmelblau",
+   "G Pink": "Pink und Dunkelgrau",
+   "B Blue": "Blau mit Wolken",
+   "H Pink": "Pink mit Punkten",
+   "Green": "Grün",
+   "B Yellow": "Apricot",
+   "C Purple": "Flieder und Hellblau",
+   "Dark purple": "Dunkelviolett",
+   "A gray": "Hellgrau",
+   "E Blue": "Hellblau und Weiss",
+   "E Pink": "Rosa und Hellblau",
+   "C Yellow": "Gelb",
+   "F Pink": "Rosa und Violett",
+   "Orange": "Orange",
+   "Blue grey": "Hellgrau und Dunkelblau",
+   "B white": "Cremeweiss",
+   "J Pink": "Rosa mit Wolken",
+   "B Pink": "Hellrosa",
+   "Red": "Pinkrot",
+   "Brown": "Braun",
+   "Dark gray": "Dunkelgrau und Hellblau",
+   "D gray": "Hellgrau und Weiss",
+   "B gray": "Hellgrau und Rosa",
+   "F blue": "Türkis mit Hasen",
+   "1.5kg": "1,5 kg"
+  }
  }
 }

@@ -130,3 +130,10 @@ for f in ar1_q.json ar2_q.json ar3_q.json ar1_opt.json ar2_opt.json ar3_opt.json
 cp ar_ledger.txt $Z/listen/auswahl-ledger-0101.txt
 for f in bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl varmedia-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 # ar_fakt.jsonl, ar_keys.jsonl, viele_keys.jsonl (Lieferantendaten) und eusku_aus.json (Kosten) nicht; aw*_dr.json nicht
+# 01.01.2027 spät, zweiter Teil: die letzten 28 Artikel ohne Auswahl, 9 Geräte fest auf eine Ausführung, 33 Namen und Texte
+for f in rest_hand.py letzte_hand.py ar_t4.py ar_t5.py cjkeys2.mjs eusku.mjs; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
+for f in ar5_q.json ar6_q.json ar7_q.json eusku2.json eusku3.json uz_final.json uz2_tag.json rb_kurz.json rc_kurz.json rd_kurz.json ruck_neu.json kuehl_neu.json vm_kl.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+cp ar_ledger.txt $Z/listen/auswahl-ledger-0101.txt
+for f in bildweg-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl varmedia-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# k15*.jsonl, rest_fakt.jsonl, lf.jsonl (Lieferantendaten), eusku2_*.json, eusku3_*.json (Kosten), aw4_dr.json, aw5_dr.json nicht

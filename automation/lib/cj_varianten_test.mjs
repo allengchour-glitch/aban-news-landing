@@ -166,5 +166,22 @@ ist('Hand: zusammengelegt, benannt, nichts unsicher', [handAuswahl.optionen.map(
 ist('Hand: jede Variante behält ihre CJ-Nummer', handAuswahl.varianten.map(v => v.vid + v.werte.Ton + v.werte['Grösse']), ['1GelbS', '2GelbXL', '3ZartrosaS']);
 ist('Hand: zwei gleiche Kombinationen werden abgelehnt', baueAuswahl(zerlegeOptionen('Color-size', [{ key: 'yellow-S', vid: '1' }, { key: 'Amber-S', vid: '2' }, { key: 'Red-S', vid: '3' }, { key: 'Red-M', vid: '4' }]), { hand: { werte: { yellow: 'Gelb', Amber: 'Gelb' } } }).grund, 'Handübersetzung macht zwei Kombinationen gleich');
 
+// --- Schnitt von Hand: Werte mit eigenem Bindestrich (01.01.2027, Uhrenarmband «Black -38-40MM», Halskrause «Brown-20-23cm»)
+const uhrband = [{ key: 'Black -38-40MM', vid: '1' }, { key: 'Black -42-44MM', vid: '2' }, { key: 'Rose gold-38-40MM', vid: '3' }, { key: 'Rose gold-42-44MM', vid: '4' }];
+const handSchnitt = '^(.+?)\\s*-(\\d+-\\d+.*)$';
+ist('Gegenprobe: ohne Schnitt nicht zerlegbar', zerlegeOptionen('Color-style', uhrband).ok, false);
+ist('Schnitt: Farbe und Spanne getrennt', zerlegeOptionen('Color-style', uhrband, { schnitt: handSchnitt }).zeilen.map(z => z.werte.join('|')), ['Black|38-40MM', 'Black|42-44MM', 'Rose gold|38-40MM', 'Rose gold|42-44MM']);
+ist('Schnitt: eine Variante passt nicht → abgelehnt', zerlegeOptionen('Color-style', [...uhrband, { key: 'Silver', vid: '5' }], { schnitt: handSchnitt }).ok, false);
+ist('Schnitt: falsche Zahl von Gruppen → abgelehnt', zerlegeOptionen('Color-style', uhrband, { schnitt: '^(.+)$' }).ok, false);
+ist('Schnitt: doppelte Kombination → abgelehnt', zerlegeOptionen('Color-style', [...uhrband, { key: 'Black-38-40mm', vid: '6' }], { schnitt: handSchnitt }).ok, false);
+ist('Schnitt: Leerzeichen am Rand fallen weg', zerlegeOptionen('Color-style', uhrband, { schnitt: '^([^-]+)-(.*)$' }).zeilen[0].werte, ['Black', '38-40MM']);
+ist('Schnitt: leerer Teil → abgelehnt', zerlegeOptionen('Color-style', [{ key: ' -38-40MM', vid: '1' }, { key: 'Black-42-44MM', vid: '2' }], { schnitt: '^(.*?)\\s*-(\\d+-\\d+.*)$' }).ok, false);
+
+// --- Zwei Schreibweisen desselben Werts sind keine Auswahl (01.01.2027, Sitzkissen «48×48cm» und «48x48cm»)
+const sitz = [{ key: 'Brown-48×48cm', vid: '1' }, { key: 'Green-48x48cm', vid: '2' }];
+const sitzHand = { namen: { Color: 'Farbe' }, werte: { Brown: 'Braun', Green: 'Grün', '48×48cm': '48 × 48 cm', '48x48cm': '48 × 48 cm' } };
+ist('Hand: gleich benannte Werte werden ein Hinweis', [baueAuswahl(zerlegeOptionen('Color-Size', sitz), { hand: sitzHand })].map(a => [a.optionen.map(o => o.name), a.hinweise.map(h => h.name)])[0], [['Farbe'], ['Size']]);
+ist('Gegenprobe: verschieden benannte Werte bleiben eine Auswahl', baueAuswahl(zerlegeOptionen('Color-Size', sitz), { hand: { ...sitzHand, werte: { ...sitzHand.werte, '48x48cm': '50 × 50 cm' } } }).optionen.length, 2);
+
 console.log(`${ok} ok, ${fehl} Fehler`);
 process.exit(fehl ? 1 : 0);
