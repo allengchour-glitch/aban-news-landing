@@ -1,0 +1,1 @@
+import {g} from '../tk/g.mjs';for(const h of process.argv.slice(2)){const {c}=await g('query($h:String!){c:collectionByHandle(handle:$h){title productsCount{count}}}',{h});console.log(h,'|',c?.title,'|',c?.productsCount?.count)}

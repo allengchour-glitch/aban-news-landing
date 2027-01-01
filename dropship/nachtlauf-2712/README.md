@@ -178,6 +178,17 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 
 **Bitte nicht anfassen ohne Ja des Besitzers:** elf harmlose Artikel, die in der Drohnen-Welle mit auf Entwurf gingen (Propeller, Halter, drei Taschen). Sie tragen bewusst kein Sperr-Tag.
 
+## Teil 9: 01.01.2027 nachmittags, Artikel in die richtige Kategorie, kaputte Namen, Feuerzeuge
+
+| Was | Umfang | Stand |
+| --- | --- | --- |
+| Ratgeber | 9 berichtigt: drei Damen-Ratgeber empfahlen Herrenartikel, drei nannten Artikel, die nicht mehr im Verkauf sind, zwei alte Preise; 173 Ratgeber tragen jetzt die Liste, die der tägliche Lauf pflegt | live |
+| Artikel in die richtige Kategorie (`umzug.mjs`: rechnet die Tags mit dem heutigen Namen neu) | 956 Artikel (Blusen und Hemden aus den T-Shirts, Brusttaschen aus den Handtaschen, Press-on-Nägel, Kissenbezüge, Wecker, Lautsprecher), dazu 235 Shopify-Kategorien | live, zurückgelesen |
+| Namen wie «Wireless Simulator» oder «Mutes Bauchmuskel-Trainingsrad», die niemand versteht (`selten.py`) | 125 Artikel mit Foto und Datenblatt des Lieferanten neu benannt und beschrieben, 24 Auswahlnamen («Modell 1» → «Schwarz»), 56 Artikel umsortiert, 32 Shopify-Kategorien | live, zurückgelesen |
+| Auswahlbilder | Grillkorb (1, 2, 3, 6 Stück zeigen jetzt die eigene Menge), Torx-Bit (zeigte den ganzen Satz statt den einzelnen Bit), Beisswurst (Foto zeigte Rot, geliefert wird Schwarz) | live |
+| Aus dem Verkauf, mit Weiterleitung | 3 Feuerzeuge mit Brennstoff (Kindersicherung nach HKV Art. 25 nicht belegt, eines in Löwenform), Garagentor-Sender auf US-Frequenz, Ohrreinigungsset, Massageball mit fremder Figur | live |
+| Importsperre | neu: Feuerzeuge mit Gas oder Benzin; 323 Prüfungen, am ganzen Katalog gefahren: nur die drei oben | im Repo |
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -236,3 +247,6 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 46. **Wer eine ganze Kategorie beschreibt, liest sie zum ersten Mal richtig.** Fast jede zehnte kleine Kategorie hatte einen Artikel, der nicht verkauft werden sollte oder falsch hiess. Vor dem Schreiben `aktivliste.mjs` ansehen, nicht nur sieben Beispiele.
 47. **Rechts- und Alltagswissen altert.** «SRF nicht mehr über UKW» war bis November 2026 richtig und ist seither falsch. Solche Sätze vor dem Schreiben kurz nachschlagen.
 48. **Was klein ist, ist nicht automatisch ein Aquarium.** Becken unter 54 Litern sind in der Schweiz kein Zuhause für Fische; als Pflanzenbecken sind sie ehrlich verkauft.
+49. **Umbenennen verschiebt nichts.** Wer aus «T-Shirt» eine «Bluse» macht, muss danach `umzug.mjs` fahren: 641 Artikel standen nach früheren Namensläufen noch in der alten Kategorie.
+50. **Seltene Kopfwörter zeigen kaputte Namen.** Ein Name, dessen Hauptwort im ganzen Katalog höchstens viermal vorkommt, ist oft ein Übersetzungsunfall («Gaze Chicks», «Oktagonales Rücklicht», «Lernkit»). `selten.py` listet sie, das Foto entscheidet.
+51. **Zwei Artikel mit «Fell» oder «Haar» im Namen ehrlich lassen:** Der Nagelpinsel aus Nerzhaar ist ein Tierhaarpinsel und heisst auch so.

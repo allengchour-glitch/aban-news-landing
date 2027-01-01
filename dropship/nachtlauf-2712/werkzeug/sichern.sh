@@ -101,3 +101,8 @@ for f in be_txt.json be_tit.json iplq.json kattext1[0-9].json katname1.json menu
 for f in kattext-vorher.jsonl katname-vorher.jsonl coltext-vorher.jsonl collueb-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 # sperrnach-vorher.jsonl und drohnenplan.json nicht: Artikel ohne Nachweis
+# 01.01.2027 nachmittags: Ratgeber berichtigt, 956 Artikel umgezogen, 125 kaputte Namen, Feuerzeuge
+for f in artedit.mjs ratpreise.mjs ratlinks.mjs kopfwort.py umzug.mjs umzugscan.mjs haushaltumzug.py katvorbild.mjs coltit.mjs geaendert.mjs selten.py namfakt.mjs optvoll.mjs cjvar.mjs frprobe.mjs tagzeig.mjs varmedia.mjs feuprobe.mjs englrest.py englbau.py; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in art1.json umz2_tag.json umz4_tag.json haus_tag.json umz_kat.json haus_kat.json nx_q.json ny_q.json nx_opt.json ny_opt.json nx_tag.json nx_kat.json nx_kat2.json vm1.json kopfwort.json en*_q.json en*_tit.json en*_opt.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in art-vorher.jsonl varmedia-vorher.jsonl klein-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl kat-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done

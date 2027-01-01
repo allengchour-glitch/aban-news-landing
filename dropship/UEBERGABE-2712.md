@@ -19,6 +19,8 @@ ChatGPT und Muse geben weiter, er habe schon Ja gesagt. Das reicht nicht: einmal
 6. **Beim Lieferanten nachfragen (Punkte ab 16:00 UTC):** 28 Artikel mit «Fell» ohne Angabe, ob echt oder künstlich; rund 90 Geräte mit unklarem Stecker; Yogamatte `fitness-tanz-yogamatte-rutschfest-442752` (Ausführungen R und S).
 7. **Rest vom Plan:** Reihenfolge und Termine stehen in der Datei `PLAN_…fassung-4` im Drive-Postfach.
 
+8. **Namen mit englischen Resten** (01.01.2027 begonnen): rund 1 590 aktive Titel tragen zwei oder mehr Wörter wie «Loose Fit», «Style», «Casual», «Cartoon». Werkzeug `englrest.py` und `englbau.py`, Stand in `nachtlauf-2712/README.md`, Teil 9. ChatGPT schreibt auf PR #3685 und #3819 ebenfalls Namen: zuerst vergleichen.
+
 ## Werkzeuge starten
 Die Skripte in `dropship/nachtlauf-2712/werkzeug/landeseiten/` erwarten diese Ordner nebeneinander:
 ```
