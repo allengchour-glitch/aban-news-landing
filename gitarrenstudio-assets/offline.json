@@ -1,12 +1,12 @@
 {
-  "version": "ac6021ee010fe02d6f9e",
-  "bytes": 172241748,
+  "version": "52cdd77737045d78af47",
+  "bytes": 172247150,
   "count": 364,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 61452,
-      "sha256": "b27c0ed2c2555e6f66df428d3b56bae576880da8c22f5f0ba37779a69e1acb81"
+      "bytes": 61692,
+      "sha256": "8b2de4fcbfb475fde79ee29a493f518788a3b9981ee626af10c41cc1ad46daed"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -345,8 +345,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-meister.js",
-      "bytes": 7118,
-      "sha256": "0a21267dc6799caab93d6e285b3af4c4e7f23faff762ee8b18e13152cc1131a7"
+      "bytes": 7140,
+      "sha256": "312a68a2e0cb3660545ce934c0f7f9130de6b3601722b732cd2461552527fd58"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-ohr.js",
@@ -385,13 +385,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus.css",
-      "bytes": 25450,
-      "sha256": "5e7cc39b413278c6c4164ef9ee8dc7057dac39e0fa4f7021749f84abaec26e61"
+      "bytes": 26382,
+      "sha256": "e4a47015e3951cf134bb26d1f8198b4ac41699410e82c58f853dfd37710ae2ce"
     },
     {
       "url": "/gitarrenstudio-assets/fokus.js",
-      "bytes": 59480,
-      "sha256": "49657c1c2e90f6bfb6227afbefebf8a986f69be3ec6621d6768dd420a3a14306"
+      "bytes": 63688,
+      "sha256": "0da338b82bb6f21214ef45ce685a3057f314cf02ff330d6e47d5b9cdd792998e"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",
