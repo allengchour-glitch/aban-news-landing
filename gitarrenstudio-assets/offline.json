@@ -1,12 +1,12 @@
 {
-  "version": "52cdd77737045d78af47",
-  "bytes": 172247150,
+  "version": "ed5e41e7cdb54c29d21c",
+  "bytes": 172253801,
   "count": 364,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 61692,
-      "sha256": "8b2de4fcbfb475fde79ee29a493f518788a3b9981ee626af10c41cc1ad46daed"
+      "sha256": "4cf098b0b58a935ab4f4b4f01ed3c23286b7e02030bc82a9ba70ab2f949b9938"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -320,8 +320,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-bild.js",
-      "bytes": 4181,
-      "sha256": "4067876434f335ef3a6295312956ec2b1c0d0d8794b7a3581efd6dfa602e727e"
+      "bytes": 4199,
+      "sha256": "60fdca0580050f3f6ab7d8ab3fc6ea56d9e524777ae05fd686caa809dfed73c8"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-englisch.js",
@@ -345,8 +345,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-meister.js",
-      "bytes": 7140,
-      "sha256": "312a68a2e0cb3660545ce934c0f7f9130de6b3601722b732cd2461552527fd58"
+      "bytes": 7851,
+      "sha256": "1f60dd842c6f0c711918b42b638d1d53e5e5c32b795b46cc7416e48565d37ba8"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-ohr.js",
@@ -360,8 +360,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-plan.js",
-      "bytes": 12045,
-      "sha256": "7bbfe57f2415a4ee442cd1de2e7f727b45c8af8a9c8b836cb950e0b67f9c9688"
+      "bytes": 14660,
+      "sha256": "301c8cbcf0343a2d0065336291ca220ac01f74b63a5586468914aa0599d2624b"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-song.js",
@@ -385,13 +385,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus.css",
-      "bytes": 26382,
-      "sha256": "e4a47015e3951cf134bb26d1f8198b4ac41699410e82c58f853dfd37710ae2ce"
+      "bytes": 26659,
+      "sha256": "1f72effe626216eefc4059f3a84985e3640cb927202ff235483b45a3d19a21f3"
     },
     {
       "url": "/gitarrenstudio-assets/fokus.js",
-      "bytes": 63688,
-      "sha256": "0da338b82bb6f21214ef45ce685a3057f314cf02ff330d6e47d5b9cdd792998e"
+      "bytes": 66719,
+      "sha256": "2483f8ec56df0fb9cefc8c9ba1d152ad7de7c58c1796a65b81a7052f959aba31"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",
@@ -490,8 +490,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/links.js",
-      "bytes": 288203,
-      "sha256": "50887ef81964d00a1ec62df664b400ce3c1fc17233c5d086ef1e70336847a8d9"
+      "bytes": 288202,
+      "sha256": "50679102a645a7f15ab04ad09fae18cc8bf8ddde31d6bc0e6edde7918de354e3"
     },
     {
       "url": "/gitarrenstudio-assets/lippen.js",
