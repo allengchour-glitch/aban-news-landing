@@ -54,24 +54,24 @@
   {
    "id": "gid://shopify/Product/15500934054273",
    "titel": "Sonnenblumen-Halskrause",
-   "paare": [
+   "grund": "Der Text versprach Heilung. Ein Halskragen hält das Tier von der Stelle fern, mehr nicht.",
+   "ersetzungen": [
     [
      "unterstützt so eine ungestörte Heilung",
      "sorgt dafür, dass die Stelle in Ruhe bleibt"
     ]
-   ],
-   "grund": "Der Text versprach Heilung. Ein Halskragen hält das Tier von der Stelle fern, mehr nicht."
+   ]
   },
   {
    "id": "gid://shopify/Product/15449178472833",
    "titel": "Weicher Halskragen für Katzen",
-   "paare": [
+   "grund": "Der Text versprach Heilung. Ein Halskragen hält das Tier von der Stelle fern, mehr nicht.",
+   "ersetzungen": [
     [
      "ermöglicht so eine ungestörte Heilung",
      "lässt Wunde und Verband in Ruhe"
     ]
-   ],
-   "grund": "Der Text versprach Heilung. Ein Halskragen hält das Tier von der Stelle fern, mehr nicht."
+   ]
   }
  ]
 }

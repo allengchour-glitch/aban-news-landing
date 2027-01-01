@@ -113,7 +113,13 @@ if (NUR !== 'bilder') {
       continue;
     }
 
-    const { text, fehler } = ersetzen(p.descriptionHtml, e.ersetzungen || []);
+    // Ein Eintrag ohne Ersetzungen ist ein Planfehler, keine Ablehnung: sonst sieht es
+    // aus, als liesse sich der Text nicht retten (erst so gefunden, Lauf 53184905235).
+    if (!Array.isArray(e.ersetzungen) || e.ersetzungen.length === 0) {
+      console.error('   ✗ Plan unvollständig: keine Ersetzungen eingetragen');
+      process.exitCode = 3; continue;
+    }
+    const { text, fehler } = ersetzen(p.descriptionHtml, e.ersetzungen);
     if (fehler.length) {
       if (!nochWirkung(p.descriptionHtml)) { console.log('   ✓ schon erledigt (kein Wirkungswort mehr im Text)'); continue; }
       for (const f of fehler) console.error(`   ✗ Plan veraltet, nicht gefunden: «${f}»`);
