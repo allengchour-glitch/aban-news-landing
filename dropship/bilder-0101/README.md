@@ -52,3 +52,13 @@ Gesichtssauna, Warmluftstyler, Paraffinbad, Luftbefeuchter, zwei Nagellampen, Fu
 Bei zwei Produkten zeigt der Lieferant beide Ausführungen, im Shop gibt es aber keine Wahl.
 Das ist ein Entscheid des Besitzers und braucht zuerst eine Messung beim Lieferanten (CJ),
 welche Ausführung in die Schweiz geht. Werkzeug dafür: `automation/stecker_cj_bereinigen.mjs`.
+
+## Steckermessung (eigener Lauf, nur lesen)
+`dropship/stecker-0101/messen.mjs` + Workflow **«Steckermessung bei CJ 01.01.2027»**.
+Fragt für alle **28 aktiven Produkte mit Steckerbefund** beim Lieferanten nach, welche
+Ausführungen es gibt und ob eine europäische darunter ist. Erkennung am CJ-Variantenschlüssel
+(`automation/lib/stecker_cj.mjs`, 90 Prüfungen), nicht am Shop-Text — der Auswahl-Lauf hatte aus
+«White-US | Pink-US» früher einmal «Weiss | Rosa» gemacht, der Stecker stand dann nirgends mehr.
+Der Lauf schreibt nichts. Ergebnis als Artefakt `messung.json`.
+
+Erst danach lässt sich entscheiden: Variante nachziehen, Produkt zurückstellen oder nichts tun.
