@@ -453,6 +453,23 @@ export function stadt(node,waehle){
  const wetter=new T.Points(regen,new T.PointsMaterial({size:.09,color:0xffffff,opacity:.65,transparent:true}))
  wetter.frustumCulled=false;sc.add(wetter)
  let zeit=0,animation=null,besitz='',finger,halt=false
+ let rueckkehr=0,zuletzt='',zoomZiel=1
+ const naechsterWinkel=a=>winkel+Math.atan2(Math.sin(a-winkel),Math.cos(a-winkel))
+ const kranz=new T.Mesh(new T.RingGeometry(.55,.62,36),new T.MeshBasicMaterial({color:0xffda65,side:T.DoubleSide}))
+ kranz.rotation.x=-Math.PI/2
+ sc.add(kranz)
+ const vorlauf=new T.Vector3()
+ function folgen(){
+  halt=false;rueckkehr=0
+  ziel=naechsterWinkel(-A(s.leute[s.zug].pos))
+  zoomZiel=Math.min(1.49,zoom)
+  if(spar){winkel=ziel;höhe=.9;zoom=zoomZiel}
+  neu=true
+ }
+ function umsehen(){
+  halt=true;rueckkehr=performance.now()+2500
+  if(animation)animation.nach=null
+ }
  const spar=matchMedia('(prefers-reduced-motion:reduce)').matches
  function anzeigen(state,intro,bewegung){
   // Lokale Runden ändern dasselbe Objekt, Online-Runden ersetzen es.
@@ -460,7 +477,7 @@ export function stadt(node,waehle){
   const gleich=!intro&&!start&&welt===state.welt&&s?.id===state.id&&vorher
   s=state;start=intro
   if(welt!==s.welt){szene();besitz=''}
-  if(!gleich){zoom=1;halt=false;höhe=.9;zahlung=null;feier=0;sterne.visible=muenzen.visible=false;fokus=0}
+  if(!gleich){zoom=zoomZiel=1;rueckkehr=0;halt=false;höhe=.9;zahlung=null;feier=0;sterne.visible=muenzen.visible=false;fokus=0}
   wachstum=start?1:Math.min(1,.14+s.land.reduce((n,q)=>n+(q.id<0?0:1+q.level),0)/20)
   lichtziel=[.04,.18,.49,.98,.67][((s.runde||1)-1)%5]
   if(welt===3||welt===7)lichtziel=.7+.3*lichtziel
@@ -498,12 +515,16 @@ export function stadt(node,waehle){
   }
   if(bewegung&&!spar)animation={...bewegung,t:performance.now(),von:winkel}
   else animation=null
-  const a=-A(s.leute[s.zug].pos)
-  if(!halt&&!start){
-   ziel=winkel+Math.atan2(Math.sin(a-winkel),Math.cos(a-winkel))
-   if(spar)winkel=ziel
-   if(animation)animation.nach=ziel
+  const ort=s.zug+':'+s.leute[s.zug].pos
+  if(!start&&!kontakte.size&&(!gleich||ort!==zuletzt||bewegung)){
+   folgen()
+   if(animation){
+    // Erst zum Abwurffeld schwenken, dann exakt mit den Schritten drehen.
+    animation.ab=naechsterWinkel(-A(bewegung.pos))
+    animation.nach=ziel=animation.ab-A(s.wuerfel)
+   }
   }
+  zuletzt=ort
   neu=true
  }
  function groesse(){
@@ -516,12 +537,15 @@ export function stadt(node,waehle){
  // Weiche Kamerafahrt zur Baustelle. Handbewegungen haben Vorrang.
  let fokus=0,fx=0,fz=0,vorherAktiv=false
  document.addEventListener('visibilitychange',()=>{
-  kontakte.clear();finger=null;vorherAktiv=false;langsam=0;neu=true
+  kontakte.clear();finger=null
+  if(!document.hidden&&s&&!start&&!feier)folgen()
+  vorherAktiv=false;langsam=0;neu=true
  })
  function bild(t){
   requestAnimationFrame(bild)
   if(!s||document.hidden||!hoch||!breite)return
-  const dt=t-letzter,aktiv=!!feier||!!zahlung||Math.abs(entwicklung-wachstum)>.002||Math.abs(abend-lichtziel)>.002||!!effekt||fokus>.001||!!animation||Math.abs(ziel-winkel)>.001||finger
+  if(halt&&!kontakte.size&&t>=rueckkehr&&!start&&!feier)folgen()
+  const dt=t-letzter,aktiv=(!halt&&(Math.abs(höhe-.9)>.001||Math.abs(zoom-zoomZiel)>.001))||!!feier||!!zahlung||Math.abs(entwicklung-wachstum)>.002||Math.abs(abend-lichtziel)>.002||!!effekt||fokus>.001||!!animation||Math.abs(ziel-winkel)>.001||finger
   if(!neu&&dt<(aktiv?14:spar?1000:start?45:60))return
   // Nur auf aufeinanderfolgende langsame Bewegungsbilder reagieren.
   if(aktiv&&vorherAktiv&&dt>39)langsam+=dt>80?3:1
@@ -533,9 +557,14 @@ export function stadt(node,waehle){
   if(animation&&t-animation.t>1480)animation=null
   const u=animation?Math.max(0,(t-animation.t)/1000):2
   const fahrt=weich((u-.51)/.92)
-  if(animation&&!halt&&animation.nach!=null)winkel=animation.von+(animation.nach-animation.von)*fahrt
+  if(!halt){
+   const faktor=1-Math.exp(-Math.min(dt,70)*.009)
+   höhe+=(.9-höhe)*faktor;zoom+=(zoomZiel-zoom)*faktor
+   if(Math.abs(zoom-zoomZiel)<.001)zoom=zoomZiel
+  }
+  if(animation&&!halt&&animation.nach!=null)winkel=animation.von+(animation.ab-animation.von)*weich(u/.5)+(animation.nach-animation.ab)*fahrt
   else winkel+=(ziel-winkel)*(1-Math.exp(-Math.min(dt,70)*.009))
-  const nah=effekt?.bau&&!halt&&!start&&!animation&&zoom===1
+  const nah=effekt?.bau&&effekt.i===s.leute[s.zug].pos&&!halt&&!start&&!animation&&zoom===1
   if(nah){fx=effekt.x;fz=effekt.z}
   const grad=nah?1-weich((t-effekt.t-1690)/720):0
   if(!finger)fokus+=(grad-fokus)*(1-Math.exp(-Math.min(dt,60)*.005))
@@ -545,8 +574,10 @@ export function stadt(node,waehle){
   const a=start?.59:höhe-.14*fokus
   cam.position.set(-32*Math.sin(winkel)*Math.cos(a),32*Math.sin(a),32*Math.cos(winkel)*Math.cos(a))
   cam.lookAt(0,start?1.6:.62,0)
-  cam.position.x+=fx*fokus*.88
-  cam.position.z+=fz*fokus*.88
+  // Auch bei starkem Zoom bleibt die vordere Reihe im Bild.
+  const versatz=Math.max(0,6.31-5.9/zoom)*(1-fokus)
+  cam.position.x+=fx*fokus*.88-versatz*Math.sin(winkel)
+  cam.position.z+=fz*fokus*.88+versatz*Math.cos(winkel)
   cam.position.y+=fokus*.64
   if(effekt)ablauf(t)
   const tempo=1-Math.exp(-Math.min(dt,80)*.0032)
@@ -567,15 +598,28 @@ export function stadt(node,waehle){
    dice.position.y=v<.7?1.65*4*(v/.7)*(1-v/.7):.28*4*((v-.7)/.3)*(1-(v-.7)/.3)
    dice.scale.setScalar((.55+.45*weich(u/.1))*(1-weich((u-.63)/.14)))
   }
+  kranz.visible=false
+  // In der orthografischen Ansicht bleibt die Projektion beim Verschieben
+  // entlang der Blickachse gleich. So verdecken hohe Häuser die Figur nicht.
+  vorlauf.set(0,0,6).applyQuaternion(cam.quaternion)
   figuren.forEach((f,j)=>{
    const p=s.leute[j];f.visible=!!p&&!p.aus&&!start;if(!f.visible)return
    const v=fahrt,geht=animation?.id===j&&v<1
    const pos=geht?animation.pos+s.wuerfel*v:p.pos
-   const anzahl=s.leute.filter(l=>l.pos===p.pos&&!l.aus)
-   const [x,z]=P(pos+(geht?0:(anzahl.indexOf(p)-(anzahl.length-1)*.5)*.17),6.31)
+   let rang=0
+   if(j!==s.zug){
+    for(const l of s.leute)if(!l.aus&&l.pos===p.pos&&(l.id===s.zug||l.id<j))rang++
+   }
+   const seite=rang%2?1:-1
+   const [x,z]=P(pos+seite*Math.ceil(rang/2)*.36,6.31)
    const bogen=(v*s.wuerfel)%1,hub=geht?4*bogen*(1-bogen):0
    const feder=animation?.id===j?.10*Math.exp(-Math.pow((u-1.41)/.046,2)):0
    f.position.set(x,.25+hub*.66+(j===s.zug&&!spar?.075+.065*Math.sin(zeit*4):0),z)
+   if(j===s.zug){
+    f.position.add(vorlauf)
+    kranz.visible=true;kranz.position.set(x,.32,z).add(vorlauf)
+    kranz.scale.setScalar(spar?1:1+.06*Math.sin(zeit*4))
+   }
    f.rotation.set(0,-winkel,-hub*.16)
    const mass=j===s.zug?1.25:.9
    f.scale.set(1+feder,1-feder,1+feder).multiplyScalar(mass)
@@ -602,7 +646,7 @@ export function stadt(node,waehle){
  node.onpointerdown=e=>{
   if(start||kontakte.size>=2)return
   kontakte.set(e.pointerId,[e.clientX,e.clientY]);node.setPointerCapture(e.pointerId)
-  if(kontakte.size===2){finger=null;abstand=distanz();halt=true}
+  if(kontakte.size===2){finger=null;abstand=distanz();umsehen()}
   else finger=[e.clientX,e.clientY,winkel,höhe]
  }
  node.onpointermove=e=>{
@@ -616,11 +660,12 @@ export function stadt(node,waehle){
   if(!finger)return
   const dx=e.clientX-finger[0],dy=e.clientY-finger[1]
   if(Math.abs(dx)+Math.abs(dy)<6)return
-  halt=true;ziel=finger[2]+dx*.009;höhe=Math.min(1.47,Math.max(.54,finger[3]+dy*.005));neu=true
+  umsehen();ziel=finger[2]+dx*.009;höhe=Math.min(1.47,Math.max(.54,finger[3]+dy*.005));neu=true
  }
- node.onlostpointercapture=node.onpointercancel=e=>{if(kontakte.delete(e.pointerId))finger=null}
+ node.onlostpointercapture=node.onpointercancel=e=>{if(kontakte.delete(e.pointerId)){finger=null;if(halt)umsehen()}}
  node.onpointerup=e=>{
   if(!kontakte.delete(e.pointerId))return
+  if(halt)umsehen()
   if(!finger)return
   const f=finger;finger=null
   if(Math.hypot(e.clientX-f[0],e.clientY-f[1])>8)return
@@ -631,23 +676,24 @@ export function stadt(node,waehle){
  }
  node.addEventListener('webglcontextrestored',()=>{neu=true})
  requestAnimationFrame(bild)
- return {anzeigen,feiern(){if(!spar){halt=false;feier=performance.now();zoom=1;neu=true}},
-  ansehen(i){halt=true;ziel=winkel+Math.atan2(Math.sin(-A(i)-winkel),Math.cos(-A(i)-winkel));zoom=1.25;höhe=.77;neu=true},
-  zoom(){zoom=zoom===1?1.49:1;neu=true},reset(){halt=false;animation=null;zoom=1;höhe=.9;ziel=-A(s.leute[s.zug].pos);neu=true}}
+ return {anzeigen,feiern(){if(!spar){halt=false;feier=performance.now();zoom=zoomZiel=1;neu=true}},
+  ansehen(i){umsehen();rueckkehr+=2000;ziel=naechsterWinkel(-A(i));zoom=1.25;höhe=.77;neu=true},
+  zoom(){zoomZiel=zoom=zoom===1?1.49:1;neu=true},reset(){zoom=1;höhe=.9;folgen()}}
 }
 function einfach(node,waehle){
  const g=node.getContext('2d')
- let s
- function anzeigen(state){
+ let s,vorne=0
+ function anzeigen(state,intro){
+  vorne=intro?0:state.leute[state.zug].pos
   s=state;node.width=node.height=740;g.fillStyle='#16344b';g.fillRect(0,0,740,740)
   for(let i=0;i<18;i++){
-   const [x,z]=P(i,303),q=s.land[i]
+   const [x,z]=P(i-vorne,303),q=s.land[i]
    g.fillStyle=farben[q.id]||'#ddcfa5';g.beginPath();g.arc(370+x,370+z,48,0,tau);g.fill()
    g.fillStyle='#132539';g.font='bold 26px sans-serif';g.textAlign='center';g.fillText(icons[i]||i,370+x,373+z)
    if(q.level)g.fillText('★'.repeat(q.level),370+x,400+z)
   }
-  for(const p of s.leute){const [x,z]=P(p.pos,216-p.id*12);g.fillStyle=farben[p.id];g.beginPath();g.arc(370+x,370+z,15,0,tau);g.fill()}
+  for(const p of s.leute){const [x,z]=P(p.pos-vorne,p.id===s.zug?224:178-p.id*29);g.fillStyle=farben[p.id];g.beginPath();g.arc(370+x,370+z,15,0,tau);g.fill()}
  }
- node.onclick=e=>waehle((Math.round(Math.atan2(e.offsetX/node.clientWidth-.5,e.offsetY/node.clientHeight-.5)*18/tau)+18)%18)
+ node.onclick=e=>waehle((Math.round(Math.atan2(e.offsetX/node.clientWidth-.5,e.offsetY/node.clientHeight-.5)*18/tau)+18+vorne)%18)
  return {anzeigen,zoom(){},reset(){}}
 }
