@@ -246,7 +246,7 @@ function raster(plan,start,einzaehlen=false){
        bar=Math.floor(pos/8);
        if(plan.bars.length>1){
           text('Titel','Takt '+(bar+1)+' · '+plan.bars[bar]);
-          if(plan.bars.length===kurs.chords.length)text('Lektion',runde());
+          if(ansicht!=='vertiefen'&&plan.bars.length===kurs.chords.length)text('Lektion',runde());
        }
      }
      felder.forEach((f,j)=>f.classList.toggle('jetzt',pos>=0&&pos%(lang?16:8)===j&&zeit<plan.dauer));
@@ -474,7 +474,8 @@ async function erklaeren(n){
  await sag(n,e.warum);
  blick(ansicht);kopf('Technik',kurs.chords.join(' → '),e.titel);
  await sag(n,e.technik,'langsam');
- kopf('Ich spiele vor','Langsam · '+Math.round(30/langsam.step)+' BPM',e.titel,legende(e));
+ const tempoText='Langsam · '+Math.round(30/langsam.step)+' BPM';
+ kopf('Ich spiele vor',tempoText,e.titel+' · '+tempoText,legende(e));
  await spielen(n,langsam,ansicht);
  kopf('Hörvergleich',e.titel,'Deine Selbstkontrolle');
  await sag(n,e.kontrolle);
