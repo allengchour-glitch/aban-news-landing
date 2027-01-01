@@ -136,7 +136,7 @@ window.FokusMeister=(()=>{
  }
  function ergebnis(k,plan,r){
    const wert=FokusFeedback.auswerten(plan,r.zeiten,k.pruefung);
-   if(!r.griffe||!wert.anzahl)return wert;
+   if(!r.griffe||!wert.anzahl||wert.art==='versatz')return wert;
    let erkannt=0;
    for(let i=0;i<2;i++){
      const ziel=plan.bars[i],zeit=i*8*plan.step;

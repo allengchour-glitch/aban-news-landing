@@ -162,6 +162,8 @@ jobs:
           git ls-files '*.md' 'content/*' 'monitor/*' 'produkt-imperium/*' | grep -v '^downloads/' | python3 -c "
           import json,sys
           urls=['https://abannews.com/'+l.strip() for l in sys.stdin if l.strip()]
+          # Das Studio lädt aktualisierte Skripte über Versionslinks im HTML.
+          urls.extend(['https://abannews.com/gitarrenstudio', 'https://abannews.com/gitarrenstudio.html'])
           # Auch lokal erzeugte Vollausgaben stehen nicht in der Git-Dateiliste.
           urls.extend('https://abannews.com/'+pfad for pfad in (
               'generate_sichtbarkeit_buch.py', 'downloads/ki-sichtbarkeit-buch.pdf',
@@ -192,3 +194,28 @@ jobs:
           echo "Fertig. Öffne https://${{ env.PROJECT }}.pages.dev/"
           echo "API-Test:  curl -X POST https://${{ env.PROJECT }}.pages.dev/api/pro-validate -H 'content-type: application/json' -d '{\"license_key\":\"x\"}'"
           echo "Vorhandene Pages-Secrets bleiben beim Standard-Deployment unverändert."
+
+  unterricht:
+    name: Gitarrenstudio auf abannews.com prüfen
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.project == 'abannews')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /gitarrenstudio.html
+            /automation/gitarre_live_pruefen.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Browsertest vorbereiten
+        run: python -m pip install --disable-pip-version-check playwright==1.55.0
+      - name: HTTP 200, Dateiversionen, Menü, Vorspiel, Nachspielen und Pause
+        run: python -B automation/gitarre_live_pruefen.py
