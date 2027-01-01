@@ -26,6 +26,29 @@ export function platz(canvas,tisch){
   for(let j=0;j<22;j++)linie(-159,-224+j*22,159,-296+j*22,'#dae7ff10',2)
   c.save();c.rotate(-.22);c.textAlign='center';c.font='italic 900 55px sans-serif';c.fillStyle='#ffffff13';c.fillText('KÄFIG',0,18);c.restore()
  }
+ // Die Einfassung wird einmal mit dem Platz in den Hintergrund gezeichnet.
+ for(const seite of [-1,1]){
+  c.save();c.scale(seite,1)
+  if(tisch){
+   for(let i=0;i<12;i++){
+    c.strokeStyle=i%2?'#fff1bd30':'#40160d66';c.lineWidth=.7;c.beginPath()
+    for(let y=-240;y<=240;y+=4)c.lineTo(166+i+.95*Math.sin(.028*y+i*.35)+.52*Math.sin(.14*y),y)
+    c.stroke()
+   }
+   for(const y of [-204,-69,69,204]){
+    punkt(172,y,5,'#381510');kugel(172,y,4,'#ebe8d6','#635c54');linie(170,y-2,174,y+2,'#383931',1.4)
+   }
+  }else{
+   c.beginPath();c.rect(0,-238,159,476);c.clip()
+   for(const y of [-157,141]){
+    const l=c.createRadialGradient(162,y,0,162,y,112)
+    l.addColorStop(0,seite<0?'#47edff5c':'#ff5a9266');l.addColorStop(1,'#27357200')
+    box(49,y-112,113,224,0,l)
+    for(let i=0;i<28;i++)linie(159,y-84+i*6,159-(12+Math.cos(i*34)*9),y-84+i*6,'#ffd6da46')
+   }
+  }
+  c.restore()
+ }
  c.lineWidth=1.7;c.strokeStyle=licht;c.strokeRect(-149,-239,298,478)
  c.beginPath();c.arc(0,0,55,0,7);c.stroke();linie(-149,0,149,0,licht,2);punkt(0,0,3,licht)
  for(const side of [0,1]){

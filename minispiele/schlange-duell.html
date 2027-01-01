@@ -71,7 +71,7 @@
 <script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<link rel="stylesheet" href="/css/spielbilder.css?v=0d02f58d52c3">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
@@ -292,6 +292,7 @@
   };
 
   const glanzApfel=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function draw(){
     var w = board.clientWidth, h = board.clientHeight;
     ctx.clearRect(0,0,w,h);
@@ -305,6 +306,18 @@
         ctx.fillRect(px(gx), py(gy), cell, cell);
       }
     }
+    // Blasen steigen hinter dem Raster auf, bleiben von den Äpfeln unterscheidbar.
+    ctx.save();rr(offX,offY,cell*COLS,cell*ROWS,14);ctx.clip();
+    var zeit=ruhig?0:performance.now()*.0001;
+    ctx.lineWidth=1;
+    for(var j=0;j<19;j++){
+      var bx=offX+cell*COLS*((j*.382)%1)+Math.sin(zeit*6+j)*cell*.43;
+      var by=offY+cell*ROWS*(1-(zeit*(.65+j%4*.17)+.57*j)%1);
+      var br=cell*(.075+j%5*.055);
+      ctx.strokeStyle='#91fffd30';ctx.beginPath();ctx.arc(bx,by,br,0,7);ctx.stroke();
+      ctx.strokeStyle='#c3ffff6e';ctx.beginPath();ctx.arc(bx,by,br*.7,3.7,4.9);ctx.stroke();
+    }
+    ctx.restore();
     // center divider line
     ctx.strokeStyle = 'rgba(120,180,220,.4)';
     ctx.setLineDash([8,8]); ctx.lineWidth=2;

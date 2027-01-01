@@ -248,7 +248,101 @@
       vorher = now;
     };
   };
+  // Lichtprojektion auf den Oberflächen. Gleiche Weltkoordinaten für Boden,
+  // Figuren und Instanzen, keine zusätzlichen Renderdurchläufe.
+  const plaene = {
+    // Motiv, Breite in Welteinheiten, Licht, Schatten, Stärke, Drift
+    menschheit: ["wolken", 22, "fff0b4", "7188bc", .21, .035],
+    minigolf: ["wolken", 14, "fff4ce", "6993c4", .19, .023],
+    versteck: ["laub", 8, "ffe7aa", "625a97", .18, .032],
+    "neon-wildnis": ["laub", 12, "eeff9a", "356385", .30, .045],
+    "neon-park": ["kegel", 18, "ffe685", "af459d", .24, .12],
+    "neon-racer": ["tor", 22, "52faff", "ff4677", .27, .18],
+    "neon-flug": ["polar", 55, "65edff", "af69fa", .31, .1],
+    "neon-realm": ["polar", 15, "ac8fff", "52dfc6", .24, .06],
+    "neon-survivor": ["bruch", 20, "ff8227", "57316c", .34, .072],
+    "neon-dungeon": ["glut", 5, "ff9c37", "413b89", .32, .17],
+    "neon-jump": ["polar", 9, "fc90d5", "69dcff", .21, .09],
+    "neon-jump-kampagne": ["kegel", 10, "ff73cc", "788bff", .24, .15],
+    "tempel-kampagne": ["wasser", 6, "ffec99", "228b88", .25, .07],
+    "neon-zusammen": ["wasser", 4, "5feaff", "f66930", .27, .053],
+    "nexus-wacht": ["radar", 14, "7df9ff", "614d94", .25, .09],
+    "prisma-rallye": ["tor", 18, "ffd175", "ff67bf", .22, .045],
+    traumhaus: ["fenster", 6, "ffdb98", "8e72a7", .17, .008],
+    lebenspfad: ["laub", 13, "fff1b5", "b18798", .19, .02],
+    "city-empire": ["fenster", 10, "ffd09c", "7d7bc4", .18, .013],
+    schnippkick: ["kegel", 560, "e5fffb", "5978b3", .18, .065]
+  };
+  // s beschreibt den Schatten, h das Streiflicht.
+  const muster = {
+    wolken: `float n=sin(p.x+t+sin(p.y*1.7))+.6*cos(p.y-t*.7)+.33*sin(2.1*p.x+p.y+t);
+      s=smoothstep(-.25,1.45,n);h=.38*(1.-s);`,
+    laub: `p+=.28*sin(p.yx+t);
+      float n=sin(p.x*2.+sin(p.y*3.))+cos(3.*p.y-t)+.55*sin(dot(p,vec2(6.,7.))+t);
+      s=smoothstep(-.7,.74,n);h=.72*smoothstep(.5,1.4,-n);`,
+    kegel: `vec2 a=p-vec2(2.2*sin(t),1.7*cos(.71*t));
+      vec2 b=p.yx+vec2(1.9*cos(.64*t),2.*sin(.8*t));
+      h=max(0.,1.-min(dot(a,a),dot(b,b))*.22); h*=h;s=.36*(1.-h);`,
+    tor: `float u=cos(p.y+.34*p.x+t);
+      h=smoothstep(.83,.98,u);s=smoothstep(.85,.98,-u);`,
+    polar: `float u=sin(.8*p.x+.54*p.y+t+sin(p.y*.65-t));
+      h=smoothstep(.2,.97,u);s=smoothstep(.3,.99,-u);`,
+    bruch: `float n=abs(sin(p.x+sin(p.y*2.))+cos(p.y+.5*sin(p.x*3.)));
+      h=(1.-smoothstep(.0,.115,n))*(.65+.35*sin(t+p.y));s=.47*smoothstep(.2,1.6,n);`,
+    glut: `float u=sin(p.y)+cos(p.x);
+      h=smoothstep(.35,2.,u)*(.78+.16*sin(t*3.+p.y)+.06*sin(t*7.));s=.6*smoothstep(.0,1.8,-u);`,
+    wasser: `vec2 q=sin(p*1.5+sin(p.yx+t)+t*.51);
+      float n=abs(q.x+q.y); h=.83*(1.-smoothstep(0.,.28,n));s=.46*smoothstep(.25,1.6,n);`,
+    radar: `float r=length(p);h=smoothstep(.86,1.,cos(2.*r-t*2.));s=.46*(1.-h);`,
+    fenster: `vec2 g=abs(fract((p+vec2(t,0.))*.16)-.5);
+      h=smoothstep(.06,.1,g.x)*(1.-smoothstep(.32,.42,max(g.x,g.y)));s=.5*(1.-h);`
+  };
+  const eingerichtet=new WeakSet();
+  function projektion(T,name){
+    const lib=T?.ShaderLib;
+    if(!lib || eingerichtet.has(lib) || !plaene[name] || navigator.connection?.saveData) return;
+    eingerichtet.add(lib);
+    const [art,breite,warm,kalt,staerke,drift]=plaene[name];
+    const farbe=hex=>"vec3("+hex.match(/../g).map(x=>(parseInt(x,16)/255).toFixed(3)).join(",")+")";
+    const ruhig=matchMedia("(prefers-reduced-motion: reduce)");
+    if((navigator.deviceMemory||8)<=2)return;
+    // Three kopiert Vektoren beim Kompilieren. Dieses gemeinsame Wertepaar
+    // wird nur bei einem echten Bild gelesen, auch bei pausierten Spielen.
+    const zeit={get x(){return ruhig.matches?0:(document.timeline?.currentTime??performance.now())*.001}, y:drift*6.283};
+    const materialien=["lambert","phong","standard","physical"];
+    if(name==="schnippkick")materialien.push("basic"); // Spielfeld mit gebackener Rasentextur
+    for(const typ of materialien){
+      const shader=lib[typ];
+      if(!shader || shader.uniforms.abanZeit || !shader.vertexShader.includes("#include <project_vertex>") ||
+          !shader.fragmentShader.includes("#include <tonemapping_fragment>"))continue;
+      shader.uniforms.abanZeit={value:zeit};
+      shader.vertexShader="varying vec2 abanOrt;\n"+shader.vertexShader.replace("#include <project_vertex>",`
+        #include <project_vertex>
+        vec4 ortAban=vec4(transformed,1.);
+        #ifdef USE_INSTANCING
+          ortAban=instanceMatrix*ortAban;
+        #endif
+        ortAban=modelMatrix*ortAban;
+        abanOrt=vec2(ortAban.x+.32*ortAban.z+.38*ortAban.y,ortAban.z-.32*ortAban.x+.19*ortAban.y)*${(6.283/breite).toFixed(6)};
+      `);
+      shader.fragmentShader="varying vec2 abanOrt;\nuniform vec2 abanZeit;\n"+shader.fragmentShader.replace("#include <tonemapping_fragment>",`
+        {
+          vec2 p=abanOrt;
+          float t=abanZeit.x*abanZeit.y;
+          float s=0.,h=0.;
+          ${muster[art]}
+          vec3 schatten=${farbe(kalt)};
+          vec3 licht=${farbe(warm)};
+          gl_FragColor.rgb+=${staerke}*(h*licht*(gl_FragColor.rgb+.14)+s*((schatten-1.)*gl_FragColor.rgb+.065*schatten));
+        }
+        #include <tonemapping_fragment>
+      `);
+    }
+  }
+  const ort=document.currentScript?.dataset.ort;
+  if(ort)projektion(window.THREE,ort);
   window.AbanLicht = (T, scene, name) => {
+    projektion(T,name);
     if (
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       navigator.connection?.saveData

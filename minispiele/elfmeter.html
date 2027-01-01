@@ -103,7 +103,7 @@
 <script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<link rel="stylesheet" href="/css/spielbilder.css?v=0d02f58d52c3">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
@@ -255,6 +255,13 @@
   function render(){
     ctx.clearRect(0,0,W,H);
     drawField();
+    // Projektion des Balls bleibt auf dem Rasen unter seiner Flugbahn.
+    const weg=Math.min(1,Math.max(0,(.867-ball.uy)/.65));
+    if(weg>0){
+      ctx.save();ctx.globalAlpha=.43-.26*weg;ctx.fillStyle='#0b321e';
+      ctx.beginPath();ctx.ellipse(W*ball.ux,H*(.886-weg*.53),W*ball.ur*.94,W*ball.ur*.33,0,0,7);ctx.fill();
+      ctx.restore()
+    }
     drawGoal();
     drawKeeper(keeper.ux*W, keeper.uy*H);
     drawShooter();

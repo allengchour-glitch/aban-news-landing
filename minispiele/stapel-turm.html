@@ -59,7 +59,7 @@
 <script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<link rel="stylesheet" href="/css/spielbilder.css?v=0d02f58d52c3">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
@@ -257,6 +257,12 @@
     /* Glanzkante oben */
     ctx.fillStyle="rgba(255,255,255,.4)";
     roundRect(x+4,y+3,Math.max(6,w-8),4,2); ctx.fill();
+    if(w>26 && h>14){
+      ctx.save();ctx.strokeStyle='#ffffff88';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(x+3,y+h-5);ctx.lineTo(x+3,y+6);ctx.lineTo(x+w-4,y+6);ctx.stroke();
+      ctx.fillStyle='#15173355';ctx.fillRect(x+w-6,y+7,4,h-13);
+      ctx.fillRect(x+4,y+h-7,w-9,3);ctx.restore()
+    }
     // Fensterband des Turms. Das Muster bleibt beim Stapeln fest am Stockwerk.
     if(h>15)for(var k=7;k<w-9;k+=11){
       ctx.fillStyle="#18234494";ctx.fillRect(x+k,y+8,7,h-14);

@@ -796,6 +796,7 @@ const Stage = (() => {
       }
     }
   }
+  const reduziert=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function draw(ctx,index,img,pieces,t,low,sky=0) {
     ctx.save();
     const scene=scenery(index,img);
@@ -833,6 +834,21 @@ const Stage = (() => {
         light(ctx,p.x+p.w*.5,p.y+10,p.w*.58,20,tint);
       }
       ctx.restore();
+    }
+    // Dünne Reflexe folgen den Kanten der schwebenden Plattformen.
+    if(!low && !reduziert){
+      ctx.save();ctx.globalCompositeOperation='lighter';
+      for(const p of pieces){
+        const x=p.x+p.w*(.5+.42*Math.sin(t*1.7+p.x));
+        const y=floor+5+(floor-p.y)*.065;
+        for(let i=0;i<6;i++){
+          ctx.globalAlpha=(6-i)*.058;
+          ctx.fillStyle=index===2?'#ffe78e':'#bdecff';
+          const w=(7-i)*5;
+          ctx.fillRect(x-w/2+Math.sin(i*12+t*4)*8,y+i*4,w,1.5);
+        }
+      }
+      ctx.restore()
     }
     for(const p of pieces) platform(ctx,index,p,t,low);
     weather(ctx,index,t,low,sky);
