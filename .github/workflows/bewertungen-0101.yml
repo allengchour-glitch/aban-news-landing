@@ -16,6 +16,9 @@ on:
       neu:
         description: 'Bulk-Abfrage neu fahren statt Zwischenspeicher (1 ja, 0 nein)'
         default: '0'
+      was:
+        description: 'messen (Produkte zaehlen) oder theme (Theme-Dateien lesen)'
+        default: 'messen'
 
 permissions:
   contents: read
@@ -51,9 +54,14 @@ jobs:
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
           GRENZE: ${{ inputs.grenze }}
           NEU: ${{ inputs.neu }}
+          WAS: ${{ inputs.was }}
         run: |
           set +e
-          node dropship/bewertungen-0101/messen.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          if [ "$WAS" = "theme" ]; then
+            node dropship/bewertungen-0101/theme.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          else
+            node dropship/bewertungen-0101/messen.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          fi
           exit 0
 
       - name: Protokoll sichern
