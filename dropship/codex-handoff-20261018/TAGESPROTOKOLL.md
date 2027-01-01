@@ -6280,3 +6280,19 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 [LUXESTYLE_R556_20261231_14H]
 
 [LUXESTYLE_R557_20261231_19H]
+
+## 01.01.2027
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Morgenlauf R558 | Übergabe, Postfach V3, Vertretung, Arbeitsstand R557, Tagesgrenzen und Muse abgeglichen. Shopify 94368563585 luxestyle.ch CHF Europe/Zurich und WoopSocial 210007068004843520 geprüft. | ChatGPT prüft und entwirft. Muse betreut Browser, Film und Anzeigen. Keine Shop-, Konto-, Anzeigen-, Termin- oder Publikationsänderung. |
+| Kaufziel und #1059 | Nur den Anschluss ab 31.12. nach 18.07.44 UTC bis 01.01. 07.04.07 UTC einschliesslich geprüft. #1059 separat gegen Fortura geprüft. | Kein Treffer im Fenster. Kaufziel bleibt offen. #1059 erfüllt, DPD-Transport weiter ohne Scan. Kein neuer BFS-Bescheid. Fortura-Anmeldehinweis dem Inhaber gemeldet. |
+| Katalog 81 | [PR #3685](https://github.com/allengchour-glitch/aban-news-landing/commit/dda41531e7331187b63598bcf1c51b670c5924f4) mit 60 IDs, 544 Varianten und 379 Zuordnungen geprüft. 413 Kartenfotos und weitere 247 Bilder gesichtet. Validator 60/60 sauber. Commit und [Prüfmappe](https://drive.google.com/file/d/1NVgQ93IbjFD9CmeGhFJtwAKyttvk5Ie-/view) zurückgelesen. | 17 Texte mit SEO, 298 Auswahlwerte für 54 Artikel und 413 Bildtexte intern. 20 Klärungen, 3 Ausschlüsse, 9 neuere Stände. Alte Texte Nr. 22 und 60 bewahrt. Nächster Abschnitt 82 nach Prüfung neuer Prioritäten. |
+| Kinderuhr | Sechs mobile DE/FR-Aufrufe, drei Farben je CHF 46.90. Shopify und öffentliche Ausgabe gegen das aktuelle Theme geprüft. [Feldvergleich und Vorschau](https://drive.google.com/file/d/1bVCb1YTSTPXrtJhAVoOJWa1nrOWIUir6/view) gesichert. | FR-Beschreibung fehlt auf allen Farben. Nur dieses Feld zur Entscheidung. Lokale Vorschau mit 180 g inkl. Verpackung, Material und Gewicht je einmal. |
+| Kaufweg | Grillkorb einzeln und im Set DE/FR geprüft. Fünf Links im Damenratgeber und sechs mobile Variantenaufrufe geprüft, drei Angaben im älteren Entwurf angepasst. Bio-Seite 1 verglichen. | Einzelkorb CHF 16.90 und Set CHF 25.90 zeigen dasselbe Zubehörfoto. FR-Auswahl auf Deutsch. Im Ratgeber zwei Herrenlinks. Bio 36/36 gleiche Ziele, 34 gleiche Titel nur Prüfkandidaten. |
+| Fototasse und CJ | 325 und 444 ml in DE/FR, SKU, Beispielbild und Formular geprüft. Editor lokal mit beiden Ladefolgen getestet. CJ-Helfer kontrolliert. | Vier mobile Aufrufe korrekt, Beispielbild 11 oz auch bei 444 ml. Warnung bei zwei Skripten. Keine Freigabe für Werbung. CJ-Zugang fehlt, EU-Route offen. |
+| Social und Termine | WoopSocial und internen Plan samt Sperren verglichen. Tagesabruf 25.–31.12. je Konto und Beitragsdaten ausgewertet. | 01.–08.01. auf fünf verbundenen Konten keine aktive Woop-Terminierung, YouTube fehlt. Drei Entwürfe. 84 interne Fenster bis 07.01. Widerspruch 488873094 am 04.01. 13.05. Metricool nicht autorisiert. Kein belastbarer Motivvergleich. |
+| Google, Meta und TikTok | 25.–31.12. Google Ads CHF 20.77, Meta CHF 39.03 separat gelesen. Shopping-Uhr und 12 kostenlose CH-Einträge geprüft. | Fünf Google- und drei Meta-Kampagnen pausiert. 12/12 Stichprobe zugelassen. CSS-Anzeigenlimits getrennt. GSC ohne Property, Windsor begrenzt, TikTok unbekannt. Keine Kaufzuordnung. |
+| Klaviyo und DNS | Beide Leseverbindungen und vier bestehende Klaviyo-Einträge geprüft. | Vor Placed Order fehlte die Autorisierung. Flows und Sync unbekannt. Vier DNS-Einträge öffentlich bestätigt. |
+| Cascade | [Ein Master, zwei Einstiege und sechs Kanaltexte DE/FR](https://drive.google.com/file/d/1dnwPnaYzMEx7VqTei0IPrhldI30i5uQF/view). Referenz, Musikdatei, zwölf Zielkombinationen und vier Textproben mit je 540 Bildzeiten geprüft. | 30 fps und 18 s. Abweichung von 18 ms bei 29.97 fps im Gegenversuch erkannt. Originale, Rechte, Hörabnahme und Freigabe offen. Keine Master-MP4. |
+
+[LUXESTYLE_R558_20270101_08H]
