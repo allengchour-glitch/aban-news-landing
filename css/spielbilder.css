@@ -197,3 +197,43 @@ html[data-bild=tauziehen] #flag{filter:drop-shadow(1px 3px 1px #23184466)}
  html[data-bild=quiz-buzzer] .answers.show .ans:nth-child(even){animation-delay:50ms}
  html[data-bild] :is(.ans,.fbtn,.zbtn,#buz1,#buz2,.shift,.pad):active{scale:.96}
 }
+
+/* Spielmaterial. Die Trefferflächen bleiben unverändert. */
+html[data-bild=drei-gewinnt] #board{
+ background:repeating-linear-gradient(3deg,#4726161f 1px,transparent 2px 6px),linear-gradient(120deg,#e6b77a,#a76737);
+ box-shadow:0 5px #673624,0 14px 25px #123f4270,inset 0 2px #ffe8ae}
+html[data-bild=drei-gewinnt] #board .cell:not(.win){
+ background:repeating-radial-gradient(ellipse at 20% 180%,#fff2 0 2px,transparent 3px 7px),#fff0c6;
+ box-shadow:inset 0 3px 5px #7d3e2357,0 2px #fff3b9}
+html[data-bild=memory] #board .front{
+ background:radial-gradient(circle,#153059 29%,#ffce78 30% 32%,transparent 33%),repeating-conic-gradient(from 45deg,#4c3576 0 25%,#614691 25% 50%) 0 0/16px 16px;
+ box-shadow:inset 0 0 0 3px #ffdb8c,inset 0 0 0 5px #482646}
+html[data-bild=memory] #board .matched .back{box-shadow:inset 0 0 0 3px #369983,0 3px #167a6a}
+html[data-bild=schere-stein-papier] .choice{
+ background-image:radial-gradient(ellipse at 40% 0,#fffc,transparent 62%);
+ box-shadow:inset 0 -5px #3e154726,0 4px #46254b80; text-shadow:0 3px 1px #47204b38}
+html[data-bild=reaktions-duell] .pane.armed .lbl::before,html[data-bild=reaktions-duell] .pane.go .lbl::before{
+ content:"";display:block;width:84px;height:28px;margin:0 auto 5px;border:3px solid #151827;border-radius:9px;
+ background:radial-gradient(circle,#fff 0 8%,var(--lampe,#ff4541) 15% 42%,#370e24 48% 50%,#29263c 55%) 0 0/28px 28px}
+html[data-bild=reaktions-duell] .pane.go{--lampe:#4eff9e}
+html[data-bild=tap-duell] .half .bar{box-shadow:inset 0 3px 5px #1d123c88,0 2px #fff8}
+html[data-bild=tap-duell] .half .bar i{box-shadow:0 0 0 2px #fff8,0 0 12px #e576ff}
+html[data-bild=tauziehen] .ropewrap .track{background-image:repeating-linear-gradient(114deg,#3d172122 0 2px,transparent 3px 9px),linear-gradient(#ffdc8d,#ce7548);box-shadow:inset 0 -5px #511c2244,0 3px 8px #42142466}
+html[data-bild=mathe-duell] .ans{background-image:linear-gradient(140deg,#ffffff42,transparent 65%);box-shadow:inset 0 -5px #10284327,inset 0 2px #fffb,0 3px #16294643}
+html[data-bild=mathe-duell] .ans.right{outline:3px double white;outline-offset:-6px}
+html[data-bild=farb-klick] .fbtn{background-image:radial-gradient(ellipse 34% 20% at 36% 17%,#fff9,transparent),radial-gradient(ellipse at 50% 28%,transparent 50%,#10082438);box-shadow:inset 0 -4px #1b0b342b,0 3px #24193a66}
+html[data-bild=hoch-tief] #nextCard.back{background:radial-gradient(circle,#ffe29f 0 5%,#9c343f 6% 12%,#ffe29f 13% 14%,transparent 15%),repeating-linear-gradient(45deg,#ffcf8340 0 2px,transparent 2px 10px),repeating-linear-gradient(-45deg,#ffcf8340 0 2px,transparent 2px 10px),#842639;box-shadow:inset 0 0 0 4px #fff5df,inset 0 0 0 6px #e5a96a,0 5px #54232b}
+html[data-bild=simon] #board .pad.lit{box-shadow:inset 0 0 20px white,0 0 0 3px white,0 0 24px #fffdbb}
+html[data-bild=ballon-pump] .balloon:not(.pop)::before{content:"";position:absolute;inset:22% 19%;background:#fff5;clip-path:polygon(50% 0,62% 35%,100% 38%,70% 62%,78% 100%,50% 77%,20% 100%,30% 62%,0 38%,38% 35%)}
+html[data-bild=maulwurf] .grid .hole.bonk{outline:4px dashed #ffe968;outline-offset:-5px}
+html[data-bild=quiz-buzzer] :is(#buz1,#buz2){box-shadow:inset 0 -8px 3px #270e4244,inset 0 4px #fffa,0 4px #433668,0 8px #1c153d,0 10px 11px #11052f55}
+html[data-bild=punkte-jagd] .star{filter:drop-shadow(0 3px 0 #915621) drop-shadow(0 0 5px #ffdd6c)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes fundglanz{from{opacity:1;scale:.55}to{opacity:0;scale:1.4}}
+ html[data-bild=maulwurf] .hole.bonk::before,html[data-bild=punkte-jagd] .star.pop::after{content:"";position:absolute;pointer-events:none;inset:0;border:4px dotted #fff8aa;border-radius:50%;animation:fundglanz .32s forwards}
+ html[data-bild=schere-stein-papier] .choice:active,html[data-bild=mathe-duell] .ans:active{translate:0 3px}
+}
+body:has(#setup) .levelMedal{background:radial-gradient(circle at 35% 24%,#fffeae,#ffb238 62%,#b9572c);color:#41203a;box-shadow:inset 0 0 0 3px #ffe9a2,inset 0 0 0 5px #ad573a,0 4px #662d47}
+html[data-bild=schlange-duell] #board canvas{
+ background:radial-gradient(ellipse 65% 45% at top,#42b7bd77,transparent),repeating-linear-gradient(112deg,#62dcfb0b 0 16px,transparent 16px 34px),linear-gradient(#16617f,#113647 52%,#132440);
+ box-shadow:inset 0 0 0 3px #72d1cf70,inset 0 -12px 34px #080c29a1}

@@ -87,6 +87,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 <script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<style>
+#board .tile.filled:not(.ok,.no,.mid){box-shadow:inset 0 2px #fff,inset 0 -4px #ebd7ad,0 3px #84502866;background:linear-gradient(142deg,#fffef5,#ffe8af);color:#29211e}
+#board .tile:is(.mid,.no){box-shadow:inset 0 3px #fff3,inset 0 -4px #17132c2b,0 2px #321c0b45;text-shadow:0 1px 2px #382d1a77}
+#kb .key:active{translate:0 2px;box-shadow:inset 0 3px 4px #35232a36}
+</style>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wort des Tages · tägliches Worträtsel</span></header>

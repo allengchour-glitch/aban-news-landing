@@ -87,6 +87,11 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 <script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<style>
+main .bridge{background:linear-gradient(165deg,#ffe6a8,#fff8da 53%,#ace3d6 80%,#4eacb0);padding-bottom:30px}
+main .bridge::before{content:"";position:absolute;bottom:16px;left:4%;width:92%;height:7px;background:repeating-linear-gradient(90deg,#f7bd63 0 7px,#924e2a 7px 9px);border-radius:3px;transform-origin:left;transform:scaleX(var(--bau,0))}
+@media(prefers-reduced-motion:no-preference){main .bridge::before{transition:transform .48s ease}}
+</style>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wortbrücke · tägliches Kompositum-Rätsel</span></header>
@@ -179,6 +184,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
     var s="";
     for(var i=0;i<ANS.length;i++){s+= i<revealed ? ANS[i] : "_";}
     document.getElementById("slots").textContent=s;
+    document.querySelector(".bridge").style.setProperty("--bau",revealed/ANS.length);
   }
   function setMsg(t){document.getElementById("msg").textContent=t;}
   function upStats(){
@@ -211,6 +217,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
     done=true;
     document.getElementById("play").classList.add("hide");
     document.getElementById("slots").textContent=ANS;
+    document.querySelector(".bridge").style.setProperty("--bau",1);
     setMsg("");
     // Serie nur bei „heute zum ersten Mal gelöst"
     if(st.day!==dayNo){

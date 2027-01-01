@@ -91,7 +91,7 @@
 <script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<link rel="stylesheet" href="/css/spielbilder.css?v=0d02f58d52c3">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
@@ -378,6 +378,14 @@ var GameLogic = (function(){
     var b = car.bounce;
     var size = Math.min(46, H*0.16);
     ctx.save();
+    if(car.p>0 && running){
+      ctx.save();ctx.strokeStyle='#111c346b';ctx.lineWidth=size*.055;
+      for(var reifen of [.28,.39]){
+        ctx.beginPath();ctx.moveTo(Math.max(startX,x-size*2.6),y+reifen*size);
+        ctx.lineTo(x,y+reifen*size);ctx.stroke()
+      }
+      ctx.restore()
+    }
     ctx.translate(x, y - b*4);
     ctx.font = size + "px serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";

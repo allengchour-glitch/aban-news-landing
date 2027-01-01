@@ -1,5 +1,5 @@
 import {start,eingabe,ki,schritt,clamp,reihen,weg} from './ball.mjs?v=b8d0e1fcc7a1'
-import {platz} from './bild.mjs?v=ca32e414d06c'
+import {platz} from './bild.mjs?v=d85296ffbb74'
 const $=id=>document.getElementById(id)
 const tisch=document.body.dataset.spiel==='tischkicker',canvas=$('feld'),malen=platz(canvas,tisch)
 const duo=parent!==window&&new URLSearchParams(location.search).has('duo')

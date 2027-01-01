@@ -70,7 +70,7 @@
 <script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
-<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<link rel="stylesheet" href="/css/spielbilder.css?v=0d02f58d52c3">
 <script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
@@ -242,6 +242,7 @@
   }
   function bounce(p, snapY){
     bestRally=Math.max(++rally,bestRally); window.MiniSound?.cue("bounce");
+    ring={x:ball.x,y:snapY,t:performance.now()};
     ball.y = snapY;
     ball.vy = -ball.vy;
     /* add angle based on where it hit the paddle */
@@ -255,6 +256,7 @@
     ball.vy = dir * Math.abs(Math.cos(ang)) * speed;
   }
 
+  var ring,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function draw(){
     /* Court: weicher vertikaler Verlauf statt Flachfarbe */
     var bg = ctx.createLinearGradient(0, 0, 0, H);
@@ -330,6 +332,14 @@
     /* Ball mit Glanz + Glow */
     ctx.save();
     ctx.shadowColor = "#ffcf3a"; ctx.shadowBlur = 18;
+    if(ring && !still){
+      var fort=(performance.now()-ring.t)/320;
+      if(fort<1){
+        ctx.save();ctx.strokeStyle=ring.y<H/2?'#84eaff':'#ffbc77';ctx.globalAlpha=.9*(1-fort);
+        ctx.lineWidth=3*(1-fort)+1;ctx.beginPath();ctx.ellipse(ring.x,ring.y,ballR*(1+6*fort),ballR*(1+3*fort),0,0,7);ctx.stroke();
+        ctx.restore();
+      }
+    }
     var bgrad = ctx.createRadialGradient(ball.x - 3, ball.y - 3, 1, ball.x, ball.y, ballR + 1);
     bgrad.addColorStop(0, "#fffbe8"); bgrad.addColorStop(0.55, "#ffe28a"); bgrad.addColorStop(1, "#ffb43e");
     ctx.beginPath();
