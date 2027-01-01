@@ -1,0 +1,2 @@
+// Ein Foto gross holen: node grossbild.mjs handle nr ziel.jpg [breite]
+import {g} from '../tk/g.mjs';import fs from 'fs';const [h,n,z,b]=process.argv.slice(2);const {p}=await g('query($h:String!){p:productByHandle(handle:$h){media(first:30){nodes{id preview{image{url}}}}}}',{h});const u=p.media.nodes[+n].preview.image.url;const r=await fetch(u+(u.includes('?')?'&':'?')+'width='+(b||900));fs.writeFileSync(z,Buffer.from(await r.arrayBuffer()));console.log(u.split('?')[0].slice(-60),r.status)

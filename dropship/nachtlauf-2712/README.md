@@ -369,3 +369,24 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 73. **Umrechnen nur, wenn die Zahl plausibel ist.** «1313.3inch» war «13 bis 13,3 Zoll» und wäre fast «3336 cm» geworden. Ergebnisse der Rechnung überfliegen, nicht nur zählen.
 74. **«65 Zoll» für eine Suppenschale sind 6,5 Zoll.** Ein Komma geht beim Lieferanten leicht verloren. Masse gegen den Gegenstand halten.
 75. **Der Stecker auf dem Foto zählt für die Kundin.** Im Text stand «EU-Stecker», auf dem Hauptbild ein amerikanischer. Beides muss stimmen.
+
+## Teil 15: 01.01.2027 ab 22:10 Zürich, erste Seite der Landekategorien von Hand
+
+**Anlass:** ChatGPT schickt Leute auf Kategorien, nicht auf einzelne Artikel. Dort stehen die ersten 48 Artikel im Schaufenster. Alle folgenden Seiten habe ich Artikel für Artikel am Foto und am Lieferantentext durchgesehen (`werkzeug/titelfotos/katerste.py` zeigt die erste Seite als Bildtafel):
+
+Umhängetaschen Herren, Sets, Schlüsselhüllen, Hundepullover, Abendkleider, Satin- und Chiffonkleider, Satinblusen, Controller, Diffuser und Luftbefeuchter, Gliederketten, Ringe mit Zirkonia, Kerzenformen, LED-Masken, Auto-Duft.
+
+- **rund 400 Namen** neu, **rund 150 Texte** neu, **rund 90 Artikel** mit lesbarer Auswahl, 80 Titelfotos.
+- Hundepullover: Brustumfang, Rückenlänge und Gewicht je Grösse stehen jetzt im Text, soweit der Lieferant sie nennt. Vorher stand dort oft «100 % Wolle», belegt war nur Strick.
+- Abendkleider: US-Grössen mit Schweizer Entsprechung; ein Kleid führte XL unter einer zweiten Farbe «Rot 2».
+- Controller: Der Name sagt, für welches Gerät und ob mit Kabel, Funk oder USB-Empfänger. «Hühnchen-Griff» und «eat chicken» stammen aus dem chinesischen Namen eines Handyspiels.
+- Schlüsselhüllen: Automarke im Namen, soweit Lieferant oder Foto sie zeigen, und der Satz «Vergleiche Form und Tasten mit deinem Schlüssel».
+- **Vorsorglich auf Entwurf, 27 Artikel:** Duftöl, Duftkerzen und Duftsteine ohne Gefahrenangaben, zwei Geräte ohne belegten EU-Stecker, Ozongerät fürs Auto, Nachahmungen bekannter Modemarken bei Hundekleidung, Make-up-Set ohne Zutatenliste.
+- **Leere Werbewörter** aus 76 Texten genommen («Trend-Produkt, das viral geht»), «aus Silber» ohne Beleg bei 20 Schmuckstücken durch «aus Metall» ersetzt, Yards in Meter umgerechnet, acht Masse berichtigt («65 Zoll» für eine Suppenschale).
+
+Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Auswahlwert auf den anderen umhängen), `trend.py` und `textmass.py` schreiben Pläne für `wortweg.mjs`, `grossbild.mjs` holt ein einzelnes Foto gross.
+
+76. **Eine Kategorie ist ein Schaufenster.** Zwanzigmal «Jeans im Vintage-Look» nebeneinander hilft niemandem. Jeder Name auf der ersten Seite braucht ein Merkmal, das man auf dem Foto sieht.
+77. **Der Lieferant übersetzt «Strick» mit «Wool».** Wolle nur nennen, wenn eine Zusammensetzung dasteht.
+78. **Auch ein Hundepullover kann eine Markenkopie sein.** Vier weisse Balken am Ärmel oder «London England» auf Karo gehören nicht in den Shop.
+79. **Duftzugaben verstecken sich in der Auswahl.** «Weiss Set» war ein Diffuser mit Duftöl. Solche Sets im Foto der Ausführung ansehen.

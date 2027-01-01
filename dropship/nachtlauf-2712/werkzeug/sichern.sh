@@ -158,3 +158,8 @@ for f in ew1_tit.json ew2_tit.json ew3_tit.json ewf_tit.json ewn_tit.json lg_tit
 for f in optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in mischvar.json mischvar4.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 rm -f $Z/sicherung/liste-klein20.json; (cd $Z && git checkout -- sicherung/liste-kl_kat.json sicherung/liste-kl_tit.json)
+# Ergaenzung 01.01. 22:45 Zuerich: erste Seite der Landekategorien von Hand
+for f in zusammen.mjs farbspalt.mjs; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
+for f in grossbild.mjs; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
+mkdir -p $Z/werkzeug/texte; for f in trend.py textmass.py wortweg.mjs vonhand.py; do [ -f $f ] && cp $f $Z/werkzeug/texte/; done
+for f in hp_tit.json ak_tit.json ak2_tit.json ks_tit.json ks2_tit.json gp_tit.json gp2_tit.json df_tit.json dft_tit.json bk_tit.json bkq_tit.json ts_tit.json tsq_tit.json ts3_tit.json rg_tit.json rgq_tit.json al_tit.json alq_tit.json kiq_tit.json vg_opt.json gpo_opt.json df_opt.json bk_opt.json ts_opt.json ts3_opt.json rg_opt.json al_opt.json kj_opt.json zs1.json trend_plan.json silber_plan.json eb6.json eb7.json eb8.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
