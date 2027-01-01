@@ -232,6 +232,79 @@ const seiten = {
 function seite(name) {
   return fs.readFileSync(new URL('../' + name + '.html', import.meta.url), 'utf8');
 }
+
+// Das KI-Werkzeug bietet ein Abo und daneben einen einzelnen Download an.
+// Beide Auswahllisten und den Tabwechsel mit dem echten Seitenskript ausführen.
+const kitZiele = [
+  'friseure', 'gastronomie', null, 'kosmetikstudios', 'fitnessstudios', 'kfz-werkstaetten',
+  'handwerker', null, null, null, 'immobilienmakler', 'hotels', null, 'fotografen', 'coaches',
+  'reinigungsfirmen', 'garten-landschaftsbau', null, 'goldschmiede', null,
+];
+for (const sprache of ['', 'en/', 'fr/', 'it/']) {
+  const name = sprache + 'ki-werkzeug', html = seite(name);
+  const shop = sprache ? '/en/shop' : '/shop';
+  const katalog = JSON.parse(fs.readFileSync(new URL('../data/shop-products' +
+    (sprache ? '-en' : '') + '.json', import.meta.url), 'utf8'));
+  const kit = /<a [^>]*id="kit-link" href="([^"]+)">([^<]+)<\/a>/.exec(html);
+  pruefe(kit && kit[1] === shop && !/CHF 12|€12/.test(html), name + ' Kit ohne festen Preis zum richtigen Shop');
+  const aboKnopf = html.match(/<a [^>]*id="pro-buy"[^>]*>/)?.[0];
+  pruefe(aboKnopf && !aboKnopf.includes('href='), name + ' ohne Skript kein Abo-Link in den Kit-Shop');
+  if (!kit) continue;
+  const elemente = new Map();
+  function feld(id) {
+    if (!elemente.has(id)) elemente.set(id, {
+      optionen: [], ereignisse: {},
+      appendChild(o) { this.optionen.push(o.value); this.value ??= o.value; },
+      addEventListener(typ, fn) { this.ereignisse[typ] = fn; },
+      sende(typ) { this.ereignisse[typ].call(this); },
+      getAttribute(k) { return this[k]; },
+      setAttribute(k, v) { this[k] = v; },
+    });
+    return elemente.get(id);
+  }
+  feld('t-typ').value = 'produkt';
+  const link = Object.assign(feld('kit-link'), { href: kit[1], textContent: kit[2] });
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m => m[1].includes('STRIPE_PRO_LINK'))[1];
+  const abo = [...script.matchAll(/const STRIPE_PRO(?:PLUS)?_LINK\s*=\s*"(https:\/\/buy\.stripe\.com\/[^"]+)"/g)].map(m => m[1]);
+  const history = { state: null, replaceState(state) { this.state = state; } };
+  const fenster = Object.assign(feld('window'), { location: { href: 'https://demo.invalid/' } });
+  let nachRestore;
+  vm.runInNewContext(script, {
+    document: { getElementById: feld, createElement: () => ({}) },
+    localStorage: { getItem: () => null }, window: fenster, URL, history,
+    setTimeout(fn) { nachRestore = fn; },
+  });
+  function ziel(i) {
+    const slug = kitZiele[i] && (sprache ? 'en-' : '') + kitZiele[i];
+    const plus = [9, 10, 14].includes(i);
+    pruefe(slug ? link.href === shop + '#kit-' + slug && link.textContent.endsWith(feld('t-branche').optionen[i]) &&
+      katalog.some(p => p.slug === slug && p.buy && !p.bundle) :
+      link.href === shop && link.textContent === kit[2], name + ' Kit oder Übersicht für Auswahl ' + i);
+    pruefe(abo.length === 2 && abo[0] !== abo[1] && feld('pro-buy').href === abo[Number(plus)] &&
+      feld('pro-name').textContent === (plus ? 'Pro+' : 'Pro') &&
+      feld('pro-title').textContent === feld('pro-name').textContent &&
+      feld('pro-price').textContent === (plus ? 'CHF 19.90' : 'CHF 9.90'), name + ' getrenntes Abo für Auswahl ' + i);
+  }
+  ziel(0);
+  for (const [tab, id] of [['text', 't-branche'], ['plan', 'p-branche']]) {
+    feld('tab-' + tab).sende('click');
+    const auswahl = feld(id);
+    pruefe(auswahl.optionen.length === kitZiele.length, name + ' vollständige Branchenliste');
+    auswahl.optionen.forEach((b, i) => { auswahl.value = b; auswahl.sende('change'); ziel(i); });
+  }
+  feld('t-branche').value = feld('t-branche').optionen[10];
+  feld('tab-text').sende('click'); ziel(10);
+  feld('tab-plan').sende('click'); ziel(19);
+  // Zurück aus dem Shop, der Browser setzt die Auswahl erst nach pageshow.
+  pruefe(history.state.kwTab === 'plan', name + ' aktiver Tab für den Rückweg');
+  feld('panel-plan').hidden = true;
+  fenster.sende('pageshow');
+  feld('p-branche').value = feld('p-branche').optionen[14];
+  nachRestore();
+  pruefe(!feld('panel-plan').hidden, name + ' Fahrplan wieder aktiv');
+  ziel(14);
+}
+
 function rechnerLink(slug, titel) {
   return {
     ...bedienung(),

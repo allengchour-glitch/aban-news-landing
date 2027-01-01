@@ -1,5 +1,26 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Einzelkits im KI-Werkzeug
+
+GEMESSEN am 01.01.2027 in Chromium mit Kopien der öffentlichen Seiten.
+Bei Handwerk zeigte der Shop zuerst das Gesamtpaket. In EN, FR und IT
+stand am Kit-Link CHF 12, die englische Einzelkarte zeigte €12. Ohne
+JavaScript führte auch der Abo-Knopf in den Kit-Shop.
+
+Der Kit-Link folgt der Auswahl in Texte und Fahrplan. Den Preis zeigt die
+jeweilige Shopkarte. FR und IT nennen die englische Produktsprache.
+GEMESSEN lokal in jeder der vier Sprachen treffen 13 von 20 Branchen
+eine Einzelkarte. Die übrigen sieben führen zur Übersicht. Der Abo-Knopf
+erscheint erst mit seinem bisherigen Stripe-Ziel. Die Preise blieben gleich.
+
+Für die Gegenprobe Immobilien im Fahrplan wählen, die Karte öffnen und
+zurückgehen. Der Browser kann die Auswahl erst nach `pageshow` herstellen.
+Wenn wieder das Friseur-Kit erscheint, den aktiven Reiter und die zeitlich
+versetzte Aktualisierung in `selectTab` prüfen. Danach in beiden Reitern
+Handwerk, Immobilien und Bäckerei prüfen und `node functions/_kit_preis.test.mjs`
+ausführen. GEMESSEN lokal blieben bei allen zwölf Rückwegen Immobilien-Kit
+und Pro+ zusammen. Keine Zahlung, Freischaltung oder Auslieferung getestet.
+
 ## Shopkarten vor der E-Mail-Hilfe anzeigen
 
 GEMESSEN am 01.01.2027 in Chromium mit Kopien von `/shop` und `/en/shop`.

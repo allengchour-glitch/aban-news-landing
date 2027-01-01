@@ -97,6 +97,13 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Einzelkits im KI-Werkzeug
+
+GEMESSEN am 01.01.2027 im lokalen Browser. In allen vier Sprachen
+führen 13 von 20 Branchen zur Einzelkarte, die übrigen zur Übersicht.
+Nach der Rückkehr stimmen Kit und Abo wieder mit der Auswahl überein.
+Keine Zahlung ausgelöst. [Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#einzelkits-im-ki-werkzeug).
+
 ## Codex · Shopkarten vor der E-Mail-Hilfe
 
 GEMESSEN am 01.01.2027 im lokalen Browser. Bei stockender E-Mail-Hilfe
