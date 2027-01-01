@@ -68816,3 +68816,9 @@ herren-jacke-mit-stehkragen-und-knopfleiste-618700	aa-1	Herrenmode	2026-12-31T03
 pumps-mit-spitze-und-blockabsatz-583798	aa-8	Damenschuhe	2026-12-31T03:20Z
 einsteckkleid-mit-seitlicher-raffung-und-lange-358848	aa-1	Damenmode	2026-12-31T05:24Z
 vogelkafig-mit-vogeln-und-haken-600900	hg-10-16	Spass-Elektronik	2026-12-31T06:21Z
+klebeband-mit-druckempfindlichkeit-1-25-cm-900-ee0cc3	hb-3-2-9	Hautpflege	2027-01-01T16:15Z
+herrensneaker-mesh-leicht-atmungsaktiv-250752	aa-8	Herrenschuhe	2027-01-01T16:15Z
+herren-chronograph-mit-metallband-und-drehlune-602400	aa-6-11	Uhren	2027-01-01T16:15Z
+tischtennisschuh-mit-mesh-obermaterial-und-sch-012800	aa-8	Herrenschuhe	2027-01-01T16:15Z
+herrenarmbanduhr-mit-einfarbigem-zifferblatt-8b08c6	aa-6-11	Uhren	2027-01-01T16:15Z
+lipgloss-basis-in-beutel-mit-schraubverschluss-04d561	hb-3-2-9	Hautpflege	2027-01-01T16:15Z

@@ -2855,6 +2855,24 @@
    "termin_utc": "2027-01-08T13:40:00Z",
    "versuche": 1
   },
+  "pin-20270108T1610": {
+   "basis_utc": "2027-01-08T16:10:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "automatischer-futternapf-mit-trinkschale-fur-k",
+    "pid:16820105150855"
+   ],
+   "letzter_versuch": "2027-01-01T16:12:48Z",
+   "mc_ids": [
+    497932291
+   ],
+   "reserviert_um": "2027-01-01T16:12:48Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-08T16:10:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -7015,6 +7033,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-01T15:43:10Z",
+ "stand": "2027-01-01T16:13:28Z",
  "version": 1
 }

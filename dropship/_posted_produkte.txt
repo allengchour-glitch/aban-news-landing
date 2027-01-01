@@ -1964,3 +1964,5 @@ pid:15450829488513
 slug:tassen-und-glaserreiniger-fur-die-kuche
 pid:16656788128135
 slug:quarzuhr-fur-damen-mit-armband
+pid:16820105150855
+slug:automatischer-futternapf-mit-trinkschale-fur-k
