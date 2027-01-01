@@ -1,0 +1,83 @@
+name: "Google-Overlay-Sperren lesen 01.01.2027"
+
+# Handstart, kein Zeitplan. NUR LESEN — schreibt nichts in den Shop.
+#
+# Hintergrund: Der Merchant-Leser (Modus aktionen, Lauf 53188947871) meldet 42 Angebote mit
+# image_unwanted_overlays. Google schreibt dazu «Beschränkt die Sichtbarkeit in Liechtenstein
+# und Schweiz» — diese Produkte erscheinen nicht in Shopping. Dieser Lauf holt zu jedem Angebot
+# das Shopify-Produkt samt allen Bildadressen, damit ein Mensch die Bilder ansehen kann.
+# Entfernt werden Bilder erst mit dem Workflow «Werbebilder und Heilaussagen 01.01.2027».
+
+on:
+  workflow_dispatch:
+    inputs:
+      ziele:
+        description: 'Pfad zur Zielliste (Vorgabe: dropship/gmc-overlay-0101/ziele.json)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gmc-overlay-0101
+  cancel-in-progress: false
+
+jobs:
+  messen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            automation/lib/
+            dropship/gmc-overlay-0101/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Regeln prüfen
+        run: node dropship/gmc-overlay-0101/test.mjs
+
+      - name: Messung
+        id: lauf
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          ZIELE: ${{ inputs.ziele }}
+          AUSGABE: ${{ runner.temp }}/messung.json
+        run: |
+          set +e
+          node dropship/gmc-overlay-0101/messen.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          rc=${PIPESTATUS[0]}
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Messung sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gmc-overlay-0101
+          path: |
+            ${{ runner.temp }}/protokoll.txt
+            ${{ runner.temp }}/messung.json
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 90
+
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          {
+            echo "### Google-Overlay-Sperren — nur lesen"
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/protokoll.txt" 2>/dev/null || echo "kein Protokoll"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # 9 heisst: der Lauf brach vorher ab, ein leerer Exit-Code ist kein Erfolg.
+          [ "${{ steps.lauf.outputs.rc || 9 }}" = "0" ] || { echo "Lauf meldet Befund (Exit ${{ steps.lauf.outputs.rc || 9 }})"; exit 1; }
