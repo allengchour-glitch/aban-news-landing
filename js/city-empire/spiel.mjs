@@ -1,6 +1,6 @@
 import {freunde} from './freunde.mjs?v=64f446502a74'
 import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=4d40559a93c5'
-import {stadt} from './stadt.mjs?v=ad6b93366671'
+import {stadt} from './stadt.mjs?v=22c54ffcd854'
 const $=id=>document.getElementById(id),fenster=document.querySelector('dialog')
 const rahmen=parent!==window&&new URLSearchParams(location.search).has('duo')
 const lesen=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
@@ -50,7 +50,7 @@ $('hilfe').onclick=()=>dialog('So spielst du',text('Würfle und kaufe freie Grun
  text('Unter Besitz kannst du einmal pro Zug bauen oder ein Grundstück anbieten. Zwei Investoren eröffnen den Express. Die Kurse ändern sich jede Runde.'),
  text('Am Hafen erhältst du 240. Die Bank zieht dann offene Kredite ein. Bei Schulden verkaufe Grundstücke oder nimm einen Kredit auf.'),
  text('Es gewinnt das höchste Vermögen aus Geld und Immobilien abzüglich Krediten. Endlos läuft bis nur eine Seite übrig ist. Alles ist Spielgeld.'),
- text('Wische zum Drehen und Neigen. Ziehe mit zwei Fingern zum Zoomen. Tippe auf ein Feld für Details.'))
+ text('Die Figur am Zug bleibt vorne. Nach dem Wischen folgt ihr die Kamera wieder. Ziehe mit zwei Fingern zum Zoomen. Tippe auf ein Feld für Details.'))
 $('zu').onclick=()=>{if(gruppe&&!s){if(netz&&!platz&&$('thema').textContent==='Neue Partie')tisch();else location.replace('/city-empire')}else fenster.close()}
 $('zentrieren').onclick=()=>szene.reset()
 $('zoom').onclick=()=>szene.zoom()
