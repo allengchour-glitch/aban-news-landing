@@ -43,27 +43,32 @@ async function main() {
   }
   console.log(`Theme-Dateien: ${namen.length}`);
 
-  const kandidaten = namen.filter((n) => /(structured|json-?ld|seo|meta|main-product|product-template|product\.liquid|theme\.liquid)/i.test(n) && n.endsWith('.liquid'));
-  console.log(`Verdächtige Dateien: ${kandidaten.length}`);
-  for (const k of kandidaten) console.log(`  ${k}`);
+  // 🚨 Ein Namensfilter ist geraten: der erste Lauf suchte «main-product» und fand die
+  // Produktseiten-Datei nicht (Horizon-Themes nennen sie `product-information.liquid`).
+  // Darum ALLE Liquid-Dateien lesen und nur die Treffer ausgeben.
+  const kandidaten = namen.filter((n) => n.endsWith('.liquid'));
+  console.log(`Liquid-Dateien: ${kandidaten.length}`);
 
-  const lesen = kandidaten.slice(0, 25);
   const q = `query($id:ID!,$f:[String!]){ theme(id:$id){ files(first:25, filenames:$f){ nodes{ filename body{ ... on OnlineStoreThemeFileBodyText { content } } } } } }`;
-  const r = await gql(t, q, { id: th.id, f: lesen });
-  for (const n of r.theme.files.nodes) {
+  const alle = [];
+  for (let i = 0; i < kandidaten.length; i += 25) {
+    const r = await gql(t, q, { id: th.id, f: kandidaten.slice(i, i + 25) });
+    alle.push(...r.theme.files.nodes);
+  }
+  console.log(`Gelesen: ${alle.length}`);
+  for (const n of alle) {
     const c = n.body?.content || '';
     const ld = (c.match(/ld\+json/g) || []).length;
     const agg = (c.match(/aggregateRating/g) || []).length;
     const sd = (c.match(/structured_data/g) || []).length;
     const rev = (c.match(/reviews\.rating/g) || []).length;
     const jm = (c.match(/judgeme|judge\.me/gi) || []).length;
+    if (!ld && !agg && !sd && !rev) continue;
     console.log(`\n=== ${n.filename}  ${c.length}B  ld+json:${ld} aggregateRating:${agg} structured_data:${sd} reviews.rating:${rev} judge:${jm}`);
-    if (ld || agg || sd) {
-      // Die Fundstellen mit Umgebung zeigen, damit niemand aus einem Treffer allein urteilt.
-      for (const m of c.matchAll(/(ld\+json|aggregateRating|structured_data)/g)) {
-        const i = m.index;
-        console.log('  ---', JSON.stringify(c.slice(Math.max(0, i - 200), i + 300)));
-      }
+    // Die Fundstellen mit Umgebung zeigen, damit niemand aus einem Treffer allein urteilt.
+    for (const m of c.matchAll(/(ld\+json|aggregateRating|structured_data|reviews\.rating)/g)) {
+      const i = m.index;
+      console.log('  ---', JSON.stringify(c.slice(Math.max(0, i - 250), i + 350)));
     }
   }
 }
