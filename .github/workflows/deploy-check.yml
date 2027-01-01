@@ -108,6 +108,9 @@ jobs:
       - name: Codex-Uebernahme pruefen
         run: node dropship/codex-uebernahme-0101/test.mjs
 
+      - name: Codex-Befunde pruefen
+        run: node dropship/codex-befunde-0101/test.mjs
+
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 
