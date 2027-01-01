@@ -1,0 +1,3 @@
+import {g} from '../tk/g.mjs';import fs from 'fs';const H=[...new Set([...JSON.parse(fs.readFileSync('usgr_h.json')),'glitzer-sandalen-fur-madchen-772992','smarter-retro-ring-fur-herzfrequenz-606200'])];const O=[];
+for(let i=0;i<H.length;i+=10){const r=await g('{'+H.slice(i,i+10).map((h,j)=>`a${j}:productByHandle(handle:${JSON.stringify(h)}){handle title status options{name optionValues{name hasVariants}}}`).join(' ')+'}');for(const p of Object.values(r))if(p)O.push({h:p.handle,t:p.title,s:p.status,o:Object.fromEntries(p.options.map(o=>[o.name,o.optionValues.map(v=>[v.name,v.hasVariants])]))})}
+fs.writeFileSync('usopt.json',JSON.stringify(O));console.log(O.length)

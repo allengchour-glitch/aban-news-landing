@@ -343,3 +343,29 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 68. **«Set» im Namen gegen die Auswahl halten.** Stehen dort «Wender», «Kelle», «Sieb», kauft man ein Einzelstück.
 69. **«11CT» heisst elf Stiche auf einen Zoll, nicht elf Teile.** Abkürzungen aus dem Lieferantentext nachschlagen, bevor sie in den Namen kommen.
 70. **«Digital painting» beim Lieferanten ist Malen nach Zahlen.** Wer das wörtlich übersetzt, verkauft ein fertiges Gemälde, das keines ist.
+
+## Teil 14: 01.01.2027 ab 20:25 UTC, Auswahl lesbar machen und Ein-Wort-Namen
+
+**Anlass:** 565 Artikel hiessen nur «Sneaker für Herren» oder «Umhängetasche». Beim Durchsehen fiel auf, dass hinter vielen Namen auch die Auswahl unlesbar war. Beides steht direkt neben dem Kaufknopf.
+
+**Namen:** alle 565 am Foto neu geschrieben, dazu 62 Ladegeräte und 24 Kleidungsstücke, deren Text etwas anderes beschrieb als das Foto («Maxikleid mit Kapuze» ohne Kapuze, «Langarmhemd» mit kurzem Arm).
+
+**Auswahl, rund 1 400 Artikel und 7 000 Werte:**
+1. **Grösse im Farbfeld** (`werkzeug/auswahl/mischgr.py`, `mischles.mjs`, `mischfix.mjs`): Bei 36 Artikeln stand «Weiss-5XS» als Farbe, daneben gab es eine eigene Grössenwahl. Rund 290 Ausführungen umgehängt, Grössen der Reihe nach sortiert, keine verloren.
+2. **Grösse unter falschem Namen:** 115 Hundegeschirre und Press-on-Nägel boten unter «Länge» oder «Modell» S, M, L an. Heisst jetzt «Grösse».
+3. **Amerikanische Grössen** (`usopt.mjs`, `usplan.py`): 76 Artikel zeigen jetzt «US 8 (ca. EU 41)», «US 6 (ca. 36)» oder die Innenlänge in cm. Babyschuhe mit «15 cm» waren in Wahrheit Grösse 15 mit 12,5 cm.
+4. **Kürzel und Schreibweise** (`codeputz.py`, `codeputz2.py`): «17Farbe», «Stil3», «XK76», «6MM», «24oz» heissen jetzt «Farbe 17», «Modell 3», «Muster 1», «6 mm», «680 g».
+5. **Wörter, die nur auf Chinesisch Sinn ergeben** (`uhrwerte.py`, `wortwerte.py`), 140 Artikel von Hand: «Trompete» ist klein, «Tuba» ist gross, «Vinyl» ist schwarzes Silikon, «Nudeln» sind das Zifferblatt, «weisse Maschine» ist die helle Anzeige.
+6. **Muster mit Namen statt Nummer** (`varstapel.py` zeigt die Fotos je Ausführung untereinander): 100 Artikel am Foto benannt.
+
+**Ladegeräte (113 Artikel, `plugpruef.mjs`):** Hauptbilder mit amerikanischem oder britischem Stecker gegen das Foto mit EU-Stecker getauscht, elf Geräte ohne belegten passenden Stecker auf Entwurf, zwei «Ladegeräte» sind nur Zwischenstecker und heissen jetzt so.
+
+**Titelfotos:** weitere 190 aus der eigenen Galerie nach vorn. **Umsortiert:** 107 Artikel. **Vorsorglich auf Entwurf:** 23.
+
+**Gut zu wissen:** Shopify führt Auswahlwerte ohne Ausführung weiter in der Liste (`optionValues`, `hasVariants: false`). Im Shop sieht sie niemand. Wer Fehler in der Auswahl zählt, muss sie abziehen.
+
+71. **Erst die Auswahl lesen, dann den Namen loben.** Ein guter Name hilft nicht, wenn darunter «D9331-2XS» steht.
+72. **Ein unsinniges Wort ist ein Hinweis, kein Zufall.** «Trompete», «Kaugummi», «Haut» kommen aus derselben Übersetzung. Einmal verstanden, findet die Suche alle Geschwister.
+73. **Umrechnen nur, wenn die Zahl plausibel ist.** «1313.3inch» war «13 bis 13,3 Zoll» und wäre fast «3336 cm» geworden. Ergebnisse der Rechnung überfliegen, nicht nur zählen.
+74. **«65 Zoll» für eine Suppenschale sind 6,5 Zoll.** Ein Komma geht beim Lieferanten leicht verloren. Masse gegen den Gegenstand halten.
+75. **Der Stecker auf dem Foto zählt für die Kundin.** Im Text stand «EU-Stecker», auf dem Hauptbild ein amerikanischer. Beides muss stimmen.
