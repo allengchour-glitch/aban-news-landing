@@ -4,8 +4,8 @@ window.FokusBild=(()=>{
 const {formen,tab,istBeat}=FokusPlan;
 const spezial={G7:[1,5,6,0],D7:[2,3,1,0],F:[1.5,3,4,0]};
 const posen=new Map();
-function links(key){
- if(formen[key]||key==='M')return Links.pose(formen[key]||key,formen[key]||key,1);
+function links(key,form){
+ if(form)return Links.pose(form,form,1);
  const ziele=spezial[key].map((nr,i)=>{
   if(!nr)return {x:55.2,y:-1,z:2,breite:0};
   const bund=Number(tab[key][6-Math.floor(nr)]),x=64.8*2**(-bund/12)+.75;
@@ -13,14 +13,17 @@ function links(key){
  });
  return Links.etude({dx:0,dy:0,ziele});
 }
-function haltung(k){
- if(!posen.has(k))posen.set(k,links(k));
- return posen.get(k);
+function haltung(k,form){
+ const key=form||k;
+ if(!posen.has(key))posen.set(key,links(k,form));
+ return posen.get(key);
 }
 function start(){
  const el=document.getElementById('fBild'),status=document.getElementById('fModell');
  let szene,raf,letztes=-Infinity,flug=null,modus='lehrer',griff='Em',mund=null,hoert=false,freude=-10;
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let emForm='EmFrei';
+ const form=k=>k==='Em'?emForm:k==='M'?'M':formen[k];
  function aus(){
    window.removeEventListener("resize",neu);cancelAnimationFrame(raf);szene?.freigeben();szene=null;
  }
@@ -53,9 +56,9 @@ function start(){
     }
     const perc=istBeat(p?.typ);
     if(perc)zielgriff='M';
-    const next=danach?.chord;
-    arm=!perc&&next&&next!==zielgriff&&formen[next]&&formen[zielgriff]&&rest<.22?
-      Links.pose(formen[zielgriff],formen[next],1-rest/.22):haltung(zielgriff);
+    const von=form(zielgriff),nach=form(danach?.chord);
+    arm=!perc&&nach&&von&&nach!==von&&rest<.22?
+      Links.pose(von,nach,1-rest/.22):haltung(zielgriff,von);
     if(!p||perc||vor?.schlag&&seit<.20||danach?.schlag&&rest<.18)hand=Rechts.pose(vor?.schlag,danach?.schlag,seit,rest,speed);
     else if(p.typ==='zupfen'){
       hand=Rechts.etude(p.hits.filter(h=>Math.abs(zeit-h.zeit)<.5).map(h=>({finger:h.finger,nr:h.griff[0][0],alter:zeit-h.zeit})));
@@ -75,7 +78,8 @@ function start(){
  const neu=()=>{letztes=-Infinity};window.addEventListener("resize",neu);
  try{szene=Handbild.griffplatz(el)}catch{}
  if(szene)frame(performance.now());else ersatz();
- return {aus, sprechen:v=>mund=v, griff:k=>{griff=k;neu()},kamera:k=>{modus=k;letztes=-Infinity},
+ return {aus, emZeige:b=>{emForm=b?'EmZeige':'EmFrei';neu()},
+  sprechen:v=>mund=v, griff:k=>{griff=k;neu()},kamera:k=>{modus=k;letztes=-Infinity},
   zuhoeren:b=>{hoert=b}, spielen:(plan,start)=>{flug=plan?{plan,start}:null;neu()},
   freuen:()=>{freude=performance.now()/1000}};
 }

@@ -18,7 +18,7 @@ window.Schueler=(()=>{
   const key=name=>id==='ich'?name:'profil.'+id+'.'+name;
   const wahl=$('werLernt'),dialog=$('lernprofil'),edit=$('profilName'),status=$('profilStatus');
   function zeigen(){
-    wahl.textContent=namen.get(id);
+    if(wahl)wahl.textContent=namen.get(id);
     $('profilListe').replaceChildren(...[...namen].map(([k,name])=>{
       const b=document.createElement('button');
       b.type='button';b.textContent=name;
@@ -35,11 +35,16 @@ window.Schueler=(()=>{
     catch(_){status.textContent='Der Browser lässt das Speichern gerade nicht zu.';return}
     if(k!==id){
       window.Sound?.stop();
-      history.replaceState(null,'',location.pathname);
+      // Beim Profilwechsel denselben Einstieg behalten. Geteilte Texte und
+      // fremde Songlinks gehören nicht in das nächste Profil.
+      if(!window.FokusPortabel){
+        const ziel=document.documentElement.classList.contains('fokusAn')?'#daniel':'#gitarre';
+        history.replaceState(null,'',location.pathname+ziel);
+      }
       location.reload();
       return;
     }
-    namen.set(k,name);
+    if(name)namen.set(k,name);
     zeigen();dialog.close();
   }
   function eingabe(neu){
@@ -51,11 +56,13 @@ window.Schueler=(()=>{
     edit.focus();edit.select();
   }
   zeigen();
-  wahl.onclick=()=>{
+  function oeffnen(neu=false){
     $('profilForm').hidden=true;
     status.textContent='';
     dialog.showModal();
-  };
+    if(neu)eingabe(true);
+  }
+  if(wahl)wahl.onclick=()=>oeffnen();
   $('profilZu').onclick=()=>dialog.close();
   $('profilNeu').onclick=()=>eingabe(true);
   $('profilUmbenennen').onclick=()=>eingabe(false);
@@ -69,5 +76,6 @@ window.Schueler=(()=>{
     const nr=neu?Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join(''):id;
     speichern(nr,name);
   };
-  return Object.freeze({key,name:namen.get(id)});
+  return Object.freeze({key,oeffnen,get name(){return namen.get(id)},
+    get erstes(){return namen.size===1&&namen.get(id)==='Mein Profil'}});
 })();

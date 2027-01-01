@@ -140,3 +140,83 @@ html.fokusAn #fZurStunde{display:none!important}
  #fGriff span{min-height:47px;font-size:10px;padding-block:2px}
  #fGriff b{font-size:12px}
 }
+
+/* Der Profilknopf bleibt auch in der Vollbildstunde direkt erreichbar. */
+#fokus #fProfil{max-width:clamp(80px,26vw,175px);padding:0 13px;gap:6px;font-size:14px;color:#dcfaf1}
+#fProfil span,#fZustand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fZustand{max-width:min(25vw,180px)}
+#fokus #fProfil svg{width:17px;height:17px}
+#fokus .fMarke{min-width:0}
+html.fokusAn #lernprofil{box-sizing:border-box;width:min(424px,94vw);max-height:90dvh;padding:21px;border-radius:24px;border:1px solid #476056;background:#12211f;color:#f9fcf9;overflow:auto;margin:auto;box-shadow:0 24px 95px #0008}
+html.fokusAn #lernprofil::backdrop{background:#061510a6;backdrop-filter:blur(5px)}
+html.fokusAn #lernprofil .row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+html.fokusAn #lernprofil h2{font:800 23px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.04em}
+html.fokusAn #lernprofil p{font-size:14px;line-height:1.45;color:#d2e4dc;margin:12px 0}
+html.fokusAn #lernprofil button{font-weight:700;font-size:14px;min-height:45px;padding-inline:11px;background:#233a34;color:#ecf7f2}
+html.fokusAn #lernprofil #profilZu{border-radius:50%}
+html.fokusAn #profilListe{display:grid;gap:6px;margin-block:14px;max-height:23dvh;overflow:auto}
+html.fokusAn #profilListe button{justify-content:space-between;text-align:left}
+html.fokusAn #profilListe button[aria-pressed=true]:after{content:'✓'}
+html.fokusAn #profilListe button[aria-pressed=true],html.fokusAn #lernprofil .prime{background:#d2fa86;color:#14251a}
+html.fokusAn #profilForm{margin-top:14px}
+html.fokusAn #lernprofil input,#fInhalt select{box-sizing:border-box;display:block;font:600 16px Manrope,system-ui,sans-serif;border:1px solid #7c9a90;color:#fff;border-radius:13px;background:#0c1714;min-height:48px;width:100%;padding-inline:11px;margin:6px 0 10px}
+html.fokusAn #profilForm .prime{width:100%}
+html.fokusAn #lernprofil #profilStatus:empty{display:none}
+html.fokusAn #lernprofil #profilStatus{color:#ffc291}
+#fInhalt .fGruppe{display:flex;gap:5px;flex-wrap:wrap;flex-basis:100%}
+#fInhalt .fGruppe button{flex:1;padding-inline:10px;justify-content:center}
+#fInhalt .fGruppe #fEm23,#fInhalt .fGruppe #fEm12{white-space:normal;text-align:center;line-height:1.26}
+#fInhalt label{width:100%;font-size:13px;font-weight:800;margin-top:9px;color:var(--mint)}
+#fInhalt #fAblauf{border-color:#87edd65c;background:#1c3731;color:#b6f4e2}
+@media(max-width:540px){
+  #fokus .fKopf{gap:7px;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+  #fokus .fMarke{gap:7px}
+  #fokus #fProfil{padding:0 10px;font-size:13px}
+}
+@media(max-width:370px){
+  #fokus .fKopf{gap:5px}
+  #fokus .fMarke span{width:34px;height:36px;border-radius:12px}
+  #fokus #fProfil svg{display:none}
+  #fokus #fProfil{max-width:23vw;font-size:12px;padding:0 8px}
+  #fZustand{font-size:11px}
+  html.fokusAn #lernprofil{padding:15px}
+  html.fokusAn #lernprofil button{font-size:13px;padding-inline:10px}
+}
+
+/* Die Songstelle liegt in derselben Ansicht wie die übrigen Wünsche. */
+#fokus #fsZurueck{align-self:center;min-height:38px;color:var(--mint);font-weight:800;font-size:14px;background:#0d211bf2}
+#fsSong{min-width:0;flex:1 1 100%;font-variant-numeric:tabular-nums}
+#fsSong .fsInfo,#fsSong .fsZeile{display:flex;align-items:center;gap:6px}
+#fsSong .fsInfo{font-size:14px;justify-content:space-between}
+#fsName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fsZeit{color:var(--mint);white-space:nowrap}
+#fsSong .fsWelle{position:relative;margin:10px 0 2px;border-radius:12px;overflow:hidden;background:#0b1916}
+#fsSong canvas{display:block;width:100%;height:48px}
+#fsSuche{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;opacity:0}
+#fsSong .fsWelle:focus-within{outline:2px solid var(--mint)}
+#fsListe,#fsSong .fsRaster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#fsSong .fsRaster{grid-template-columns:1.1fr 1.1fr .8fr;margin-bottom:10px}
+#fsSong label{min-width:0;margin-top:5px;font-size:12px}
+#fsSong select,#fsSong input[type=number]{display:block;background:#0d1916;color:#f1f8f5;min-width:0;width:100%;min-height:44px;
+ margin:4px 0 0;padding:7px;border:1px solid #58796d;border-radius:12px;font:700 16px Manrope,system-ui,sans-serif}
+#fsSong .fsAktiv select{background:var(--mint);color:#0d1916}
+#fsSong button{font-size:13px;line-height:1.22;text-align:center;padding:7px 6px;justify-content:center;flex:1}
+#fsSong button:disabled{color:#96afa5;background:#1a3029;cursor:default}
+#fsSong #fsVor,#fsSong #fsNach{flex:0 0 42px;min-width:38px;font-size:23px}
+#fsSong #fsRate{width:62px;font-size:15px}
+#fsSong .fsZeile select{flex:1;margin:0}
+#fsSong .fsZeile #fsRate{flex:0 0 62px}
+#fsSong #fsArt{flex:1.3}
+#fsSong #fsUeben{display:block;width:100%;font-size:16px;overflow-wrap:anywhere;line-height:1.5;margin-bottom:8px}
+#fsSong #fsEinzeln{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#fsSong #fsEinzeln button{color:#b9ffe8;background:#214e44;flex-basis:44%}
+#fsSong #fsTipp,#fsSong .fsHilfe{font-size:12px;line-height:1.5;margin:5px 0}
+#fsSong .fsHilfe{color:#abc2b8}
+@media(max-width:365px){
+ #fokus #fBlatt{padding:13px 12px 18px}
+ #fsSong #fsVor,#fsSong #fsNach{flex-basis:36px}
+ #fsSong #fsRate{padding:4px}
+ #fsSong .fsZeile #fsRate{flex-basis:52px}
+ #fsSong .fsZeile{gap:4px}
+ #fsSong .fsRaster{grid-template-columns:1.07fr 1.1fr .72fr}
+}
