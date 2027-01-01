@@ -15,12 +15,15 @@ if (!TOKEN) {
   process.exit(1);
 }
 
-async function seite(n) {
+async function seite(n, filter) {
   const u = new URL('https://judge.me/api/v1/reviews');
   u.searchParams.set('api_token', TOKEN);
   u.searchParams.set('shop_domain', DOMAIN);
   u.searchParams.set('per_page', '100');
   u.searchParams.set('page', String(n));
+  // Gegentest: mit einem Filter ist jede Teilmenge kleiner und laeuft in keine
+  // etwaige Seitengrenze der API. Summe der Teilmengen gegen die Gesamtzahl.
+  for (const [k, v] of Object.entries(filter ?? {})) u.searchParams.set(k, String(v));
   for (let v = 0; v < 4; v += 1) {
     const r = await fetch(u, { headers: { accept: 'application/json' } });
     if (r.ok) return r.json();
@@ -36,18 +39,27 @@ async function seite(n) {
   return null;
 }
 
-const alle = [];
-for (let n = 1; n <= MAX_SEITEN; n += 1) {
-  const d = await seite(n);
-  const rs = d?.reviews ?? [];
-  if (!rs.length) break;
-  alle.push(...rs);
-  if (n % 20 === 0) console.log(`  … ${alle.length} Bewertungen gelesen`);
-  if (rs.length < 100) break;
+// Liest alle Seiten zu einem Filter. Gibt auch zurueck, WARUM die Schleife endete:
+// `leer` / `teilseite` sind ein echtes Ende, `grenze` heisst abgeschnitten.
+async function lesen(filter, laut) {
+  const aus = [];
+  let grund = 'grenze';
+  for (let n = 1; n <= MAX_SEITEN; n += 1) {
+    const d = await seite(n, filter);
+    const rs = d?.reviews ?? [];
+    if (!rs.length) { grund = 'leer'; break; }
+    aus.push(...rs);
+    if (laut && n % 20 === 0) console.log(`  … ${aus.length} Bewertungen gelesen`);
+    if (rs.length < 100) { grund = 'teilseite'; break; }
+  }
+  return { liste: aus, grund };
 }
+
+const { liste: alle, grund: ENDE } = await lesen(null, true);
 
 const z = zaehlen(alle);
 console.log(`\nGelesen: ${z.gesamt} Bewertungen (Judge.me, Shop ${DOMAIN.replace(/^[^.]+/, '***')})`);
+console.log(`Schleife endete: ${ENDE}` + (ENDE === 'grenze' ? '  🚨 ABGESCHNITTEN — MAX_SEITEN erhoehen!' : '  (echtes Ende der Liste)'));
 console.log(`  echte Kaeuferbewertungen : ${z.echt}`);
 console.log(`  eingespielt (Lieferant)  : ${z.eingespielt}`);
 console.log(`  von Hand bestaetigt      : ${z['von-hand']}`);
@@ -75,4 +87,36 @@ if (echte.length) {
   for (const r of echte.slice(0, 40)) {
     console.log(`  ${String(r.rating ?? '?')}★  ${String(r.created_at ?? '').slice(0, 10)}  ${String(r.verified)}  ${String(r.product_title ?? r.product_external_id ?? '').slice(0, 50)}`);
   }
+}
+
+// ── Gegentest: ist die Gesamtzahl vollstaendig? ───────────────────────────────
+// 🚨 Eine glatte Zahl wie 50 000 kann eine Grenze der API sein statt das Ende der
+// Liste. Darum jede Sternzahl EINZELN zaehlen: jede Teilmenge ist kleiner und
+// liefe in keine solche Grenze. Ist die Summe groesser als die Gesamtzahl, war
+// die Gesamtzaehlung abgeschnitten.
+if (process.env.GEGENTEST === '1') {
+  console.log('\n── Gegentest: je Sternzahl einzeln ──');
+  let summe = 0;
+  let abgeschnitten = false;
+  const echtJeStern = [];
+  for (const r of [1, 2, 3, 4, 5]) {
+    const { liste, grund } = await lesen({ rating: r }, false);
+    const zr = zaehlen(liste);
+    summe += zr.gesamt;
+    if (grund === 'grenze') abgeschnitten = true;
+    if (zr.echt) echtJeStern.push(`${r}★: ${zr.echt}`);
+    console.log(`  ${r}★ ${String(zr.gesamt).padStart(6)}  echt ${zr.echt}  (Ende: ${grund})`);
+  }
+  console.log(`\n  Summe der Teilmengen : ${summe}`);
+  console.log(`  Gesamtzaehlung       : ${z.gesamt}`);
+  if (abgeschnitten) {
+    console.log('  🚨 Mindestens eine Teilmenge lief in MAX_SEITEN — Gegentest unvollstaendig.');
+  } else if (summe > z.gesamt) {
+    console.log(`  🚨 ABGESCHNITTEN: es gibt ${summe - z.gesamt} Bewertungen mehr als gezaehlt.`);
+  } else if (summe === z.gesamt) {
+    console.log('  ✅ Gleich — die Gesamtzaehlung ist vollstaendig.');
+  } else {
+    console.log(`  Hinweis: ${z.gesamt - summe} Bewertungen ohne Sternzahl 1–5.`);
+  }
+  if (echtJeStern.length) console.log(`  Echte je Stern: ${echtJeStern.join(', ')}`);
 }

@@ -7,6 +7,10 @@ on:
         description: 'Hoechstzahl Seiten a 100 Bewertungen'
         required: false
         default: '200'
+      gegentest:
+        description: 'Gegentest: je Sternzahl einzeln zaehlen (1 = ja)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -35,6 +39,7 @@ jobs:
           JUDGEME_PRIVATE_TOKEN: ${{ secrets.JUDGEME_PRIVATE_TOKEN }}
           JUDGEME_SHOP_DOMAIN: ${{ secrets.JUDGEME_SHOP_DOMAIN }}
           MAX_SEITEN: ${{ inputs.max_seiten }}
+          GEGENTEST: ${{ inputs.gegentest }}
         run: |
           set +e
           node dropship/echte-bewertungen-0101/messen.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
