@@ -91,3 +91,13 @@ for f in frsetzen.mjs fakt2.mjs fakt3.mjs kolalle.mjs kolwort.mjs kolfakt.mjs pl
 for f in kattext[2-9]*.json fr2_plan.json pa_bw.json pa_opt.json pa_reihe.json menge_reihe.json codes.json duenn.json pl_plan.json pl_kat.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in kattext-vorher.jsonl text-vorher.jsonl optname-vorher.jsonl bildweg-vorher.jsonl varreihe-vorher.jsonl kat-vorher.jsonl klein-vorher.jsonl titelbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in plutag-ledger.txt tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# 27.12. 16:30 Uhr: weitere Ratgeber, offene UV-C-Geraete, Autolampen, «Handheld» raus aus den Spielkonsolen
+for f in aktivzahl.py regelhol.mjs katshot.cjs wortweg.mjs tagpm.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in kattext1[0-9].json uvq.json uv_tit.json hhq.json hh_opt.json hh_tit.json hh_w.json duenn_offen.json aktivzahl.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# 01.01.2027: Kosmetik ohne Wirkversprechen, Kategorie-Texte an den geschrumpften Bestand angepasst, Geschenkseiten nach Weihnachten, Menü
+for f in guidecheck.mjs aktivfrisch.mjs aktivliste.mjs rd.mjs katname.mjs menutitel.mjs menuit.mjs coltext.mjs collueb.mjs trstand.mjs sperrnach.mjs iplsuche.mjs suchtitel.mjs seh.cjs kattext.mjs bejob.py; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in kt/t[0-9]*.py kt/uebs*.py kt/bau2.py; do [ -f $f ] && cp $f $Z/werkzeug/kategorietexte/; done
+for f in be_txt.json be_tit.json iplq.json kattext1[0-9].json katname1.json menut1.json menuz1.json coltext1.json ueb_coll1.json ueb_it1.json aktivfrisch.json tagfix0101.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in kattext-vorher.jsonl katname-vorher.jsonl coltext-vorher.jsonl collueb-vorher.jsonl text-vorher.jsonl klein-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+for f in tagpm-ledger.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# sperrnach-vorher.jsonl und drohnenplan.json nicht: Artikel ohne Nachweis

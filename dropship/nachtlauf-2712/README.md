@@ -164,6 +164,19 @@ Auf Entwurf mit Grund im Tag: `angaben-fehlen-nicht-live` (niemand kann wissen, 
 
 **So geht der nächste Ratgeber:** In `werkzeug/kategorietexte/` eine neue Datei `tN.py` mit Zeilen `F('adresse',einleitung,überschrift,[(punkt,text) × 4],frage,antwort,suchtext 95 bis 160 Zeichen,titel)` anlegen, dann `python3 bau2.py ../kattextN.json tN.py` (meldet zu lange Titel) und `LIVE=1 node ../kattext.mjs ../kattextN.json`. Das Werkzeug prüft jeden Link, lässt eingebaute Blöcke (`<!-- lx-…`) stehen und sichert den alten Text. `fakt3.mjs adresse…` zeigt vorher, was in der Kategorie wirklich liegt: Ein Ratgeber darf nichts versprechen, was dort fehlt. Offen: `listen/duenn.json.gz`, sortiert nach Grösse.
 
+## Teil 8: 27.12. abends bis 01.01.2027, Kaufberatungen fertig machen und Texte an den kleineren Bestand anpassen
+
+| Was | Umfang | Stand |
+| --- | --- | --- |
+| Kaufberatung je Kategorie (Einleitung, vier Punkte, Frage, Suchtext) | rund 440 von 763 Menü-Kategorien tragen eine aus dieser Reihe, am 01.01. kamen die 22 grössten dazu (Rucksäcke, Küche, Kinderschuhe, Babykleidung, Make-up, Licht, Stiefel …) | live, zurückgelesen |
+| Alle Kategorie-Texte frisch gelesen (`guidecheck.mjs`): 763 Kategorien, 646 Links | 10 Funde, alle behoben; 17 Texte neu, weil die Ware seit den Räumungen vom 27. bis 31.12. fehlt (Gel, Harz, Gaskocher, Powerbanks, Batterien, Drohnen) oder Weihnachten vorbei ist | live |
+| Namen | 9 Kategorien, 6 Menüpunkte (deutsch, französisch, italienisch), 4 Menüpunkte zeigen direkt auf die Zielseite | live, 816 Einträge, 0 Abweichungen |
+| Kosmetik: Wirkversprechen und Texte aus der Lieferantensprache | 26 Texte, 29 Namen; 6 Geräte und Mittel ohne Papiere auf Entwurf mit Weiterleitung | live |
+| Drohnen | 97 hatte Muse am 29.12. auf Entwurf gesetzt, ohne Sperr-Tag und ohne Weiterleitung; nachgeholt: 84 Tags, 95 Weiterleitungen | live |
+| Importsperre (`automation/lib/recht_sperre.mjs`) | neu: Gasgeräte, Duftöle/Kleber/Harze, IPL auch im Text; 307 Prüfungen, Mutationsprobe 11 von 11; gegen alle aktiven Artikel vom 01.01. gefahren: 1 Fehlalarm (Waffeleisen «auf dem Gasherd») | im Repo |
+
+**Bitte nicht anfassen ohne Ja des Besitzers:** elf harmlose Artikel, die in der Drohnen-Welle mit auf Entwurf gingen (Propeller, Halter, drei Taschen). Sie tragen bewusst kein Sperr-Tag.
+
 ## Rücknahme
 
 Jeder Schreiblauf hat vorher den alten Stand gesichert: `sicherung/*.jsonl.gz` (Feld `h` = Handle, dazu die alten Werte). Titelbilder: `titelbild-vorher.jsonl.gz` enthält die alte Reihenfolge. Entwürfe: Tag am Artikel entfernen und aktivieren, die Weiterleitung löschen.
@@ -215,3 +228,7 @@ Wirkung auf Käufe und auf Google; ob die Google-App die neuen Titelbilder und T
 39. **«Pferdefell», «Bach», «Fell»: Wörter ohne Zusammenhang übersetzt.** Crazy-Horse-Leder ist gewachstes Rindsleder, der «Johann Sebastian Bach» im Malset war ein Bach im Herbstwald. Bei einem überraschenden Wort zuerst das Foto ansehen.
 40. **Eine falsche Shopify-Kategorie zieht den Artikel überall mit:** «Stuffed Animals» trugen auch Lenkradbezüge, Wandtücher und Stiftetuis. Wer eine Kategorie nach diesem Feld füllt, zuerst die Titel aller Treffer lesen.
 41. **Ein Kategorie-Text hält nur, was die Kategorie führt.** Vor dem Schreiben sieben Beispiele quer durch die Liste ansehen; «Werkzeugsets» waren zur Hälfte Einzelwerkzeuge.
+42. **Räumt jemand eine Warengruppe, lügen danach die Kategorie-Texte.** Nach jeder Welle `guidecheck.mjs` und `aktivfrisch.mjs` fahren: Was steht im Text, was liegt noch da?
+43. **Entwurf ohne Sperr-Tag und ohne Weiterleitung ist nur halb fertig:** Der tägliche Import könnte ihn zurückholen, und die alte Adresse endet im Leeren. `sperrnach.mjs` holt beides nach.
+44. **Nach einer Pause zuerst vergleichen, dann schreiben.** Von einem vorbereiteten Stapel Kosmetik hatten andere Sitzungen 15 von 44 Texten schon neu geschrieben. Der Vergleich «steht der alte Wortlaut noch da?» hat sie geschützt.
+45. **Neue Sperrwörter zuerst am echten Katalog probieren.** «Lackstift» steckt in «Nagellackstift», und ein Wok «für den Gasherd» ist kein Gasgerät: zwölf Fehlalarme auf einen Schlag, im Test sah alles gut aus.

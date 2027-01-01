@@ -1,6 +1,6 @@
 // Kategorie-Texte schreiben: node kattext.mjs plan.json (LIVE=1) plan: [{h, html, titel?, seo:{title,description}}]; Sicherung kattext-vorher.jsonl; Bloecke ab «<!-- ls-» bleiben
 import {g} from '../tk/g.mjs';import fs from 'fs';const LIVE=process.env.LIVE==='1';const J=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const Z={ok:0,gleich:0,fehlt:0,fehler:0};
-const L=new Set();for(const j of J)for(const m of j.html.matchAll(/href="\/collections\/([^"]+)"/g))L.add(m[1]);
+const L=new Set();for(const j of J)for(const m of j.html.matchAll(/href="\/collections\/([^"]+)"/g))L.add(decodeURIComponent(m[1]));
 for(const h of L){const {c}=await g('query($h:String!){c:collectionByHandle(handle:$h){id productsCount{count}}}',{h});if(!c||!c.productsCount.count){console.log('LINK FEHLT',h);process.exitCode=2}}
 if(process.exitCode===2){console.log('Abbruch: toter Link');process.exit(2)}
 let i=0;await Promise.all([0,1,2].map(async()=>{while(i<J.length){const j=J[i++];try{const q='query($h:String!){c:collectionByHandle(handle:$h){id title handle descriptionHtml seo{title description}}}';const {c}=await g(q,{h:j.h});if(!c){Z.fehlt++;console.log('fehlt',j.h);continue}
