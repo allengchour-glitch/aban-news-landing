@@ -1372,3 +1372,4 @@
 2026-12-29T16:18:45Z	gid://shopify/Product/16614567412103	kostuem	Google & YouTube	mittelrock-set-im-retro-stil-628700
 2026-12-30T12:27:00Z	gid://shopify/Product/15496263958913	marken-pruefen	Google & YouTube	audi-wireless-charger-fur-a3-a4l-a5-a6-a7-450048
 2026-12-30T12:27:01Z	gid://shopify/Product/15496863023489	marken-pruefen	Google & YouTube	gunstiges-switch-controller-ladegerat-b9cf4f
+2027-01-01T00:27:50Z	gid://shopify/Product/15508297941377	google-kanal-desinfektion	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	uv-reinigungsbox-fur-make-up-pinsel-864320
