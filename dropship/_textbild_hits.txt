@@ -24303,3 +24303,39 @@ gid://shopify/Product/16811865833863	144->3	Langer Kunstfellmantel mit Farbstrei
 gid://shopify/Product/16812106252679	24->0	Brosche Milchtee-Becher aus Acryl
 gid://shopify/Product/16812182372743	34->1	Flauschiger Hundepullover in Pink, Mint und Orange
 gid://shopify/Product/16812579029383	41->0	Hundepullover für kleine und mittlere Hunde
+gid://shopify/Product/16812984926599	84->0	Kristallschalen-Transporttasche 6-16 Zoll
+gid://shopify/Product/16813604766087	49->0	Ringbuch für Notizen mit dreistelligem Zahlenschloss
+gid://shopify/Product/16815011299719	40->3	Faltbarer Laptopständer mit zwei oder vier Lüftern
+gid://shopify/Product/16815740223879	175->0	Dreieckige Netz-Hängematte mit drei Spanngurten
+gid://shopify/Product/16815746580871	22->1	Bunte Sandalen mit hohem Absatz
+gid://shopify/Product/16815851110791	8->1	Kompaktes Diktiergerät mit Sprachaktivierung
+gid://shopify/Product/16816083206535	35->0	Silikonhülle für Apple Pencil 2
+gid://shopify/Product/16817570972039	19->1	Herrentasche für Geräte bis 14 Zoll mit Schultergurt
+gid://shopify/Product/16817724916103	8->3	Sprachrekorder A1 – Metallgehäuse, 4 GB bis 32 GB
+gid://shopify/Product/16817756668295	58->0	Skizzenbuch mit Spiralbindung
+gid://shopify/Product/16817757356423	38->0	Umhängetasche aus Rindsleder mit Gürtelschlaufe
+gid://shopify/Product/16817784947079	9->0	Laptoprucksack für 15.6 Zoll mit USB-Anschluss
+gid://shopify/Product/16817785504135	11->1	Reisetasche aus Kunstleder mit Schuhfach, 30 Zoll
+gid://shopify/Product/16818550473095	31->0	Kompakter Projektor A10Mini
+gid://shopify/Product/16820518584711	88->1	Bluetooth-Lautsprecher mit Licht und Trageriemen
+gid://shopify/Product/16820911473031	15->3	Zigbee-Schaltaktor für Lichtschalter, 1 bis 4 Kanäle
+gid://shopify/Product/16820914356615	21->0	Laptoprucksack aus Nylon mit gestaffelten Frontfächern
+gid://shopify/Product/16822228910471	12->0	Körperfett-Messzange mit Massband, Messbereich 0 bis 70 mm
+gid://shopify/Product/16822284190087	8->0	Edelstahl Vintage Totenkopf Ring
+gid://shopify/Product/16822290841991	45->2	Bademantel in Waffel-Struktur, orange, sehr dick
+gid://shopify/Product/16822296478087	10->1	4K Ultra HD Nachtsicht Dashcam mit Front- und Rückaufnahme
+gid://shopify/Product/16822533292423	20->3	Press-on Nägel – handgefertigtes Set
+gid://shopify/Product/16822778691975	93->0	Enges Minikleid mit hohem Kragen und Raffung
+gid://shopify/Product/16825772474759	57->0	Kurzarmhemd für Herren in Häkeloptik mit Kragen
+gid://shopify/Product/16825775784327	33->0	Künstliche Fingernägel mit Metallic-Linien und Glitzer
+gid://shopify/Product/16825952698759	140->0	Sandaletten mit Stilettoabsatz und Schmetterlingen
+gid://shopify/Product/16825982058887	94->0	Sandaletten mit Blumen-Applikationen für Damen
+gid://shopify/Product/16826500874631	129->0	Feuerfeste Dokumententasche mit Zahlenschloss
+gid://shopify/Product/16828896248199	92->0	Malen nach Zahlen – Malen-nach-Zahlen-Set mit Katzenmotiv
+gid://shopify/Product/16849236099463	12->1	EMS-Bauchgürtel mit Wärme und Digitalanzeige
+gid://shopify/Product/16862223008135	57->0	Flache Herrenuhr mit schlichtem Zifferblatt, 40 mm
+gid://shopify/Product/16863767986567	19->0	Daunenjacke mit grossem Kunstpelzkragen und Kapuze
+gid://shopify/Product/16863768379783	8->1	Kurze Steppjacke mit Stehkragen
+gid://shopify/Product/16864009912711	114->0	Pumps mit Spitze und Blockabsatz
+gid://shopify/Product/16864509067655	17->0	Ultraschall-Gesichtspflegegerät mit Titan-Kopfdoppelkopf
+gid://shopify/Product/16864659145095	99->0	Uhr mit grossem Zifferblatt, Quarz
