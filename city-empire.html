@@ -9,20 +9,25 @@
 <meta name="description" content="Ersteigere Grundstücke, baue Hotels und entwickle eine 3D-Hafenstadt mit deinen Freunden. Acht Städte, bis zu sechs Personen, nur Spielgeld.">
 <link rel="canonical" href="https://abannews.com/city-empire">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/city-empire/spiel.css?v=25f975af46d3">
+<link rel="stylesheet" href="/assets/city-empire/spiel.css?v=68b9b2043a30">
 <script defer src="/js/vendor/three.min.js"></script>
 <script defer data-ort="city-empire" src="/js/arcade-licht.js?v=225baa9c3d1d"></script>
 <script defer src="/js/spielmenue.js?v=d97c7b6bfb06"></script>
 <script defer src="/js/arcade-presence.js?v=7bd14b0e644f"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
-<script type="module" src="/js/city-empire/spiel.mjs?v=bfc26c20bea2"></script>
+<script type="module" src="/js/city-empire/spiel.mjs?v=896d9d976893"></script>
 </head>
 <body>
 <main>
 <header><a id="weg" href="/spiele.html" target="_top" aria-label="Alle Spiele">‹</a><b id="marke">ABAN &nbsp; / &nbsp; CITY EMPIRE</b><button id="hilfe" aria-label="Spielregeln">?</button><button id="ton" aria-label="Ton" aria-pressed="true">♫</button></header>
 <div id="welt"><canvas aria-label="Stadtplan mit 18 Feldern. Zum Drehen und Neigen wischen."></canvas></div>
 <section id="start">
- <div class="logo"><span>◆ &nbsp; ABAN &nbsp; ◆</span><h1>City <em>Empire</em></h1></div>
+ <div class="logo"><svg class="siegel" aria-hidden="true" viewBox="0 0 240 44">
+ <circle cx="120" cy="29" r="14" fill="#ffbd62"/>
+ <path d="M2 36H76L81 31L86 36H154L159 31L164 36H238M38 40H202M120 1V10M101 8L107 15M139 8L133 15M94 20L102 23M146 20L138 23" fill="none" stroke="currentColor"/>
+ <path d="M88 36V27H95V31H100V20H109V36H114V18H117V13H120V8V13H123V18H126V36H131V24L140 20V31H145V27H152V36Z" fill="#14263b" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M120 20V34M104 24V31M135 26V33" stroke="currentColor" stroke-dasharray="2 2"/>
+</svg><h1>City <em>Empire</em></h1></div>
  <div class="menue">
   <div class="ort"><button id="links" aria-label="Vorige Stadt">‹</button><strong id="stadt">Zürich</strong><button id="rechts" aria-label="Nächste Stadt">›</button></div>
   <div class="paar"><button class="gold" id="neu">Partie starten</button><button id="freunde">Freundesstadt</button></div>

@@ -1,0 +1,70 @@
+name: Echte Kaeuferbewertungen zaehlen 01.01.2027
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_seiten:
+        description: 'Hoechstzahl Seiten a 100 Bewertungen'
+        required: false
+        default: '200'
+      gegentest:
+        description: 'Gegentest: 1 = je Sternzahl, 2 = rating x published (gegen die 50000er Grenze)'
+        required: false
+        default: ''
+      weg:
+        description: 'bewertungen = ueber die Review-Liste (laeuft in die 50000er Grenze), kaeufer = lueckenlos ueber die 52 bezahlten Bestellungen'
+        required: false
+        type: choice
+        options: [bewertungen, kaeufer]
+        default: bewertungen
+
+permissions:
+  contents: read
+
+concurrency:
+  group: echte-bewertungen-0101
+  cancel-in-progress: false
+
+jobs:
+  messen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dropship/echte-bewertungen-0101/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regeln pruefen
+        run: node dropship/echte-bewertungen-0101/test.mjs
+      - name: Zaehlen
+        env:
+          JUDGEME_PRIVATE_TOKEN: ${{ secrets.JUDGEME_PRIVATE_TOKEN }}
+          JUDGEME_SHOP_DOMAIN: ${{ secrets.JUDGEME_SHOP_DOMAIN }}
+          MAX_SEITEN: ${{ inputs.max_seiten }}
+          GEGENTEST: ${{ inputs.gegentest }}
+          WEG: ${{ inputs.weg }}
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+        run: |
+          set +e
+          SKRIPT=messen.mjs
+          if [ "$WEG" = "kaeufer" ]; then SKRIPT=kaeufer.mjs; fi
+          node "dropship/echte-bewertungen-0101/$SKRIPT" 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          exit 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echte-bewertungen-0101
+          path: ${{ runner.temp }}/protokoll.txt
+          overwrite: true
+      - name: Zusammenfassung
+        run: |
+          {
+            echo '```'
+            tail -60 "$RUNNER_TEMP/protokoll.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

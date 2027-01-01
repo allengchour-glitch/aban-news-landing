@@ -140,6 +140,44 @@ function findAttacks(samples, rate) {
 
 const formen={Em:'E',Am:'A',E:'EDur',A:'ADur',C:'C',G:'G',D:'D'};
 const tab={...AkkordOhr.griffe,F:'xx3211',G7:'320001',D7:'xx0212'};
+function fingerbild(g,zeige=false){
+ return {Em:zeige?'012000':'023000',Am:'002310',D:'000132',C:'032010',G:'210004',E:'023100',
+  A:'001230',F:'003211',G7:'320001',D7:'000213'}[g];
+}
+// Ein gemeinsamer Ton ist nur dann ein Anker, wenn auch der Fingersatz gleich bleibt.
+function wechsel(von,nach,zeige=false){
+ const a=fingerbild(von,zeige),b=fingerbild(nach,zeige);
+ const bleibt=[...b].map((f,i)=>f!=='0'&&f===a[i]&&tab[von][i]===tab[nach][i]);
+ const start=tab[nach].startsWith('xx')?'D':tab[nach][0]==='x'?'A':'tiefen E';
+ const tipps={
+   EmAm:zeige?'Der Mittelfinger bleibt auf D. Setz den Zeigefinger auf H im ersten Bund und den Ringfinger auf G im zweiten.':
+     'Schieb Mittel- und Ringfinger zusammen eine Saite Richtung hohes E. Setz den Zeigefinger auf H im ersten Bund.',
+   AmEm:zeige?'Der Mittelfinger bleibt auf D. Heb den Ringfinger an und setz den Zeigefinger auf A im zweiten Bund.':
+     'Hebe den Zeigefinger. Rücke Mittel- und Ringfinger zusammen eine Saite Richtung tiefes E.',
+   AmC:'Zeige- und Mittelfinger bleiben liegen. Nur der Ringfinger wechselt von G auf A in den dritten Bund.',
+   CAm:'Zeige- und Mittelfinger bleiben liegen. Der Ringfinger wechselt von A auf G in den zweiten Bund.',
+   EmE:zeige?'Setz Mittel- und Ringfinger auf A und D im zweiten Bund. Der Zeigefinger greift G im ersten Bund.':
+     'Mittel- und Ringfinger bleiben liegen. Setz den Zeigefinger auf G im ersten Bund.',
+   EEm:zeige?'Setz Zeige- und Mittelfinger auf A und D im zweiten Bund. Lass die G-Saite frei.':
+     'Mittel- und Ringfinger bleiben liegen. Heb nur den Zeigefinger und hör auf die offene G-Saite.'
+ };
+ const namen=['','Zeigefinger','Mittelfinger','Ringfinger','kleine Finger'];
+ let tipp=tipps[von+nach];
+ if(!tipp){
+   const fest=bleibt.indexOf(true),i=[...b].findIndex((f,i)=>f!=='0'&&!bleibt[i]);
+   const ziel=nach==='F'?'Leg den Zeigefinger flach über H und hohes E im ersten Bund.':
+     i<0?'Lass die offenen Saiten frei klingen.':
+     'Der '+namen[b[i]]+' landet auf der '+(i===0?'tiefen E':i===5?'hohen E':'EADGHe'[i])+'-Saite im '+tab[nach][i]+'. Bund.';
+   tipp=(fest<0?'Löse den Druck auf der Vier. ':'Der '+namen[b[fest]]+' bleibt liegen. ')+ziel;
+ }
+ return {bleibt,tipp:tipp+' Schlag ab der '+start+'-Saite an.'};
+}
+function wechselPaar(chords,takt){
+ for(let i=takt;i<chords.length-1;i++)if(chords[i]!==chords[i+1])return chords.slice(i,i+2);
+ for(let i=takt-1;i>=0;i--)if(chords[i]!==chords[i+1])return chords.slice(i,i+2);
+ const g=chords[takt];
+ return [g,({Am:'C',C:'Am',G:'C',D:'G',E:'Em',A:'D',F:'C',G7:'C',D7:'G'})[g]||'Am'];
+}
 const muster={einmal:'D.......',easy:'D.D.D.D.',pop:'D.DU.UDU',off:'.U.U.U.U',funk:'D..U.UD.',beat:'K.K.K.N.',holz:'K.T.K.gT',zupfen:'p.i.m.a.',spanisch:'D.TU.UDU'};
 const namen={einmal:'Erster Akkord',easy:'Grundpuls',pop:'Pop-Strumming',off:'Offbeat',funk:'Synkopen',beat:'Drei Kicks, eine Snare',holz:'Leise Zwischenschläge',zupfen:'Fingerstyle',spanisch:'Spanischer Rhythmus'};
 const folge=[
@@ -238,5 +276,5 @@ function hoerprobe(zeiten,griff){
   tip:k?'Mein Griffvorschlag ist '+AkkordOhr.name(k)+'. Ich habe die Einsätze auf Achtel gerundet.':
         'Der Griff klingt für mich unklar. Wir üben den geschätzten Rhythmus mit E-Moll.'};
 }
-return {lesen,normal,tab,formen,muster,istBeat,lektion,plan,clip,hoerprobe,lieder:LIEDER,anzahl:folge.length};
+return {lesen,normal,fingerbild,wechsel,wechselPaar,tab,formen,muster,istBeat,lektion,plan,clip,hoerprobe,lieder:LIEDER,anzahl:folge.length};
 })();

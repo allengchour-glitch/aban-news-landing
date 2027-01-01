@@ -17,8 +17,8 @@ data.poses.M=[
 // Abstand zum Bundstäbchen abgestimmt. E und A bleiben Em und Am.
 // G-Dur 320003 mit dem kleinen Finger auf der hohen e-Saite.
 data.poses.G=[
-  8.64246070,31.38132580,-24.57805747,-67.99633031,
-  9.00718394,29.69110057,-24.51757042,-68.06361512,
+  8.43931416,28.98671999,-19.85220674,-68.63118364,
+  8.82482006,27.81571797,-21.76894065,-66.42520499,
   -9.2,69,-17,-74,
   -22.10000417,66.74031907,-16.98962283,-59.17065983,
   -2.02323884,-.28999538
@@ -27,7 +27,7 @@ data.poses.G=[
 // greift die A-Saite, der kleine Finger folgt ihm ohne Saitenkontakt.
 data.poses.C=[
   ...data.poses.A.slice(0,8),
-  8.87050935,36.99360013,-17.76127262,-57.77260143,
+  8.39138177,31.43761288,-9.99746621,-55.57285592,
   4,...data.poses.A.slice(13)
 ];
 // Em 022000 in der Einzelstunde. Der freie Zeigefinger krümmt sich
