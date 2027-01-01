@@ -11,6 +11,12 @@ on:
         description: 'Gegentest: je Sternzahl einzeln zaehlen (1 = ja)'
         required: false
         default: ''
+      weg:
+        description: 'bewertungen = ueber die Review-Liste (laeuft in die 50000er Grenze), kaeufer = lueckenlos ueber die 52 bezahlten Bestellungen'
+        required: false
+        type: choice
+        options: [bewertungen, kaeufer]
+        default: bewertungen
 
 permissions:
   contents: read
@@ -40,9 +46,15 @@ jobs:
           JUDGEME_SHOP_DOMAIN: ${{ secrets.JUDGEME_SHOP_DOMAIN }}
           MAX_SEITEN: ${{ inputs.max_seiten }}
           GEGENTEST: ${{ inputs.gegentest }}
+          WEG: ${{ inputs.weg }}
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
         run: |
           set +e
-          node dropship/echte-bewertungen-0101/messen.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          SKRIPT=messen.mjs
+          if [ "$WEG" = "kaeufer" ]; then SKRIPT=kaeufer.mjs; fi
+          node "dropship/echte-bewertungen-0101/$SKRIPT" 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
           exit 0
       - uses: actions/upload-artifact@v4
         with:
