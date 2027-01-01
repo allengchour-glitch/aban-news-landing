@@ -754,10 +754,17 @@
   "karussell-20270108T2015": {
    "basis_utc": "2027-01-08T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "mini-projektor-1080p-yg300-kompakt-leicht-e96804"
+   ],
    "letzter_versuch": "2027-01-01T20:26:00Z",
-   "mc_ids": [],
+   "mc_ids": [
+    498310385
+   ],
    "reserviert_um": "2027-01-01T20:26:00Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-08T20:15:00Z",
    "versuche": 1
   },
@@ -7100,6 +7107,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-01T20:26:00Z",
+ "stand": "2027-01-01T20:26:40Z",
  "version": 1
 }

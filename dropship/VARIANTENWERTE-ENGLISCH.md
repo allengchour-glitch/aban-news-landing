@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2027-01-01 20:15 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2027-01-01 20:30 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **38'425**
-- Optionen mit englischen Werten (Kandidaten): 477
+- Produkte gesehen: **39'606**
+- Optionen mit englischen Werten (Kandidaten): 490
 - Optionen übersetzt: **1** · Werte übersetzt: **2**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 788
+- Werte mit unbekanntem Wort (unverändert): 807
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 14
 - übersprungen «kollision-nach-uebersetzung»: 2
@@ -52,5 +52,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`elegant` 48, `carbon` 30, `avocado` 28, `high` 28, `french` 24, `basic` 22, `one` 21, `×` 16, `2er` 15, `speed` 15, `hard` 15, `disk` 15, `water` 12, `moonlight` 12, `ink` 12, `watch` 11, `four` 11, `tea` 11, `kaki` 10, `obsidian` 10, `perforated` 10, `rock` 10, `3er` 10, `oxford` 10, `lotus` 9, `rope` 9, `⟨satzbau:nomen-vor-farbe⟩` 9, `end` 9, `sunflower` 9, `star` 9, `cloud` 9, `degrees` 8, `stone` 8, `you` 8, `two` 7, `⟨satzbau:adjektiv-vor-nomen⟩` 7, `wardrobe` 7, `happy` 7, `twilight` 7, `support` 7, `schwamm` 7, `elevator` 7, `4er` 6, `fog` 6, `night` 6, `ice` 6, `washed` 6, `universal` 6, `hand` 6, `nur` 6, `halsband` 6, `heart` 5, `surface` 5, `core` 5, `halskette` 5, `⟨satzbau:praeposition⟩` 5, `deep` 5, `skin` 5, `pearl` 5, `cherry` 5
+`elegant` 50, `carbon` 31, `avocado` 30, `high` 29, `one` 26, `french` 24, `basic` 22, `×` 16, `2er` 15, `speed` 15, `hard` 15, `disk` 15, `tea` 13, `ink` 13, `water` 12, `four` 12, `moonlight` 12, `watch` 11, `lotus` 10, `kaki` 10, `obsidian` 10, `perforated` 10, `rock` 10, `end` 10, `3er` 10, `oxford` 10, `rope` 9, `⟨satzbau:nomen-vor-farbe⟩` 9, `sunflower` 9, `star` 9, `cloud` 9, `degrees` 8, `two` 8, `stone` 8, `you` 8, `⟨satzbau:adjektiv-vor-nomen⟩` 7, `wardrobe` 7, `happy` 7, `twilight` 7, `support` 7, `halsband` 7, `schwamm` 7, `elevator` 7, `4er` 6, `fog` 6, `night` 6, `ice` 6, `washed` 6, `universal` 6, `hand` 6, `nur` 6, `heart` 5, `surface` 5, `core` 5, `halskette` 5, `⟨satzbau:praeposition⟩` 5, `deep` 5, `skin` 5, `pearl` 5, `cherry` 5
 
