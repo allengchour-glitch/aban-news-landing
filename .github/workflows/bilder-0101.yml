@@ -67,6 +67,17 @@ jobs:
       - name: Pfade festlegen
         run: echo "SICHERUNG_PFAD=$RUNNER_TEMP/sicherung.json" >> "$GITHUB_ENV"
 
+      # Ohne diesen Schritt beginnt jeder Lauf mit leerer Sicherung und hält eine
+      # bereits erledigte Änderung für einen veralteten Plan (Lauf 53183629539).
+      - name: Sicherung aus dem Repo als Startwert
+        run: |
+          if [ -f dropship/bilder-0101/sicherung.json ]; then
+            cp -- dropship/bilder-0101/sicherung.json "$SICHERUNG_PFAD"
+            echo "Sicherung aus dem Repo übernommen: $(wc -c < "$SICHERUNG_PFAD") Byte"
+          else
+            echo "keine Sicherung im Repo — der Lauf beginnt mit leerem Stand"
+          fi
+
       - name: Sicherung übernehmen (nur für Rücknahme)
         if: inputs.modus == 'zurueck' && inputs.sicherung != ''
         env:
