@@ -1,4 +1,4 @@
-# Preis-Verlustschutz — scharf 2026-12-31 08:27 UTC
+# Preis-Verlustschutz — scharf 2027-01-01 06:44 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 

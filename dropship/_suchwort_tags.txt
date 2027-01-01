@@ -23661,3 +23661,12 @@ gid://shopify/Product/16861596746119	anzug	Skianzug für Damen mit Kapuze und G�
 gid://shopify/Product/16861746266503	kissen	U-Form Massagekissen mit PU-Leder & Memory Foam
 gid://shopify/Product/16861884318087	pullover	Langärmliger Strickpullover mit Streifen
 gid://shopify/Product/15455823036801	decke	Picknickdecke mit Griff, zur Tasche faltbar, wasserdicht
+gid://shopify/Product/15427282436481	tasche	Stofftasche «Alphorn» als Zeichnung
+gid://shopify/Product/15427282469249	tasche	Stofftasche «1. August» mit Bergen und Feuerwerk
+gid://shopify/Product/15427282534785	tasche	Stofftasche «Alpaufzug» mit geschmückter Kuh
+gid://shopify/Product/15427282567553	tasche	Stofftasche «Apéro Time» mit Weinglas
+gid://shopify/Product/15427282665857	tasche	Stofftasche «Bähnli» mit Gondel und Bergen
+gid://shopify/Product/15427282764161	tasche	Stofftasche «Bärn» mit Bär im Ä
+gid://shopify/Product/15427282928001	tasche	Stofftasche «Basel» mit Basilisk
+gid://shopify/Product/15427282960769	tasche	Stofftasche «Berner Sennenhund» mit Hundekopf
+gid://shopify/Product/15427283059073	tasche	Stofftasche «Bernhardiner» mit Fässchen

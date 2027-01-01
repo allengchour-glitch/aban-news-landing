@@ -1,14 +1,15 @@
 {
  "host": "vm",
- "stunde": "2027-01-01T04:00Z",
- "stand": "2027-01-01T04:15:38Z",
+ "stunde": "2027-01-01T06:00Z",
+ "stand": "2027-01-01T06:45:07Z",
  "fenster_min": 60,
- "summe": 81,
+ "summe": 65,
  "skripte": {
-  "cj_category_fill.mjs": 55,
-  "cj_takt_gratis:cj_video_vorrat.mjs": 19,
-  "cj_takt_sonde": 3,
+  "cj_category_fill.mjs": 49,
+  "cj_takt_gratis:cj_video_vorrat.mjs": 8,
+  "cj_takt_sonde": 2,
   "cj_order_engine.py": 2,
+  "cj_zahlung_offen.py": 2,
   "cj_autozahlung.py": 1,
   "cj_fulfill_engine.py": 1
  }

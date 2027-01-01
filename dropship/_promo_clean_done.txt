@@ -54564,3 +54564,5 @@ gid://shopify/Product/16822255288711	bereinigt
 gid://shopify/Product/16822279799175	bereinigt
 gid://shopify/Product/16822285336967	bereinigt
 gid://shopify/Product/16822291071367	bereinigt
+gid://shopify/Product/15450555941249	bereinigt
+gid://shopify/Product/15452708241793	bereinigt
