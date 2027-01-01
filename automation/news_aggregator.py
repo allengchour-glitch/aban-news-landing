@@ -126,9 +126,28 @@ def load_niche(niche: str):
     return None, None, niche
 
 
+def zu_alt(pub: str, tage: int) -> bool:
+    """True, wenn das Datum lesbar und älter als `tage` ist. Unlesbar oder leer: False."""
+    from datetime import datetime, timedelta, timezone
+    from email.utils import parsedate_to_datetime
+    pub = pub.strip()
+    try:
+        d = datetime.fromisoformat(pub.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            d = parsedate_to_datetime(pub)
+        except (TypeError, ValueError):
+            return False
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d < datetime.now(timezone.utc) - timedelta(days=tage)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=6, help="max Einträge pro Feed")
+    ap.add_argument("--days", type=int, default=0,
+                    help="nur Einträge der letzten N Tage (0 = alle; ohne lesbares Datum bleibt der Eintrag)")
     ap.add_argument("--out", default=None, help="fester Ausgabepfad (sonst datiert)")
     ap.add_argument("--niche", default=None, help="Nischen-ID aus data/niches.json")
     args = ap.parse_args()
@@ -147,6 +166,8 @@ def main() -> int:
             sys.stderr.write(f"  {source}: nicht erreichbar ({ex})\n")
             continue
         for it in items:
+            if args.days and zu_alt(it["pub"], args.days):
+                continue
             if niche_rx and not niche_rx.search(f"{it['title']} {it['desc']}"):
                 continue
             key = re.sub(r"\W+", "", it["title"].lower())[:60]

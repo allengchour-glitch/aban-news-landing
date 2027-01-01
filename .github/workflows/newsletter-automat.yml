@@ -1,0 +1,74 @@
+name: Newsletter-Automat (Probeausgabe, kein Versand)
+
+# Sammelt KI-Meldungen, schreibt daraus einen Entwurf und prüft ihn. Er verschickt nichts und
+# schreibt nichts ins Repo: Entwurf und Protokoll liegen 14 Tage als Anhang am Lauf.
+# Kein eigener Zeitplan: Aufruf aus tages-update.yml, nur wenn die Repo-Variable
+# NEWSLETTER_AUTOMAT auf «an» steht. Notbremse: Datei automation/VERSAND-STOP anlegen.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter-automat
+  cancel-in-progress: false
+
+jobs:
+  probeausgabe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            automation
+            archive
+            .github/workflows
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tests
+        run: python automation/newsletter_automat_test.py
+      - name: A Meldungen sammeln
+        id: a
+        continue-on-error: true
+        run: python automation/news_aggregator.py --max 6 --days 3 --out automation/news-roh-aktuell.md
+      - name: B Entwurf schreiben
+        id: b
+        if: steps.a.outcome == 'success'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          GCP_PROJECT: ${{ secrets.GCP_PROJECT }}
+        run: python automation/newsletter_entwurf.py
+      - name: C Entwurf prüfen
+        id: c
+        continue-on-error: true
+        run: python automation/newsletter_gate.py
+      - name: D Sperren auswerten
+        env:
+          A: ${{ steps.a.outcome }}
+          B: ${{ steps.b.outcome }}
+          C: ${{ steps.c.outcome }}
+        run: |
+          tag=$(date -u +%F)
+          python automation/newsletter_sperren.py --status "automation/automat-status-$tag.json" \
+            --protokoll "automation/pruef-protokoll-$tag.md" \
+            --schritt "A=$A" --schritt "B=$B" --schritt "C=$C"
+          cat "automation/pruef-protokoll-$tag.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Entwurf und Protokoll anhängen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newsletter-probeausgabe
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            automation/entwurf-automat-*.md
+            automation/pruef-protokoll-*.md
+            automation/automat-status-*.json
