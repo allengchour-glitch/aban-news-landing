@@ -1,0 +1,142 @@
+/* Eine einzige Bühne. Die bisherigen Kursansichten behalten ihr Layout. */
+html.fokusAn,html.fokusAn body{overflow:hidden;overscroll-behavior:none;background:#0c1412}
+html.fokusAn body>:is(.mast,.layout,#danielPlatz,footer){display:none!important}
+#fokus{--lim:#d2fa86;--mint:#87edd6;--fg:#f8f9f5;--dim:#cbd3ce;color:var(--fg);background:#0d1916;position:fixed;inset:0;isolation:isolate;z-index:1500;font:500 16px/1.42 Manrope,system-ui,sans-serif;letter-spacing:-.02em}
+#fokus *{box-sizing:border-box}
+#fokus button,#fokus input,#fokus a{font-family:inherit}
+#fokus button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;min-width:46px;background:#233730a8;color:var(--fg);border:1px solid #eef8f229;border-radius:50px;font-size:15px;font-weight:750;letter-spacing:-.015em;padding:0 13px;touch-action:manipulation}
+#fokus button:active{transform:scale(.975)}
+#fokus button:focus-visible,#fokus a:focus-visible,#fokus input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#fokus svg{color:inherit;width:22px;height:22px;fill:none;stroke:currentColor}
+#fBild,#fokus .fSchirm{position:absolute;inset:0;pointer-events:none}
+#fBild{background:#152821 url(daniel-buehne.jpg) center 36% / cover no-repeat;overflow:hidden;z-index:-2}
+#fBild #nah{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:1}
+#fModell{position:absolute;left:50%;top:12%;transform:translateX(-50%);color:white;font-size:12px;text-align:center;background:#101816cd;border-radius:25px;padding:6px 14px;z-index:2;max-width:90%;width:max-content}
+#fokus .fSchirm{background:linear-gradient(180deg,#0009,transparent 20%,transparent 46%,#07130f35 55%,#08120fee 87%,#08120f),radial-gradient(ellipse 75% 70% at 50% 44%,transparent 50%,#0005);z-index:-1}
+.fKopf{position:absolute;top:calc(env(safe-area-inset-top) + clamp(12px,2.7vh,28px));left:max(18px,env(safe-area-inset-left),3vw);right:max(18px,env(safe-area-inset-right),3vw);display:flex;align-items:center;gap:10px}
+.fMarke{margin-right:auto;display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.04em;text-shadow:0 2px 8px #0008}
+.fMarke span{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:var(--lim);color:#15231b}
+#fokus .fMarke svg{width:28px;height:28px;stroke-width:2.1px}
+#fZustand{display:block;font-size:12px;color:#e6f2eb;letter-spacing:.015em;font-weight:650;margin-top:3px}
+#fokus .fKopf button,#fokus #fVideoZu,#fokus #fSpiegelZu{padding:0;background:#0d1e1ab8;backdrop-filter:blur(12px)}
+#fStimme[aria-pressed=false]::after{content:'';position:absolute;width:27px;height:2px;background:#ffca9d;transform:rotate(46deg)}
+#fPult{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);padding:0 22px calc(env(safe-area-inset-bottom) + clamp(9px,1.6vh,22px));display:flex;flex-direction:column;gap:11px}
+#fAktion{text-align:center;text-shadow:0 2px 12px #0008;margin:0 auto 7px;max-width:100%;width:100%}
+#fLektion{display:block;color:var(--mint);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+#fTitel{font-size:clamp(29px,3vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.13;text-wrap:balance;overflow-wrap:anywhere;color:white}
+#fText{margin:8px auto 0;font-size:clamp(15px,1.1vw,18px);font-weight:600;max-width:46ch;color:#f1f4ef;line-height:1.38;text-wrap:pretty;overflow-wrap:anywhere}
+#fText:empty{display:none}
+#fHinweis,#fKorrektur{font-size:14px;text-align:center;border-radius:12px;background:#132923ef;color:#deffdc;padding:8px 12px;width:fit-content;margin:0 auto;overflow-wrap:anywhere}
+#fKorrektur{margin-top:6px;font-size:16px;font-variant-numeric:tabular-nums}
+#fForm{height:56px;background:#142621db;backdrop-filter:blur(20px);border:1px solid #e4f3eb4a;border-radius:18px;display:flex;align-items:center;padding:4px;box-shadow:0 6px 28px #0014;gap:3px}
+#fForm:focus-within{border-color:var(--mint)}
+#fForm #fWunsch{font-size:16px;min-width:0;flex:1;border:none;background:transparent;color:#fff;outline:none;min-height:43px;padding:0 2px;box-shadow:none}
+#fWunsch::placeholder{color:#c7d5cc}
+#fForm button{border:none;background:none;padding:0}
+#fForm #fSprache{color:var(--mint)}
+#fForm #fSprache[aria-pressed=true],#fForm #fLos{background:var(--mint);color:#0a2219;border-radius:14px}
+.fTasten{display:flex;gap:8px;align-items:center}
+#fokus #fStart{flex:1;min-height:56px;background:var(--lim);color:#112614;font-weight:800;font-size:17px;border-radius:18px;box-shadow:0 6px 18px #0012}
+#fokus #fStart svg{stroke-width:2}
+#fokus .fTasten button:not(#fStart){background:#263933;min-height:51px;min-width:51px;border-radius:17px}
+#fokus #fMikro{min-height:36px;align-self:center;font-size:13px;background:none;color:var(--dim);border:none;padding:0 8px;margin:-5px 0 0;font-weight:550}
+#fMikro i{display:block;width:7px;height:7px;background:#99a59e;border-radius:50%}
+#fMikro[aria-pressed=true] i{background:var(--mint)}
+#fMikro.aktiv i{background:#ffbf8f;box-shadow:0 0 0 4px #ffae7855}
+#fTakt{display:flex;gap:4px;margin:12px auto 0;max-width:450px}
+#fTakt span{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;height:56px;color:var(--mint);background:#19382fe6;border-radius:11px;font-weight:800;text-shadow:none;font-size:22px}
+#fTakt span small{font-size:11px;opacity:.9}
+#fTakt .leer{color:#dae3dbac;background:#1c2926cf}
+#fTakt .jetzt{color:#102318;background:var(--lim)}
+#fokus.laeuft #fTitel{font-size:clamp(22px,2.5vw,32px)}
+#fokus.laeuft #fAktion{margin-bottom:0}
+#fokus.spielzeit #fForm{display:none}
+#fokus.spielzeit #fText{font-size:16px}
+#fokus .fEigen{position:absolute;top:calc(83px + env(safe-area-inset-top));right:4%;width:clamp(130px,24vw,260px)}
+#fSpiegel{display:block;width:100%;max-height:25vh;object-fit:contain;background:#000a;border-radius:13px}
+#fSpiegel[hidden]+button{display:none}
+#fokus #fSpiegelZu,#fokus #fVideoZu{position:absolute;top:2px;right:2px;z-index:2}
+#fVideo{position:absolute;top:calc(83px + env(safe-area-inset-top));left:3%;width:clamp(290px,38vw,500px)}
+#fVideo iframe{display:block;width:100%;aspect-ratio:16/9;min-height:205px;border:0;border-radius:18px;background:#000}
+#fokus #fBlatt{color:#f9fcf9;background:#12211f;border:1px solid #476056;width:min(480px,96%);max-height:84dvh;max-width:none;overflow:auto;overscroll-behavior:contain;padding:16px 18px 24px;border-radius:24px;margin:auto;box-shadow:0 24px 95px #0008}
+#fBlatt::backdrop{background:#06151099;backdrop-filter:blur(5px)}
+#fBlatt .fZeile{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#fBlatt h2{font-size:24px;line-height:1.2;letter-spacing:-.04em}
+#fBlatt #fZu{padding:0}
+#fInhalt{display:flex;flex-wrap:wrap;gap:7px}
+#fInhalt button,#fInhalt a{background:#233a34;color:#e7f5ef;border:1px solid #ffffff11;white-space:normal;text-align:left;border-radius:14px;padding:10px 15px;font-size:14px;min-height:46px;display:flex;gap:5px;align-items:center}
+#fInhalt button:hover,#fInhalt button[aria-pressed=true],#fInhalt .fHaupt{background:var(--lim);color:#172519}
+#fInhalt h3,#fInhalt p{flex-basis:100%;font-size:14px;line-height:1.5;font-weight:500;color:#cddad4;padding:3px 0}
+#fInhalt h3{color:var(--mint);font-size:13px;font-weight:800;letter-spacing:.02em;margin-top:9px}
+#fInhalt .fLied{flex-basis:100%;justify-content:space-between}
+#fInhalt .fLied small{font-size:12px}
+#fZurStunde{font-weight:800;background:var(--green);color:#112517}
+html.fokusAn #fZurStunde{display:none!important}
+@media(max-width:700px) and (orientation:portrait){
+  #fPult{padding-inline:16px;gap:9px}
+  #fTitel{font-size:clamp(25px,6.7vw,34px)}
+  #fBild{background-size:150% auto;background-position:center 27%;background-color:#0c1513}
+  #fVideo{width:94%;top:calc(72px + env(safe-area-inset-top))}
+}
+@media(max-height:685px){
+  #fPult{gap:7px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+  #fForm,#fokus #fStart{height:48px;min-height:48px}
+  #fokus.laeuft #fText{font-size:14px;line-height:1.25;margin-top:3px}
+  #fLektion{margin-bottom:3px;font-size:11px}
+  #fokus #fMikro{font-size:12px}
+  #fTakt span{height:40px}
+  #fKorrektur{padding:4px 9px}
+}
+@media(orientation:landscape) and (min-aspect-ratio: 3/2){
+  #fBild{right:25%}
+  #fokus .fSchirm{background:linear-gradient(90deg,transparent 40%,#091812bb 62%,#0c1916 75%),linear-gradient(180deg,#0006,transparent 23%,transparent 75%,#0006)}
+  #fPult{bottom:50%;transform:translateY(52%);left:auto;right:0;width:40vw;padding-right:max(3vw,env(safe-area-inset-right));padding-left:1vw;gap:14px}
+  #fAktion{text-align:left;text-shadow:0 2px 10px #0013}
+  #fTitel{font-size:clamp(28px,3.8vw,65px)}
+  #fText{margin:14px 0 0}
+  #fTakt{margin-left:0}
+}
+@media(orientation:landscape) and (max-height:530px){
+  #fPult{top:66px;bottom:auto;transform:none;max-height:calc(100dvh - 66px);width:46vw;overflow:auto;gap:6px;padding-bottom:5px}
+  #fKopf,.fKopf{top:8px}
+  #fBild{right:30%}
+  #fForm,#fokus #fStart{height:46px;min-height:46px}
+  #fTitel,#fokus.laeuft #fTitel{font-size:22px}
+  #fLektion{display:none}
+  #fAktion{margin:0}
+  #fText{font-size:13px;margin-top:4px}
+  #fTakt span{height:40px;font-size:17px}
+}
+#fokus #fPuls{color:#11261d;background:var(--mint);font-weight:800;border-radius:16px}
+#fokus:has(#fPuls:not([hidden])) :is(.fTasten,#fForm){display:none}
+#fokus:has(#fPuls:not([hidden])) #fPult{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#fokus #fTitel,#fokus #fText{overflow-wrap:anywhere}
+#fokus #fMikro{min-height:44px}
+@media(max-width:950px){
+  .mast .top .studioNav:has(#fZurStunde){grid-template-columns:repeat(4,minmax(0,1fr)) 1.25fr}
+  .mast .top .studioNav:has(#fZurStunde):has(#navProfil){grid-template-columns:repeat(4,minmax(0,1fr)) 1.25fr 1fr}
+  .mast .top .studioNav:has(#fZurStunde) :is(button,a){font-size:clamp(9px,2.53vw,12px)}
+}
+@media(max-height:580px) and (orientation:portrait){
+  #fokus #fText{line-height:1.25;font-size:14px}
+  #fPult{gap:5px}
+  #fokus.laeuft #fLektion{font-size:10px}
+  #fVideo iframe{min-height:180px}
+  #fokus #fTitel{font-size:21px}
+}
+@media(orientation:landscape) and (max-height:530px){
+  #fVideo{width:46vw}
+  #fVideo iframe{max-height:calc(100dvh - 100px)}
+  #fokus #fMikro{min-height:37px}
+  #fokus #fTakt{margin-top:4px}
+}
+#fGriff{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:9px}
+#fGriff span{display:flex;align-items:center;flex-direction:column;min-height:62px;padding:4px 0 5px;border-radius:11px;background:#172b25ed;text-align:center;font-size:11px;line-height:1.35;text-shadow:none;color:#e4f0eb}
+#fGriff b{font-size:15px}
+#fGriff small{font-size:inherit;font-weight:800}
+#fGriff .gedrueckt{background:var(--mint);color:#0c241b}
+#fokus:has(#fGriff:not([hidden])) #fForm{display:none}
+@media(max-height:580px) and (orientation:landscape){
+ #fGriff span{min-height:47px;font-size:10px;padding-block:2px}
+ #fGriff b{font-size:12px}
+}

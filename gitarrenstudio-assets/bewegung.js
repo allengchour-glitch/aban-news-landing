@@ -663,6 +663,9 @@ window.Handbild=(()=>{
     canvas.hidden=false;
     let offen=true;
     return {
+      stunde(blick,rechts,links,optionen){
+        if(offen)scene.draw(blick,rechts,links,optionen);
+      },
       zeichnen({blick,von,nach,mix,spur,tippen,fokus,nah,zupfer,klang,spiel}){
         if(!offen)return;
         const links=Links.pose(von,nach,mix);

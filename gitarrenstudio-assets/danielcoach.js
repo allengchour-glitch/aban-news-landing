@@ -42,7 +42,7 @@ window.DanielCoach=(()=>{
   try{laut=localStorage.getItem(key)!=='aus'}catch(_){}
   let frei=false, begruesst=false, erklaert=false, spricht=null, gespraech='', unterbrochenBis=0, aktiv=false, zustand='', aktion='', ziel='', timer=0, ansage=0;
   const audio=new Audio(), augen=matchMedia('(prefers-reduced-motion: reduce)');
-  const still=()=>document.hidden||!frei||!laut;
+  const still=()=>document.documentElement.classList.contains('fokusAn')||document.hidden||!frei||!laut;
   const sauber=s=>String(s).toLowerCase().replace(/[^a-z0-9äöüß]+/g,' ').trim();
   const stueck=()=>window.Stuecke?.stand?.();
   const stand=()=>window.Studio?.stand?.()||{};
@@ -362,6 +362,7 @@ window.DanielCoach=(()=>{
   }
   // Ein Klick auf die bestehenden Studiotasten hat Vorrang vor einem spontanen Tipp.
   document.addEventListener('click',e=>{
+    if(document.documentElement.classList.contains('fokusAn'))return;
     clearTimeout(ansage);
     if(!frei&&e.isTrusted){
       freigeben();
