@@ -1,5 +1,6 @@
-import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=460f64bf14ae'
-import {stadt} from './stadt.mjs?v=0a5d16312046'
+import {freunde} from './freunde.mjs?v=64f446502a74'
+import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=4d40559a93c5'
+import {stadt} from './stadt.mjs?v=af7ddb9b9e0c'
 const $=id=>document.getElementById(id),fenster=document.querySelector('dialog')
 const rahmen=parent!==window&&new URLSearchParams(location.search).has('duo')
 const lesen=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
@@ -50,7 +51,7 @@ function vorschau(){
  for(const i of [2,4,5,10,13,16])Object.assign(t.land[i],{id:i%2,level:1+i%3})
  $('stadt').textContent=welten[welt][0];szene.anzeigen(t,true)
 }
-function drehen(d){welt=(welt+d+6)%6;merke(key+'.stadt',welt);vorschau();tonfolge(420)}
+function drehen(d){welt=(welt+d+welten.length)%welten.length;merke(key+'.stadt',welt);vorschau();tonfolge(420)}
 $('links').onclick=()=>drehen(-1);$('rechts').onclick=()=>drehen(1)
 function laden(){const alt=lesen(key+'.save');return alt&&alt.phase!=='ende'?alt:null}
 $('laden').hidden=!laden()
@@ -177,6 +178,7 @@ function statistik(){
  dialog('Vermögen',...rang(s).map(r=>karte(r.name,währung(r.wert)+' · '+r.ids.reduce((sum,i)=>sum+eigen(s,i).length,0)+' Grundstücke',r.ids[0])))
 }
 function feld(i){
+ if(!s)return stadtfeld?.(i)
  if(!s||!s.land[i])return
  const q=s.land[i]
  dialog(titel(s,i),text(!frei(i)?['Hafen · 240 pro Umrundung','Börse · Markt und Ereignisse','Bahnhof · Expressbonus','Börse · Markt und Ereignisse'][[0,6,9,12].indexOf(i)]:q.id<0?'Frei · '+wert(s,i):s.leute[q.id].name+' · '+stufen[q.level]+' · Grundwert '+wert(s,i)),taste('Zum Besitz',besitz))
@@ -334,3 +336,4 @@ const link=location.hash.match(/^#tisch=([a-f0-9]{32})\.([A-Z]{4})\.([0-9])$/)
 if(rahmen){$('start').hidden=true;$('marke').textContent='CITY EMPIRE'}
 else if(link){raumID=link[1];grosserTisch(link[2],Number(link[3]))}
 else vorschau()
+const stadtfeld=rahmen||link?null:freunde({szene,key,name,welt:()=>welt,dialog,fenster,taste,text,el,tonfolge,welten,titel,farben,bau,stufen,frei})
