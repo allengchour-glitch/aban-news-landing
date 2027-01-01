@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { DATEIEN, patch, istGepatcht } from './patch.mjs';
+import { DATEIEN, OHNE_FR, patch, rueckpatch, istGepatcht } from './patch.mjs';
 import { lauf } from './apply.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -29,8 +29,9 @@ for (const m of ['LUX-GRATISVERSAND-HINWEIS', 'LX-WICKEL-KOMBI-2212', 'LUX-CHLAG
 gleich(neu['snippets/lx-warenkorb-ergaenzung.liquid'].includes('LX-WK-ERGAENZUNG-1612'), true, 'Marke Reihe');
 
 // ── Leiste (Skript) ─────────────────────────────────────────────────────────
-const skript = (t) => t.slice(t.indexOf('<script>\n(function(){\n  var SCHWELLE') + 8, t.lastIndexOf('</script>'));
-function leiste(quelle, cart, merkmal = {}) {
+const skript = (t) => { const a = t.indexOf('<script>\n(function(){\n  var SCHWELLE') + 8; return t.slice(a, t.indexOf('</script>', a)); };
+const uebersetzung = (t) => { const a = t.indexOf('<script>/* LX-FR-WARENKORB-0312') + 8, w = {}; new Function('window', t.slice(a, t.indexOf('</script>', a)))(w); return w.__T; };
+function leiste(quelle, cart, merkmal = {}, { land = 'CH', fr = false } = {}) {
   let html = null;
   const el = { set innerHTML(v) { html = v; }, get innerHTML() { return html; } };
   const anker = { parentNode: { insertBefore() {} } };
@@ -42,10 +43,11 @@ function leiste(quelle, cart, merkmal = {}) {
     addEventListener() {},
   };
   const w = { fetch: () => Promise.resolve({}) };
-  const code = skript(quelle).replace("document.addEventListener('DOMContentLoaded',refresh);", 'window.__r=render;');
+  const code = skript(quelle).replaceAll('{{ localization.country.iso_code }}', land).replace("document.addEventListener('DOMContentLoaded',refresh);", 'window.__r=render;');
   new Function('window', 'document', 'MutationObserver', 'fetch', 'setTimeout', code)(w, doc, class { observe() {} }, w.fetch, () => 0);
   w.__r(cart);
   if (html === null) return null;
+  if (fr) for (const [de, f] of uebersetzung(quelle)) html = html.split(de).join(f);
   return { text: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), breite: (html.match(/width:(-?\d+)%/) || [])[1] ?? null };
 }
 const korb = (nach, vor = nach, mehr = {}) => ({ item_count: 1, items_subtotal_price: vor, original_total_price: vor, total_price: nach, items: [], ...mehr });
@@ -72,6 +74,32 @@ gleich([karte.text.includes('Noch CHF 20.10 Ware'), karte.breite], [true, '59'],
 gleich(leiste(neu[T], { ...korb(2500), requires_shipping: false }).text.includes('Digitale Zustellung'), true, 'nur Geschenkkarte');
 gleich(leiste(neu[T], { item_count: 0 }), null, 'leerer Korb');
 
+// ── Liechtenstein: CHF 14.90 je Bestellung, keine Gratisgrenze ──────────────
+const li = (k, o = {}) => leiste(neu[T], k, {}, { land: 'LI', ...o });
+gleich(leiste(alt[T], korb(5190), {}, { land: 'LI' }).text.includes('Gratis-Versand gesichert'), true, 'alter Fehler Liechtenstein nachgestellt');
+for (const [name, k, summe] of [['Wecker', korb(5190), '66.80'], ['Wickel-Set', korb(2290), '37.80'], ['Beispielkorb', korb(4480), '59.70'], ['genau 50', korb(5000), '64.90'], ['grosser Korb', korb(20000), '214.90']]) {
+  gleich(li(k), { text: `🚚 Versand nach Liechtenstein CHF 14.90 · Geschätzter Gesamtbetrag inkl. Versand CHF ${summe}`, breite: null }, 'LI ' + name);
+}
+gleich(li(korb(5190), { fr: true }).text, '🚚 Livraison au Liechtenstein CHF 14.90 · Total estimé, livraison comprise CHF 66.80', 'LI französisch');
+gleich(li(korb(3490, 3490, { alle_chlager: true })).text, '🎉 Gratis-Versand nach Liechtenstein · Ware ab Schweizer Lager · Du zahlst CHF 34.90', 'LI Schweizer Lager');
+gleich(li(korb(3490, 3490, { alle_chlager: true }), { fr: true }).text, '🎉 Livraison gratuite au Liechtenstein · articles de l’entrepôt suisse · Vous payez CHF 34.90', 'LI Schweizer Lager französisch');
+gleich(li({ ...korb(5490), items: [{ requires_shipping: false, final_line_price: 2500 }, { requires_shipping: true, final_line_price: 2990 }] }).text.endsWith('CHF 69.80'), true, 'LI Geschenkkarte und Ware');
+gleich(li({ ...korb(2500), requires_shipping: false }).text.includes('Digitale Zustellung'), true, 'LI nur Geschenkkarte');
+gleich(leiste(neu[T], korb(4480), {}, { fr: true }).text.startsWith('🚚 Encore CHF 5.20 pour la livraison gratuite'), true, 'Schweiz französisch');
+gleich(leiste(neu[T], korb(3490, 3490, { alle_chlager: true }), {}, { fr: true }).text.startsWith('🎉 Livraison gratuite en Suisse'), true, 'Schweizer Lager französisch');
+
+// ── ohne die Google-Freigabe für Französisch ────────────────────────────────
+const ohneFr = patch(T, alt[T], OHNE_FR);
+gleich([ohneFr.includes(OHNE_FR), ohneFr.includes('LX-BALKEN-2712'), ohneFr.includes('LX-LI-2712')], [false, true, true], 'Teil weggelassen');
+gleich([istGepatcht(T, ohneFr, OHNE_FR), istGepatcht(T, ohneFr)], [true, false], 'Teilstand erkannt');
+
+// ── Rücknahme ohne Sicherung ────────────────────────────────────────────────
+for (const d of DATEIEN) {
+  gleich(rueckpatch(d, neu[d]) === alt[d], true, d + ' rückwärts');
+  assert.throws(() => rueckpatch(d, alt[d]), /0-mal/, d + ' schon alt'); n++;
+}
+gleich(rueckpatch(T, ohneFr, OHNE_FR) === alt[T], true, 'Teilstand rückwärts');
+
 // ── Liquid-Teile ────────────────────────────────────────────────────────────
 let Liquid = null;
 if (process.env.LIQUIDJS) Liquid = createRequire(path.resolve(process.env.LIQUIDJS) + '/')('liquidjs').Liquid;
@@ -92,6 +120,10 @@ if (Liquid) {
   gleich(summe(neu[S], cart(4731, 4980, [zeile(['mengenrabatt-a'], 4731)])).includes('noch CHF 2.69 bis'), true, 'Zeile mit Rabatt');
   gleich(summe(neu[S], cart(5000, 5000, [zeile([], 5000)])).includes('Gratisversand inklusive'), true, 'Zeile ab 50');
   gleich(summe(neu[S], cart(3490, 3490, [zeile(['profil-ch-lager'], 3490)])).includes('Ware ab Schweizer Lager'), true, 'Zeile Schweizer Lager');
+  const summeLi = (c, spr = 'de') => glatt(eng.parseAndRenderSync(neu[S], { cart: c, request: { locale: { iso_code: spr } }, localization: { country: { iso_code: 'LI' } } }));
+  gleich(summeLi(cart(5190, 5190, [zeile([], 5190)])), '🚚 Versand nach Liechtenstein CHF 14.90 pro Bestellung', 'Zeile LI');
+  gleich(summeLi(cart(5190, 5190, [zeile([], 5190)]), 'fr'), '🚚 Livraison au Liechtenstein CHF 14.90 par commande', 'Zeile LI französisch');
+  gleich(summeLi(cart(3490, 3490, [zeile(['profil-ch-lager'], 3490)])), '🚚 Gratis-Versand nach Liechtenstein · Ware ab Schweizer Lager', 'Zeile LI Schweizer Lager');
 
   const W = 'snippets/lx-warenkorb-ergaenzung.liquid';
   const art = (id, preis, tags = [], mehr = {}) => ({ id, title: 'Artikel ' + id, price: preis, tags, available: true, 'gift_card?': false, media: [1, 2], url: '/p/' + id, selected_or_first_available_variant: { id: id * 10, price: preis, requires_shipping: true }, ...mehr });

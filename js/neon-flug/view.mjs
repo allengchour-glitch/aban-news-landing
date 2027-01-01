@@ -4,7 +4,7 @@ import {
   TRAIL_LIMIT,
   cameraOffset,
 } from "./motion.mjs";
-import { AdaptiveScale } from "./timing.mjs?v=216b2d864628";
+import { AdaptiveScale } from "./timing.mjs?v=ee99b5d9a1ea";
 import {
   LEVELS,
   eventsFor,
@@ -13,7 +13,7 @@ import {
   clamp,
   LANE_WIDTH,
   MAX_SHOTS,
-} from "./core.mjs?v=75382582c8fc";
+} from "./core.mjs?v=804ee8b3473c";
 const T = window.THREE;
 function mesh(g, m, x = 0, y = 0, z = 0) {
   const a = new T.Mesh(g, m);
@@ -105,7 +105,7 @@ function hullGeometry() {
 export function ship(color, tex) {
   const group = new T.Group(),
     white = new T.MeshStandardMaterial({
-      color: 0x7f929c,
+      color: 0x596c7c,
       metalness: 0.65,
       roughness: 0.27,
     }),
@@ -205,6 +205,62 @@ export function ship(color, tex) {
     group.add(
       mesh(new T.BoxGeometry(0.37, 0.03, 0.04), dark, 0, 0.21, 0.35 + i * 0.16),
     );
+  // Panzerplatten, Kühlrippen und gelenkte Flügelspitzen.
+  const panel = new T.MeshStandardMaterial({
+    color: 0x283442,
+    roughness: 0.38,
+    metalness: 0.62,
+  });
+  const ember = new T.MeshBasicMaterial({ color: 0xff8d43 });
+  for (const d of [-1, 1]) {
+    const slab = (x, y, z, w, h, l, m, angle = 0) => {
+      const obj = mesh(new T.BoxGeometry(w, h, l), m, d * x, y, z);
+      obj.rotation.y = d * angle;
+      group.add(obj);
+      return obj;
+    };
+    slab(1.37, 0.102, 0.45, 1.95, 0.045, 0.26, panel, -0.73);
+    slab(1.35, 0.13, 0.48, 1.64, 0.026, 0.044, accent, -0.73);
+    slab(1.49, 0.069, 0.99, 1.26, 0.12, 0.18, dark, -0.35);
+    slab(1.47, 0.09, 1.09, 1.06, 0.085, 0.042, accent, -0.35);
+    slab(2.12, 0.065, 0.81, 0.14, 0.21, 1.26, panel);
+    slab(2.12, 0.094, 0.15, 0.055, 0.074, 0.76, dark);
+    slab(2.12, 0.08, 1.45, 0.096, 0.075, 0.062, ember);
+    slab(0.68, 0.18, 0.57, 0.46, 0.22, 1.26, panel);
+    slab(0.68, 0.28, 0.78, 0.37, 0.08, 0.81, dark);
+    for (let j = 0; j < 7; j++)
+      slab(
+        0.68,
+        0.336,
+        0.42 + j * 0.106,
+        0.33,
+        0.036,
+        0.042,
+        j % 3 ? white : accent,
+      );
+    for (let j = 0; j < 4; j++) {
+      const collar = mesh(
+        new T.TorusGeometry(0.23 + j * 0.009, 0.025, 6, 16),
+        j === 3 ? white : panel,
+        d * 0.63,
+        -0.1,
+        1.04 + j * 0.085,
+      );
+      group.add(collar);
+    }
+    slab(0.94, 0.4, 1.05, 0.072, 0.77, 0.52, panel).rotation.z = -d * 0.47;
+    slab(1.107, 0.72, 1.06, 0.088, 0.055, 0.54, accent).rotation.z = -d * 0.47;
+  }
+  for (let j = 0; j < 5; j++)
+    group.add(
+      mesh(
+        new T.BoxGeometry(0.4, 0.04, 0.06),
+        j % 2 ? panel : dark,
+        0,
+        0.39 - j * 0.026,
+        0.17 + j * 0.154,
+      ),
+    );
   const guard = mesh(
     new T.SphereGeometry(2.5, 16, 8),
     new T.MeshBasicMaterial({
@@ -249,11 +305,12 @@ function terrain(seed, side) {
   return g;
 }
 export class FlightView {
-  constructor(container) {
+  constructor(container, mode = "auto") {
     if (!T) throw Error("Three.js konnte nicht geladen werden.");
     this.container = container;
     this.renderer = new T.WebGLRenderer({
-      antialias: true,
+      antialias:
+        mode === "high" || (mode === "auto" && !navigator.maxTouchPoints),
       powerPreference: "high-performance",
       alpha: true,
     });

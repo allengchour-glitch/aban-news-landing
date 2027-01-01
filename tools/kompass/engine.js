@@ -42,61 +42,73 @@
     });
     if (miete && miete.anspruch) r.schritte.push({ art: "miete", titel: "Mietzinssenkung verlangen", proMonat: Math.max(miete.proMonat, 0), sicher: mieteSicher });
 
-    if (!(frei > 0)) {
+    // Auch bei anfangs null Überschuss kann die letzte Rate Geld zum Sparen freigeben.
+    var nurMindest = schulden.length && frei >= 0
+      ? S.simuliere(schulden, { methode: methode, extra: 0, monate: MAX_MONATE }) : null;
+    if (frei === 0 && nurMindest && nurMindest.schuldenfrei !== null) r.geht = true;
+    if (!r.geht) {
       r.fehlt = -frei;
       r.schritte.push({ art: "loch", titel: "Budget ausgleichen", proMonat: -frei });
       return r;
     }
     r.schritte.push({ art: "rueck", titel: "Dauerauftrag für Rückstellungen", proMonat: b.rueckstellung });
 
-    // 3. Start-Reserve
-    var a = reserve >= startZiel ? 0 : Math.ceil((startZiel - reserve) / frei);
-    if (a > MAX_MONATE) { r.zuLang = true; r.schritte.push({ art: "start", titel: "Start-Reserve aufbauen", von: 1, bis: null, proMonat: frei, ziel: startZiel }); return r; }
-    if (a > 0) r.schritte.push({ art: "start", titel: "Start-Reserve aufbauen", von: 1, bis: a, proMonat: frei, ziel: startZiel });
-    var m = a, stand = reserve + a * frei;
+    // 3. Bis zur letzten Schuld rollen die Raten unter den Krediten weiter.
+    // Ohne Rendite und Steuer ist „depot“ genau der bisher ungenutzte Teil der Raten.
+    var nachher = frei + raten, stand = reserve, a = 0;
+    while (stand < startZiel && a < MAX_MONATE) {
+      a++;
+      stand = reserve + a * frei + (nurMindest ? nurMindest.plan[a - 1].depot : 0);
+    }
+    if (a > 0) r.schritte.push({ art: "start", titel: "Start-Reserve aufbauen", von: 1,
+      bis: stand < startZiel ? null : a, proMonat: frei, ziel: startZiel });
+    // Ein bereits feststehender Tilgungstermin bleibt auch bei sehr langer Sparzeit sichtbar.
+    if (a === MAX_MONATE && (!nurMindest || nurMindest.schuldenfrei === null)) {
+      r.zuLang = true;
+      return r;
+    }
+    var m = a;
 
-    // 4. Schulden: a Monate nur Mindestraten, danach mit Extra = frei
-    if (schulden.length) {
-      var nurMindest = S.simuliere(schulden, { methode: methode, extra: 0, monate: MAX_MONATE });
-      r.zinsenMindest = nurMindest.schuldenfrei === null ? null : nurMindest.zinsen;   // tilgen die Raten nie, gibt es keinen fairen Vergleich
+    // 4. Erst nach der Start-Reserve beginnt die Verteilung der Extra-Zahlungen.
+    if (nurMindest) {
       r.schuldenfreiMindest = nurMindest.schuldenfrei;
-      r.reihenfolge = S.ordnung(schulden, methode).map(function (i) { return schulden[i].name; });
-      var rest = schulden, zinsenA = 0, schonFrei = null, nachA = 0;
-      if (a > 0) {
-        var phaseA = S.simuliere(schulden, { methode: methode, extra: 0, monate: a });
-        zinsenA = phaseA.zinsen;
-        schonFrei = phaseA.schuldenfrei;
-        rest = phaseA.einzeln.filter(function (d) { return d.rest > 0.005; })
-          .map(function (d) { return { name: d.name, betrag: d.rest, zins: d.zins, rate: d.rate }; });
-        // Raten schon getilgter Schulden rollen in Phase B weiter (in Phase A konservativ nicht in die Reserve gezählt)
-        nachA = phaseA.einzeln.filter(function (d) { return d.frei !== null; }).reduce(function (s, d) { return s + d.rate; }, 0);
-      }
-      if (schonFrei !== null) {
-        r.schuldenfrei = schonFrei; r.zinsenPlan = zinsenA;
-        r.schritte.push({ art: "schuldenA", titel: "Schulden mit den Raten getilgt", von: schonFrei, bis: schonFrei });
+      r.zinsenMindest = nurMindest.schuldenfrei === null ? null : nurMindest.zinsen;
+      if (nurMindest.schuldenfrei !== null && nurMindest.schuldenfrei <= a) {
+        r.schuldenfrei = nurMindest.schuldenfrei;
+        r.zinsenPlan = nurMindest.zinsen;
+        r.reihenfolge = [];
+        r.schritte.push({ art: "schuldenA", titel: "Schulden mit den Raten getilgt",
+          von: r.schuldenfrei, bis: r.schuldenfrei, restRate: nurMindest.plan[r.schuldenfrei - 1].depot,
+          proMonat: nachher });
       } else {
-        var tilg = S.simuliere(rest, { methode: methode, extra: frei + nachA, monate: MAX_MONATE });
-        r.zinsenPlan = zinsenA + tilg.zinsen;
+        var rest = schulden, zinsenA = 0;
+        if (a > 0) {
+          var phaseA = S.simuliere(schulden, { methode: methode, extra: 0, monate: a });
+          zinsenA = phaseA.zinsen;
+          rest = phaseA.einzeln.filter(function (d) { return d.rest > 0.005; })
+            .map(function (d) { return { name: d.name, betrag: d.rest, zins: d.zins, rate: d.rate }; });
+        }
+        // Dieselben Restbeträge und dieselbe Reihenfolge für die Rechnung und den angezeigten Plan.
+        r.reihenfolge = S.ordnung(rest, methode).map(function (i) { return rest[i].name; });
+        var restRaten = rest.reduce(function (sum, d) { return sum + d.rate; }, 0);
+        var tilg = S.simuliere(rest, { methode: methode, extra: nachher - restRaten, monate: MAX_MONATE - a });
         if (tilg.schuldenfrei === null) {
           r.schuldenfrei = null; r.zuLang = true;
-          r.schritte.push({ art: "schulden", titel: "Schulden tilgen", von: a + 1, bis: null, proMonat: frei + raten });
+          r.schritte.push({ art: "schulden", titel: "Schulden tilgen", von: a + 1, bis: null, proMonat: nachher });
           return r;
         }
+        r.zinsenPlan = zinsenA + tilg.zinsen;
         r.schuldenfrei = a + tilg.schuldenfrei;
+        var restRate = tilg.plan[tilg.schuldenfrei - 1].depot;
+        stand += restRate;
         r.schritte.push({ art: "schulden", titel: "Schulden tilgen (" + (methode === "lawine" ? "Lawine" : "Schneeball") + ")",
-          von: a + 1, bis: r.schuldenfrei, proMonat: frei + raten,
+          von: a + 1, bis: r.schuldenfrei, proMonat: nachher, restRate: restRate,
           ersparnis: r.zinsenMindest == null ? null : Math.max(r.zinsenMindest - r.zinsenPlan, 0) });
         m = r.schuldenfrei;
       }
-      
     }
 
-    // 5. Volle Notreserve: nach den Schulden steht frei + alle (nicht festen) Raten zur Verfügung
-    var nachher = frei + raten;
-    if (schulden.length && r.schuldenfrei !== null && r.schuldenfrei <= a) {
-      // in Phase A getilgt: ab dem Folgemonat fliessen die Raten in die Reserve mit
-      stand = reserve + r.schuldenfrei * frei + (a - r.schuldenfrei) * nachher;
-    }
+    // 5. Volle Notreserve ab dem Folgemonat. Der Rest der letzten Rate ist schon enthalten.
     if (stand < vollZiel) {
       var c = Math.ceil((vollZiel - stand) / nachher);
       if (m + c > MAX_MONATE) { r.zuLang = true; return r; }

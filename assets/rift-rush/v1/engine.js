@@ -1126,10 +1126,11 @@ class Fight{
     const x1=Math.min(...xs),x2=Math.max(...xs),y1=Math.min(...ys),y2=Math.max(...ys);
     const peak=this.phase==="end"?1.32:this.dark>.4?1.26:1.14;
     const zoom=clamp(Math.min(1280/(x2-x1+330),720/(y2-y1+440)),1,peak);
-    this.zoom+=(zoom-this.zoom)*Math.min(1,dt*6);
+    const folge=1-Math.exp(-6.32*dt);
+    this.zoom+=(zoom-this.zoom)*folge;
     const w=640/this.zoom,h=360/this.zoom;
-    this.cameraX=clamp(this.cameraX+((x1+x2)/2-this.cameraX)*dt*6,w,1280-w);
-    this.cameraY=clamp(this.cameraY+((y1+y2)/2-164-this.cameraY)*dt*6,h,720-h);
+    this.cameraX=clamp(this.cameraX+((x1+x2)/2-this.cameraX)*folge,w,1280-w);
+    this.cameraY=clamp(this.cameraY+((y1+y2)/2-164-this.cameraY)*folge,h,720-h);
   }
   standings(){
     // Rundensiege zählen zuerst, dann die HP und zuletzt die Überlebenszeit.

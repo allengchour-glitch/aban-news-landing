@@ -1,10 +1,12 @@
-"""Geschützten Paketbau nur mit erfundenen ZIPs prüfen; kein Netz oder Stripe."""
+"""Geschützten Paketbau mit lokalen Vorlagen und Testwerten prüfen. Kein Netz oder Stripe."""
 from contextlib import redirect_stdout
 import importlib.util
 import io
 import json
 import os
 from pathlib import Path
+import re
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -12,6 +14,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 import sys
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("kit_bau_test", ROOT / "automation/build_kit_zips.py")
@@ -25,6 +28,16 @@ def demo_branche(root, slug, lang, title="Demo"):
     pdf.parent.mkdir(parents=True, exist_ok=True)
     pdf.write_bytes(b"%PDF-1.4\nNUR TEST " + slug.encode() + b"\n%%EOF\n")
     return {"slug": slug, "title": title}
+
+
+def demo_textpaket(slug):
+    if slug == 'prompt-bibliothek':
+        zeilen = [f'{i}. **Test** Text {i}' for i in range(1, 42)]
+        return ('> 100+ erprobte Prompts zum Testen.\n\n' + '\n'.join(zeilen)
+                + '\n## Bonus\n1. **Regel** Zusatz\n')
+    zeilen = [f'**{gruppe}{i} Test**\n> Text {i}'
+              for gruppe, zahl in zip('ABCDE', (3, 5, 3, 2, 3)) for i in range(1, zahl + 1)]
+    return '> 40 sofort nutzbare Vorlagen zum Testen.\n\n' + '\n'.join(zeilen) + '\n- Tipp\n'
 
 
 class EinzelpaketFrischTest(unittest.TestCase):
@@ -172,6 +185,8 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                 ('notfall-ordner', 'notfall-ordner.pdf')):
             with self.subTest(slug=slug):
                 self.katalog('de', [{'slug': slug, 'standalone': True}])
+                if slug == 'hochzeits-budget':
+                    self.demo_hochzeit()
                 quelle = self.root / 'content/packs/de' / slug
                 quelle.mkdir(parents=True)
                 for name in ('LIESMICH.txt', 'ANLEITUNG.md', 'checkliste.md', 'fremd.html',
@@ -187,10 +202,182 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                             produktbau.build_single(slug)
                         self.unveraendert(pack, archiv, vorher)
                     (quelle / datei).write_bytes(b'ERFUNDENES PRODUKT')
+                    if slug in ('vorlagen-set', 'prompt-bibliothek', 'notfall-ordner'):
+                        # Echte Formularfelder prüft die separate private Lieferprobe.
+                        with self.assertRaises(ValueError):
+                            produktbau.build_single(slug)
+                        self.unveraendert(pack, archiv, vorher)
+                        continue
+                    erwartet = b'ERFUNDENES PRODUKT'
+                    if slug == 'hochzeits-budget':
+                        with self.assertRaises(ValueError):
+                            produktbau.build_single(slug)
+                        self.unveraendert(pack, archiv, vorher)
+                        original = ROOT / 'content/packs/de/hochzeits-budget' / datei
+                        shutil.copyfile(original, quelle / datei)
+                    if slug == 'budget-plan':
+                        self.demo_budgetplan()
+                        erwartet = b'<script>BUDGET</script>'
                     with zipfile.ZipFile(produktbau.build_single(slug)) as z:
-                        self.assertEqual(z.read(datei), b'ERFUNDENES PRODUKT')
+                        if slug == 'hochzeits-budget':
+                            self.assertEqual(z.read('hochzeits-budget.html'), b'<script>HOCHZEIT</script>')
+                            self.pruefe_hochzeitstabelle(z.read(datei))
+                            self.assertEqual((quelle / datei).read_bytes(), original.read_bytes())
+                        else:
+                            self.assertEqual(z.read(datei), erwartet)
+                            self.assertEqual((quelle / datei).read_bytes(), b'ERFUNDENES PRODUKT')
+
+    def test_textpakete_zaehlen_nur_nutztexte_und_erhalten_den_letzten_stand(self):
+        for slug, datei, umfang, letzte, doppelt in (
+                ('prompt-bibliothek', 'prompts.md', '41 Prompts', '41. **Test** Text 41', '40. **Test** Text 41'),
+                ('vorlagen-set', 'vorlagen.md', '16 Vorlagen', '**E3 Test**\n> Text 3', '**E2 Test**\n> Text 3')):
+            with self.subTest(slug=slug):
+                self.katalog('de', [{'slug': slug, 'standalone': True}])
+                quelle = self.root / 'content/packs/de' / slug
+                quelle.mkdir(parents=True)
+                (quelle / 'checkliste.md').write_text('DEMO')
+                text = demo_textpaket(slug)
+                pack, archiv, vorher = self.altstand(slug, 'de')
+                with patch.object(produktbau, 'REPO', self.root):
+                    kopf, rest = text.split('\n', 1)
+                    for defekt in (rest, kopf + '\n' + text, text.replace(letzte, ''),
+                                   text.replace(letzte, doppelt), text.replace(letzte, letzte.split(' Text')[0])):
+                        (quelle / datei).write_text(defekt)
+                        with self.assertRaises(ValueError):
+                            produktbau.build_single(slug)
+                        self.unveraendert(pack, archiv, vorher)
+                    (quelle / datei).write_text(text)
+                    with zipfile.ZipFile(produktbau.build_single(slug)) as z:
+                        ergebnis = z.read(datei).decode()
+                    self.assertEqual(ergebnis, '> ' + umfang + ' zum Testen.\n' + text.split('\n', 1)[1])
+                    self.assertEqual((quelle / datei).read_text(), text)
+                for name in ('kit-catalog', 'shop-products'):
+                    daten = json.loads((ROOT / 'data' / (name + '.json')).read_text())
+                    [produkt] = [p for p in daten if p['slug'] == slug]
+                    self.assertTrue(produkt['desc'].startswith(umfang + ' '), name)
+
+    def pruefe_hochzeitstabelle(self, daten):
+        with zipfile.ZipFile(io.BytesIO(daten)) as x:
+            budget = ET.fromstring(x.read('xl/worksheets/sheet1.xml'))
+            plan = ET.fromstring(x.read('xl/worksheets/sheet2.xml'))
+            stile = ET.fromstring(x.read('xl/styles.xml'))
+            for adresse in ('O11', 'O12'):
+                formel = budget.findtext(f".//{{*}}c[@r='{adresse}']/{{*}}f")
+                self.assertTrue(formel.startswith('IF(O10>35,"Siehe App",'))
+            for zeile in (12, 51):
+                formel = budget.findtext(f".//{{*}}c[@r='H{zeile}']/{{*}}f")
+                self.assertIn('ROUND(', formel)
+            for zeile in (6, 40):
+                self.assertIn('ROUNDUP(', plan.findtext(f".//{{*}}c[@r='G{zeile}']/{{*}}f"))
+            formate = stile.find('{*}cellXfs')
+            geld = stile.find(".//{*}numFmt[@numFmtId='164']")
+            self.assertIn('#,##0.00', geld.get('formatCode'))
+            for adresse, fmt in [('B4', '3'), ('O8', '3'), ('E12', '10'), ('O11', '164')]:
+                zelle = budget.find(f".//{{*}}c[@r='{adresse}']")
+                self.assertEqual(formate[int(zelle.get('s'))].get('numFmtId'), fmt)
+
+    def test_hochzeitstabelle_erneut_bauen_und_unbekannte_formeln_sperren(self):
+        original = ROOT / 'content/packs/de/hochzeits-budget/Hochzeits-Budget.xlsx'
+        datei = self.root / 'hochzeit.xlsx'
+        shutil.copyfile(original, datei)
+        produktbau.hochzeit_tabelle(datei)
+        vorher = datei.read_bytes()
+        produktbau.hochzeit_tabelle(datei)
+        self.assertEqual(datei.read_bytes(), vorher)
+
+        with zipfile.ZipFile(original) as quelle, zipfile.ZipFile(datei, 'w') as ziel:
+            for eintrag in quelle.infolist():
+                daten = quelle.read(eintrag)
+                if eintrag.filename == 'xl/worksheets/sheet1.xml':
+                    daten = daten.replace(b'D51*MIN(1,MAX(0,N(E51)))', b'0')
+                ziel.writestr(eintrag, daten)
+        vorher = datei.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'H51'):
+            produktbau.hochzeit_tabelle(datei)
+        self.assertEqual(datei.read_bytes(), vorher)
+
+    def demo_hochzeit(self):
+        quellen = self.root / 'tools/hochzeit'
+        quellen.mkdir(parents=True)
+        (quellen / 'engine.js').write_text('HOCHZEIT')
+        (quellen / 'hochzeits-budget.src.html').write_text('<script>/*ENGINE*/</script>')
+
+    def test_gaesteliste_in_vorschau_und_hochzeitsplan(self):
+        tools = ROOT / 'tools'
+        html, engine = produktbau.plan_bauen(tools, 'hochzeits-budget')
+        seite = ROOT / 'hochzeit-budget-rechner.html'
+        self.assertIn('/*ENGINE-START*/\n' + engine + '\n/*ENGINE-END*/', seite.read_text())
+        for zone in ('Europe/Zurich', 'America/New_York'):
+            with self.subTest(zeitzone=zone):
+                env = dict(os.environ, TZ=zone)
+                subprocess.run(['node', tools / 'hochzeit/test_engine.js'], env=env, check=True, timeout=15)
+                subprocess.run(['node', tools / 'hochzeit/test_anzeige.mjs', seite],
+                               input=html, text=True, env=env, check=True, timeout=15)
+
+    def demo_budgetplan(self):
+        quellen = self.root / 'tools/budget'
+        quellen.mkdir(parents=True)
+        (quellen / 'engine.js').write_text('BUDGET')
+        (quellen / 'budget-plan.src.html').write_text('<script>/*ENGINE*/</script>')
+
+    def test_budget_app_und_oeffentliche_rechner(self):
+        tools = ROOT / 'tools'
+        for slug, seite in [('budget-plan', 'budget-rechner-schweiz.html'),
+                            ('finanz-kompass', 'finanz-kompass-schweiz.html')]:
+            html, engine = produktbau.plan_bauen(tools, slug)
+            self.assertIn(engine, html)
+            self.assertIn('/*ENGINE-START*/\n' + engine + '\n/*ENGINE-END*/', (ROOT / seite).read_text())
+            modul = 'budget' if slug == 'budget-plan' else 'kompass'
+            subprocess.run(['node', tools / modul / 'test_anzeige.mjs'], input=html,
+                           text=True, check=True, timeout=15)
+        subprocess.run(['node', tools / 'budget/test_engine.js'], check=True, timeout=15)
+        subprocess.run(['node', tools / 'kompass/test_engine.js'], check=True, timeout=15)
+
+    def demo_schuldenplan(self):
+        quellen = self.root / 'tools/schulden'
+        quellen.mkdir(parents=True)
+        (quellen / 'engine.js').write_text('DEMO')
+        (quellen / 'schulden-plan.src.html').write_text('<script>/*ENGINE*/</script>')
+        return quellen
+
+    def test_monatsplan_export_nach_dem_leeren(self):
+        html, _ = produktbau.plan_bauen(ROOT / 'tools', 'schulden-plan')
+        subprocess.run(['node', ROOT / 'tools/schulden/test_export.mjs'],
+                       input=html, text=True, check=True, timeout=15)
+
+    def test_schuldenplan_erneuern_ohne_die_quelle_zu_aendern(self):
+        slug = 'schulden-plan'
+        self.katalog('de', [{'slug': slug, 'standalone': True}])
+        quellen = self.demo_schuldenplan()
+        quelle = self.root / 'content/packs/de' / slug
+        quelle.mkdir(parents=True)
+        (quelle / 'ANLEITUNG.md').write_text('HILFE')
+        app = quelle / 'schulden-plan.html'
+        pack, archiv, vorher = self.altstand(slug, 'de')
+        with patch.object(produktbau, 'REPO', self.root):
+            with self.assertRaises(ValueError):
+                produktbau.build_single(slug)
+            app.write_text('ALTER STAND')
+            for engine, vorlage in [('', '/*ENGINE*/'), ('DEMO', 'leer'), ('DEMO', '/*ENGINE*/' * 2)]:
+                (quellen / 'engine.js').write_text(engine)
+                (quellen / 'schulden-plan.src.html').write_text(vorlage)
+                with self.assertRaises(ValueError):
+                    produktbau.build_single(slug)
+                self.unveraendert(pack, archiv, vorher)
+            (quellen / 'schulden-plan.src.html').write_text('<script>/*ENGINE*/</script>')
+            with zipfile.ZipFile(produktbau.build_single(slug)) as z:
+                self.assertEqual(z.read(app.name), b'<script>DEMO</script>')
+            self.assertEqual(app.read_text(), 'ALTER STAND')
 
     def test_finanz_kompass_braucht_auch_die_zugesagten_teilpakete(self):
+        self.demo_schuldenplan()
+        self.demo_budgetplan()
+        self.demo_hochzeit()
+        for name in ('mietzins', 'kompass'):
+            ordner = self.root / 'tools' / name
+            ordner.mkdir()
+            (ordner / 'engine.js').write_text(name.upper())
+        (ordner / 'kompass.src.html').write_text('<script>/*ENGINES*/</script>')
         slug = 'finanz-kompass'
         self.katalog('de', [{'slug': slug, 'standalone': True}])
         self.katalog('en', [])
@@ -212,18 +399,71 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
             # Ein lesbares Manifest ohne eine zugesagte Excel-Vorlage reicht ebenfalls nicht.
             (self.root / 'demo').write_bytes(b'TEST')
             dateien = {name: 'demo' for name in produktbau.PFLICHTDATEIEN_DE[slug] if '/' in name}
+            budget = '1 Budget/Budget-Plan-Anleitung.pdf'
+            schulden = '3 Schulden/Schulden-Plan-Anleitung.pdf'
+            for ziel, produkt in ((budget, 'budget-plan'), (schulden, 'schulden-plan')):
+                pfad = Path('content/etsy') / produkt / 'dateien' / Path(ziel).name
+                (self.root / pfad).parent.mkdir(parents=True)
+                (self.root / pfad).write_bytes(b'%PDF-1.4\nTEST ' + produkt.encode() + b'\n%%EOF\n')
+                dateien[ziel] = str(pfad)
             excel = '1 Budget/Budget-Plan-Schweiz.xlsx'
             del dateien[excel]
             manifest = quelle / 'INHALT.json'
             manifest.write_text(json.dumps({'dateien': dateien}))
             self.assertEqual(bau.main(), 1)
             self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
-            dateien[excel] = 'demo'
+            hochzeit_excel = '4 Bonus Hochzeit/Hochzeits-Budget.xlsx'
+            dateien[hochzeit_excel] = 'hochzeit.xlsx'
+            shutil.copyfile(ROOT / 'content/packs/de/hochzeits-budget/Hochzeits-Budget.xlsx',
+                            self.root / 'hochzeit.xlsx')
+            dateien[excel] = 'demo.xlsx'
+            manifest.write_text(json.dumps({'dateien': dateien}))
+            # Abweichende Arbeitsmappe oder leere Budget-Engine stoppen vor dem Austausch.
+            blatt = 'xl/worksheets/sheet1.xml'
+            vorlage = self.root / 'demo.xlsx'
+            sparplan = 'SUMIF(D13:D42,"Sparen",F13:F42)'
+            for formel in ('FEHLER', sparplan + '+MAX(B47,0)'):
+                with zipfile.ZipFile(vorlage, 'w') as x:
+                    x.writestr(blatt, '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                               '<sheetData><row r="51"><c r="A51"><is><t>Sparen (inkl. Überschuss)</t></is></c>'
+                               f'<c r="B51"><f>{formel}</f></c></row><row r="55">'
+                               '<c r="A55"><is><t>Monate bis zum Ziel</t></is></c></row></sheetData></worksheet>')
+                    x.writestr('behalten.txt', b'UNVERAENDERT')
+                if formel == 'FEHLER':
+                    self.assertEqual(bau.main(), 1)
+                    self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            vorher = vorlage.read_bytes()
+            engine = self.root / 'tools/budget/engine.js'
+            engine.write_text('')
+            self.assertEqual(bau.main(), 1)
+            self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            engine.write_text('BUDGET')
+            hochzeit = self.root / 'tools/hochzeit/engine.js'
+            hochzeit.write_text('')
+            self.assertEqual(bau.main(), 1)
+            self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            hochzeit.write_text('HOCHZEIT')
+            # Richtige Namen und eine gültige ZIP-Prüfsumme reichen nicht aus.
+            for falsch in ({budget: dateien[schulden], schulden: dateien[budget]},
+                           {schulden: dateien[budget]}, {budget: 'demo'}):
+                manifest.write_text(json.dumps({'dateien': {**dateien, **falsch}}))
+                self.assertEqual(bau.main(), 1)
+                self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
             manifest.write_text(json.dumps({'dateien': dateien}))
             self.assertEqual(bau.main(), 0)
             neu, = kits.iterdir()
             with zipfile.ZipFile(neu) as z:
-                self.assertEqual(z.read(excel), b'TEST')
+                for ziel in (budget, schulden):
+                    self.assertEqual(z.read(ziel), (self.root / dateien[ziel]).read_bytes())
+                with zipfile.ZipFile(io.BytesIO(z.read(excel))) as x:
+                    self.assertIn(f'<f>MAX(0,{sparplan}+B47)</f>', x.read(blatt).decode())
+                    self.assertEqual(x.read('behalten.txt'), b'UNVERAENDERT')
+                self.assertEqual(z.read('1 Budget/budget-plan.html'), b'<script>BUDGET</script>')
+                self.assertEqual(z.read('3 Schulden/schulden-plan.html'), b'<script>DEMO</script>')
+                self.pruefe_hochzeitstabelle(z.read(hochzeit_excel))
+                self.assertEqual(z.read('4 Bonus Hochzeit/hochzeits-budget.html'), b'<script>HOCHZEIT</script>')
+                self.assertEqual(z.read('finanz-kompass.html'), b'<script>BUDGET\nDEMO\nMIETZINS\nKOMPASS</script>')
+            self.assertEqual(vorlage.read_bytes(), vorher)
 
     def test_einzelprodukt_wird_nicht_zur_branche_oder_zum_bundle(self):
         slug = 'budget-plan'
@@ -413,6 +653,55 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     bauen(eins, bundle)
                 self.assertEqual(archiv.read_bytes(), vorher)
+
+    def test_branchenumfang_in_beiden_shops(self):
+        # Echte Katalogauswahl, Test-PDFs und der gemeinsame Textsatz ohne Netzzugriff.
+        for lang, suffix, seite, umfang, gemeinsam in (
+            ('de', '', 'shop.html', '19 Branchen-PDFs', 'dieselben 5 Prompts'),
+            ('en', '-en', 'en/shop.html', '19 industry PDFs', 'same 5 prompts'),
+        ):
+            with self.subTest(lang=lang):
+                katalog = json.loads((ROOT / 'data' / f'kit-catalog{suffix}.json').read_text())
+                produkte = [p for p in katalog if p.get('available', True) and not p.get('standalone')]
+                [bundle] = [p for p in produkte if p.get('bundle')]
+                branchen = [p['slug'] for p in produkte if not p.get('bundle')]
+                self.assertEqual(len(branchen), 19)
+                for slug in branchen:
+                    demo_branche(self.root, slug, lang)
+                ziel = self.root / lang
+                ziel.mkdir()
+                with patch.object(produktbau, 'REPO', self.root), patch.dict(sys.modules, {'gemini_text': None}), \
+                     redirect_stdout(io.StringIO()):
+                    bau.build_for(self.katalog(lang, produkte), lang, 'nur-demo', ziel)
+                texte, listen = set(), set()
+                with zipfile.ZipFile(ziel / (bau.dl_hash(bundle['slug'], 'nur-demo') + '.zip')) as z:
+                    self.assertEqual(sum(n.endswith('.pdf') for n in z.namelist()), len(branchen))
+                    for slug in branchen:
+                        titel, text = z.read(slug + '/prompts.md').decode().split('\n', 1)
+                        self.assertNotRegex(titel, r'(?i)erprobte|proven')
+                        self.assertEqual(re.findall(r'^(\d+)\. \*\*', text, re.M), list('12345'))
+                        liste = z.read(slug + '/checkliste.md')
+                        self.assertEqual(len(re.findall(rb'^- \[ \] ', liste, re.M)), 5)
+                        texte.add(text)
+                        listen.add(liste)
+                self.assertEqual((len(texte), len(listen)), (1, 1))
+                self.assertIn(umfang, bundle['desc'])
+                self.assertIn(gemeinsam, bundle['desc'])
+                html = (ROOT / seite).read_text()
+                # Nur den bereits im passenden Ratgeber frei verlinkten Spickzettel zeigen.
+                probe = '/' + produktbau.branchen_pdf('handwerker', lang).as_posix()
+                ratgeber = (ROOT / seite).with_name('ki-fuer-handwerker.html').read_text()
+                self.assertIn(f'href="{probe}"', ratgeber)
+                self.assertIn(f'href="{probe}"', html)
+                self.assertFalse(re.search(r'(?i)(?:erprobte|proven) (?:copy-paste )?prompts', html))
+                daten = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+                [suchliste] = [d for d in map(json.loads, daten) if d.get('@type') == 'ItemList']
+                angaben = {z['item']['name']: z['item']['description'] for z in suchliste['itemListElement']}
+                export = json.loads((ROOT / 'data' / f'shop-products{suffix}.json').read_text())
+                karten = {p['slug']: p['desc'] for p in export}
+                for p in produkte:
+                    self.assertEqual(angaben[p['title']], p['desc'])
+                    self.assertEqual(karten[p['slug']], p['desc'])
 
     def test_katalogtitel_spickzettel_und_wiederanlauf_beider_sprachen(self):
         kits = self.root / 'downloads/kits'
@@ -735,11 +1024,47 @@ class KitBauTest(unittest.TestCase):
                 self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
                 self.old_unchanged()
 
+    def test_lesbares_zip_ohne_produktdatei_erhaelt_letzten_satz(self):
+        p = self.root / "fixtures/nur-hilfe.zip"
+        for methode in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+            for inhalt in ({"demo/": b""}, {"demo.txt": b""}, {"demo.txt": b" \n\t"},
+                           {"LIESMICH.txt": b"Hilfe", "demo.txt": b""},
+                           {"demo/AnLeiTung.md": b"Hilfe", "CHECKLISTE.md": b"Check", "README.md": b"Hilfe"}):
+                with self.subTest(methode=methode, dateien=list(inhalt)):
+                    with zipfile.ZipFile(p, "w", compression=methode) as z:
+                        for name, daten in inhalt.items():
+                            z.writestr(name, daten)
+                        self.assertIsNone(z.testzip())
+                    self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
+                    self.old_unchanged()
+        with zipfile.ZipFile(p, "a", compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("demo/inhalt.txt", b" Test")
+        self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 0)
+        self.assertEqual(next(self.kits.glob("*.zip")).read_bytes(), p.read_bytes())
+        self.assertFalse((self.kits / "bisher.zip").exists())
+
     def test_falsche_crc_wird_vor_der_uebernahme_erkannt(self):
         p = self.archive("demo", "de")
         data = p.read_bytes()
         self.assertIn(b"NUR-ERFUNDENE-TESTDATEN", data)
         p.write_bytes(data.replace(b"NUR-ERFUNDENE-TESTDATEN", b"XUR-ERFUNDENE-TESTDATEN"))
+        self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
+        self.old_unchanged()
+
+    def test_browsergrenze_gilt_fuer_die_summe_der_eintraege(self):
+        p = self.archive("demo", "de")
+        with zipfile.ZipFile(p) as z:
+            gesamt = sum(i.file_size for i in z.infolist())
+        with patch.object(bau, 'MAX_ENTPACKT', gesamt - 1):
+            self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
+            self.old_unchanged()
+        with patch.object(bau, 'MAX_ENTPACKT', gesamt):
+            self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 0)
+
+    def test_archivkommentar_stoppt_den_bau_vor_der_uebernahme(self):
+        p = self.archive("demo", "de")
+        with zipfile.ZipFile(p, 'a') as z:
+            z.comment = b'Kein Kit-Format'
         self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
         self.old_unchanged()
 
@@ -756,9 +1081,13 @@ class DeploySperreTest(unittest.TestCase):
         privat = ('generate_sichtbarkeit_buch.py', '__pycache__/generate_sichtbarkeit_buch.cpython-311.pyc',
                   'downloads/ki-sichtbarkeit-buch.pdf', 'downloads/ki-sichtbarkeit-buch-en.pdf',
                   'downloads/ki-sichtbarkeit-buch.epub', 'downloads/ki-sichtbarkeit-buch-en.epub',
-                  'downloads/ki-sichtbarkeit-buch.zip')
+                  'downloads/ki-sichtbarkeit-buch.zip', 'downloads/notfall-ordner.pdf',
+                  'downloads/notfall-ordner.zip', 'downloads/emergency-binder.pdf',
+                  'downloads/emergency-binder.zip', 'downloads/finanz-kompass.zip',
+                  'downloads/Budget-Plan-Anleitung.pdf', 'downloads/Schulden-Plan-Anleitung.pdf')
         frei = ('downloads/ki-sichtbarkeit-buch-sample.pdf', 'downloads/ki-sichtbarkeit-buch-en-sample.pdf',
-                'ki-sichtbarkeit-buch.html', 'ki-sichtbarkeit-paket.html')
+                'ki-sichtbarkeit-buch.html', 'ki-sichtbarkeit-paket.html',
+                'emergency-binder.html', 'downloads/emergency-binder-preview.pdf')
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             site = root / '_site'
@@ -811,6 +1140,52 @@ class DeploySperreTest(unittest.TestCase):
         marker = "# Seitensuche-Index"
         self.assertIn(marker, source)
         return source.split(marker, 1)[0] + "\nprintf WEITER > weiter\n"
+
+    def test_hauptseite_braucht_pakete_vor_dem_austausch(self):
+        workflow = (ROOT / ".github/workflows/cf-deploy-mainsite.yml").read_text()
+        [befehl] = [zeile.strip()[5:] for zeile in workflow.splitlines()
+                    if zeile.strip().startswith("run: bash build-pages.sh")]
+        for ziel, args, extra in (
+            ("Direktupload", shlex.split(befehl), {}),
+            ("Pages", ["bash", "build-pages.sh"], {"CF_PAGES_BRANCH": "main"}),
+        ):
+            with self.subTest(ziel=ziel), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "build-pages.sh").write_text(self.prefix())
+                (root / "automation").mkdir()
+                (root / "automation/build_kit_zips.py").write_text("pass")
+                (root / "_site").mkdir()
+                alt = root / "_site/stand"
+                alt.write_text("alt")
+                for salt in (None, "", " \t ", "nur-demo"):
+                    env = {"PATH": os.environ["PATH"], **extra}
+                    if salt is not None:
+                        env["DOWNLOAD_SALT"] = salt
+                    lauf = subprocess.run(args, cwd=root, env=env, capture_output=True, timeout=10)
+                    bereit = salt == "nur-demo"
+                    self.assertEqual(lauf.returncode == 0, bereit)
+                    self.assertEqual((root / "weiter").exists(), bereit)
+                    self.assertEqual(alt.exists(), not bereit)
+                    self.assertNotIn(b"nur-demo", lauf.stdout + lauf.stderr)
+
+    def test_vorschau_kopiert_keine_alten_kit_dateien(self):
+        text = (ROOT / "build-pages.sh").read_text()
+        kopieren = text[text.index("# Portabel"):text.index("# Pflicht-Checks")]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paket = root / "downloads/kits/demo.zip"
+            paket.parent.mkdir(parents=True)
+            paket.write_bytes(b"DEMO")
+            (root / "shop.html").touch()
+            for salt in ("nur-demo", ""):
+                env = {"PATH": os.environ["PATH"], "DOWNLOAD_SALT": salt, "CF_PAGES_BRANCH": "vorschau"}
+                (root / "_site").mkdir(exist_ok=True)
+                subprocess.run(["bash", "-euo", "pipefail", "-c", kopieren],
+                               cwd=root, env=env, check=True, capture_output=True, timeout=10)
+                self.assertTrue((root / "_site/shop.html").is_file())
+                self.assertEqual((root / "_site/downloads/kits/demo.zip").is_file(), bool(salt))
+                self.assertEqual(paket.read_bytes(), b"DEMO")
+                shutil.rmtree(root / "_site")
 
     def test_shell_darf_einen_fehlgeschlagenen_paketbau_nicht_verschlucken(self):
         with tempfile.TemporaryDirectory() as tmp:

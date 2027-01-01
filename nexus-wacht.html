@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="nexus-wacht" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,16 +19,22 @@
 <link rel="preload" href="/js/neon-jump/schrift/titan-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/js/neon-jump/stil.css?v=1">
 <link rel="stylesheet" href="/js/prisma-rallye/stil.css?v=1">
-<link rel="stylesheet" href="/js/nexus-wacht/stil.css?v=4">
-<script defer src="/js/arcade-presence.js?v=6"></script>
-<script defer src="/js/arcade-chat.js?v=1"></script>
+<link rel="stylesheet" href="/js/nexus-wacht/stil.css?v=6">
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
 <body>
 <div id="warte" role="status"><p>Nexus-Wacht</p></div>
 <canvas id="bild" aria-label="Nexus-Wacht, Spielbild"></canvas>
 <div id="flaeche"></div>
 <main id="menue" hidden></main>
-<footer id="recht"><style>#recht{position:fixed;left:0;right:0;bottom:max(3px,env(safe-area-inset-bottom));z-index:60;text-align:center;font:12px/1.4 system-ui,sans-serif;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000a}#recht a{color:inherit;pointer-events:auto;padding:4px 6px;text-decoration:none;opacity:.8}body:not([data-blatt="titel"]) #recht{display:none}</style><a href="/spiele.html">Alle Spiele</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
+<footer id="recht"><style>#recht{position:fixed;left:0;right:0;bottom:max(3px,env(safe-area-inset-bottom));z-index:60;text-align:center;font:12px/1.4 system-ui,sans-serif;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000a}#recht a{color:inherit;pointer-events:auto;padding:4px 6px;text-decoration:none;opacity:.8}body:not([data-blatt="titel"]) #recht{display:none}</style><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <noscript><p style="padding:24px">Nexus-Wacht braucht JavaScript.</p></noscript>
 <script src="/js/vendor/three.min.js" defer></script>
 <script src="/js/neon-jump/werk.js?v=1" defer></script>
@@ -39,16 +45,16 @@
 <script src="/js/prisma-rallye/werk.js?v=1" defer></script>
 <script src="/js/prisma-rallye/effekte.js?v=1" defer></script>
 <script src="/js/nexus-wacht/kern.js?v=3" defer></script>
-<script src="/js/nexus-wacht/einsaetze.js?v=3" defer></script>
+<script src="/js/nexus-wacht/einsaetze.js?v=4" defer></script>
 <script src="/js/nexus-wacht/profil.js?v=2" defer></script>
 <script src="/js/nexus-wacht/helfer.js?v=2" defer></script>
 <script src="/js/nexus-wacht/welt.js?v=4" defer></script>
 <script src="/js/nexus-wacht/gegner.js?v=1" defer></script>
 <script src="/js/nexus-wacht/bauten.js?v=3" defer></script>
-<script src="/js/nexus-wacht/buehne.js?v=3" defer></script>
+<script src="/js/nexus-wacht/buehne.js?v=8db6f5dd7d32" defer></script>
 <script src="/js/nexus-wacht/eingabe.js?v=2" defer></script>
 <script src="/js/nexus-wacht/anzeige.js?v=3" defer></script>
-<script src="/js/nexus-wacht/spiel.js?v=2" defer></script>
+<script src="/js/nexus-wacht/spiel.js?v=cead6c2e23df" defer></script>
 <script src="/js/nexus-wacht/menue.js?v=3" defer></script>
 <script src="/js/nexus-wacht/klangplan.js?v=1" defer></script>
 <script src="/js/nexus-wacht/klang.js?v=1" defer></script>
@@ -58,6 +64,6 @@
 <script src="/js/arcade-net.js?v=2" defer></script>
 <script src="/js/mp.js?v=duo6" defer></script>
 <script src="/js/nexus-wacht/netz.js?v=3" defer></script>
-<script src="/js/nexus-wacht/start.js?v=2" defer></script>
+<script src="/js/nexus-wacht/start.js?v=3" defer></script>
 </body>
 </html>

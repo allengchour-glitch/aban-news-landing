@@ -57,7 +57,20 @@ section{padding:14px 0}h2{font-size:1.3rem;margin:18px 0 10px}
 .cardlet b{display:block;margin-bottom:4px}.cardlet span{font-size:.9rem;color:var(--ink2)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
 ul{margin:8px 0 8px 20px}li{margin:5px 0}
+#buy{scroll-margin-top:84px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 4px}
+@media(max-width:480px){.preview{grid-template-columns:1fr}.actions .btn{width:100%}}
 .buybox{background:var(--cream);border:1px solid var(--amber-lt);border-radius:14px;padding:24px;text-align:center;margin:22px 0}
+#buywrap,#direct{margin-top:12px}
+.buybox details{max-width:32rem;margin:12px auto;text-align:left;padding:0 14px;background:var(--card);border-radius:10px}
+.buybox summary{cursor:pointer;padding:12px 0;color:var(--amber-dk);font-weight:700}
+.buybox details p{padding-bottom:10px}
+.buybox details button{cursor:pointer;min-height:44px;color:var(--amber-dk);background:var(--card);border:1px solid currentColor;border-radius:8px;padding:6px 10px;font:inherit;margin:4px 0}
+.buybox textarea{width:100%;display:block;box-sizing:border-box;background:var(--bg);color:var(--ink);font:inherit;padding:8px;border:1px solid var(--muted);border-radius:6px}
+@media(prefers-color-scheme:dark){.buybox .btn,.hero .btn:not(.ghost){color:var(--bg)}}
+.buybox{overflow-wrap:anywhere}
+.buybox .note,.price small{color:var(--ink2)}
 .price{font-size:2rem;font-weight:800}.price small{font-size:.9rem;color:var(--muted);font-weight:600}
 .note{font-size:.85rem;color:var(--muted);margin-top:10px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;font-size:.82rem;color:var(--muted)}
@@ -76,17 +89,17 @@ footer a{color:var(--muted)}
     <h1><span class="a">The Emergency Binder</span> — so your loved ones can find everything</h1>
     <p class="lead">If something happens to you: would your family know where the insurance policies are, which accounts exist, who to call — in a country whose paperwork isn't in their language? The Emergency Binder is the fill-in life dossier made for expats and English speakers in Germany, Austria &amp; Switzerland. Set it up once, update it once a year, done.</p>
     <p><span class="langtag">🇬🇧 in English · for life in 🇩🇪 🇦🇹 🇨🇭</span></p>
-    <p>
-      <a class="btn" href="#buy">Get the binder — €19</a>
-      <a class="btn ghost" href="/downloads/emergency-binder-preview.pdf" download>Free preview (PDF) ↓</a>
+    <p class="actions">
+      <a class="btn" href="#buy">Ask about the binder · €19</a>
+      <a class="btn ghost" href="/downloads/emergency-binder-preview.pdf" download>Free 4-page preview (PDF) ↓</a>
     </p>
   </section>
 
   <section aria-label="Look inside">
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 4px">
-      <img src="/media/produkte/emergency-binder-titel.png" alt="Title page of the Emergency Binder with its core rule: no passwords, only locations" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)">
-      <img src="/media/produkte/emergency-binder-notfall.png" alt="'In an emergency — first' page with the official emergency-number table for Germany, Austria and Switzerland" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)">
-      <img src="/media/produkte/emergency-binder-digital.png" alt="'Digital estate' page with fillable form fields" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)">
+    <div class="preview">
+      <img src="/media/produkte/emergency-binder-titel.webp" alt="Title page of the Emergency Binder with its core rule: no passwords, only locations" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)" decoding="async">
+      <img src="/media/produkte/emergency-binder-notfall.webp" alt="'In an emergency — first' page with the official emergency-number table for Germany, Austria and Switzerland" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)" decoding="async">
+      <img src="/media/produkte/emergency-binder-digital.webp" alt="'Digital estate' page with fillable form fields" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)" decoding="async">
     </div>
     <p class="note" style="text-align:center">Real pages from the binder — the complete emergency page is in the <a href="/downloads/emergency-binder-preview.pdf" download>free preview</a>.</p>
   </section>
@@ -110,9 +123,9 @@ footer a{color:var(--muted)}
     <div class="card">
       <ul>
         <li><b>Built-in security principle:</b> no passwords or PINs are ever written down — only <i>where</i> access lives. The binder helps without becoming a risk itself.</li>
-        <li><b>Real form fields:</b> fill it in on screen (any PDF reader) and save — or print it and write by hand.</li>
+        <li><b>Real form fields:</b> use a PDF reader that supports fillable forms, or print the pages and write by hand.</li>
         <li><b>Made for expat life:</b> residence &amp; work permits, embassy contact, accounts back home, EU succession-regulation hint — the things generic emergency binders skip.</li>
-        <li><b>Honest, no scare tactics:</b> clear instructions, 15 minutes per chapter, “done beats perfect”. Not an 80-page monster that never gets filled in.</li>
+        <li><b>Start with one page.</b> Try filling in the emergency contacts in the free preview and check that you can save and reopen the file.</li>
       </ul>
     </div>
     <p class="note">Honesty note: the binder organises information — it is <b>not a legal document</b> and no substitute for a will, living will or power of attorney. For those it points you to the official bodies of your country.</p>
@@ -120,15 +133,28 @@ footer a{color:var(--muted)}
 
   <section id="buy">
     <div class="buybox">
-      <div class="price">€19<small> · fillable PDF · A4 · one-time</small></div>
-      <p>Instant download. Pay once, use it for the whole family.</p>
-      <p id="buywrap"><a class="btn" id="buybtn" href="#">Buy now</a></p>
+      <h2>The Emergency Binder in English</h2>
+      <div class="price">€19<small> · one-time price · fillable A4 PDF</small></div>
+      <p>Ask us about availability, payment and delivery.</p>
+      <p id="buywrap"><!--email_off--><a class="btn" id="buybtn" href="mailto:hallo@abannews.com?subject=The%20Emergency%20Binder&amp;body=Hello%20Aban%2C%20could%20you%20confirm%20availability%2C%20payment%20options%20and%20delivery%20for%20the%20English%20Emergency%20Binder%20%28%E2%82%AC19%29%3F">Ask by email</a><!--/email_off--></p>
+      <p class="note">This opens a draft in your email app. No order is placed and no payment is taken.</p>
+      <details>
+        <summary>Using webmail? Copy the enquiry</summary>
+        <p>To <!--email_off--><strong id="empfaenger">hallo@abannews.com</strong><!--/email_off--><br>
+          <button type="button" data-kopie="empfaenger" hidden>Copy address</button></p>
+        <p>Subject <strong>The Emergency Binder</strong></p>
+        <label for="anfragetext">Message</label>
+        <textarea id="anfragetext" readonly rows="5">Hello Aban, could you confirm availability, payment options and delivery for the English Emergency Binder (€19)?</textarea>
+        <button type="button" data-kopie="anfragetext" hidden>Copy message</button>
+        <p role="status" id="kopierstatus"></p>
+      </details>
+      <p class="note">Please keep medical details, account information and completed forms out of your email.</p>
+      <p id="direct" hidden><a class="btn" id="checkout" data-checkout-id="">Buy the English PDF via Lemon Squeezy</a></p>
       <p style="margin-top:10px">
-        <a href="/downloads/emergency-binder-preview.pdf" download>Free preview with the complete emergency page ↓</a>
+        <a href="/downloads/emergency-binder-preview.pdf" download>Free 4-page preview including the emergency page ↓</a>
       </p>
-      <p class="note">Payment via Lemon Squeezy (card/PayPal, VAT handled automatically, invoice included).</p>
     </div>
-    <p class="note">Auch auf Deutsch erhältlich: <a href="/notfall-ordner.html">Der Notfall-Ordner</a>.</p>
+    <p class="note">German edition · <a href="/notfall-ordner.html">Der Notfall-Ordner</a>.</p>
   </section>
 </div></main>
 
@@ -138,16 +164,43 @@ footer a{color:var(--muted)}
   <a href="/suchmaschine.html">Suche</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a>
 </div></footer>
 
+<script>
+for (const knopf of document.querySelectorAll('[data-kopie]')) {
+  knopf.hidden = false;
+  knopf.addEventListener('click', async () => {
+    const feld = document.getElementById(knopf.dataset.kopie);
+    const status = document.getElementById('kopierstatus');
+    try {
+      await navigator.clipboard.writeText(feld.value ?? feld.textContent);
+      status.textContent = feld.id === 'empfaenger' ? 'Address copied.' : 'Message copied.';
+    } catch {
+      status.textContent = 'Please copy the selected text manually.';
+      if (feld.select) feld.select();
+      else window.getSelection().selectAllChildren(feld);
+    }
+  });
+}
+</script>
 <script src="/js/checkout-config.js"></script>
 <script>
-var NOTFALL_EN_BUY_URL = (window.ABAN_CHECKOUT && window.ABAN_CHECKOUT.NOTFALL_EN_BUY_URL) || "";
+// Kennung erst nach Prüfung der englischen Vollversion und des Kaufpreises freigeben.
 (function(){
-  var b=document.getElementById("buybtn");
-  if(NOTFALL_EN_BUY_URL){ b.href=NOTFALL_EN_BUY_URL; b.target="_blank"; b.rel="noopener"; }
-  else{
-    b.href="mailto:hallo@abannews.com?subject=The%20Emergency%20Binder&body=Hi%20Aban%2C%20I%27d%20like%20to%20buy%20The%20Emergency%20Binder%20(fillable%20PDF).";
-    b.textContent="Order by e-mail";
+  const config = window.ABAN_CHECKOUT;
+  const knopf = document.getElementById('checkout');
+  const id = knopf.dataset.checkoutId;
+  if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id)) return;
+  const ziel = config && config.NOTFALL_EN_BUY_URL;
+  if (ziel !== 'https://abannews.lemonsqueezy.com/checkout/buy/' + id) return;
+  if (document.querySelector('.buybox .price').firstChild.nodeValue.trim() !== '€19') return;
+  for (const [name, wert] of Object.entries(config)) {
+    if (name === 'NOTFALL_EN_BUY_URL' || typeof wert !== 'string' || !wert) continue;
+    try {
+      const url = new URL(wert);
+      if (url.origin + url.pathname.replace(/\/+$/, '') === ziel) return;
+    } catch { continue; }
   }
+  knopf.href = ziel;
+  document.getElementById('direct').hidden = false;
 })();
 </script>
 <script defer src="/js/announce.js"></script>

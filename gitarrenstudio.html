@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
 <link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=058e1f2fac">
-<link rel="stylesheet" href="gitarrenstudio-assets/fragdaniel.css?v=5c398f70c8">
+<link rel="stylesheet" href="gitarrenstudio-assets/fragdaniel.css?v=7351438d05">
 <link rel="stylesheet" href="gitarrenstudio-assets/proficoach.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/reise.css?v=7de1692be2">
 <link rel="stylesheet" href="gitarrenstudio-assets/trommel.css?v=1">
@@ -33,18 +33,18 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/eigenklang.css?v=27eec4e1f2">
 <link rel="stylesheet" href="gitarrenstudio-assets/nachspielen.css?v=98156d60a0">
 <link rel="stylesheet" href="gitarrenstudio-assets/auswahl.css?v=38566b0a66">
-<link rel="stylesheet" href="gitarrenstudio-assets/atelier.css?v=29cbe7a54a">
+<link rel="stylesheet" href="gitarrenstudio-assets/atelier.css?v=38ac74c5ea">
 <link rel="stylesheet" href="gitarrenstudio-assets/einzelstunde.css?v=d12e7808f7">
 <link rel="stylesheet" href="gitarrenstudio-assets/phrasen.css?v=6f7bad9162">
 <link rel="stylesheet" href="gitarrenstudio-assets/buehnencheck.css?v=d613e49c10">
 <link rel="stylesheet" href="gitarrenstudio-assets/wechseltraining.css?v=cd99feff60">
 <link rel="stylesheet" href="gitarrenstudio-assets/vorbild.css?v=2122cc9960">
 <link rel="stylesheet" href="gitarrenstudio-assets/danielcoach.css?v=ba1213e37c">
-<link rel="stylesheet" href="gitarrenstudio-assets/verbesserungen.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/verbesserungen.css?v=449ae05d39">
 <link rel="stylesheet" href="gitarrenstudio-assets/meisterklasse.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/live-gespraech.css?v=1">
-<link rel="stylesheet" href="gitarrenstudio-assets/premium.css?v=1">
-<link rel="stylesheet" href="gitarrenstudio-assets/erklaerung.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/premium.css?v=efe6a7419d">
+<link rel="stylesheet" href="gitarrenstudio-assets/erklaerung.css?v=f4fc04ce43">
 <link rel="stylesheet" href="gitarrenstudio-assets/studien.css?v=c77338d4b9">
 </head>
 <body>
@@ -57,6 +57,8 @@
 <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4"/></symbol>
 <symbol id="rise" viewBox="0 0 24 24"><path d="M3 18h4v-5h5V8h5V3h4M3 21h18"/></symbol>
 <symbol id="neck" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16m-16 6h16M9 3v18m6-18v18"/><circle cx="9" cy="11" r="1.5" fill="currentColor"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+<symbol id="meister" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-2 8 7-3 7 3-2-8m-7-5 1.5 1.5L15 7"/></symbol>
 <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -83,7 +85,7 @@
 <nav class="studioNav" aria-label="Schnellzugriff">
 <button id="lessons"><svg><use href="#list"/></svg>Kurs</button>
 <button id="direktStuecke" aria-haspopup="dialog"><svg><use href="#note"/></svg>Stücke</button>
-<button id="direktDaniel" aria-haspopup="dialog" aria-label="Frag Daniel"><svg><use href="#fragen"/></svg>Daniel</button>
+<button id="direktDaniel" aria-haspopup="dialog" aria-label="Frag Daniel"><svg><use href="#fragen"/></svg>Frag Daniel</button>
 <button id="pakete" aria-haspopup="dialog" aria-controls="downloads"><svg><use href="#ablage"/></svg>Downloads</button>
 </nav>
 </div></header>
@@ -91,7 +93,7 @@
   <div class="row"><h2 id="ladeTitel">Downloads</h2><button class="dismiss" aria-label="Downloads schliessen" autofocus><svg><use href="#close"/></svg></button></div>
   <section class="mitnehmen">
     <h3>Offline üben</h3>
-    <p>Alle Lektionen, Daniels Erklärungen und die Mitspielmusik auf diesem Gerät. Live-Tabs, externe Songlinks und Fragen an Daniel brauchen Internet.</p>
+    <p>Alle Lektionen, Daniels Erklärungen und die Mitspielmusik auf diesem Gerät. Lokale Übetipps funktionieren offline. Für Live-Tabs, externe Songlinks und Online-Fragen brauchst du Internet.</p>
     <progress id="ladeBalken" hidden aria-label="Fortschritt beim Speichern"></progress>
     <p id="ladeStand" role="status">Speicher wird geprüft …</p>
     <button class="prime" id="ladeStart" disabled>Offline speichern</button>
@@ -125,7 +127,7 @@
 <button id="drumPath" aria-pressed="false" aria-label="Drumming"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 2 9 6 9-6M2 12v6c0 5 20 5 20 0v-6M3 14l4 6 5-5 5 5 4-6"/><ellipse cx="12" cy="12" rx="10" ry="3"/></svg><b>Drum<span>ming</span><i>s</i></b></button>
 <button id="percPath" aria-pressed="false"><svg><use href="#wave"/></svg>Percussion<span> A–Z</span></button>
 <button id="proPath" aria-pressed="false"><svg><use href="#rise"/></svg>Profi<span>-Studio</span></button>
-<button id="reisePath" aria-pressed="false"><svg><use href="#note"/></svg>Übungsreise</button>
+<button id="reisePath" aria-label="Übungsreise" aria-pressed="false"><svg><use href="#note"/></svg><b><span>Übungs</span>reise</b></button>
 </div>
 <div id="reiseNav" hidden>
   <button id="reiseZurueck" aria-label="Vorherige Übung"><svg><use href="#next"/></svg></button>
@@ -184,7 +186,7 @@
 <div id="targets" aria-hidden="true" hidden><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div>
 <button id="view" hidden disabled><svg><use href="#three"/></svg><span>3D erneut laden</span></button>
 <div id="camBtns" role="group" aria-label="Kamera" hidden><button data-cam="lehrer">Lehrer</button><button data-cam="rechts">Schlaghand</button><button data-cam="links">Griffhand</button><button data-cam="ich" title="Über die eigene Griffhand schauen">Ich-Sicht</button></div>
-<button id="voice" title="Erklärung anhören" disabled aria-pressed="false"><svg><use href="#speaker"/></svg>Erklärung</button>
+<button id="voice" aria-label="Erklärung anhören" title="Erklärung anhören" disabled aria-pressed="false"><svg><use href="#speaker"/></svg>Erklärung</button>
 <button id="detailSpeak" aria-pressed="false" aria-label="Tipp zur Bewegung anhören" hidden><svg><use href="#speaker"/></svg><span>Tipp</span></button>
 <button class="spot k" data-pad="K" aria-label="Kick am Steg anhören">K</button>
 <button class="spot t" data-pad="T" aria-label="Tap auf dem Schlagbrett anhören">T</button>
@@ -410,6 +412,10 @@
 <div class="row"><h2 id="courseTitle">Dein Kurs</h2><button class="dismiss" aria-label="Kurs schliessen"><svg><use href="#close"/></svg></button><span id="progress"></span></div>
 <button type="button" id="werLernt" aria-haspopup="dialog" aria-controls="lernprofil" title="Profil wechseln">Mein Profil</button>
 <div class="track"><i id="fill"></i></div>
+<label class="niveauWahl">
+  <span>Fortgeschritten <small id="niveauInfo">Grundlagentipps ausblenden</small></span>
+  <input id="kursNiveau" type="checkbox" role="switch" aria-label="Fortgeschritten" aria-describedby="niveauInfo">
+</label>
 <button id="weiter" class="weiter" hidden><span class="weiterText"><small>Als Nächstes</small><strong id="weiterTitel"></strong></span><svg><use href="#play"/></svg></button>
 <div id="stunde" class="stunde" hidden><b>Deine Stunde heute</b><ol id="stundeSchritte"></ol></div>
 </div>
@@ -649,12 +655,12 @@
 <script src="gitarrenstudio-assets/live-gespraech.js?v=1"></script>
 <script src="gitarrenstudio-assets/stufen.js?v=1"></script>
 <script src="gitarrenstudio-assets/meisterklasse.js?v=1"></script>
-<script src="gitarrenstudio-assets/premium.js?v=1"></script>
-<script src="gitarrenstudio-assets/erklaerung.js?v=1"></script>
-<script src="gitarrenstudio-assets/fortgeschrittene.js?v=1"></script>
-<script src="gitarrenstudio-assets/live-agent.js?v=1"></script>
-<script src="gitarrenstudio-assets/lehrertipps.js?v=6026bdbe7b"></script>
-<script src="gitarrenstudio-assets/fragdaniel.js?v=096c435172"></script>
+<script src="gitarrenstudio-assets/premium.js?v=c6d59f6b99"></script>
+<script src="gitarrenstudio-assets/erklaerung.js?v=9fc24d7676"></script>
+<script src="gitarrenstudio-assets/fortgeschrittene.js?v=45b549d9b6"></script>
+<script src="gitarrenstudio-assets/live-agent.js?v=25df427c0f"></script>
+<script src="gitarrenstudio-assets/lehrertipps.js?v=5c423f6dfa"></script>
+<script src="gitarrenstudio-assets/fragdaniel.js?v=bb2a61aa3d"></script>
 <script src="gitarrenstudio-assets/akkordohr.js?v=1"></script>
 <script src="gitarrenstudio-assets/griffstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/schlagmuster.js?v=a4c0f8663a"></script>
@@ -663,7 +669,7 @@
 <script src="gitarrenstudio-assets/livebegleiter.js?v=55ad2c168a"></script>
 <script src="gitarrenstudio-assets/einzelstunde.js?v=aaa26e8112"></script>
 <script src="gitarrenstudio-assets/buehnencheck.js?v=656759a85e"></script>
-<script src="gitarrenstudio-assets/studio.js?v=4faca1fb83"></script>
+<script src="gitarrenstudio-assets/studio.js?v=17d1f596d9"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
@@ -679,7 +685,7 @@
 <script src="gitarrenstudio-assets/eigenklang.js?v=75a4d75a47" defer></script>
 <script src="gitarrenstudio-assets/danielansagen.js?v=a3f4dba740" defer></script>
 <script src="gitarrenstudio-assets/danielsteuerung.js?v=1e20d3893c" defer></script>
-<script src="gitarrenstudio-assets/danielcoach.js?v=6cca7534dd" defer></script>
+<script src="gitarrenstudio-assets/danielcoach.js?v=6a5a4a703d" defer></script>
 <script src="gitarrenstudio-assets/studien-finger.js?v=3ae483ca4d" defer></script>
 <script src="gitarrenstudio-assets/studien-solo.js?v=bc4f1c14dd" defer></script>
 <script src="gitarrenstudio-assets/studien-harmonie.js?v=bd00f53fb9" defer></script>

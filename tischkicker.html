@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="aban-nav" content="off">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a1c2e">
+<title>Tischkicker · Aban Arcade</title>
+<meta name="description" content="Vier Stangen, schnelle Paraden und gezielte Schüsse. Spiele gegen die KI oder online mit Freunden.">
+<link rel="canonical" href="https://abannews.com/tischkicker">
+<link rel="stylesheet" href="/assets/platz/platz.css?v=dfbf5bc0414b">
+<script defer src="/js/arcade-presence.js?v=6c1cb22aca3b"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<script type="module" src="/js/platz/spiel.mjs?v=e1a9100050eb"></script>
+</head><body data-spiel="tischkicker"><main>
+<header><a href="/spiele.html" id="menue" data-koop-menue aria-label="Zurück oder Spiel wechseln">‹</a><strong id="stand">0  –  0</strong><span id="zeit">90 s</span><button id="sound" aria-label="Ton">♫</button></header>
+<canvas id="feld" aria-label="Tischkicker"></canvas>
+<footer id="unten" hidden><div id="pad"><div id="knopf">↔</div></div>
+<button id="sprint" hidden>Sprint</button><button class="gold" id="schuss">Schuss</button></footer>
+<div id="status" role="status"></div>
+<section id="start"><nav aria-label="Fußball auswählen"><a href="/tischkicker.html" aria-current="page">Tischkicker</a><a href="/kaefigkick.html">Käfigkick</a><a href="/schnippkick.html">Schnippkick</a></nav>
+<h1>Tischkicker</h1><p>Stange seitlich ziehen und nach oben wischen. Mit dem Regler bewegst du alle Stangen.</p>
+<small>Türkis spielt nach oben · bis 5 Tore</small>
+<div class="reihe"><button id="solo" class="gold">Allein spielen</button><button id="ki">KI · Locker</button></div>
+<div class="reihe"><a id="online" href="/spiele.html?einladen=tischkicker">Freunde einladen</a><a href="/spiele.html?suche=tischkicker">Gegner suchen</a></div></section>
+<section id="ende" hidden><h2 id="resultat"></h2><button class="gold" id="noch">Revanche</button></section>
+</main></body></html>

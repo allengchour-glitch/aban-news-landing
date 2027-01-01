@@ -141,7 +141,7 @@ ok(R.spiegel.links >= 2 && R.spiegel.rechts >= 2, 'Spiegelduelle nicht einseitig
 const html = fs.readFileSync(path.join(root, 'rift-rush.html'), 'utf8');
 ok(html.includes('37 Helden'), 'HTML nennt 37 Helden');
 ok(!html.includes('<style'), 'kein Inline-CSS in der HTML (Keyframes liegen in externen CSS-Dateien)');
-for (const param of ['spielton=10', 'mobil=2', 'bruch=5', 'vierkampf=11', 'bilanz=6', 'fortschritt=1'])
+for (const param of ['spielton=11', 'mobil=3', 'bruch=5', 'menu.js?vierkampf='+require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(dir,'menu.js'))).digest('hex').slice(0,12), 'bilanz=6', 'fortschritt=1'])
   ok(html.includes(param), 'Cache-Parameter ' + param + ' gesetzt');
 for (const m of html.matchAll(/src="\/assets\/rift-rush\/v1\/([a-z]+)\.js/g))
   ok(fs.existsSync(path.join(dir, m[1] + '.js')), 'Modul ' + m[1] + '.js vorhanden');

@@ -22,6 +22,9 @@ import shutil
 import sys
 import tempfile
 import zipfile
+from copy import deepcopy
+from io import BytesIO
+from xml.etree import ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -29,7 +32,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
 
-FALLBACK_PROMPTS = """# Erprobte KI-Prompts für {label}
+FALLBACK_PROMPTS = """# KI-Prompts für {label}
 
 > Kopieren, eckige Klammern ersetzen, Ergebnis IMMER selbst prüfen. KI liefert Entwürfe, keine Gewähr.
 
@@ -52,7 +55,7 @@ CHECKLIST = """# Umsetz-Checkliste — KI im Alltag
 - [ ] Was gut lief, als Vorlage speichern. Was nicht, weglassen.
 """
 
-FALLBACK_PROMPTS_EN = """# Proven AI prompts for {label}
+FALLBACK_PROMPTS_EN = """# AI prompts for {label}
 
 > Copy, replace the brackets, ALWAYS check the result. AI gives you drafts, no guarantees.
 
@@ -147,12 +150,18 @@ PFLICHTDATEIEN_DE.update({
     "strategie-pruefstand": ("pruefstand.py", "meine_regel.py", "daytrading_test.py", "ANLEITUNG.md"),
     "vorlagen-set": ("vorlagen.md", "checkliste.md"),
     "prompt-bibliothek": ("prompts.md", "checkliste.md"),
-    "notfall-ordner": ("notfall-ordner.pdf",),
+    "notfall-ordner": ("notfall-ordner.pdf", "LIESMICH.txt"),
 })
+# Das Manifest bestimmt, was kopiert wird. Die Sollquellen für die beiden
+# Anleitungen bleiben davon unabhängig, auch bei vertauschten Zuordnungen.
+KOMPASS_ANLEITUNGEN = {
+    "1 Budget/Budget-Plan-Anleitung.pdf": "content/etsy/budget-plan/dateien/Budget-Plan-Anleitung.pdf",
+    "3 Schulden/Schulden-Plan-Anleitung.pdf": "content/etsy/schulden-plan/dateien/Schulden-Plan-Anleitung.pdf",
+}
 PFLICHTDATEIEN_DE["finanz-kompass"] = (
     "finanz-kompass.html", "ANLEITUNG.md",
-    "1 Budget/Budget-Plan-Schweiz.xlsx", "1 Budget/Budget-Plan-Anleitung.pdf",
-    "3 Schulden/Schulden-Plan-Schweiz.xlsx", "3 Schulden/Schulden-Plan-Anleitung.pdf",
+    "1 Budget/Budget-Plan-Schweiz.xlsx", "3 Schulden/Schulden-Plan-Schweiz.xlsx",
+    *KOMPASS_ANLEITUNGEN,
     *(f"{ordner}/{datei}" for ordner, produkt in (
         ("1 Budget", "budget-plan"), ("2 Mietzins", "mietzins-paket"),
         ("3 Schulden", "schulden-plan"), ("4 Bonus Hochzeit", "hochzeits-budget"),
@@ -160,22 +169,216 @@ PFLICHTDATEIEN_DE["finanz-kompass"] = (
 )
 
 
+# Die Rechenprogramme der Offline-Apps stecken auch in den Gratis-Rechnern.
+PLAN_QUELLEN = {
+    "hochzeits-budget": ("hochzeit/hochzeits-budget.src.html", ("hochzeit",)),
+    "budget-plan": ("budget/budget-plan.src.html", ("budget",)),
+    "schulden-plan": ("schulden/schulden-plan.src.html", ("schulden",)),
+    "finanz-kompass": ("kompass/kompass.src.html", ("budget", "schulden", "mietzins", "kompass")),
+}
+
+
+def plan_bauen(tools: Path, slug: str) -> tuple[str, str]:
+    """Offline-App und zugehörigen Rechenblock aus denselben Quellen erstellen."""
+    datei, module = PLAN_QUELLEN[slug]
+    vorlage = (tools / datei).read_text(encoding="utf-8")
+    teile = [(tools / name / "engine.js").read_text(encoding="utf-8") for name in module]
+    marke = "/*ENGINE*/" if len(teile) == 1 else "/*ENGINES*/"
+    if vorlage.count(marke) != 1 or not all(teil.strip() for teil in teile):
+        raise ValueError(f"{slug} ohne eindeutige Vorlage oder Rechenprogramm")
+    engine = "\n".join(teile)
+    return vorlage.replace(marke, engine), engine
+
+
+def budget_tabelle(datei: Path) -> None:
+    """Nur die temporäre XLSX-Lieferkopie im Kompass an den Budget-Plan anpassen."""
+    # B47 zieht schon alle Ausgaben inklusive Sparplan ab. Auch Zeilen
+    # ohne Kategorie bleiben damit in den Ausgaben berücksichtigt.
+    sparplan = 'SUMIF(D13:D42,"Sparen",F13:F42)'
+    felder = {
+        "B51": ("f", f"{sparplan}+MAX(B47,0)", f"MAX(0,{sparplan}+B47)"),
+        "A51": ("is/t", "Sparen (inkl. Überschuss)", "Maximaler Sparbetrag"),
+        "A55": ("is/t", "Monate bis zum Ziel", "Monate bei voller Sparrate"),
+    }
+    tabellenkopie(datei, {"xl/worksheets/sheet1.xml": felder})
+
+
+def hochzeit_tabelle(datei: Path) -> None:
+    """Anzahlung und Rate wie in der Offline-App auf ganze Rappen festlegen."""
+    # Der Zahlungsplan umfasst den laufenden und 35 weitere Monate.
+    budget = {"A2": ("is/t", "Gelbe Felder ausfüllen, alles andere rechnet sich selbst.",
+                     "Gelbe Felder ausfüllen. Ab 36 Monaten bis zur Hochzeit bitte die Offline-App für den Sparplan nutzen.")}
+    for adresse, formel in (("O11", "MAX('Zahlungsplan'!G5:G40)"), ("O12", "MIN('Zahlungsplan'!F5:F40)")):
+        budget[adresse] = ("f", formel, f'IF(O10>35,"Siehe App",{formel})')
+    plan = {"A2": ("is/t", "Rot = mit eurer Sparrate fehlt bis zu diesem Monat Geld. "
+                   "Anzahlungen am 1. des Monats, Rest im Hochzeitsmonat.",
+                   "Rot zeigt eine Lücke. Anzahlungen am Monatsersten, Rest im Hochzeitsmonat. "
+                   "Ab 36 Monaten bitte die Offline-App nutzen.")}
+    for i in range(12, 52):
+        anteil = f"MIN(1,MAX(0,N(E{i})))"
+        budget[f"H{i}"] = ("f", f"D{i}*{anteil}",
+                            f"ROUND(ROUND(D{i}*100,0)*ROUND({anteil}*10000,0)/10000,0)/100")
+        for spalte, alt in (("J", f"D{i}-MIN(D{i},N(I{i}))"),
+                             ("K", f"J{i}-L{i}"),
+                             ("L", f"MAX(0,H{i}-MIN(D{i},N(I{i})))")):
+            budget[f"{spalte}{i}"] = ("f", alt, f"ROUND({alt},2)")
+    for i in range(5, 41):
+        m = i - 5
+        aktiv = f"A{i}<=DATE(YEAR('Budget'!$B$6),MONTH('Budget'!$B$6),1)"
+        plan[f"F{i}"] = ("f", f'IF({aktiv},E{i}-C{i},"")', f'IF({aktiv},ROUND(E{i}-C{i},2),"")')
+        if m:
+            fehlt = f"C{i}-'Budget'!$B$7"
+            plan[f"G{i}"] = ("f", f'IF({aktiv},IF({m}>0,MAX(0,({fehlt})/{m}),0),"")',
+                              f'IF({aktiv},ROUNDUP(MAX(0,ROUND(({fehlt})*100,0))/{m},0)/100,"")')
+    tabellenkopie(datei, {"xl/worksheets/sheet1.xml": budget, "xl/worksheets/sheet2.xml": plan},
+                   hochzeit=True)
+
+
+def hochzeit_formate(blatt, stile):
+    """Rappen und Prozentbruchteile anzeigen. Gäste bleiben ganze Personen."""
+    geld = stile.find(".//{*}numFmt[@numFmtId='164']")
+    formate = stile.find("{*}cellXfs")
+    ganz, dezimal = "#,##0;[Red]-#,##0", "#,##0.00;[Red]-#,##0.00"
+    if geld is None or geld.get("formatCode") not in (ganz, dezimal) or formate is None:
+        raise ValueError("Zahlenformat im Hochzeitsbudget prüfen")
+    geld.set("formatCode", dezimal)
+    for adresse in ("B4", "O8"):
+        zellen = blatt.findall(f".//{{*}}c[@r='{adresse}']")
+        if len(zellen) != 1 or not zellen[0].get("s", "").isdecimal() or int(zellen[0].get("s")) >= len(formate):
+            raise ValueError(f"Gästefeld {adresse} im Hochzeitsbudget prüfen")
+        zelle = zellen[0]
+        stil = deepcopy(formate[int(zelle.get("s"))])
+        if stil.get("numFmtId") == "3":
+            continue
+        if stil.get("numFmtId") != "164":
+            raise ValueError("Gästeformat im Hochzeitsbudget prüfen")
+        stil.set("numFmtId", "3")
+        zelle.set("s", str(len(formate)))
+        formate.append(stil)
+    formate.set("count", str(len(formate)))
+    for stil in formate.findall("{*}xf[@numFmtId='9']"):
+        stil.set("numFmtId", "10")
+
+
+def tabellenkopie(datei: Path, felder: dict, *, hochzeit=False) -> None:
+    """Nur bekannte Felder in der temporären XLSX-Lieferkopie ändern."""
+    ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    neu = BytesIO()
+    with zipfile.ZipFile(datei) as quelle, zipfile.ZipFile(neu, "w") as ziel:
+        pfade = set(felder)
+        if hochzeit:
+            pfade.add("xl/styles.xml")
+        if any(quelle.namelist().count(pfad) != 1 for pfad in pfade):
+            raise ValueError("Tabellenblatt oder Format fehlt oder ist doppelt")
+        xml = {pfad: ET.fromstring(quelle.read(pfad)) for pfad in pfade}
+        for pfad, zellen in felder.items():
+            for adresse, (element, alt, aktuell) in zellen.items():
+                treffer = xml[pfad].findall(f".//c[@r='{adresse}']/{element}", {"": ns})
+                if len(treffer) != 1 or treffer[0].text not in (alt, aktuell):
+                    raise ValueError(f"Tabellenvorlage prüfen, unerwartetes Feld {adresse}")
+                treffer[0].text = aktuell
+        if hochzeit:
+            hochzeit_formate(xml["xl/worksheets/sheet1.xml"], xml["xl/styles.xml"])
+        ET.register_namespace("", ns)
+        for eintrag in quelle.infolist():
+            daten = (ET.tostring(xml[eintrag.filename], encoding="utf-8")
+                     if eintrag.filename in xml else quelle.read(eintrag))
+            ziel.writestr(eintrag, daten)
+    datei.write_bytes(neu.getvalue())
+
+
+def textpaket_abgleichen(pack: Path, slug: str) -> None:
+    """Nur die Mengenangabe in der Lieferkopie erneuern. Fehlende Texte stoppen den Bau."""
+    if slug == "prompt-bibliothek":
+        datei = pack / "prompts.md"
+        einheit = "Prompts"
+        erwartet = [str(i) for i in range(1, 42)]
+        # Die Regeln im Bonus sind eine eigene nummerierte Liste.
+        muster = r"^(\d+)\. \*\*.+?\*\* \S"
+    elif slug == "vorlagen-set":
+        datei = pack / "vorlagen.md"
+        einheit = "Vorlagen"
+        erwartet = [f"{gruppe}{i}" for gruppe, zahl in zip("ABCDE", (3, 5, 3, 2, 3))
+                    for i in range(1, zahl + 1)]
+        # Nur Vorlagen mit Text unter der Überschrift, keine Anwendungstipps.
+        muster = r"^\*\*([A-Z]\d+) .+?\*\*\r?\n> \S"
+    else:
+        return
+    if not datei.is_file():
+        raise ValueError("Textsammlung fehlt")
+    text = datei.read_bytes().decode("utf-8")
+    kennungen = re.findall(muster, text.partition("\n## Bonus")[0], re.MULTILINE)
+    if kennungen != erwartet:
+        raise ValueError(f"{einheit} unvollständig oder falsch nummeriert")
+    neu, anzahl = re.subn(
+        rf"^> \d+\+? (?:erprobte |sofort nutzbare )?{einheit}\b",
+        f"> {len(kennungen)} {einheit}", text, flags=re.MULTILINE)
+    if anzahl != 1:
+        raise ValueError("Mengenangabe der Textsammlung nicht eindeutig")
+    datei.write_bytes(neu.encode("utf-8"))
+
+
+def pruefe_notfallformular(daten: bytes) -> None:
+    """Nur für den deutschen Ordner die leere Vollversion aus der Lieferprobe prüfen."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        raise ValueError("Für die Prüfung des Notfall-Ordners fehlt pypdf") from None
+    try:
+        pdf = PdfReader(BytesIO(daten), strict=True)
+        felder = pdf.get_fields() or {}
+        # Bei Kontrollkästchen kann die sichtbare Markierung (/AS) vom
+        # Feldwert abweichen. Auch beim Zurücksetzen muss das Formular leer bleiben.
+        widgets = [ref.get_object() for seite in pdf.pages for ref in seite.get("/Annots", [])]
+        belegung = Counter((w.get("/FT"), w.get("/V"), w.get("/DV"), w.get("/AS")) for w in widgets)
+        passend = (
+            pdf.metadata.title == "Der Notfall-Ordner — Vorsorge-Dossier zum Ausfüllen"
+            and len(pdf.pages) == 15
+            and all(abs(float(s.mediabox.width) - 595) <= 1
+                    and abs(float(s.mediabox.height) - 842) <= 1
+                    and s.get_contents().get_data().strip() for s in pdf.pages)
+            and set(felder) == {f"f{i:03d}" for i in range(1, 234)}
+            and all(w.get("/Subtype") == "/Widget" for w in widgets)
+            and {w.get("/T") for w in widgets} == set(felder)
+            and belegung == {("/Tx", "", "", None): 216, ("/Btn", "/Off", None, "/Off"): 17}
+        )
+    except Exception:
+        raise ValueError("Notfall-Formular nicht lesbar") from None
+    if not passend:
+        raise ValueError("Leere Vollversion des Notfall-Ordners fehlt")
+
+
+def hat_produktdatei(paket: zipfile.ZipFile) -> bool:
+    """Mindestens eine Datei mit Inhalt ausser den Begleittexten, wie in js/kit-download.js."""
+    return any(
+        not eintrag.is_dir() and eintrag.file_size > 0
+        and Path(eintrag.filename).name.lower() not in {"liesmich.txt", "anleitung.md", "checkliste.md", "readme.md"}
+        and paket.read(eintrag).strip()
+        for eintrag in paket.infolist()
+    )
+
+
 def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...], spickzettel: Path | None = None) -> None:
     """Das fertige ZIP vor dem Austausch prüfen. Keine internen Pfade ausgeben."""
     with zipfile.ZipFile(archiv) as paket:
         dateien = Counter(e.filename for e in paket.infolist() if not e.is_dir())
+        # Keine zusätzlichen, möglicherweise ausgefüllten Kopien mitliefern.
+        if "notfall-ordner.pdf" in pflichtdateien and dateien != Counter(pflichtdateien):
+            raise ValueError("Notfall-Ordner braucht genau die leere Vollversion und die Anleitung")
         for name in pflichtdateien:
-            if dateien[name] != 1 or not paket.read(name).strip():
+            daten = paket.read(name) if dateien[name] == 1 else b""
+            if not daten.strip():
                 raise ValueError("Produktdatei fehlt, ist leer oder mehrfach enthalten")
+            if name.endswith(".pdf") and not (daten.startswith(b"%PDF-") and daten.rstrip().endswith(b"%%EOF")):
+                raise ValueError("Produkt-PDF ist unvollständig")
+            if name in KOMPASS_ANLEITUNGEN and daten != (REPO / KOMPASS_ANLEITUNGEN[name]).read_bytes():
+                raise ValueError("PDF-Anleitung im Finanz-Kompass falsch zugeordnet")
+            if name == "notfall-ordner.pdf":
+                pruefe_notfallformular(daten)
         if spickzettel is not None:
-            daten = paket.read(spickzettel.name)
-            if not (daten.startswith(b"%PDF-") and daten.rstrip().endswith(b"%%EOF")
-                    and daten == spickzettel.read_bytes()):
-                raise ValueError("Spickzettel unvollständig oder abweichend")
-        if not pflichtdateien and not any(
-            Path(name).name.lower() not in {"liesmich.txt", "anleitung.md", "checkliste.md", "readme.md"}
-            and paket.read(name).strip() for name in dateien
-        ):
+            if paket.read(spickzettel.name) != spickzettel.read_bytes():
+                raise ValueError("Spickzettel abweichend")
+        if not pflichtdateien and not hat_produktdatei(paket):
             raise ValueError("Kuratierte Produktquelle ohne Produktdatei")
 
 
@@ -255,6 +458,30 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool,
             for zieldatei, quelle in spec.get("dateien", {}).items():
                 (pack / zieldatei).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(REPO / quelle, pack / zieldatei)
+        if lang == "de":
+            textpaket_abgleichen(pack, slug)
+            # Erst nach dem Kopieren des Manifests und nur im temporären Paket.
+            if slug in PLAN_QUELLEN:
+                apps = {slug: pack}
+                if slug == "finanz-kompass":
+                    apps.update({
+                        "budget-plan": pack / "1 Budget",
+                        "schulden-plan": pack / "3 Schulden",
+                        "hochzeits-budget": pack / "4 Bonus Hochzeit",
+                    })
+                for produkt, ordner in apps.items():
+                    app = ordner / f"{produkt}.html"
+                    if not app.is_file() or not app.read_bytes().strip():
+                        raise ValueError(f"{produkt} fehlt in der Produktquelle")
+                    html, _ = plan_bauen(REPO / "tools", produkt)
+                    app.write_text(html, encoding="utf-8")
+                    if produkt == "hochzeits-budget":
+                        tabelle = ordner / "Hochzeits-Budget.xlsx"
+                        if not zipfile.is_zipfile(tabelle):
+                            raise ValueError("Hochzeitsbudget ohne Excel-Vorlage")
+                        hochzeit_tabelle(tabelle)
+                if slug == "finanz-kompass":
+                    budget_tabelle(pack / "1 Budget" / "Budget-Plan-Schweiz.xlsx")
         if not (pack / "LIESMICH.txt").exists():
             (pack / "LIESMICH.txt").write_text(
                 f"{label_from_slug(slug)} — aban news\n\n"

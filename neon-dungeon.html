@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-dungeon" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -68,8 +68,17 @@
 #resumeBtn{border:0;background:#ffce8a;color:#140a20}#pauseLayer a{border:2px solid #6a4a9a;color:#e6d8ff}
 </style>
 <link rel="stylesheet" href="/css/dungeon-trials.css?v=71aca788e383">
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 </head>
 <body>
 <div id="hud">
@@ -86,10 +95,10 @@
 </div>
 <div id="ov" class="edition" data-game="neon-dungeon" style="--scene:url('/assets/arcade/neon-dungeon.svg')">
   <h1>Neon Dungeon</h1>
-  <p>Meistere den Fackel-Parcours mit <b>Doppelsprung</b>. Dann wartet der Koloss: drei Ebenen, drei eigene Bossprüfungen.</p>
+  <p>Mit Doppelsprüngen zum Koloss.</p>
   <div id="trialBrief"></div>
   <div class="chips" id="ovChips"><span class="chip">⤴ Doppelsprung</span><span class="chip">💎 Kristalle sammeln</span><span class="chip">🗿 Schockwellen überspringen</span><span class="chip">⚔️ Glühende Fäuste treffen</span></div>
-  <button class="big" id="startBtn">Allein hinabsteigen ▶</button>
+  <button class="big" id="startBtn">Solo starten</button>
   <details data-zweit style="margin:6px auto;max-width:340px;text-align:center;color:#c8b8ff;font-size:.9rem"><summary style="cursor:pointer;opacity:.85;padding:8px">Zu zweit mit Raum-Code</summary>
     <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px">
       <button class="big sec" id="dCoopBtn" style="margin:0;font-size:.9rem;padding:9px 13px">⚡ Mitspieler suchen</button>
@@ -109,7 +118,7 @@
 <script src="/js/arcade-net.js?v=2"></script>
 <script src="/js/mp.js?v=duo4"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=5"></script>
+<script src="/js/koop-wechsel.js?v=8"></script>
 <script src="/js/dungeon-trials/state.js?v=1c52bbf044bc"></script>
 <script src="/js/dungeon-trials/view.js?v=13b2c678b33b"></script>
 <script>
@@ -160,7 +169,9 @@ renderer.setPixelRatio(DPR);renderer.setSize(W,H);
 renderer.outputEncoding=THREE.sRGBEncoding;document.body.insertBefore(renderer.domElement,document.getElementById("hud"));
 renderer.domElement.addEventListener("webglcontextlost",function(e){e.preventDefault();},false);
 renderer.domElement.addEventListener("webglcontextrestored",function(){location.reload();},false);
-var scene=new THREE.Scene();scene.background=new THREE.Color(TH.bg);scene.fog=new THREE.Fog(TH.fog,TH.fN,TH.fF); /* 🏰 Theme */
+var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-dungeon");
+scene.background=new THREE.Color(TH.bg);scene.fog=new THREE.Fog(TH.fog,TH.fN,TH.fF); /* 🏰 Theme */
 var camera=new THREE.PerspectiveCamera(58,W/H,0.1,90);
 addEventListener("resize",function(){W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);});
 scene.add(new THREE.HemisphereLight(0x5a4a8e,0x140c20,0.42));
@@ -185,7 +196,11 @@ function M(c,e,i){return new THREE.MeshLambertMaterial({color:c,emissive:e||0x00
 /* 🪨 Echte Stein-Textur (CC0, /textures) statt flacher Farben — Farben ~1.8x aufgehellt, weil Lambert map*color multipliziert */
 var _tl=new THREE.TextureLoader();
 function gtex(u,rx,ry){var t=_tl.load(u);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||rx||1);return t;}
-function MT(c,tex,e,i){var m=new THREE.MeshLambertMaterial({color:c,emissive:e||0x000000,emissiveIntensity:i||0});m.map=tex;return m;}
+function MT(c,tex,e,i){var stone=tex===stoneT||tex===stoneT2, cobble=tex===cobT;
+  var m=stone||cobble?new THREE.MeshStandardMaterial({roughness:cobble ? .56:.87,
+    normalMap:gtex(cobble?"/textures/tex_cobble_n.png":"/textures/tex_stone_n.png",tex.repeat.x,tex.repeat.y),
+    normalScale:new THREE.Vector2(.54,.54)}):new THREE.MeshLambertMaterial();
+  m.color.set(c);m.emissive.set(e||0);m.emissiveIntensity=i||0;m.map=tex;return m;}
 var stoneT=gtex("/textures/tex_stone.png",2,2),stoneT2=gtex("/textures/tex_stone.png",3,3),cobT=gtex("/textures/tex_cobble.png",14,14);
 var STONE=MT(TH.stone,stoneT),STONE_M=MT(TH.stone,gtex("/textures/tex_stone.png",4,4)),COBBLE_FLOOR=MT(TH.floor,cobT),STONE2=MT(TH.stone2,stoneT2),EDGE=M(TH.edge,TH.edgeE,0.55),MOSS=M(0x35503e,0x122416,0.22); /* #6 + 🏰 Theme-Farben */
 
@@ -724,7 +739,11 @@ document.getElementById("startBtn").onclick=start;
 var lastT=performance.now(),sceneT=0;
 var wechselBeendet=false;
 addEventListener("koopwechsel",function(){wechselBeendet=true;running=false;stopAmbience();if(AC)AC.close();AC=null;renderer.dispose();},{once:true});
-function frame(now){if(wechselBeendet)return;requestAnimationFrame(frame);
+var bildTakt;
+function frame(now){
+  if(!bildTakt)bildTakt=window.AbanBildtakt?.(renderer,function(wert){DPR=wert;})||function(){};
+  bildTakt(now);
+if(wechselBeendet)return;requestAnimationFrame(frame);
   var dt=Math.max(0,Math.min(0.05,(now-lastT)/1000));lastT=now;
   if(paused){renderer.render(scene,camera);return;}
   sceneT+=dt;var t=sceneT;
@@ -799,7 +818,11 @@ function frame(now){if(wechselBeendet)return;requestAnimationFrame(frame);
     if(pz<-62&&stage<3){stage=3;updHud();announce("🌉 Abschnitt 3 — Schmale Stege","#c8b8ff");hint("Langsam laufen — die Stege sind schmal!",3200);}
     /* Kristalle */
     for(var g2=0;g2<gems.length;g2++){var gg=gems[g2];if(gg.got)continue;
-      if(Math.hypot(px-gg.x,pz-gg.z)<1.1&&Math.abs(py+0.9-gg.m.position.y)<1.6){gg.got=true;gemN++;
+      if(Math.hypot(px-gg.x,pz-gg.z)<1.1&&Math.abs(py+0.9-gg.m.position.y)<1.6){gg.got=true;gemN++;globalThis.Sternpass?.punkt();
+        if(gemN%3===0&&hearts<(NG?3:4)){
+          hearts++;announce("Drei Kristalle · +1 Herz","#ff91a8");
+          burst(px,py+1,pz,8,0xff708e);
+        }
         if(gg.secret&&!secFound){secFound=true;announce("🤫 Geheim-Nische entdeckt!","#c98bff");sfx(880,0.2,"triangle",0.06,1320);}
         gg.m.material.transparent=true;fx.push({m:gg.m,vx:0,vy:3.2,vz:0,life:0.45,kind:"gem"});burst(gg.x,gg.m.position.y,gg.z,3,0xc98bff);
         var _ge=document.getElementById("gems");_ge.style.transform="scale(1.25)";clearTimeout(_ge._pt);_ge._pt=setTimeout(function(){_ge.style.transform="";},180);

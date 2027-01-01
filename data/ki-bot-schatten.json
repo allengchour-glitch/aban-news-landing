@@ -18,41 +18,41 @@
   "aufwaermen": 260
  },
  "signale": {
-  "stand": "2026-12-27",
+  "stand": "2026-12-31",
   "maerkte": {
    "S&P 500": {
-    "datum": "2026-12-24",
-    "kurs": 7430.93017578125,
+    "datum": "2026-12-30",
+    "kurs": 7331.43994140625,
     "ki": 0.306,
-    "trend200": 1.0,
+    "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.235,
+    "vol_jahr": 0.2171,
     "warum": {
      "top_experten": [
       [
        "RSI 14 30/70",
-       0.114
+       0.106
       ],
       [
        "Bollinger 20/2",
-       0.089
+       0.095
       ],
       [
        "Buy the Dip",
-       0.079
+       0.074
       ]
      ],
-     "p_steigt": 0.521,
+     "p_steigt": 0.544,
      "bremse": false
     }
    },
    "SMI": {
-    "datum": "2026-12-23",
-    "kurs": 15090.83984375,
-    "ki": 0.5386,
+    "datum": "2026-12-30",
+    "kurs": 15105.5302734375,
+    "ki": 0.5465,
     "trend200": 1.0,
     "halten": 1.0,
-    "vol_jahr": 0.1154,
+    "vol_jahr": 0.1079,
     "warum": {
      "top_experten": [
       [
@@ -68,17 +68,17 @@
        0.088
       ]
      ],
-     "p_steigt": 0.508,
+     "p_steigt": 0.478,
      "bremse": false
     }
    },
    "Nestlé": {
-    "datum": "2026-12-23",
-    "kurs": 86.80999755859375,
+    "datum": "2026-12-30",
+    "kurs": 86.95999908447266,
     "ki": 0.1843,
     "trend200": 1.0,
     "halten": 1.0,
-    "vol_jahr": 0.166,
+    "vol_jahr": 0.1543,
     "warum": {
      "top_experten": [
       [
@@ -91,51 +91,51 @@
       ],
       [
        "Ruhige Phasen",
-       0.084
+       0.085
       ]
      ],
-     "p_steigt": 0.442,
+     "p_steigt": 0.437,
      "bremse": true
     }
    },
    "Bitcoin": {
-    "datum": "2026-12-27",
-    "kurs": 49740.4296875,
+    "datum": "2026-12-31",
+    "kurs": 50820.1796875,
     "ki": 0.0201,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.591,
+    "vol_jahr": 0.5514,
     "warum": {
      "top_experten": [
       [
        "Swing",
-       0.269
+       0.3
       ],
       [
        "Mean Reversion",
-       0.15
+       0.14
       ],
       [
        "Ruhige Phasen",
-       0.142
+       0.133
       ]
      ],
-     "p_steigt": 0.463,
+     "p_steigt": 0.443,
      "bremse": false
     }
    },
    "EUR/CHF": {
-    "datum": "2026-12-24",
-    "kurs": 0.9236299991607666,
+    "datum": "2026-12-31",
+    "kurs": 0.9216700196266174,
     "ki": 0.2307,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.0394,
+    "vol_jahr": 0.0352,
     "warum": {
      "top_experten": [
       [
        "RSI 14 30/70",
-       0.068
+       0.067
       ],
       [
        "Buy the Dip",
@@ -146,74 +146,74 @@
        0.063
       ]
      ],
-     "p_steigt": 0.497,
+     "p_steigt": 0.454,
      "bremse": true
     }
    },
    "Gold": {
-    "datum": "2026-12-24",
-    "kurs": 3651.5,
+    "datum": "2026-12-31",
+    "kurs": 3567.0,
     "ki": 0.1539,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.2605,
+    "vol_jahr": 0.2418,
     "warum": {
      "top_experten": [
       [
        "EMA 12/26",
-       0.143
+       0.145
       ],
       [
        "Monatswechsel",
-       0.135
+       0.137
       ],
       [
-       "Trendfolge",
-       0.083
+       "Swing",
+       0.088
       ]
      ],
-     "p_steigt": 0.459,
+     "p_steigt": 0.47,
      "bremse": false
     }
    },
    "Silber": {
-    "datum": "2026-12-24",
-    "kurs": 42.810001373291016,
+    "datum": "2026-12-31",
+    "kurs": 42.244998931884766,
     "ki": 0.086,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.4888,
+    "vol_jahr": 0.4791,
     "warum": {
      "top_experten": [
       [
        "Ausbruch (Turtle)",
-       0.308
+       0.283
       ],
       [
        "Swing",
-       0.129
+       0.195
       ],
       [
        "Trendfolge",
-       0.118
+       0.111
       ]
      ],
-     "p_steigt": 0.367,
+     "p_steigt": 0.372,
      "bremse": false
     }
    },
    "Öl (WTI)": {
-    "datum": "2026-12-24",
-    "kurs": 80.62999725341797,
+    "datum": "2026-12-31",
+    "kurs": 80.69000244140625,
     "ki": 0.1477,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.4197,
+    "vol_jahr": 0.4524,
     "warum": {
      "top_experten": [
       [
        "RSI 14 30/70",
-       0.202
+       0.192
       ],
       [
        "Halten",
@@ -221,10 +221,10 @@
       ],
       [
        "Momentum",
-       0.082
+       0.083
       ]
      ],
-     "p_steigt": 0.502,
+     "p_steigt": 0.532,
      "bremse": true
     }
    }
@@ -232,54 +232,54 @@
  },
  "strategien": {
   "KI-Bot": {
-   "bargeld": 7347.212442678412,
+   "bargeld": 7350.039492146236,
    "positionen": {
     "S&P 500": {
-     "wert": 236.84976673863994,
-     "kurs": 7430.93017578125,
-     "datum": "2026-12-24",
+     "wert": 233.67866456878085,
+     "kurs": 7331.43994140625,
+     "datum": "2026-12-30",
      "quote": 0.306
     },
     "SMI": {
-     "wert": 910.6440651961216,
-     "kurs": 15090.83984375,
-     "datum": "2026-12-23",
-     "quote": 0.5386
+     "wert": 909.4748177667217,
+     "kurs": 15105.5302734375,
+     "datum": "2026-12-30",
+     "quote": 0.5465
     },
     "Nestlé": {
-     "wert": 223.32519125010066,
-     "kurs": 86.80999755859375,
-     "datum": "2026-12-23",
+     "wert": 223.170843057216,
+     "kurs": 86.95999908447266,
+     "datum": "2026-12-30",
      "quote": 0.1843
     },
     "Bitcoin": {
-     "wert": 10.457252286305323,
-     "kurs": 49740.4296875,
-     "datum": "2026-12-27",
+     "wert": 10.684255113323033,
+     "kurs": 50820.1796875,
+     "datum": "2026-12-31",
      "quote": 0.0201
     },
     "EUR/CHF": {
-     "wert": 961.3359659956606,
-     "kurs": 0.9236299991607666,
-     "datum": "2026-12-24",
+     "wert": 959.2959729026417,
+     "kurs": 0.9216700196266174,
+     "datum": "2026-12-31",
      "quote": 0.2307
     },
     "Gold": {
-     "wert": 98.02957795264395,
-     "kurs": 3651.5,
-     "datum": "2026-12-24",
+     "wert": 95.76105834782445,
+     "kurs": 3567.0,
+     "datum": "2026-12-31",
      "quote": 0.1539
     },
     "Silber": {
-     "wert": 28.767755213950057,
-     "kurs": 42.810001373291016,
-     "datum": "2026-12-24",
+     "wert": 28.388081039498857,
+     "kurs": 42.244998931884766,
+     "datum": "2026-12-31",
      "quote": 0.086
     },
     "Öl (WTI)": {
-     "wert": 62.54425509678722,
-     "kurs": 80.62999725341797,
-     "datum": "2026-12-24",
+     "wert": 62.590800798294254,
+     "kurs": 80.69000244140625,
+     "datum": "2026-12-31",
      "quote": 0.1477
     }
    },
@@ -3894,6 +3894,198 @@
        "wert": 62.54
       }
      }
+    },
+    {
+     "lauf": "2026-12-28",
+     "stand": "2026-12-28",
+     "depot": 9882.28,
+     "kosten": 0.16,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.0779,
+       "quote": 0.306,
+       "wert": 236.85
+      },
+      "SMI": {
+       "gewicht": 0.1686,
+       "quote": 0.6461,
+       "wert": 1076.23
+      },
+      "Nestlé": {
+       "gewicht": 0.1234,
+       "quote": 0.1843,
+       "wert": 224.3
+      },
+      "Bitcoin": {
+       "gewicht": 0.0631,
+       "quote": 0.0201,
+       "wert": 10.15
+      },
+      "EUR/CHF": {
+       "gewicht": 0.4197,
+       "quote": 0.2307,
+       "wert": 961.24
+      },
+      "Gold": {
+       "gewicht": 0.0656,
+       "quote": 0.1539,
+       "wert": 96.94
+      },
+      "Silber": {
+       "gewicht": 0.0361,
+       "quote": 0.086,
+       "wert": 28.24
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.0456,
+       "quote": 0.1477,
+       "wert": 62.8
+      }
+     }
+    },
+    {
+     "lauf": "2026-12-29",
+     "stand": "2026-12-29",
+     "depot": 9876.81,
+     "kosten": 0.01,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.0779,
+       "quote": 0.306,
+       "wert": 236.47
+      },
+      "SMI": {
+       "gewicht": 0.1686,
+       "quote": 0.6473,
+       "wert": 1077.61
+      },
+      "Nestlé": {
+       "gewicht": 0.1234,
+       "quote": 0.1843,
+       "wert": 223.17
+      },
+      "Bitcoin": {
+       "gewicht": 0.0631,
+       "quote": 0.0201,
+       "wert": 10.17
+      },
+      "EUR/CHF": {
+       "gewicht": 0.4197,
+       "quote": 0.2307,
+       "wert": 961.61
+      },
+      "Gold": {
+       "gewicht": 0.0656,
+       "quote": 0.1539,
+       "wert": 96.73
+      },
+      "Silber": {
+       "gewicht": 0.0361,
+       "quote": 0.086,
+       "wert": 28.65
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.0456,
+       "quote": 0.1477,
+       "wert": 62.05
+      }
+     }
+    },
+    {
+     "lauf": "2026-12-30",
+     "stand": "2026-12-30",
+     "depot": 9869.97,
+     "kosten": 0.0,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.0779,
+       "quote": 0.306,
+       "wert": 235.65
+      },
+      "SMI": {
+       "gewicht": 0.1686,
+       "quote": 0.6473,
+       "wert": 1079.32
+      },
+      "Nestlé": {
+       "gewicht": 0.1234,
+       "quote": 0.1843,
+       "wert": 223.17
+      },
+      "Bitcoin": {
+       "gewicht": 0.0631,
+       "quote": 0.0201,
+       "wert": 10.22
+      },
+      "EUR/CHF": {
+       "gewicht": 0.4197,
+       "quote": 0.2307,
+       "wert": 958.72
+      },
+      "Gold": {
+       "gewicht": 0.0656,
+       "quote": 0.1539,
+       "wert": 95.33
+      },
+      "Silber": {
+       "gewicht": 0.0361,
+       "quote": 0.086,
+       "wert": 27.57
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.0456,
+       "quote": 0.1477,
+       "wert": 59.62
+      }
+     }
+    },
+    {
+     "lauf": "2026-12-31",
+     "stand": "2026-12-31",
+     "depot": 9873.08,
+     "kosten": 0.17,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.0779,
+       "quote": 0.306,
+       "wert": 233.68
+      },
+      "SMI": {
+       "gewicht": 0.1686,
+       "quote": 0.5465,
+       "wert": 909.47
+      },
+      "Nestlé": {
+       "gewicht": 0.1234,
+       "quote": 0.1843,
+       "wert": 223.17
+      },
+      "Bitcoin": {
+       "gewicht": 0.0631,
+       "quote": 0.0201,
+       "wert": 10.68
+      },
+      "EUR/CHF": {
+       "gewicht": 0.4197,
+       "quote": 0.2307,
+       "wert": 959.3
+      },
+      "Gold": {
+       "gewicht": 0.0656,
+       "quote": 0.1539,
+       "wert": 95.76
+      },
+      "Silber": {
+       "gewicht": 0.0361,
+       "quote": 0.086,
+       "wert": 28.39
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.0456,
+       "quote": 0.1477,
+       "wert": 62.59
+      }
+     }
     }
    ]
   },
@@ -3901,51 +4093,51 @@
    "bargeld": -90.79209875093875,
    "positionen": {
     "S&P 500": {
-     "wert": 1155.2497884374247,
-     "kurs": 7430.93017578125,
-     "datum": "2026-12-24",
+     "wert": 1139.7825360888687,
+     "kurs": 7331.43994140625,
+     "datum": "2026-12-30",
      "quote": 1.0
     },
     "SMI": {
-     "wert": 1149.5390908945426,
-     "kurs": 15090.83984375,
-     "datum": "2026-12-23",
+     "wert": 1152.4390827355828,
+     "kurs": 15105.5302734375,
+     "datum": "2026-12-30",
      "quote": 1.0
     },
     "Nestlé": {
-     "wert": 1141.269134931709,
-     "kurs": 86.80999755859375,
-     "datum": "2026-12-23",
+     "wert": 1140.48036216682,
+     "kurs": 86.95999908447266,
+     "datum": "2026-12-30",
      "quote": 1.0
     },
     "Bitcoin": {
-     "wert": 1114.3025614558296,
-     "kurs": 49740.4296875,
-     "datum": "2026-12-27",
+     "wert": 1138.4914998765664,
+     "kurs": 50820.1796875,
+     "datum": "2026-12-31",
      "quote": 1.0
     },
     "EUR/CHF": {
-     "wert": 1154.315086785561,
-     "kurs": 0.9236299991607666,
-     "datum": "2026-12-24",
+     "wert": 1151.8655843353213,
+     "kurs": 0.9216700196266174,
+     "datum": "2026-12-31",
      "quote": 1.0
     },
     "Gold": {
-     "wert": 1128.9105314375868,
-     "kurs": 3651.5,
-     "datum": "2026-12-24",
+     "wert": 1102.786215428693,
+     "kurs": 3567.0,
+     "datum": "2026-12-31",
      "quote": 1.0
     },
     "Silber": {
-     "wert": 1077.665584695384,
-     "kurs": 42.810001373291016,
-     "datum": "2026-12-24",
+     "wert": 1063.4426539119186,
+     "kurs": 42.244998931884766,
+     "datum": "2026-12-31",
      "quote": 1.0
     },
     "Öl (WTI)": {
-     "wert": 1079.8779549745861,
-     "kurs": 80.62999725341797,
-     "datum": "2026-12-24",
+     "wert": 1080.6816047563045,
+     "kurs": 80.69000244140625,
+     "datum": "2026-12-31",
      "quote": 1.0
     }
    },
@@ -7560,28 +7752,214 @@
        "wert": 1079.88
       }
      }
+    },
+    {
+     "lauf": "2026-12-28",
+     "stand": "2026-12-28",
+     "depot": 8859.76,
+     "kosten": 0.0,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1155.25
+      },
+      "SMI": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1154.66
+      },
+      "Nestlé": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1146.26
+      },
+      "Bitcoin": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1081.52
+      },
+      "EUR/CHF": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1154.2
+      },
+      "Gold": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1116.33
+      },
+      "Silber": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1058.03
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1084.3
+      }
+     }
+    },
+    {
+     "lauf": "2026-12-29",
+     "stand": "2026-12-29",
+     "depot": 8850.19,
+     "kosten": 0.0,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1153.39
+      },
+      "SMI": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1150.62
+      },
+      "Nestlé": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1140.48
+      },
+      "Bitcoin": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1083.5
+      },
+      "EUR/CHF": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1154.64
+      },
+      "Gold": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1113.92
+      },
+      "Silber": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1073.13
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1071.31
+      }
+     }
+    },
+    {
+     "lauf": "2026-12-30",
+     "stand": "2026-12-30",
+     "depot": 8752.19,
+     "kosten": 0.0,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1149.42
+      },
+      "SMI": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1152.44
+      },
+      "Nestlé": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1140.48
+      },
+      "Bitcoin": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1089.45
+      },
+      "EUR/CHF": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1151.18
+      },
+      "Gold": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1097.78
+      },
+      "Silber": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1032.86
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1029.39
+      }
+     }
+    },
+    {
+     "lauf": "2026-12-31",
+     "stand": "2026-12-31",
+     "depot": 8879.18,
+     "kosten": 0.0,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1139.78
+      },
+      "SMI": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1152.44
+      },
+      "Nestlé": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1140.48
+      },
+      "Bitcoin": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1138.49
+      },
+      "EUR/CHF": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1151.87
+      },
+      "Gold": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1102.79
+      },
+      "Silber": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1063.44
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.125,
+       "quote": 1.0,
+       "wert": 1080.68
+      }
+     }
     }
    ]
   },
   "Trendfilter 200": {
-   "bargeld": 6130.773219505221,
+   "bargeld": 6884.003995233706,
    "positionen": {
-    "S&P 500": {
-     "wert": 757.8121274111782,
-     "kurs": 7430.93017578125,
-     "datum": "2026-12-24",
-     "quote": 1.0
-    },
     "SMI": {
-     "wert": 1643.9496924296654,
-     "kurs": 15090.83984375,
-     "datum": "2026-12-23",
+     "wert": 1648.0969552177598,
+     "kurs": 15105.5302734375,
+     "datum": "2026-12-30",
      "quote": 1.0
     },
     "Nestlé": {
-     "wert": 1195.2899862078934,
-     "kurs": 86.80999755859375,
-     "datum": "2026-12-23",
+     "wert": 1194.4638776604809,
+     "kurs": 86.95999908447266,
+     "datum": "2026-12-30",
      "quote": 1.0
     }
    },
@@ -11196,9 +11574,202 @@
        "wert": 0.0
       }
      }
+    },
+    {
+     "lauf": "2026-12-28",
+     "stand": "2026-12-28",
+     "depot": 9740.39,
+     "kosten": 0.0,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.0779,
+       "quote": 1.0,
+       "wert": 757.81
+      },
+      "SMI": {
+       "gewicht": 0.1686,
+       "quote": 1.0,
+       "wert": 1651.28
+      },
+      "Nestlé": {
+       "gewicht": 0.1234,
+       "quote": 1.0,
+       "wert": 1200.52
+      },
+      "Bitcoin": {
+       "gewicht": 0.0631,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "EUR/CHF": {
+       "gewicht": 0.4197,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Gold": {
+       "gewicht": 0.0656,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Silber": {
+       "gewicht": 0.0361,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.0456,
+       "quote": 0.0,
+       "wert": 0.0
+      }
+     }
+    },
+    {
+     "lauf": "2026-12-29",
+     "stand": "2026-12-29",
+     "depot": 9727.32,
+     "kosten": 0.0,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.0779,
+       "quote": 1.0,
+       "wert": 756.59
+      },
+      "SMI": {
+       "gewicht": 0.1686,
+       "quote": 1.0,
+       "wert": 1645.49
+      },
+      "Nestlé": {
+       "gewicht": 0.1234,
+       "quote": 1.0,
+       "wert": 1194.46
+      },
+      "Bitcoin": {
+       "gewicht": 0.0631,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "EUR/CHF": {
+       "gewicht": 0.4197,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Gold": {
+       "gewicht": 0.0656,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Silber": {
+       "gewicht": 0.0361,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.0456,
+       "quote": 0.0,
+       "wert": 0.0
+      }
+     }
+    },
+    {
+     "lauf": "2026-12-30",
+     "stand": "2026-12-30",
+     "depot": 9726.56,
+     "kosten": 0.75,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.0779,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "SMI": {
+       "gewicht": 0.1686,
+       "quote": 1.0,
+       "wert": 1648.1
+      },
+      "Nestlé": {
+       "gewicht": 0.1234,
+       "quote": 1.0,
+       "wert": 1194.46
+      },
+      "Bitcoin": {
+       "gewicht": 0.0631,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "EUR/CHF": {
+       "gewicht": 0.4197,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Gold": {
+       "gewicht": 0.0656,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Silber": {
+       "gewicht": 0.0361,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.0456,
+       "quote": 0.0,
+       "wert": 0.0
+      }
+     }
+    },
+    {
+     "lauf": "2026-12-31",
+     "stand": "2026-12-31",
+     "depot": 9726.56,
+     "kosten": 0.0,
+     "positionen": {
+      "S&P 500": {
+       "gewicht": 0.0779,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "SMI": {
+       "gewicht": 0.1686,
+       "quote": 1.0,
+       "wert": 1648.1
+      },
+      "Nestlé": {
+       "gewicht": 0.1234,
+       "quote": 1.0,
+       "wert": 1194.46
+      },
+      "Bitcoin": {
+       "gewicht": 0.0631,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "EUR/CHF": {
+       "gewicht": 0.4197,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Gold": {
+       "gewicht": 0.0656,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Silber": {
+       "gewicht": 0.0361,
+       "quote": 0.0,
+       "wert": 0.0
+      },
+      "Öl (WTI)": {
+       "gewicht": 0.0456,
+       "quote": 0.0,
+       "wert": 0.0
+      }
+     }
     }
    ]
   }
  },
- "bericht_gesendet": "2026-12-21"
+ "bericht_gesendet": "2026-12-21",
+ "bericht_erstellt": "2026-12-28"
 }

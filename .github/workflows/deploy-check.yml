@@ -59,6 +59,9 @@ jobs:
           python3 automation/ki_helfer_waechter_test.py
           python3 automation/ki_helfer_workflows_test.py
 
+      - name: Vorlagen-Artikel prüfen (Themenliste, Übersicht, keine Umleitung verdeckt eine Seite)
+        run: python3 automation/vorlagen_artikel_test.py
+
       - name: Push-Wiederholung der Workflows prüfen
         run: python3 automation/git_push_retry_test.py
 

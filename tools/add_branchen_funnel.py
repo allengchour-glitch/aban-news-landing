@@ -35,11 +35,11 @@ def _kit_slugs(lang: str = "de") -> set:
 KIT_SLUGS = _kit_slugs("de")
 KIT_SLUGS_EN = _kit_slugs("en")
 
-SHOP_GENERIC = ('Schon weiter? Fertige Branchen-Kits (Spickzettel + erprobte Prompts + '
+SHOP_GENERIC = ('Schon weiter? Fertige Branchen-Kits (Spickzettel + 5 allgemeine Prompts + '
                 'Datenschutz-Checkliste, CHF 12) findest du im '
                 '<a href="/shop.html" style="color:#b45309;font-weight:600;text-decoration:none">Shop →</a>')
 SHOP_TARGETED = ('Schon weiter? Es gibt ein fertiges Kit für deine Branche — Spickzettel, '
-                 'erprobte Prompts und Checkliste für CHF 12: '
+                 '5 allgemeine Prompts und Checkliste für CHF 12: '
                  '<a href="/shop.html#kit-{slug}" style="color:#b45309;font-weight:600;text-decoration:none">'
                  'Dein Branchen-Kit ansehen →</a>')
 
@@ -60,11 +60,11 @@ BLOCK_TMPL = """<aside {marker} style="max-width:760px;margin:2.5rem auto;paddin
 """
 
 
-SHOP_GENERIC_EN = ('Want more? Ready-made industry kits (cheat sheet + proven prompts + '
+SHOP_GENERIC_EN = ('Want more? Ready-made industry kits (cheat sheet + 5 general prompts + '
                    'checklist, €12) are in the '
                    '<a href="/en/shop.html" style="color:#b45309;font-weight:600;text-decoration:none">Shop →</a>')
 SHOP_TARGETED_EN = ('Want more? There\'s a ready-made kit for your industry — cheat sheet, '
-                    'proven prompts and checklist for €12: '
+                    '5 general prompts and checklist for €12: '
                     '<a href="/en/shop.html#kit-{slug}" style="color:#b45309;font-weight:600;text-decoration:none">'
                     'View your industry kit →</a>')
 

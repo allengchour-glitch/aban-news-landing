@@ -1,7 +1,8 @@
-import { SpaceView } from "./space-view.mjs?v=7fa29d836ef4";
-import { fleet } from "./fleet.mjs?v=f3c3dd3f92d1";
-import { FastFlightView } from "./fast-view.mjs?v=dc134e55ad67";
-import { FlightView as WebGLFlightView } from "./view.mjs?v=eb91e80742ef";
+import { AdaptiveScale } from "./timing.mjs?v=ee99b5d9a1ea";
+import { SpaceView } from "./space-view.mjs?v=2e5e9505b8d2";
+import { fleet } from "./fleet.mjs?v=4adeebcf4442";
+import { FastFlightView } from "./fast-view.mjs?v=71f0b51f292c";
+import { FlightView as WebGLFlightView } from "./view.mjs?v=506140f8b914";
 export class FlightView {
   constructor(container) {
     this.container = container;
@@ -18,11 +19,13 @@ export class FlightView {
     return this.active === this.fast ? this.fast.backend : null;
   }
   quality(mode) {
+    this.scale = new AdaptiveScale();
+    if (mode === "auto" && navigator.maxTouchPoints) this.scale.scale = 0.85;
     this.mode = mode;
     this.warning = "";
     {
       try {
-        if (!this.high) this.high = new WebGLFlightView(this.container);
+        if (!this.high) this.high = new WebGLFlightView(this.container, mode);
         this.active = this.high;
         this.high.quality(mode);
       } catch {
@@ -57,15 +60,29 @@ export class FlightView {
       }
       const r = this.high.renderer;
       this.active = this.high;
-      this.fast.canvas.hidden = true;
-      r.domElement.hidden = false;
+      if (!this.fast.canvas.hidden) this.fast.canvas.hidden = true;
+      if (r.domElement.hidden) r.domElement.hidden = false;
       if (!this.orbit) this.orbit = new SpaceView(r);
-      this.orbit.overlay.hidden = false;
-      const cap = this.mode === "high" ? 1.4 : this.mode === "low" ? 0.65 : 1;
+      if (this.orbit.overlay.hidden) this.orbit.overlay.hidden = false;
+      this.orbit.full = this.mode === "high";
+      this.orbit.low =
+        this.mode === "low" ||
+        (this.mode === "auto" && this.scale.scale <= 0.7);
+      if (this.mode === "auto" && args[2] === "game")
+        this.scale.sample(args[3]);
+      const cap =
+        this.mode === "high"
+          ? 2
+          : this.mode === "low"
+            ? 0.55
+            : this.scale.scale;
       const ratio = Math.min(
         cap,
         devicePixelRatio,
-        Math.sqrt(1380000 / (innerWidth * innerHeight)),
+        Math.sqrt(
+          (this.mode === "high" ? 3686400 : 1600000) /
+            (innerWidth * innerHeight),
+        ),
       );
       if (r.getPixelRatio() !== ratio) r.setPixelRatio(ratio);
       this.orbit.update(args[0], args[1], args[3], this.reduced);

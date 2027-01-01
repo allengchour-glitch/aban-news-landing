@@ -31,7 +31,24 @@
     /* ---------- Bildschleife ---------- */
     function takt(dt) { I.tick(); if (N.netz) N.netz.tick(dt); if (N.F && N.F.an) { N.F.tick(dt); return true; } return G.bild(dt) || N.menue.bild(dt); }
     N.vor = function (s, f) { for (var i = 0; i < s * 60; i++) { takt(1 / 60); if (f && f()) break; } neu = true; return i / 60; };
-    var vor = 0, erst = 0; function bild(t) { root.requestAnimationFrame(bild); var ms = t - vor; vor = t; if (d.hidden || N.steht && !neu) return; var dt = Math.min(0.1, Math.max(0.001, ms / 1000)), an = N.steht ? false : takt(dt); if ((an || neu) && B.scene) { B.male(); neu = false; if (an) B.guete(ms); if (erst < 3 && ++erst === 3) { warte.classList.add("fertig"); setTimeout(function () { warte.remove(); }, 600); } } }
+    var vor = 0, erst = 0, raumBild = 0, raumSzene, langsamBis = 0;
+    function bild(t) {
+      root.requestAnimationFrame(bild);
+      var ms = t - vor; vor = t;
+      if (d.hidden || N.steht && !neu) return;
+      var dt = Math.min(0.1, Math.max(0.001, ms / 1000)), an = N.steht ? false : takt(dt);
+      if ((!an && !neu) || !B.scene) return;
+      // Eingaben und Netz laufen auch dann weiter, wenn der Hintergrund kurz stillsteht.
+      if (N.menue.offen === "raum") {
+        if (ms > 90) langsamBis = t + 2500;
+        var pause = B.soft ? 1200 : t < langsamBis ? 100 : 0;
+        if (!neu && erst >= 3 && raumSzene === B.scene && t - raumBild < pause) return;
+        raumBild = t; raumSzene = B.scene;
+      } else raumSzene = null;
+      B.male(); neu = false;
+      if (an) B.guete(ms);
+      if (erst < 3 && ++erst === 3) { warte.classList.add("fertig"); setTimeout(function () { warte.remove(); }, 600); }
+    }
     N.wende(); d.body.dataset.geraet = I.geraet; N.menue.zeige("titel", {}, { still: 1 }); if (N.nachOeffnen) N.nachOeffnen(); root.requestAnimationFrame(function (t) { vor = t; bild(t); });
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start); else start();

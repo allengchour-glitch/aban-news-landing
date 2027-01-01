@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="traumhaus" lang="de">
 <head>
 <meta charset="utf-8">
 <!-- ⚡ Die beiden Bewohner-Modelle sind mit 3,1 und 3,5 MB die groessten Dateien der Seite und
@@ -53,7 +53,7 @@ canvas{display:block}
 .tag{font-size:.8rem;letter-spacing:3px;color:#5a7a9a;text-transform:uppercase;margin-bottom:6px}
 .btn{margin-top:12px;border:0;cursor:pointer;font-weight:800;font-size:1.1rem;padding:14px 34px;min-height:48px;border-radius:14px;color:#fff;background:var(--bern);box-shadow:0 10px 30px rgba(36,28,18,.28)}
 .profil-wahl{display:block;width:100%;margin-top:10px;padding:10px 14px;border:1px solid #d9dccd;border-radius:12px;background:#fff;color:#33413a;font:inherit;font-size:.92rem;text-align:left;cursor:pointer}
-.profil-wahl span{float:right;color:#7a857c;font-size:.82rem}.profil-wahl:hover,.profil-wahl:focus-visible{border-color:#2d5147;outline:none;box-shadow:0 0 0 3px rgba(45,81,71,.15)}
+.profil-wahl span{float:right;color:#49594f;font-size:.82rem}.profil-wahl:hover,.profil-wahl:focus-visible{border-color:#2d5147;outline:none;box-shadow:0 0 0 3px rgba(45,81,71,.15)}
 #profilDlg{position:fixed;inset:0;z-index:100000;background:rgba(24,32,28,.55);display:flex;align-items:center;justify-content:center;padding:16px}#profilDlg[hidden]{display:none}
 .profil-karte{background:#fbfaf4;color:#26322c;border-radius:18px;padding:22px;width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .profil-karte h2{margin:0 0 4px;font-size:1.3rem}.profil-hinweis{margin:0 0 14px;font-size:.86rem;color:#5d6a61}
@@ -395,9 +395,25 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 .pitem.on{border-color:#42694e;box-shadow:0 0 0 2px #42694e30}
 .grafik-profile{display:flex;gap:6px;flex-wrap:wrap}.grafik-profile button{flex:1;border:1px solid #d2d8c8;border-radius:8px;background:#f1f3e9;color:#405a47;padding:10px 8px;min-height:44px;font-weight:700;cursor:pointer}.grafik-profile button[aria-pressed="true"]{background:#305a45;color:#fff;border-color:#305a45}#start .grafik-hilfe{font-size:.72rem;margin:10px 0}.fps-wahl{font-size:.8rem;display:flex;align-items:center;gap:8px;min-height:32px}.fps-wahl input{accent-color:#305a45}
 </style>
-<script defer src="/js/arcade-presence.js?v=6"></script>
-<script defer src="/js/arcade-chat.js?v=1"></script>
-</head>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<style>#aban-recht{white-space:nowrap;opacity:1!important;background:#17293cdb!important}#aban-recht a{display:inline-flex;min-height:28px;align-items:center;padding:0 5px}</style>
+<style>
+#rotHint{background:radial-gradient(ellipse at top,#457760,#0c2826 85%)!important}
+#hochkant{border:1px solid #a5ceba;background:#153a34;color:#fff;border-radius:14px;padding:12px 22px;font:700 16px system-ui;min-height:48px;margin-top:12px}
+@media(orientation:portrait) and (max-width:900px){
+#start{overflow-y:auto;touch-action:pan-y}
+#start .start-play{min-width:0;width:100%;padding:18px}
+#start .start-house{max-height:16svh}
+#start h1{font-size:32px}
+#start .start-features{display:none}
+}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-2.5 2.5-6-6zM11.5 6.5l-8 8L6 17l8-8"/></symbol>
@@ -518,9 +534,10 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 </div>
 <div id="rotHint" style="position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;background:#241d15;color:#fff;text-align:center;padding:24px;font-size:1.1rem">
   <div style="font-size:3rem;animation:rotwig 1.5s infinite">📱↻</div>
-  <div style="margin-top:14px;font-weight:800">Dreh dein Handy quer!</div>
-  <div style="margin-top:6px;opacity:.8;font-size:.9rem">Im Querformat spielt sich Traumhaus am besten 🏡</div>
+  <div style="margin-top:14px;font-weight:800">Traumhaus</div>
+  <div style="margin-top:6px;opacity:.8;font-size:.9rem">Quer siehst du mehr vom Haus.</div>
   <button type="button" id="rotVoll" style="margin-top:18px;border:0;border-radius:14px;padding:12px 26px;font-weight:900;font-size:1rem;color:#241d15;background:#f3e9d6;cursor:pointer;min-height:48px">Vollbild &amp; quer</button>
+  <button type="button" id="hochkant">Hochformat nutzen</button>
 </div>
 <div id="hint"></div>
 <div id="gtaBanner"><div class="gb-band"><div class="gb-titel"></div><div class="gb-unter"></div></div></div>
@@ -656,9 +673,9 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <div class="overlay" id="start">
  <div class="start-shell">
   <section class="start-hero" aria-labelledby="startTitel">
-   <div class="tag">aban arcade · Lebenssimulation</div>
+   <div class="tag">Lebenssimulation</div>
    <h1 id="startTitel">Ein Platz für<br>deine <em>Träume.</em></h1>
-   <p>Baue dein Zuhause. Gestalte das Leben von Max &amp; Mia. Und entdecke die Stadt – in deinem Tempo.</p>
+   <p>Baue und gestalte dein Zuhause mit Max &amp; Mia.</p>
    <div class="start-house" aria-hidden="true">
     <svg viewBox="0 0 440 220" fill="none"><ellipse cx="224" cy="192" rx="186" ry="20" fill="#adc0a3"/><path d="M83 182L218 211L363 164L228 139Z" fill="#75936d"/><path d="M127 106L232 132V190L127 163Z" fill="#f8ead3"/><path d="M232 132L319 96V155L232 190Z" fill="#d1c2a8"/><path d="M110 111L178 40L247 123L232 139Z" fill="#2d5147"/><path d="M178 40L267 26L332 98L247 123Z" fill="#42695a"/><path d="M147 112L176 119V144L147 137Z" fill="#b1ccbf"/><path d="M160 115V140M147 124L176 131" stroke="#fff9eb" stroke-width="3"/><path d="M195 142L218 148V186L195 180Z" fill="#b77c4d"/><path d="M253 139L277 129V151L253 161ZM287 124L309 115V137L287 146Z" fill="#89aaa0"/><path d="M261 173L277 180L251 201L234 197Z" fill="#e9d7b6"/><path d="M85 164V119M349 165V106" stroke="#6b6847" stroke-width="6"/><circle cx="85" cy="104" r="25" fill="#5c8057"/><circle cx="349" cy="91" r="28" fill="#6f8e5b"/><circle cx="70" cy="116" r="18" fill="#70975f"/><circle cx="365" cy="104" r="20" fill="#567c51"/><path d="M284 49V22L296 20V62" fill="#c0a58b"/></svg>
    </div>
@@ -667,7 +684,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
   <section class="start-play" aria-label="Spiel starten">
    <div class="start-eyebrow">TRAUMHAUS</div>
    <h2>Mach es zu deinem.</h2>
-   <p class="start-sub">Dein nächstes Kapitel beginnt hier.</p>
+
    <button class="btn" id="soloBtn"><span id="soloLabel">Mein Spiel starten</span> <span aria-hidden="true">→</span></button>
    <button class="profil-wahl" id="profilBtn" type="button" aria-haspopup="dialog">👤 Profil: <b id="profilName">Spieler 1</b> <span>wechseln oder neu</span></button>
    <div id="ladeAnzeige" role="status" aria-live="polite">
@@ -746,9 +763,9 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=2"></script>
-<script src="/js/mp.js?v=duo4"></script>
+<script src="/js/mp.js?v=duo8"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=5"></script>
+<script src="/js/koop-wechsel.js?v=8"></script>
 <script src="/js/traumhaus-profil.js?v=1"></script>
 <link rel="stylesheet" href="/js/traumhaus-stadt.css?v=3">
 <script src="/js/traumhaus-stadt.js?v=5"></script>
@@ -762,7 +779,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 var THREE=window.THREE,W=innerWidth,H=innerHeight;
 var stadtSicht=window.TraumSicht?TraumSicht.create(THREE):null;
 var IS_TOUCH=navigator.maxTouchPoints>0;
-var renderer=new THREE.WebGLRenderer({antialias:true});
+
 /* 📱 Handy: Pixelratio auf 1.5 deckeln. Auf einem 3x-Display rendert die Szene sonst
    9x so viele Pixel wie noetig — die teuerste Einzelbremse auf dem Telefon. */
 var _mobil=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<820;
@@ -775,6 +792,7 @@ var _sparHandy=_grafikProfil==="spar"||_grafikProfil==="spar2"||(_mobil&&_grafik
 /* Stufe 2 (Runde 107): nach einem Grafikabsturz („nach paar sekunde nur weiss") startet das Spiel leichter —
    gesetzt vom Knopf „Leichter neu starten" (localStorage th_spar) oder per ?spar2. */
 var _sparStufe=!_sparHandy?0:((_grafikProfil==="spar2"||(!_grafikProfil&&(function(){try{return localStorage.getItem("th_spar")==="2";}catch(e){return false;}})()))?2:1);
+var renderer=new THREE.WebGLRenderer({antialias:_sparStufe<2});
 var LOD_SPAR=_sparStufe>1?0.6:(_sparHandy?0.75:1);   /* Ausblend-Abstaende in lodTakt */
 var LAMP_SPAR=_sparStufe>1?1:2;   /* Punktlichter im Shader (jedes kostet JEDEN Bildpunkt jedes Standard-Materials) */
 var ZOOM_MAX=_sparStufe>1?60:(_sparHandy?80:135);   /* ⚠️ main bei Zoom 135 (probe-bildlast „Weit"): 9'821 Zeichenaufrufe je Bild */
@@ -856,7 +874,9 @@ function _halmTex(){
   c.fillStyle=g;c.fillRect(0,0,4,64);
   var t=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!==undefined)t.encoding=THREE.sRGBEncoding;
   _halmTexObj=t;return t;}
-var scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd0ea);scene.fog=new THREE.Fog(0x9fd0ea,130,340);
+var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"traumhaus");
+scene.background=new THREE.Color(0x9fd0ea);scene.fog=new THREE.Fog(0x9fd0ea,130,340);
 /* 📱 DIE SZENE SELBST NICHT AUTO-AKTUALISIEREN (Runde 106, User: „1 fps habe ich bei traumhaus").
    three.js ruft vor jedem Bild scene.updateMatrixWorld(). Steht die SZENE auf matrixAutoUpdate (Vorgabe), rechnet sie
    ihre eigene Matrix neu, setzt damit matrixWorldNeedsUpdate und reicht `force=true` an JEDEN Nachfahren weiter —
@@ -1425,17 +1445,24 @@ rasen.rotation.x=-Math.PI/2;rasen.position.y=-0.05;rasen.receiveShadow=true;scen
 (function bodenVariation(){
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
   var BLOT=[[52,84,36],[92,120,48],[40,66,28],[150,148,88],[112,92,60],[70,104,42]];
-  function blotchTex(n,aMax){var cv=document.createElement("canvas");cv.width=cv.height=512;var c=cv.getContext("2d");
-    for(var i=0;i<n;i++){var x=rnd()*512,y=rnd()*512,r=30+rnd()*85,t=BLOT[(rnd()*BLOT.length)|0];
+  /* 🌿 Eigene Palette fuer die Wiese am Grundstueck: die gemischte BLOT-Palette enthaelt
+     Stroh und Erde. 46 Flecken ueberlagern sich dort zu einem grauen Schleier — die
+     Wiese kam als Mint heraus statt als Gruen. Hier nur Gruentoene, hell bis dunkel. */
+  var BLOT_WIESE=[[24,78,18],[52,116,26],[18,60,14],[78,126,30],[34,92,22],[60,104,20]];
+  function blotchTex(n,aMax,pal){pal=pal||BLOT;var cv=document.createElement("canvas");cv.width=cv.height=512;var c=cv.getContext("2d");
+    for(var i=0;i<n;i++){var x=rnd()*512,y=rnd()*512,r=30+rnd()*85,t=pal[(rnd()*pal.length)|0];
       var g=c.createRadialGradient(x,y,2,x,y,r);var a=(0.12+rnd()*aMax);
       g.addColorStop(0,"rgba("+t[0]+","+t[1]+","+t[2]+","+a.toFixed(2)+")");
       g.addColorStop(1,"rgba("+t[0]+","+t[1]+","+t[2]+",0)");
       c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.283);c.fill();}
-    return new THREE.CanvasTexture(cv);}
+    /* Farben im Canvas sind sRGB. Ohne diese Angabe liest three.js sie als linear und
+       hellt sie beim Ausgeben auf: aus Gruen wurde ein blassgrauer Schleier ueber der
+       ganzen Wiese (gemessen: schwarzer Rasen kam mit 104|117|114 heraus). */
+    var tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;return tx;}
   function overlay(w,h,y,tex){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
     _standardMat({map:tex,transparent:true,roughness:1,depthWrite:false}));
     m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);return m;}
-  overlay(GW*CS+60,GH*CS+60,-0.035,blotchTex(46,0.3)); // nahe Wiese — traegt jetzt die grossflaechige Variation
+  overlay(GW*CS+60,GH*CS+60,-0.035,blotchTex(46,0.3,BLOT_WIESE)); // nahe Wiese — traegt jetzt die grossflaechige Variation
   /* 🌱 MAEHSTREIFEN auf dem Baugrundstueck. Es ist die groesste zusammenhaengende
      Flaeche der Karte und das Erste, was man beim Start sieht — und es war ein
      einziges gleichmaessiges Gruen. Streifen wie nach dem Rasenmaeher geben ihm
@@ -3243,6 +3270,12 @@ function updRauch(dt){if((++_rauchFrame&1))return;var pp=rauchGeo.attributes.pos
   function _aufwaermen(){
     if(typeof renderer.initTexture!=="function")return;  /* initTexture gibt es seit r117 */
     var neu=_warmSammeln(),imSpiel=!!window._running;
+    // Auf kleinen Geräten nicht neun Stadtansichten vor dem Verbindungsaufbau zeichnen.
+    if(_sparStufe>1&&!imSpiel){
+      _warmSchlange=_warmSchlange.concat(neu.tex);
+      _warmTakt();
+      return;
+    }
     if(neu.mats>0&&!imSpiel){
       try{renderer.compile(scene,camera);}catch(e){}
       _warmZeichnen();}
@@ -3552,7 +3585,11 @@ function updRauch(dt){if((++_rauchFrame&1))return;var pp=rauchGeo.attributes.pos
 })();
 // ---- Wetter & Jahreszeiten ----
 var wetter="sonne";
-var SAISON=[["Frühling",0xb8e0a0,"i-blossom"],["Sommer",0xaecf7d,"i-sun"],["Herbst",0xe8c088,"i-leaf"],["Winter",0xdfe8f2,"i-snow"]]; // gruener Tint gegen Stroh-Look
+/* 🌿 Umgebung (Dez. 2026): Fruehling und Sommer satter. Gemessen im Bild (Sonne, 10:30):
+   das Grundstueck kam mit 0xb8e0a0 als graues Mint (151|181|149) heraus, der Park daneben
+   als Gruen (155|191|123). Die Kachel wird linear gelesen und sRGB ausgegeben, darum
+   braucht der Tint deutlich weniger Rot und Blau, als man am Hexwert erwartet. */
+var SAISON=[["Frühling",0x7fc45c,"i-blossom"],["Sommer",0x86b84e,"i-sun"],["Herbst",0xe8c088,"i-leaf"],["Winter",0xdfe8f2,"i-snow"]]; // gruener Tint gegen Stroh-Look
 function calcSaison(){return Math.floor((tag-1)/5)%4;}
 /* ❄️ Der Winter faerbte bisher nur den Rasen um. Jetzt haengt auch der Wintermarkt
    daran (Aufbau weiter unten, `_winterTeile`) — er steht nur in Saison 3 und ist die
@@ -4399,7 +4436,7 @@ if(THREE.GLTFLoader){["lp_tree.glb"].forEach(function(){
     g9.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
     g9.computeVertexNormals();return g9;})(),
       tuftMat=_standardMat({roughness:1,metalness:0,envMapIntensity:0.2,side:THREE.DoubleSide});
-  var NT=430,tuft=new THREE.InstancedMesh(tuftGeo,tuftMat,NT);tuft.receiveShadow=true;tuft.castShadow=false;
+  var NT=900,tuft=new THREE.InstancedMesh(tuftGeo,tuftMat,NT);tuft.receiveShadow=true;tuft.castShadow=false;
   var ti=0,c=new THREE.Color();
   for(var g=0;g<NT*3&&ti<NT;g++){
     var x=(Math.random()*2-1)*LX,z=(Math.random()*2-1)*LZ;
@@ -4418,10 +4455,10 @@ if(THREE.GLTFLoader){["lp_tree.glb"].forEach(function(){
   var flGeo=new THREE.SphereGeometry(0.11,6,5),
       flMat=_standardMat({roughness:0.7,metalness:0,transparent:true,opacity:1});
   window._flMat=flMat; // nachts ausfaden (sonst Rausch-Sprenkel im Dunkeln)
-  var NF=85,fl=new THREE.InstancedMesh(flGeo,flMat,NF);
+  var NF=260,fl=new THREE.InstancedMesh(flGeo,flMat,NF);
   var FCOL=[0xffd94a,0xff7ab0,0xb98cff,0xff5a4a,0xffe08a,0xffffff,0xffd94a,0xff7ab0,0xffb347,0xe86aa0]; // Weiss nur 1/10
   var fi=0;
-  var FC=[];for(var cz9=0;cz9<12;cz9++)FC.push([(Math.random()*2-1)*LX,(Math.random()*2-1)*LZ]);
+  var FC=[];for(var cz9=0;cz9<30;cz9++)FC.push([(Math.random()*2-1)*LX,(Math.random()*2-1)*LZ]);
   function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)*2;}
   for(var g2=0;g2<NF*4&&fi<NF;g2++){
     var C9=FC[(Math.random()*FC.length)|0];
@@ -4468,7 +4505,7 @@ function _stadtBoden(w,d,x,z,y){
 function _stadtGlasMat(i){
   i=((i%4)+4)%4;
   if(!_stadtGlas[i]){var m=_standardMat({color:[0x345661,0x4e6970,0x41636b,0x58757b][i],
-    roughness:0.24,metalness:0.08,emissive:0xffd59a,emissiveIntensity:0});
+    roughness:[.14,.21,.11,.18][i],metalness:.23,envMapIntensity:1.28,emissive:0xffd59a,emissiveIntensity:0});
     _stadtFarbton(m);if(i!==2)dorfFenster.push(m);_stadtGlas[i]=m;}
   return _stadtGlas[i];
 }
@@ -19376,6 +19413,7 @@ function vollbild(an){
         .catch(function(){});}catch(e){}
   }else{var x=document.exitFullscreen||document.webkitExitFullscreen;if(x)try{var q=x.call(document);if(q&&q.catch)q.catch(function(){});}catch(e){}}}
 document.getElementById("vollBtn").onclick=function(){vollbild();};
+document.getElementById("hochkant").onclick=function(){document.getElementById("rotHint").style.setProperty("display","none","important");window.dispatchEvent(new Event("resize"));};
 document.getElementById("rotVoll").onclick=function(){vollbild(true);};
 ["fullscreenchange","webkitfullscreenchange"].forEach(function(ev){document.addEventListener(ev,function(){
   var u=document.querySelector("#vollBtn use");if(u)u.setAttribute("href",_vollAn()?"#i-vollaus":"#i-voll");});});
@@ -19847,7 +19885,7 @@ function missionAktion(){
   if(m.step.holdSeconds&&!MISSION.hold){var p=spielerPos();MISSION.hold={id:m.active.id,step:m.active.step,t:0,x:p.x,z:p.z};simGeste(sims[meinSi()],'winken');hint('Reparatur läuft. Bleib kurz beim Technikpunkt.');return;}
   if(m.step.holdSeconds&&MISSION.hold.t<m.step.holdSeconds)return;
   var r=TraumMission.advance(m.state,{anchor:m.step.anchor,mode:fahren?'car':'foot',missionCar:driveCar===MISSION.car,heldSeconds:MISSION.hold?MISSION.hold.t:0});if(!r.ok)return;
-  stats.stadtMissionen=r.state;MISSION.hold=null;beep(800,.1,'triangle',.05);
+  stats.stadtMissionen=r.state;globalThis.Sternpass?.punkt();MISSION.hold=null;beep(800,.1,'triangle',.05);
   if(r.completed){MISSION.ring.visible=false;document.getElementById('missionHud').style.display='none';gpsWeg();var reward=r.reward?verdiene(r.reward,false):0;saveGame();simGeste(sims[meinSi()],'freude');
     rundeZeigen({symbol:m.def.symbol,titel:m.def.name+' geschafft!',wert:reward?'+'+reward+' $':'Erneut geschafft',text:r.firstCompletion?'Auftrag abgeschlossen · Fortschritt im Spielstand.':'Die Erstbelohnung hast du bereits erhalten. Wiederholungen bleiben kostenlos.',sterne:r.timely===false?2:3,nochmal:function(){missionMenue();}});
   }else{saveGame();missionGPS();hint(m.def.stages[r.state.active.step].title);}
@@ -21338,7 +21376,7 @@ document.getElementById("sucheBtn").onclick=function(){
                " style='display:block;width:100%;margin:0 0 6px;font-size:.92rem;padding:9px 14px;text-align:left"+(r.voll?";opacity:.45":"")+"'>"+
                "🎮 "+String(r.name).replace(/[<>&]/g,"")+" · Raum "+r.code+" · "+r.spieler+"/"+MAX_SP+(r.voll?" (voll)":"")+"</button>";}).join("");
     Array.prototype.forEach.call(box.querySelectorAll("button[data-i]"),function(b){
-      b.onclick=function(){var r=gefunden[+b.getAttribute("data-i")];if(!r.voll)beitreten(r.code);};});}
+      b.onclick=function(){var r=gefunden[+b.getAttribute("data-i")];if(!r.voll)beitreten(r.code,r.broker);};});}
   MP.suche("traumhaus",{fund:function(r){gefunden.push(r);zeichne();},
                         fertig:function(){zeichne();}});};
 function raumEroeffnen(belegt){

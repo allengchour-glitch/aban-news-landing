@@ -30,7 +30,7 @@
     function baue(w, def) {
       var q = G.spieler(), s = G.stand(), i, modus = w.modus || "kampagne", kampagne = modus === "kampagne"; N.karte.weg(); L = D.baue(kampagne && !def.tanz && N.P.G.einst.wild ? Object.assign({}, def, { wild: 1 }) : def); var nr = PF.IDS.indexOf(def.id), alt0 = kampagne && s && s.lv[def.id] || { g: 0 }; L.glimmer = nr < 0 ? 0 : nr * 3;
       L.k.forEach(function (o, j) { o.nr = L.glimmer + j; o.schon = !!(alt0.g >> j & 1); }); var h = w.halt, filme = w.kino ? [[w.kino[0], { welt: w.kino[3], rede: def.rede }, ""]] : w.filme ? w.filme : w.film === false || h ? [] : filmliste(def, s, modus, q); if (filme.length || L.boss) L.film = 1;
-      R = G.lauf = { def: def, L: L, modus: modus, zahl: q.zahl, namen: q.namen, art: q.art, eigen: q.eigen, netz: q.netz, s: s, w: w, frei: !L.tanz && !L.p.some(function (p) { return p.takt !== undefined; }), fluss: 0, flussMax: 0, flussT: 0, takt: 0, taktCk: 0, reihe: 0, reiheMax: 0, kette: [0, 0, 0, 0], kammer: {}, pfad: [], pfadOk: !h, hinter: [0, 0, 0, 0], stuerze: 0, tipp: 0, hilfe: false, schlaf: 0, ende: 0 };
+      R = G.lauf = { luft: [], luftBest: 0, def: def, L: L, modus: modus, zahl: q.zahl, namen: q.namen, art: q.art, eigen: q.eigen, netz: q.netz, s: s, w: w, frei: !L.tanz && !L.p.some(function (p) { return p.takt !== undefined; }), fluss: 0, flussMax: 0, flussT: 0, takt: 0, taktCk: 0, reihe: 0, reiheMax: 0, kette: [0, 0, 0, 0], kammer: {}, pfad: [], pfadOk: !h, hinter: [0, 0, 0, 0], stuerze: 0, tipp: 0, hilfe: false, schlaf: 0, ende: 0 };
       B.lade(L, { zahl: q.zahl, art: q.art, satz: q.satz, spur: q.spur, eigen: q.netz ? q.eigen : undefined }); st = R.st = K.neu(L, q.zahl); T.eigen = q.netz ? q.eigen : null; T.level(L, st); T.vorladen(L); I.tanz = !!L.tanz; stern = null;
       A.level(L, { boss: def.boss ? D.WELT[def.welt - 1].boss : "", jagd: modus === "jagd" }); A.koepfe(q.art.slice(0, q.zahl).map(function (a, j) { return { html: N.menue.gesicht(a, q.satz && q.satz[j] || "funke"), farbe: FARBE[a] }; })); A.namen(q.zahl > 1 ? q.namen.map(function (n, j) { return { name: n, farbe: FARBE[q.art[j]] }; }) : []);
       if (h) hole(h); if (R.netz) N.netz.level(R, L, st);
@@ -81,7 +81,7 @@
     }
     function zaehle(k, n) { var p = profil(); if (p) PF.zaehle(p, k, n); } function meiner(i) { return !R.netz || i === R.eigen; }
     function flussPlus(n) { if (L.tanz || st.won) return; R.fluss += n; R.flussT = 3.6; R.flussMax = Math.max(R.flussMax, R.fluss); } function flussEnde() { if (R.fluss >= 20) { var h = st.h[R.eigen || 0]; A.spruch("Fluss " + R.fluss, h.x, h.y + 1.6, R.fluss >= 60 ? "#ffd84a" : "#5ff0ff"); } R.fluss = 0; R.flussT = 0; }
-    function neueRunde() { B.abgleich(st); R.takt = R.taktCk; R.reihe = 0; if (stern) stern.i = 0; }
+    function neueRunde() { R.luft = []; B.abgleich(st); R.takt = R.taktCk; R.reihe = 0; if (stern) stern.i = 0; }
 
     /* zu weit hinten: die Lichtblase trägt nach vorn */
     function nachzuegler() { var b = B.blickfeld(); st.h.forEach(function (h, i) { if (!K.lebt(h) || !st.h.some(function (o, n) { return n !== i && K.lebt(o); })) { R.hinter[i] = 0; return; } var aus = Math.abs(h.x - b.x) > b.b + 0.5 || h.y < b.y - b.h - 1.5; R.hinter[i] = aus ? R.hinter[i] + DT : 0; if (R.hinter[i] > 0.9) { R.hinter[i] = 0; h.blase = 1; h.r = h.hk = -1; h.stp = 0; h.vx = h.vy = 0; ereignis({ k: "blase", i: i, x: h.x, y: h.y }); } }); }
@@ -91,8 +91,32 @@
     G.geste = gestik;
 
     /* ---------- was ein Ereignis für den Ablauf heisst ---------- */
+    // Ein Trick zählt einmal pro Flug. Erst eine sichere Landung gibt den Bonus.
+    function flug(e, i) {
+      if (L.tanz || st.won || i >= R.zahl) return;
+      var k = e.k, moves = R.luft[i];
+      if (k === "land" || k === "stampf") {
+        R.luft[i] = null;
+        if (!moves || moves.size < 2) return;
+        var n = moves.size, bonus = 2 * n + (k === "stampf" ? 2 : 0);
+        R.luftBest = Math.max(n, R.luftBest);
+        flussPlus(bonus);
+        var effekt = { k: "trick", x: e.x, y: e.y, i: i, n: n };
+        B.ereignis(effekt, st);
+        if (meiner(i)) {
+          T.ereignis(effekt, st);
+          A.spruch(n + " Tricks  +" + bonus, e.x, e.y + 2, n > 2 ? "#ffe050" : "#69ffff");
+        }
+      } else if (/^(sprung|tod|blase|zurueck|ziel)$/.test(k)) {
+        R.luft[i] = null;
+      } else if (/^(doppel|dash|segel|wand|feder|orb|seil|schiene|hopp)$/.test(k)) {
+        if (!moves) moves = R.luft[i] = new Set();
+        moves.add(k);
+      }
+    }
     function ereignis(e) {
       B.ereignis(e, st); T.ereignis(e, st); var i = e.i || 0, x = e.x, y = e.y, m = meiner(i), h = st.h[i];
+      flug(e, i);
       switch (e.k) {
         case "muenze": flussPlus(1); break;
         case "gegner": R.kette[i]++; flussPlus(3); if (m) { zaehle("gegner"); I.ruettle(0.4, 30, i); var p = profil(); if (p) PF.hoechst(p, "kette", R.kette[i]); } if (R.kette[i] > 1) A.spruch(R.kette[i] + " in Folge", x, y + 1, "#ffd84a"); break;
@@ -158,6 +182,7 @@
       var def = R.def, s = R.s, p = profil(), bits = 0, e, r = null, i; st.kern.forEach(function (n) { bits |= 1 << n; }); G.lage = "ergebnis"; I.stelle("menue"); A.zeige(false);
       e = { da: !st.zu, zeit: st.geh, sturz: st.tode, funken: L.m.length ? Math.round(100 * st.n / L.m.length) : 100, takt: L.tanz ? Math.min(100, Math.round(100 * R.takt / (L.tanz.length * R.zahl))) : 0, rest: L.frist ? L.frist - st.geh : 0, kern: bits, punkte: st.p, fluss: R.flussMax, weg: R.pfadOk && !R.netz && !L.tanz ? K.packe(R.pfad) : "" }; if (e.weg.length >= 4000) e.weg = "";
       if (R.modus === "kampagne") {
+        globalThis.Sternpass?.punkt();
         var a = s.lv[def.id]; e.kern |= a ? a.g : 0; if (s !== p && p) { var pw = p.weit, ph = p.halt; r = PF.werte(p, def, e); p.weit = pw; p.halt = ph; } var rs = PF.werte(s, def, e); if (!r) r = rs; else { r.neu = rs.neu; r.b = rs.b; r.alt = rs.alt; r.best = rs.best; r.erst = rs.erst; } if (st.tode === 0) { zaehle("heil"); if (def.boss) zaehle("bossheil"); } if (L.tanz && e.takt === 100) zaehle("taktvoll"); if (R.zahl === 4) zaehle("vier"); if (p) PF.hoechst(p, "fluss", R.flussMax);
       } else if (R.modus === "tag") { r = PF.tag(p, R.w.datum || PF.datum(), st.geh); p.funken += st.p; r.lohn += st.p; }
       else if (R.modus === "bau") { zaehle("bau"); p.funken += Math.min(60, st.p); r = { lohn: Math.min(60, st.p) }; var b = p.bau[R.w.bau]; if (b && (!b.z || st.geh < b.z)) { r.best = !!b.z; b.z = Math.round(st.geh * 100) / 100; } } else r = { lohn: 0 };

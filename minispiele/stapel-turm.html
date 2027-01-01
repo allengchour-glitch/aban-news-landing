@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="stapel-turm" lang="de">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -56,9 +56,15 @@
   .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d97a1e}
   .big{font-size:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.15))}
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 </head>
 <body>
   <div class="top">
@@ -82,7 +88,7 @@
   </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
-<script src="/js/minispiele-mix/duo.js?v=2"></script>
+<script src="/js/minispiele-mix/duo.js?v=939d4d2dcea8"></script>
 <script>
 (function(){
   "use strict";
@@ -186,6 +192,7 @@
       if(curX+curW>right){ falling.push({x:right,w:(curX+curW)-right,y:curY,vy:0,vx:2,c:pl,rot:0}); }
       t.push({x:left,w:overlap,c:pl});
     }
+    if(t.length>1&&overlap>=prevW*.96)hint.textContent="Punktlandung!";
     flash=1; window.MiniSound?.cue("drop");
     moving=false;
     afterPlace(pl,false);
@@ -250,6 +257,12 @@
     /* Glanzkante oben */
     ctx.fillStyle="rgba(255,255,255,.4)";
     roundRect(x+4,y+3,Math.max(6,w-8),4,2); ctx.fill();
+    // Fensterband des Turms. Das Muster bleibt beim Stapeln fest am Stockwerk.
+    if(h>15)for(var k=7;k<w-9;k+=11){
+      ctx.fillStyle="#18234494";ctx.fillRect(x+k,y+8,7,h-14);
+      ctx.fillStyle=(k+i*3)%7<4?"#ffe399":"#8fcee4";
+      ctx.fillRect(x+k+1,y+9,5,h-16);
+    }
     /* dunkle Kante unten */
     ctx.fillStyle="rgba(0,0,0,.12)";
     roundRect(x+3,y+h-8,Math.max(6,w-6),4,2); ctx.fill();
@@ -278,6 +291,15 @@
     drawCloud(W*0.2,H*0.1,1);
     drawCloud(W*0.62,H*0.2,0.7);
 
+    // Stadt in zwei Tiefenebenen hinter den Türmen.
+    for(var layer=0;layer<2;layer++){
+      for(var house=0;house<15;house++){
+        var left=house*W/14-layer*8, roof=H*(.64+layer*.12+.15*Math.sin(house*13.7+layer));
+        ctx.fillStyle=layer?"#323362ac":"#6e578c8c";ctx.fillRect(left,roof,W/14+1,H-roof);
+        ctx.fillStyle="#fff2baed";
+        for(var row=0;row<4;row++)ctx.fillRect(left+4,roof+7+row*9,Math.max(2,W/42),4);
+      }
+    }
     /* Boden mit Verlauf */
     var bg=ctx.createLinearGradient(0,H-26,0,H);
     bg.addColorStop(0,"#9adb8f"); bg.addColorStop(1,"#6cc97e");
@@ -318,8 +340,18 @@
     }
 
     if(flash>0){
-      ctx.fillStyle="rgba(255,255,255,"+(flash*0.4)+")";
-      ctx.fillRect(0,0,W,H);
+      // Staub und Licht an der Fuge, ohne weißen Vollbildblitz.
+      var last=towers[current][towers[current].length-1];
+      if(last){
+        var y0=towerTopY(current)+blockH;
+        ctx.save();ctx.globalAlpha=flash;ctx.fillStyle="#fffaad";
+        ctx.fillRect(last.x,y0-2,last.w,3);
+        for(var k=0;k<12;k++){
+          var u=1-flash,side=k%2?1:-1;
+          ctx.fillRect(last.x+(k%2?last.w:0)+side*u*(12+k*2),y0-(24+k*3)*u+42*u*u,3,3);
+        }
+        ctx.restore();
+      }
     }
   }
   function drawCloud(cx,cy,s){

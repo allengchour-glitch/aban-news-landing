@@ -4,11 +4,12 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const origin = 'https://demo.invalid';
+const workbook = ['/ki-sichtbarkeit-audit', '/ki-sichtbarkeit-audit/', '/ki-sichtbarkeit-audit.html'];
 const kaufweg = [
   '/shop', '/shop.html#kit-demo', '/en/shop/', '/en/shop.html',
-  '/ki-sichtbarkeit-audit', '/notfall-ordner.html',
+  ...workbook, '/notfall-ordner.html', '/emergency-binder', '/emergency-binder/', '/emergency-binder.html',
   '/data/shop-products.json', '/data/shop-products-en.json?stand=neu',
-  '/js/shop-config.js', '/js/shop-config-en.js', '/js/kit-preis.js', '/js/checkout-config.js',
+  '/js/shop-config.js', '/js/shop-config-en.js', '/js/kit-preis.js', '/js/kit-download.js', '/js/checkout-config.js',
 ];
 const lieferung = [
   '/danke-kit', '/en/danke-kit.html', '/danke-kit.html?session_id=cs_test_demo',
@@ -20,7 +21,7 @@ const spiel = '/spiele.html';
 // Im HTTP-Cache müssen die Kaufdaten trotz der allgemeinen Tagesfrist
 // vor jeder Wiederverwendung mit dem Server abgeglichen werden.
 const regeln = readFileSync(new URL('../_headers', import.meta.url), 'utf8').split(/\r?\n/);
-for (const pfad of kaufweg.filter(p => p.startsWith('/data/') || p.startsWith('/js/'))) {
+for (const pfad of kaufweg.filter(p => p.startsWith('/data/') || p.startsWith('/js/') || workbook.includes(p))) {
   const datei = new URL(pfad, origin).pathname;
   let i = regeln.indexOf(datei);
   assert.ok(i >= 0, datei);
@@ -29,6 +30,11 @@ for (const pfad of kaufweg.filter(p => p.startsWith('/data/') || p.startsWith('/
     assert.equal(regeln[++i].trim(), '! Cache-Control', datei);
     assert.equal(regeln[++i].trim(), 'Cache-Control: no-cache, must-revalidate', datei);
   } else {
+    // Die öffentliche Checkout-Konfiguration steht beim Workbook direkt im HTML.
+    if (workbook.includes(datei)) {
+      assert.ok(i > regeln.indexOf('/*.html'));
+      assert.equal(regeln[++i].trim(), '! Cache-Control', datei);
+    }
     assert.equal(regeln[++i].trim(), 'Cache-Control: private, no-store', datei);
     assert.equal(regeln[++i].trim(), 'Cloudflare-CDN-Cache-Control: no-store', datei);
   }

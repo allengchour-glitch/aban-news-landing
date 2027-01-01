@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="prisma-rallye" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,15 +19,21 @@
 <link rel="preload" href="/js/neon-jump/schrift/titan-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/js/neon-jump/stil.css?v=1">
 <link rel="stylesheet" href="/js/prisma-rallye/stil.css?v=3">
-<script defer src="/js/arcade-presence.js?v=6"></script>
-<script defer src="/js/arcade-chat.js?v=1"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 </head>
 <body>
 <div id="warte" role="status"><p>Prisma Rallye</p></div>
 <canvas id="bild" aria-label="Prisma Rallye, Spielbild"></canvas>
 <div id="flaeche"></div>
 <main id="menue" hidden></main>
-<footer id="recht"><style>#recht{position:fixed;left:0;right:0;bottom:max(3px,env(safe-area-inset-bottom));z-index:60;text-align:center;font:12px/1.4 system-ui,sans-serif;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000a}#recht a{color:inherit;pointer-events:auto;padding:4px 6px;text-decoration:none;opacity:.8}body:not([data-blatt="titel"]) #recht{display:none}</style><a href="/spiele.html">Alle Spiele</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
+<footer id="recht"><style>#recht{position:fixed;left:0;right:0;bottom:max(3px,env(safe-area-inset-bottom));z-index:60;text-align:center;font:12px/1.4 system-ui,sans-serif;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000a}#recht a{color:inherit;pointer-events:auto;padding:4px 6px;text-decoration:none;opacity:.8}body:not([data-blatt="titel"]) #recht{display:none}</style><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <noscript><p style="padding:24px">Prisma Rallye braucht JavaScript.</p></noscript>
 <script src="/js/vendor/three.min.js" defer></script>
 <script src="/js/neon-jump/werk.js?v=1" defer></script>
@@ -43,10 +49,10 @@
 <script src="/js/prisma-rallye/kart.js?v=3" defer></script>
 <script src="/js/prisma-rallye/welt.js?v=3" defer></script>
 <script src="/js/prisma-rallye/effekte.js?v=1" defer></script>
-<script src="/js/prisma-rallye/buehne.js?v=3" defer></script>
+<script src="/js/prisma-rallye/buehne.js?v=9b49d9d32b05" defer></script>
 <script src="/js/prisma-rallye/eingabe.js?v=3" defer></script>
 <script src="/js/prisma-rallye/anzeige.js?v=3" defer></script>
-<script src="/js/prisma-rallye/spiel.js?v=3" defer></script>
+<script src="/js/prisma-rallye/spiel.js?v=64210f1e68db" defer></script>
 <script src="/js/prisma-rallye/menue.js?v=4" defer></script>
 <script src="/js/prisma-rallye/klangplan.js?v=1" defer></script>
 <script src="/js/prisma-rallye/klang.js?v=1" defer></script>
@@ -56,6 +62,6 @@
 <script src="/js/arcade-net.js?v=2" defer></script>
 <script src="/js/mp.js?v=duo6" defer></script>
 <script src="/js/prisma-rallye/netz.js?v=4" defer></script>
-<script src="/js/prisma-rallye/start.js?v=1" defer></script>
+<script src="/js/prisma-rallye/start.js?v=2" defer></script>
 </body>
 </html>

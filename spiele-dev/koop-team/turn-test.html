@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><title>TURN-Beweis (nur Relay)</title></head>
+<body>
+<h1>TURN-Beweis</h1>
+<pre id="log">Starte …</pre>
+<script>
+const log = (t) => { document.getElementById('log').textContent += '\n' + t; };
+(async () => {
+  try {
+    const r = await fetch('/api/umleitung');
+    const kopf = r.headers.get('X-Arcade-Turn');
+    const daten = await r.json();
+    log('Endpunkt X-Arcade-Turn: ' + kopf + ', Server: ' + (daten.iceServers || []).length);
+    if (!daten.iceServers || !daten.iceServers.length) { log('ERGEBNIS: KEINE SERVER'); return; }
+    const pc = new RTCPeerConnection({ iceServers: daten.iceServers, iceTransportPolicy: 'relay' });
+    pc.createDataChannel('beweis');
+    const gesehen = [];
+    pc.onicecandidate = (e) => {
+      if (e.candidate) { gesehen.push(e.candidate.type + '/' + e.candidate.protocol); log('Kandidat: ' + e.candidate.type + ' ' + e.candidate.protocol + ' ' + (e.candidate.address || '')); }
+      else {
+        const relay = gesehen.filter(g => g.startsWith('relay'));
+        log(relay.length ? 'ERGEBNIS: RELAY OK (' + relay.join(', ') + ')' : 'ERGEBNIS: KEIN RELAY-KANDIDAT');
+        document.title = relay.length ? 'RELAY OK' : 'KEIN RELAY';
+        pc.close();
+      }
+    };
+    pc.onicegatheringstatechange = () => log('Sammel-Status: ' + pc.iceGatheringState);
+    const angebot = await pc.createOffer();
+    await pc.setLocalDescription(angebot);
+    setTimeout(() => { if (document.title === 'TURN-Beweis (nur Relay)') { log('ERGEBNIS: ZEITUEBERSCHREITUNG'); document.title = 'ZEITUEBERSCHREITUNG'; } }, 20000);
+  } catch (e) { log('FEHLER: ' + e.message); }
+})();
+</script>
+</body>
+</html>

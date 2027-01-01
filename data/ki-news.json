@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T11:07:21Z",
+ "stand": "2027-01-01T12:42:52Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,75 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Hackintosh 2.0: Projekt bringt MacOS 27 auf Raspberry Pi 5 und Ampere-CPU",
-   "u": "https://www.golem.de/news/hackintosh-2-0-projekt-bringt-macos-27-auf-raspberry-pi-5-und-ampere-cpu-2612-216742.html",
+   "t": "Mobilität: Bahn will mit KI das Durchsagechaos an Bahnhöfen beenden",
+   "u": "https://www.golem.de/news/mobilitaet-bahn-will-mit-ki-das-durchsagechaos-an-bahnhoefen-beenden-2701-216862.html",
    "q": "Golem",
-   "d": "2026-12-27T10:58:01Z",
-   "s": "Der Hackintosh ist doch nicht tot: Mit KI bringen Entwickler Apples Betriebssystem auf den Raspberry Pi 5 sowie weitere ARM-Plattformen. (MacOS, Apple)",
+   "d": "2027-01-01T12:37:02Z",
+   "s": "Bei Störungen prasseln oft zahlreiche Ansagen auf Bahnreisende ein. Bahn-Chefin Palla will das mit individuellen Informationen per KI ändern. (Deutsche Bahn, KI)",
    "sprache": "de"
   },
   {
-   "t": "KI schickt immer mehr Menschen zum Giftnotruf",
-   "u": "https://www.heise.de/news/KI-Hinweise-treiben-Anrufe-beim-Giftnotruf-in-die-Hoehe-11572047.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-27T10:42:00Z",
-   "s": "Bei Fragen zu Pflanzen, Nahrung oder Chemikalien wird oft KI befragt. Das hat deutliche Auswirkungen für die Experten beim Giftnotruf.",
+   "t": "Neue Hinweise deuten darauf hin, dass KI-Modelle zu echter Theoriebildung fähig sind",
+   "u": "https://t3n.de/news/neue-hinweise-deuten-darauf-hin-dass-ki-modelle-zu-echter-theoriebildung-faehig-sind-1780295/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2027-01-01T10:50:05Z",
+   "s": "Noch vor wenigen Monaten bezweifelten viele, dass KI neue Ideen hervorbringen kann. Inzwischen haben selbst Skeptiker:innen ihre Meinung geändert. Ein Grund dafür ist die sogenannte Tensorgeometrie. w…",
    "sprache": "de"
   },
   {
-   "t": "Tanium Converge 2026: Dem KI-Wildwuchs begegnen",
-   "u": "https://www.heise.de/hintergrund/Tanium-Converge-2026-Dem-KI-Wildwuchs-begegnen-11571853.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-27T09:48:00Z",
-   "s": "Endpoint-Security-Spezialist Tanium nutzte seine Hauskonferenz, um Kurs in Richtung Agentic Defense zu setzen. Das hat auch mit den Usern zu tun. Ein Rückblick.",
-   "sprache": "de"
-  },
-  {
-   "t": "Universitäten: China setzt auf KI-Studiengänge statt auf Geisteswissenschaften",
-   "u": "https://www.golem.de/news/universitaeten-china-setzt-auf-ki-studiengaenge-statt-auf-geisteswissenschaften-2612-216741.html",
+   "t": "Theoretische Physik: OpenAI findet Hinweise auf unendlich viele mögliche Zukünfte",
+   "u": "https://www.golem.de/news/theoretische-physik-openai-findet-hinweise-auf-unendlich-viele-moegliche-zukuenfte-2701-216860.html",
    "q": "Golem",
-   "d": "2026-12-27T09:39:02Z",
-   "s": "Chinas Führung will bei Technik an den USA vorbeiziehen. Um das zu ermöglichen, sollen die Absolventenzahlen technischer Studiengänge steigen. (Bildung, Roboter)",
+   "d": "2027-01-01T10:50:02Z",
+   "s": "Eine KI von OpenAI liefert potenziell bahnbrechende Erkenntnisse zu Einsteins Relativitätstheorie und weiteren großen Rätseln der Wissenschaft. (OpenAI, KI)",
    "sprache": "de"
   },
   {
-   "t": "Methan-Lecks: Das unterschätzte Klimaproblem hinter dem KI-Boom",
-   "u": "https://t3n.de/news/methan-lecks-das-unterschaetzte-klimaproblem-hinter-dem-ki-boom-1779661/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-27T07:30:41Z",
-   "s": "Zahlreiche Rechenzentrums-Pläne in den USA sehen vor, die Anlagen netzunabhängig mit Strom zu versorgen – mithilfe spezieller Gasmotoren. Und genau das könnte eweiterlesen auf t3n.de",
+   "t": "Staubsaugen mit VR-Brille und KI: Wird aus Pflicht Vergnügen?",
+   "u": "https://www.heise.de/tests/Staubsaugen-mit-VR-Brille-und-KI-Wird-aus-Pflicht-Vergnuegen-11571695.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2027-01-01T07:08:00Z",
+   "s": "Mit einer VR-Brille soll Staubsaugen Spaß machen und obendrein gründlicher gelingen. Das verspricht die Mixed-Reality-App Dusty. Wir haben sie ausprobiert.",
    "sprache": "de"
   },
   {
-   "t": "Kostenlose Lightroom-Alternativen: Diese Open-Source-Tools solltet ihr kennen",
-   "u": "https://t3n.de/news/lightroom-alternativen-gratis-open-source-1771363/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-27T07:00:00Z",
-   "s": "Der Traum der kostenlosen, KI-generierten Lightroom-Alternative entpuppt sich bei genauerer Betrachtung leider doch als Luftschloss. Aber es gibt durchaus einigweiterlesen auf t3n.de",
-   "sprache": "de"
-  },
-  {
-   "t": "North Korean crypto hacks are reportedly powered by AI and social engineering",
-   "u": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+   "t": "AI is coming up with math that even experts find strange",
+   "u": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
    "q": "TechCrunch AI",
-   "d": "2026-12-26T21:30:32Z",
-   "s": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto e…",
+   "d": "2026-12-31T19:27:58Z",
+   "s": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
    "sprache": "en"
   },
   {
-   "t": "Study finds AI chatbots abandon safe medical advice when users push back",
-   "u": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+   "t": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "u": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
    "q": "TechCrunch AI",
-   "d": "2026-12-26T18:25:12Z",
-   "s": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+   "d": "2026-12-31T18:30:00Z",
+   "s": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
    "sprache": "en"
   },
   {
-   "t": "Im Livestream oder vor Ort: 17 spannende Vorträge auf dem Chaos Communication Congress",
-   "u": "https://netzpolitik.org/2026/im-livestream-oder-vor-ort-17-spannende-vortraege-auf-dem-chaos-communication-congress/",
+   "t": "KI-Agenten handeln Autopreise herunter – jetzt rüsten die Händler mit eigener KI auf",
+   "u": "https://t3n.de/news/ki-agenten-autokauf-preisverhandlung-1780287/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-31T14:39:09Z",
+   "s": "Wer mit fünf Autohäusern über den Preis für ein bestimmtes Auto verhandeln will, braucht Zeit und Geduld. Beides schien Marcus Kelley reichlich mitzubringen, als er sich bei den Kia-Händler:innen rund…",
+   "sprache": "de"
+  },
+  {
+   "t": "„Grief-Tech“ auf dem 40C3: Geschäft mit der Trauer und seine Risiken",
+   "u": "https://www.heise.de/news/Grief-Tech-auf-dem-40C3-Geschaeft-mit-der-Trauer-und-seine-Risiken-11511344.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-31T12:27:00Z",
+   "s": "KI-Avatare Verstorbener versprechen Trost, doch bei Abschaltungen droht ein „Second Loss“. Wir sprachen im Podcast mit Manuel Hofmann über „Grief-Tech“.",
+   "sprache": "de"
+  },
+  {
+   "t": "Job titles of the future: Neural implant trainer",
+   "u": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-30T10:00:00Z",
+   "s": "One morning in the summer of 2023, Nicholas Card sat down for the first of 84 training sessions with Casey Harrell, a climate activist whose speech was greatly impaired by amyotrophic lateral sclerosi…",
+   "sprache": "en"
+  },
+  {
+   "t": "Betriebsräte: Wie Angestellte KI-Bullshit am Arbeitsplatz stoppen können",
+   "u": "https://netzpolitik.org/2026/betriebsraete-wie-angestellte-ki-bullshit-am-arbeitsplatz-stoppen-koennen/",
    "q": "netzpolitik.org",
-   "d": "2026-12-25T07:08:51Z",
-   "s": "Szene vom 37C3. – CC-BY-NC 2.0: Karol Roller, Bearbeitung: netzpolitik.orgStudierende stürzen einen Autokraten, Aktivist*innen entlarven einen Spitzel und Betriebsräte bekämpfen KI. Wer nicht zu den V…",
+   "d": "2026-12-30T07:00:33Z",
+   "s": "Betriebsrätin tiamat auf der Bühne des 40C3. – CC-BY 4.0: 40C3Ausbeuterische Chef*innen hassen diese Tricks: Wenn sogenannte KI-Tools Angestellte überwachen, triezen oder ersetzen sollen, dann können …",
    "sprache": "de"
   }
  ]

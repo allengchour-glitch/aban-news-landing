@@ -55,7 +55,7 @@ function game({ station = false, mobile = false, savedLevel = "0" } = {}) {
     let source = m[2];
     if (source.includes("function buildLevel")) {
       const at = source.lastIndexOf("})();");
-      source = source.slice(0, at) + `window.__test={startGame,respawn,retryCheckpoint,setPaused,loop,freshP,
+      source = source.slice(0, at) + `window.__test={get gold(){return {coins,magnetUntil,elapsed,COINS}},startGame,respawn,retryCheckpoint,setPaused,loop,freshP,
         get players(){return PL},get input(){return inp},get rails(){return railState},get gates(){return GATES},get switches(){return SWITCHES},get checks(){return CHECKS},
         get platforms(){return PLAT},get goal(){return {x:goalX,y:goalY}},get level(){return curLvl},get running(){return running},get won(){return won},get deaths(){return deaths},get coins(){return coins},get elapsed(){return elapsed},get charge(){return portalCharge},
         levelStart(idx,coop){curLvl=idx;startGame(coop);}};\n` + source.slice(at);
@@ -206,4 +206,19 @@ test("Alle neun Einstiege sind von echten Plattformen mit Bewegung/Sprung erreic
       }
     }
   }
+});
+
+test("Der Magnet gilt für beide, sammelt auf Abstand und endet beim Neustart", () => {
+  const g = game();
+  g.h.startGame(true);
+  const gold = g.h.gold.COINS;
+  for (let i = 0; i < 3; i++) Object.assign(gold[i], { x: 3, y: 4 });
+  Object.assign(gold[3], { x: 11, y: 4 });
+  put(g.h.players[0], 3, 4);
+  put(g.h.players[1], 9, 4);
+  g.tick();
+  assert.equal(g.h.gold.coins, 4);
+  assert.equal(g.h.gold.magnetUntil - g.h.gold.elapsed, 5);
+  g.h.startGame(false);
+  assert.equal(g.h.gold.magnetUntil, 0);
 });

@@ -47,13 +47,35 @@
   }
   var kaesten = document.querySelectorAll('[data-aban-kit][data-kit-slug], a[data-rechner-kauf]');
   if (!kaesten.length) return;
+  // Auch direkte Kaufknöpfe beobachten. Bei Touch kommt der Fokus teils
+  // erst nach der Katalogantwort.
+  var gedrueckt = new WeakSet();
+  var links = Array.prototype.map.call(kaesten, function (kasten) {
+    return kasten.getAttribute('data-rechner-kauf') ? kasten : kasten.querySelector('[data-kit-kaufen]');
+  }).filter(Boolean);
+  function merken(event) { gedrueckt.add(event.currentTarget); }
+  function beobachten(start) {
+    links.forEach(function (link) {
+      ['pointerdown', 'mousedown', 'touchstart'].forEach(function (art) {
+        if (start) link.addEventListener(art, merken, { passive: true });
+        else link.removeEventListener(art, merken);
+      });
+    });
+  }
+  function gewaehlt(link) {
+    return gedrueckt.has(link) || document.activeElement === link || link.matches(':active');
+  }
+  beobachten(true);
   fetch('/data/shop-products.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (liste) {
       if (!Array.isArray(liste)) return;
       Array.prototype.forEach.call(kaesten, function (kasten) {
         var kurzname = kasten.getAttribute('data-rechner-kauf');
-        if (kurzname) return rechnerKauf(kasten, kurzname, liste);
+        if (kurzname) {
+          if (!gewaehlt(kasten)) rechnerKauf(kasten, kurzname, liste);
+          return;
+        }
         var slug = kasten.getAttribute('data-kit-slug');
         var treffer = liste.filter(function (x) { return x && x.slug === slug; });
         var knopf = kasten.querySelector('[data-kit-kaufen]');
@@ -67,21 +89,27 @@
         // erst auf der Shopkarte mit dem vollständigen Ersatzkatalog abgleichen.
         var frisch = stripeZiel(p.buy);
         var ziel = kaufziel(p.buy);
+        var text = typeof p.price === 'string' && p.price.trim() ? titel + ' — ' + p.price : '';
+        // Auch bei gleicher Stripe-Adresse einen inzwischen geänderten
+        // Preis oder Titel auf der eigenen Shopkarte neu wählen lassen.
+        var aktiv = gewaehlt(knopf);
+        var neueWahl = aktiv && text && text !== knopf.textContent;
         if (p.buy === '' || konflikt || anderweitigBelegt(liste, slug, frisch)
-            || (gebaut && ziel && frisch !== gebaut)) {
+            || (gebaut && ziel && (frisch !== gebaut || neueWahl))) {
           knopf.href = '/shop.html#kit-' + encodeURIComponent(slug);
           knopf.removeAttribute('target');
           knopf.removeAttribute('rel');
           knopf.textContent = titel + ' im Shop ansehen';
           kasten.setAttribute('aria-label', titel + ' im Shop ansehen');
-        } else if (ziel && typeof p.price === 'string' && p.price.trim()) {
+        } else if (ziel && text && !aktiv) {
           knopf.href = ziel;
           knopf.rel = 'noopener';
           knopf.target = '_blank';
-          knopf.textContent = titel + ' — ' + p.price;
+          knopf.textContent = text;
           kasten.setAttribute('aria-label', titel + ' kaufen');
         }
       });
     })
-    .catch(function () { /* Kasten bleibt mit den gebauten Werten stehen. */ });
+    .catch(function () { /* Kasten bleibt mit den gebauten Werten stehen. */ })
+    .then(function () { beobachten(false); });
 })();

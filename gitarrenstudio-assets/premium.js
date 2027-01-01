@@ -189,7 +189,7 @@ if (typeof document !== 'undefined') {
     const studioNav = document.querySelector('.studioNav');
     if (studioNav && !$('navProfil')) {
       const b = document.createElement('button');
-      b.id = 'navProfil'; b.innerHTML = '<svg><use href="#list"/></svg>Profil';
+      b.id = 'navProfil'; b.innerHTML = '<svg><use href="#person"/></svg>Profil';
       b.setAttribute('aria-haspopup', 'dialog');
       b.onclick = () => { const w = $('werLernt'); if (w) w.click(); };
       const downloads = $('pakete');
@@ -200,33 +200,41 @@ if (typeof document !== 'undefined') {
     const paths = document.querySelector('.paths');
     const links = document.querySelector('.layout .left');
     let mkSitzung = null, lgSitzung = null, stimme = null;
-    const neuerPfad = (id, text, ziel) => {
+    // Dialoge öffnen direkt am Lernplatz. Der aktive Kurs bleibt ausgewählt.
+    const werkzeug = (id, titel, symbol, panel, dialogId) => {
+      const d = document.createElement('dialog');
+      d.id = dialogId;
+      d.className = 'stundenDialog';
+      d.setAttribute('aria-labelledby', id + 'Titel');
+      d.innerHTML = '<div class="stundenKopf"><h2 id="' + id + 'Titel">' + titel + '</h2>' +
+        '<button class="dismiss" aria-label="' + titel + ' schliessen" autofocus><svg><use href="#close"/></svg></button></div>';
+      d.querySelector('button').onclick = () => d.close();
+      d.append(panel);
+      document.body.append(d);
       const b = document.createElement('button');
-      b.id = id; b.setAttribute('aria-pressed', 'false'); b.textContent = text;
-      b.onclick = () => {
-        const panel = $(ziel);
-        const offen = panel && !panel.hidden;
-        for (const p of ['mkPanel', 'lgPanel']) { const el = $(p); if (el) el.hidden = true; }
-        for (const x of ['mkPath', 'lgPath']) { const el = $(x); if (el) el.setAttribute('aria-pressed', 'false'); }
-        document.body.classList.remove('gs-fokus');
-        if (panel && !offen) { panel.hidden = false; b.setAttribute('aria-pressed', 'true'); document.body.classList.add('gs-fokus'); }
-      };
-      return b;
+      b.id = id;
+      b.type = 'button';
+      b.setAttribute('aria-controls', d.id);
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.innerHTML = '<svg aria-hidden="true"><use href="#' + symbol + '"/></svg>' + titel;
+      b.onclick = () => d.showModal();
+      paths.append(b);
+      return d;
     };
 
     if (paths && links) {
       /* Meisterklasse-Panel */
       const mk = document.createElement('section');
-      mk.id = 'mkPanel'; mk.className = 'mk-panel'; mk.hidden = true;
+      mk.id = 'mkPanel'; mk.className = 'mk-panel';
       mk.setAttribute('aria-label', 'Meisterklasse mit Daniel');
       mk.innerHTML = '<div class="mk-status" id="mkStatus" data-zustand="bereit" role="status"><i></i><span>Bereit</span></div>' +
-        '<div id="mkInhalt"><p class="mk-wahl">Wähle eine Etappe – Daniel hört live zu und gibt Feedback aus der echten Messung.</p><div class="mk-etappen" id="mkEtappen"></div>' +
+        '<div id="mkInhalt"><p class="mk-wahl">Wähle eine Etappe. Für eine Bewertung braucht Daniel gemessene Takte.</p><div class="mk-etappen" id="mkEtappen"></div>' +
         '<div class="mk-aktionen"><button type="button" id="mkWeiter" hidden>Weiter</button><button type="button" id="mkBewerten" hidden>Bewertung zeigen</button></div>' +
         '<div id="mkFeedback" role="status"></div></div>';
-      links.appendChild(mk);
+
       /* Live-Gespräch-Panel */
       const lg = document.createElement('section');
-      lg.id = 'lgPanel'; lg.className = 'lg-panel'; lg.hidden = true;
+      lg.id = 'lgPanel'; lg.className = 'lg-panel';
       lg.setAttribute('aria-label', 'Live-Video-Gespräch mit Daniel');
       lg.innerHTML = '<p class="lg-kennzeichnung" id="lgKennzeichnung"></p>' +
         '<div class="lg-buehne"><video id="lgEigen" autoplay muted playsinline hidden></video>' +
@@ -239,17 +247,12 @@ if (typeof document !== 'undefined') {
         '<button type="button" data-lg="Was mache ich falsch?">Was mache ich falsch?</button></div>' +
         '<form class="lg-eingabe" id="lgForm"><input id="lgText" type="text" autocomplete="off" placeholder="Daniel etwas sagen oder fragen …" aria-label="Nachricht an Daniel">' +
         '<button type="submit">Senden</button></form>' +
-        '<div class="lg-steuerung"><button type="button" id="lgStart">Gespräch starten</button>' +
+        '<div class="lg-steuerung"><button type="button" id="lgStart">Kamera und Mikro starten</button>' +
         '<button type="button" id="lgMikro" aria-pressed="false" disabled>Mikro</button>' +
         '<button type="button" id="lgKamera" aria-pressed="false" disabled>Kamera</button>' +
         '<button type="button" id="lgBeenden" class="lg-beenden" disabled>Beenden</button></div>';
-      links.appendChild(lg);
-
-      const proPfad = $('proPath');
-      const mkBtn = neuerPfad('mkPath', 'Meisterklasse', 'mkPanel');
-      const lgBtn = neuerPfad('lgPath', 'Live-Gespräch', 'lgPanel');
-      if (proPfad && proPfad.nextSibling) { paths.insertBefore(lgBtn, proPfad.nextSibling); paths.insertBefore(mkBtn, lgBtn); }
-      else { paths.appendChild(mkBtn); paths.appendChild(lgBtn); }
+      werkzeug('mkPath', 'Meisterklasse', 'meister', mk, 'mkDialog');
+      const live = werkzeug('lgPath', 'Live-Gespräch', 'mic', lg, 'lgDialog');
 
       /* Meisterklasse verdrahten */
       try {
@@ -258,9 +261,10 @@ if (typeof document !== 'undefined') {
           const etappenBox = $('mkEtappen');
           for (const e of mkSitzung.lektionen) {
             const b = document.createElement('button');
-            b.type = 'button'; b.textContent = e.titel + ' · ' + e.bpm + ' BPM';
+            b.type = 'button'; b.setAttribute('aria-pressed','false'); b.textContent = e.titel + ' · ' + e.bpm + ' BPM';
             b.onclick = () => {
               mkSitzung.starten(e.id);
+              for (const auswahl of etappenBox.children) auswahl.setAttribute('aria-pressed', String(auswahl === b));
               $('mkWeiter').hidden = false; $('mkBewerten').hidden = false;
               $('mkFeedback').textContent = 'Etappe gestartet bei ' + mkSitzung.tempo + ' BPM. Daniel wärmt mit dir auf.';
               const st = $('mkStatus'); st.dataset.zustand = mkSitzung.phase; st.querySelector('span').textContent = (typeof MK_STATUS_TEXT !== 'undefined' && MK_STATUS_TEXT[mkSitzung.phase]) || mkSitzung.phase;
@@ -296,27 +300,82 @@ if (typeof document !== 'undefined') {
         if (typeof LiveGespraech !== 'undefined') {
           if (typeof DanielStimme !== 'undefined') { try { stimme = new DanielStimme({}); } catch (_) { stimme = null; } }
           lgSitzung = new LiveGespraech({ stimme });
-          $('lgKennzeichnung').textContent = lgSitzung.kennzeichnung();
+          $('lgKennzeichnung').textContent = 'Daniel ist dein KI-Lehrer. Tippe für lokale Antworten oder wähle eine Frage. Die Kamera zeigt nur dein Spiegelbild. Zum Prüfen deines Spiels nutze den Toncheck.';
+          const hinweis = document.createElement('p');
+          hinweis.setAttribute('role','status');
+          $('lgStatus').after(hinweis);
+          const knoepfe = () => {
+            $('lgMikro').disabled = !lgSitzung.stream?.getAudioTracks().length;
+            $('lgKamera').disabled = !lgSitzung.stream?.getVideoTracks().length;
+            $('lgBeenden').disabled = !lgSitzung.stream;
+            $('lgStart').disabled = !!lgSitzung.stream;
+            $('lgMikro').setAttribute('aria-pressed', String(lgSitzung.mikroAn));
+            $('lgKamera').setAttribute('aria-pressed', String(lgSitzung.kameraAn));
+          };
           const zeigeVerlauf = () => {
             const box = $('lgVerlauf'); if (!box) return;
             box.replaceChildren(...lgSitzung.verlauf.map(v => { const p = document.createElement('p'); p.className = v.von === 'daniel' ? 'lg-daniel' : 'lg-schueler'; p.textContent = (v.von === 'daniel' ? 'Daniel: ' : 'Du: ') + v.text; return p; }));
-            $('lgStatus').textContent = lgSitzung.statusText();
+            box.scrollTop = box.scrollHeight;
+            $('lgStatus').textContent = lgSitzung.stream ? lgSitzung.statusText() : 'Textmodus';
           };
-          $('lgStart').onclick = async () => {
-            const r = await lgSitzung.starten({ video: true, audio: true });
-            const video = $('lgEigen');
-            if (lgSitzung.stream && video) { video.srcObject = lgSitzung.stream; video.hidden = !lgSitzung.kameraAn; }
-            $('lgMikro').disabled = $('lgKamera').disabled = $('lgBeenden').disabled = false;
-            $('lgMikro').setAttribute('aria-pressed', String(lgSitzung.mikroAn));
-            $('lgKamera').setAttribute('aria-pressed', String(lgSitzung.kameraAn));
-            if (r.hinweis) { const p = document.createElement('p'); p.textContent = r.hinweis; $('lgVerlauf').appendChild(p); }
+          let anfrage = 0;
+          const beenden = () => {
+            anfrage++;
+            if (lgSitzung.zustand !== 'aus' && lgSitzung.zustand !== 'beendet') stimme?.einAus(false);
+            lgSitzung.beenden();
+            $('lgEigen').srcObject = null;
+            $('lgEigen').hidden = true;
+            hinweis.textContent = '';
+            knoepfe();
             zeigeVerlauf();
           };
-          $('lgBeenden').onclick = () => { lgSitzung.beenden(); const v = $('lgEigen'); if (v) { v.srcObject = null; v.hidden = true; } zeigeVerlauf(); };
+          $('lgBeenden').onclick = beenden;
+          live.addEventListener('close', beenden);
+          window.addEventListener('pagehide', beenden);
+          $('lgStatus').textContent = 'Textmodus';
+          $('lgStart').onclick = async () => {
+            $('lgStart').disabled = true;
+            hinweis.textContent = 'Bitte erlaube Kamera und Mikrofon im Browser.';
+            const sitzung = new LiveGespraech({ stimme, lektion: window.Studio?.stand() });
+            const stand = ++anfrage;
+            stimme?.einAus($('dcTon')?.getAttribute('aria-pressed') !== 'false');
+            sitzung.verlauf = lgSitzung.verlauf.slice();
+            lgSitzung = sitzung;
+            const r = await sitzung.starten({ video: true, audio: true });
+            if (stand !== anfrage || !live.open) {
+              sitzung.beenden();
+              return;
+            }
+            const video = $('lgEigen');
+            video.srcObject = sitzung.stream;
+            video.hidden = !sitzung.kameraAn;
+            hinweis.textContent = r.hinweis || '';
+            knoepfe();
+            zeigeVerlauf();
+          };
           $('lgMikro').onclick = () => { lgSitzung.mikroUmschalten(); $('lgMikro').setAttribute('aria-pressed', String(lgSitzung.mikroAn)); };
           $('lgKamera').onclick = () => { lgSitzung.kameraUmschalten(); $('lgKamera').setAttribute('aria-pressed', String(lgSitzung.kameraAn)); const v = $('lgEigen'); if (v) v.hidden = !lgSitzung.kameraAn; };
-          $('lgForm').onsubmit = e => { e.preventDefault(); const t = $('lgText').value.trim(); if (!t) return; $('lgText').value = ''; lgSitzung.schuelerSagt(t); zeigeVerlauf(); };
-          for (const b of lg.querySelectorAll('[data-lg]')) b.onclick = () => { lgSitzung.schuelerSagt(b.dataset.lg); zeigeVerlauf(); };
+          const frage = text => {
+            if (!text) return;
+            stimme?.einAus($('dcTon')?.getAttribute('aria-pressed') !== 'false');
+            lgSitzung.gedaechtnis.tempo = window.Studio?.stand().bpm || lgSitzung.gedaechtnis.tempo;
+            const antwort = lgSitzung.schuelerSagt(text);
+            zeigeVerlauf();
+            const studio = window.Studio;
+            if (!studio) return;
+            if (antwort.aktion === 'tempo') studio.tempo(lgSitzung.gedaechtnis.tempo);
+            if (antwort.aktion === 'vormachen' || antwort.aktion === 'stelle-wiederholen') {
+              if (studio.stand().action) studio.stop();
+              if (antwort.aktion === 'vormachen') studio.tempo(Math.max(40, studio.stand().bpm - 6));
+              studio.vorspielen();
+            }
+          };
+          $('lgForm').onsubmit = e => {
+            e.preventDefault();
+            frage($('lgText').value.trim());
+            $('lgText').value = '';
+          };
+          for (const b of lg.querySelectorAll('[data-lg]')) b.onclick = () => frage(b.dataset.lg);
         }
       } catch (_) { /* Gespräch bleibt optional */ }
     }
@@ -342,9 +401,9 @@ if (typeof document !== 'undefined') {
           }
         } catch (_) { /* Check-Filter optional */ }
         if (empfehlung && empfehlung.uebung) {
-          const karte = document.createElement('div');
+          const karte = document.createElement('details');
           karte.className = 'fdj-karte'; karte.id = 'fdjKarte';
-          karte.innerHTML = '<small>Für dich jetzt · Daniel empfiehlt</small><strong></strong><span></span>';
+          karte.innerHTML = '<summary>Daniels Übungstipp</summary><strong></strong><span></span>';
           karte.querySelector('strong').textContent = empfehlung.uebung.titel;
           karte.querySelector('span').textContent = empfehlung.grund;
           const head = sidebar.querySelector('.courseHead');

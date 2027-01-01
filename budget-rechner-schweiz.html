@@ -102,13 +102,14 @@ footer a{color:var(--muted)}
       <li>Alle Einnahmen und Ausgaben mit dem richtigen Takt: monatlich, pro Quartal, halbjährlich, jährlich</li>
       <li><b>Rückstellung pro Posten:</b> wie viel für Steuern, Franchise, Ferien einzeln zurückzulegen ist</li>
       <li><b>Muss, Kann, Sparen</b> im Vergleich mit der 50/30/20-Regel, Warnung bei zu hohen Wohnkosten</li>
-      <li><b>Notreserve:</b> Ziel aus deinen festen Kosten und wie viele Monate du bis dahin brauchst</li>
-      <li>Export als Excel-Datei oder PDF, dazu eine Anleitung mit Tipps zum Steuern-Schätzen</li>
+      <li><b>Notreserve für drei Monate:</b> Der Plan zeigt, wie viel du nach Muss- und Kann-Ausgaben sparen kannst und wie lange du damit bis zum Ziel brauchst. Bleibt nichts übrig, zeigt er das an.</li>
+      <li>Budget als CSV-Datei für Excel exportieren oder über die Druckfunktion als PDF speichern</li>
+      <li>Anleitung zum Schätzen deiner Steuern</li>
     </ul>
     <p class="note">Eine HTML-Datei, läuft offline in jedem Browser, auch auf dem Handy. Deine Zahlen bleiben auf deinem Gerät. Planungshilfe, keine Finanzberatung.</p>
     <a class="btn" id="plan-kauf" href="/shop.html#kit-budget-plan" data-rechner-kauf="Budget-Plan Schweiz">Budget-Plan Schweiz im Shop ansehen</a>
     <p class="note">Sofort-Download nach der Zahlung. <a href="/agb.html">AGB &amp; Widerruf</a> · Schulden dazu? <a href="/schulden-oder-investieren.html">Schulden tilgen oder investieren</a></p>
-    <p class="note"><b>Alles zusammen günstiger:</b> Der <a href="/finanz-kompass-schweiz.html">Finanz-Kompass Schweiz</a> enthält Budget-Plan, Mietzins-Paket, Schulden-Plan und Hochzeits-Budget-Plan plus einen Gesamtplan mit Daten. CHF 24 statt 52.</p>
+    <p class="note"><b>Du möchtest eine Excel-Vorlage?</b> Im <a href="/finanz-kompass-schweiz.html#kaufen">Finanz-Kompass Schweiz</a> bekommst du zusätzlich XLSX-Vorlagen für Budget und Schulden. Für CHF 24 erhältst du Budget-Plan, Schulden-Plan, Mietzins-Paket, Hochzeits-Budget-Plan und einen Gesamtplan. Die vier Einzelprodukte kosten zusammen CHF 52.</p>
   </section>
 
   <h2>Häufige Fragen</h2>
@@ -147,12 +148,14 @@ footer a{color:var(--muted)}
     var rest = ein - aus;
     var reserveZiel = 3 * fix;
     var reserve = +plan.reserve || 0;
-    var sparMonat = gruppen.sparen + Math.max(rest, 0);
+    // Der Rest enthält den Sparwunsch bereits. Für die Reserve zählt nur,
+    // was nach Muss und Kann tatsächlich übrig bleibt.
+    var sparMonat = Math.max(0, ein - (gruppen.bedarf + gruppen.wunsch));
     var monateBisReserve = reserve >= reserveZiel ? 0 : (sparMonat > 0 ? Math.ceil((reserveZiel - reserve) / sparMonat) : null);
     var q = function (x) { return ein > 0 ? x / ein : 0; };
     return {
-      einnahmen: ein, ausgaben: aus, rest: rest, gruppen: gruppen,
-      anteile: { bedarf: q(gruppen.bedarf), wunsch: q(gruppen.wunsch), sparen: q(gruppen.sparen + Math.max(rest, 0)) },
+      einnahmen: ein, ausgaben: aus, rest: rest, gruppen: gruppen, sparMonat: sparMonat,
+      anteile: { bedarf: q(gruppen.bedarf), wunsch: q(gruppen.wunsch), sparen: q(sparMonat) },
       rueckstellung: rueck, wohnquote: q(wohnen), reserveZiel: reserveZiel, monateBisReserve: monateBisReserve,
       posten: posten.sort(function (a, b) { return b.monat - a.monat; })
     };

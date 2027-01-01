@@ -12,6 +12,20 @@
 #   Build output directory:   _site
 set -euo pipefail
 
+# Der Direktupload veröffentlicht immer auf main, auch bei einem Handstart.
+# Beim Git-Build setzt Cloudflare selbst den Zielzweig. Vor jeder Änderung
+# an _site abbrechen, wenn die geschützten Downloads nicht gebaut werden können.
+if [[ $# -gt 1 || ( $# -eq 1 && $1 != --produktion ) ]]; then
+  echo "Aufruf: bash build-pages.sh [--produktion]" >&2
+  exit 2
+fi
+if [[ ${1:-} == --produktion || ${CF_PAGES_BRANCH:-} == main ]]; then
+  if [[ ! ${DOWNLOAD_SALT:-} =~ [^[:space:]] ]]; then
+    echo "Hauptseite gestoppt. DOWNLOAD_SALT fehlt. Vor dem Wiederanlauf die vorhandene Konfiguration prüfen." >&2
+    exit 1
+  fi
+fi
+
 python3 tools/gen_markets_mini.py || true
 
 rm -rf _site
@@ -20,7 +34,7 @@ mkdir -p _site
 # Geschützte Kit-ZIPs aus DOWNLOAD_SALT (Cloudflare-Pages-Env) bauen →
 # downloads/kits/<sha256(slug:salt)[:24]>.zip, exakt wie kit-download.js sie ausliefert.
 # So funktioniert der Kauf-Download mit JEDEM dauerhaften Salt, ganz ohne GitHub Actions.
-# Ohne Salt weiterhin no-op; mit Salt darf ein unvollständiger Kit-Satz nicht live.
+# Nur die Vorschau darf ohne geschützte Pakete gebaut werden.
 if command -v python3 >/dev/null 2>&1; then
   # Wie bei der privaten Lieferprüfung nur mit den Projektmodulen und der
   # Standardbibliothek bauen. Eine fehlende Pflichtdatei stoppt vor dem Kopieren.
@@ -94,11 +108,18 @@ fi
 ( command -v python3 >/dev/null 2>&1 && python3 tools/build_feed.py ) || echo "build_feed übersprungen"
 
 # Portabel (kein rsync nötig): mit tar kopieren und dabei ausschließen.
+# Bei einer Vorschau ohne Schlüssel könnten noch ZIPs vom letzten Bau vorliegen.
+kit_filter=()
+if [[ -z ${DOWNLOAD_SALT:-} ]]; then
+  kit_filter=(--exclude='./downloads/kits')
+fi
 tar -cf - \
+  "${kit_filter[@]}" \
   --exclude='./.git' \
   --exclude='./.github' \
   --exclude='./_site' \
   --exclude='./node_modules' \
+  --exclude='./spiele-dev' \
   --exclude='./game' \
   --exclude='./video-prototypes' \
   --exclude='./reels' \
@@ -114,6 +135,13 @@ tar -cf - \
   --exclude='generate_sichtbarkeit_buch.*' \
   --exclude='./downloads/ki-sichtbarkeit-buch.pdf' \
   --exclude='./downloads/ki-sichtbarkeit-buch-en.pdf' \
+  --exclude='./downloads/notfall-ordner.pdf' \
+  --exclude='./downloads/notfall-ordner.zip' \
+  --exclude='./downloads/emergency-binder.pdf' \
+  --exclude='./downloads/emergency-binder.zip' \
+  --exclude='./downloads/finanz-kompass.zip' \
+  --exclude='./downloads/Budget-Plan-Anleitung.pdf' \
+  --exclude='./downloads/Schulden-Plan-Anleitung.pdf' \
   --exclude='ki-sichtbarkeit-buch*.epub' \
   --exclude='ki-sichtbarkeit-buch.zip' \
   --exclude='./downloads/packs' \
@@ -159,6 +187,8 @@ if [ -e _site/content ]; then echo "FEHLER: content/ ist im Deploy (bezahlte Pro
 # Der Generator und lokal erzeugte Vollversionen bleiben ausserhalb der Website.
 # Die freigegebenen Leseproben liegen getrennt unter downloads/.
 for privat in _site/produkt-imperium _site/generate_sichtbarkeit_buch.* \
+              _site/downloads/{notfall-ordner,emergency-binder}.{pdf,zip} _site/downloads/finanz-kompass.zip \
+              _site/downloads/{Budget,Schulden}-Plan-Anleitung.pdf \
               _site/__pycache__/generate_sichtbarkeit_buch.* \
               _site/downloads/ki-sichtbarkeit-buch.pdf _site/downloads/ki-sichtbarkeit-buch-en.pdf \
               _site/downloads/ki-sichtbarkeit-buch*.epub _site/downloads/ki-sichtbarkeit-buch.zip; do
@@ -184,12 +214,41 @@ python3 -B tools/buero/projektstatus.py _site/ki-buero.html
 python3 -B tools/buero/auto_reparatur.py _site --anwenden --bericht _site/buero-reparatur.json
 
 # Browser und Spiele-Worker müssen dieselben geprüften Regeln für den Kaufweg erhalten.
-for datei in _headers sw.js js/kit-preis.js js/checkout-config.js functions/api/kit-download.js; do
+for datei in _headers sw.js js/kit-preis.js js/kit-download.js js/checkout-config.js functions/api/kit-download.js; do
   if ! cmp -s "$datei" "_site/$datei"; then
     echo "FEHLER: $datei fehlt oder weicht vom geprüften Kauf- und Lieferweg ab." >&2
     exit 1
   fi
 done
+
+# Kauf- und Zahlungsprüfung dürfen nicht auf einen zweiten Skriptabruf warten.
+# Nur die oben abgeglichenen öffentlichen Skripte einbetten, keine Paketdaten.
+python3 -I -B - <<'PY'
+from pathlib import Path
+
+import sys
+
+site = Path('_site')
+sys.path.insert(0, str(Path('tools/entwicklerbuero').resolve()))
+from verbund import eintrag
+
+def einbetten(name, seiten, vor):
+    skript = (site / f'js/{name}.js').read_text(encoding='utf-8')
+    if not skript.strip() or '</script' in skript.lower() or '<!--' in skript:
+        raise SystemExit(f'{name} fehlt oder kann nicht sicher eingebettet werden.')
+    tag = f'<script src="/js/{name}.js"></script>'
+    for pfad in seiten:
+        seite = site / pfad
+        html = seite.read_text(encoding='utf-8')
+        if html.count(tag) != 1 or f'<script data-{name}' in html or html.index(tag) >= html.find(vor):
+            raise SystemExit(f'{seite} muss {name} genau einmal vor der Prüfung laden.')
+        seite.write_text(html.replace(tag, f'<script data-{name}>\n{skript}</script>'), encoding='utf-8')
+
+einbetten('kit-download', ('danke-kit.html', 'en/danke-kit.html'), 'fetch(api,')
+# Dieselbe statische Prüfung wie im Projektregister. Ein leerer Wert aktiviert den Katalog.
+eintrag(site, 'checkout-config.js', 'AUDIT_BUY_URL')
+einbetten('checkout-config', ('ki-sichtbarkeit-audit.html',), 'window.ABAN_CHECKOUT.AUDIT_BUY_URL')
+PY
 
 # Erst die fertige Ausgabe abgleichen. Die Kaufkarten müssen auch in
 # der Vorschau ohne geschützte Pakete zum gespeicherten Preis passen.
@@ -202,6 +261,11 @@ fi
 # Die Offline-Liste enthält die endgültigen Fassungen der Kursdateien.
 if [ -f _site/gitarrenstudio.html ]; then
   python3 -B tools/gitarre_offline.py _site
+fi
+
+if [[ -f spiele.html ]]; then
+  python3 -B tools/spielpakete.py _site/app-daten/v1 || exit 1
+  grep -Fq '/js/arcade-net.js' _site/spiele.html || exit 1
 fi
 
 echo "Dateien im Deploy: $(find _site -type f | wc -l)"

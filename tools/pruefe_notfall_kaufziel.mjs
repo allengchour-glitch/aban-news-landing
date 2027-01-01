@@ -74,35 +74,79 @@ assert.equal(typeof ziel, 'string');
 const liste = JSON.parse(readFileSync(new URL('data/shop-products.json', datei), 'utf8'));
 await pruefen('Tatsächliche Shopzuordnung', {ziel, liste, config, erlaubt:!!ziel, abrufe:ziel ? 1 : 0});
 
-const anfrage = new URL(mail);
-assert.equal(anfrage.pathname, 'hallo@abannews.com');
-assert.equal(anfrage.searchParams.get('subject'), 'Der Notfall-Ordner');
-assert.equal(html.match(/id="empfaenger">([^<]+)</)[1], anfrage.pathname);
-assert.equal(html.match(/<textarea id="anfragetext"[^>]*>([^<]+)</)[1], anfrage.searchParams.get('body'));
-const kopiercode = skripte.find(s => s.includes('navigator.clipboard.writeText'));
-for (const id of ['empfaenger','anfragetext']) {
-  assert.ok(html.includes('data-kopie="' + id + '" hidden'));
-  const inhalt = id === 'empfaenger' ? anfrage.pathname : anfrage.searchParams.get('body');
-  let kopie, markiert, klick;
-  const feld = id === 'empfaenger' ? {id, textContent:inhalt} : {id, value:inhalt, select(){markiert=this;}};
-  const status = {};
-  const knopf = {hidden:true, dataset:{kopie:id}, addEventListener(art,aktion){if (art==='click') klick=aktion;}};
-  const document = {
-    querySelectorAll:s=>s === '[data-kopie]' ? [knopf] : [],
-    getElementById:k=>k === id ? feld : k === 'kopierstatus' ? status : null
-  };
-  const window = {getSelection:()=>({selectAllChildren:el=>{markiert=el;}})};
-  const navigator = {clipboard:{writeText:async wert=>{kopie=wert;}}};
-  vm.runInNewContext(kopiercode, {window, document, navigator});
-  assert.equal(knopf.hidden, false);
-  assert.equal(kopie, undefined);
-  await klick();
-  assert.equal(kopie, inhalt);
-  navigator.clipboard.writeText = async()=>{throw Error('gesperrt');};
-  await klick();
-  assert.equal(markiert, feld);
-  assert.match(status.textContent, /von Hand/);
+async function pruefeAnfrage(html, mail, betreff, manuell) {
+  const anfrage = new URL(mail);
+  assert.equal(anfrage.pathname, 'hallo@abannews.com');
+  assert.equal(anfrage.searchParams.get('subject'), betreff);
+  assert.equal(html.match(/id="empfaenger">([^<]+)</)[1], anfrage.pathname);
+  assert.equal(html.match(/<textarea id="anfragetext"[^>]*>([^<]+)</)[1], anfrage.searchParams.get('body'));
+  const skripte = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
+  const kopiercode = skripte.find(s => s.includes('navigator.clipboard.writeText'));
+  for (const id of ['empfaenger','anfragetext']) {
+    assert.ok(html.includes('data-kopie="' + id + '" hidden'));
+    const inhalt = id === 'empfaenger' ? anfrage.pathname : anfrage.searchParams.get('body');
+    let kopie, markiert, klick;
+    const feld = id === 'empfaenger' ? {id, textContent:inhalt} : {id, value:inhalt, select(){markiert=this;}};
+    const status = {};
+    const knopf = {hidden:true, dataset:{kopie:id}, addEventListener(art,aktion){if (art==='click') klick=aktion;}};
+    const document = {
+      querySelectorAll:s=>s === '[data-kopie]' ? [knopf] : [],
+      getElementById:k=>k === id ? feld : k === 'kopierstatus' ? status : null
+    };
+    const window = {getSelection:()=>({selectAllChildren:el=>{markiert=el;}})};
+    const navigator = {clipboard:{writeText:async wert=>{kopie=wert;}}};
+    vm.runInNewContext(kopiercode, {window, document, navigator});
+    assert.equal(knopf.hidden, false);
+    assert.equal(kopie, undefined);
+    await klick();
+    assert.equal(kopie, inhalt);
+    navigator.clipboard.writeText = async()=>{throw Error('gesperrt');};
+    await klick();
+    assert.equal(markiert, feld);
+    assert.match(status.textContent, manuell);
+  }
 }
+
+await pruefeAnfrage(html, mail, 'Der Notfall-Ordner', /von Hand/);
 assert.match(html, /id="direktkauf" hidden><a class="btn" id="checkout">/);
 assert.equal(JSON.parse(produkt).offers.availability, undefined);
+
+// Die englische Ausgabe hat eine eigene Datei und einen eigenen Zahlungsweg.
+const en = readFileSync(new URL('emergency-binder.html', datei), 'utf8');
+const [, enMail] = en.match(/id="buybtn" href="(mailto:[^"]+)">Ask by email<\/a>/);
+await pruefeAnfrage(en, enMail.replaceAll('&amp;', '&'), 'The Emergency Binder', /manually/);
+assert.doesNotMatch(en, /Instant download|Payment via Lemon Squeezy/i);
+assert.match(en, /href="\/downloads\/emergency-binder-preview\.pdf" download/);
+const [, freigabe] = en.match(/id="direct" hidden><a class="btn" id="checkout" data-checkout-id="([^"]*)">/);
+const [, enPreis] = en.match(/<div class="price">([^<]+)<small>/);
+const enCode = [...en.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].find(m=>m[1].includes('NOTFALL_EN_BUY_URL'))[1];
+const testId = '11111111-2222-4333-8444-555555555555';
+const testLink = 'https://abannews.lemonsqueezy.com/checkout/buy/' + testId;
+
+function pruefeEnglisch(kennung, config, erlaubt=false, preis=enPreis) {
+  const direct = {hidden:true};
+  const checkout = {dataset:{checkoutId:kennung}};
+  const document = {
+    getElementById:id=>({direct,checkout})[id],
+    querySelector:s=>s === '.buybox .price' ? {firstChild:{nodeValue:preis}} : null
+  };
+  vm.runInNewContext(enCode, {window:{ABAN_CHECKOUT:config}, document, URL});
+  assert.equal(direct.hidden, !erlaubt);
+  assert.equal(checkout.href, erlaubt ? config.NOTFALL_EN_BUY_URL : undefined);
+  anzahl++;
+}
+
+const testKauf = {NOTFALL_EN_BUY_URL:testLink};
+pruefeEnglisch(testId, undefined);
+pruefeEnglisch('', testKauf);
+pruefeEnglisch(testId, testKauf, true);
+pruefeEnglisch(testId, testKauf, false, '€29');
+for (const url of ['', '#', link, testLink+'?demo', testLink.replace('1111','2222'), testLink.replace('abannews.', 'andere.')]) {
+  pruefeEnglisch(testId, {NOTFALL_EN_BUY_URL:url});
+}
+for (const url of [testLink, testLink+'?ref=demo', testLink+'/#kauf']) {
+  pruefeEnglisch(testId, {...testKauf, MONITOR_ABO_URL:url});
+}
+assert.equal(typeof config.NOTFALL_EN_BUY_URL, 'string');
+pruefeEnglisch(freigabe, config, !!config.NOTFALL_EN_BUY_URL);
 console.log(anzahl + ' Kaufzielprüfungen für den Notfall-Ordner bestanden.');

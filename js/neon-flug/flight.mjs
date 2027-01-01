@@ -1,11 +1,12 @@
-import { fly, missions } from "./space.mjs?v=34595cdd9764";
-import { sectors } from "./fleet.mjs?v=f3c3dd3f92d1";
+import { fly, missions } from "./space.mjs?v=3f9388df0744";
+import { sectors } from "./fleet.mjs?v=4adeebcf4442";
 import {
   frameTime,
+  orbitFrame,
   PresentationClock,
   predictPilot,
   SnapshotGate,
-} from "./timing.mjs?v=216b2d864628";
+} from "./timing.mjs?v=ee99b5d9a1ea";
 import {
   ROLES,
   MODULES,
@@ -38,9 +39,9 @@ import {
   validSnapshot,
   routeCache,
   eventX,
-} from "./core.mjs?v=75382582c8fc";
-import { FlightView } from "./hybrid-view.mjs?v=55540d2d0a8b";
-import { FlightAudio } from "./audio.mjs?v=89d98eab365b";
+} from "./core.mjs?v=804ee8b3473c";
+import { FlightView } from "./hybrid-view.mjs?v=f683d50329f2";
+import { FlightAudio } from "./audio.mjs?v=dbad602ebdad";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search),
   isStation = parent !== window && params.get("station") === "1";
@@ -161,6 +162,7 @@ function saveProfile() {
 }
 function canEquip() {
   return (
+    !state.duel &&
     ["briefing", "resultScreen"].includes(screen) &&
     ["briefing", "result", "failed", "victory"].includes(state.phase)
   );
@@ -248,6 +250,7 @@ try {
 const audio = new FlightAudio(settings);
 const presentationClock = new PresentationClock();
 const snapshotGate = new SnapshotGate();
+let fireUntil = 0;
 let rollHeld = false,
   brakeHeld = false;
 let session = null,
@@ -317,6 +320,7 @@ const screens = [
 function show(name) {
   screen = name;
   if (name === "menu") {
+    modeUI();
     refreshProfile();
     const unlocked = Math.min(2, Number(records.unlocked) || 0);
     $("levelPicker").hidden = unlocked === 0;
@@ -368,15 +372,20 @@ function sendSnapshot(fast = false) {
   if (fast && session.sendFast) session.sendFast(packet);
   else session.send(packet);
 }
+// Der Schnellstart gilt nur für diesen Aufruf, bis die Grafik manuell geändert wird.
+let quickStart = params.get("smooth") === "1";
 function saveSettings() {
   write("aether-settings", settings);
   document.body.classList.toggle("reduced-motion", !!settings.reduced);
   view.reduced = !!settings.reduced;
-  view.quality(settings.quality);
+  const quality = quickStart ? "low" : settings.quality;
+  if (view.mode !== quality) view.quality(quality);
   if (!view.high) {
     const modes = $("flightMode");
     modes.querySelector('[value="orbit"]').disabled = true;
-    if (modes.value === "orbit") modes.value = "assault";
+    modes.querySelector('[value="duel"]').disabled = true;
+    $("duelBtn").hidden = true;
+    if (["orbit", "duel"].includes(modes.value)) modes.value = "assault";
   }
   if (view.warning) {
     settings.quality = "auto";
@@ -427,8 +436,9 @@ for (const [id, key] of [
     saveSettings();
   };
 }
-$("quality").value = settings.quality;
+$("quality").value = quickStart ? "low" : settings.quality;
 $("quality").onchange = () => {
+  quickStart = false;
   settings.quality = $("quality").value;
   saveSettings();
 };
@@ -449,6 +459,7 @@ document
   .querySelectorAll("[data-close]")
   .forEach((b) => (b.onclick = () => $(b.dataset.close).close()));
 function release() {
+  fireUntil = 0;
   held.clear();
   rollHeld = false;
   brakeHeld = false;
@@ -525,6 +536,29 @@ $("joinForm").onsubmit = (e) => {
   if (!/^[A-Z]{4}$/.test(code)) return;
   connect(false, code);
 };
+function modeUI() {
+  const duel = $("flightMode").value === "duel";
+  $("trainingBtn").firstChild.textContent = duel
+    ? "Gegen KI "
+    : "Allein fliegen ";
+  $("pairBtn").firstChild.textContent = duel
+    ? "Duell öffnen "
+    : "Zu zweit fliegen ";
+  $("duelBtn").hidden = duel || !view.high;
+  $("flightMode").nextElementSibling.textContent = duel
+    ? "Öffne einen Raum und teile den Code. Wer zuerst drei Abschüsse schafft, gewinnt."
+    : "Solo mit Autopilot oder zu zweit online. Flug-XP gibt es im Koop.";
+}
+$("flightMode").onchange = modeUI;
+$("duelBtn").onclick = () => {
+  $("flightMode").value = "duel";
+  modeUI();
+  connect(true);
+};
+$("pairBtn").onclick = () => {
+  if ($("flightMode").value === "duel") connect(true);
+  else location.href = "/spiele.html#zu=flug";
+};
 $("hostBtn").onclick = () => connect(true);
 function setLobbyStatus(text) {
   $("lobbyStatus").textContent = text;
@@ -547,9 +581,19 @@ function lobbyUI() {
   }
   for (let i = 0; i < 2; i++)
     $("pilot" + i + "Name").textContent =
-      pilotNames[i] + " · " + ROLES[pilotSetups[i].role].name;
-  $("lobbyMode").textContent =
-    state.mode === "orbit"
+      pilotNames[i] +
+      " · " +
+      (state.duel ? "Abfangjäger" : ROLES[pilotSetups[i].role].name);
+  $("lobbyHeadline").textContent = state.duel
+    ? connected
+      ? "Duell bereit."
+      : "Rivalen einladen."
+    : connected
+      ? "Staffel bereit."
+      : "Dein Flügelmann fehlt noch.";
+  $("lobbyMode").textContent = state.duel
+    ? "DUELL · 1 GEGEN 1"
+    : state.mode === "orbit"
       ? "FREIFLUG · 3D"
       : state.mode === "shoot"
         ? "NEON-SCHIESSEN · 60 SEKUNDEN"
@@ -710,7 +754,7 @@ function connect(asHost, code, publicRoom = false) {
             ready: lobbyReady,
             names: pilotNames,
             setups: pilotSetups,
-            mode: state.mode,
+            mode: state.duel ? "duel" : state.mode,
           });
         else sendSnapshot();
       }
@@ -815,9 +859,10 @@ function receive(m) {
         pilotNames = m.names.map(nickname);
       if (Array.isArray(m.setups) && m.setups.length === 2)
         pilotSetups = m.setups.map(loadout);
-      if (["classic", "shoot", "assault", "orbit"].includes(m.mode)) {
-        state.mode = m.mode;
+      if (["classic", "shoot", "assault", "orbit", "duel"].includes(m.mode)) {
         $("flightMode").value = m.mode;
+        if ((state.duel ? "duel" : state.mode) !== m.mode) state = newState();
+        modeUI();
       }
       lobbyReady = m.ready.map(Boolean);
       lobbyUI();
@@ -844,7 +889,7 @@ function receive(m) {
         (screen === "pauseScreen" && state.phase !== "paused")
       )
         phaseUI();
-      else updateReadyLabels();
+      else if (state.phase !== "playing") updateReadyLabels();
     }
   }
 }
@@ -924,13 +969,16 @@ function updateReadyLabels() {
     state.phase !== "victory" &&
     (ready || (!training && (!connected || netLost)));
   $("resumeBtn").disabled = ready || (!training && (!connected || netLost));
-  $("briefReady").textContent = training
-    ? "Du steuerst den ersten Gleiter. Der Autopilot begleitet dich durch alle drei Kapitel."
-    : ready
-      ? "Du bist bereit. Warte auf deinen Partner."
-      : other
-        ? "Dein Partner ist bereit. Ihr könnt starten."
-        : "Beide Piloten müssen bestätigen.";
+  $("briefReady").textContent =
+    training && state.duel
+      ? "Trainingsflug gegen einen KI-Piloten."
+      : training
+        ? "Du steuerst den ersten Gleiter. Der Autopilot begleitet dich durch alle drei Kapitel."
+        : ready
+          ? "Du bist bereit. Warte auf deinen Partner."
+          : other
+            ? "Dein Partner ist bereit. Ihr könnt starten."
+            : "Beide Piloten müssen bestätigen.";
   $("resultReady").textContent = training
     ? "Soloflug · Deine Koop-Bestwerte bleiben unverändert."
     : state.phase === "victory"
@@ -966,7 +1014,9 @@ function tryAdvance() {
       exit();
       return;
     }
-    state = newState(phase === "failed" ? state.level : state.level + 1);
+    state = newState(
+      state.duel ? 0 : phase === "failed" ? state.level : state.level + 1,
+    );
     release();
   }
   phaseUI();
@@ -1009,6 +1059,7 @@ $("trainingBtn").onclick = () => {
 };
 async function storeResult() {
   if (
+    state.duel ||
     training ||
     !["result", "victory"].includes(state.phase) ||
     storedKey === key()
@@ -1147,6 +1198,20 @@ function phaseUI() {
         duration(state) +
         " Sekunden. Folge den goldenen Markierungen. Die Kanonen feuern automatisch.";
     }
+    document.body.classList.toggle("inDuel", !!state.duel);
+    $("rescueBtn").querySelector("span").textContent = state.duel
+      ? "JAGEN"
+      : "RETTEN";
+    $("scoreLabel").textContent = state.duel ? "DUELL" : "TEAM";
+    $("resonanceHint").textContent = state.duel ? "SCHILD" : "RESONANZ";
+    if (state.duel) {
+      $("chapterLabel").textContent = training
+        ? "TRAINING · KI"
+        : "ONLINE · PvP";
+      $("chapterName").textContent = "Orbitalduell";
+      $("chapterSubtitle").textContent =
+        "Drei Abschüsse oder die Führung nach 90 Sekunden entscheiden. Beide fliegen dasselbe Schiff. Steuere mit WASD oder durch Ziehen. Halte JAGEN oder E zum Verfolgen. Im Zielkreis feuern die Kanonen automatisch. IMPULS (F) trifft doppelt und stößt den Gegner zurück. Weiche mit Dash aus.";
+    }
     show("briefing");
     if (pairLaunch && session?.paired) {
       pairLaunch = false;
@@ -1283,8 +1348,38 @@ function phaseUI() {
         $("nextBtn").textContent =
           "Weiter nach " + missions[state.level + 1] + " →";
     }
+    if (state.duel) {
+      const own = state.duel.points[local],
+        other = state.duel.points[1 - local];
+      $("resultTag").textContent = training
+        ? "TRAINING · KI"
+        : "ORBITALDUELL · PvP";
+      $("resultTitle").textContent =
+        own === other
+          ? "Unentschieden."
+          : own > other
+            ? "Du gewinnst."
+            : "Du verlierst.";
+      $("medal").textContent = own + " : " + other;
+      $("medal").setAttribute("aria-label", own + " zu " + other);
+      $("resultDescription").textContent =
+        "Deine Abschüsse gegen " +
+        pilotNames[1 - local] +
+        " · " +
+        Math.ceil(state.t) +
+        " Sekunden";
+      $("resultCombo").textContent = "";
+      $("xpResult").textContent = "Duell ohne Kampagnen-XP";
+      $("upgradeBtn").hidden = true;
+      $("nextBtn").textContent = "Revanche →";
+    }
     show("resultScreen");
-    audio.effect(fail ? "hit" : "win");
+    audio.effect(
+      fail ||
+        (state.duel && state.duel.points[local] <= state.duel.points[1 - local])
+        ? "hit"
+        : "win",
+    );
   }
   updateReadyLabels();
   prevPhase = state.phase;
@@ -1320,6 +1415,7 @@ $("fireBtn").onpointerdown = (e) => {
   e.preventDefault();
   $("fireBtn").setPointerCapture(e.pointerId);
   fireHeld = true;
+  if (state.duel) fireUntil = performance.now() + 180;
   enableAudio();
 };
 for (const n of ["pointerup", "pointercancel", "lostpointercapture"])
@@ -1339,7 +1435,8 @@ for (const n of ["pointerup", "pointercancel", "lostpointercapture"])
   });
 addEventListener("keydown", (e) => {
   if (
-    e.target.closest("input,select,button") ||
+    e.target.closest("input,select") ||
+    (screen !== "game" && e.target.closest("button")) ||
     $("settings").open ||
     $("hangar").open ||
     $("credits").open
@@ -1514,13 +1611,31 @@ function autopilot() {
     fire: state.mode === "shoot",
   };
 }
+function hudText(id, text) {
+  const el = $(id);
+  if (el.textContent !== text) el.textContent = text;
+}
+function hudFlag(id, key, value) {
+  const el = $(id);
+  if (el[key] !== value) el[key] = value;
+}
+let letzteKette = 0;
 function hud(dt) {
+  if (state && state.combo !== letzteKette) {
+    letzteKette = state.combo;
+    if (letzteKette > 0) globalThis.Sternpass?.punkt(letzteKette);
+  }
   const over = state.overdrive > 0;
   document.body.classList.toggle("overdrive", over);
-  $("resonanceFill").style.width = (over ? 100 : state.resonance) + "%";
-  $("resonanceValue").textContent = over
-    ? "OVERDRIVE " + Math.ceil(state.overdrive) + "s"
-    : Math.floor(state.resonance) + "%";
+  if (!state.duel)
+    $("resonanceFill").style.width = (over ? 100 : state.resonance) + "%";
+  if (!state.duel)
+    hudText(
+      "resonanceValue",
+      over
+        ? "OVERDRIVE " + Math.ceil(state.overdrive) + "s"
+        : Math.floor(state.resonance) + "%",
+    );
   const noticeKey =
     state.notice +
     ":" +
@@ -1542,18 +1657,27 @@ function hud(dt) {
 
   const p = state.players[local],
     q = state.players[1 - local];
-  $("hudChapter").textContent =
-    state.mode === "shoot"
-      ? "NEON-SCHIESSEN · " + state.kills + " DROHNEN"
-      : `0${state.level + 1} / ${state.mode === "assault" ? sectors[state.level].toUpperCase() : LEVELS[state.level].name}`;
+  if (state.mode !== "orbit")
+    hudText(
+      "hudChapter",
+      state.mode === "shoot"
+        ? "NEON-SCHIESSEN · " + state.kills + " DROHNEN"
+        : `0${state.level + 1} / ${state.mode === "assault" ? sectors[state.level].toUpperCase() : LEVELS[state.level].name}`,
+    );
   const progress = Math.min(100, (state.t / duration(state)) * 100);
-  $("distance").textContent =
-    String(Math.floor(progress)).padStart(2, "0") + "%";
+  if (state.mode !== "orbit")
+    hudText("distance", String(Math.floor(progress)).padStart(2, "0") + "%");
   $("progressFill").style.width = progress + "%";
-  $("comboValue").textContent = "KETTE ×" + state.combo;
-  $("fireHint").hidden = state.mode !== "shoot";
-  $("fireBtn").hidden = state.mode !== "shoot";
-  $("heatValue").hidden = state.mode === "classic";
+  if (state.mode !== "orbit") hudText("comboValue", "KETTE ×" + state.combo);
+  hudFlag("fireHint", "hidden", state.mode !== "shoot");
+  hudFlag("fireBtn", "hidden", !state.duel && state.mode !== "shoot");
+  const fireLabel = state.duel
+    ? p.pulse > 0
+      ? Math.ceil(p.pulse) + " s"
+      : "IMPULS"
+    : "FEUER · F";
+  if ($("fireBtn").textContent !== fireLabel) hudText("fireBtn", fireLabel);
+  hudFlag("heatValue", "hidden", state.mode === "classic");
   const boss =
     state.mode === "assault" &&
     eventsFor(state).find(
@@ -1563,29 +1687,40 @@ function hud(dt) {
         e.t - state.t < 4 &&
         !state.destroyed.includes(e.id),
     );
-  $("heatValue").textContent =
-    state.mode === "assault"
-      ? boss
-        ? (boss.core ? "REAKTOR · " : "KREUZER · ") +
-          (boss.hp - (state.droneHits[boss.id] || 0)) +
-          " HP"
-        : "ABSCHÜSSE " + state.kills
-      : p.overheated
-        ? "ÜBERHITZT · ABKÜHLEN"
-        : "WÄRME " + Math.round(p.heat * 100) + "%";
+  if (state.mode !== "orbit")
+    hudText(
+      "heatValue",
+      state.mode === "assault"
+        ? boss
+          ? (boss.core ? "REAKTOR · " : "KREUZER · ") +
+            (boss.hp - (state.droneHits[boss.id] || 0)) +
+            " HP"
+          : "ABSCHÜSSE " + state.kills
+        : p.overheated
+          ? "ÜBERHITZT · ABKÜHLEN"
+          : "WÄRME " + Math.round(p.heat * 100) + "%",
+    );
   $("fireBtn").setAttribute(
     "aria-label",
-    p.overheated ? "Waffe kühlt ab" : "Feuern (F gedrückt halten)",
+    state.duel
+      ? "Impulskanone (F)"
+      : p.overheated
+        ? "Waffe kühlt ab"
+        : "Feuern (F gedrückt halten)",
   );
-  $("score").textContent = state.score.toLocaleString("de-CH");
-  $("youLabel").textContent = local === 0 ? "DU" : "PARTNER";
-  $("partnerLabel").textContent = local === 1 ? "DU" : "PARTNER";
+  if (!state.duel) hudText("score", state.score.toLocaleString("de-CH"));
+  if (!state.duel) hudText("youLabel", local === 0 ? "DU" : "PARTNER");
+  if (!state.duel) hudText("partnerLabel", local === 1 ? "DU" : "PARTNER");
   for (let i = 0; i < 2; i++) {
-    $("hp" + i).textContent =
+    hudText(
+      "hp" + i,
       state.players[i].hp > 0
         ? "◆ ".repeat(state.players[i].hp) +
-          "◇ ".repeat(3 - state.players[i].hp)
-        : "RETTEN " + Math.ceil(state.players[i].down) + "s";
+            "◇ ".repeat(3 - state.players[i].hp)
+        : state.duel
+          ? "◇ ◇ ◇"
+          : "RETTEN " + Math.ceil(state.players[i].down) + "s",
+    );
     if (state.players[i].rings > oldRings[i]) {
       audio.effect("ring");
       view.burst(
@@ -1596,7 +1731,7 @@ function hud(dt) {
     }
     if (state.players[i].hp < oldHp[i]) {
       audio.effect("hit");
-      if (i === local && !settings.reduced)
+      if (i === local && !settings.reduced && state.mode !== "orbit")
         $("vignette").animate?.(
           [
             { boxShadow: "inset 0 0 12vmin #ff543ea1" },
@@ -1608,7 +1743,7 @@ function hud(dt) {
     }
     if (state.players[i].hp > oldHp[i]) {
       audio.effect("rescue");
-      notice("WIEDER ZUSAMMEN");
+      if (!state.duel) notice("WIEDER ZUSAMMEN");
     }
     oldRings[i] = state.players[i].rings;
     oldHp[i] = state.players[i].hp;
@@ -1618,32 +1753,63 @@ function hud(dt) {
     (p.mod === "coil" ? 1.2 : p.mod === "capacitor" ? 0.7 : 0);
   $("dashFill").style.width =
     Math.max(0, 1 - p.cooldown / fullCooldown) * 100 + "%";
-  $("dashText").textContent =
-    p.cooldown > 0 ? Math.ceil(p.cooldown) + "s" : "DASH";
-  $("dashBtn").disabled = p.cooldown > 0 || p.hp <= 0;
+  hudText("dashText", p.cooldown > 0 ? Math.ceil(p.cooldown) + "s" : "DASH");
+  hudFlag("dashBtn", "disabled", p.cooldown > 0 || p.hp <= 0);
   const help = q.hp <= 0 || p.hp <= 0;
-  $("rescueNotice").hidden = !help;
-  if (help)
-    $("rescueNotice").textContent =
+  if (!state.duel) hudFlag("rescueNotice", "hidden", !help);
+  if (!state.duel && help)
+    hudText(
+      "rescueNotice",
       p.hp <= 0
         ? `Dein Partner kann dich retten. Noch ${Math.ceil(p.down)} Sekunden.`
-        : `Flieg zum Partner und halte E / RETTEN · ${Math.floor((q.rescue / ROLES[p.role].rescue) * 100)}%`;
+        : `Flieg zum Partner und halte E / RETTEN · ${Math.floor((q.rescue / ROLES[p.role].rescue) * 100)}%`,
+    );
   if (noticeTimer > 0) {
     noticeTimer -= dt;
     if (noticeTimer <= 0) $("notice").style.opacity = 0;
   }
   if (state.mode === "orbit") {
-    $("hudChapter").textContent =
-      "0" + (state.level + 1) + " / " + missions[state.level].toUpperCase();
-    $("distance").textContent = Math.ceil(duration(state) - state.t) + "s";
-    $("heatValue").textContent =
-      Math.round(p.speed) + " m/s · " + state.kills + " K.O.";
-    $("comboValue").textContent =
-      "KERNE " +
-      state.space.cores.filter((x) => !x).length +
-      "/" +
-      state.space.cores.length;
-    $("beamWarning").hidden = true;
+    if (!state.duel)
+      hudText(
+        "hudChapter",
+        "0" + (state.level + 1) + " / " + missions[state.level].toUpperCase(),
+      );
+    hudText("distance", Math.ceil(duration(state) - state.t) + "s");
+    if (!state.duel)
+      hudText(
+        "heatValue",
+        Math.round(p.speed) + " m/s · " + state.kills + " K.O.",
+      );
+    if (!state.duel)
+      hudText(
+        "comboValue",
+        "KERNE " +
+          state.space.cores.filter((x) => !x).length +
+          "/" +
+          state.space.cores.length,
+      );
+    hudFlag("beamWarning", "hidden", true);
+    if (state.duel) {
+      const d = state.duel;
+      hudText("youLabel", local === 0 ? "DU" : "RIVALE");
+      hudText("partnerLabel", local === 1 ? "DU" : "RIVALE");
+      hudText("hudChapter", training ? "DUELL · KI" : "DUELL · PvP");
+      hudText("score", d.points.join(" : "));
+      hudText("heatValue", Math.round(p.speed) + " m/s");
+      hudText("comboValue", "ZIEL · 3");
+      $("resonanceFill").style.width = (p.hp / 3) * 100 + "%";
+      hudText("resonanceValue", p.hp + "/3");
+      hudFlag("rescueNotice", "hidden", !d.restart);
+      if (d.restart) {
+        hudText(
+          "rescueNotice",
+          "Neuer Anflug in " + Math.ceil(d.restart) + " s",
+        );
+        for (const i of [0, 1])
+          if (!state.players[i].hp) hudText("hp" + i, "◇ ◇ ◇");
+      }
+      return;
+    }
     if (trainingGuide && state.t > 1) {
       trainingGuide = false;
       notice("GOLD · REAKTOR   /   ROT · JÄGER");
@@ -1720,7 +1886,7 @@ function frame(now) {
   }
   if (input.axis) input.target = null;
   if (input.vertical) input.targetY = null;
-  input.fire = held.has("f") || fireHeld;
+  input.fire = held.has("f") || fireHeld || now < fireUntil;
   input.rescue = held.has("e") || rescueHeld;
   input.roll = Number(held.has("r") || rollHeld) - Number(held.has("q"));
   input.brake = held.has("shift") || brakeHeld;
@@ -1770,21 +1936,49 @@ function frame(now) {
   } else document.body.classList.remove("overdrive");
   audio.update(screen === "game" && state.phase === "playing", state, local);
   let renderState = state;
-  if (!host && state.phase === "playing") {
-    renderState = {
-      ...state,
-      t: Math.min(
-        duration(state),
-        presentationClock.sample(state, lastSnapshot, now),
-      ),
-      players: state.players.map((p, i) =>
-        i === local && state.mode === "orbit"
-          ? predictOrbit(p, input, now - lastSnapshot)
-          : i === local
-            ? predictPilot(p, input, (now - lastSnapshot) / 1000)
-            : p,
-      ),
-    };
+  if (
+    host &&
+    state.phase === "playing" &&
+    state.mode === "orbit" &&
+    accumulator > 0
+  ) {
+    // Die 60-Hz-Simulation bleibt maßgeblich. Nur die Ansicht nutzt die Restzeit.
+    const p = state.players[local];
+    const visual = input.rescue
+      ? {
+          ...p,
+          x: p.x + p.vel.x * accumulator,
+          y: p.y + p.vel.y * accumulator,
+          z: p.z + p.vel.z * accumulator,
+        }
+      : predictOrbit(p, input, accumulator * 1000);
+    renderState = orbitFrame(state, local, visual, state.t + accumulator);
+  } else if (!host && state.phase === "playing") {
+    const time = Math.min(
+      duration(state),
+      presentationClock.sample(state, lastSnapshot, now),
+    );
+    renderState =
+      state.mode === "orbit"
+        ? orbitFrame(
+            state,
+            local,
+            predictOrbit(
+              state.players[local],
+              input,
+              Math.max(0, time - state.t) * 1000,
+            ),
+            time,
+          )
+        : {
+            ...state,
+            t: time,
+            players: state.players.map((p, i) =>
+              i === local
+                ? predictPilot(p, input, (now - lastSnapshot) / 1000)
+                : p,
+            ),
+          };
   }
   if (
     screen !== "menu" &&
@@ -1815,6 +2009,10 @@ try {
 } catch {}
 $("boot").hidden = true;
 requestAnimationFrame(frame);
+if (params.get("pvp") === "1" && view.high) {
+  $("flightMode").value = "duel";
+  modeUI();
+}
 const einladung = params.get("raum") || params.get("gastgeber");
 if (/^[A-HJ-NP-Z]{4}$/.test(einladung || "")) {
   // Einladung von der Spieleseite: Raum und Beitritt gehen von selbst.
@@ -1912,7 +2110,7 @@ if (params.get("debug") === "1")
       sendSnapshot();
     },
     hit: async (i) => {
-      const { hit } = await import("./core.mjs?v=75382582c8fc");
+      const { hit } = await import("./core.mjs?v=804ee8b3473c");
       state.players[i].inv = 0;
       hit(state, i);
       sendSnapshot();

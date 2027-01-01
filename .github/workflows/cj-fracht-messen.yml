@@ -1,0 +1,64 @@
+name: CJ-Fracht messen
+
+# Fragt bei CJ die echte Fracht China → Schweiz für einzelne Ausführungen ab und prüft, ob ein geplanter Preis sie trägt.
+# Schreibt nur das private Shop-Metafeld luxestyle.fracht_messung, ändert keine Produkte und keine Preise.
+# Im Protokoll stehen keine Einkaufs- oder Frachtpreise (öffentliches Repo). Kein Zeitplan: nur von Hand oder wenn ein Zweig claude/** den Auftrag ändert.
+# Skript: automation/cj_fracht_messen.mjs · Logik: automation/lib/fracht_messen.mjs · Doku: dropship/preise-2712/README.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      auftrag:
+        description: 'Datei mit Variantennummern und geplanten Preisen'
+        default: 'dropship/preise-2712/auftrag.json'
+      reserve:
+        description: 'So viele CJ-Tagespunkte bleiben für andere Läufe übrig'
+        default: '3000'
+  push:
+    branches: ['claude/**']
+    paths: ['dropship/preise-2712/auftrag.json']
+  pull_request:
+    paths:
+      - 'automation/cj_fracht_messen*'
+      - 'automation/lib/fracht_messen.mjs'
+      - '.github/workflows/cj-fracht-messen.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cj-fracht-messen-${{ github.event_name == 'pull_request' && github.ref || 'lauf' }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, filter: 'blob:none', sparse-checkout: 'automation/lib' , sparse-checkout-cone-mode: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Tests (kein Netz, nachgestelltes Shopify und CJ)
+        run: node automation/cj_fracht_messen_test.mjs
+
+  messen:
+    needs: tests
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, filter: 'blob:none', sparse-checkout: "automation/lib\ndropship/preise-2712", sparse-checkout-cone-mode: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Echte Fracht abfragen
+        env:
+          CJ_EMAIL: ${{ secrets.CJ_EMAIL }}
+          CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          RESERVE: ${{ inputs.reserve || '3000' }}
+          AUFTRAG: ${{ inputs.auftrag || 'dropship/preise-2712/auftrag.json' }}
+        run: node automation/cj_fracht_messen.mjs

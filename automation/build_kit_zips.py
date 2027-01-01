@@ -31,10 +31,12 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "automation"))
 
 from build_product_pack import (  # noqa: E402
-    build_single, build_bundle, branchen_titel, PFLICHTDATEIEN_DE,
+    build_single, build_bundle, branchen_titel, hat_produktdatei, PFLICHTDATEIEN_DE,
 )
 
 KITS = REPO / "downloads" / "kits"
+# Obergrenze für die gestreamte Prüfung in js/kit-download.js.
+MAX_ENTPACKT = 64 * 1024 * 1024
 
 
 def dl_hash(slug: str, salt: str) -> str:
@@ -76,7 +78,12 @@ def build_for(catalog_path: Path, lang: str, salt: str, target: Path) -> int:
             else:
                 zip_path = build_single(slug, lang, require_curated=False, kit_title=branchen_titel(products[slug]))
             with zipfile.ZipFile(zip_path) as archive:
-                if not any(not item.is_dir() for item in archive.infolist()) or archive.testzip() is not None:
+                eintraege = archive.infolist()
+                if (archive.comment or sum(i.file_size for i in eintraege) > MAX_ENTPACKT
+                        or any(i.flag_bits & ~0x800 or i.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
+                               for i in eintraege)):
+                    raise ValueError("Paket nicht für die ZIP-Prüfung im Browser geeignet")
+                if not hat_produktdatei(archive) or archive.testzip() is not None:
                     raise zipfile.BadZipFile("Leeres oder beschädigtes Paket")
                 if slug in bundles:
                     # Nur die eigene Anleitung kommt zu den geprüften Einzelpaketen hinzu.

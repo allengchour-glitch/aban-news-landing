@@ -1,0 +1,46 @@
+#stadt[hidden],#stadt [hidden]{display:none!important}
+#stadt{position:relative;background:#151e37;color:white;overflow:hidden;border-radius:22px;border:1px solid #7bfde244;margin:0 0 12px}
+#platz{position:relative;isolation:isolate;overflow:hidden;height:clamp(284px,41dvh,400px);background:linear-gradient(#6989be,#1c3453)}
+#stadtbild,#schilder{position:absolute;inset:0;width:100%;height:100%}
+#schilder{pointer-events:none;overflow:hidden}
+#schilder span,#stadt #schilder button{min-height:0;display:block;position:absolute;transform:translate(-50%,-100%);font:750 13px/1.2 system-ui;background:#101b32f5;color:#fff;border:1px solid #fff6;box-shadow:0 3px 6px #1517304a;padding:4px 8px;border-radius:12px;white-space:nowrap;text-overflow:ellipsis;max-width:120px;overflow:hidden}
+#stadt #schilder button{pointer-events:auto;cursor:pointer}
+#stadt #schilder button:hover,#stadt #schilder button:focus-visible{outline:2px solid #73f3d4}
+#schilder .du{background:#ffdf73;color:#18233d;border-color:#fff}
+#stadt #schilder button.aktiv,#schilder .aktiv{box-shadow:0 0 0 3px #4df5c7,0 0 16px #56f9c7}
+#stadt button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:white;font:750 14px/1.1 system-ui;cursor:pointer;background:#101932eb;border:1px solid #ffffff4a;border-radius:16px;box-shadow:0 3px 10px #121b3b33;padding:8px 13px;touch-action:manipulation}
+#stadt button:active{filter:brightness(1.25)}
+#stadt .platzkopf{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
+#stadt .platzkopf button{pointer-events:auto}
+#stadt #dabei::before{content:"";width:8px;height:8px;border-radius:100%;background:#69f4c6;margin-right:7px}
+#stadt .platzaktionen{display:flex;position:absolute;right:10px;bottom:13px;gap:6px;align-items:end}
+#stadt #reden,#stadt #schliessen,#stadt #zurListe{background:#73f3d4;color:#0a2430}
+#stadt #reden.an{background:#ffdf73}
+#stadt #aus{background:#a73549}
+#stadt #hoeren{position:absolute;right:10px;bottom:65px}
+#stadt #laufen{position:absolute;left:13px;bottom:14px;touch-action:none;border:2px solid white;background:#11213973;border-radius:50%;height:72px;width:72px;user-select:none}
+#laufen i{display:block;width:36px;height:36px;background:#ffffffe6;border-radius:50%;box-shadow:0 2px 8px #11223344}
+#hilfePlatz{display:flex;min-height:42px;padding:8px 12px;align-items:center;justify-content:center;font:600 14px/1.3 system-ui;text-align:center;color:#ebf4ff}
+#stadt #treffListe{color:white;background:#16223c;border:1px solid #fff3;border-radius:24px;padding:20px;width:min(94vw,410px);max-height:82dvh;margin:auto}
+#treffListe::backdrop{background:#060d1fbb}
+#treffListe p{font-size:15px;color:#c7d8ef;margin:10px 0}
+#anwesend>div{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid #ffffff26;padding:9px 0;overflow-wrap:anywhere}
+#stadt #schliessen{width:100%}
+#stadt.weite{position:fixed;inset:0;z-index:2147482900;border-radius:0;border:0;display:flex;flex-direction:column;margin:0;padding-bottom:env(safe-area-inset-bottom)}
+#stadt.weite #platz{flex:1;min-height:0}
+body:has(#stadt.weite){overflow:hidden}
+#stadt #zurListe{position:absolute;left:50%;transform:translateX(-50%);top:calc(65px + env(safe-area-inset-top))}
+#stadt.mitTon #reden{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:14px;z-index:1000;box-shadow:0 0 0 4px #101932}
+#stadt.mitTon #platz{isolation:auto}
+@media(max-width:430px){
+  #stadt button{padding:7px 10px;font-size:13px}
+  #stadt #laufen{width:62px;height:62px;left:9px}
+  #stadt #winken:has(+ #reden.an),#stadt #winken:has(~ #aus:not([hidden])){display:none}
+}
+#stadtLink[hidden]{display:none!important}
+#stadt #gruppenleiste{display:flex;justify-content:center;gap:8px;padding:8px 6px 0}
+#stadt #mehrspieler,#stadt #wahlLos,#stadt #schilder button[aria-pressed=true]{background:#73f3d4;color:#092636}
+#stadt #wahlLos:disabled{opacity:.55}
+#blatt .stadtMehr{margin:10px 0}
+#blatt .gruppenart{display:block;color:#8df2d9;font-size:12px;margin-top:4px}
+#blatt .gruppensuche{width:100%;padding:11px 14px;border-radius:14px;background:#111a30;color:white;border:1px solid #7080a7;font:600 16px system-ui;margin:8px 0}

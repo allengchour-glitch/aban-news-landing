@@ -5,23 +5,24 @@
 Feste Marke /*ENGINES*/ statt Regex (Lehre aus tools/schulden/build.py).
 """
 from pathlib import Path
+import sys
 
-HIER = Path(__file__).resolve().parent
-TOOLS = HIER.parent
+TOOLS = Path(__file__).resolve().parent.parent
 ROOT = TOOLS.parent
-engines = "\n".join((TOOLS / n / "engine.js").read_text(encoding="utf-8") for n in ("budget", "schulden", "mietzins", "kompass"))
-src = (HIER / "kompass.src.html").read_text(encoding="utf-8")
-assert src.count("/*ENGINES*/") == 1
+sys.path.insert(0, str(ROOT / "automation"))
+from build_product_pack import plan_bauen
+
+html, engine = plan_bauen(TOOLS, "finanz-kompass")
 ziel = ROOT / "content" / "packs" / "de" / "finanz-kompass" / "finanz-kompass.html"
 ziel.parent.mkdir(parents=True, exist_ok=True)
-ziel.write_text(src.replace("/*ENGINES*/", engines), encoding="utf-8")
+ziel.write_text(html, encoding="utf-8")
 print(f"→ {ziel.relative_to(ROOT)}")
 
 seite = ROOT / "finanz-kompass-schweiz.html"
 s = seite.read_text(encoding="utf-8")
 a, e = "/*ENGINE-START*/", "/*ENGINE-END*/"
 assert s.count(a) == 1 and s.count(e) == 1, "Engine-Marken fehlen oder doppelt"
-neu = s[:s.index(a) + len(a)] + "\n" + engines + "\n" + s[s.index(e):]
+neu = s[:s.index(a) + len(a)] + "\n" + engine + "\n" + s[s.index(e):]
 if neu != s:
     seite.write_text(neu, encoding="utf-8")
 print(f"→ {seite.relative_to(ROOT)} (Engine-Block)")

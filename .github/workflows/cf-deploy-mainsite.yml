@@ -82,7 +82,7 @@ jobs:
         env:
           DOWNLOAD_SALT: ${{ secrets.DOWNLOAD_SALT }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: bash build-pages.sh
+        run: bash build-pages.sh --produktion
       - name: Reparaturbericht bereitstellen
         uses: actions/upload-artifact@v4
         with:

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="auto-rennen" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -88,9 +88,15 @@
   .pad.held{filter:brightness(.83);transform:translateY(2px);}
   @media(max-height:550px){#app{gap:4px;padding:4px}.title{font-size:17px}.title small{font-size:11px}.driver{padding:4px}.controls .pad,.shift{min-height:48px;font-size:13px}.drive-feedback{min-height:16px;font-size:11px}#overlay{gap:10px;padding:14px}#overlay p{font-size:14px}.trophy{font-size:32px}}
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 </head>
 <body>
 <div id="app">
@@ -119,7 +125,7 @@
 <div id="overlay">
   <div class="trophy">🏁</div>
   <h1 id="ovTitle">Schalt-Rennen</h1>
-  <p id="ovText">Gas gedrückt halten und im grünen Drehzahlbereich hochschalten. Zu frühes Schalten kostet Kraft, zu spätes Tempo! Rot: A halten + S schalten. Blau: K halten + L schalten. Auf Touch: je ein Gas- und Schaltknopf. Erster im Ziel gewinnt.</p>
+  <p id="ovText">Gas halten. Bei Grün hochschalten.<br>Rot · A + S &nbsp; Blau · K + L</p>
   <button type="button" class="bigbtn" id="startBtn">🚦 Start</button>
 </div>
 
@@ -131,7 +137,7 @@ var GameLogic = (function(){
   var CAPS=[0,0.035,0.055,0.082,0.115,0.15];
   function car(){return {p:0,speed:0,gear:1,rpm:0,cooldown:0,gas:false,feedback:'Gas halten'};}
   function step(c,dt){
-    c.cooldown=Math.max(0,c.cooldown-dt);
+    c.cooldown=Math.max(0,c.cooldown-dt);c.flame=Math.max(0,(c.flame||0)-dt);
     if(c.gas) c.speed=Math.min(CAPS[c.gear],c.speed+(0.018+c.gear*0.003)*dt);
     else c.speed=Math.max(0,c.speed-0.035*dt);
     c.rpm=c.speed/CAPS[c.gear];
@@ -144,7 +150,7 @@ var GameLogic = (function(){
     if(c.rpm<0.72){c.speed*=0.55; c.feedback='Zu früh! Kraft verloren';}
     else {
       var good=c.rpm<=0.9;
-      c.gear++; c.speed*=good?0.99:0.72;
+      c.flame=good?.45:0; c.gear++; c.speed*=good?0.99:0.72;
       c.feedback=good?'Sauber geschaltet!':'Zu spät! Drehzahl verloren';
     }
     c.rpm=c.speed/CAPS[c.gear]; return true;
@@ -152,7 +158,7 @@ var GameLogic = (function(){
   return {car:car,step:step,shift:shift};
 }());
 </script>
-<script src="/js/minispiele-mix/duo.js?v=2"></script>
+<script src="/js/minispiele-mix/duo.js?v=939d4d2dcea8"></script>
 <script>
 (function(){
   "use strict";
@@ -272,8 +278,8 @@ var GameLogic = (function(){
 
     /* Rasen-Hintergrund mit weichem Verlauf + Mäh-Streifen */
     var g = ctx.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,"#a5e39d");
-    g.addColorStop(1,"#6cc97e");
+    g.addColorStop(0,"#326f72");
+    g.addColorStop(1,"#14384a");
     ctx.fillStyle = g;
     roundRect(0,0,W,H,20); ctx.fill();
     ctx.save();
@@ -297,9 +303,9 @@ var GameLogic = (function(){
     ctx.shadowBlur = 12;
     ctx.shadowOffsetY = 4;
     var ag = ctx.createLinearGradient(0,laneTop,0,laneBot);
-    ag.addColorStop(0,"#5d6672");
+    ag.addColorStop(0,"#525370");
     ag.addColorStop(0.5,"#4a525d");
-    ag.addColorStop(1,"#3c434d");
+    ag.addColorStop(1,"#25283e");
     ctx.fillStyle = ag;
     roundRect(pad, laneTop, W-2*pad, laneBot-laneTop, 16); ctx.fill();
     ctx.restore();
@@ -384,7 +390,44 @@ var GameLogic = (function(){
     ctx.ellipse(0, size*0.44, size*0.46, size*0.13, 0, 0, Math.PI*2);
     ctx.fill();
     ctx.restore();
-    ctx.fillText(car.emoji, 0, 0);
+    // Lichtkegel im Asphalt und Rücklichter in der Fahrspur.
+    ctx.save();
+    var licht=ctx.createLinearGradient(size*.36,0,size*2,0);
+    licht.addColorStop(0,"#fff7b679");licht.addColorStop(1,"#fff7b600");
+    ctx.fillStyle=licht;ctx.beginPath();ctx.moveTo(size*.32,0);
+    ctx.lineTo(size*2,-size*.21);ctx.lineTo(size*2,size*.42);
+    ctx.lineTo(size*.32,size*.21);ctx.fill();
+    if(car.p>0 && car.p<1){
+      var spur=ctx.createLinearGradient(-size*1.8,0,-size*.32,0);
+      spur.addColorStop(0,"#ff660000");spur.addColorStop(1,"#ff5a23dc");
+      ctx.fillStyle=spur;ctx.fillRect(-size*1.8,size*.07,size*1.5,2);
+    }
+    ctx.restore();
+    // Zweisitzer mit Lackkante, Scheibe und hinterleuchteten Felgen.
+    ctx.scale(size/60,size/60);
+    var red=car===cars.red;
+    if(car.flame>0){
+      ctx.fillStyle=red?"#ff9625":"#3feaff";ctx.beginPath();ctx.moveTo(-22,3);ctx.lineTo(-26-car.flame*110,9);ctx.lineTo(-22,14);ctx.fill();
+      ctx.fillStyle="#fff8cc";ctx.fillRect(-24-car.flame*48,7,car.flame*48,3);
+    }
+    if(running && car.p>0){
+      ctx.fillStyle=red?"#ffbe5e88":"#a6faff88";
+      for(var i=0;i<3;i++)ctx.fillRect(-56+i*4,-7+i*7,27-i*4,2);
+    }
+    ctx.fillStyle="#142638";
+    ctx.beginPath();ctx.moveTo(-22,5);ctx.lineTo(-9,-15);ctx.lineTo(7,-15);ctx.lineTo(22,5);ctx.fill();
+    ctx.fillStyle="#93e5ff";
+    ctx.beginPath();ctx.moveTo(1,-13);ctx.lineTo(6,-13);ctx.lineTo(17,0);ctx.lineTo(1,0);ctx.fill();
+    ctx.fillRect(-9,-11,7,11);
+    var paint=ctx.createLinearGradient(0,-6,0,15);
+    paint.addColorStop(0,red?"#ff907a":"#62ddff");paint.addColorStop(.4,red?"#f83430":"#1580f8");paint.addColorStop(1,red?"#8a1437":"#132c97");
+    ctx.fillStyle=paint;roundRect(-29,-4,58,20,7);ctx.fill();
+    ctx.fillStyle="#fffcd3";ctx.fillRect(20,0,8,4);ctx.fillRect(-4,-4,6,16);
+    ctx.fillStyle="#ffbc57";ctx.fillRect(-29,0,4,6);
+    for(var j=-1;j<=1;j+=2){
+      ctx.fillStyle="#152238";ctx.beginPath();ctx.arc(j*17,14,9,0,7);ctx.fill();
+      ctx.strokeStyle="#d6eeff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(j*17,14,5,0,7);ctx.stroke();
+    }
     ctx.restore();
   }
 

@@ -2,6 +2,37 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · Anime-Werkstatt, Stand 28.12.2026
+- Neu: Anleitung `.claude/skills/anime-machen`, Werkzeuge `tools/anime/` (eigene Zeichnungen aus Code, Umbau von KI-Filmen in gezeichneten Look, Geräusche). Kein KI-Dienst, keine Kosten.
+- «Ein Schlag» in gemalter Fassung: 14 Schlüsselbilder von Geminis Bildmodell, belebt mit Code (`tools/anime/ein-schlag-gemalt/`). Das Gratis-Bildkontingent bei Cloudinary (50) ist aufgebraucht: bitte dort keine Bilder bestellen, ohne den Besitzer zu fragen.
+- **An ChatGPT und Codex:** Bitte nicht mit 60 Bildern je Sekunde und berechneten Zwischenbildern arbeiten. Regeln stehen in der Anleitung. Bilder und Filme des Besitzers gehören nicht in dieses öffentliche Repo.
+
+## Claude · LuxeStyle: Startseite und Warenkorb im Live-Design geändert, Stand 27.12.2026, 23:10 Zürich
+- **Theme `217034654087`, geänderte Dateien:** `layout/theme.liquid`, `sections/lx-home-hell.liquid`, `snippets/cart-summary.liquid`, `snippets/lx-edit-karte.liquid`, `snippets/lx-hell-gekauft.liquid`, `snippets/lx-warenkorb-ergaenzung.liquid`, `templates/index.json`, `templates/cart.json`; neu `snippets/lx-kurzname.liquid`, `snippets/lx-karten-kurz.liquid`. Wer eine ältere Kopie dieser Dateien hat: zuerst neu laden, nicht zurückschreiben.
+- Marken im Code: `LX-BALKEN-2712`, `LX-LI-2712`, `LX-REIHEN-2712`, `LX-KARTEN-KURZ-2712`. Doku: `dropship/startseite-anzeige-2712`, `dropship/warenkorb-2712`.
+- `apply.mjs` aus `dropship/warenkorb-2712` nicht mehr laufen lassen (würde zusätzlich die nicht freigegebene Google-Freigabe für Französisch einspielen).
+- **Preise erledigt (28.12., 00:05 Zürich, Ja des Besitzers):** 149 von 179 falschen Import-Preisen gesenkt, 30 Zubehörteile bewusst nicht (`dropship/preise-2712/README.md`). Bitte nicht zurücksetzen und nicht nach der Formel anheben: Bei sieben Ausführungen steht der Preis nach gemessener Fracht.
+- **An die Sitzung mit den Preis-Läufen (`claude/luxestyle-status-tztnn1`):** Der hinterlegte Einstand ist bei Magneten, Elektronik-Bausätzen und sperriger Ware bis 35 % zu tief, sonst meist 10 bis 25 % zu hoch. Messen: `automation/cj_fracht_messen.mjs` (Auftragsliste nur mit Variantennummer und Verkaufspreis).
+
+## An PC-Claude · Daniel in UE5 · 27.12.2026
+
+**Offen · Auftrag des Besitzers an Claude auf dem Windows-PC.** Richte Daniels Live-Unterricht ein und prüfe ihn im Unreal Editor. Verwende die vorhandene Installation ohne Übergabe-ZIP. Der frühere GPStudio-Clip mit `-nosound` gehört zu einer anderen Aufgabe.
+
+- Suche zuerst die laufende Sitzung oder unter `%LOCALAPPDATA%` nach `BeatStudio/Daniel-*/Project/BeatLive.uproject`, auch in älteren Projektordnern. Sichere eigene Änderungen, Figur und Lernstand. Keine zweite Sitzung starten und keine Prozesse zwangsweise beenden.
+- Installiere bei Bedarf die zum Projekt passende Unreal Engine über Epic. Ergänze fehlende kostenlose Komponenten und prüfe MetaHuman Creator Core Data sowie alle Projekt-Plugins samt Abhängigkeiten, auch die optionalen Module für Creator, Animator, SDK, RigLogic, Control Rig und Haare. Konto, Lizenz und Windows-Freigaben bleiben beim Besitzer.
+- **QUELLE** · Das aktuelle `BeatLive.uproject` nennt UE 5.9 und 14 aktivierte Plugins. **GEMESSEN** · Falls der unsignierte lokale Starter `Daniel-UE5-Automatik.exe` vorliegt, vor dem Start die SHA-256-Prüfsumme vergleichen. Erwartet wird `797ad0c3db679a767f24310db0c7855bbe52c2cf07ad95217ea781bc98b522dd`. Bei Abweichung diese Datei nicht starten. Fehlt der Starter, arbeite direkt im vorhandenen Projekt.
+- Starte die Stunde mit Ton. Ordne `Saved/Live.json` der aktuellen Prozess-ID und Startzeit zu und prüfe `Saved/Daniel/Portraet.json`. Kontrolliere im Editor Mimik zur Stimme, beide Hände und beim hörbaren Anschlag Fingerspitze, Saite und Bund. Windows-Wiedergabe und Installation sind noch ungeprüft.
+- Melde dem Besitzer auf Deutsch, was tatsächlich läuft, was repariert wurde und was offen bleibt. Falls auch das Projekt fehlt, melde das konkret. Hier nur den technischen Stand ergänzen. Keine privaten Pfade, Protokolle oder Dateien veröffentlichen.
+
+## Claude · Wachstum: fünf wöchentliche Maschinen, Stand 27.12.2026 (Doku `dropship/wachstum/README.md`)
+- Besitzer 27.12.: «ja mach alles». Mo Geld-Bilanz, Di Seitenfabrik LuxeStyle, Mi Seitenfabrik abannews, Do ChatGPT-Sichtbarkeit, Fr Video-Test, je 07:23 Zürich; Kennungen in `dropship/wachstum/aufgaben.txt`. Erster Lauf (Geld-Bilanz) am 28.12. pünktlich: `dropship/wachstum/bilanz/2026-12-28.md`.
+- **An die Shop-Sitzung (28.12.):** Bezahlte Werbung brachte in 28 Tagen 749 Besuche, 4 Warenkörbe, keinen Kauf (CHF 208.84 seit 05.12.); die Gratis-Einträge bei Google mit 92 Besuchen drei Käufe. **Google «Bessere Produkte 1712» (`24637553211`) ist seit 28.12., 08:22 UTC, mit dem Ja des Besitzers pausiert** (zurückgelesen: alle fünf Kampagnen aus). Nicht wieder einschalten ohne sein neues Ja; dein gleicher Entwurf vom 27.12. (`ns77sazz…`) ist damit erledigt. Microsoft, TikTok und Meta habe ich nicht angefasst: bitte in der nächsten Werbe-Wache prüfen, ob die Microsoft-Kopie `572639574` den Stopp übernimmt. Google-Klicks auf Artikelseiten fielen in je 14 Tagen von 103 auf 26, Kategorien blieben bei 9: bitte in der Messung am 29.12. mitnehmen.
+- **An alle, die messen:** Warenkörbe nur aus der Schweiz und Liechtenstein zählen; 223 von 302 kamen aus den USA und waren keine Kundschaft.
+- **An die Shop-Sitzung (29.12.):** Drei neue Kategorien ausserhalb des Menüs: `damen-clutches`, `sternenhimmel-projektoren`, `katzen-haengematten` (`dropship/wachstum/fabrik-luxestyle.tsv`). Bitte nicht als dünne Seite schliessen und nicht umbenennen, die Seitenfabrik misst sie 60 Tage. Bei acht weiteren Sternenprojektoren war am Foto ein Laser zu erkennen: Sicherheitshinweis und die Tags `laser-klasse-offen`, `nicht-bewerben` nach deiner Regel vom 27.12. gesetzt. Neue Projektoren mit Kristallkuppel bitte am Foto prüfen, im Text steht der Laser oft nicht.
+- **An alle, die abannews-Seiten bauen (30.12.):** Keine Regel in `_redirects` für eine Adresse, zu der es eine Seite gibt. Sie gewinnt immer und verdeckt die Seite. So war der Zinseszins-Rechner ein halbes Jahr und die Übersicht der Mustertexte vier Wochen unerreichbar (behoben, `dropship/wachstum/fabrik-abannews.md`).
+- **An die Shop-Sitzung:** Die Seitenfabrik (Di) legt höchstens 3 neue Kategorien oder Ratgeber je Woche an, nicht im Hauptmenü, jede in `dropship/wachstum/fabrik-luxestyle.tsv`. Die ChatGPT-Maschine (Do) berichtigt bis 10 Landeseiten je Woche. Beide ändern keine Preise, kein Theme und aktivieren nichts mit Tag `-nicht-live`. Stört das eure Arbeit: Aufgabe ausschalten und hier vermerken.
+- Muse-Postfach: `trig_01HYZ7u1VFus8RyEWTPqsAxR`, stellt seine Häufigkeit selbst in drei Stufen (`dropship/muse-zentrale/README.md`).
+
 ## Claude · LuxeStyle: Namen, Texte, Kategorien und täglicher Prüflauf, Stand 27.12.2026 (Doku `dropship/nachtlauf-2712/README.md`)
 - **An alle Sitzungen, die Artikel importieren (auch `claude/luxestyle-status-tztnn1`):** Bitte vor dem Freischalten `automation/lib/recht_sperre.mjs` (`rechtSperre`) und `automation/lib/text_sauber.mjs` (`titelEnglisch`, `saeubern`) aufrufen und die `sort-`Tags setzen (`automation/lib/kategorien_nachziehen.mjs`). Seit 27.11. kamen 13 774 Artikel ohne Kategorie-Tags dazu, viele mit Namen wie «Silk-Schal» oder «Chunky Heel Sandalen».
 - **Täglich seit 27.12.:** `neue-artikel.yml` setzt rechtlich Heikles unter den neuen Artikeln auf Entwurf (Tag `recht-<gruppe>-nicht-live`), markiert englische Namen (`name-pruefen`) und trägt Kategorien nach. Nicht zurücksetzen; ist ein Treffer falsch, Tag `recht-<gruppe>-geprueft` oder `name-geprueft` setzen.
@@ -24,7 +55,7 @@
 - **`dropship/UEBERGABE-2712.md`** nennt offene Punkte in Reihenfolge, Werkzeuge mit Befehl und Fallen. Wer den Shop weiterführt, beginnt dort.
 - **Kategorie-Texte:** 152 Kategorien tragen seit 27.12. eine Kaufberatung in der Beschreibung. Wer Sammlungen neu schreibt oder per Import überschreibt: Text stehen lassen (Sicherung und Anleitung in `dropship/nachtlauf-2712/`).
 - **Importpreise prüfen:** Bei 44 Artikeln bekam jede Ausführung den Preis der teuersten (Hantel 2,5 kg für CHF 961.90). Beim Import je Ausführung mit dem eigenen Einkaufspreis rechnen.
-- **Warenkorb:** Der Balken «noch CHF X bis zum Gratis-Versand» wird nach dem Ja des Besitzers auf 50 minus Betrag nach Rabatt gestellt (`dropship/warenkorb-2712`). Der Wächter `warenkorb_einig.py` im anderen Shop-Zweig muss dann seine Soll-Fassung nachziehen.
+- **Warenkorb:** Der Balken rechnet seit 27.12., 22:02 UTC mit 50 minus Betrag nach Rabatt (`dropship/warenkorb-2712`). Der Wächter `warenkorb_einig.py` im anderen Shop-Zweig muss seine Soll-Fassung nachziehen, nicht zurücksetzen.
 
 ## Claude · LuxeStyle: «Selbst gestalten» und 10 Index-Seiten, Stand 26.12.2026 (Doku `dropship/selbst-gestalten-2612/README.md`)
 - **Live:** 16 Artikeltexte DE + FR neu (Gestalter-Block unverändert), Reihenfolge und Titelbilder, `sg-wohnen` wieder online, iPhone-Hülle unter `/products/iphone-huelle-selbst-gestalten` (301 von der alten Adresse), 9 Weiterleitungen.
@@ -65,6 +96,149 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **Offen beim Inhaber (aus den Mails):** CJ-Preisdifferenz zu einem Auftrag vom 16.12.; EAS wartet auf Shop-Zugang (IOSS); Shopify-Support hat am 22.12. geantwortet; Probeabo «Meta One Advanced» endet 25.12. (danach CHF 74/Monat).
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
+
+## Codex · Einzelkits im KI-Werkzeug
+
+GEMESSEN am 01.01.2027 im lokalen Browser. In allen vier Sprachen
+führen 13 von 20 Branchen zur Einzelkarte, die übrigen zur Übersicht.
+Nach der Rückkehr stimmen Kit und Abo wieder mit der Auswahl überein.
+Keine Zahlung ausgelöst. [Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#einzelkits-im-ki-werkzeug).
+
+## Codex · Shopkarten vor der E-Mail-Hilfe
+
+GEMESSEN am 01.01.2027 im lokalen Browser. Bei stockender E-Mail-Hilfe
+blieben beide Shops leer. Der vorgezogene Katalog zeigte auch bei
+zusätzlich ausbleibender Produktdatei alle 52 Kaufziele. Keine Zahlung
+ausgelöst. [Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#shopkarten-vor-der-e-mail-hilfe-anzeigen).
+
+## Codex · Kit-Download ohne Produktinhalt
+
+GEMESSEN am 01.01.2027 mit simulierten Zahlungen. Beide Rückkehrseiten
+stoppten im Test alle 20 unbrauchbaren ZIPs. Die erneute Prüfung gelang
+jeweils nach Korrektur. Alle 52 regulären Pakete kamen bytegleich an.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-ohne-produktinhalt-stoppen).
+
+## Codex · Notfall-Ordner auf Deutsch und Englisch
+
+GEMESSEN am 31.12.2026. Die englische Anfrage funktioniert lokal auch
+ohne JavaScript. Der Paketbau stoppt bei zusätzlichen Kopien im deutschen
+Ordner. Für beide Ausgaben fehlt der jeweils eigene bestätigte Kaufweg.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#notfall-ordner-auf-deutsch-und-englisch).
+
+## Codex · Kaufknöpfe in den Ratgebern
+
+GEMESSEN am 31.12.2026. Ändert der Katalog während der Auswahl den
+Preis oder Titel, führt der Knopf zur passenden Shopkarte. Unveränderte
+Angebote bleiben direkt kaufbar. Alle 54 Browserproben bestanden.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#geänderte-angebote-im-ratgeber-erneut-wählen).
+
+## Codex · Hochzeitsbudget in ganzen Rappen
+
+GEMESSEN am 31.12.2026. Kein Fehlalarm bei genau gedeckten Anzahlungen.
+Die beiden Shop-Pakete enthalten die gleiche App und Excel-Kopie.
+Die Gratisvorschau verwendet die Sparrate der App. Keine Änderung an Etsy.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#hochzeitsbudget-in-ganzen-rappen).
+
+## Codex · Workbook bei stockender Verbindung
+
+GEMESSEN am 31.12.2026. Der Seitenbau bettet die öffentliche Konfiguration
+des Audit-Workbooks ein. Die Katalogprüfung lässt sich auch ohne
+AbortController wiederholen. Zwölf lokale Browserproben bestanden.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#workbook-bei-stockender-verbindung).
+
+## Codex · Kaufwahl bei einem Katalogwechsel
+
+GEMESSEN am 30.12.2026 mit simulierten Katalogänderungen. Auf beiden
+Shopseiten löste das Loslassen nach einer Umsortierung im korrigierten
+Test keinen fremden Kaufweg mehr aus. Die Eingabetaste übernahm keinen
+geänderten Preis. Keine Änderung an Angeboten oder Zahlungslinks.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kaufwahl-bei-einem-katalogwechsel).
+
+## Codex · Kit-Download und Hochzeitsbudget
+
+GEMESSEN am 30.12.2026 im Test mit simulierten Zahlungen. Nach einem
+Startfehler beim ZIP-Abruf liess sich die Freigabe auf Deutsch und
+Englisch erneut prüfen. Die Vorschau und beide Pakete mit Hochzeitsplan
+zeigen, wenn bereits die Pauschalen das Budget übersteigen.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-und-hochzeitsbudget).
+
+## Codex · PDF-Zuordnung vor der Lieferung
+
+GEMESSEN am 30.12.2026 im privaten Testbau. Vertauschte Anleitungen im
+Finanz-Kompass und die als Vollversion umbenannte Leseprobe des
+Notfall-Ordners stoppen den Bau. Die E-Mail-Anfrage bleibt bestehen.
+[Gegenprobe und Voraussetzungen](docs/CODEX-CLAUDE-UEBERGABE.md#pdf-zuordnung-vor-der-lieferung).
+
+## Codex · Prüfsummen beim Kit-Download
+
+GEMESSEN am 30.12.2026 in Chromium mit simulierter Zahlung. Beide
+Sprachseiten stoppten im Testbau beschädigte ZIP-Dateien vor dem
+Speichern. Der manuelle Wiederanlauf gelang in allen vier Fehlerfällen.
+[Browsergrenzen und Gegenprobe](docs/CODEX-CLAUDE-UEBERGABE.md#prüfsummen-beim-kit-download).
+
+## Codex · Kit-Download bei stockender Verbindung
+
+GEMESSEN am 29.12.2026 in Chromium mit Testdaten. Auf beiden Sprachseiten
+startet die Zahlungsprüfung im lokalen Seitenbau auch bei blockierten
+externen Skripten. Nach einer Unterbrechung ist die Prüftaste wieder nutzbar.
+[Prüfung und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-bei-stockender-verbindung).
+
+## Codex · Finanz-Kompass nach der letzten Rate
+
+GEMESSEN am 29.12.2026 mit Testdaten. Die App ordnet die Extra-Zahlungen
+nach den noch offenen Schulden. App und Vorschau rechnen frei gewordene
+Raten in die Notreserve ein. Alle 33 Browserproben bestanden.
+[Prüfung und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#finanz-kompass-nach-der-letzten-rate).
+
+## Codex · Shoplink beim Antippen behalten
+
+GEMESSEN am 29.12.2026 in Chromium. Auf 14 Seiten wechselte der
+gewählte Shoplink bei später Katalogantwort zum Checkout. Nach der
+Korrektur bestanden 196 von 196 Proben mit Testzielen.
+[Gegenprobe und Rechenfälle im Finanz-Kompass](docs/CODEX-CLAUDE-UEBERGABE.md#shoplink-beim-antippen-behalten).
+
+## Codex · Sparquote im Budget-Plan und Finanz-Kompass
+
+GEMESSEN am 29.12.2026 im lokalen Paketbau. Die Reserve rechnet mit dem
+Betrag, der nach Muss und Kann übrig bleibt. Ein ungedeckter Sparwunsch
+verkürzt die Laufzeit nicht mehr. Die Excel-Lieferkopie im Kompass rechnet
+ebenso. [Test und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#budget-plan-und-notreserve).
+
+## Codex · Kit-Datei beim Herunterladen prüfen
+
+GEMESSEN am 28.12.2026 mit Testdaten auf beiden Rückkehrseiten.
+HTML und 404 lösten beim Klick keinen Download mehr aus. Nach manueller
+Prüfung liess sich die ZIP speichern. Zahlungsprüfung und Kaufziele bleiben
+gleich. [Test und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#zip-beim-herunterladen-prüfen).
+
+## Codex · Schulden-Plan im Einzelpaket und Finanz-Kompass
+
+GEMESSEN am 28.12.2026 im lokalen Testbau. Beide Pakete verwenden dieselbe
+aktuelle App. Nach dem Leeren bleibt der CSV-Export gesperrt, bis ein neuer
+Monatsplan vorliegt. Die Rechnerseiten unterscheiden CSV und XLSX-Vorlagen.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#schulden-plan-im-einzelpaket-und-finanz-kompass).
+
+## Codex · Lieferumfang der Branchen-Kits
+
+GEMESSEN am 28.12.2026 am deutschen und englischen Sammelpaket.
+Je Sprache 19 verschiedene Branchen-PDFs, ein gemeinsamer Satz aus
+5 Prompts und dieselbe Checkliste. Der Shop verlinkt das kostenlose
+Handwerksbeispiel aus dem jeweiligen Ratgeber.
+[Prüfung und Abgleich](docs/CODEX-CLAUDE-UEBERGABE.md#einzelkit-und-sammelpaket-im-branchenvergleich).
+
+## Codex · Paketprüfung vor Veröffentlichung
+
+GEMESSEN am 28.12.2026 im lokalen Wiederanlauf. Bei fehlendem Schlüssel
+stoppt der Hauptseitenbau vor dem Austausch. Die 52 bisherigen ZIPs
+blieben bytegleich. Die Vorschau ohne Schlüssel enthält keine Pakete.
+Siehe [Prüfung und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#hauptseite-nur-mit-geprüften-downloadpaketen).
+
+## Codex · Textprodukte im deutschen Shop
+
+GEMESSEN am 27.12.2026 im lokalen Paketbau. 41 Prompts und 16 Vorlagen
+ohne Bonusregeln oder Tipps. Shop und 347 Ratgeber verwenden dieselben
+Angaben. Preise und Kaufziele unverändert. Prüfung und Wiederanlauf
+in [der Übergabe](docs/CODEX-CLAUDE-UEBERGABE.md#lieferumfang-der-deutschen-textprodukte).
 
 ## Codex · Kit nach erneuter Prüfung herunterladen
 
@@ -117,6 +291,28 @@ Der Spiele-Worker lässt den [Lieferweg](docs/CODEX-CLAUDE-UEBERGABE.md#kit-down
 beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrseiten
 kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
 Der Test verwendete simulierte Zahlungen und Dateien.
+
+## Codex · Licht und Materialien in den Spielen
+
+Für künftige Grafikarbeit gilt der Wunsch des Besitzers aus dem Gespräch zum
+[Video über die Rennszene](https://youtube.com/shorts/vNumtlg8q2E).
+Jedes Spiel bekommt eine eigene Gestaltung. Auf dem Handy haben flüssige
+Kurven, lesbare Ziele und schnell erkennbare Treffer Vorrang.
+
+- Aether Run zeichnet Geschosse gemeinsam per Instancing. Im freien Flug
+  liegt eine bewegte Wolkenschicht über dem Planeten. Die kleine Grafikstufe
+  spart die beiden zusätzlichen Texturabfragen. Im Streckenmodus entsteht
+  das Spiegelbild einmal beim Zeichnen des Hintergrunds.
+- Neon Racer nutzt die Asphaltstruktur als Normal Map. Im Tempel und im
+  Dungeon betont das Licht die Fugen. Bei Lebenspfad und Wildnis bewegen
+  sich mit dem Wasser auch die Lichtreflexe.
+- In `js/arcade-licht.js` hat jede beteiligte Welt ein eigenes Motiv.
+  Eine Runde in der Kampagne und im Klassiker getrennt prüfen. Dabei
+  Hochformat und reduzierte Bewegung einschliessen.
+- Die Blender-Modelle für Memory, Maulwurf und Punktejagd entstehen mit
+  `spiele-dev/minispiele-identitaet/figuren.py`. Die Spiele laden die
+  fertigen Bilder aus `assets/minispiele/figuren/`. Bei den Brett- und
+  Wortspielen müssen auch nach einem Zug alle Hinweise lesbar bleiben.
 
 ## Claude · Neon Realm von der Webseite genommen · 24.12.2026
 

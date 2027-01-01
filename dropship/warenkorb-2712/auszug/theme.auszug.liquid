@@ -104,4 +104,22 @@
     try{var u=String(arguments[0]);if(u.indexOf('/cart/')>-1){p.then(function(){setTimeout(refresh,350)});}}catch(e){}
     return p;};
 })();
-</script>
+</script>{% if request.locale.iso_code == 'fr' %}<script>/* LX-FR-WARENKORB-0312 (Auszug) */
+(function(){
+  var T=[
+    ['Digitale Zustellung per E-Mail','Livraison numérique par e-mail'],
+    [' · keine Versandkosten · Du zahlst ',' · sans frais de livraison · Vous payez '],
+    [' · Geschenkkarte nicht eingerechnet · Du zahlst ',' · carte cadeau non comptée · Vous payez '],
+    ['Gratis-Versand gesichert','Livraison gratuite acquise'],
+    ['Gratis-Versand in der Schweiz','Livraison gratuite en Suisse'],
+    [' · Ware ab Schweizer Lager · Du zahlst ',' · articles de l’entrepôt suisse · Vous payez '],
+    ['🚚 Noch <strong>','🚚 Encore <strong>'],
+    ['</strong> Ware bis zum Gratis-Versand (ab CHF 50 nach Rabatt, Geschenkkarten zählen nicht mit)','</strong> d’articles pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais, les cartes cadeaux ne comptent pas)'],
+    ['</strong> bis zum Gratis-Versand (ab CHF 50 nach Rabatt)','</strong> pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais)'],
+    ['Aktuell CHF ','Actuellement CHF '],
+    [' Versand = ',' de frais de livraison =&nbsp;'],
+    [' · Du zahlst ',' · Vous payez ']
+  ];
+  window.__T=T;
+})();
+</script>{% endif %}

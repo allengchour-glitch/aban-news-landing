@@ -36,33 +36,64 @@ async function cfFetch(pfad, { token, methode = "GET", fetchImpl = fetch } = {})
   return d ? d.result : null;
 }
 
-/** Die Bau-Ausloeser eines Workers, auf das Noetige eingedampft. */
+// Laut Cloudflare-OpenAPI ist external_script_id der unveränderliche Tag.
+// /workers/scripts benötigt Workers Metadata Read-Only, die Trigger Workers CI.
+async function workerTags(opt) {
+  const liste = await cfFetch(`/accounts/${opt.konto}/workers/scripts`, opt);
+  if (!Array.isArray(liste)) throw new Error("CF_API: Worker-Liste fehlt");
+  return liste;
+}
+
 export async function ausloeser(skript, opt) {
-  const roh = await cfFetch(`/accounts/${opt.konto}/builds/workers/${encodeURIComponent(skript)}/triggers`, opt);
-  const liste = Array.isArray(roh) ? roh : (roh && Array.isArray(roh.triggers) ? roh.triggers : []);
-  return liste.map((t) => {
+  const passend = (await (opt.liste || workerTags(opt))).filter((s) => s.id === skript);
+  let tag = passend[0]?.tag;
+  let trigger;
+  // Noch nie veröffentlichte Dienste fehlen in /workers/scripts. In diesem
+  // Fall nur den konkreten Auslöser des GitHub-Checks dieses Commits prüfen.
+  if (!passend.length && opt.checks?.length) {
+    const ende = `/workers/services/view/${encodeURIComponent(skript)}/production/builds/`;
+    const link = opt.checks.find((url) => typeof url === "string" && url.includes(ende));
+    const prefix = `https://dash.cloudflare.com/${opt.konto}${ende}`;
+    if (!link?.startsWith(prefix)) throw new Error("CF_API: Kein passender Build-Link für dieses Konto");
+    const id = link.slice(prefix.length);
+    if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("CF_API: Build-ID ungültig");
+    const build = await cfFetch(`/accounts/${opt.konto}/builds/builds/${id}`, opt);
+    if (build?.build_uuid !== id || !build.trigger?.trigger_uuid) throw new Error("CF_API: Build ohne eindeutigen Auslöser");
+    tag = build.trigger.external_script_id;
+    trigger = build.trigger.trigger_uuid;
+  }
+  if (passend.length > 1 || !/^[0-9a-f]{32}$/i.test(tag)) {
+    throw new Error("CF_API: Kein eindeutiger Worker-Tag. Metadaten und Worker-Namen prüfen.");
+  }
+  const liste = await cfFetch(`/accounts/${opt.konto}/builds/workers/${tag}/triggers`, opt);
+  if (!Array.isArray(liste)) throw new Error("CF_API: Ungültige Trigger-Liste");
+  return liste.filter((t) => !t.deleted_on && (!trigger || t.trigger_uuid === trigger)).map((t) => {
     const v = t.repo_connection || {};
-    const repo = [v.repo_owner || v.owner, v.repo_name || v.name].filter(Boolean).join("/");
+    if (t.external_script_id !== tag || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(t.trigger_uuid)) {
+      throw new Error("CF_API: Worker-Tag oder Trigger-ID stimmt nicht");
+    }
+    // Auch ein gleichnamiges GitLab-Projekt ist ein fremdes Repository.
+    const repo = v.provider_type === "github" && v.provider_account_name && v.repo_name
+      ? v.provider_account_name + "/" + v.repo_name : "";
     return {
-      uuid: t.trigger_uuid || t.uuid || t.id || "",
-      skript,
-      repo,
-      zweig: t.build_branch || t.branch || "",
-      pfade: t.path_includes || t.build_watch_paths || null,
+      uuid: t.trigger_uuid, skript, repo,
+      zweig: t.branch_includes?.join(", ") || "",
+      pfade: t.path_includes || null,
       befehl: t.deploy_command || t.build_command || ""
     };
-  }).filter((t) => t.uuid);
+  });
 }
 
 /**
  * Prueft (und loescht nur bei `trocken: false`) die Bau-Ausloeser der genannten Skripte.
  * Gibt je Skript zurueck, was gefunden und was getan wurde.
  */
-export async function bauAusloeserAbschalten({ konto, token, skripte, repo, trocken = true, fetchImpl = fetch }) {
+export async function bauAusloeserAbschalten({ konto, token, skripte, repo, trocken = true, checks = [], fetchImpl = fetch }) {
   if (!konto || !token) throw new Error("CF_KONFIG: Konto-ID und Token fehlen");
   if (!Array.isArray(skripte) || !skripte.length) throw new Error("CF_KONFIG: keine Skripte genannt");
   if (!repo) throw new Error("CF_KONFIG: kein Repository genannt — ohne das wird nichts geloescht");
-  const opt = { konto, token, fetchImpl };
+  const opt = { konto, token, fetchImpl, checks };
+  opt.liste = workerTags(opt);
   const bericht = [];
   for (const skript of skripte) {
     const zeile = { skript, gefunden: [], geloescht: [], uebersprungen: [], fehler: null };
@@ -83,6 +114,7 @@ export async function bauAusloeserAbschalten({ konto, token, skripte, repo, troc
         await cfFetch(`/accounts/${konto}/builds/triggers/${t.uuid}`, { ...opt, methode: "DELETE" });
         zeile.geloescht.push(t);
       } catch (e) {
+        zeile.loeschFehler = true;
         zeile.uebersprungen.push({ ...t, grund: "Loeschen fehlgeschlagen: " + String(e.message || e) });
       }
     }

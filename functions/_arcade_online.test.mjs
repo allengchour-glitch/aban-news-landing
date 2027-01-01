@@ -47,6 +47,11 @@ gleich((await ruf({ ...p, art: "einladung", spiel: "wacht", raum: "ABCD" })).s, 
 let post = (await ruf({ action: "holen", token: B })).post;
 gleich([post.length, post[0].name, post[0].art, post[0].spiel, post[0].raum, post[0].von], [1, "Mia", "einladung", "wacht", "ABCD", a.id]);
 gleich((await ruf({ action: "holen", token: C })).post, [], "Post geht nur an den Empfänger");
+const gruppencode="ac".repeat(16);
+gleich((await ruf({...p,art:"einladung",spiel:"gruppeversteck",raum:gruppencode})).s,200);
+gleich((await ruf({action:"holen",token:B})).post[0].raum,gruppencode);
+gleich((await ruf({...p,art:"einladung",spiel:"gruppejump",raum:"ABCD"})).s,400);
+gleich((await ruf({...p,art:"einladung",spiel:"jump",raum:gruppencode})).s,400);
 await ruf({ ...p, art: "einladung", spiel: "rift", raum: "ABCDEF" }); await ruf({ ...p, art: "gruss" });
 post = (await ruf({ action: "holen", token: B })).post;
 gleich(post.map(x => [x.art, x.raum]), [["einladung", "ABCDEF"], ["gruss", ""]], "Neue Einladung ersetzt die alte");
@@ -66,9 +71,10 @@ zeit += 181e3; gleich((await ruf({ action: "holen", token: B })).post, []);
 zeit += 120e3; gleich((await ruf({ action: "list" })).players.length, 2, "Ein anderer Standort kennt nur KV: dort gilt die lange Frist");
 zeit += 600e3; gleich((await ruf({ action: "list" })).players, []);
 for (const [k, e] of kv.m) ok(e.ttl >= 60 && e.ttl <= 900, k);
-// Gleicher Standort: nach fünf Minuten weg, auch wenn KV den Eintrag noch hat
+// Gleicher Standort: 15 Minuten ab dem letzten Lebenszeichen
 setzeLager(new Lager()); kv.m.clear(); await ruf({ action: "join", token: A, name: "Mia" });
-zeit += 299e3; gleich((await ruf({ action: "list" })).players.length, 1);
+zeit += 301e3; gleich((await ruf({ action: "list" })).players.length, 1, "Kurzer App-Wechsel");
+zeit += 598e3; gleich((await ruf({ action: "list" })).players.length, 1);
 zeit += 2e3; gleich((await ruf({ action: "list" })).players, []);
 // Eine Stunde online, alle zwei Minuten ein Lebenszeichen: höchstens sieben Schreibvorgänge
 let schreibt = 0; const put = kv.put; kv.put = function (...x) { schreibt++; return put.apply(this, x); };
@@ -132,4 +138,70 @@ gleich((await chat(1,0,"chatnein",frage2.kanal)).s,200);
 gleich((await chat(0,1,"chat",frage2.kanal,"Abgelehnt")).s,403);
 zeit += 181000;
 gleich((await ruf({action:"holen",token:B})).post.length,0);
+// Der öffentliche Verlauf überlebt eine leere Lobby. Kein Import aus Privatdialogen.
+ip="2.3.4.5";
+gleich((await ruf({action:"platz"})).beitraege,[]);
+const schreiben={action:"schreiben",token:A,text:"Wer spielt mit?",oeffentlich:true};
+gleich((await ruf({...schreiben,token:undefined})).s,400);
+gleich((await ruf({...schreiben,oeffentlich:false})).s,400);
+gleich((await ruf({...schreiben,text:"x".repeat(97)})).s,400);
+gleich((await ruf({...schreiben,text:"   "})).s,400);
+const gast=await ruf({action:"join",token:A,name:"Lia",bild:9});
+const gesendet=await ruf({...schreiben,name:"Falscher Name",raum:"ABCD"});
+gleich(gesendet.s,200);
+gleich(gesendet.beitrag.name,"Lia");
+gleich(gesendet.beitrag.von,gast.id);
+gleich(gesendet.beitrag.zeit,zeit);
+gleich((await ruf({action:"platz"})).beitraege,[gesendet.beitrag]);
+ok(!JSON.stringify(gesendet).includes("ABCD"));
+ok(!JSON.stringify(gesendet).includes(A));
+await ruf({action:"leave",token:A});
+gleich((await ruf(schreiben)).s,409);
+zeit+=86400000;
+setzeLager(new Lager());
+gleich((await ruf({action:"list"})).players,[]);
+gleich((await ruf({action:"platz"})).beitraege,[gesendet.beitrag]);
+zeit+=6*86400000;
+gleich((await ruf({action:"platz"})).beitraege,[]);
+// Gleichzeitige Beiträge erhalten eigene Schlüssel. Die Ansicht hat eine feste Obergrenze.
+await ruf({action:"join",token:A,name:"Lia"});
+await ruf({action:"join",token:B,name:"Kai"});
+const parallel=await Promise.all([ruf(schreiben),ruf({...schreiben,token:B,text:"Dabei!"})]);
+gleich(parallel.map(r=>r.s),[200,200]);
+gleich((await ruf({action:"platz"})).beitraege.length,2);
+for(let j=0;j<101;j++){
+  const m={...parallel[0].beitrag,id:String(j),zeit:++zeit,text:String(j)};
+  await kv.put("arcade:platz:v1:"+j,"1",{metadata:m});
+}
+setzeLager(new Lager());
+const hundert=(await ruf({action:"platz"})).beitraege;
+gleich(hundert.length,100);
+gleich([hundert[0].text,hundert.at(-1).text],["1","100"]);
+// Freunde bleiben privat und erreichbar, auch wenn der Anwesenheitseintrag weg ist.
+{
+  zeit+=3600000;
+  kv.m.clear();setzeLager(new Lager());
+  const mia=await ruf({action:"join",token:A,name:"Mia"});
+  const tom=await ruf({action:"join",token:B,name:"Tom"});
+  const frage={action:"post",token:A,name:"Mia",an:tom.id,art:"freund"};
+  const einladen={...frage,art:"einladung",spiel:"spielraum",raum:"0123456789abcdefabcd",freund:true};
+  gleich((await ruf(einladen)).s,403);
+  gleich((await ruf(frage)).s,200);
+  const brief=(await ruf({action:"holen",token:B})).post[0].id;
+  const ja={action:"bestaetigen",token:B,an:mia.id,brief};
+  gleich((await ruf({...ja,token:C})).s,409);
+  gleich((await ruf(ja)).s,200);
+  zeit+=16*60000;setzeLager(new Lager());
+  await ruf({action:"join",token:A,name:"Mia"});
+  const liste=await ruf({action:"list",token:A,freunde:true});
+  gleich(liste.players.map(p=>p.id),[mia.id]);
+  gleich(liste.freunde.map(p=>p.id),[tom.id]);
+  gleich((await ruf({action:"list",freunde:true})).freunde,undefined);
+  gleich((await ruf(einladen)).s,200);
+  gleich((await ruf({action:"holen",token:B})).post[0].freund,true);
+  zeit+=181000;
+  gleich((await ruf({action:"holen",token:B})).post,[]);
+  gleich((await ruf({action:"entfernen",token:B,an:mia.id})).s,200);
+  gleich((await ruf(einladen)).s,403);
+}
 console.log("arcade-online: " + n + " Prüfungen grün");

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-bild="schlange-duell" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
@@ -68,9 +68,15 @@
   .hint { font-size: 14px; color: #6d8ba1; }
   .hidden { display: none !important; }
 </style>
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
+<link rel="stylesheet" href="/css/spielbilder.css?v=5d8a2da87fe3">
+<script defer src="/js/minispiele-mix/punktlicht.js?v=d151cd01c6f1"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 </head>
 <body>
 <div id="app">
@@ -88,10 +94,7 @@
     <div class="overlay" id="startScreen">
       <div class="card">
         <h1>🐍 Schlangen-Duell</h1>
-        <p><b>2 Spieler</b> auf einem Gerät!</p>
-        <p>🔵 Blau wischt auf der <b>oberen</b> Hälfte,<br>🩷 Pink auf der <b>unteren</b> Hälfte.</p>
-        <p>Sammelt 🍎 Äpfel und weicht Wänden & der anderen Schlange aus.</p>
-        <p class="hint">Wer zuerst crasht, verliert sofort.<br>Sonst gewinnt nach 60 s, wer mehr Äpfel hat.</p>
+        <p>Wische auf deiner Hälfte. Blau oben, Pink unten.</p><p>Fang Äpfel und vermeide Kollisionen. Zeitlimit 60 Sekunden.</p>
         <button class="btn" id="startBtn">Los geht's!</button>
       </div>
     </div>
@@ -108,7 +111,7 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
-<script src="/js/minispiele-mix/duo.js?v=2"></script>
+<script src="/js/minispiele-mix/duo.js?v=939d4d2dcea8"></script>
 <script>
 (function(){
   "use strict";
@@ -288,14 +291,15 @@
     pink: {head:'#d84a90', body:'#ff87c2'}
   };
 
+  const glanzApfel=!matchMedia("(prefers-reduced-motion: reduce)").matches;
   function draw(){
     var w = board.clientWidth, h = board.clientHeight;
     ctx.clearRect(0,0,w,h);
     // playfield background
-    ctx.fillStyle = '#f2faff';
+    ctx.fillStyle = '#143641';
     rr(offX, offY, cell*COLS, cell*ROWS, 14); ctx.fill();
     // sanftes Schachbrett fuer Tiefe
-    ctx.fillStyle = 'rgba(120,180,230,.08)';
+    ctx.fillStyle = 'rgba(116,228,216,.1)';
     for(var gy=0; gy<ROWS; gy++){
       for(var gx=(gy%2); gx<COLS; gx+=2){
         ctx.fillRect(px(gx), py(gy), cell, cell);
@@ -312,10 +316,16 @@
     // apples
     if(apples) for(var i=0;i<apples.length;i++){
       var a=apples[i];
-      ctx.fillStyle = '#000'; /* volle Deckkraft fuer Farb-Emoji */
-      ctx.font = Math.floor(cell*0.95)+'px "Segoe UI Emoji","Noto Color Emoji",serif';
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText('🍎', px(a.x)+cell/2, py(a.y)+cell/2+1);
+      ctx.save();ctx.translate(px(a.x)+cell/2,py(a.y)+cell*.57);ctx.scale(cell/24,cell/24);
+      ctx.fillStyle="#07162299";ctx.beginPath();ctx.ellipse(0,7,10,3,0,0,7);ctx.fill();
+      var flesh=ctx.createRadialGradient(-4,-5,1,0,1,11);
+      flesh.addColorStop(0,"#ffe487");flesh.addColorStop(.42,"#ff5343");flesh.addColorStop(1,"#a71147");
+      ctx.fillStyle=flesh;ctx.beginPath();ctx.arc(-3,0,7,0,7);ctx.arc(3,0,7,0,7);ctx.fill();
+      if(glanzApfel){
+        const t=Math.sin(performance.now()*.005+i);
+        ctx.fillStyle="#fff9d7";ctx.beginPath();ctx.ellipse(-5,-3,1.5,2+t,.6,0,7);ctx.fill();
+      }
+      ctx.fillStyle="#beff73";ctx.beginPath();ctx.ellipse(3,-9,5,2.5,-.55,0,7);ctx.fill();ctx.restore();
     }
 
     // snakes
@@ -330,7 +340,21 @@
       ctx.fillStyle = (i===0)? c.head : c.body;
       rr(px(seg.x)+pad, py(seg.y)+pad, cell-2*pad, cell-2*pad, Math.floor(cell*0.32));
       ctx.fill();
+      // Glanzkante und abwechselnde Schuppen.
+      var x=px(seg.x), y=py(seg.y);
+      ctx.fillStyle="#ffffff75";
+      ctx.fillRect(x+.25*cell,y+.18*cell,.39*cell,.105*cell);
+      if(i%2){
+        ctx.fillStyle="#16275436";
+        ctx.beginPath();ctx.arc(x+cell*.54,y+cell*.57,.15*cell,0,7);ctx.fill();
+      }
     }
+    // Bewegter Lichtschein am Kopf, ohne Weichzeichner auf jedem Segment.
+    var lx=px(s.body[0].x)+cell/2,ly=py(s.body[0].y)+cell/2;
+    var licht=ctx.createRadialGradient(lx,ly,0,lx,ly,2*cell);
+    licht.addColorStop(0,c.head);licht.addColorStop(1,"transparent");
+    ctx.save();ctx.globalAlpha=.34;ctx.fillStyle=licht;
+    ctx.fillRect(lx-2*cell,ly-2*cell,4*cell,4*cell);ctx.restore();
     // eyes on head
     var head = s.body[0];
     var hx = px(head.x)+cell/2, hy = py(head.y)+cell/2;
@@ -363,7 +387,7 @@
     var rect = cv.getBoundingClientRect();
     return (clientY - rect.top) < rect.height/2 ? 'blue' : 'pink';
   }
-  var THRESH = 18;
+  var THRESH = 13;
 
   function onStart(id, x, y){
     touches[id] = {x0:x, y0:y, lx:x, ly:y, who: whoFor(y)};
@@ -387,7 +411,7 @@
     e.preventDefault();
   }, {passive:false});
   cv.addEventListener('touchend', function(e){
-    for(var i=0;i<e.changedTouches.length;i++){ onEnd(e.changedTouches[i].identifier); }
+    for(var i=0;i<e.changedTouches.length;i++){ var t=e.changedTouches[i]; onMove(t.identifier,t.clientX,t.clientY); onEnd(t.identifier); }
     e.preventDefault();
   }, {passive:false});
   cv.addEventListener('touchcancel', function(e){

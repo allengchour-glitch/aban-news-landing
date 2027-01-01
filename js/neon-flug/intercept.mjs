@@ -1,4 +1,4 @@
-import { eventX, locked } from "./core.mjs?v=75382582c8fc";
+import { eventX, locked } from "./core.mjs?v=804ee8b3473c";
 
 // Projected armour panels, recessed engines and a glowing reactor.
 function panel(g, c, ...xy) {

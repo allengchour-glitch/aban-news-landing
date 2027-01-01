@@ -1,4 +1,4 @@
-import { diff, right, len } from "./space.mjs?v=34595cdd9764";
+import { diff, right, len } from "./space.mjs?v=3f9388df0744";
 export class FlightAudio extends window.ArcadeMixer {
   constructor(settings) {
     super("perihelion-v1", settings.sound !== false);

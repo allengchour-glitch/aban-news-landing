@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html data-szene="neon-park" lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -71,8 +71,17 @@
   #pauseResume{min-height:48px;padding:12px 24px;border:0;border-radius:14px;background:#7de3ff;color:#102638;font:900 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/neon-park.css?v=60b6a961230e">
-<script src="/js/arcade.js?v=2412"></script>
+<script src="/js/arcade.js?v=831e85268f37"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
+<script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
+<script src="/js/arcade-licht.js?v=92561ad38284"></script>
+<link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
+<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
+<script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
+<link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
+<script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
+<script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 </head>
 <body>
 
@@ -104,11 +113,11 @@
 <div id="showLight"></div>
 <div id="ov" class="edition" data-game="neon-park" style="--scene:url('/assets/arcade/neon-park.svg')">
   <h1>Neon-Park</h1>
-  <p>Der Park ist noch dunkel. Bringt alle vier Fahrgeschäfte zum Laufen und eröffnet die Lichtshow am Stern auf dem Hauptplatz.</p>
-  <button class="big" id="bCoop">Online zu zweit spielen</button>
+  <p>Starte vier Fahrgeschäfte für die Lichtshow.</p>
+  <button class="big" id="bCoop">Zu zweit online</button>
   <button class="big" id="bSolo">Allein starten</button>
   <details>
-    <summary>So steuerst du die Fahrten</summary>
+    <summary>Steuerung</summary>
     <p>Gehe mit WASD oder den Pfeiltasten zum Pult. Mit der Maus drehst du den Blick. Drücke E und regle mit Q und R. Auf dem Handy ziehst du zum Gehen und Schauen und tippst am Pult auf Start.</p>
     <p>Regle den Kettenflieger, lenke die Teetassen, dosiere den Schwung des Piratenschiffs und bremse die Achterbahn. Halte die Anzeige jeweils im grünen Bereich.</p>
   </details>
@@ -129,7 +138,7 @@
 <script src="/js/arcade-net.js?v=2"></script>
 <script src="/js/mp.js?v=duo4"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=5"></script>
+<script src="/js/koop-wechsel.js?v=8"></script>
 <script src="/js/neon-park/premiere.js?v=a1d8fa7c6595"></script>
 <script>
 (function(){
@@ -142,6 +151,8 @@ if(STATION){var _sb=document.getElementById("sBack");_sb.style.display="block";
   _sb.onclick=function(){stationPost("mini-back");};}
 var W=innerWidth,H=innerHeight;
 var scene=new THREE.Scene();
+window.AbanLicht?.(THREE,scene,"neon-park");
+
 scene.background=new THREE.Color(0x8fc4e8);
 scene.fog=new THREE.Fog(0x8fc4e8,70,190);
 var camera=new THREE.PerspectiveCamera(72,W/H,0.08,400);
@@ -158,6 +169,8 @@ sun.shadow.camera.left=-90;sun.shadow.camera.right=90;
 sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;sun.shadow.camera.far=260;
 scene.add(sun);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+sun.shadow.normalBias=.035;
+sun.shadow.bias=-.00024;
 
 /* ---------- Boden + Wege ---------- */
 var tl=new THREE.TextureLoader();
@@ -165,10 +178,11 @@ function tex(u,r){var t=tl.load(u);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat
 var gras=new THREE.Mesh(new THREE.PlaneGeometry(300,300),
   new THREE.MeshLambertMaterial({map:tex("/textures/tex_grass.png",60)}));
 gras.rotation.x=-Math.PI/2;gras.receiveShadow=true;scene.add(gras);
-var wegMat=new THREE.MeshLambertMaterial({map:tex("/textures/th32/parkpflaster.png",1)});
+var parkStein=tex("/textures/th32/parkpflaster.png",1);
+var wegMat=new THREE.MeshStandardMaterial({map:parkStein,bumpMap:parkStein,bumpScale:.045,roughness:.69});
 function weg(x,z,b,t,rot){var m=new THREE.Mesh(new THREE.PlaneGeometry(b,t),wegMat.clone());
   m.material.map=tex("/textures/th32/parkpflaster.png",1);
-  m.material.map.repeat.set(b/2.6,t/2.6);
+  m.material.map.repeat.set(b/2.6,t/2.6);m.material.bumpMap=m.material.map;
   m.rotation.x=-Math.PI/2;m.rotation.z=rot||0;m.position.set(x,0.02,z);
   m.receiveShadow=true;scene.add(m);return m;}
 weg(0,26,10,40);weg(0,0,64,10);weg(-26,-16,10,44);weg(26,-16,10,44);weg(0,-40,64,10);
@@ -255,8 +269,55 @@ laden("th13_lichterbogen",0,52,0);
 /* ---------- Ausstattung: der Park soll bewohnt aussehen, nicht leergeraeumt ----------
    Reihenfolge bewusst: erst die grossen Sachen (Wege gibt es schon), dann Moeblierung,
    dann Gruen. Alles per Schleife statt 60 Einzelzeilen. */
-function reihe(datei,x0,z0,dx,dz,n,rot){for(var i=0;i<n;i++)laden(datei,x0+dx*i,z0+dz*i,rot||0);}
-
+// Diese vier unbeweglichen Modelle haben keine Texturen oder Animationen.
+// Geometrie je Material nur einmal ins lokale Koordinatensystem übertragen.
+// Die Kopien teilen Buffer und bleiben einzeln durch die Kamera ausblendbar.
+var parkVorlagen=new Map();
+function kompaktPark(obj){
+  obj.updateMatrixWorld(true);
+  var teile=new Map(),gruppe=new THREE.Group();
+  obj.traverse(function(m){
+    if(!m.isMesh)return;
+    var daten=teile.get(m.material);
+    if(!daten){daten={xyz:[],norm:[],index:[]};teile.set(m.material,daten);}
+    var geo=m.geometry.clone().applyMatrix4(m.matrixWorld),a=geo.attributes;
+    var start=daten.xyz.length/3;
+    for(var i=0;i<a.position.count;i++){
+      daten.xyz.push(a.position.getX(i),a.position.getY(i),a.position.getZ(i));
+      daten.norm.push(a.normal.getX(i),a.normal.getY(i),a.normal.getZ(i));
+    }
+    var gespiegelt=m.matrixWorld.determinant()<0;
+    function punkt(i){return start+(geo.index?geo.index.getX(i):i);}
+    for(var j=0;j<(geo.index?geo.index.count:a.position.count);j+=3)
+      daten.index.push(punkt(j),punkt(j+(gespiegelt?2:1)),punkt(j+(gespiegelt?1:2)));
+    geo.dispose();
+  });
+  teile.forEach(function(d,mat){
+    var g=new THREE.BufferGeometry();
+    g.setAttribute("position",new THREE.Float32BufferAttribute(d.xyz,3));
+    g.setAttribute("normal",new THREE.Float32BufferAttribute(d.norm,3));
+    g.setIndex(d.index);g.computeBoundingSphere();
+    var m=new THREE.Mesh(g,mat);
+    m.castShadow=m.receiveShadow=true;gruppe.add(m);
+  });
+  return gruppe;
+}
+function reihe(datei,x0,z0,dx,dz,n,rot){
+  offen+=n;
+  if(!parkVorlagen.has(datei)){
+    parkVorlagen.set(datei,new Promise(function(resolve){
+      LOADER.load("/models/"+datei+".glb",function(g){
+        try{resolve(kompaktPark(g.scene));}catch(e){resolve(g.scene);}
+      },undefined,function(){resolve(null);});
+    }));
+  }
+  parkVorlagen.get(datei).then(function(vorlage){
+    if(vorlage)for(var i=0;i<n;i++){
+      var m=vorlage.clone();m.position.set(x0+dx*i,0,z0+dz*i);m.rotation.y=rot||0;scene.add(m);
+    }
+    fertig+=n;fortschritt();
+  });
+}
 /* Warteschlangen zu den drei Fahrgeschaeften (Raster 4,00 m) */
 reihe("th33_warteschlange_modul",-38,-2.4,4,0,4);
 reihe("th33_warteschlange_modul",22,-4.6,4,0,4);
@@ -309,25 +370,31 @@ function bahnPunkt(t){                        /* t in [0,1) -> Punkt auf dem Ova
   var N=132,mS=new THREE.MeshLambertMaterial({color:0xf0d020}),
       mR=new THREE.MeshLambertMaterial({color:0xdd2a26}),
       mT=new THREE.MeshLambertMaterial({color:0x2f6fc8});
+  // Alle Segmente teilen einen Einheitswürfel. Vier Materialgruppen für die gesamte Bahn.
+  var einheit=new THREE.BoxGeometry(1,1,1), pose=new THREE.Object3D();
+  function gruppe(mat,anzahl){
+    var batch=new THREE.InstancedMesh(einheit,mat,anzahl);
+    batch.count=0;batch.frustumCulled=false;scene.add(batch);return batch;
+  }
+  var schienen=gruppe(mS,N*3),quer=gruppe(mR,N/3),stuetzen=gruppe(mT,N/11);
+  var fuesse=gruppe(new THREE.MeshLambertMaterial({color:0x6a6a70}),N/11);
+  function teil(batch,x,y,z,b,h,t,richtung){
+    pose.position.set(x,y,z);pose.scale.set(b,h,t);
+    if(richtung){pose.lookAt(pose.position.clone().add(richtung));pose.rotateY(Math.PI/2);}
+    else pose.rotation.set(0,0,0);
+    pose.updateMatrix();batch.setMatrixAt(batch.count++,pose.matrix);
+  }
   var vor=bahnPunkt(0);
   for(var i=1;i<=N;i++){
     var p=bahnPunkt(i/N),mid=vor.clone().lerp(p,0.5),d=p.clone().sub(vor),L=d.length();
     var n=new THREE.Vector3(-d.z,0,d.x).normalize();
-    for(var s=-1;s<=1;s+=2){
-      var m=new THREE.Mesh(new THREE.BoxGeometry(L*1.06,0.15,0.15),mS);
-      m.position.copy(mid).addScaledVector(n,s*0.62);
-      m.lookAt(m.position.clone().add(d));m.rotateY(Math.PI/2);scene.add(m);
-    }
-    var r=new THREE.Mesh(new THREE.BoxGeometry(L*1.06,0.2,0.2),mS);
-    r.position.copy(mid).setY(mid.y-0.28);r.lookAt(r.position.clone().add(d));r.rotateY(Math.PI/2);scene.add(r);
-    if(i%3===0){var sw=new THREE.Mesh(new THREE.BoxGeometry(L*1.2,0.1,1.6),mR);
-      sw.position.copy(mid).setY(mid.y-0.14);sw.lookAt(sw.position.clone().add(d));sw.rotateY(Math.PI/2);scene.add(sw);}
-    if(i%11===0){                                        /* Stuetze */
-      var h=mid.y-0.5;
-      var st=new THREE.Mesh(new THREE.BoxGeometry(0.34,h,0.34),mT);
-      st.position.set(mid.x,h/2,mid.z);scene.add(st);
-      var fu=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.2,1.6),new THREE.MeshLambertMaterial({color:0x6a6a70}));
-      fu.position.set(mid.x,0.1,mid.z);scene.add(fu);
+    for(var s=-1;s<=1;s+=2)teil(schienen,mid.x+s*.62*n.x,mid.y,mid.z+s*.62*n.z,L*1.06,.15,.15,d);
+    teil(schienen,mid.x,mid.y-.28,mid.z,L*1.06,.2,.2,d);
+    if(i%3===0)teil(quer,mid.x,mid.y-.14,mid.z,L*1.2,.1,1.6,d);
+    if(i%11===0){
+      var h=mid.y-.5;
+      teil(stuetzen,mid.x,h/2,mid.z,.34,h,.34);
+      teil(fuesse,mid.x,.1,mid.z,1.6,.2,1.6);
     }
     vor=p;
   }
@@ -395,7 +462,7 @@ function entskinnen(root){
     if(!n.isMesh&&!n.isSkinnedMesh)return;
     var m=new THREE.Mesh(n.geometry,n.material);
     m.applyMatrix4(n.matrixWorld);
-    m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;
+    m.frustumCulled=true;m.castShadow=false;m.receiveShadow=true;
     g.add(m);
   });
   return g;
@@ -428,7 +495,27 @@ GAST_MODELLE.forEach(function(datei,mi){
     fertig++;fortschritt();
   },undefined,function(){fertig++;fortschritt();});
 });
+// Bei gleicher Gästezahl bekommen längere Wege mehr Platz zwischen den Figuren.
+function verteileGaeste(){
+  ROUTEN.forEach(function(weg,r){
+    var gruppe=GAESTE.filter(function(gast){return gast.r===r;});
+    var laengen=weg.map(function(a,i){
+      var b=weg[(i+1)%weg.length];return Math.hypot(a[0]-b[0],a[1]-b[1]);
+    });
+    var umfang=laengen.reduce(function(a,b){return a+b;},0);
+    gruppe.forEach(function(q,i){
+      var rest=umfang*(i+.5)/gruppe.length,j=0;
+      while(j<laengen.length-1 && rest>=laengen[j])rest-=laengen[j++];
+      q.seg=j;q.f=rest/laengen[j];
+      q.v=.95+.12*r;
+      if(r===4)q.spur=(i%3-1)*.68;
+    });
+  });
+}
+var verteilt=0;
 function bewegeGaeste(dt,t){
+  if(!verteilt && GAESTE.length){verteileGaeste();verteilt=GAESTE.length;}
+  if(verteilt<ANZ_GAESTE && GAESTE.length===ANZ_GAESTE){verteileGaeste();verteilt=GAESTE.length;}
   for(var i=0;i<GAESTE.length;i++){
     var q=GAESTE[i];
     if(q.steht){                                       /* Zuschauer: nur leichtes Wippen */
@@ -563,6 +650,7 @@ function hint(t,ms){var h=document.getElementById("hint");h.textContent=t;h.styl
   clearTimeout(h._t);h._t=setTimeout(function(){h.style.opacity=0;},ms||3200);}
 function hud(){
   var done=premiere.rides.filter(function(r){return r.status==="passed";}).length;
+  if(done!==hud.sterne){hud.sterne=done;if(done)globalThis.Sternpass?.punkt(done);}
   document.getElementById("pTick").textContent="★ "+done+"/4 Premierenfahrten";
   RIDES.forEach(function(r,i){
     var q=premiere.rides[i];r.el.className="ride"+(q.status==="passed"?" on":q.status==="running"?" ready":"");
@@ -699,7 +787,8 @@ function regieHUD(){
   regiePanel.hidden=!visible;
   var b=document.getElementById("bAct");
   b.disabled=paused||!laeuft||gewonnen;
-  b.innerHTML=premiere.phase==="ready"?"★ Lichtshow<br>E":"Start<br>E";
+  var label=(premiere.phase==="ready"?"★ Lichtshow":"Start")+(matchMedia("(pointer:coarse)").matches?"":"<br>E");
+  if(b.innerHTML!==label)b.innerHTML=label;
   if(!visible)return;
   var r=premiere.rides[wahl],def=ParkPremiere.defs[wahl],running=r.status==="running",passed=r.status==="passed";
   document.getElementById("rideTitle").textContent=RIDES[wahl].name+" · "+(passed?"bestanden "+"★".repeat(r.stars):running?"Probefahrt "+(r.stage+1)+"/3":"Bereit zur Probefahrt");
@@ -797,7 +886,7 @@ function start(){
   if(laeuft)return;
   laeuft=true;t0=performance.now();hud();regieHUD();
   document.getElementById("pauseBtn").style.display="block";
-  hint("Folge dem Wegweiser zum Pult. E startet die Probefahrt, Q/R steuern sie. Kein Zeitlimit.",6000);
+  hint(matchMedia("(pointer:coarse)").matches?"Folge dem Pfeil. Tippe am Pult auf Start.":"Zum Pult gehen. E startet, Q und R steuern.",4300);
 }
 document.getElementById("bSolo").onclick=function(){
   if(warte){hint("⏳ Koop-Suche läuft …");return;}
@@ -808,7 +897,13 @@ document.getElementById("bSolo").onclick=function(){
 var letzte=performance.now(),sendT=0;
 var wechselBeendet=false;
 addEventListener("koopwechsel",function(){wechselBeendet=true;renderer.dispose();},{once:true});
-function frame(now){if(wechselBeendet)return;
+var letzterSchatten=0;
+var bildTakt;
+function frame(now){
+  if(!bildTakt)bildTakt=window.AbanBildtakt?.(renderer,function(wert){renderer.shadowMap.autoUpdate=wert>=1;})||function(){};
+  bildTakt(now);
+  if(!renderer.shadowMap.autoUpdate && now-letzterSchatten>66){renderer.shadowMap.needsUpdate=true;letzterSchatten=now;}
+if(wechselBeendet)return;
   requestAnimationFrame(frame);
   var dt=Math.min(0.05,(now-letzte)/1000)||0.016;letzte=now;var t=now*0.001;
   if(paused&&!ONLINE)return; // Solo-Pause: die schwere Welt hinter dem Overlay nicht weiter rendern.
@@ -866,6 +961,11 @@ function frame(now){if(wechselBeendet)return;
     camera.position.set(ich.x,AUG,ich.z);
     camera.rotation.set(0,0,0);
     camera.rotateY(ich.yaw);camera.rotateX(ich.pitch);
+  }
+  // Kein Kopf direkt vor der Kamera, auch bei der Fahrt auf der Achterbahn.
+  for(var gast of GAESTE){
+    var abstand=gast.g.position.distanceToSquared(camera.position);
+    gast.g.visible=abstand>(gast.g.visible?6.9:8.4);
   }
   if(ONLINE&&partner.da){pFig.visible=true;pFig.position.set(partner.x,0,partner.z);pFig.rotation.y=partner.yaw;}
   if(ONLINE){sendT-=dt;if(sendT<=0){sendT=0.07;

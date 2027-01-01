@@ -1,5 +1,470 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Einzelkits im KI-Werkzeug
+
+GEMESSEN am 01.01.2027 in Chromium mit Kopien der öffentlichen Seiten.
+Bei Handwerk zeigte der Shop zuerst das Gesamtpaket. In EN, FR und IT
+stand am Kit-Link CHF 12, die englische Einzelkarte zeigte €12. Ohne
+JavaScript führte auch der Abo-Knopf in den Kit-Shop.
+
+Der Kit-Link folgt der Auswahl in Texte und Fahrplan. Den Preis zeigt die
+jeweilige Shopkarte. FR und IT nennen die englische Produktsprache.
+GEMESSEN lokal in jeder der vier Sprachen treffen 13 von 20 Branchen
+eine Einzelkarte. Die übrigen sieben führen zur Übersicht. Der Abo-Knopf
+erscheint erst mit seinem bisherigen Stripe-Ziel. Die Preise blieben gleich.
+
+Für die Gegenprobe Immobilien im Fahrplan wählen, die Karte öffnen und
+zurückgehen. Der Browser kann die Auswahl erst nach `pageshow` herstellen.
+Wenn wieder das Friseur-Kit erscheint, den aktiven Reiter und die zeitlich
+versetzte Aktualisierung in `selectTab` prüfen. Danach in beiden Reitern
+Handwerk, Immobilien und Bäckerei prüfen und `node functions/_kit_preis.test.mjs`
+ausführen. GEMESSEN lokal blieben bei allen zwölf Rückwegen Immobilien-Kit
+und Pro+ zusammen. Keine Zahlung, Freischaltung oder Auslieferung getestet.
+
+## Shopkarten vor der E-Mail-Hilfe anzeigen
+
+GEMESSEN am 01.01.2027 in Chromium mit Kopien von `/shop` und `/en/shop`.
+Cloudflare setzte `email-decode.min.js` vor den eingebetteten Katalog.
+Solange die Antwort im Test ausblieb, erschien kein Kaufknopf und der
+Browser fragte die Produktdatei gar nicht ab. Ein Ausfall bei Kunden
+oder ein entgangener Verkauf ist damit nicht belegt.
+
+Katalog und Anzeige starten jetzt direkt nach dem Kartenbereich, vor
+der Kontaktadresse. GEMESSEN im lokalen Test bei 320, 390 und 1440 Pixeln
+Breite. Auch wenn beide Antworten ausblieben, erschienen alle 32 deutschen
+und 20 englischen Kaufziele mit den Preisen aus dem jeweiligen Export.
+Nach Freigabe der Antworten blieben die Ziele gleich. Ohne JavaScript
+erklärt ein Hinweis, wie sich die Angebote laden lassen.
+
+Zur Gegenprobe beide Seiten mit angehaltener E-Mail-Hilfe und
+Produktdatei öffnen, dann beide Antworten freigeben. Bleiben Karten
+aus, die Reihenfolge im ausgelieferten HTML prüfen und den Katalog samt
+Anzeige wieder vor die erste Kontaktadresse setzen. Danach
+`node functions/_kit_preis.test.mjs` und die Browserprobe wiederholen.
+
+## Kit-Download ohne Produktinhalt stoppen
+
+GEMESSEN am 01.01.2027 mit Kopien der öffentlichen Rückkehrseiten und
+simulierten Zahlungen. In Chromium starteten auf Deutsch und Englisch
+20 Downloads ohne Produktinhalt. Die ZIPs waren lesbar, enthielten aber
+nur Ordner, leere Dateien, Leerraum oder Begleittexte. Für einen solchen
+Fehler bei einer echten Bestellung gibt es keinen Beleg.
+
+Die letzte Prüfung vor dem Austausch der Pakete nutzt jetzt dieselbe
+Regel wie der Bau der kuratierten Einzelprodukte. Der Browser prüft beim
+Lesen der Einträge mit, ob auch eine Produktdatei Inhalt hat. Ohne
+Deflate-Unterstützung prüft er bei komprimierten Einträgen nur Namen,
+Struktur und angegebene Grösse. Die vollständige Prüfung beim Bau bleibt.
+
+GEMESSEN im lokalen Testbau. Alle 20 Fehlerfälle stoppten vor dem
+Speichern. Nach Korrektur und manueller Prüfung derselben Bestellung
+gelang der Download jeweils einmal. Alle 52 regulären Pakete kamen
+bytegleich an. Der [lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/53059217340)
+bestätigte Paket, Einmalpreis und Rückkehrseite für 32 deutsche und
+20 englische Kaufziele. Keine echte Zahlung. Wirkung noch ungemessen.
+
+Bei einem Abbruch zuerst die Produktquelle prüfen. Eine Anleitung ohne
+Produkt reicht nicht. Nach Korrektur mit
+`python3 -B -m unittest discover -s tools -p test_kit_build.py` und
+`node functions/_kit_download.test.mjs` gegenprüfen. Erst nach einem
+erfolgreichen Bau auf der Rückkehrseite den Download erneut prüfen.
+
+## Notfall-Ordner auf Deutsch und Englisch
+
+GEMESSEN am 31.12.2026. Auf der abgerufenen englischen Seite führte
+«Buy now» ohne JavaScript zu `#`. Mit JavaScript öffnete sich eine
+Mailanfrage. Eine lokale Kopie akzeptierte auch einen fremden Testlink.
+Jetzt sind die Anfrage und der Text für Webmail ohne Skripte erreichbar.
+Die Seite verspricht keinen Sofortdownload mehr.
+
+GEMESSEN lokal. In Chromium bestanden 12 Fälle mit 320, 390 und
+1440 Pixeln Breite. `node tools/pruefe_notfall_kaufziel.mjs` prüft beide
+Sprachen. `python3 -I -B tools/pruefe_notfall_lieferung.py` prüft mit
+ReportLab und pypdf die leeren Formulare ausserhalb des Projekts.
+Die englische Vollversion hat 15 Seiten und 243 Felder, die öffentliche
+Probe 4 Seiten und 23 Felder. Der Seitenbau schliesst beide Vollversionen
+unter ihren PDF- und ZIP-Namen aus. Eine zusätzliche ausgefüllte Testkopie
+stoppte den deutschen Paketbau. Das letzte geprüfte Paket blieb erhalten.
+Nach Entfernen der Kopie gelang die Freigabe mit simulierter Zahlung.
+
+QUELLE für die getrennten Kaufwege sind `js/checkout-config.js` und
+`produkt-imperium/generate_emergency_binder.py`. Beide Ziele sind leer.
+Für Englisch zuerst die geschützte englische Datei und den Einmalpreis
+von 19 EUR bei Lemon Squeezy prüfen. Erst dann die eigene Kennung in
+`data-checkout-id` und den passenden Link in `NOTFALL_EN_BUY_URL`
+eintragen. Bei Abweichung beide leeren und die Gegenproben wiederholen.
+Deutsch braucht weiterhin die private Vollversion, die Katalogfreigabe
+und einen eigenen Stripe-Link. Kein Kauf oder Versand, Wirkung ungemessen.
+
+## Geänderte Angebote im Ratgeber erneut wählen
+
+GEMESSEN am 31.12.2026. Alle 390 Kaufknöpfe in den Ratgeberdateien
+stimmten bei Titel, Preis und Link mit dem öffentlichen Katalog überein.
+Auf einer lokalen Kopie von `/ki-fuer-handwerker` kam der Katalog nach
+dem Drücken oder Fokussieren des Kaufknopfs an. Bei simuliertem Preis-
+oder Titelwechsel und gleicher Adresse führten 18 Klicks direkt zu Stripe.
+Der Browser fing alle Klicks vor der Weiterleitung ab.
+
+Jetzt führt die Auswahl in diesen Fällen zur zugehörigen Shopkarte.
+Bei unverändertem Angebot bleibt der direkte Kauf erhalten. In Chromium
+bestanden 54 Proben mit Touch, Maus und Tastatur bei 320, 390 und
+1440 Pixeln Breite. Die Karte zeigte jeweils den passenden Kaufknopf.
+QUELLE für Einmalpreis, Paket und Rückkehrseite ist der
+[lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52962203647).
+Kein echter Kauf. Die finanzielle Wirkung ist offen.
+
+Bei einer Abweichung Titel, Preis und Link des gewählten Knopfs mit
+`data/shop-products.json` vergleichen. Nach der Korrektur mit
+`node functions/_kit_preis.test.mjs` und `python3 -B tools/test_kit_crosslink.py`
+prüfen. Ein zurückgezogener Link muss gesperrt bleiben.
+
+## Hochzeitsbudget in ganzen Rappen
+
+GEMESSEN am 31.12.2026 mit Testwerten. Die Offline-App warnte bei
+CHF 500 Guthaben und drei sofort fälligen Anzahlungen von CHF 230.02,
+100.18 und 169.80. Jetzt reicht das Guthaben. Bei CHF 499.99 zeigt
+die App den fehlenden Rappen an. Bei CHF 1’000.01 und 50 % Anzahlung
+stehen in App, CSV und Excel CHF 500.01 Anzahlung und CHF 500 Rest.
+Die Monatsrate wird auf den nächsten ausreichenden Rappen aufgerundet.
+
+Die Vorschau verwendet die Sparrate der App. Kalendertage bleiben
+auch westlich von UTC gleich. Der CSV-Knopf bleibt beim Verlassen
+des letzten Felds erhalten. Der Paketbau passt nur die Excel-Kopie im
+Einzelpaket und im Finanz-Kompass an. Alte Downloads bleiben unverändert.
+
+Der Excel-Zahlungsplan endet nach dem aktuellen und 35 weiteren Monaten.
+Bei einer Hochzeit in 36 Monaten zeigten CHF 3’600 offene Kosten eine
+Sparrate von null. Für diesen Zeitraum verweist Excel jetzt auf die
+Offline-App. Diese berechnet im Test CHF 100 pro Monat.
+
+GEMESSEN in Chromium bei 320, 390 und 1440 Pixeln für Zürich und
+New York. Alle 414 Prüfungen bestanden. In neun LibreOffice-Fällen
+wichen zuvor 33 von 81 Zellwerten ab, danach keiner. QUELLE für
+Paket, Einmalpreis und Rückkehrseite ist der
+[lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52913475878).
+Kein echter Kauf. Die finanzielle Wirkung ist offen.
+
+Bei einem Baufehler die genannte Zelladresse mit der Vorlage abgleichen.
+Die letzte gültige Lieferung erhalten. Nach der Korrektur mit
+`python3 -B -m unittest discover -s tools -p test_kit_build.py`
+beide Zeitzonen und den Paketbau gegenprüfen. Keine Lieferkopien einchecken.
+
+## Workbook bei stockender Verbindung
+
+GEMESSEN am 31.12.2026 in Chromium mit einer lokalen Kopie von
+`/ki-sichtbarkeit-audit`. Wenn die Konfiguration beim Laden hing,
+startete die Katalogprüfung auch nach acht Sekunden nicht. Ohne
+AbortController scheiterte jeder Versuch trotz erreichbarem Katalog.
+
+Der Seitenbau bettet die geprüfte öffentliche Konfiguration vor
+dem ersten Zugriff ein. Die Frist gilt auch ohne Abbruchsignal.
+Zwölf lokale Proben bei 320 und 1440 Pixeln bestanden. Bei Zeitüberschreitung
+kann man die Prüfung erneut starten. Eine widersprüchliche Zuordnung
+sperrt den Kauf. Bei Änderungen am Seitenbau mit
+`node functions/_audit_checkout.test.mjs _site/ki-sichtbarkeit-audit.html`
+und `python3 -B -m unittest discover -s tools -p test_shop_selfcheck.py`
+gegenprüfen.
+
+QUELLE für Kaufziel, Paket, Einmalpreis und Rückkehrseite ist der
+[lesende Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52867370998).
+Kein echter Kauf. Die finanzielle Wirkung ist offen.
+
+Der [Rundungsfehler im Hochzeitsbudget](#hochzeitsbudget-in-ganzen-rappen) ist behoben.
+
+## Kaufwahl bei einem Katalogwechsel
+
+GEMESSEN am 30.12.2026 in Chromium mit Kopien beider öffentlichen
+Shopseiten. Die Katalogantwort kam zwischen Antippen und Loslassen.
+Bei simulierten Änderungen trafen acht Klicks die Steuerberatung
+statt des Handwerks. Zwölf weitere übernahmen einen neuen Link oder
+Preis. In sechs Fällen übernahm die Eingabetaste den geänderten Preis.
+
+Die Shopseiten vergleichen beim Loslassen die Karte, den Link und die
+Beschriftung mit Preis. Nach einer Änderung führt der Hinweis zur
+erneuten Auswahl. Bei Tastaturbedienung bleibt der Fokus auf der Karte,
+wenn sich der Preis ändert. Unveränderte Angebote bleiben direkt wählbar.
+
+GEMESSEN im korrigierten Test bei 320, 390 und 768 Pixeln Breite.
+Alle 108 Proben bestanden, darunter 42 erneute Auswahlen. Alle
+Weiterleitungen wurden im Browser abgefangen. Keine echten Käufe.
+Zur Gegenprobe mit `node functions/_kit_preis.test.mjs` beide Sprachen
+prüfen. Bei Abweichungen die Karte vor und nach der Antwort vergleichen
+und einen zurückgezogenen Link gesperrt lassen.
+
+## Kit-Download und Hochzeitsbudget
+
+GEMESSEN am 30.12.2026 mit öffentlichen Rückkehrseiten in einem
+isolierten Chromium-Test. Ein simulierter Fehler beim Anlegen des
+Abbruchsignals sperrte die erneute Prüfung vor dem ersten Dateiabruf.
+Im korrigierten Testbau blieb die Taste bedienbar. Nach erneuter
+Zahlungsprüfung gelang der Download in beiden Sprachen. Alle 52 lokalen
+ZIPs kamen bytegleich an. Keine echte Zahlung, kein Abruf privater Links.
+
+GEMESSEN mit Testwerten in der öffentlichen Vorschau, im Einzelpaket
+und im Finanz-Kompass. Bei 20 Gästen, 10’000 Budget, 15’000 Pauschalen
+und 100 pro Gast wurden 70 Gäste weniger empfohlen. Jetzt zeigt der Plan
+die verbleibende Lücke von 5’000 ohne Gäste. Bei 1’000 Pauschalen,
+1’949.05 Budget und 49.95 pro Gast passen genau 19 Personen.
+Gegenprobe bei 320, 390 und 1440 Pixeln, einschliesslich Neuladen
+und CSV in der Offline-App. Die beiden ZIPs enthalten dieselbe frisch
+gebaute App. Excel und bereits heruntergeladene Dateien bleiben unverändert.
+
+Bei einer Störung zuerst die ZIP-Prüfung mit
+`node functions/_kit_download.test.mjs` nachstellen. Für die App die
+Vorlage und die Rechenfunktion unter `tools/hochzeit/` prüfen.
+`python3 -B -m unittest discover -s tools -p test_kit_build.py` vergleicht
+auch den Rechenblock der Vorschau. Erst nach grüner Gegenprobe neu bauen.
+Die Lieferkopien bleiben ausserhalb des Repositorys.
+
+## PDF-Zuordnung vor der Lieferung
+
+GEMESSEN am 30.12.2026 im isolierten Paketbau. Vertauschte Budget- und
+Schuldenanleitungen gelangten unter den richtigen Dateinamen in den
+Finanz-Kompass. Der Bau vergleicht jetzt beide PDFs im ZIP mit den
+zugehörigen Originalen. Bei einer Abweichung bleibt das letzte geprüfte
+Paket erhalten. Die bekannten Klartextnamen der beiden Anleitungen,
+der Vollversion des Notfall-Ordners und der beiden ZIPs bleiben aus
+dem öffentlichen Downloadverzeichnis ausgeschlossen.
+
+Im privaten Test wurde eine umbenannte Leseprobe als Vollversion
+angenommen. Jetzt werden beim Notfall-Ordner auch die A4-Seiten,
+die leeren Formularfelder und der sichtbare Zustand der Kästchen geprüft.
+Die E-Mail-Anfrage bleibt bestehen. Für den Verkauf fehlen die eigene
+Katalogfreigabe, die geschützte Produktquelle und ein passender Checkout.
+Bei einer späteren Freigabe muss der Bau für dieses Formular `pypdf`
+bereitstellen. Der aktuelle Katalog baut ohne diese Bibliothek.
+
+Bei einem Fehler die Zuordnung in `INHALT.json` oder die leere
+Formularvorlage prüfen. Dann `python3 -B -m unittest discover -s tools -p test_kit_build.py`
+und `python3 -I -B tools/pruefe_notfall_lieferung.py` wiederholen.
+GEMESSEN im [lesenden Stripe-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52700645523)
+waren 32 deutsche und 20 englische Kaufziele bestätigt. Die Lieferprobe
+verwendete simulierte Zahlungen.
+
+## Prüfsummen beim Kit-Download
+
+GEMESSEN am 30.12.2026 in Chromium mit Kopien der beiden öffentlichen
+Rückkehrseiten und simulierten Zahlungen. Ein gekipptes Bit im zweiten
+ZIP-Eintrag blieb trotz geänderten Inhalts unbemerkt. Länge und
+Verzeichnis waren intakt. Das betraf gespeicherte und komprimierte
+Einträge. Im lokalen Seitenbau stoppten alle vier Fehlerfälle vor dem
+Speichern. Nach manueller Prüfung derselben Bestellung gelang der
+Download jeweils einmal. Alle 52 lokal gebauten Kits kamen bytegleich an.
+
+Die bestehende Zeitgrenze gilt auch beim Lesen der Einträge. Browser
+ohne `deflate-raw` prüfen komprimierte Einträge weiterhin nur strukturell.
+SETZUNG zum Schutz des Geräts. Paketbau und Browser begrenzen die Summe
+der entpackten Einträge auf 64 MiB je Archiv. GEMESSEN im Testbau lag das
+grösste Paket entpackt unter 1 MiB.
+
+Bei einem Abbruch zuerst Paketgrösse, ZIP-Format und Prüfsummen prüfen.
+Mit `python3 -B -m unittest discover -s tools -p test_kit_build.py` und
+`node functions/_kit_download.test.mjs` gegenprüfen. Die Freigabe durch
+Stripe bleibt unverändert. Keine echte Bestellung im Test.
+
+## Kit-Download bei stockender Verbindung
+
+GEMESSEN am 29.12.2026 mit den öffentlichen Rückkehrseiten in Chromium
+und simulierten Bestellungen. Hielt der Browser das ZIP-Skript oder
+die E-Mail-Hilfe von Cloudflare auf, startete die Zahlungsprüfung auf
+Deutsch und Englisch auch nach 16 Sekunden nicht. Die Prüftaste blieb
+verborgen. Der Seitenbau bettet jetzt die gemeinsame ZIP-Prüfung ein.
+Die Zahlung wird vor dem Supportabschnitt geprüft.
+
+Im lokalen Test mit blockierten externen Skripten liess sich die Prüfung
+nach einem Zeitablauf erneut starten und ein fehlerhafter Abruf wiederholen.
+Alle 52 Testpakete kamen bei simulierter Freigabe bytegleich an. Keine
+echte Zahlung. Bei einem Baufehler den Skriptverweis in beiden Vorlagen
+und `js/kit-download.js` prüfen. Danach mit
+`python3 -B -m unittest discover -s tools -p test_shop_selfcheck.py` und
+`node functions/_kit_download.test.mjs` gegenprüfen und frisch bauen.
+
+## Finanz-Kompass nach der letzten Rate
+
+GEMESSEN am 29.12.2026 mit erfundenen Eingaben. Die öffentliche Vorschau
+verwendete denselben Rechenblock wie der lokale Paketbau. In der App
+verweist Schritt 4 ab Monat 6 nur noch auf Lang. Beim Schneeball zählt
+die dann offene Summe. Eine frei gewordene Rate fliesst bis zur letzten
+Schuld in die Tilgung. Der Rest der letzten Zahlung geht in die Reserve.
+Im Beispiel mit einer Rate über CHF 900 ist die Startreserve in Monat 4
+erreicht, die volle Reserve in Monat 10. Die Vorschau ignoriert eine
+stehen gebliebene Rate ohne Schuld und beginnt im lokalen Kalendermonat.
+
+GEMESSEN in Chromium bei 320, 390 und 1440 Pixeln mit der App aus dem
+Testpaket und der Vorschau. Zuvor bestanden 6 von 33 Proben, danach alle
+33. Eingaben und Druckansicht blieben erhalten. Im Vergleich aller 52
+lokal gebauten ZIPs änderte sich nur die App im Finanz-Kompass.
+Keine echte Zahlung, keine Messung der finanziellen Wirkung.
+
+QUELLE und Wiederanlauf. Bei Abweichungen zuerst `tools/kompass/engine.js`
+und `tools/kompass/kompass.src.html` prüfen. Den Rechenblock der Vorschau
+mit `plan_bauen` aus `automation/build_product_pack.py` abgleichen.
+`python3 -B -m unittest discover -s tools -p 'test_kit_build.py'`
+prüft auch die Anzeigen beider Fassungen. Nach erfolgreicher Gegenprobe
+den bestehenden Paketbau verwenden. Keine Lieferkopie einchecken.
+Bereits gespeicherte Offline-Dateien ändern sich nicht.
+
+## Shoplink beim Antippen behalten
+
+GEMESSEN am 29.12.2026 in Chromium auf 14 Rechner- und Themenseiten.
+Kam der Katalog nach dem Drücken oder Fokussieren von „im Shop ansehen“,
+führte derselbe Klick oder die Eingabetaste in 112 Fällen zum simulierten
+Checkout. Der öffentliche Stand von `js/kit-preis.js` entsprach der
+geprüften Ausgangsversion.
+
+Der gewählte Link führt weiter zur Shopkarte. Unberührte Links können
+nach dem Abgleich direkt zum Kauf führen. Ein zurückgezogener Checkout
+wird auch während der Bedienung entfernt.
+
+GEMESSEN nach der Korrektur mit Testzielen. Alle 196 Browserproben
+bestanden, einschliesslich sofortiger Antwort und Ausfall. Mit lokalen
+Kopien der öffentlichen Seiten stimmten bei 320 und 1440 Pixeln Breite
+alle 28 Wege bis zur Karte mit Preis und Kaufziel. Kein externer Klick,
+keine Zahlung, keine Messung der finanziellen Wirkung.
+
+QUELLE und Wiederanlauf mit `node functions/_kit_preis.test.mjs`.
+Für die Browserprobe die Antwort von `/data/shop-products.json` bis
+zum Drücken des Links zurückhalten, dann vor dem Loslassen erlauben.
+Bei Ausfall bleibt die Shopkarte erreichbar. Nach Korrektur neu laden
+und ohne Verzögerung auch die Zuordnung zum Kaufziel prüfen.
+
+### Gegenproben im Finanz-Kompass vor der Korrektur
+
+GEMESSEN am 29.12.2026 mit erfundenen Monatswerten in CHF. In beiden
+Fällen 4000 Einnahmen, 3000 Muss-Ausgaben und keine Ersparnisse.
+
+- Kurz (200, 12 %, Rate 150) und Lang (5000, 4 %, Rate 250). Mit der
+  Lawine nennt Schritt 4 ab Monat 6 noch Kurz als Ziel, obwohl die
+  Schuldenrechnung Kurz schon in Monat 2 tilgt.
+- Nur ein Kredit (900, 0 %, Rate 900). Ab Monat 2 sind monatlich 1000
+  verfügbar. Die Reserve von 9000 ist in Monat 10 erreicht. Der Plan
+  nennt Monat 30.
+
+QUELLE `tools/kompass/engine.js` und `tools/kompass/kompass.src.html`.
+Die [Korrektur und Nachprüfung](#finanz-kompass-nach-der-letzten-rate) steht oben.
+
+## Budget-Plan und Notreserve
+
+GEMESSEN am 29.12.2026 mit lokalen Testdaten. Bei CHF 3000 Einnahmen,
+CHF 3500 Muss-Ausgaben und CHF 500 Sparwunsch meldete der Budget-Plan
+eine Sparquote von 17 % und 21 Monate bis zur Notreserve. Jetzt zeigt er
+0 % und keine Laufzeit. Der eingegebene Sparwunsch bleibt im Plan und im
+CSV. Die Laufzeit gilt, wenn der ganze verfügbare Betrag in die Reserve geht.
+
+QUELLE für Einzelkauf und Finanz-Kompass ist `tools/budget/engine.js`.
+`automation/build_product_pack.py` baut die Apps aus den Vorlagen und
+korrigiert die Excel-Formel nur in der Lieferkopie des Finanz-Kompasses.
+GEMESSEN beim Vergleich der 52 ZIP-Inhalte änderten sich nur diese beiden
+Pakete. Im Browser bestanden 45 von 45 Proben. LibreOffice rechnete mit
+der alten Datei 3 von 12 Fällen richtig, mit der neuen alle 12.
+
+Bei Bauabbruch die Vorlage und in der Budget-Tabelle insbesondere B51
+prüfen. Das bisherige ZIP bleibt erhalten. Nach der Korrektur
+`python3 -B -m unittest discover -s tools -p 'test_kit_build.py'`
+und den bestehenden Paketbau erneut ausführen. Keine Lieferdateien einchecken.
+Früher gespeicherte Offline-Kopien bleiben unverändert. Kein Kauf, keine
+Messung der finanziellen Wirkung.
+
+## ZIP beim Herunterladen prüfen
+
+GEMESSEN am 28.12.2026 im lokalen Chromium mit Testdaten nach erfolgreicher
+Vorprüfung. Deutsch und Englisch, jeweils bei 320, 390 und 1440 Pixeln.
+Sechsmal wurde eine HTML-Fehlerseite als ZIP gespeichert. Nach sechs
+404-Antworten blieb der Download als bereit markiert.
+
+`js/kit-download.js` prüft beim Klick den einzigen Dateiabruf auf Status,
+Dateityp und ZIP-Struktur. Bei einem Fehler verschwindet der Link.
+„Download erneut prüfen“ prüft die Bestellung neu. Der Download braucht
+einen weiteren Klick. Kein automatischer Wiederholungsversuch. Wer die
+Datei bereits geladen hat, kann sie eine Minute lang aus dem Browser
+erneut speichern. Ohne Skript oder Blob-Unterstützung bleibt der direkte
+Download mit der bisherigen Vorprüfung verfügbar.
+
+GEMESSEN nach der Änderung. Alle zwölf Fehlerfälle blieben ohne Download.
+Nach erneuter Prüfung und in sechs direkten Erfolgsfällen waren die
+Testdateien bytegleich. Sechs Tastaturproben bestanden. Mit Testschlüssel
+gebaut und simulierten Zahlungsantworten liessen sich alle 52 Pakete
+unverändert übergeben. QUELLE [Stripe-Leselauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/52375870284).
+Stripe bestätigte 32 deutsche und 20 englische Kaufziele mit Paket,
+Einmalpreis und Rückkehrseite. Keine Kundenzahlung oder Zustellung geprüft.
+Ein Liveausfall und die wirtschaftliche Wirkung sind nicht belegt.
+
+Bei Störungen zuerst Status und Dateityp sowie die Paketquelle prüfen.
+Der Bau erzeugt ZIPs ohne Archivkommentar und prüft den Inhalt.
+Gegenprobe mit `node functions/_kit_download.test.mjs` und
+`node functions/_kit_cache.test.mjs`. Nach der Korrektur die ursprüngliche
+Rückkehrseite verwenden. Keine Bestellkennung oder Downloadadresse teilen.
+
+## Schulden-Plan im Einzelpaket und Finanz-Kompass
+
+GEMESSEN am 28.12.2026 in Chromium mit erfundenen Einträgen. Bei leerem
+Monatsplan enthielten 16 von 16 CSV-Exporten noch die alten Daten. Nach der
+Korrektur blieb der Export in allen 16 Fällen gesperrt. Neue Eingaben
+liessen sich exportieren. «Beispiel laden» stellte die Vorlage wieder her.
+
+Der Paketbau setzt die App in beiden Lieferkopien aus der Vorlage und der
+Rechenfunktion zusammen. Bei einem Abbruch zuerst die Quellen unter
+`tools/schulden` und die Zuordnung im Finanz-Kompass prüfen. Dann
+`python3 -B -m unittest discover -s tools -p 'test_kit_build.py'` ausführen
+und den regulären Paketbau wiederholen. Keine erzeugte App oder ZIP einchecken.
+
+GEMESSEN vor dem Update auf den öffentlichen Rechnerseiten für Budget und
+Schulden. Beide nannten eine Excel-Datei. Die Einzelpläne exportieren CSV.
+Der Finanz-Kompass enthält für beide zusätzlich XLSX-Vorlagen. Im lokalen
+Testbau mit Testschlüssel waren beide Kopien des Schulden-Plans identisch.
+Keine Zahlung oder Kundenlieferung getestet. Wirtschaftliche Wirkung offen.
+
+## Einzelkit und Sammelpaket im Branchenvergleich
+
+GEMESSEN am 28.12.2026 im isolierten Paketbau mit Testschlüssel. Je Sprache
+enthält das Sammelpaket 19 verschiedene Branchen-PDFs. Die 5 Prompts und
+die Checkliste mit 5 Punkten sind innerhalb der Sprache gleich. Beim Vergleich
+der Prompts die erste Zeile mit dem Branchennamen ausnehmen. Die Einzelkits
+verwenden dieselben Dateien wie die jeweiligen Ordner im Sammelpaket.
+
+Die Kaufkarten und FAQ nennen jetzt diese Aufteilung. Das Beispiel in beiden
+Shops ist der bereits frei verlinkte Spickzettel aus dem Handwerksratgeber.
+GEMESSEN in 12 lokalen Chromium-Proben mit und ohne Katalogantwort.
+Keine Preisänderung, kein Kauf. Die wirtschaftliche Wirkung ist offen.
+
+Bei geändertem Lieferumfang zuerst den Paketbau gegen die Angaben prüfen
+mit `python3 -B -m unittest discover -s tools -p 'test_kit_build.py' -k branchenumfang`.
+Katalog, Export, englische Suchbeschreibung und FAQ je Sprache prüfen.
+Dann `python3 -B tools/shop_jsonld.py --pruefen` und die Kaufkästen abgleichen.
+
+## Hauptseite nur mit geprüften Downloadpaketen
+
+GEMESSEN am 28.12.2026 im isolierten Test. Mit leerem Schlüssel meldete
+der Bau trotz 52 Kaufzielen und fehlender ZIPs Erfolg. Eine anschliessende
+Vorschau ohne Schlüssel übernahm nach einem gültigen Bau dessen 52 Pakete.
+Ein Ausfall im laufenden Shop ist damit nicht belegt.
+
+Der Direktupload fordert mit `bash build-pages.sh --produktion` den Paketbau
+an. Beim Git-Build von Pages gilt das auch für den Zweig `main`. Fehlt der
+Schlüssel, bleibt die alte Ausgabe erhalten. Die vorhandene Konfiguration
+prüfen und nach Behebung den regulären Bau wiederholen. Keine Vorschau
+hochladen. Die Vorschau ohne Schlüssel prüft weiterhin beide Shopsprachen
+und schliesst alte Paketdateien aus.
+
+GEMESSEN im Test nach dem Wiederanlauf mit Testschlüssel. Alle 32 deutschen
+und 20 englischen Pakete stimmten mit der Ausgabe überein. Gegenproben in
+`tools/test_kit_build.py` und `tools/test_shop_selfcheck.py`. Kein Kauf.
+
+## Lieferumfang der deutschen Textprodukte
+
+GEMESSEN am 27.12.2026 im lokalen ZIP-Bau mit Testschlüssel. Die Bibliothek
+enthält 41 Prompts, das Textset 16 Vorlagen. Bonusregeln und Tipps zählen
+nicht mit. Shop, Suchdaten und 347 Ratgeber zeigten bisher 100+ und 40.
+In den beiden ZIPs ändert sich allein die Mengenangabe in der Einleitung.
+Preise und Kaufziele bleiben gleich. Kein Kauf, Ertragswirkung offen.
+
+Bei fehlenden, leeren oder doppelten Einträgen stoppt der Bau vor dem
+Austausch. Die freigegebene Fassung in der geschützten Bauumgebung
+wiederherstellen und den Paketbau erneut prüfen. Für die Shopangaben
+`python3 -B tools/shop_jsonld.py --pruefen` und für die Kaufkästen
+`python3 -B tools/add_product_crosslink.py --dry` verwenden.
+Zum Aktualisieren den jeweiligen Schalter weglassen.
+
 ## Kit nach erneuter Prüfung per Tastatur herunterladen
 
 GEMESSEN am 27.12.2026 in Chromium mit lokalen Kopien von `/danke-kit`
