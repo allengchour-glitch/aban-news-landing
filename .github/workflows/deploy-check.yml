@@ -127,6 +127,12 @@ jobs:
       - name: Hauptbild-Vorziehen pruefen
         run: node dropship/hauptbild-0101/test.mjs
 
+      - name: Datenqualitaet-Regeln pruefen
+        run: node dropship/agentic-daten-0101/test.mjs
+
+      - name: Rechtsrisiko-Regeln pruefen
+        run: node dropship/recht-entwurf-0101/test.mjs
+
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 

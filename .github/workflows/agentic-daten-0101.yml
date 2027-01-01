@@ -1,0 +1,87 @@
+name: "Datenqualitaet der Topseller lesen 01.01.2027"
+
+# Handstart, kein Zeitplan. NUR LESEN — dieser Lauf ändert nichts am Shop.
+#
+# ChatGPT/Agentic ist der beste Kanal (rund 37 % des Umsatzes bei 0,2 % der Sitzungen).
+# Agentic und Google lesen dieselben Produktfelder: Marke, Art, Google-Kategorie, GTIN,
+# Gewicht, Beschreibung. Fehlt eines, wird das Produkt schlechter oder gar nicht
+# angezeigt. Der Lauf misst, was genau den meistverkauften Produkten fehlt, statt es
+# für 68 000 Produkte zu raten.
+
+on:
+  workflow_dispatch:
+    inputs:
+      grenze:
+        description: 'wie viele der meistverkauften Produkte geprueft werden'
+        default: '40'
+      tage:
+        description: 'Zeitraum der Bestellungen in Tagen'
+        default: '180'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agentic-daten-0101
+  cancel-in-progress: false
+
+jobs:
+  lauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            automation/lib/
+            dropship/agentic-daten-0101/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Regeln prüfen
+        run: node dropship/agentic-daten-0101/test.mjs
+
+
+      - name: Lauf
+        id: lauf
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          GRENZE: ${{ inputs.grenze }}
+          TAGE: ${{ inputs.tage }}
+          AUS: ${{ runner.temp }}/messung.json
+        run: |
+          set +e
+          node dropship/agentic-daten-0101/messen.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          rc=${PIPESTATUS[0]}
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Protokoll und Messung sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentic-daten-0101
+          path: |
+            ${{ runner.temp }}/protokoll.txt
+            ${{ runner.temp }}/messung.json
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 90
+
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          {
+            echo "### Datenqualitaet der meistverkauften Produkte"
+            echo '```'
+            tail -n 80 "$RUNNER_TEMP/protokoll.txt" 2>/dev/null || echo "kein Protokoll"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # 9 heisst: der Lauf brach vorher ab, ein leerer Exit-Code ist kein Erfolg.
+          [ "${{ steps.lauf.outputs.rc || 9 }}" = "0" ] || { echo "Lauf meldet Befund (Exit ${{ steps.lauf.outputs.rc || 9 }})"; exit 1; }
