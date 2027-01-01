@@ -1111,6 +1111,7 @@ function einfach(node,waehle){
  const P=(i,r)=>[Math.sin(i*tau/n)*r,Math.cos(i*tau/n)*r]
  function anzeigen(state,intro){
   n=state.land.length
+  node.setAttribute('aria-label','Stadtplan mit '+n+' Feldern.')
   vorne=intro?0:state.leute[state.zug].pos
   s=state;node.width=node.height=740;g.fillStyle='#16344b';g.fillRect(0,0,740,740)
   for(let i=0;i<n;i++){

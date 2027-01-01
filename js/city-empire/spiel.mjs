@@ -1,6 +1,6 @@
 import {freunde} from './freunde.mjs?v=64f446502a74'
 import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=0cc5ded2af13'
-import {stadt} from './stadt.mjs?v=382dd963eca1'
+import {stadt} from './stadt.mjs?v=5b053deb2b09'
 const $=id=>document.getElementById(id),fenster=document.querySelector('dialog')
 const rahmen=parent!==window&&new URLSearchParams(location.search).has('duo')
 const lesen=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
@@ -106,7 +106,7 @@ function meldung(t){
  if(t)timer=setTimeout(()=>$('meldung').textContent='',2450)
 }
 function lokal(){return !netz&&dran(s)<s.sitze.length}
-function meins(){return (lokal()||netz&&dran(s)===platz)&&Date.now()>=gesperrt&&s.phase!=='ende'&&(!netz||online||platz===0)}
+function meins(){return !ausflug&&(lokal()||netz&&dran(s)===platz)&&Date.now()>=gesperrt&&s.phase!=='ende'&&(!netz||online||platz===0)}
 function handeln(...args){
  if(!meins())return
  fenster.close()
@@ -123,7 +123,8 @@ function senden(k){
  if(!s||!netz||platz!==0)return
  const n=s.sitze.indexOf(k)
  const stand={...s,leute:s.leute.map(p=>p.id===n?p:{...p,ziel:-1})}
- const m={art:'stadt',stand,platz:n}
+ if(n<1)return
+ const m={art:'stadt',stand,platz:n,ausflug:ausflug?.bereit?ausflug.id:null}
  if(gruppe)netz.sendAn(k,m);else netz.send(m)
 }
 function verteilen(){if(netz&&platz===0)for(const k of gaeste.keys())senden(k)}
@@ -258,20 +259,116 @@ function ergebnis(){
  dialog(sieger.length===1?r[0].name+' gewinnt':'Gleichstand',...r.map(x=>karte(x.name,währung(x.wert),x.ids[0])),
  szene.feiern&&taste('Stadtrundflug',()=>{fenster.close();szene.feiern()}),s.modus===3&&text('Dein Rangwert · '+lesen(key+'.rang')),platz===0&&taste('Revanche',einrichten,true),taste('Weitere Spiele',wechsel))
 }
+// Der private Tisch behält seine Verbindung und die Stadt während der Gastpartie.
+let ausflug=null
+function auswahlTisch(){
+ const anzahl=s.sitze.filter(Number.isInteger).length
+ if(anzahl>4)return dialog('Spiel wechseln',text('Neon Jump hat vier Plätze. Eure Stadt bleibt geöffnet.'),taste('Weiterspielen',()=>fenster.close(),true))
+ dialog('Spiel wechseln',text('Die Stadt pausiert für alle. Ihr kommt gemeinsam zurück.'),
+  taste(platz?'Neon Jump vorschlagen':'Neon Jump starten',()=>{
+   fenster.close()
+   if(platz){netz.send({art:'vorschlag',id:s.id});meldung('Vorschlag gesendet')}
+   else if(s.sitze.some(k=>k&&(!netz.gaeste().includes(k)||abwesend.has(k))))meldung('Warte, bis alle wieder da sind.')
+   else gastspiel(crypto.randomUUID())
+  },true),taste('Weiterspielen',()=>fenster.close()))
+}
+function zurStadt(){
+ if(!ausflug)return
+ const alt=ausflug
+ ausflug=null
+ clearTimeout(alt.frist);clearInterval(alt.pruefen)
+ alt.dialog.close();alt.dialog.remove()
+ $('welt').hidden=false
+ hud()
+ if(!platz)verteilen()
+}
+function gastspiel(id){
+ if(ausflug?.id===id)return
+ if(ausflug)zurStadt()
+ fenster.close()
+ const d=el('dialog','','gastspiel'),frame=el('iframe','')
+ const zurueck=taste('Zurück zur Stadt',()=>{
+  if(!platz)return zurStadt()
+  netz.send({art:'zurueck',id})
+  zurueck.textContent='Angefragt'
+ })
+ const leiste=el('div','','zeile'),info=text('Neon Jump lädt …')
+ const r=ausflug={id,dialog:d,bereit:false}
+ leiste.append(info,zurueck);d.append(leiste,frame)
+ d.oncancel=e=>{e.preventDefault();zurueck.click()}
+ frame.title='Neon Jump'
+ function laden(fertig){
+  if(ausflug!==r||r.bereit)return
+  const w=frame.contentWindow,N=w.NeonJump
+  if(!N?.netz||!w.MP){
+   if(!fertig)return
+   if(platz)netz.send({art:'zurueck',id})
+   zurStadt();meldung('Neon Jump benötigt 3D. Eure Partie bleibt erhalten.')
+   return
+  }
+  clearInterval(r.pruefen)
+  N.steht=true
+  // Eigene Nachrichten pro Ausflug. Sitznummern liefert nur der Tisch.
+  const kanal={code:netz.code,role:netz.role,ready:Promise.resolve(),status:'connected',
+   onMessage:fn=>r.post=m=>{
+    fn(m)
+    if(N.netz.aktiv())N.steht=false
+   },onStatus:fn=>r.status=fn,close:()=>{}}
+  for(const methode of ['send','sendFast','sendAn','sendFastAn','sendAusser','sendFastAusser']){
+   kanal[methode]=(...args)=>{
+    if(ausflug!==r)return
+    const daten=structuredClone(args.pop())
+    netz[methode](...args,{art:'sprung',id,daten})
+   }
+  }
+  w.MP.host=w.MP.mehrHost=w.MP.joinMehr=()=>kanal
+  if(!N.P.aktiv())N.P.neu(name.slice(0,14),platz%4)
+  const css=w.document.createElement('style')
+  css.textContent='.r-code,.r-raumcode,#aban-recht{display:none!important}'
+  w.document.head.append(css)
+  if(platz)N.netz.betrete(netz.code)
+  else N.netz.oeffne()
+  info.textContent='Neon Jump'
+  frame.style.visibility='hidden'
+  r.pruefen=setInterval(()=>{
+   if(N.netz.aktiv()){
+    N.steht=false
+    frame.style.visibility='visible'
+    clearInterval(r.pruefen)
+   }else info.textContent='Neon Jump · '+N.netz.leute.length+'/'+s.sitze.filter(Number.isInteger).length
+  },250)
+  r.bereit=true
+  if(!platz){
+   const anzahl=s.sitze.filter(Number.isInteger).length
+   r.empfang=m=>{
+    r.post(m)
+    if(N.netz.phase==='lobby'&&N.netz.leute.length===anzahl){N.netz.los();N.steht=false}
+   }
+   verteilen()
+  }
+ }
+ frame.onload=()=>laden(true)
+ r.pruefen=setInterval(()=>laden(false),120)
+ frame.src='/neon-jump-kampagne?duo=1'
+ $('welt').hidden=true
+ document.body.append(d);d.showModal()
+ r.frist=setTimeout(()=>{if(ausflug===r&&!r.bereit)info.textContent='Laden dauert länger …'},18000)
+}
 function wechsel(){
+ if(gruppe&&s)return auswahlTisch()
  if(rahmen)parent.KoopRaum.auswahl()
  else location.href='/spiele.html'
 }
 $('wechsel').onclick=()=>dialog('City Empire',taste('Weiterspielen',()=>fenster.close(),true),taste('Spiel wechseln',wechsel),taste('Meine Firma',gestalten),platz===0&&taste('Neue Partie',einrichten),gruppe&&platz===0&&taste('Einladen',teilen),taste('Regeln',$('hilfe').onclick))
-$('weg').onclick=e=>{if(rahmen){e.preventDefault();wechsel()}}
+$('weg').onclick=e=>{if(rahmen){e.preventDefault();wechsel()}else if(gruppe&&s){e.preventDefault();dialog('Tisch verlassen?',text(platz?'Du verlässt die Partie.':'Damit endet die Partie für alle.'),taste('Weiterspielen',()=>fenster.close(),true),taste('Verlassen',()=>location.assign('/spiele.html')))}}
 function takte(){
- if(!s||platz!==0||s.phase==='ende'||Date.now()<gesperrt)return
+ if(ausflug||!s||platz!==0||s.phase==='ende'||Date.now()<gesperrt)return
  const j=dran(s),k=s.sitze[j],auto=k===undefined||netz&&k&&abwesend.has(k)&&Date.now()-abwesend.get(k)>35000
  if(!auto)return
  if(botID===s.id+s.rev)return
  botID=s.id+s.rev
  botZeit=setTimeout(()=>{
-  if(s&&s.id+s.rev===botID&&(k===undefined||abwesend.has(k)))ausfuehren(j,bot(s))
+  if(!ausflug&&s&&s.id+s.rev===botID&&(k===undefined||abwesend.has(k)))ausfuehren(j,bot(s))
   botID=''
  },1050)
 }
@@ -298,6 +395,7 @@ function netzStart(w){
  }else if(platz!==0)dialog('City Empire',text('Der Gastgeber öffnet die Stadt …'))
  function status(st){
   online=st==='connected'
+  if(gruppe&&platz&&ausflug)ausflug.status?.(st)
   if(platz===0){
    if(!gruppe){
     if(online)abwesend.delete(1)
@@ -311,15 +409,33 @@ function netzStart(w){
  }
  w.onMessage(m=>{
   if(!m||typeof m!=='object')return
+  if(gruppe&&m.art==='sprung'){
+   if(!ausflug?.bereit||m.id!==ausflug.id||!m.daten||typeof m.daten!=='object')return
+   if(platz)ausflug.post?.(m.daten)
+   else if(s.sitze.includes(m._von)&&m._von>0)ausflug.empfang({...m.daten,_von:m._von})
+   return
+  }
   if(w.role==='join'){
    if(m.art!=='stadt'||!m.stand||!Array.isArray(m.stand.leute)||!Array.isArray(m.stand.land)||!Number.isInteger(m.platz)||m.platz===0)return
    const alt=s
-   if(alt?.id===m.stand.id&&alt.rev>=m.stand.rev)return
+   if(alt?.id===m.stand.id&&alt.rev>m.stand.rev)return
+   if(gruppe&&!m.ausflug&&ausflug)zurStadt()
+   if(alt?.id===m.stand.id&&alt.rev===m.stand.rev){
+    if(gruppe&&m.ausflug)gastspiel(m.ausflug)
+    return
+   }
    const a=alt&&alt.id===m.stand.id&&m.stand.schritt===alt.schritt+1&&m.stand.rev===alt.rev+1?{id:alt.zug,pos:alt.leute[alt.zug].pos}:null
-   platz=m.platz;s=m.stand;fenster.close();zeigen(a);return
+   platz=m.platz;s=m.stand;fenster.close();zeigen(a)
+   if(gruppe&&m.ausflug)gastspiel(m.ausflug)
+   return
   }
   const k=gruppe?m._von:1
   if(!Number.isInteger(k)||k<1||k>5)return
+  if(gruppe&&s?.sitze.includes(k)){
+   if(m.art==='zurueck'&&ausflug&&m.id===ausflug.id){zurStadt();return}
+   if(m.art==='vorschlag'&&!ausflug&&m.id===s.id&&!fenster.open){auswahlTisch();return}
+   if(m.t==='__weg')ausflug?.empfang?.({t:'__weg',_von:k})
+  }
   if(m.t==='__weg'||m.art==='pause'){
    if(!abwesend.has(k))abwesend.set(k,Date.now())
    if(gruppe&&!s){gaeste.delete(k);tisch()}
@@ -342,7 +458,7 @@ function netzStart(w){
    }
    return
   }
-  if(m.art==='zug'&&s&&m.id===s.id&&m.rev===s.rev&&s.sitze[dran(s)]===k)ausfuehren(dran(s),m.args)
+  if(!ausflug&&m.art==='zug'&&s&&m.id===s.id&&m.rev===s.rev&&s.sitze[dran(s)]===k)ausfuehren(dran(s),m.args)
  })
  w.onStatus(status);status(w.status)
 }
