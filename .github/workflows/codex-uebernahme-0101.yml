@@ -1,0 +1,86 @@
+name: Codex-Textentwuerfe uebernehmen
+# Setzt Titel und SEO-Felder aus Codex' Entwuerfen, jede Zeile einzeln geprueft.
+# Nur Handstart. Vorgabe ist der Trockenlauf.
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'pruefen (liest und prueft), schreiben, zurueck'
+        type: choice
+        options: [pruefen, schreiben, zurueck]
+        default: pruefen
+      eingabe:
+        description: 'Datei mit den Entwuerfen (jsonl)'
+        type: string
+        default: dropship/codex-uebernahme-0101/aus_mode.jsonl
+      grenze:
+        description: 'Hoechstens so viele Entwuerfe je Lauf'
+        type: string
+        default: '200'
+      sicherung:
+        description: 'Sicherungsdatei (fuer zurueck noetig)'
+        type: string
+        default: ''
+concurrency:
+  group: codex-uebernahme-0101
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  lauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            automation/lib
+            dropship/codex-uebernahme-0101
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regeln pruefen
+        run: node dropship/codex-uebernahme-0101/test.mjs
+      - name: Lauf
+        id: lauf
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          MODUS: ${{ inputs.modus }}
+          EINGABE_IN: ${{ inputs.eingabe }}
+          GRENZE_IN: ${{ inputs.grenze }}
+          SICHERUNG_IN: ${{ inputs.sicherung }}
+        run: |
+          set +e
+          export EINGABE="$EINGABE_IN" GRENZE="$GRENZE_IN"
+          export SICHERUNG="${SICHERUNG_IN:-$RUNNER_TEMP/codex-sicherung.json}"
+          [ "$MODUS" = "schreiben" ] && export LIVE=1
+          [ "$MODUS" = "zurueck" ] && export LIVE=1 ZURUECK=1
+          node dropship/codex-uebernahme-0101/apply.mjs 2>&1 | tee "$RUNNER_TEMP/protokoll.txt"
+          rc=${PIPESTATUS[0]}
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          cp "$SICHERUNG" "$RUNNER_TEMP/sicherung.json" 2>/dev/null || true
+          exit 0
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          echo '### Codex-Uebernahme' >> "$GITHUB_STEP_SUMMARY"
+          echo "Modus: ${{ inputs.modus }} · Exit ${{ steps.lauf.outputs.rc }}" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -80 "$RUNNER_TEMP/protokoll.txt" >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codex-uebernahme-0101
+          path: |
+            ${{ runner.temp }}/protokoll.txt
+            ${{ runner.temp }}/sicherung.json
+          if-no-files-found: warn
+          retention-days: 90
+          overwrite: true
+      - name: Ergebnis
+        if: steps.lauf.outputs.rc != '0'
+        run: exit 1
