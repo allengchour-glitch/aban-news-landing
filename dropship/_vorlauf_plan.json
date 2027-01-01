@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2027-01-01T17:41:12Z",
+ "pruefer_stand": "2027-01-01T20:14:43Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -5962,6 +5962,25 @@
    "termin_utc": "2027-01-08T12:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270108T1905": {
+   "basis_utc": "2027-01-08T19:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "4-in-1-kuchenrollenhalter-mit-folienabroller-643879",
+   "handles": [
+    "4-in-1-kuchenrollenhalter-mit-folienabroller",
+    "4-in-1-kuchenrollenhalter-mit-folienabroller-643879",
+    "pid:15450832765313"
+   ],
+   "letzter_versuch": "2027-01-01T20:13:46Z",
+   "mc_ids": [
+    498292748
+   ],
+   "reserviert_um": "2027-01-01T20:13:46Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-08T19:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -7071,6 +7090,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-01T18:44:07Z",
+ "stand": "2027-01-01T20:14:43Z",
  "version": 1
 }
