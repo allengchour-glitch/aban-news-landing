@@ -237,3 +237,64 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
 #fTikAkkorde{display:block;width:100%;margin:6px 0 8px;padding:9px 12px;min-height:46px;color:#fff;background:#0d1916;border:1px solid #65877b;border-radius:13px;font-size:16px}
 #fTikAkkorde::placeholder{color:#acbfb9}
 #fTik .ftZeile :focus-visible,#fTik #fTikAkkorde:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+
+/* Zwei 4/4-Takte, je eine Zeile mit Griff und acht Positionen. */
+#fokus #fTakt.fmTakte{display:grid;grid-template-columns:1.15fr repeat(8,minmax(0,1fr));gap:3px;margin-top:8px}
+#fTakt.fmTakte b{display:grid;place-items:center;color:#d9fae9;font-size:14px}
+#fTakt.fmTakte span{height:52px;font-size:17px;border-radius:8px;line-height:1.06;gap:2px}
+#fTakt.fmTakte span small{font-size:10px}
+#fTakt.fmTakte .fmBetont{box-shadow:inset 0 3px #ffce7f}
+#fTakt.fmTakte .fmGut{background:#69e4c9;color:#072721}
+#fTakt.fmTakte .fmFehlt{background:#ffb696;color:#331910}
+#fTakt.fmTakte .jetzt{background:var(--lim);color:#122017;outline:2px solid #fff8}
+#fmKurs{flex:1;min-width:0}
+#fmKurs .fmZeile,#fmListe{display:flex;gap:5px}
+#fmKurs button{font-size:13px;line-height:1.26;min-height:43px;text-align:center;justify-content:center;flex:1;padding:7px 5px}
+#fmListe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:11px 0;gap:6px}
+#fmListe button{flex-direction:column;align-items:flex-start;font-size:13px;text-align:left;padding:9px 10px}
+#fmListe button small{font-size:11px;opacity:.84}
+#fmKurs label{display:block}
+#fmKurs #fmWechsel{min-height:40px;max-width:100%;font-size:14px;padding:6px 10px;margin:4px 0}
+#fmKurs #fmListe button[aria-pressed=true]{background:#22493e;color:#bbffec;box-shadow:inset 0 0 0 1.5px var(--mint)}
+#fmAufgabe{padding:11px;border-radius:14px;background:#091b17;margin:10px 0}
+#fmStand,#fmKurs p{font-size:13px;line-height:1.4}
+#fmKurs #fmStand{color:#a9e7d4;font-size:12px}
+#fmZiel{font-weight:800;font-size:15px;color:#f6fff9}
+#fmVorschau>div{display:grid;grid-template-columns:1.4fr repeat(8,1fr);margin:4px 0;align-items:center}
+#fmVorschau strong{color:var(--mint);font-size:13px}
+#fmVorschau span{font-weight:700;text-align:center;color:#e1ebe8;border-left:1px solid #73968766}
+#fmVorschau .fmBetont{color:#ffce7f}
+#fmKurs #fmModus{padding:8px 0}
+#fmKurs #fmStart{width:100%;font-size:16px;min-height:48px}
+@media(max-height:610px){
+ #fokus #fTakt.fmTakte span{height:39px;font-size:14px;gap:0}
+ #fokus:has(#fTakt.fmTakte:not([hidden])) #fPult{gap:4px}
+ #fokus:has(#fTakt.fmTakte:not([hidden])) #fText{font-size:13px;line-height:1.1;margin:3px 0}
+}
+
+/* Start und Kurswahl. Selten gebrauchte Einstellungen bleiben eingeklappt. */
+#fWege,#fSongSuche{display:flex;gap:8px;width:100%}
+#fokus #fWege button{flex:1;min-width:0;border-radius:15px;background:#162b25ed;color:#e2fff4;padding:7px;font-size:14px;gap:5px}
+#fWege svg{width:17px;height:17px;stroke-width:2}
+#fokus.laeuft #fWege,#fokus:has(#fPuls:not([hidden])) #fWege,#fokus:has(#fsZurueck:not([hidden])) #fWege{display:none}
+#fSongSuche input{flex:1;min-width:0;background:#0a1915;color:#fff;border:1px solid #639686;border-radius:12px;padding:0 10px;font-size:16px}
+#fSongSuche input::placeholder{color:#b1ccc2}
+#fHauptmenue{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-bottom:5px}
+#fHauptmenue button{padding:10px 7px;justify-content:center;text-align:center;min-height:56px;font-size:14px}
+#fHauptmenue #fMeister{background:#7de9d2;color:#0e251d}
+#fInhalt .fFach{width:100%;border-top:1px solid #36564c;padding:0}
+#fInhalt .fFach summary{display:flex;cursor:pointer;align-items:center;justify-content:space-between;color:#e5f2eb;font-size:14px;font-weight:700;min-height:43px}
+#fInhalt .fFach summary::-webkit-details-marker{display:none}
+#fInhalt .fFach summary:after{content:'+';color:var(--mint);font-size:19px}
+#fInhalt .fFach[open] summary:after{content:'−'}
+#fInhalt .fFach>div{display:flex;flex-wrap:wrap;gap:6px;padding:3px 0 10px}
+#fInhalt .fFach button{font-size:13px;padding-inline:11px}
+#fsSong #fsWechsel{width:100%;margin-top:7px;border-color:#477e70;color:var(--mint);background:transparent}
+@media(max-width:370px){
+ #fokus #fWege button{padding:5px 3px;font-size:13px}
+ #fokus #fWege svg{width:15px}
+ #fHauptmenue button{font-size:13px}
+}
+@media(max-height:610px){
+ #fokus #fWege button{min-height:41px;font-size:13px}
+}

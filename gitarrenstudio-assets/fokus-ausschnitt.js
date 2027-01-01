@@ -5,7 +5,7 @@ window.FokusAusschnitt=(()=>{
  const S=FokusSong;
  const zeit=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const begrenze=(n,min,max)=>Math.min(max,Math.max(min,n));
- function create({blatt,wahl,datei,fenster,zurueck}){
+ function create({blatt,wahl,meister,datei,fenster,zurueck}){
    let song,stoppen,aufnahme,pausieren;
    const stopp=()=>{stoppen?.();stoppen=pausieren=null};
    function weg(){
@@ -53,6 +53,7 @@ window.FokusAusschnitt=(()=>{
          <select id="fsArt" aria-label="Übung für die Stelle"><option value="easy">Abschläge</option><option value="pop">Pop-Strumming</option><option value="zupfen">Zupfen</option></select>
          <button id="fsGriff">Einzelgriff</button>
        </div>
+       <button id="fsWechsel">Griffwechsel trainieren</button>
        <p class="fsHilfe">Schätzung pro 4/4-Takt. Tippe einen Akkord an, um ihn zu ändern. B entspricht B♭, H dem englischen B. Die Schlagmuster sind Übevorschläge.</p>
        <div class="fsZeile"><button id="fsDatei">Andere Datei</button><button id="fsWeg">Aufnahme entfernen</button></div>`;
      const $=id=>bereich.querySelector('#fs'+id);
@@ -110,6 +111,11 @@ window.FokusAusschnitt=(()=>{
        $('Ueben').textContent=teil?'Stelle ergänzen':'Üben · '+griffe.join('  ')+'   ›';
        $('Ueben').setAttribute('aria-label','Stelle üben mit Daniel · '+griffe.join(' '));
        $('Ueben').onclick=()=>starten(griffe,kapo,false);
+       $('Wechsel').hidden=teil||new Set(griffe).size<2;
+       $('Wechsel').onclick=()=>{
+         anhalten();zurueck.hidden=false;
+         meister({chords:griffe,kapo},'technik');
+       };
        $('Griff').disabled=s.gehoert.every(x=>x==='?');
        $('Griff').onclick=()=>{
          anhalten();
