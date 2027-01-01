@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 561,
-  "updatedAt": "2027-01-01T22:30:16Z",
+  "revision": 562,
+  "updatedAt": "2027-01-01T22:47:40Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -127159,5 +127159,341 @@
     "socialChanges": false,
     "shopChanges": false,
     "workflowChanges": false
+  },
+  "addendum562": {
+    "run": "LUXE_KI_20270101",
+    "at": "2027-01-01T22:47:40Z",
+    "scope": "Chat-Nachtrag nach R561, letzter regulärer Lauf R560. Kauf- und Tagesgrenzen unverändert.",
+    "source": "https://drive.google.com/file/d/1Q5RXbVXwrR7m82ZqRHU5PO_d50CnfSpl/view",
+    "owner": "Ja zu Frage 1 aus R561, erledigt. Bestehende Tagesläufe mit KI-Agenten und getrennte Serverprüfung.",
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "from": "2027-01-02",
+      "through": "2027-01-08",
+      "verifiedAt": "2027-01-01T22:36:11Z",
+      "supersedes": "addendum561.VORLAUF.decision und Status der 35 Kanalbeiträge",
+      "decision": "24 DRAFT ausgeführt und 11 Termine unverändert bestätigt. Keine neue Freigabe.",
+      "scheduled": 11,
+      "draft": 24,
+      "notStarted": 35,
+      "unchangedEarlier": 4,
+      "daysWithoutActiveSlot": [
+        "2027-01-03",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07"
+      ],
+      "youtube": "nicht verbunden",
+      "channels": [
+        {
+          "channelId": "212696264909783040",
+          "postId": "212696264465186816",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696264872034304",
+          "postId": "212696264465186816",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696264796536832",
+          "postId": "212696264465186816",
+          "platform": "PINTEREST",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-02T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696264708456448",
+          "postId": "212696264465186816",
+          "platform": "INSTAGRAM",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-02T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696264574238720",
+          "postId": "212696264465186816",
+          "platform": "FACEBOOK",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-02T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696276829995008",
+          "postId": "212696276695777280",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696276809023488",
+          "postId": "212696276695777280",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696276783857664",
+          "postId": "212696276695777280",
+          "platform": "PINTEREST",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696276758691840",
+          "postId": "212696276695777280",
+          "platform": "INSTAGRAM",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696276720943104",
+          "postId": "212696276695777280",
+          "platform": "FACEBOOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696382111219712",
+          "postId": "212696381981196288",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696382090248192",
+          "postId": "212696381981196288",
+          "platform": "THREADS",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-04T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696382065082368",
+          "postId": "212696381981196288",
+          "platform": "PINTEREST",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-04T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696382039916544",
+          "postId": "212696381981196288",
+          "platform": "INSTAGRAM",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-04T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696382002167808",
+          "postId": "212696381981196288",
+          "platform": "FACEBOOK",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-04T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696394979344384",
+          "postId": "212696394627022848",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696394929012736",
+          "postId": "212696394627022848",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696394811572224",
+          "postId": "212696394627022848",
+          "platform": "PINTEREST",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696394748657664",
+          "postId": "212696394627022848",
+          "platform": "INSTAGRAM",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696394677354496",
+          "postId": "212696394627022848",
+          "platform": "FACEBOOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696405066645504",
+          "postId": "212696404861124608",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696405041479680",
+          "postId": "212696404861124608",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696405003730944",
+          "postId": "212696404861124608",
+          "platform": "PINTEREST",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696404957593600",
+          "postId": "212696404861124608",
+          "platform": "INSTAGRAM",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696404890484736",
+          "postId": "212696404861124608",
+          "platform": "FACEBOOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696429230030848",
+          "postId": "212696429104201728",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696429209059328",
+          "postId": "212696429104201728",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696429183893504",
+          "postId": "212696429104201728",
+          "platform": "PINTEREST",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696429158727680",
+          "postId": "212696429104201728",
+          "platform": "INSTAGRAM",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696429129367552",
+          "postId": "212696429104201728",
+          "platform": "FACEBOOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696443859763200",
+          "postId": "212696443738128384",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696443838791680",
+          "postId": "212696443738128384",
+          "platform": "THREADS",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-08T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696443817820160",
+          "postId": "212696443738128384",
+          "platform": "PINTEREST",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-08T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696443792654336",
+          "postId": "212696443738128384",
+          "platform": "INSTAGRAM",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-08T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        },
+        {
+          "channelId": "212696443763294208",
+          "postId": "212696443738128384",
+          "platform": "FACEBOOK",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-08T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED"
+        }
+      ]
+    },
+    "LUXE_KI_20270101": {
+      "task": "LuxeStyle mit WoopSocial und Muse steuern",
+      "verifiedEnabled": true,
+      "updatedAt": "2027-01-01T22:41:08.374501+00:00",
+      "schedule": "08/14/19 Europe/Zurich",
+      "nextAtReadback": "2027-01-02T08:00:00+01:00",
+      "roles": [
+        "Vorlaufprüfung",
+        "Redaktion",
+        "Serverprüfung"
+      ],
+      "firstScheduledRun": "ausstehend",
+      "scope": "Nur lesend und interne Entwürfe nach Rollen gemäss §32 und PROJEKTGEDAECHTNIS R562."
+    },
+    "hetzner": {
+      "lastPulseUtc": "2026-11-03T00:11:04.570Z",
+      "lastDailyEvidenceUtc": "2026-11-03T00:11:08.399Z",
+      "repoQueue": 38,
+      "pinterestDirect": 10,
+      "remote": "unbekannt, kein bestätigter Zugriff, keine Installation",
+      "package": "https://drive.google.com/file/d/14kVCL-CfFpn3dmZi7UknZHRLkYf8C2Tn/view",
+      "sha256": "3a78295f811e4a99cf87f42c583564c6368916bb3bb84deb340a5b228ae71361",
+      "offlineTestsPassed": 15,
+      "museRound2": "https://drive.google.com/file/d/1GukO1P5I-5IAhJ9GprlG3K3uojntbCha/view"
+    },
+    "shopChanges": false,
+    "newPublications": false,
+    "serverChanges": false
   }
 }
