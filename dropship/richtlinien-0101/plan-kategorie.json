@@ -1,0 +1,14 @@
+{
+ "hinweis": "Produkte, die im Shop sachlich falsch einsortiert sind. Die Google-Kategorie ist der Grund, warum Google sie in die falsche Richtlinie steckt. Zurueck mit MODUS=zurueck.",
+ "produkte": [
+  {
+   "produkt": "15495899513217",
+   "warum": "Ein Plueschrucksack fuer Kinder stand als Haustier-Transportbox (Pet Carriers & Crates) und in den Haustier-Kategorien. Google sperrt ihn darum unter «lebende Tiere». Die Taxonomie des Shops hat dafuer «Kinder- & Wickelrucksaecke»: «Rucksaecke fuer Kinder, oft mit Tier-, Pluesch- oder Cartoon-Motiv».",
+   "produktart": "PLATZHALTER",
+   "gpc": "Luggage & Bags > Backpacks",
+   "kategorie": "PLATZHALTER",
+   "tags_raus": ["haustier", "hund", "katze", "pet", "sort-haustier", "sort-katzen", "sort-tier-pflege", "kat-haustier", "kat-katzen"],
+   "tags_rein": ["sort-rucksaecke", "sort-kinder-wickelrucksaecke", "kat-taschen"]
+  }
+ ]
+}
