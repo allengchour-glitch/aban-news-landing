@@ -214,3 +214,4 @@
 2026-12-31T21:46:51.950Z	hartes-etui-mit-tragegriff-und-polsterung-633800	Leder & Accessoires	metricool:496895557	ordnung-aufbewahrung	bild=roh
 2027-01-01T15:29:37.756Z	quarzuhr-fur-damen-mit-armband-635700	Schmuck & Accessoires	metricool:497871571	damen-uhren	bild=roh
 2027-01-01T16:13:23.070Z	automatischer-futternapf-mit-trinkschale-fur-k-625800	Geschenkideen Schweiz	metricool:497932291	haustier-gadgets	bild=roh
+2027-01-01T18:44:01.082Z	notizbuch-zauberer-von-oz-mit-festem-einband-613700	Geschenkideen Schweiz	metricool:498162055	kalender-planer	bild=roh
