@@ -6309,9 +6309,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | WoopSocial · Chat vom 01.01. nach R560 | Für den [Wochenplan](https://drive.google.com/file/d/1AwafXNgsqXP_fCVIUhvrVIVHSvlOsI5T/view) 39 Kanalbeiträge mit 11 Originalen, 7 Foto- und Produktzuordnungen und die aktive tägliche Aufgabe geprüft. Wecker und Lampe öffentlich zurückgelesen. | 02.–08.01. täglich 11 Uhr Zürich auf fünf Konten, 35 Termine, keine Zustellung daraus. YouTube fehlt. 24 Konflikte zur Entscheidung, keine Änderung. Am 02.01. den 09.01. einbeziehen. |
 | WoopSocial · Chat nach R561 | Frage 1 zum Wochenplan nach Chat-Ja abgeschlossen. 24 Kanaltermine nach Gegenprobe auf DRAFT zurückgestellt. Alle 35 Kanäle einzeln nachgelesen. | [Abschluss und IDs](https://drive.google.com/file/d/1Q5RXbVXwrR7m82ZqRHU5PO_d50CnfSpl/view) · 11 Termine am 02., 04. und 08.01. um 11 Uhr Zürich erhalten. Alle 35 NOT_STARTED um 23.36 Uhr. 03., 05., 06. und 07.01. ohne Termin. Keine neue Veröffentlichung. |
 | KI-Agenten und Hetzner · Chat R562 | Bestehenden Auftrag um Vorlaufprüfung, Redaktion und Serverprüfung ergänzt. Zeiten und Inhalt zurückgelesen. [Prüfpaket](https://drive.google.com/file/d/14kVCL-CfFpn3dmZi7UknZHRLkYf8C2Tn/view) erstellt und lokal geprüft. [Konsolenzugang](https://drive.google.com/file/d/1GukO1P5I-5IAhJ9GprlG3K3uojntbCha/view) an Muse, Runde 2. | Täglich 08/14/19 Uhr, erster regulärer Lauf damit ausstehend. 15 Tests bestanden. Letzter Agentenbeleg 03.11.2026, 10 Pinterest-Aufträge unter 38 offenen Dateien im Repo. Keine bestätigte Verbindung zum Zielhost. Keine Serverinstallation, Altstarts oder neuen Kosten. |
+| WoopSocial und Cascade · Chat vor Mitternacht | Die 39 Kanalbeiträge und zehn Fotos verglichen. Cascade DRAFT und cj-ausgelistet. Der frühere Variantenlink führt zur Kategorie. Für [vier andere Motive](https://drive.google.com/file/d/1dP-VkLkzhsoBG7xASRuhhdp6RSVkvJoH/view) DE/FR, Bilder, Preis und Formular geprüft. Vier deutsche Texte mit Link in WoopSocial validiert und [Altbestand an Muse](https://drive.google.com/file/d/12VNmyqTnXsCRuaSufK9unIPHyjVflnW1/view) übergeben. | 11 aktive Termine geschützt. Vier reine Threads-Texte benötigen die konkrete Ausnahme von der Filmvorgabe. Metricool verlangt Neuanmeldung. Keine Neuanlage, Veröffentlichung oder Shopänderung. |
+| Hetzner · Chat | [Prüfpaket v2](https://drive.google.com/file/d/16Wpdl2edgh0yN6ronH0fhWNabRBQ9CK0/view) für die getrennte Erstinstallation erstellt, Prüfsummen, Systemvoraussetzungen und Timer geprüft. | 25 lokale Tests bestanden. Ohne bestätigten Zugang keine Installation. Keine Wiederholung von Muses Runde 2. |
 
 [LUXESTYLE_R558_20270101_08H]
 
 [LUXESTYLE_R559_20270101_14H]
 
 [LUXESTYLE_R560_20270101_19H]
+
+## 02.01.2027
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Vorlauf · Chat nach Mitternacht, R563 | WoopSocial bis 09.01. geprüft. [Fasnachtshut](https://drive.google.com/file/d/1a_DBV6hpD4ZMGmXkMJ65YgfnX0kkcjYa/view) für den neuen Horizont in DE/FR mit Bild, Varianten-ID und CHF 24.90 geprüft, deutschen Linktext technisch validiert. | 11 bestehende Termine am 02., 04. und 08.01. Weitere fünf Tage ohne aktiven Termin. Nur interne Vorschläge. Altbestand und konkrete Freigaben offen. Kein regulärer Tagesabruf. |
