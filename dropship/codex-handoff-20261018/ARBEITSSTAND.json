@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 560,
-  "updatedAt": "2027-01-01T18:19:15Z",
+  "revision": 561,
+  "updatedAt": "2027-01-01T22:30:16Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -126624,5 +126624,540 @@
     "logCommit": "624e79792cd644ad1f3dafa11c35a4d1f9bb5e5c",
     "notesCommit": "c36936efb7b8ce42fcb7ec08ec3b865286280d95",
     "at": "2027-01-01T18:19:15Z"
+  },
+  "addendum561": {
+    "run": "WOOP_20270101_2329",
+    "at": "2027-01-01T22:30:16Z",
+    "scope": "Manueller Chat-Auftrag zu WoopSocial nach R560, kein zusätzlicher Shoplauf. Alle übrigen Arbeitsstände und Tagesgrenzen aus addendum560 weiterführen.",
+    "owner": "websozial weitermachen 7 tage voraus immer jeden tag",
+    "source": "https://drive.google.com/file/d/1AwafXNgsqXP_fCVIUhvrVIVHSvlOsI5T/view",
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "active": true,
+      "changed": false,
+      "timezone": "Europe/Zurich",
+      "hours": [
+        8,
+        14,
+        19
+      ],
+      "next": "2027-01-02T08:00:00+01:00"
+    },
+    "shop": "94368563585 luxestyle.ch CHF Europe/Zurich",
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "from": "2027-01-02",
+      "through": "2027-01-08",
+      "scheduled": 35,
+      "deliveredInWindow": 0,
+      "previouslyPublished": "210388415038881792",
+      "earlierDrafts": [
+        "210388515756703744",
+        "210388467136331776",
+        "210388365453819904"
+      ],
+      "youtube": "nicht verbunden",
+      "metricool": "authentifizierter Altbestand unbekannt, UNAUTHORIZED",
+      "internal": "82 geplante Zeitfenster und eine Reservierung, keine externe Bestätigung. Keine Kollision mit den sieben aktuellen Pfaden oder IDs im Plan. Ältere Motive weiterhin schützen.",
+      "risks": "20 × rueckhol-0907, 7 × TikTok autoAddMusic (4 überschneiden sich), 1 × erneutes Weckerbild mit sehr ähnlicher Threads-Caption. Lampe Schwarz USB CHF 37.90 vs. Weiss A USB CHF 18.90. Hundepullover Foto Beige ab CHF 22.90 vs. Braun XS CHF 21.90.",
+      "decision": "Frage 1 im verlinkten Beleg offen. 24 eindeutige Kanal-IDs vorgeschlagen, keine Freigabe oder Veränderung. Alle 35 Termine vor Doppelanlage schützen. Kein Ersatz.",
+      "next": "Vor 11 Uhr Zürich am 02.01. Entscheid und aktuelle Zustände prüfen, 09.01. ergänzend prüfen. Nur konkret freigegebene Beiträge. Kein geänderter Zeitplan.",
+      "products": [
+        {
+          "day": 2,
+          "topic": "Wecker",
+          "postId": "212696264465186816",
+          "productId": "16603356397959",
+          "url": "https://luxestyle.ch/products/sonnenaufgangs-wecker-mit-bluetooth-so-611800",
+          "mediaId": "210388288668696576",
+          "tags": [],
+          "board": "Schlaf & Aromatherapie",
+          "boardId": "1111333714239114028",
+          "channels": [
+            {
+              "platform": "TIKTOK",
+              "channelId": "212696264909783040",
+              "accountId": "210008200345288704",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-02T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "autoAddMusic": true,
+              "proposedDraft": true
+            },
+            {
+              "platform": "THREADS",
+              "channelId": "212696264872034304",
+              "accountId": "210009771783225344",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-02T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "PINTEREST",
+              "channelId": "212696264796536832",
+              "accountId": "210009039914926080",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-02T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            },
+            {
+              "platform": "INSTAGRAM",
+              "channelId": "212696264708456448",
+              "accountId": "210008673651523584",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-02T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            },
+            {
+              "platform": "FACEBOOK",
+              "channelId": "212696264574238720",
+              "accountId": "210009373085270016",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-02T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "topic": "Mini-Fotodrucker",
+          "postId": "212696276695777280",
+          "productId": "15449432162689",
+          "url": "https://luxestyle.ch/products/mini-fotodrucker-c75644",
+          "mediaId": "210388299028627456",
+          "tags": [
+            "rueckhol-0907"
+          ],
+          "board": "Tech & Gadgets",
+          "boardId": "1111333714239114036",
+          "channels": [
+            {
+              "platform": "TIKTOK",
+              "channelId": "212696276829995008",
+              "accountId": "210008200345288704",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-03T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "autoAddMusic": true,
+              "proposedDraft": true
+            },
+            {
+              "platform": "THREADS",
+              "channelId": "212696276809023488",
+              "accountId": "210009771783225344",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-03T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "PINTEREST",
+              "channelId": "212696276783857664",
+              "accountId": "210009039914926080",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-03T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "INSTAGRAM",
+              "channelId": "212696276758691840",
+              "accountId": "210008673651523584",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-03T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "FACEBOOK",
+              "channelId": "212696276720943104",
+              "accountId": "210009373085270016",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-03T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "topic": "Smartwatch Pro",
+          "postId": "212696381981196288",
+          "productId": "15411555533185",
+          "url": "https://luxestyle.ch/products/smartwatch-pro-1-78-amoled-herzfrequenz-fitness-tracker-bluetooth",
+          "mediaId": "212695741322231808",
+          "tags": [],
+          "board": "Tech & Gadgets",
+          "boardId": "1111333714239114036",
+          "channels": [
+            {
+              "platform": "TIKTOK",
+              "channelId": "212696382111219712",
+              "accountId": "210008200345288704",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-04T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "autoAddMusic": true,
+              "proposedDraft": true
+            },
+            {
+              "platform": "THREADS",
+              "channelId": "212696382090248192",
+              "accountId": "210009771783225344",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-04T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            },
+            {
+              "platform": "PINTEREST",
+              "channelId": "212696382065082368",
+              "accountId": "210009039914926080",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-04T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            },
+            {
+              "platform": "INSTAGRAM",
+              "channelId": "212696382039916544",
+              "accountId": "210008673651523584",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-04T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            },
+            {
+              "platform": "FACEBOOK",
+              "channelId": "212696382002167808",
+              "accountId": "210009373085270016",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-04T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "topic": "Fitnessarmband",
+          "postId": "212696394627022848",
+          "productId": "15491413410177",
+          "url": "https://luxestyle.ch/products/wasserdichtes-farbdisplay-pedometer-armband-604500",
+          "mediaId": "212695904740704256",
+          "tags": [
+            "rueckhol-0907"
+          ],
+          "board": "Tech & Gadgets",
+          "boardId": "1111333714239114036",
+          "channels": [
+            {
+              "platform": "TIKTOK",
+              "channelId": "212696394979344384",
+              "accountId": "210008200345288704",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-05T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "autoAddMusic": true,
+              "proposedDraft": true
+            },
+            {
+              "platform": "THREADS",
+              "channelId": "212696394929012736",
+              "accountId": "210009771783225344",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-05T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "PINTEREST",
+              "channelId": "212696394811572224",
+              "accountId": "210009039914926080",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-05T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "INSTAGRAM",
+              "channelId": "212696394748657664",
+              "accountId": "210008673651523584",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-05T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "FACEBOOK",
+              "channelId": "212696394677354496",
+              "accountId": "210009373085270016",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-05T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "topic": "LED-Lampe",
+          "postId": "212696404861124608",
+          "productId": "15449407521153",
+          "url": "https://luxestyle.ch/products/intelligente-led-lampe-567488",
+          "mediaId": "212695934436376576",
+          "tags": [
+            "rueckhol-0907"
+          ],
+          "board": "Wohnen & Deko",
+          "boardId": "1111333714239114033",
+          "channels": [
+            {
+              "platform": "TIKTOK",
+              "channelId": "212696405066645504",
+              "accountId": "210008200345288704",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-06T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "autoAddMusic": true,
+              "proposedDraft": true
+            },
+            {
+              "platform": "THREADS",
+              "channelId": "212696405041479680",
+              "accountId": "210009771783225344",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-06T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "PINTEREST",
+              "channelId": "212696405003730944",
+              "accountId": "210009039914926080",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-06T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "INSTAGRAM",
+              "channelId": "212696404957593600",
+              "accountId": "210008673651523584",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-06T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "FACEBOOK",
+              "channelId": "212696404890484736",
+              "accountId": "210009373085270016",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-06T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "topic": "Spielhund",
+          "postId": "212696429104201728",
+          "productId": "15493920227713",
+          "url": "https://luxestyle.ch/products/elektrischer-spielhund-mit-leuchtball-und-musik",
+          "mediaId": "212695959467982848",
+          "tags": [
+            "rueckhol-0907"
+          ],
+          "board": "Geschenkideen Schweiz",
+          "boardId": "1111333714239114020",
+          "channels": [
+            {
+              "platform": "TIKTOK",
+              "channelId": "212696429230030848",
+              "accountId": "210008200345288704",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-07T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "autoAddMusic": true,
+              "proposedDraft": true
+            },
+            {
+              "platform": "THREADS",
+              "channelId": "212696429209059328",
+              "accountId": "210009771783225344",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-07T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "PINTEREST",
+              "channelId": "212696429183893504",
+              "accountId": "210009039914926080",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-07T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "INSTAGRAM",
+              "channelId": "212696429158727680",
+              "accountId": "210008673651523584",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-07T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            },
+            {
+              "platform": "FACEBOOK",
+              "channelId": "212696429129367552",
+              "accountId": "210009373085270016",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-07T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": true
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "topic": "Hundepullover",
+          "postId": "212696443738128384",
+          "productId": "16605072458119",
+          "url": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600",
+          "mediaId": "212695992695259136",
+          "tags": [],
+          "board": "Products",
+          "boardId": "1111333714239114019",
+          "channels": [
+            {
+              "platform": "TIKTOK",
+              "channelId": "212696443859763200",
+              "accountId": "210008200345288704",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-08T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "autoAddMusic": true,
+              "proposedDraft": true
+            },
+            {
+              "platform": "THREADS",
+              "channelId": "212696443838791680",
+              "accountId": "210009771783225344",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-08T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            },
+            {
+              "platform": "PINTEREST",
+              "channelId": "212696443817820160",
+              "accountId": "210009039914926080",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-08T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            },
+            {
+              "platform": "INSTAGRAM",
+              "channelId": "212696443792654336",
+              "accountId": "210008673651523584",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-08T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            },
+            {
+              "platform": "FACEBOOK",
+              "channelId": "212696443763294208",
+              "accountId": "210009373085270016",
+              "schedule": {
+                "type": "SCHEDULE_FOR_LATER",
+                "scheduledFor": "2027-01-08T10:00:00Z"
+              },
+              "deliveryStatus": "NOT_STARTED",
+              "proposedDraft": false
+            }
+          ]
+        }
+      ]
+    },
+    "socialChanges": false,
+    "shopChanges": false,
+    "workflowChanges": false
   }
 }
