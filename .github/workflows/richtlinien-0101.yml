@@ -1,0 +1,40 @@
+name: Richtlinien-Sperren lesen 01.01.2027
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: richtlinien-0101
+  cancel-in-progress: false
+
+jobs:
+  lesen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dropship/richtlinien-0101
+            automation/lib
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Produktdaten der gesperrten Produkte lesen
+        env:
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          AUS: ${{ runner.temp }}/richtlinien-daten.json
+        run: node dropship/richtlinien-0101/lesen.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: richtlinien-daten
+          path: ${{ runner.temp }}/richtlinien-daten.json
+          if-no-files-found: warn
+          overwrite: true
