@@ -54,3 +54,17 @@ export function nochWirkung(html = '') {
   const m = t.match(WIRKUNG);
   return m ? m[0] : '';
 }
+
+/**
+ * Ist dieser Bildplan schon ausgeführt? Zwei Bedingungen müssen BEIDE gelten:
+ * die Bilderzahl stimmt, und keines der gesicherten, gelösten Bilder hängt noch am
+ * Produkt. Die Zahl allein genügt nicht — ein anderer Lauf kann andere Bilder
+ * entfernt haben. Ohne Sicherung ist nichts belegt, also false.
+ */
+export function schonErledigt(medien = [], bleiben = 0, geloest = []) {
+  if (!Array.isArray(geloest) || geloest.length === 0) return false;
+  if (medien.length !== bleiben) return false;
+  if (medien.length < 1) return false;   // ohne Bild ist ein Produkt nie in Ordnung
+  const ids = new Set(medien.map((m) => m?.id));
+  return geloest.every((x) => !ids.has(x?.id));
+}
