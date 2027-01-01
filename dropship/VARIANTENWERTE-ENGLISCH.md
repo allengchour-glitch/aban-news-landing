@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2027-01-01 08:30 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2027-01-01 09:47 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **18'011**
-- Optionen mit englischen Werten (Kandidaten): 253
+- Produkte gesehen: **22'248**
+- Optionen mit englischen Werten (Kandidaten): 320
 - Optionen übersetzt: **1** · Werte übersetzt: **2**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 413
+- Werte mit unbekanntem Wort (unverändert): 530
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 8
+- übersprungen «kleidungsstueck-im-wert»: 9
 - übersprungen «kollision-nach-uebersetzung»: 2
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -52,5 +52,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`french` 24, `carbon` 18, `elegant` 15, `basic` 14, `avocado` 11, `water` 10, `perforated` 10, `four` 10, `tea` 10, `oxford` 10, `kaki` 9, `ink` 9, `cloud` 9, `degrees` 8, `rope` 8, `stone` 8, `you` 8, `lotus` 7, `obsidian` 7, `sunflower` 7, `wardrobe` 7, `happy` 7, `twilight` 7, `washed` 6, `universal` 6, `core` 5, `halskette` 5, `deep` 5, `night` 5, `ice` 5, `cherry` 5, `⟨satzbau:nomen-vor-farbe⟩` 5, `⟨satzbau:adjektiv-vor-nomen⟩` 5, `high` 5, `rock` 5, `mango` 5, `color` 5, `machine` 4, `fog` 4, `mokka` 4, `skin` 4, `pearl` 4, `blossom` 4, `fiber` 4, `fruit` 4, `moonlight` 4, `end` 4, `1er` 4, `year` 4, `love` 4, `thank` 4, `handle` 3, `one` 3, `c1color` 3, `c2color` 3, `c3color` 3, `c4color` 3, `c5color` 3, `milk` 3, `cocoa` 3
+`high` 27, `french` 24, `carbon` 22, `elegant` 22, `one` 21, `basic` 18, `speed` 15, `hard` 15, `disk` 15, `avocado` 12, `ink` 11, `water` 10, `perforated` 10, `four` 10, `tea` 10, `oxford` 10, `kaki` 9, `obsidian` 9, `cloud` 9, `degrees` 8, `rope` 8, `watch` 8, `stone` 8, `end` 8, `you` 8, `lotus` 7, `two` 7, `sunflower` 7, `wardrobe` 7, `happy` 7, `twilight` 7, `support` 7, `fog` 6, `washed` 6, `⟨satzbau:adjektiv-vor-nomen⟩` 6, `universal` 6, `rock` 6, `hand` 6, `core` 5, `halskette` 5, `deep` 5, `night` 5, `ice` 5, `pearl` 5, `cherry` 5, `blossom` 5, `fiber` 5, `⟨satzbau:nomen-vor-farbe⟩` 5, `zu` 5, `moonlight` 5, `mango` 5, `color` 5, `eins` 5, `schnittstelle` 5, `machine` 4, `mokka` 4, `skin` 4, `fruit` 4, `1er` 4, `year` 4
 

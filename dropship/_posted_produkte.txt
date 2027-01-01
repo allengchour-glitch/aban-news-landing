@@ -1950,3 +1950,6 @@ slug:hartes-etui-mit-tragegriff-und-polsterung
 slug:cjreel-cjyd187611401az
 pid:15449429541249
 slug:2in1-olivenol-spruhflasche-mit-automatikversch
+slug:cjreel-cjjjcfcf01196-pink
+pid:15449430229377
+slug:portabler-usb-becher-mixer-2a9a3c
