@@ -1024,6 +1024,25 @@ class KitBauTest(unittest.TestCase):
                 self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
                 self.old_unchanged()
 
+    def test_lesbares_zip_ohne_produktdatei_erhaelt_letzten_satz(self):
+        p = self.root / "fixtures/nur-hilfe.zip"
+        for methode in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+            for inhalt in ({"demo/": b""}, {"demo.txt": b""}, {"demo.txt": b" \n\t"},
+                           {"LIESMICH.txt": b"Hilfe", "demo.txt": b""},
+                           {"demo/AnLeiTung.md": b"Hilfe", "CHECKLISTE.md": b"Check", "README.md": b"Hilfe"}):
+                with self.subTest(methode=methode, dateien=list(inhalt)):
+                    with zipfile.ZipFile(p, "w", compression=methode) as z:
+                        for name, daten in inhalt.items():
+                            z.writestr(name, daten)
+                        self.assertIsNone(z.testzip())
+                    self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 1)
+                    self.old_unchanged()
+        with zipfile.ZipFile(p, "a", compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("demo/inhalt.txt", b" Test")
+        self.assertEqual(self.run_build(single=lambda *args, **kwargs: p)[0], 0)
+        self.assertEqual(next(self.kits.glob("*.zip")).read_bytes(), p.read_bytes())
+        self.assertFalse((self.kits / "bisher.zip").exists())
+
     def test_falsche_crc_wird_vor_der_uebernahme_erkannt(self):
         p = self.archive("demo", "de")
         data = p.read_bytes()

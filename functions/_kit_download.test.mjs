@@ -476,6 +476,12 @@ function mitGroesse(n){
 const unlesbar=Buffer.from(gemischt);
 unlesbar[82]=0xff;
 for(const schlecht of [
+ // Gültige ZIPs ohne Produktinhalt (Python zipfile). Nur Ordner, leere Datei,
+ // komprimierter Leerraum oder eine Anleitung im Unterordner.
+ Buffer.from('UEsDBBQAAAAAAAAAIQAAAAAAAAAAAAAAAAAFAAAAZGVtby9QSwECFAMUAAAAAAAAACEAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAgAEAAAAAZGVtby9QSwUGAAAAAAEAAQAzAAAAIwAAAAAA','base64'),
+ Buffer.from('UEsDBBQAAAAAAAAAIQAAAAAAAAAAAAAAAAAIAAAAZGVtby50eHRQSwECFAMUAAAAAAAAACEAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAgAEAAAAAZGVtby50eHRQSwUGAAAAAAEAAQA2AAAAJgAAAAAA','base64'),
+ Buffer.from('UEsDBBQAAAAIAAAAIQD+3NzbBgAAAAQAAAAIAAAAZGVtby50eHRT4OTlAgBQSwECFAMUAAAACAAAACEA/tzc2wYAAAAEAAAACAAAAAAAAAAAAAAAgAEAAAAAZGVtby50eHRQSwUGAAAAAAEAAQA2AAAALAAAAAAA','base64'),
+ Buffer.from('UEsDBBQAAAAIAAAAIQCuNz2nBwAAAAUAAAARAAAAZGVtby9BbkxlaVR1bmcubWTzyMxJSwUAUEsBAhQDFAAAAAgAAAAhAK43PacHAAAABQAAABEAAAAAAAAAAAAAAIABAAAAAGRlbW8vQW5MZWlUdW5nLm1kUEsFBgAAAAABAAEAPwAAADYAAAAAAA==','base64'),
  gekippt,unlesbar,mitGroesse(164),mitGroesse(166),
  // Nutzdaten, Kopf, CRC, Name, Verzeichniseinträge und Eintragszahl.
  ...[39,44,58,74,98+42,98+55+16,98+55+42,gemischt.length-12].map(stelle=>{
@@ -495,12 +501,16 @@ for(const schlecht of [
  assert.deepEqual(Buffer.from(await p.gespeichert[0].blob.arrayBuffer()),gemischt);
  checks++;
 }
+// Komprimierte demo.txt ohne Inhalt. Die Deflate-Daten selbst sind nicht leer.
+const leerGepackt=Buffer.from('UEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAAIAAAAZGVtby50eHQDAFBLAQIUAxQAAAAIAAAAIQAAAAAAAgAAAAAAAAAIAAAAAAAAAAAAAACAAQAAAABkZW1vLnR4dFBLBQYAAAAAAQABADYAAAAoAAAAAAA=','base64');
 for(const browser of [{fehlt:'DecompressionStream'},{entpacker:class {constructor(){throw new TypeError();}}}]){
- // Auch ohne Deflate-Unterstützung gelten Struktur und Gesamtgrenze.
- const p=page([passend,passend],rueckkehr,[],{...browser,zip:()=>dateiAntwort(
-   p.abrufe.length===1?mitGroesse(64*1024*1024):gemischt)});
- await settle();await p.link.click();assert.equal(p.gespeichert.length,0);
- p.button.click();await settle();await p.link.click();assert.equal(p.gespeichert.length,1);checks++;
+ // Ohne Deflate bleiben entpackte Grösse und Gesamtgrenze prüfbar.
+ for(const defekt of [leerGepackt,mitGroesse(64*1024*1024)]){
+  const p=page([passend,passend],rueckkehr,[],{...browser,zip:()=>dateiAntwort(
+    p.abrufe.length===1?defekt:gemischt)});
+  await settle();await p.link.click();assert.equal(p.gespeichert.length,0);
+  p.button.click();await settle();await p.link.click();assert.equal(p.gespeichert.length,1);checks++;
+ }
 }
 // Die Frist endet auch bei blockiertem Entpacker. Keine verspätete Speicherung.
 {

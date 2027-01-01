@@ -19,26 +19,34 @@ function kitDownload(link, erneut, ladetext, dateifehler) {
     for (let bit = 0; bit < 8; bit++) wert = (wert >>> 1) ^ ((wert & 1) ? 0xedb88320 : 0);
     tabelle[i] = wert;
   }
-  async function inhaltPasst(block, methode, groesse, soll, frist) {
+  // Fehler brechen die Prüfung ab. Der Rückgabewert unterscheidet leere
+  // Einträge von Inhalt, ohne die entpackte Datei nochmals zu lesen.
+  async function pruefeInhalt(block, methode, groesse, soll, frist) {
     let crc = 0xffffffff;
     let gelesen = 0;
+    let belegt = false;
     function pruefe(bytes) {
       gelesen += bytes.length;
       if (gelesen > groesse) throw new Error('ZIP-Eintrag zu gross');
-      for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ tabelle[(crc ^ bytes[i]) & 255];
+      for (let i = 0; i < bytes.length; i++) {
+        const b = bytes[i];
+        // Wie bytes.strip() im Paketbau reinen ASCII-Leerraum ausnehmen.
+        if (b !== 32 && (b < 9 || b > 13)) belegt = true;
+        crc = (crc >>> 8) ^ tabelle[(crc ^ b) & 255];
+      }
     }
     if (methode === 0) {
       pruefe(block);
     } else {
-      if (methode !== 8 || !block.length) return false;
+      if (methode !== 8 || !block.length) throw new Error('ZIP-Kompression nicht lesbar');
       // Ältere Browser prüfen weiterhin die Struktur. Fehler beim Lesen
       // eines unterstützten Deflate-Stroms müssen den Download stoppen.
-      if (typeof DecompressionStream !== 'function' || typeof Blob.prototype.stream !== 'function') return true;
+      if (typeof DecompressionStream !== 'function' || typeof Blob.prototype.stream !== 'function') return groesse > 0;
       let deflate;
       try {
         deflate = new DecompressionStream('deflate-raw');
       } catch (fehler) {
-        if (fehler.name === 'TypeError' || fehler.name === 'NotSupportedError') return true;
+        if (fehler.name === 'TypeError' || fehler.name === 'NotSupportedError') return groesse > 0;
         throw fehler;
       }
       const leser = new Blob([block]).stream().pipeThrough(deflate).getReader();
@@ -52,7 +60,8 @@ function kitDownload(link, erneut, ladetext, dateifehler) {
         leser.cancel().catch(() => {});
       }
     }
-    return gelesen === groesse && (~crc >>> 0) === soll;
+    if (gelesen !== groesse || (~crc >>> 0) !== soll) throw new Error('ZIP-Eintrag beschädigt');
+    return belegt;
   }
 
   // Unser Paketbau schreibt Grösse und CRC direkt in die lokalen Köpfe.
@@ -71,6 +80,7 @@ function kitDownload(link, erneut, ladetext, dateifehler) {
     let lokalStart = 0;
     let pos = start;
     let gesamt = 0;
+    let produktdatei = false;
     for (let i = 0; i < anzahl; i++) {
       if (pos + 46 > ende || u32(pos) !== 0x02014b50 || u32(pos + 42) !== lokalStart ||
           lokalStart + 30 > start || u32(lokalStart) !== 0x04034b50) return false;
@@ -87,15 +97,23 @@ function kitDownload(link, erneut, ladetext, dateifehler) {
           methode !== u16(lokalStart + 8) || crc !== u32(lokalStart + 14) ||
           gepackt !== u32(lokalStart + 18) || groesse !== u32(lokalStart + 22) ||
           !namenslaenge || namenslaenge !== u16(lokalStart + 26) || pos + 46 + namenslaenge > ende) return false;
+      // Nur der letzte Pfadteil zählt. Die Begleitdateien im Paketbau
+      // haben ASCII-Namen, auch in Unterordnern eines Sammelpakets.
+      let name = '';
       for (let n = 0; n < namenslaenge; n++) {
-        if (sicht.getUint8(lokalStart + 30 + n) !== sicht.getUint8(pos + 46 + n)) return false;
+        const zeichen = sicht.getUint8(pos + 46 + n);
+        if (sicht.getUint8(lokalStart + 30 + n) !== zeichen) return false;
+        name = zeichen === 47 ? '' : name + String.fromCharCode(zeichen);
       }
       const block = new Uint8Array(daten, inhalt, gepackt);
-      if (!await inhaltPasst(block, methode, groesse, crc, frist)) return false;
+      const belegt = await pruefeInhalt(block, methode, groesse, crc, frist);
+      if (belegt && name && !/^(liesmich\.txt|anleitung\.md|checkliste\.md|readme\.md)$/i.test(name)) {
+        produktdatei = true;
+      }
       lokalStart = inhalt + gepackt;
       pos += 46 + namenslaenge + u16(pos + 30) + u16(pos + 32);
     }
-    return pos === ende && lokalStart === start;
+    return produktdatei && pos === ende && lokalStart === start;
   }
 
   link.addEventListener('click', async function (event) {

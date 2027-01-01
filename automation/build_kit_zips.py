@@ -31,7 +31,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "automation"))
 
 from build_product_pack import (  # noqa: E402
-    build_single, build_bundle, branchen_titel, PFLICHTDATEIEN_DE,
+    build_single, build_bundle, branchen_titel, hat_produktdatei, PFLICHTDATEIEN_DE,
 )
 
 KITS = REPO / "downloads" / "kits"
@@ -83,7 +83,7 @@ def build_for(catalog_path: Path, lang: str, salt: str, target: Path) -> int:
                         or any(i.flag_bits & ~0x800 or i.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
                                for i in eintraege)):
                     raise ValueError("Paket nicht für die ZIP-Prüfung im Browser geeignet")
-                if not any(not item.is_dir() for item in eintraege) or archive.testzip() is not None:
+                if not hat_produktdatei(archive) or archive.testzip() is not None:
                     raise zipfile.BadZipFile("Leeres oder beschädigtes Paket")
                 if slug in bundles:
                     # Nur die eigene Anleitung kommt zu den geprüften Einzelpaketen hinzu.
