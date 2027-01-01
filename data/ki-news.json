@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T12:14:04Z",
+ "stand": "2027-01-01T12:42:52Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,60 +18,68 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Bahn-Chefin Evelyn Palla will Durchsage-Chaos mit KI eindämmen",
-   "u": "https://www.heise.de/news/Bahn-Chefin-Evelyn-Palla-will-Durchsage-Chaos-mit-KI-eindaemmen-11574005.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-31T11:50:00Z",
-   "s": "Auf Bahnreisende prasseln bei Gleiswechseln und Störungen oft zahlreiche Ansagen ein. Die Bahn-Chefin will das nun mit Hilfe von Künstlicher Intelligenz ändern.",
-   "sprache": "de"
-  },
-  {
-   "t": "57 Sekunden: KI hat 15 Jahre alten Weltrekord in Super Mario Bros. geknackt",
-   "u": "https://www.golem.de/news/57-sekunden-ki-hat-15-jahre-alten-weltrekord-in-super-mario-bros-geknackt-2612-216856.html",
+   "t": "Mobilität: Bahn will mit KI das Durchsagechaos an Bahnhöfen beenden",
+   "u": "https://www.golem.de/news/mobilitaet-bahn-will-mit-ki-das-durchsagechaos-an-bahnhoefen-beenden-2701-216862.html",
    "q": "Golem",
-   "d": "2026-12-31T11:47:02Z",
-   "s": "Der TAS-Speedrun in Super Mario Bros. von 4:54:032 Minuten wurde nicht nur unterboten, sondern fiel auf 57 Sekunden. (Claude, KI)",
+   "d": "2027-01-01T12:37:02Z",
+   "s": "Bei Störungen prasseln oft zahlreiche Ansagen auf Bahnreisende ein. Bahn-Chefin Palla will das mit individuellen Informationen per KI ändern. (Deutsche Bahn, KI)",
    "sprache": "de"
   },
   {
-   "t": "Künstliche Intelligenz: Für Metas KI-Chef sind Menschen \"behindert\" und \"dumm\"",
-   "u": "https://www.golem.de/news/kuenstliche-intelligenz-fuer-metas-ki-chef-sind-menschen-behindert-und-dumm-2612-216854.html",
+   "t": "Neue Hinweise deuten darauf hin, dass KI-Modelle zu echter Theoriebildung fähig sind",
+   "u": "https://t3n.de/news/neue-hinweise-deuten-darauf-hin-dass-ki-modelle-zu-echter-theoriebildung-faehig-sind-1780295/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2027-01-01T10:50:05Z",
+   "s": "Noch vor wenigen Monaten bezweifelten viele, dass KI neue Ideen hervorbringen kann. Inzwischen haben selbst Skeptiker:innen ihre Meinung geändert. Ein Grund dafür ist die sogenannte Tensorgeometrie. w…",
+   "sprache": "de"
+  },
+  {
+   "t": "Theoretische Physik: OpenAI findet Hinweise auf unendlich viele mögliche Zukünfte",
+   "u": "https://www.golem.de/news/theoretische-physik-openai-findet-hinweise-auf-unendlich-viele-moegliche-zukuenfte-2701-216860.html",
    "q": "Golem",
-   "d": "2026-12-31T11:14:01Z",
-   "s": "Alexandr Wang erregte wegen düsterer Prognosen zu KI Aufmerksamkeit. Nun entschuldigt sich Metas KI-Chef ein bisschen. (KI, Mark Zuckerberg)",
+   "d": "2027-01-01T10:50:02Z",
+   "s": "Eine KI von OpenAI liefert potenziell bahnbrechende Erkenntnisse zu Einsteins Relativitätstheorie und weiteren großen Rätseln der Wissenschaft. (OpenAI, KI)",
    "sprache": "de"
   },
   {
-   "t": "Tag 4 des 40C3: KI-Überwachung, KI-Rechenzentren und Sicherheitsalbträume",
-   "u": "https://www.heise.de/news/Tag-4-des-40C3-KI-Ueberwachung-KI-Rechenzentren-und-Sicherheitsalbtraeume-11573575.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "Staubsaugen mit VR-Brille und KI: Wird aus Pflicht Vergnügen?",
+   "u": "https://www.heise.de/tests/Staubsaugen-mit-VR-Brille-und-KI-Wird-aus-Pflicht-Vergnuegen-11571695.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-31T10:07:00Z",
-   "s": "Am letzten Congress-Tag ging es um KI-Kamera-Überwachung in Hamburg, Schweizer Proteste gegen KI-Rechenzentren, Sicherheitsalbträume und Zahlen zum Congress.",
+   "d": "2027-01-01T07:08:00Z",
+   "s": "Mit einer VR-Brille soll Staubsaugen Spaß machen und obendrein gründlicher gelingen. Das verspricht die Mixed-Reality-App Dusty. Wir haben sie ausprobiert.",
    "sprache": "de"
   },
   {
-   "t": "Ziele für 2027 planen: Wie ein KI-Interview aus Vorsätzen einen Tagesplan macht",
-   "u": "https://t3n.de/news/ziele-fuer-2027-planen-wie-ein-ki-interview-aus-vorsaetzen-einen-tagesplan-macht-1779358/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-31T09:00:11Z",
-   "s": "Gute Vorsätze verlieren oft schon nach wenigen Wochen an Schwung. Renate von renate.gpt setzt auf einen Prompt, der deine Ziele für 2027 per KI-Interview schärft und in kleine Tagesaufgaben übersetzt.…",
-   "sprache": "de"
-  },
-  {
-   "t": "KI glänzt bei Mathe- und Physiklösungen: Warum der wahre Prüfstein eigentlich die Biologie ist",
-   "u": "https://t3n.de/news/ki-glaenzt-bei-mathe-und-physikloesungen-warum-der-wahre-pruefstein-eigentlich-die-biologie-ist-1779707/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-31T07:30:10Z",
-   "s": "Google Deepmind hat mit Alphagenome ein KI-Werkzeug für Medizin und Genforschung entwickelt. Die Software zeigt die Möglichkeiten, aber auch die Grenzen von KI weiterlesen auf t3n.de",
-   "sprache": "de"
-  },
-  {
-   "t": "How to get the AI pop-ups in your Google Docs to go away",
-   "u": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+   "t": "AI is coming up with math that even experts find strange",
+   "u": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
    "q": "TechCrunch AI",
-   "d": "2026-12-30T15:27:00Z",
-   "s": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+   "d": "2026-12-31T19:27:58Z",
+   "s": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
    "sprache": "en"
+  },
+  {
+   "t": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "u": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-31T18:30:00Z",
+   "s": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+   "sprache": "en"
+  },
+  {
+   "t": "KI-Agenten handeln Autopreise herunter – jetzt rüsten die Händler mit eigener KI auf",
+   "u": "https://t3n.de/news/ki-agenten-autokauf-preisverhandlung-1780287/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-31T14:39:09Z",
+   "s": "Wer mit fünf Autohäusern über den Preis für ein bestimmtes Auto verhandeln will, braucht Zeit und Geduld. Beides schien Marcus Kelley reichlich mitzubringen, als er sich bei den Kia-Händler:innen rund…",
+   "sprache": "de"
+  },
+  {
+   "t": "„Grief-Tech“ auf dem 40C3: Geschäft mit der Trauer und seine Risiken",
+   "u": "https://www.heise.de/news/Grief-Tech-auf-dem-40C3-Geschaeft-mit-der-Trauer-und-seine-Risiken-11511344.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-31T12:27:00Z",
+   "s": "KI-Avatare Verstorbener versprechen Trost, doch bei Abschaltungen droht ein „Second Loss“. Wir sprachen im Podcast mit Manuel Hofmann über „Grief-Tech“.",
+   "sprache": "de"
   },
   {
    "t": "Job titles of the future: Neural implant trainer",
@@ -88,14 +96,6 @@
    "d": "2026-12-30T07:00:33Z",
    "s": "Betriebsrätin tiamat auf der Bühne des 40C3. – CC-BY 4.0: 40C3Ausbeuterische Chef*innen hassen diese Tricks: Wenn sogenannte KI-Tools Angestellte überwachen, triezen oder ersetzen sollen, dann können …",
    "sprache": "de"
-  },
-  {
-   "t": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-   "u": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-30T00:02:26Z",
-   "s": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
-   "sprache": "en"
   }
  ]
 }
