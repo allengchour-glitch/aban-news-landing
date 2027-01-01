@@ -1966,3 +1966,6 @@ pid:16656788128135
 slug:quarzuhr-fur-damen-mit-armband
 pid:16820105150855
 slug:automatischer-futternapf-mit-trinkschale-fur-k
+name:atmungsaktivebequemeherrendadschuhe
+pid:16781668057479
+slug:atmungsaktive-bequeme-herren-dad-schuhe
