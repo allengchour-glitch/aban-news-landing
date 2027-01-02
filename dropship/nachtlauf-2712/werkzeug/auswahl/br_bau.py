@@ -1,0 +1,9 @@
+import json
+F='Die Kamera sitzt gut sichtbar im Rahmen. Frag Leute immer, bevor du sie filmst oder fotografierst.'
+O=[{'h':'sportbrille-mit-kamerafunktion-634700','t':'Velobrille mit Full-HD-Kamera und WLAN','zus':'Die Brille filmt deine Fahrt in 1080p, gespeichert wird auf einer Speicherkarte oder drahtlos aufs Handy. '+F,'w':{'Farbe':{}}},
+{'h':'smart-brille-mit-8mp-kamera-634400','t':'Sportbrille mit 8-MP-Kamera, verspiegelt','zus':'Eine Sportbrille mit durchgehendem Glas und eingebauter Kamera für Fotos und Videos unterwegs. '+F,'w':{'Farbe':{}}},
+{'h':'smart-brille-mit-8-mp-kamera-und-ubersetzung-631900','t':'Smart-Brille mit 8-MP-Kamera und Übersetzung','zus':'Die Brille macht Fotos und Videos, spielt Musik, nimmt Anrufe über Bluetooth an und übersetzt über eine App. '+F,'w':{'Farbe':{'C08 Transparent Stil':'Klare Gläser','C08, Sonnenbrillenstil':'Getönte Gläser','CO8, Farbwechselmodell':'Selbsttönende Gläser'}}},
+{'h':'m88-smart-ai-brille-mit-bluetooth-kamera-604700','t':'Smart-Brille mit 2-MP-Kamera und Bluetooth','zus':'Die Brille macht Fotos und Videos, spielt Musik und nimmt Anrufe über Bluetooth an. Dazu gehören Ladekabel, Putztuch und Etui. '+F,'w':{'Farbe':{'Schwarzer Rahmen Blau':'Schwarz, Gläser blau','Weisser Rahmen Orange':'Weiss, Gläser orange'}}},
+{'h':'smarte-brille-mit-8mp-kamera-bluetooth-5-4-881409','t':'Sportbrille mit 8-MP-Kamera und Bluetooth','zus':'Eine Sportbrille mit eingebauter Kamera für Fotos und Videos, Musik und Anrufe über Bluetooth. Spritzwassergeschützt nach IPX4, geladen wird magnetisch. '+F,'w':{'Farbe':{}}}]
+json.dump(O,open('br_sa.json','w'),ensure_ascii=False)
+json.dump([{'h':'damen-sweatshirt-fur-hundebesitzerinnen-643648','t':'Weiter Hoodie für Damen mit Kängurutasche','zus':'Der passende Hoodie für den Hund auf den Fotos gehört nicht dazu: Du bekommst den Hoodie für Damen.'}],open('br_mo.json','w'),ensure_ascii=False)
