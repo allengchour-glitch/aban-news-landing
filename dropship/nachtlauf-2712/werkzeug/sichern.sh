@@ -260,5 +260,15 @@ for f in wl1e_mt.json wl1e_st.json wl3_mt.json wl3_st.json wl3_bild.json wl3_kat
 for f in wl3_um_plan2 wl4_um_plan2 alle_um_plan3; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
 [ -f va_wl4.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" va_wl4.json | gzip -9 -n -c > $Z/listen/va_wl4.json.gz
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 11:40 Zuerich: Auswahllisten mit 7 bis 12 Werten (kz2a bis kz2e), Packliste beim Lieferanten, Groessen im Farbfeld
+mkdir -p $Z/werkzeug/auswahl
+cp varopt.mjs doppelweg.mjs varaus.mjs hl/grfeld.mjs hl/livetit.mjs hl/wahlseite.cjs hl/skus.mjs hl/cjtext.mjs hl/kz_block.sh hl/kz_frisch.py hl/kz_teil.py hl/kz_bild.py hl/kz_vor.py hl/kz_tafel.py hl/kz_zoom.py hl/kz_an.py $Z/werkzeug/auswahl/
+cp ../bildmodell/skripte/aehn_zu.py $Z/werkzeug/widerspruch/; cp grtafel.py grauswert.py grhtml.py grsetzen2.mjs grladen.py grlesen.py hl/grprobe.py hl/mode_bau.mjs hl/gr_runde.sh hl/tablive.mjs hl/grvergleich.py hl/grplaus.py hl/grsicht.py hl/grbau.py $Z/werkzeug/groessentabelle/
+gzip -9 -n -c x_live.json > $Z/listen/groessentabellen_live.json.gz
+[ -f hl/kz2_um_plan2.json ] && gzip -9 -n -c hl/kz2_um_plan2.json > $Z/listen/kz2_um_plan2.json.gz; [ -f kz2_kf2.json ] && gzip -9 -n -c kz2_kf2.json > $Z/listen/kz2_kf2.json.gz
+for f in kz2a_n kz2b_n kz2b_mode kz2b_n2 kz2c_mode neu2c_n kz2c_s kz2d_mode neu2d_n kz2d_n kz2d_n3 kz2e_n kz2e_n2 kz2e_mode neu2e_n; do [ -f hl/$f.txt ] && gzip -9 -n -c hl/$f.txt > $Z/listen/$f.txt.gz; done
+for f in kz2a_on kz2a_st pk_mt kz2b_on kz2bm_on kz2bn_on kz2bm_mt kz2b_stx kz2cm_on neu2c_on kz2cs_on kz2cm_mt kz2dm_on neu2d_on kz2ds_on kz2dm_mt kz2ds_st kz2e_on kz2em_on kz2em_mt kz2e_st vo_kass; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+for f in vo1 vo2; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
