@@ -1791,3 +1791,4 @@ roemer-aegypter-kostueme	ok	19	Römer, Griechen & Ägypter
 20er-jahre-outfit	ok	20	20er-Jahre-Outfits
 neu-bei-luxestyle	ok	15	Neu bei LuxeStyle
 schweiz-t-shirts	http-429	0	Schweiz T-Shirts
+startseite-pool-fasnacht	http-429	0	Startseite Pool Fasnacht

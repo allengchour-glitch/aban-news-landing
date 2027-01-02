@@ -2001,3 +2001,6 @@ pid:16770327282055
 slug:weisses-mini-kleid-mit-schwarzem-halter-a-lini
 pid:16820562952583
 slug:quarzuhr-mit-armband-und-box
+slug:cjreel-cjly181494525yb
+pid:16769620017543
+slug:kleid-mit-neckholder-ausschnitt-und-puffarmeln

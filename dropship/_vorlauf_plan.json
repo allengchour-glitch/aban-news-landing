@@ -1,5 +1,8 @@
 {
- "pruefer_stand": "2027-01-02T17:41:13Z",
+ "pruefer_ohne_urteil": [
+  "karussell-20270108T2015"
+ ],
+ "pruefer_stand": "2027-01-02T20:14:49Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -6141,6 +6144,25 @@
    "termin_utc": "2027-01-09T12:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270109T1905": {
+   "basis_utc": "2027-01-09T19:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "kleid-mit-neckholder-ausschnitt-und-puffarmeln-241984",
+   "handles": [
+    "kleid-mit-neckholder-ausschnitt-und-puffarmeln",
+    "kleid-mit-neckholder-ausschnitt-und-puffarmeln-241984",
+    "pid:16769620017543"
+   ],
+   "letzter_versuch": "2027-01-02T20:13:50Z",
+   "mc_ids": [
+    500102825
+   ],
+   "reserviert_um": "2027-01-02T20:13:50Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-09T19:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -7288,6 +7310,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-02T18:44:07Z",
+ "stand": "2027-01-02T20:14:49Z",
  "version": 1
 }
