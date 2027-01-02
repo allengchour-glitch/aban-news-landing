@@ -21,6 +21,99 @@ window.Schueler=(()=>{
   const normal=name=>name.trim().normalize('NFC').toLocaleLowerCase('de');
   const kuerzel=name=>Array.from(name)[0].toLocaleUpperCase('de');
   const ohneName=()=>id==='ich'&&namen.get(id)==='Mein Profil';
+  // Wochenziel und eigene Häkchen sind unabhängig von Daniels Messungen.
+  function uebungswoche(feld,tage){
+    const ort=key('aban.daniel.einzel.v1.woche');
+    const gemessen=new Set(Array.isArray(tage)?tage:[]);
+    const datum=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    let alt;
+    try{alt=JSON.parse(localStorage.getItem(ort))}catch{}
+    let ziel=Number.isInteger(alt?.ziel)&&alt.ziel>0&&alt.ziel<=7?alt.ziel:0;
+    const manuell=new Set(Array.isArray(alt?.manuell)?alt.manuell.slice(-366).filter(s=>
+      typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&datum(new Date(s+'T12:00'))===s):[]);
+    feld.innerHTML=`
+      <div class="pwZeile">
+        <strong>Diese Woche</strong>
+        <select id="profilZiel" aria-label="Übungstage pro Woche"><option value="0">Ohne Ziel</option></select>
+      </div>
+      <ul id="profilTage" aria-label="Übungstage von Montag bis Sonntag"></ul>
+      <div class="pwZeile">
+        <span id="profilSumme" role="status"></span>
+        <button type="button" id="profilHeute" aria-pressed="false">Heute geübt</button>
+        <span id="profilGemessen" hidden>Heute gemessen</span>
+      </div>
+      <small id="profilLegende"></small>
+      <small id="profilSpeicher" role="status" hidden>Dieser Browser konnte die Änderung nicht speichern.</small>`;
+    const auswahl=feld.querySelector('#profilZiel'),heute=feld.querySelector('#profilHeute');
+    const liste=feld.querySelector('#profilTage'),summe=feld.querySelector('#profilSumme');
+    const warnung=feld.querySelector('#profilSpeicher');
+    for(let n=1;n<=7;n++)auswahl.add(new Option('Ziel · '+n+(n===1?' Tag':' Tage'),String(n)));
+    function anzeigen(){
+      // Lokale Kalendertage statt 24-Stunden-Abstände über die Zeitumstellung.
+      const jetzt=new Date(),tag=datum(jetzt),index=(jetzt.getDay()+6)%7;
+      let automatisch=0,eigen=0;
+      auswahl.value=String(ziel);
+      liste.replaceChildren();
+      for(let i=0;i<7;i++){
+        const d=new Date(jetzt.getFullYear(),jetzt.getMonth(),jetzt.getDate()+i-index,12);
+        const s=datum(d),eintrag=document.createElement('li');
+        const messung=i<=index&&gemessen.has(s),selbst=i<=index&&!messung&&manuell.has(s);
+        if(messung)automatisch++;
+        if(selbst)eigen++;
+        if(i===index)eintrag.setAttribute('aria-current','date');
+        eintrag.className=messung?'pwMessung':selbst?'pwSelbst':'';
+        eintrag.textContent=['Mo','Di','Mi','Do','Fr','Sa','So'][i];
+        const kreis=document.createElement('span');
+        kreis.textContent=messung?'✓':selbst?'●':d.getDate();
+        eintrag.append(kreis);
+        eintrag.title=d.toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'})+
+          (messung?' · gemessen':selbst?' · selbst markiert':'');
+        eintrag.setAttribute('aria-label',eintrag.title);
+        liste.append(eintrag);
+      }
+      const anzahl=automatisch+eigen;
+      summe.textContent=ziel&&anzahl<ziel?anzahl+' von '+ziel+(ziel===1?' Tag':' Tagen'):
+        anzahl+(anzahl===1?' Übungstag':' Übungstage');
+      if(ziel&&anzahl>=ziel){
+        const lob=document.createElement('small');
+        lob.textContent='Ziel erreicht';summe.append(lob);
+      }
+      heute.hidden=gemessen.has(tag);
+      heute.setAttribute('aria-pressed',String(!heute.hidden&&manuell.has(tag)));
+      feld.querySelector('#profilGemessen').hidden=!heute.hidden;
+      feld.querySelector('#profilLegende').textContent=[automatisch&&(!heute.hidden||eigen)?'✓ Gemessen':'',eigen?'● Selbst markiert':''].filter(Boolean).join('     ');
+    }
+    function speichern(){
+      try{
+        localStorage.setItem(ort,JSON.stringify({ziel,manuell:[...manuell].sort().slice(-366)}));
+        warnung.hidden=true;
+      }catch{warnung.hidden=false}
+      anzeigen();
+    }
+    auswahl.onchange=()=>{ziel=Number(auswahl.value);speichern()};
+    heute.onclick=()=>{
+      const tag=datum(new Date());
+      if(gemessen.has(tag)){anzeigen();return}
+      if(manuell.has(tag))manuell.delete(tag);else manuell.add(tag);
+      speichern();
+    };
+    anzeigen();
+  }
+
+  function uebungen(verlauf){
+    const liste=$('profilVerlauf');
+    liste.hidden=!verlauf.length;
+    liste.open=false;
+    $('profilStuecke').replaceChildren(...verlauf.map(e=>{
+      const b=document.createElement('button'),titel=document.createElement('span'),ort=document.createElement('small');
+      b.type='button';
+      titel.textContent=e.titel;
+      ort.textContent=e.info;
+      b.append(titel,ort);
+      b.onclick=()=>{dialog.close();e.waehlen()};
+      return b;
+    }));
+  }
   function zeigen(){
     const aktiv=namen.get(id);
     if(wahl)wahl.textContent=aktiv;
@@ -88,6 +181,9 @@ window.Schueler=(()=>{
     aktuell.forEach((wert,nr)=>namen.set(nr,wert));
     zurueck();$('profilStudio').open=false;
     $('profilStand').hidden=!stand;
+    if(stand)uebungswoche($('profilWoche'),stand.tage);
+    else $('profilWoche').replaceChildren();
+    uebungen(stand?.verlauf||[]);
     $('profilStelle').textContent=stand?.stelle||'';
     $('profilMessung').textContent=stand?.messung||'';
     $('profilWeiter').textContent=stand?.aktion||'Zurück zu Daniel';

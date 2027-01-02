@@ -125,7 +125,7 @@ function eigeneSchluessel(speicher) {
     'beatstudio.studien.1', 'beatstudio.tag.1', 'guitarpercussion.noten.1',
   ]);
   const muster = [
-    /^aban\.daniel\.einzel\.v1(?:\.(?:ersterGriff|mikro|stimme|unterricht))?$/,
+    /^aban\.daniel\.einzel\.v1(?:\.(?:ersterGriff|mikro|stimme|unterricht|stellen|woche))?$/,
     /^aban\.daniel\.meister\.v1\.(?:technik|timing|finger)\d+\.(?:[A-G][m7]?\.){2}\d+\.(?:lernen|test)$/,
     /^aban\.stunde\.v2\.(?:gitarre|perc|pro|reise)$/,
     /^aban\.stueck\.1\.[a-zA-Z0-9_-]+$/,
