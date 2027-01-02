@@ -1,4 +1,4 @@
-# Feinkategorie (automatisch, 2027-01-02 04:13 UTC)
+# Feinkategorie (automatisch, 2027-01-02 06:43 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
@@ -12,14 +12,13 @@ Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 | ohne-kategorie | 15 |
 | titelprobe-nein | 13 |
 | kreuz | 8 |
-| schon-im-ledger | 7 |
+| schon-im-ledger | 8 |
 | keine-zuordnung | 4 |
-| verfeinern | 1 |
-| **geschrieben** | 1 (Fehler 0) |
+| verfeinern | 0 |
+| **geschrieben** | 0 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
-- 1 → Handbags, Wallets & Cases > Handbags
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
