@@ -49,3 +49,23 @@ Recht abgewiesen. Dass der echte Googlebot durchkommt, belegen die organischen B
 (165 Sitzungen, 3 Käufe in 90 Tagen). Die `robots.txt` selbst verweist auf
 `/agents.md`, `/.well-known/ucp` und einen MCP-Endpunkt — Shopifys Agenten-Schnittstelle
 ist aktiv.
+
+## ✅ Die echte Gegenprobe: die Sitemap von aussen gelesen
+Das Zurücklesen des Metafelds beweist nur, dass der Wert ankam — nicht, dass Google die Seite
+nicht mehr angeboten bekommt. Darum beide Collection-Sitemaps abgerufen
+(`sitemap_collections_1.xml` 998 Einträge, `_2.xml` 568):
+
+**8 der 9 geprüften gesperrten Kategorien sind aus der Sitemap verschwunden.**
+Gegenprobe in die andere Richtung, ohne die das Messgerät wertlos wäre: `halloween`, `uhren`,
+`beauty-pflege` und `rizinusoel` stehen weiterhin drin. Hätte der Abruf überall «raus»
+gemeldet, wäre er kaputt gewesen.
+
+**Ein Nachzügler:** `sommer-2026` steht noch in der Sitemap. Das Metafeld ist korrekt
+(`hidden = 1`, `number_integer`, geschrieben 18:34:49 UTC) und wurde nicht überschrieben.
+Auffällig: Die **Sammlung** trägt `updatedAt` **18:56:47 UTC**, also 22 Minuten nach meiner
+Änderung — jemand anderes hat sie danach angefasst, vermutlich die Parallelsitzung, die
+laufend importiert und Kategorien nachzieht (`claude/luxestyle-status-tztnn1`). Bei
+`halloween-2026` stimmen beide Zeitstempel überein, und es ist raus. Das erklärt den
+Unterschied plausibel, ist aber **nicht bewiesen**; Shopify baut die Sitemap nach eigener
+Angabe «in real time», ein Verzug bliebe also auch möglich.
+→ **Lehre: Die Wirkung von `seo.hidden` prüft man an der Sitemap, nicht am Metafeld.**
