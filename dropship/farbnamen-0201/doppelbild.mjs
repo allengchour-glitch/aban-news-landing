@@ -133,6 +133,7 @@ const bericht = {
   zweiFarbenEinBild: mitGeteilt.length,
   einzelneOhneBild: nurLuecke.length,
   beispiele: mitGeteilt.slice(0, 60),
+  luecken: nurLuecke.slice(0, 60),
 };
 writeFileSync(AUS, JSON.stringify(bericht, null, 1));
 
