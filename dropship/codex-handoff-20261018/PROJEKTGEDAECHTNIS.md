@@ -1,3 +1,27 @@
+# 02.01.2027 · R567_20270102_14H
+
+Regulärer Mittagslauf. Shopify 94368563585, luxestyle.ch, CHF, Europe/Zurich und WoopSocial 210007068004843520 mit fünf verbundenen Zielkonten stimmen. R565 enthält die Tagesabrufe und ihre Grenzen. Kein weiterer Tagesabruf im Abendlauf, ausser bei neuem Befund. Die befristete Vertretung endet am 03.01.2027 um 21 Uhr Zürich. Bis zum letzten regulären Lauf davor keine Rückgabe an Claude.
+
+## Kauf und Suche
+
+- KAUFZIEL_20261229 bleibt offen. Nach 07:00:18Z bis 13:00:09Z einschliesslich keine Bestellung und keine Folgeseite. Nächster enger Abschnitt strikt nach 2027-01-02T13:00:09Z. Alle älteren Nachweise schützen. Keine Attribution.
+- LX1059 getrennt. FULFILLED und SUCCESS, eine Packung, DPD. Kein neuer Transportscan. Frist aus R565 beachten. Keine neue UID-Antwort. Keine Kundenmail.
+- [Smartwatch Pro](https://drive.google.com/file/d/1c10t8BX1CBGb9oRet2KDtK8GBXp0F0s_/view) 15411555533185 mit Variante 55743294800257, DE/FR je CHF 69.90, passendes Foto und Formular. Aussagen zu Funktionen in beiden Suchbeschreibungen nicht hinreichend belegt. Vier genaue Werte vorgeschlagen, Ja ausstehend. Alle geschützten Termine, Produkttexte und Übersetzungen unangetastet.
+- SEO-KAUFWEG · Jeansratgeber 1015794991495 zeigt vier Produktziele je Sprache, keines davon eine Jeans. Bei 15510297936257 stimmt das Vorschaubild mit B überein. Vier Direktaufrufe bestätigt. DE/FR-Linktexte im [Bericht](https://drive.google.com/file/d/1qUrWDZA3gMGEQkqYtFvg28J9EdOZgQwZ/view). SEO-30 und Cargohose bleiben offen.
+
+## Vorlauf und Zuständigkeit
+
+- Bestehender Wecker 212696264465186816 heute PUBLISHED auf [Pinterest](https://www.pinterest.com/pin/1111333645589625496/), [Facebook](https://facebook.com/122163857631350792) und [Instagram](https://www.instagram.com/p/DhsHNGOlWgl/). Kanal- und Plattform-IDs in addendum567. Keine eigene Publikation.
+- Bis 09.01. einschliesslich noch acht Termine am 04. und 08.01. um 11 Uhr. WoopSocial-Lücken auf IG, FB und Pinterest am 03., 05., 06., 07. und 09.01., Threads auch am 02.01., TikTok durchgehend. YouTube fehlt. Hundepullover R565 unverändert.
+- T-Rex 03.01. um 11 Uhr technisch validiert. Bär als zweites Ziel geprüft. Kein Buchungsversuch. Metricool lux verlangt Neuanmeldung. Die offene Runde 2 zur Threads-Historie wahren. Für den Hut am 09.01. bleibt die Sperre, der Ersatz ist nicht freigegeben.
+- 88 interne Fenster vom 02.–09.01. Vier neue am 09.01. [Muse prüft drei TikTok-IDs](https://drive.google.com/file/d/1EoYbpIGJpE11QpOXLmICBgZshBnpky6p/view) im bestehenden Browserabgleich. Sportshorts 488858222 heute 20.05 Uhr mit unklarer Alt-ID 479565439, Badebürste 499072401 und Wassernapf 499351633 am 09.01. Die letzten beiden laut Verlauf mit zusätzlicher Musik und Originalpegel 0. Alle drei tragen rueckhol-0907. Externer Status unbekannt. Kein Altstart oder Ersatz.
+- Cascade bleibt DRAFT. Beide Ziele führen zur Kategorie. R498-Prüfsumme bestätigt, Schnittpunkte 120/300/450 mit weniger als einem Bild Abstand zum jeweiligen Klangwechsel. [Schnittplan, sechs Texte und gesperrte Referenzen](https://drive.google.com/file/d/1qUrWDZA3gMGEQkqYtFvg28J9EdOZgQwZ/view). Keine MP4, neue Originale oder Rechte. Veröffentlichung gesperrt. Muse-Fall Futterspender 68825341559175 aus R565 unverändert.
+- LUXE_KI_20270101 gemäss R562/R564. Hetzner-Puls und letzter Tagesbeleg 03.11.2026. 38 offene Namen, zehn Pinterest-Direktaufträge, kein Start. R566 v4 bleibt Entwurf. Keine zweite Zustellung der laufenden Anfragen.
+
+## KATALOG_66486_20261230
+
+[Paket 41](https://drive.google.com/file/d/1GbH287fe0AZefM6iCe1gPC5xOc_M3aJS/view) · [Einzelcommit](https://github.com/allengchour-glitch/aban-news-landing/commit/71dddeee69dd875bc93ebfd1829d8a1713a38255) · PR #3685 offen und Entwurf. 100 von 100 sauber, Selbsttest 40 von 40. 99 aktiv, ein DRAFT. 284 Varianten, 724 aktuelle Fotos, 55 Hauptbildvorschläge. 78 Abweichungen vom ersten Stand. 51 Textvorschläge, 47 Texte geschützt, zwei interne Sperrfälle, 20 Meldungen bei 18 Artikeln. Nr. 60 aus #3819 und FR Nr. 89 geschützt. Nr. 14 auf DE/FR beide Ausführungen CHF 28.90, Handyhalter im Text, Seifenschaumspender auf den Bildern. Vor Änderung die tatsächliche Ware klären. Keine Shopfreigabe. Nächster Abschnitt Paket 42 ab Nr. 1, vorher neue Eingänge ab 110 prüfen. Alle 100 IDs mit Bezugsstand und Prüfsummen in addendum567.
+
 # 02.01.2027 · HETZNER_20270102_R566
 
 Manueller Nachtrag zum Inhaberauftrag. R565 bleibt der letzte reguläre Lauf mit Tagesabruf. Keine zusätzlichen Shop-, Verkaufs-, Social- oder Kennzahlabfragen. Die offenen Vorgänge, Grenzen und nächsten Zeiträume aus R565 bleiben erhalten.
