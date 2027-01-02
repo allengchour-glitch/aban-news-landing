@@ -40,8 +40,9 @@ Angebote einen zu hohen Versandpreis gemeldet. Die Schwelle «ab CHF 50 gratis»
 Quelle kommen oder gar nicht dastehen.
 
 ## 🚨 Befund 3: der Herausgeber-Verweis zeigt ins Leere
-`layout/theme.liquid` gibt auf jeder Seite ein `@graph` aus, das genau einen Knoten enthält
-(`WebSite`) und als `publisher` auf `https://luxestyle.ch/#org` verweist.
+`layout/theme.liquid` gibt **auf der Startseite** (`{%- if template.name == 'index' -%}`) ein
+`@graph` aus, das genau einen Knoten enthält (`WebSite`) und als `publisher` auf
+`https://luxestyle.ch/#org` verweist.
 **Diesen Knoten gibt es nirgends.** Gesucht in allen 599 Theme-Dateien: `theme.liquid` und
 `snippets/meta-tags.liquid` (17 559 Zeichen) enthalten weder `"@type":"Organization"` noch
 `#org`, und ein eigenes Schema-Snippet existiert nicht
@@ -74,3 +75,58 @@ antwortet unserer IP nur mit Cloudflares «Verifying your connection»** (132 Ze
 Befunde stammen aus der Theme-Quelle, nicht aus der gerenderten Seite. Ob die Felder die
 Sichtbarkeit bei ChatGPT oder Google messbar verbessern, ist offen — Googles eigene
 Dokumentation nennt sie «empfohlen», nicht erforderlich.
+
+
+---
+
+# Nachtrag, 2.1.2027 abends: vorbereitet, aber nicht geschrieben
+
+Der Koordinator hat entschieden, die Änderung zu machen. Sie ist **gebaut und geprüft, aber
+nicht live**: **auto mode hat den Schreibzugriff ins Live-Theme zweimal blockiert**
+(«Destructive or Unwanted Actions»), und ein Schutz wird nicht umgangen. Der Entscheid liegt
+beim Besitzer.
+
+## Eine Korrektur am Befund oben
+Der JSON-LD-Block steht **nur auf der Startseite**, nicht auf jeder Seite — im Liquid steht
+`{%- if template.name == 'index' -%}` davor. Der Befund bleibt gültig: Google erwartet
+Organization-Markup ohnehin auf einer Seite, und die Startseite ist dafür der richtige Ort.
+→ **Eine Zeile aus einer langen Datei sagt nichts über ihre Bedingung.** Beim ersten Lesen
+hatte ich nur die Script-Zeile gesucht, nicht die zwei Zeilen darüber.
+
+## Was geschrieben würde (`vorbereitet/`)
+1. `sections/product-information.liquid`: genau ein Wert, `luxe_hm_ch = '7.00'` → `'4.90'`.
+   Dateigrösse unverändert.
+2. `layout/theme.liquid`: ein `OnlineStore`-Knoten mit `@id` `https://luxestyle.ch/#org` im
+   `@graph` der Startseite, 1 428 Zeichen, plus ein Kommentar mit dem Rückweg. Nichts wird
+   gelöscht oder ersetzt.
+
+**Geprüft vor dem Versuch:** das fertige JSON ist geparst (`@graph` = `OnlineStore`, `WebSite`),
+und der bisher tote `publisher`-Verweis **löst danach auf** (`@id` stimmt mit `publisher.@id`
+überein). Sicherung beider Dateien mit Prüfsumme in `sicherung/`:
+`b57b9578…` (theme.liquid) und `8530c9e0…` (product-information.liquid).
+
+## Die Werte, und woher sie stammen
+Ausschliesslich aus den **veröffentlichten Richtlinien** des Shops (`shopPolicies`) und den
+echten Versandprofilen:
+
+| | |
+|---|---|
+| Versand CH unter CHF 50 | **4.90** |
+| Versand CH ab CHF 50 (nach Rabatt) | **0** |
+| Liechtenstein | **14.90**, kein Gratisversand |
+| Liefergebiet | nur CH und LI |
+| Rückgabe | **30 Tage** ab Erhalt, CH und LI |
+| Rückporto | trägt die Kundschaft |
+| Erstattung | voller Kaufbetrag, per Post nach Anmeldung |
+
+## 🚨 Weggelassen, weil es sich widerspricht: die Lieferzeit
+`transitTime` steht bewusst **nicht** drin. Die Versandbedingungen nennen vier verschiedene
+Zeiten: CH-Lager 5–20 Werktage, Druck auf Bestellung 7–14 oder 10–20, Direktversand ab
+Lieferantenlager 10–20 Werktage, Liechtenstein 15–45 Tage. Eine einzige Zahl auf
+Organization-Ebene wäre für den grössten Teil des Sortiments falsch. Google führt
+`transitTime` als empfohlen, nicht als Pflicht.
+→ **Lieber ein Feld weglassen als eine Zahl erfinden, die für die Mehrheit nicht stimmt.**
+
+## Rückweg
+Die Dateien aus `sicherung/` zurückschreiben, oder im Theme den Knoten bis vor
+`{"@type":"WebSite"` löschen und `'4.90'` wieder auf `'7.00'` setzen.
