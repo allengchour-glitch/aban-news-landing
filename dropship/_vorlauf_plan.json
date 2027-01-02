@@ -2926,6 +2926,16 @@
    "termin_utc": "2027-01-08T20:50:00Z",
    "versuche": 1
   },
+  "pin-20270109T1340": {
+   "basis_utc": "2027-01-09T13:40:00Z",
+   "format": "pin",
+   "letzter_versuch": "2027-01-02T15:30:32Z",
+   "mc_ids": [],
+   "reserviert_um": "2027-01-02T15:30:32Z",
+   "status": "reserviert",
+   "termin_utc": "2027-01-09T13:40:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -7198,8 +7208,27 @@
    "status": "geplant",
    "termin_utc": "2027-01-09T09:05:00Z",
    "versuche": 1
+  },
+  "youtube-20270109T1505": {
+   "basis_utc": "2027-01-09T15:05:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "kurze-steppjacke-mit-webpelzkragen-625100",
+   "handles": [
+    "kurze-steppjacke-mit-webpelzkragen",
+    "kurze-steppjacke-mit-webpelzkragen-625100",
+    "pid:16775652770183"
+   ],
+   "letzter_versuch": "2027-01-02T15:30:13Z",
+   "mc_ids": [
+    499645725
+   ],
+   "reserviert_um": "2027-01-02T15:30:13Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-09T15:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2027-01-02T12:43:08Z",
+ "stand": "2027-01-02T15:30:32Z",
  "version": 1
 }
