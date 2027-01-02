@@ -333,5 +333,10 @@ gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 mkdir -p $Z/werkzeug/wahrheit; cp hl/mengenpruef.py hl/mengenpruef2.py $Z/werkzeug/wahrheit/; cp hl/nn4_bau.py $Z/werkzeug/auswahl/
 for f in nn4_sa nn4_mo nn4_kf nn4_tg nn4_gk nn4_gk2 mg_mo2 mg_sa2 mg_kf2 mg_kf3 mg2_tg mg2_gk mg3_mo mg3_on mg3_tg mg3_gk mg4_sa mg4_on mg4_kf; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 21:00 Zuerich: deutsche Kleidernamen, Suchwoerter als Schlagwort, Merkmale am Foto
+mkdir -p $Z/werkzeug/namen $Z/werkzeug/bildmodell; cp hl/denglisch.py hl/denglisch2.py $Z/werkzeug/namen/; cp ../bildmodell/skripte/schulter.py ../bildmodell/skripte/merkmal.py $Z/werkzeug/bildmodell/
+cp hl/mk1_bau.py hl/sf_txt.py $Z/werkzeug/auswahl/
+for f in deng_kf deng4_kf deng_tg wt_test wt_2 sf_mo sf_kf2 wid_kf wid_mo mk1_mo; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
