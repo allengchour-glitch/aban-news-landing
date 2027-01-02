@@ -35,8 +35,25 @@ Gedächtnis als «Französisch Stufe 5 und 6, 121 Produkte» festhält.
 | 2026-12 | 12 729 | 0 % | 0 % |
 
 **Italienisch kommt im ganzen Projektgedächtnis nicht vor.** Es ist veröffentlicht
-(`shopLocales`: `de` primär, `fr` und `it` veröffentlicht, `en` nicht), aber nie bearbeitet
-worden.
+(`shopLocales`: `de` primär, `fr` und `it` veröffentlicht, `en` nicht).
+
+## 🔁 Aber «nie bearbeitet» wäre falsch — jenseits der Produkte sieht es anders aus
+Eine zweite Messung an Kategorien, Seiten und Menüs korrigiert das Bild:
+
+| | gelesen | Französisch | Italienisch |
+|---|---:|---:|---:|
+| Kategorien | 250 | **199 (80 %)** | **121 (48 %)** |
+| Seiten (Service, Info) | 230 | 23 | **1** |
+| Menüs (Haupt, Fuss, Konto) | 3 | je übersetzt | **keines** |
+
+→ Italienisch ist nicht leer, sondern **halb**: fast die Hälfte der Kategorien trägt einen
+italienischen Namen, aber **das Menü ist deutsch**, und die Servicepages sind es auch. Eine
+Kundin im Tessin landet auf einer italienisch benannten Kategorie und navigiert dann auf
+Deutsch weiter. Französisch ist in beidem deutlich weiter.
+
+→ **Lehre: «Ist diese Sprache gepflegt?» ist nicht an den Produkten zu beantworten.** Die
+Produkte sind das grösste, aber nicht das ausschlaggebende Stück; Menü und Kasse entscheiden,
+ob jemand überhaupt kaufen kann.
 
 ## 🚨 Meine erste Stichprobe war um den Faktor 40 daneben
 
@@ -62,9 +79,11 @@ Zahlen oben stammen aus der Shopify-API und der Sitemap, nicht aus der gerendert
 
 ## Möglichkeiten (nichts davon ausgeführt)
 
-1. **Italienisch abschalten** (0,1 % übersetzt). Die Sitemap schrumpft um ein Drittel. Das
-   Tessin als Markt entfällt, bis jemand wirklich übersetzt. Umkehrbar, aber für Kunden
-   sichtbar, und Google braucht Wochen.
+1. **Italienisch abschalten.** Die Sitemap schrumpft um ein Drittel. Kostet die 121
+   übersetzten Kategorienamen, die dann brachliegen. Das Tessin entfällt als Markt, bis
+   jemand wirklich übersetzt — kaufen kann dort heute ohnehin niemand auf Italienisch, weil
+   Menü und Servicepages deutsch sind. Umkehrbar, aber für Kunden sichtbar, und Google
+   braucht Wochen.
 2. **Beides lassen und übersetzen.** 65 000 Produkte maschinell zu übersetzen ist möglich,
    kostet aber Zeit und schafft genau die Textqualität, die der Shop im Deutschen gerade
    mühsam loswird.
