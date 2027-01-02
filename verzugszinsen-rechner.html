@@ -103,7 +103,7 @@ footer a{color:var(--muted)}
   <section class="panel" id="tool">
     <div class="presets" role="group" aria-label="Land-Voreinstellung">
       <button type="button" class="preset" data-p="ch" aria-pressed="true">🇨🇭 Schweiz — 5 % (OR)</button>
-      <button type="button" class="preset" data-p="de" aria-pressed="false">🇩🇪 Deutschland — B2B 10,52 % + 40 €</button>
+      <button type="button" class="preset" data-p="de" aria-pressed="false">🇩🇪 Deutschland — B2B 11,02 % + 40 €</button>
     </div>
     <div class="grid">
       <div class="fld"><label for="betrag">Offener Rechnungsbetrag</label>
@@ -164,8 +164,8 @@ footer a{color:var(--muted)}
   var parseZahl=function(v){var s=String(v).trim().replace(/[\s'’]/g,"");if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".");}else if((s.match(/\./g)||[]).length>1){s=s.replace(/\./g,"");}return parseFloat(s);}
   function num(el){return parseZahl(el.value);}
   function fmt(n){return (isFinite(n)?n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}):"—")+" "+CUR;}
-  /* DE: Basiszinssatz 1,52 % ab 1.7.2026 (Bundesbank) + 9 PP (§ 288 Abs. 2 BGB) */
-  var presets={ch:{zins:"5",pausch:"0",cur:"CHF"},de:{zins:"10.52",pausch:"40",cur:"€"}}, CUR="CHF";
+  /* DE: Basiszinssatz 2,02 % ab 1.1.2027 (Bundesbank) + 9 PP (§ 288 Abs. 2 BGB) */
+  var presets={ch:{zins:"5",pausch:"0",cur:"CHF"},de:{zins:"11.02",pausch:"40",cur:"€"}}, CUR="CHF";
   function run(){
     var B=num(betragEl), z=num(zinsEl), T=num(tageEl), P=num(pauschEl);
     if(!isFinite(P)) P=0;
