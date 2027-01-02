@@ -99,7 +99,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=5def6a9ecc0b',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=998af33cc685',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -259,7 +259,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
    clearTimeout(hilfe);knopf.hidden=true
    if(!aktiv)hilfe=setTimeout(()=>{knopf.hidden=false},12000)
   },
-  haupt,alt,filme:()=>import('../v21/filme.js?v=6a678a4ca66d'),datei:name=>new URL(name==='../v1/keim.mp3'?'/audio/arcade/aban-07.mp3':name==='zeitreise.js'?'./zeitreise.js?v=9d702f52c6dc':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=aa5b12b722aa'),datei:name=>new URL(name==='../v1/keim.mp3'?'/audio/arcade/aban-07.mp3':name==='zeitreise.js'?'./zeitreise.js?v=e2d00f9de8d2':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')
@@ -285,7 +285,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=5def6a9ecc0b',import.meta.url)
+ script.src=new URL('./welt.js?v=998af33cc685',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }

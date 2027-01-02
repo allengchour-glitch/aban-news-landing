@@ -3791,6 +3791,96 @@ function updWetter(dt){
   partSys.position.set(camTx,0,camTz);
   partGeo.attributes.position.needsUpdate=true;}
 // Parkett/Fliesen-Texturen
+/* Höhenprofil nach Material Maker 1.8, Normal Map (Scharr), in JS für Three.js
+   https://github.com/RodZill4/material-maker/blob/1.8/addons/material_maker/nodes/normal_map2.mmg
+# MIT License
+
+Copyright (c) 2018-present Rodolphe Suescun and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+// Jede Oberfläche wird erst bei Verwendung vorbereitet. Keine Texturarbeit im Render-Loop.
+function materialRelief(m,t,staerke){
+  if(!t.image||m.userData.reliefGeplant)return;
+  const flach=!m.isMeshStandardMaterial;
+  m.userData.reliefGeplant=true;
+  function berechnen(){
+    if(m.map!==t)return;
+    try{
+      const n=_sparHandy?128:256,cv=document.createElement("canvas");
+      cv.width=cv.height=n;
+      const ctx=cv.getContext("2d",{willReadFrequently:true});
+      ctx.drawImage(t.image,0,0,n,n);
+      const farben=ctx.getImageData(0,0,n,n).data,h=new Float32Array(n*n);
+      for(let i=0;i<h.length;i++)h[i]=(farben[i*4]*.24+farben[i*4+1]*.67+farben[i*4+2]*.09)/255;
+      // Umlaufende Nachbarn halten die Ränder beim Kacheln geschlossen.
+      const pixel=ctx.createImageData(n,n),p=pixel.data;
+      for(let y=0;y<n;y++){
+        const a=((y+n-1)%n)*n,b=y*n,c=((y+1)%n)*n;
+        for(let x=0;x<n;x++){
+          const l=(x+n-1)%n,r=(x+1)%n,i=(b+x)*4;
+          const dx=3*(h[a+l]-h[a+r]+h[c+l]-h[c+r])+10*(h[b+l]-h[b+r]);
+          const dy=3*(h[c+l]-h[a+l]+h[c+r]-h[a+r])+10*(h[c+x]-h[a+x]);
+          const inv=127.5/Math.sqrt(dx*dx+dy*dy+4);
+          if(flach){
+            const licht=128+(dx*.70+dy*.55)*inv*staerke*.85;
+            p[i]=p[i+1]=p[i+2]=licht;p[i+3]=255;continue;
+          }
+          p[i]=127.5+dx*inv;p[i+1]=127.5+dy*inv;p[i+2]=127.5+2*inv;p[i+3]=255;
+        }
+      }
+      ctx.putImageData(pixel,0,0);
+      if(flach){
+        // Im Sparmodus einmalig ins Farbbild prägen, ohne zusätzlichen Texturzugriff pro Frame.
+        const bild=document.createElement('canvas');
+        bild.width=t.image.width;bild.height=t.image.height;
+        const st=bild.getContext('2d');
+        st.drawImage(t.image,0,0);st.globalCompositeOperation='overlay';
+        st.drawImage(cv,0,0,bild.width,bild.height);
+        t.image=bild;t.needsUpdate=true;m.userData.gepraegt=true;return;
+      }
+      const normal=new THREE.CanvasTexture(cv);
+      normal.wrapS=normal.wrapT=THREE.RepeatWrapping;normal.repeat.copy(t.repeat);
+      normal.anisotropy=Math.min(2,t.anisotropy);
+      m.normalMap=normal;m.normalScale.setScalar(staerke);m.needsUpdate=true;
+    }catch(e){/* Ohne lesbare Bilddaten bleibt das Farbmaterial vollständig nutzbar. */}
+  }
+  if(window.requestIdleCallback)window.requestIdleCallback(berechnen,{timeout:1800});
+  else setTimeout(berechnen,80);
+}
+var bodenGeometrie=new THREE.PlaneGeometry(CS,CS);
+function bodenMaterial(fl,idx){
+  if(fl.mat&&fl.mat.map===fl.texture)return fl.mat;
+  if(!fl.texture)return stdMat(fl.col,0.9);
+  const rau=[.52,.34,.98,.61],tiefe=[.27,.085,.32,.2];
+  const m=_standardMat({map:fl.texture,roughness:_sparStufe>=2?.8:rau[idx],envMapIntensity:[.29,.39,.12,.25][idx]});
+  if(fl.foto)materialRelief(m,fl.texture,tiefe[idx]);
+  fl.mat=m;return m;
+}
+// Eine gemeinsame Scheibe für alle bewohnten Häuser, ohne weitere Punktlichter.
+var hausGlas=_standardMat({color:0x91c4d1,roughness:.15,transparent:true,opacity:.36,depthWrite:false,emissive:0xffa34b,emissiveIntensity:0});
+function fensterLicht(taglicht){
+  const dunkel=1-THREE.MathUtils.smoothstep(taglicht,.08,.49);
+  hausGlas.emissiveIntensity=dunkel*1.32;
+  hausGlas.opacity=.36+dunkel*.28;
+}
+
 function parkettTex(){var cv=document.createElement("canvas");cv.width=cv.height=256;var c=cv.getContext("2d");
   for(var r=0;r<4;r++)for(var q=0;q<2;q++){var off=(r%2)*64;
     c.fillStyle="rgb("+(165+Math.random()*30|0)+","+(120+Math.random()*24|0)+","+(78+Math.random()*18|0)+")";
@@ -3807,7 +3897,7 @@ FLOORS.forEach(function(fl){fl.texture=fl.tex?fl.tex():null;});
 [["textures/th/parkett.jpg",0],["textures/th/marmor.jpg",1],["textures/th/teppich.jpg",2],["textures/th/laminat.jpg",3]].forEach(function(p){
   ladeTex(p[0],1,1,function(t){
     if(!FLOORS[p[1]])return;
-    FLOORS[p[1]].texture=t;FLOORS[p[1]].col=undefined;
+    FLOORS[p[1]].foto=true;FLOORS[p[1]].texture=t;FLOORS[p[1]].col=undefined;
     Object.keys(floors).forEach(function(k){if(floors[k]===p[1]){var q=k.split(",");applyFloor(+q[0],+q[1],p[1]);}});});});
 FLOORS.push({n:"Laminat",e:"🟨",tex:null,col:0xd8b878,cost:10,texture:null});
 // Gitter (nur im Baumodus)
@@ -7041,6 +7131,27 @@ setTimeout(function baueFussg(){
   for(var g4=0;g4<2;g4++)fg(g4+1,40+g4*16,137.0,"x",g4%2?1:-1,32,74);      // Sportplatz
   figurenLaden();
 },0);
+// Auf derselben Gehwegspur rechts aneinander vorbeigehen, ohne auf die Fahrbahn auszuweichen.
+var spurGruppen=new WeakMap();
+function gehspur(p,az,dt){
+  const quer=az?'x':'z',laengs=az?'z':'x';
+  if(p._linie===undefined)p._linie=p[quer];
+  let seitlich=0,tempo=1;
+  if(!spurGruppen.has(p))spurGruppen.set(p,fussg.filter(q=>
+    q!==p&&!q.stand&&p.axis===q.axis&&Math.abs((q._linie??q[quer])-p._linie)<=.65));
+  for(const q of spurGruppen.get(p)){
+    const vor=(q[laengs]-p[laengs])*p.dir;
+    if(vor<-.65||vor>3.5)continue;
+    if(q.dir!==p.dir)seitlich=Math.max(seitlich,.42*(1-THREE.MathUtils.smoothstep(vor,.85,3.5)));
+    else if(vor>0&&vor<1.6&&p.speed>=q.speed)tempo=Math.min(tempo,THREE.MathUtils.clamp((vor-.5)/1.1,.18,1));
+  }
+  const ziel=p._linie+(az?-1:1)*p.dir*seitlich;
+  if(Math.abs(ziel-p[quer])<.0001)return tempo;
+  const q=p[quer]+(ziel-p[quer])*(1-Math.exp(-dt*7));
+  const x=az?q:p.x,z=az?p.z:q;
+  if(!inSolid(x,z)&&!imWasser(x,z))p[quer]=q;
+  return tempo;
+}
 function updFussg(dt,now){
   var panik=(typeof wanted!=="undefined"&&wanted>0);
   fussg.forEach(function(p){
@@ -7052,6 +7163,7 @@ function updFussg(dt,now){
       if(p.fig){figZustand(p.fig,"idle",0.3);figTick(p,dt);}
       return;}
     var az=(p.axis==="z");
+    spd*=gehspur(p,az,dt);
     /* 🔄 Am Streckenende kehrten alle im selben Bild um — 180 Grad auf der Stelle, und die neue Richtung
        lief sofort los, waehrend die Figur noch zurueckschaute. Jetzt: 0,6 s stehen und umdrehen. */
     if(p._wende>0)p._wende-=dt;
@@ -15188,7 +15300,7 @@ function wpMat(idx){
   var v=WPAINT[idx],m;
   if(typeof v==="string"&&v.indexOf("textures/")===0){
     m=_standardMat({color:0xffffff,roughness:0.9,envMapIntensity:0.3});
-    ladeTex(v,1.2,1.2,function(t){m.map=t;m.needsUpdate=true;});
+    ladeTex(v,1,1,function(t){m.map=t;m.needsUpdate=true;materialRelief(m,t,idx===8?.58:.45);});
     wpCache[idx]=m;return m;}
   if(typeof v==="number")m=stdMat(v,0.85);
   else{var cv=document.createElement("canvas");cv.width=cv.height=128;var c=cv.getContext("2d");
@@ -15206,7 +15318,7 @@ function buildWallMesh(type,co){
   if(type==="fenster"){[[-CS/2+0.3,0],[CS/2-0.3,0]].forEach(function(){});
     var lo=new THREE.Mesh(new THREE.BoxGeometry(CS,0.8,0.16),wm);lo.position.y=0.4;lo.castShadow=true;g.add(lo);
     var up=new THREE.Mesh(new THREE.BoxGeometry(CS,0.6,0.16),wm);up.position.y=2.3;up.castShadow=true;g.add(up);
-    var glas=new THREE.Mesh(new THREE.BoxGeometry(CS-0.5,1.2,0.05),_standardMat({color:0xbfe0f0,roughness:0.05,transparent:true,opacity:0.4}));glas.position.y=1.4;g.add(glas);
+    var glas=new THREE.Mesh(new THREE.BoxGeometry(CS-0.5,1.2,0.05),hausGlas);glas.position.y=1.4;g.add(glas);
     var ra=new THREE.Mesh(new THREE.BoxGeometry(CS-0.4,0.08,0.18),stdMat(0xffffff,0.4));ra.position.y=0.84;g.add(ra);
     var rb=ra.clone();rb.position.y=1.98;g.add(rb);
     var rm=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.2,0.18),stdMat(0xffffff,0.4));rm.position.y=1.4;g.add(rm);}
@@ -15232,7 +15344,7 @@ function applyFloor(x,y,idx){var k=fkey(x,y);
   if(floorMeshes[k]){scene.remove(floorMeshes[k]);delete floorMeshes[k];delete floors[k];}
   if(idx===null||idx===undefined)return;
   var fl=FLOORS[idx];
-  var m=new THREE.Mesh(new THREE.PlaneGeometry(CS,CS),fl.texture?_standardMat({map:fl.texture,roughness:0.75,envMapIntensity:0.3}):stdMat(fl.col,0.9));
+  var m=new THREE.Mesh(bodenGeometrie,bodenMaterial(fl,idx));
   m.rotation.x=-Math.PI/2;m.position.set(cx(x),0.01,cz(y));m.receiveShadow=true;scene.add(m);
   floors[k]=idx;floorMeshes[k]=m;
   if(!_warDa)bauPloppStart(m,"f");}
@@ -16843,6 +16955,12 @@ function autoKnoepfe(){
   kb.style.display=kw?"block":"none";}
 (function(){var tb=document.getElementById("tankBtn");if(tb)tb.onclick=tanken;var kb=document.getElementById("kofferBtn");if(kb)kb.onclick=function(){var c=kofferWagen();if(c)kofferMenue(c);};})();
 var carSpeed=0,carLenk=0,carStandT=0; /* m/s (negativ = rueckwaerts) und der aktuelle Lenkausschlag */
+function wandImpuls(v,q,w,sx,sz){
+  const sn=Math.sin(w),cs=Math.cos(w),vx=sn*v+cs*q,vz=cs*v-sn*q;
+  const nx=sx?-vx:0,nz=sz?-vz:0,druck=Math.hypot(nx,nz);
+  const dx=sx?0:vx*.94,dz=sz?0:vz*.94;
+  return {druck,x:nx/(druck||1),z:nz/(druck||1),v:dx*sn+dz*cs,q:dx*cs-dz*sn};
+}
 function autoFahr(dt){
   var a=driveCar||window.autoRec;if(!a){fahren=false;return;}
   var m=a.mesh;m.visible=true;
@@ -16906,12 +17024,18 @@ function autoFahr(dt){
     var _ax9=m.position.x,_az9=m.position.z;
     var _cnx=m.position.x+Math.sin(carRot)*sp*dt+Math.cos(carRot)*carQuer*dt,_cnz=m.position.z+Math.cos(carRot)*sp*dt-Math.sin(carRot)*carQuer*dt; /* 🚗 Gebaeude blockieren auch das Auto */
     if(!_frei9){a.tank=Math.max(0,a.tank-fahrt*dt*0.012*(nitro>0?2:1));a._merkT=(a._merkT||0)+dt;if(a._merkT>4){a._merkT=0;autoMerken(a);}}
-    var _hit=false;
-    if(!inSolid(_cnx,m.position.z)&&!imWasser(_cnx,m.position.z))m.position.x=_cnx;else _hit=true;
-    if(!inSolid(m.position.x,_cnz)&&!imWasser(m.position.x,_cnz))m.position.z=_cnz;else _hit=true;   /* 🌊 kein Auto auf dem See */
-    if(_hit){if(fahrt>7&&typeof beep==="function")beep(150,.12,"sawtooth",.05);
-      var _sx9=sp<0?-1:1;autoRumms(a,fahrt*0.7,m.position.x+Math.sin(carRot)*2.1*_sx9,m.position.z+Math.cos(carRot)*2.1*_sx9,-Math.sin(carRot)*_sx9,-Math.cos(carRot)*_sx9);
-      carSpeed*=0.3;carQuer*=0.3;} /* Rumms: abbremsen + Ton + Delle an der Front (rueckwaerts: am Heck) */
+    // Nur der senkrechte Geschwindigkeitsanteil verursacht eine Delle.
+    // An einer schräg getroffenen Wand bleibt der Wagen in Fahrtrichtung beweglich.
+    const sperreX=inSolid(_cnx,_az9)||imWasser(_cnx,_az9);
+    if(!sperreX)m.position.x=_cnx;
+    const sperreZ=inSolid(m.position.x,_cnz)||imWasser(m.position.x,_cnz);
+    if(!sperreZ)m.position.z=_cnz;
+    if(sperreX||sperreZ){
+      const stoss=wandImpuls(sp,carQuer,carRot,sperreX,sperreZ);
+      if(stoss.druck>7)beep(150,.12,"sawtooth",.05);
+      autoRumms(a,stoss.druck*.7,m.position.x-stoss.x*1.65,m.position.z-stoss.z*1.65,stoss.x,stoss.z);
+      carSpeed=stoss.v;carQuer=stoss.q;
+    }
     /* 📦 Gegenstaende vor dem Wagen: Zerbrechliches splittert, Schiebbares fliegt weg, Festes (Baum, Laterne,
        Bude) haelt den Wagen auf. Nur wer rechnet (allein oder Host); wer schon IN einem Kasten steht, darf hinaus. */
     if(!MPs||mpHost){var _vz9=sp<0?-1:1,_fx9=Math.sin(carRot)*_vz9,_fz9=Math.cos(carRot)*_vz9;
@@ -22131,7 +22255,7 @@ var quartier=(function(){
   welt.plan=raster;geld-=kosten[a];geldSend();zeichnen();planAnzeige();sync('');
  }
  function zeichnen(){
-  for(const b of ebenen){scene.remove(b);b.geometry.dispose();b.material.dispose()}
+  for(const b of ebenen){scene.remove(b);b.dispose();b.geometry.dispose();b.material.dispose()}
   ebenen=[];
   const obj=new T.Object3D(),holz=0xb57548,dunkel=0x29464a,hell=0xffeed2;
   for(let l=0;l<=2;l++){
@@ -22199,6 +22323,23 @@ var quartier=(function(){
    }
    if(!liste.length)continue;
    const mesh=bewegt(new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial({roughness:.82,envMapIntensity:.2}),liste.length));
+   // Maserung in den vorhandenen Instanzen. Keine zusätzlichen Zeichenaufrufe je Diele.
+   if(_sparStufe<2){
+    const brett=new Float32Array(liste.length);
+    liste.forEach((teil,i)=>{if([holz,0xc28a5b,0xd19e69,0xd9ae81].includes(teil[6]))brett[i]=1});
+    mesh.geometry.setAttribute('brett',new T.InstancedBufferAttribute(brett,1));
+    mesh.material.onBeforeCompile=shader=>{
+     shader.vertexShader='attribute float brett; varying vec3 holzUV;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+       '#include <begin_vertex>\n holzUV=vec3(position.xz+instanceMatrix[3].xz,brett);');
+     shader.fragmentShader='varying vec3 holzUV;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      if(holzUV.z>.5){
+       float k=holzUV.x*47.0+1.3*sin(holzUV.y*4.0+holzUV.x*6.0);
+       float maserung=sin(k)+.42*sin(2.7*k);
+       diffuseColor.rgb*=1.0+maserung*.087*(1.0-smoothstep(.6,2.7,fwidth(k)));
+      }`);
+    };
+   }
    liste.forEach(([x,y,z,w,h,t,c,d],i)=>{
     obj.position.set(x,y,z);obj.rotation.y=-d*Math.PI/2;obj.scale.set(w,h,t);obj.updateMatrix();
     mesh.setMatrixAt(i,obj.matrix);mesh.setColorAt(i,new T.Color(c).convertSRGBToLinear());
@@ -22844,6 +22985,7 @@ function loop(now){
       window._wolkenMat.opacity=0.55+dayA*0.38;}
     if(window._wolkenGrp)window._wolkenGrp.rotation.y+=dt*.0027;
     furn.forEach(function(f){if(f.plight)f.plight.intensity=dayA<0.3?(f.def&&f.def.light===2?2.2:1.1):0;}); /* 💡 Kandelaber heller als Garten-Laterne */
+    fensterLicht(dayA);
     var nacht9=dayA<0.3?1:0;
     if(window._dorfNacht!==nacht9){window._dorfNacht=nacht9;
       /* 🪟 AUCH DIE MODELL-GEBAEUDE BEKOMMEN LICHT. `dorfFenster` fasst nur die
