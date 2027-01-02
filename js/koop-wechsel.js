@@ -62,7 +62,7 @@
   const vierer=new Set(["wacht","jump","rallye","rift","lebenspfad","traumhaus"]);
   function spielAdresse(o) {
     const url = path(o.key) + ".html";
-    if(o.tisch && (o.key==="traumhaus"||Object.hasOwn(kampagnen,o.key)))return url+"?duo=1";
+    if((o.tisch && o.key==="traumhaus") || Object.hasOwn(kampagnen,o.key))return url+"?duo=1";
     if (!o.tisch && !Object.hasOwn(eigene,o.key))
       return url + "?duo=1&seed=" + o.id.slice(1).split("-")[0] + (o.key === "orbital" ? "&pvp=1" : "");
     const code = o.id.split(":")[1];
@@ -493,9 +493,20 @@
             const css = d.createElement("style");
             css.textContent = "#aban-recht{display:none!important}";
             d.head.append(css);
-            if(o.tisch && (o.key==="traumhaus"||Object.hasOwn(kampagnen,o.key))){
+            if((o.tisch && o.key==="traumhaus") || Object.hasOwn(kampagnen,o.key)){
               // Die Kampagnen nutzen den Gruppenkanal direkt, auch bei vier Geräten.
-              w.MP.host=w.MP.mehrHost=w.MP.joinMehr=wire.mehr;
+              const tisch = o.tisch || o.id.split(":")[1];
+              const anschluss = o.tisch ? wire.mehr : () => s;
+              w.MP.host=w.MP.mehrHost=w.MP.joinMehr=anschluss;
+              if (!o.tisch) {
+                // Der einzige Gast ist Sitz 1. Die Partei-ID bleibt im äußeren Kanal.
+                s.code=tisch;
+                s.gaeste=()=>s.status==="connected" ? [1] : [];
+                s.sendAn=(k,d)=>{ if(k===1)s.send(d); };
+                s.sendFastAn=(k,d)=>{ if(k===1)s.sendFast(d); };
+                s.sendAusser=(k,d)=>{ if(k!==1)s.send(d); };
+                s.sendFastAusser=(k,d)=>{ if(k!==1)s.sendFast(d); };
+              }
               if(o.key==="traumhaus"){
                 css.textContent+="#mpEinladung,#mpCodeShow{display:none!important}";
                 const zeile=d.getElementById("mpLobby").firstChild;
@@ -518,7 +529,7 @@
                     if(p.textContent.startsWith("Schick den Code."))p.textContent="Die Gruppe verbindet sich …";
                 };
                 new w.MutationObserver(vereinfachen).observe(menue,{childList:true,subtree:true});
-                spiel.frage[o.incoming?"raum":"gastgeber"]=o.tisch;
+                spiel.frage[o.incoming?"raum":"gastgeber"]=tisch;
                 spiel.nachOeffnen();
               }
             }else if(o.tisch || Object.hasOwn(eigene, o.key)) {
@@ -870,7 +881,10 @@
       }
       if (m.op === "play") {
         if (active && m.id === id)
-          for (const fn of active.session.listeners) fn(m.data);
+          for (const fn of active.session.listeners) {
+            const kampagne=Object.hasOwn(kampagnen,active.key) && !active.tisch;
+            fn(kampagne && active.session.role==="host" ? {...m.data,_von:1} : m.data);
+          }
         return;
       }
       if (m.op === "leave" && id === m.id && active) {
