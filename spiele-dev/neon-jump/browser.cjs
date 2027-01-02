@@ -12,12 +12,18 @@ const [, , art = "tasten", zahl = "2", level = "1-1"] = process.argv, URL0 = (pr
   await alle((p, i) => p.evaluate(([i, bis]) => { const N = NeonJump, s = N.P.neu(["Mia", "Ben", "Lea", "Tom"][i], 0); for (const id of JumpProfil.IDS) { if (id === bis) break; JumpProfil.werte(s, JumpProfil.DEF[id], { da: true, zeit: 50, sturz: 0, funken: 50, takt: 50, rest: 1, kern: 0, punkte: 0, fluss: 0, weg: "" }); } N.P.sichere(); }, [i, level]));
   if (n === 1) {
     await P.evaluate(() => { NeonJump.menue.weg(); NeonJump.spiel.starte({ id: "1-1", film: false }); }); ok(await warte(P, () => NeonJump.spiel.lage === "spiel", 25000), "Level läuft");
-    await P.evaluate(() => { window.E = {}; NeonJump.tester = (e, st) => { window.X = st.h[0].x; window.Y = Math.max(window.Y || 0, st.h[0].y); window.EIN = e[0]; }; }); const x = () => P.evaluate(() => window.X), hoch = () => P.evaluate(() => { const y = window.Y; window.Y = 0; return y; });
+    await P.evaluate(() => { window.E = {}; NeonJump.tester = (e, st) => { window.tickNr = (window.tickNr || 0) + 1; window.X = st.h[0].x; window.Y = Math.max(window.Y || 0, st.h[0].y); window.EIN = e[0]; }; }); const x = () => P.evaluate(() => window.X), hoch = () => P.evaluate(() => { const y = window.Y; window.Y = 0; return y; });
     if (!tipp) {
       const x0 = await x(); await P.keyboard.down("ArrowRight"); await P.waitForTimeout(500); ok(await x() > x0 + 2, "Pfeil rechts läuft"); await hoch(); await P.keyboard.down("Space"); await P.waitForTimeout(450); await P.keyboard.up("Space"); ok(await hoch() > 2.5, "Leertaste springt"); await P.keyboard.up("ArrowRight");
       await P.waitForTimeout(900); const x1 = await x(); await P.keyboard.down("KeyA"); await P.waitForTimeout(350); await P.keyboard.up("KeyA"); ok(await x() < x1 - 0.5, "A läuft nach links"); await P.keyboard.press("Escape"); await P.waitForTimeout(300); ok(await P.evaluate(() => NeonJump.menue.offen === "pause"), "Esc öffnet die Pause"); await P.keyboard.press("Escape"); await P.waitForTimeout(300); ok(await P.evaluate(() => NeonJump.spiel.lage === "spiel"), "Esc schliesst die Pause");
     } else {
-      const c = await cx.newCDPSession(P), t = (type, l) => c.send("Input.dispatchTouchEvent", { type, touchPoints: l.map(([x, y], id) => ({ x, y, id })) }), x0 = await x(); await t("touchStart", [[160, 280]]); await t("touchMove", [[215, 280]]); await P.waitForTimeout(500); ok(await x() > x0 + 2, "Schieben nach rechts läuft"); await hoch(); await t("touchStart", [[215, 280], [640, 250]]); await P.waitForTimeout(420); ok(await hoch() > 2.2, "Tippen rechts springt, der linke Daumen bleibt"); await t("touchEnd", []); await P.waitForTimeout(700); const x1 = await x(); await P.waitForTimeout(250); ok(Math.abs(await x() - x1) < 0.4, "Loslassen hält an");
+      // Software-WebGL kann deutlich langsamer als Echtzeit laufen. In Simulationsschritten prüfen.
+      await P.waitForFunction(() => Number.isFinite(window.X));
+      async function sim(ms) {
+        const ziel = await P.evaluate(ms => window.tickNr + Math.round(ms * 60 / 1000), ms);
+        await P.waitForFunction(n => window.tickNr >= n, ziel);
+      }
+      const c = await cx.newCDPSession(P), t = (type, l) => c.send("Input.dispatchTouchEvent", { type, touchPoints: l.map(([x, y], id) => ({ x, y, id })) }), x0 = await x(); await t("touchStart", [[160, 280]]); await t("touchMove", [[215, 280]]); await sim(500); ok(await x() > x0 + 2, "Schieben nach rechts läuft"); await hoch(); await t("touchStart", [[215, 280], [640, 250]]); await sim(420); ok(await hoch() > 2.2, "Tippen rechts springt, der linke Daumen bleibt"); await t("touchEnd", []); await sim(700); const x1 = await x(); await sim(250); ok(Math.abs(await x() - x1) < 0.4, "Loslassen hält an");
       const pad = await P.locator(".t-lauf").boundingBox(), mitte = pad.x + pad.width / 2, fuss = pad.y + pad.height / 2;
       await t("touchStart", [[mitte - 30, fuss]]);
       ok(await warte(P, () => window.EIN.x === -1), "Links läuft direkt ohne Wischbewegung");
