@@ -1,0 +1,8 @@
+// Ein Foto von einer Adresse an einen Artikel hängen, auf Wunsch nach vorn: node fotozu.mjs plan.json [LIVE=1]   [{h,url,alt,vorn:true}]
+import {g} from '../tk/g.mjs';import fs from 'node:fs';const L=JSON.parse(fs.readFileSync(process.argv[2])),LIVE=process.env.LIVE==='1',s=ms=>new Promise(r=>setTimeout(r,ms));
+const lies=async h=>(await g('query($h:String!){p:productByHandle(handle:$h){id status media(first:100){nodes{id status alt ... on MediaImage{image{url width height}}}}}}',{h})).p;
+for(const x of L){let p=await lies(x.h);if(!p){console.log(x.h,'fehlt');continue}let m=p.media.nodes.find(n=>n.alt===x.alt);console.log(x.h,p.status,'Fotos',p.media.nodes.length,m?'schon da':'neu');if(!LIVE)continue;
+if(!m){const r=await g('mutation($i:ID!,$m:[CreateMediaInput!]!){productCreateMedia(productId:$i,media:$m){media{id} mediaUserErrors{message}}}',{i:p.id,m:[{originalSource:x.url,alt:x.alt,mediaContentType:'IMAGE'}]});const e=r.productCreateMedia.mediaUserErrors;if(e.length){console.log('Fehler',e[0].message);continue}const id=r.productCreateMedia.media[0].id;for(let i=0;i<20;i++){await s(2000);p=await lies(x.h);m=p.media.nodes.find(n=>n.id===id);if(m?.status==='READY'||m?.status==='FAILED')break}}
+if(m?.status!=='READY'){console.log('nicht bereit',m?.status);continue}
+if(x.vorn){const r=await g('mutation($i:ID!,$m:[MoveInput!]!){productReorderMedia(id:$i,moves:$m){job{id} mediaUserErrors{message}}}',{i:p.id,m:[{id:m.id,newPosition:'0'}]});if(r.productReorderMedia.mediaUserErrors.length)console.log(r.productReorderMedia.mediaUserErrors[0].message);await s(3000);p=await lies(x.h)}
+console.log(' danach Platz',p.media.nodes.findIndex(n=>n.id===m.id),m.image?.width+'x'+m.image?.height)}

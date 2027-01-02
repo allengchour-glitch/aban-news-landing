@@ -309,5 +309,12 @@ mkdir -p $Z/werkzeug/kategorie; cp hl/katkopf.mjs hl/katkopf2.mjs hl/kataktiv.mj
 cp hl/em_plan.py hl/tw_blatt.py hl/tw_ja.py $Z/werkzeug/auswahl/; cp ../bildmodell/skripte/titelwahl.py $Z/werkzeug/bildmodell/
 for f in twt1_ti twu1_ti tws1_ti twk1_ti twk2_ti twr1_ti tw1_ti tw2_ti tw3_ti tw4_ti tw5_ti tw6_ti twn1_ti twr_eb tx1_eb tx2_eb em_zwei em12_ja em12_ti db_sa db_mo ma_fl cx_eb lpn_sa lpn_mo tf_kl ks_sa ks_mo ks_opt sk_tags sk_opt sk_sa sk_mo sk_kl sk_eb x3_mo x4_sa x4_eb x7_fl x7_op x9_sa x9_op x10_eb x12_mo x12_eb k6_eb k6_tg k7_eb k8_eb k8_tg k8_kl k9_eb k9_tg ka_eb ka_tg kb_eb ag_sa ag2_sa tp_op kp_seo kp_tg fz_sa; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 18:20 Zuerich: restliche besuchte Kategorien, Stoffe mit Laenge, Groessentabellen, Titelfoto gegen erste Ausfuehrung, Shop-Suche
+cp hl/wpruef.mjs hl/nw_bau.py hl/dz_bau.py hl/stoff_bau.py hl/dopinfo.mjs hl/dopfoto.py fotozu.mjs modetext.mjs sachtext.mjs $Z/werkzeug/auswahl/
+cp hl/eugr.py hl/eubau.py hl/grlauf.sh hl/gr_runde.sh $Z/werkzeug/groessentabelle/
+cp ../bildmodell/skripte/ungleich.py ../bildmodell/skripte/doppelt.py ../bildmodell/skripte/titelwahl.py $Z/werkzeug/bildmodell/
+mkdir -p $Z/werkzeug/suche; cp hl/shopsuche.mjs hl/suchschub.mjs $Z/werkzeug/suche/
+for f in kc_eb kc_tg kc_kl kc_sa kc_mo kd_eb kd_tg kd_sa kd_mo ke_mo ke_sa ke_eb ke_tg er_sa er_eb stoff_sa nw_sa nw_mo nw2_tg nw2_eb ug_mo ug_sa ug_eb x8_sa x8_mo x8_eb x8_tg x9b_sa x9b_mo x9b_eb x9b_tg dn_sa dn_mo dz_sa dz_mo dz_op f8_mo f8_sa bw1_sa wpruef_op nach_mo kb2_tg; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
