@@ -103,7 +103,43 @@ window.FokusStimme=(()=>{
   ]);
   const [probe,vergleich]=original.keys();
   const stapel=new Map(),clips=new Map(),wartenBis=new Map();
-  let index;
+  let index,pauseBis=0;
+  // Die Grenzen liegen in Sprechpausen der ElevenLabs-Originale. Die
+  // Lippenkurve bleibt am selben Zeitversatz wie der hörbare Ausschnitt.
+  const dran=[194,3.23,4.35,'Dann bist du dran.'];
+  const vor=[194,1.73,2.96,'Ich spiele vor.'];
+  const zeit=[161,1.73,2.86,'Lass dir Zeit.'];
+  const lobKurz=[195,0,2.13,'Das war auf den Punkt.'];
+  const nochmal=[195,2.25,3.71,'Versuch es noch einmal.'];
+  const zusammen=[160,0,1.8,'Jetzt spielen wir zusammen.'];
+  const takte=[161,1.73,4.35,'Lass dir Zeit und bleib im Takt.'];
+  const ausschnitte=new Map([
+    ['Jetzt du.',dran],['Dein Einsatz.',dran],['Du bist dran. Ich zähle dich ein.',zeit],
+    ['Und jetzt spielst du. Lass dir Zeit.',zeit],['Hör erst mal zu.',vor],
+    ['Noch einmal.',nochmal],['Komm, jetzt spielen wir zusammen. Ich bleibe bei dir, bis zum letzten Takt.',zusammen],
+    ['Spiel mit Daniel vom ersten bis zum letzten Takt.',zusammen],
+    ['Das war genau im Takt.',lobKurz],['Deine Einsätze sitzen im Takt.',lobKurz],
+    ['Alle geplanten Einsätze lagen im Zeitfenster.',lobKurz],
+    ['Das passt.',[36,0,.81,'Das sitzt.']],['Das sitzt schon gut.',[36,0,.81,'Das sitzt.']],
+    ['Gut gespielt.',[37,0,.77,'Sehr gut.']],['Die erkannten Griffe passen zum Puls.',[37,0,.77]],
+    ['Nur ein Takt. Spiele die Stelle erst einmal langsam nach.',[40,0,1.62]],
+    ['Zähl die leisen Zwischenräume mit.',[201,0,2.24]],
+    ['Versuch zuerst nur den ersten Anschlag genau auf der Eins.',[198,1.60,3.18]],
+    ['Ich höre zusätzliche Anschläge. Lass die Hand in den Pausen knapp an den Saiten vorbeigehen.',[199,0,1.92]],
+    ['Deine Einsätze kommen etwas spät an. Mit Bluetooth kann das auch am Gerät liegen.',[197,0,1.68]],
+    ['Du bist etwas vor dem Puls. Warte einen Augenblick länger auf die Eins.',[196,0,1.94]],
+    ['Dein Timing stimmt. Den Griff höre ich noch nicht sicher.',[195,2.25,3.71]]
+  ]);
+  function ausschnitt([nr,von,bis,wortlaut]){
+    const quelle=nr<160?window.Danielkurs:nr<194?window.Daniel:window.Livestimme;
+    const clip=quelle?.[nr];
+    return clip?.audio&&clip.lip?{...clip,von,bis,wortlaut}:null;
+  }
+  function direkt(text){
+    const schnitt=ausschnitte.get(text);
+    if(!schnitt)return null;
+    return ausschnitt(schnitt)||(schnitt[0]===40?ausschnitt(takte):null);
+  }
   function paket(id){
     if(window.Lehrertipps?.[id])return Promise.resolve(window.Lehrertipps[id]);
     const basis=id-id%10;
@@ -123,12 +159,16 @@ window.FokusStimme=(()=>{
     const id=index.get(text);
     if(!id||Date.now()<wartenBis.get(id))return null;
     if(clips.has(id))return clips.get(id);
+    if(Date.now()<pauseBis)return null;
     if(clips.size>=24)clips.delete(clips.keys().next().value);
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),9500);
     const auftrag=fetch('/api/gitarre-ansage',{method:'POST',credentials:'omit',redirect:'error',
       headers:{'Content-Type':'application/json'},body:JSON.stringify({id}),signal:controller.signal})
       .then(async r=>{
+        // Bei Dienstfehlern oder ausgeschöpftem Budget die Stunde ohne
+        // weitere Wartezeit fortsetzen. Gespeicherte Aufnahmen bleiben nutzbar.
+        if(r.status===503||r.status===429)pauseBis=Date.now()+300000;
         if(!r.ok)throw Error('Keine Aufnahme');
         const daten=await r.json();
         if(!daten.ok||!daten.stimme?.audio||!daten.stimme.lip)throw Error('Kein Ton');
@@ -358,17 +398,24 @@ window.FokusStimme=(()=>{
         anfrage.then(fertig,abbruch);
       });
     }
-    async function sag(text,stil='erklaeren'){
+    async function sag(text,stil='erklaeren',hinweis=''){
       stopp();
       wecken();
       const lauf=aktuell={},bank=aufnahmen();
       const wahl=stimmId&&lokal().find(v=>kennung(v)===stimmId);
       try{
         if(!wahl&&ac&&stil!=='englisch'){
-          const clip=await aufnahme(lauf,elf(text));
+          let clip=direkt(text)||await aufnahme(lauf,elf(text));
           if(aktuell!==lauf)return;
+          // In der persönlichen Stunde bleibt der genaue technische Hinweis
+          // sichtbar, selbst wenn Daniel nur den kurzen Einsatz sprechen kann.
+          const anzeige=clip?.wortlaut||text;
+          if(!clip&&hinweis){
+            const ersatz=hinweis==='vor'?vor:hinweis==='griff'?nochmal:null;
+            if(ersatz)clip=ausschnitt(ersatz);
+          }
           if(clip){
-            await sageTeil(lauf,text,{...clip,elf:true},stil,null);
+            await sageTeil(lauf,anzeige,{...clip,elf:true},stil,null);
             return;
           }
         }
