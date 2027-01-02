@@ -798,7 +798,7 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 **Teil 41 (ab 19:35 Zürich, 02.01.): Uhren beim richtigen Namen, falsche Mengen**
 
 - **Uhren und Reste:** 41 Artikel. Zehn Smartwatches hiessen «Smart Sportuhr» oder «Telefonuhr» und heissen jetzt «Smartwatch …». Eine «Uhr mit Spiralkrone» ist ein Geschenkset mit Gürtel und Portemonnaie, eine «Solar-Smartwatch» eine einfache Digitaluhr. «Wedges» heissen Keilsandalen, «Peach Yoga Pants» Yogahose.
-- **Falsche Mengen:** `werkzeug/wahrheit/mengenpruef.py` vergleicht, was Name und Text versprechen, mit der Packliste des Lieferanten (15 600 Packlisten, 131 Verdachtsfälle, alle gelesen). 24 Artikel berichtigt:
+- **Falsche Mengen:** `werkzeug/wahrheit/mengenpruef.py` vergleicht, was Name und Text versprechen, mit der Packliste des Lieferanten (15 600 Packlisten, 183 Verdachtsfälle, alle gelesen). 34 Artikel berichtigt (im Titel des PR #4034 stand 24, das war zu wenig gezählt):
   - Eine Paaruhr versprach «zwei Uhren», geliefert wird eine.
   - Ein Hoodie versprach eine Hose dazu, ein Trägerkleid «Teil eines dreiteiligen Sets mit Kapuze».
   - «13 Pflanzkästen» sind 10 Schalen, dazu Etiketten und zwei Werkzeuge; «9 Boxen» sind fünf Schalen mit Handschuhen. Der Lieferant zählt jedes Zubehörteil mit.
@@ -809,3 +809,14 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 230. **«Number of pieces: three-piece» steht bei Lieferanten auch bei einzelnen Kleidern.** Daraus wurde im Text ein «dreiteiliges Set mit Kapuze». Die Packliste («Dress *1») entscheidet.
 231. **Auch zu wenig versprochen kostet Käufe.** Wer nicht liest, dass die Shorts dabei sind, kauft das Hemd nicht. `mengenpruef2.py` sucht diese Richtung.
 232. **«1 Stück» und «2 Stück» bei Dosen, Beuteln und Packungen ausschreiben** («1 Dose mit 3 Bällen»), sonst glaubt die Käuferin an einen einzelnen Ball.
+
+**Teil 42 (ab 20:00 Zürich, 02.01.): deutsche Kleidernamen, Suchwörter wirken, Name gegen Foto**
+
+- **Halb englische Kleidernamen:** «Off-Shoulder», «V-Neck», «Loose Fit», «Halterneck», «Wide Leg», «Crewneck» stehen jetzt auf Deutsch («Schulterfreies …», «mit V-Ausschnitt», «locker geschnitten», «Neckholder-…», «weite Hose»). 435 Artikel, Vorschläge mit `werkzeug/namen/denglisch.py` und `denglisch2.py`, alle gelesen, rund 230 von Hand geschrieben.
+- **Suchwörter:** Das Shopify-Feld «Search product boosts» hatte nach 80 Minuten keine Wirkung. Ein Schlagwort am Artikel wirkt nach rund zwei Minuten: `wort-thek`, `wort-käppli`, `wort-storen`, `wort-bettflasche` … auf 94 Artikeln. Alle 108 geprüften Wörter zeigen jetzt passende Ware, auch «Chindsgitäschli» und «Nuscheli».
+- **Name gegen Foto:** `bildmodell/schulter.py` und `bildmodell/merkmal.py` vergleichen ein Merkmal im Namen (schulterfrei, kurzarm, langarm, ärmellos, Rollkragen, Kapuze, Länge) mit dem Titelfoto. Von 240 «schulterfreien» Teilen waren 25 nicht schulterfrei, dazu 20 andere falsche Namen: Eine Samtweste hiess «Kurzarmhemd mit Weste», eine Steppjacke «ärmellos», ein Langarmhemd «kurzarm». Texte, Kategorien und Google-Kategorien sind nachgezogen.
+- **Widersprüche im Text:** 23 Kleidertexte sagten etwas anderes als der Name («Ärmellänge: Langarm» beim Kurzarmhemd), bereinigt.
+
+233. **Suchwörter gehören als Schlagwort `wort-…` an den Artikel, nicht ins Boost-Feld.** Gemessen am 2. Januar: Schlagwort nach zwei Minuten, Boost-Feld nach 80 Minuten ohne Wirkung. Umlaute im Schlagwort funktionieren.
+234. **Ein übersetztes Merkmal erst am Foto prüfen.** «Off-Shoulder» im Lieferantennamen war bei jedem zehnten Artikel falsch; die Übersetzung machte den Fehler erst sichtbar.
+235. **Steht eine Eigenschaft im Namen, lässt sie sich mit der Bildsuche gegenprüfen:** zwei bis drei englische Sätze für «richtig», drei bis fünf für «falsch», dann nur die Artikel ansehen, bei denen «falsch» gewinnt.
