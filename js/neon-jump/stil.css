@@ -309,3 +309,37 @@ body[data-blatt=ergebnis] #menue,body[data-blatt=jagdende] #menue{background:lin
 /* ---------- Warten ---------- */
 #warte{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--grund);transition:opacity .5s}#warte.fertig{opacity:0;pointer-events:none}#warte p{font:400 clamp(34px,7vw,64px)/1 var(--titel);color:var(--gelb);animation:puls .54s infinite alternate}.kein3d{max-width:30em;padding:24px;display:grid;gap:14px}.kein3d h1{font:400 30px/1.1 var(--titel)}.kein3d a{color:var(--blau)}#warte .kein3d p{font:600 17px/1.4 "Baloo 2",sans-serif;color:#fff;animation:none}
 @media(prefers-reduced-motion:reduce){.blatt,.bildkarte,.platz,.h-hinweis.an,.e-stern.da .z,.h-g.pop .z,.h-fluss.pop b{animation:none}.bk-bild,.bildkarte{transition:none}}
+
+/* Daumensteuerung und kurze Levelkarte */
+.t-lauf{position:absolute;left:calc(14px + var(--l));bottom:calc(29px + var(--u));display:flex;gap:4px;pointer-events:auto;touch-action:none}
+.tipp.links .t-lauf{left:auto;right:calc(14px + var(--r))}
+.tipp.nur .t-lauf{display:none}
+.t-lauf i{display:grid;place-items:center;width:clamp(52px,17vw,70px);height:66px;border:3px solid var(--ink);background:linear-gradient(#46376fe8,#251948ed);border-radius:25px 13px 13px 25px;box-shadow:inset 0 3px #ffffff30,0 4px var(--ink);color:white}
+.t-lauf i+i{border-radius:13px 25px 25px 13px}
+.t-lauf i:before{content:"";width:14px;height:14px;border:solid currentColor;border-width:0 0 6px 6px;transform:translateX(3px) rotate(45deg);border-radius:3px}
+.t-lauf i+i:before{transform:translateX(-3px) rotate(225deg)}
+.t-lauf.l i:first-child,.t-lauf.r i:last-child{color:var(--ink);background:#73f7ff;transform:translateY(3px);box-shadow:0 1px var(--ink)}
+.t-dash,.t-sprung{box-shadow:inset 0 4px #ffffff63,inset 0 -6px #270e4933,0 4px var(--ink);transition:transform .08s,background .14s}
+.t-dash.leer,.t-sprung[data-rest="0"]{background:#453268db}
+.t-dash.leer svg,.t-sprung[data-rest="0"] svg{stroke:#c2b2e3}
+.t-sprung svg{transform:translateY(-8%)}
+.t-sprung i{position:absolute;bottom:13%;width:15%;height:8%;border-radius:12px;background:var(--ink);right:52%}
+.t-sprung i+i{left:52%}
+.t-sprung[data-rest="1"] i+i,.t-sprung[data-rest="0"] i{background:transparent;border:1.5px solid currentColor}
+body[data-geraet=tipp] .h-ansage{top:calc(16% + var(--s));max-width:75%;padding:8px 16px 10px;border-radius:20px;background:linear-gradient(135deg,#2d194ae8,#160c2eee);box-shadow:0 3px 0 #120922a8;line-height:1.15}
+body[data-geraet=tipp] .h-ansage h2{font-size:clamp(21px,5.5vw,29px);-webkit-text-stroke:0}
+body[data-geraet=tipp] .a-nr{font-size:13px;letter-spacing:.04em;color:#a9faff;margin-bottom:3px}
+body[data-geraet=tipp] .a-text{font-size:14px;line-height:1.25}
+body[data-geraet=tipp] .a-tasten{border:0;padding:0;background:none;flex-direction:row;font-size:13px;gap:4px 12px}
+@media(max-height:480px){
+ body[data-geraet=tipp] .h-ansage{top:calc(58px + var(--s));padding:6px 14px 8px}
+ body[data-geraet=tipp] .h-ansage h2{font-size:20px}
+ body[data-geraet=tipp] .a-nr{display:none}
+ .t-dash{bottom:calc(92px + var(--u));width:64px;height:64px}
+ .t-sprung{width:76px;height:76px}
+}
+@media(max-width:390px){
+ .t-sprung{right:calc(63px + var(--r));width:82px;height:82px}
+ .tipp.links:not(.nur) .t-sprung{left:calc(63px + var(--l))}
+ .t-dash{bottom:calc(108px + var(--u));width:68px;height:68px}
+}
