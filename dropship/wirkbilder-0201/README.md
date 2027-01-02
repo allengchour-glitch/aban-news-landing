@@ -411,3 +411,18 @@ LANBENA-Etikett, eine Packung «ACNE PATCHES») — Produktfrage, nicht Overlay.
 zu achtmal — dieselbe Schleife, die die Messskripte längst haben. Ein Abbruch mittendrin
 war ungefährlich (der zweite Lauf meldete die 13 als «schon erledigt»), aber er sieht aus
 wie ein Fehlschlag.
+
+## ✅ Null-Befund: die Texte derselben 74 Produkte sind sauber
+
+Nach Runde 10 gegengeprüft, **ob die Bilder wirklich die einzige offene Stelle waren**:
+Titel und Beschreibung aller 74 Produkte, deren Bilder in den Runden 1 bis 10 gelöst
+wurden, gegen 22 harte Muster (Heilung, Therapie, Akne, Ekzem, Entzündung, Migräne,
+Rheuma, Arthrose, Schlaflosigkeit, Schmerz, desinfizieren, Bakterien, entgiften,
+Fettverbrennung …).
+
+**Ergebnis: 2 Treffer von 74, beide harmlos** — «Mit drei Intensitätsstufen lässt sich die
+**Behandlung** individuell anpassen» und «**Photon-Behandlung** mit farbigem Licht». Beides
+beschreibt die Anwendung des Geräts, nicht die Heilung eines Zustands.
+
+Das ist der Beleg, der bisher fehlte: die Textbereinigung vom 27.12.2026 hat gehalten, und
+die Lücke lag tatsächlich allein im Bild. Bis hierher war das eine Annahme.
