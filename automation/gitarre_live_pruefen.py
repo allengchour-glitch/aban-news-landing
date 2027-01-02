@@ -80,10 +80,16 @@ def unterricht(browser, soll, revision):
         pruefe(seite.locator("#fBilanz").is_hidden(), "Wertung ohne Messung")
         for ziel, auswahl in (("queen", "#fSchritte #fZeigen"), ("song", "#fSongSuche"),
                               ("anpassen", "#fzStil"), ("zupfen", "[data-zupf=zupfen]"),
+                              ("kurz", "#fKurzwechselbass"), ("stimmen", "#ftStart"),
                               ("uebungen", "#fkListe [data-kurs=wechselbass]")):
             r = seite.goto(DOMAIN + PFAD + "?daniel=" + ziel, wait_until="domcontentloaded")
             pruefe(r and r.status == 200 and versionen(r.text()) == soll, "Direktlink fehlt oder veraltet " + ziel)
             seite.locator(auswahl).wait_for()
+            if ziel == "stimmen":
+                pruefe(seite.locator("#ftSaiten button").count() == 6, "Unvollständiges Stimmgerät")
+                seite.select_option("#ftPreset", "dropd")
+                pruefe("73,4" in seite.inner_text("#ftFrequenz"), "Tiefe D-Saite fehlt")
+                print("::notice::Stimmgerät mit sechs Saiten und Drop D erreichbar")
             pruefe(seite.evaluate("!Sound.kontext()"), "Tonstart beim Öffnen von " + ziel)
         alle = seite.locator("#fkListe [data-kurs]")
         anzahl = alle.count()

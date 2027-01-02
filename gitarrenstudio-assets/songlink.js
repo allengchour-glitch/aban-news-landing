@@ -47,6 +47,19 @@ window.Songlink=(()=>{
       return {video:id,start,url:'https://www.youtube.com/watch?v='+id+(start?'&t='+start+'s':'')};
     }
     if(u.protocol!=='https:' || !/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(host))throw Error();
+    if(/(^|\.)facebook\.com$/.test(host)||host==='fb.com'||host==='fb.watch'){
+      // Facebook teilt Seiten, keine Tondateien. Reel- und Freigabelinks
+      // funktionieren über den Pfad. Bei Watch gehört die Video-ID zur URL.
+      const ziel=new URL(host==='fb.watch'?'https://fb.watch':'https://www.facebook.com');
+      ziel.pathname=u.pathname.replace(/^\/reels\/(\d+)\/?$/,'/reel/$1/');
+      const schluessel=/^\/(?:watch\/?|video\.php)$/.test(u.pathname)?['v']:
+        /^\/(?:profile|story|permalink|photo)\.php$/.test(u.pathname)?['id','story_fbid','fbid']:[];
+      for(const key of schluessel){
+        const wert=u.searchParams.get(key);
+        if(/^\d{1,24}$/.test(wert))ziel.searchParams.set(key,wert);
+      }
+      return {dienst:'facebook.com',url:ziel.href,start:0};
+    }
     if(/(^|\.)tiktok\.com$/.test(host)){
       const domain=u.hostname;
       const direkt=['www.tiktok.com','tiktok.com','m.tiktok.com'].includes(domain);
