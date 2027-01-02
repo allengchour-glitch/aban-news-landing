@@ -225,3 +225,44 @@ Variante bei CJ nach.
 bleibt.** Ein Fall wird erst dann zum Fehler, wenn der Farbname ein Merkmal benennt, das
 am Produkt kaum zu sehen ist: goldene **Ziffern** auf einer schwarzen Uhr, ein blauer
 **Leuchtring** an einem grauen Kopfhörer, ein farbiger **Deckel** an einer schwarzen Ladebox.
+
+## Runde 3 (2.1.2027): das fehlende Foto liegt beim Lieferanten — 22 Farben versorgt
+Die früheren Runden liessen Fälle liegen mit der Begründung «kein Foto der zweiten Farbe in
+der Galerie». **Das war die falsche Quelle.** CJ führt zu jeder Variante ein eigenes
+`variantImage`, das beim Import oft nicht mitkam.
+
+Neu gemessen (`doppelbild.mjs`, 65 882 Produkte, `vollstaendig: ja`):
+**26 Produkte, bei denen zwei Farben ein Bild teilen, 12 mit einer Farbe ganz ohne Bild** —
+zusammen **38 Produkte mit 75 offenen Farben**.
+`cjfarbbild.mjs` (nur lesend) fragt für jede offene Farbe über **dieselbe Artikelnummer**
+beim Lieferanten nach: **für alle 75 liegt dort ein Bild.**
+
+### 🚨 Die passende Artikelnummer heisst nicht, dass das Bild die Farbe zeigt
+Von 75 Vorschlägen blieben nach zwei Filtern **22** übrig:
+1. **Mechanisch:** gehört dieselbe CJ-Bildadresse mehreren Varianten, ist sie kein
+   Farbfoto, sondern ein Gruppenbild → 44 Vorschläge verworfen.
+2. **Am Bild:** von den 31 verbliebenen waren **9 unbrauchbar** — Werbegrafik mit
+   englischem Text («25W fast charging», «Waterproof and dustproof»), Verpackungsfoto,
+   Spiegelselfie, oder schlicht die falsche Farbe: «Grau» zeigte eine **schwarze** Tasche
+   mit aufgeschriebenem «Grey», «Gelb» eine **orange** Bohrhilfe im Karton.
+
+**LIVE, zurückgelesen: 22 Farben in 12 Produkten** (`cjbildladen.mjs`, Sicherung in
+`sicherung-cjbilder.json`, Rücknahme `zurueck`). Gegenprobe über **alle 53 Farben dieser
+12 Produkte**: keine teilt mehr ein Bild, keine ist ohne, und jedes Foto zeigt die
+benannte Farbe.
+
+### 🚨 Der Fehler, den die erste Fassung gemacht hat
+Sie übersprang eine Farbe, sobald deren Bild keiner anderen Farbe mehr gehörte. Das ist
+falsch: teilten A und B ein Bild und bekommt **A** ein neues, bleibt **B** das alte — und das
+zeigte vielleicht A. Genau so geschehen bei der Paar-Quarzuhr: «Silber-Weiss» trug nach dem
+ersten Lauf das **bicolor** Foto von «Gold-Weiss». Jetzt wird jeder geprüfte Planeintrag
+gesetzt; übersprungen wird nur, was schon aus derselben Quelle stammt.
+→ **Lehre: «trägt jetzt ein Bild allein» ist kein Beweis, dass es das richtige ist.**
+
+### Offen geblieben
+- **26 Produkte**, deren CJ-Bild ein Gruppenbild ist oder die benannte Farbe nicht zeigt.
+  Dort hilft nur ein Foto vom Lieferanten — eine Frage an CJ, keine Datenkorrektur.
+- `blumen-katzennapf-aus-keramik-616100` «Violett»: **weder Shop noch CJ haben ein violettes
+  Foto**; die Variante zeigt weiter den rosa Napf.
+- Zwei Fahrradlampen-Fotos tragen klein «Black red» bzw. «Black white». Eine Farbangabe ist
+  kein Werbetext, darum übernommen — bei einer Google-Bildsperre hier zuerst nachsehen.
