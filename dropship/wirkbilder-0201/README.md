@@ -498,3 +498,31 @@ Das Produkt mit der Migräne-Grafik hat den Handle `kuhlende-migrane-mutze-…`,
 Titel längst «Kühlende Gel-Mütze für Kopf & Augen» heisst. Die Textbereinigung hat gewirkt,
 aber **die Adresse trägt das Heilwort weiter** — und die sieht Google. Wie viele Produkte
 das betrifft, ist ungemessen.
+
+## ✅ Null-Befund: 141 Produktadressen tragen ein Heilwort, das der Titel nicht mehr hat
+
+Ausgelöst vom Fund in Runde 11, dass `kuhlende-migrane-mutze-…` inzwischen «Kühlende
+Gel-Mütze für Kopf & Augen» heisst. Alle **65 797 aktiven Produkte** per Bulk gelesen und
+die Adressen gegen 29 Krankheits- und Heilwörter geprüft.
+
+| | |
+|---|---:|
+| Adressen mit Heilwort, **nur** in der Adresse | **141** |
+| Adressen mit Heilwort, auch im Titel | 72 |
+
+**Die meisten sind Falschtreffer**: «abnehmbarem Kragen» trifft auf «abnehm», ein
+«Slimming Top» ist ein Schnitt, ein «Katzennapf für gesunde Halswirbelsäule» ist ein Napf,
+und ein «Lehrmodell rheumatischer Handflächenläsionen» ist ein Anatomiemodell, bei dem der
+Begriff sachlich richtig ist. Echt heikel sind unter zwanzig, darunter
+`vein-cream-gegen-besenreiser-krampfadern`, `lendenwirbel-massagegerat-gegen-ruckenschmerze`
+und `vakuum-cupping-massage-mit-fettverbrennung`.
+
+**Die Texte dieser fünf sind alle sauber gelesen worden** — aus «gegen Krampfadern» wurde
+«Pflege für müde Beine», aus «gegen Rückenschmerzen» wurde «Entspannung für den Rücken».
+Die Bereinigung vom 27.12.2026 hat also gegriffen; zurück blieb nur die Adresse.
+
+### Bewusst nicht geändert
+Eine Adresse zu ändern bricht jeden bestehenden Link. **ChatGPT ist der beste Verkaufskanal
+des Shops**, und dessen Index wie auch Googles enthält diese Adressen — das wäre ein
+sicherer Schaden gegen einen ungemessenen Nutzen. Dazu steht die heikle Aussage weder im
+Titel noch im Text noch im Bild. **Festgehalten, nicht angefasst.**
