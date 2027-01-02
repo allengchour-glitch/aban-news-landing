@@ -36,6 +36,7 @@ jobs:
           sparse-checkout: |
             /tools/shop_selfcheck.py
             /automation/stripe_sync.py
+            /notfall-ordner.html
             /shop.html
             /danke-kit.html
             /functions/api/kit-download.js

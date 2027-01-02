@@ -140,17 +140,36 @@ def kaufziel(status: dict, cents: int, currency: str) -> str:
     return link if isinstance(link, str) else ""
 
 
+def seitenangebot(pfad: Path, kennung: str) -> tuple[dict, str]:
+    """Das eindeutig ausgezeichnete Produkt und den sichtbaren Preis zusammen lesen."""
+    seite = pfad.read_text(encoding="utf-8")
+    produkt, = re.findall(rf'<script\b[^>]*\sid="{re.escape(kennung)}"[^>]*>(.*?)</script>', seite, re.S)
+    sichtbar, = re.findall(r'<div class="price">\s*([^<]+)<small>', seite)
+    return json.loads(produkt), sichtbar.strip()
+
+
+def notfall_angebot_passt(kit: dict, seite: Path) -> bool:
+    """Dieselben Angebotsgrenzen wie beim deutschen Kaufknopf, ohne Beträge zu runden."""
+    try:
+        produkt, sichtbar = seitenangebot(seite, "ordner-produkt")
+        angebot = produkt["offers"]
+        return (kit.get("slug") == "notfall-ordner" and kit.get("standalone") is True and not kit.get("bundle")
+                and isinstance(kit.get("title"), str) and bool(kit["title"].strip())
+                and type(kit.get("price_cents")) is int and kit["price_cents"] == 1900
+                and isinstance(kit.get("currency"), str) and kit["currency"].upper() == "EUR"
+                and produkt["@type"] == "Product" and angebot["@type"] == "Offer"
+                and angebot["priceCurrency"] == "EUR" and angebot["price"] == "19" and sichtbar == "19 €")
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def workbook_preis_passt(kit: dict) -> bool:
     """Die eigene Verkaufsseite des Workbooks und der Shop müssen dasselbe anbieten."""
     if type(kit.get("price_cents")) is not int or not isinstance(kit.get("currency"), str):
         return False
     try:
-        seite = (REPO / "ki-sichtbarkeit-audit.html").read_text(encoding="utf-8")
-        # Genau das Produkt, das auch der Kaufknopf liest. Bei fehlender oder
-        # doppelter Auszeichnung bleibt der E-Mail-Weg bestehen.
-        produkt, = re.findall(r'<script\b[^>]*\sid="workbook-produkt"[^>]*>(.*?)</script>', seite, re.S)
-        sichtbar, = re.findall(r'<div class="price">\s*([^<]+)<small>', seite)
-        angebot = json.loads(produkt)["offers"]
+        produkt, sichtbar = seitenangebot(REPO / "ki-sichtbarkeit-audit.html", "workbook-produkt")
+        angebot = produkt["offers"]
         preis = angebot["price"]
         waehrung = angebot["priceCurrency"]
     except (OSError, ValueError, KeyError, TypeError):
@@ -203,8 +222,26 @@ def main() -> int:
     products = []
     SYM = {"eur": "€", "chf": "CHF ", "usd": "$"}
     created = 0
+    ordner = [k for k in catalog if k["slug"] == "notfall-ordner"]
     for kit in catalog:
-        slug, title = kit["slug"], kit["title"]
+        slug = kit["slug"]
+        if slug == "notfall-ordner":
+            if (len(ordner) != 1 or catalog_path.name == "kit-catalog-en.json"
+                    or args.danke != "/danke-kit.html"
+                    or not notfall_angebot_passt(kit, REPO / "notfall-ordner.html")):
+                print("::warning::Notfall-Ordner ausgelassen. Deutsche Einzelzuordnung, "
+                      "Verkaufsseite und Rückkehr prüfen. Kein Stripe-Aufruf für den Ordner.")
+                continue
+            # Ein Widerspruch ist keine Freigabe für eine Preisänderung oder Linkabschaltung.
+            if slug in state and kit.get("available", True) is True:
+                ziel = kaufziel(state[slug], kit["price_cents"], kit["currency"].lower())
+                if (not re.fullmatch(r"https://buy\.stripe\.com/[A-Za-z0-9]+", ziel)
+                        or any(s != slug and isinstance(v, dict) and v.get("link") == ziel
+                               for s, v in state.items())):
+                    print("::warning::Notfall-Ordner ausgelassen. Gespeichertes Kaufziel prüfen. "
+                          "Status und Preis bleiben erhalten.")
+                    continue
+        title = kit["title"]
         if slug == "ki-sichtbarkeit-audit" and not workbook_preis_passt(kit):
             print("::warning::Audit-Workbook ausgelassen. Betrag und Währung auf der Verkaufsseite "
                   "und im Katalog abgleichen. Kein Stripe-Aufruf für das Workbook.")

@@ -103,6 +103,14 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Kaufziel des deutschen Notfall-Ordners
+
+GEMESSEN am 02.01.2027 mit simulierten Antworten. Widersprüche bei Preis
+oder Zuordnung halten den Ordner vor dem Stripe-Aufruf zurück.
+Die bestehenden Kaufziele blieben beim lokalen Export gleich.
+Katalogfreigabe und eigener Zahlungslink fehlen weiterhin.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#notfall-ordner-vor-dem-stripe-abgleich-prüfen).
+
 ## Codex · Notfall-Ordner im geschützten Paketbau
 
 GEMESSEN am 01.01.2027 mit privatem Testkatalog. Die deutsche Vollversion

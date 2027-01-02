@@ -17,15 +17,17 @@ const artikel = {slug:'notfall-ordner', title:'Der Notfall-Ordner', price:'€19
 let anzahl = 0;
 
 async function pruefen(name, {ziel=link, liste=[artikel], config={}, status=200, fehler=false,
+                             anzahlProdukte=1, anzahlPreise=1,
                              sichtbar=preis, daten=produkt, erlaubt=false, abrufe, redirected=false} = {}) {
   const knopf = {href:mail, textContent:text};
   const elemente = {buybtn:knopf, bestellhinweis:{}, direktkauf:{hidden:true},
     checkout:{}, 'ordner-produkt':{textContent:daten}};
   const document = {
     getElementById:id=>html.includes('id="' + id + '"') ? elemente[id] : null,
-    querySelector:s=>s === '.buybox .price' ? {firstChild:{nodeValue:sichtbar}} : null
+    querySelectorAll:s=>s === '#ordner-produkt' ? Array(anzahlProdukte).fill(elemente['ordner-produkt']) :
+      s === '.buybox .price' ? Array(anzahlPreise).fill({firstChild:{nodeValue:sichtbar}}) : []
   };
-  const window = {ABAN_CHECKOUT:{NOTFALL_BUY_URL:ziel, ...config}};
+  const window = {ABAN_CHECKOUT:{...config, NOTFALL_BUY_URL:ziel}};
   const aufrufe = [];
   const fetch = async url => {
     aufrufe.push(url);
@@ -47,6 +49,16 @@ for (const ziel of ['', ' ', {}, '/shop', '#', 'http://buy.stripe.com/Test', lin
   await pruefen('Unbrauchbare Konfiguration', {ziel, abrufe:0});
 }
 await pruefen('Eindeutig', {erlaubt:true, abrufe:1});
+for (const p of [{bundle:true}, {available:false}, {available:null}, {available:'true'}]) {
+  await pruefen('Keine freigegebene Einzelausgabe', {liste:[{...artikel,...p}]});
+}
+for (const n of [0,2]) {
+  await pruefen('Produkt nicht eindeutig', {anzahlProdukte:n, abrufe:0});
+  await pruefen('Preis nicht eindeutig', {anzahlPreise:n, abrufe:0});
+}
+for (const typ of ['Product', 'Offer']) {
+  await pruefen('Falscher Typ ' + typ, {daten:produkt.replace('"' + typ + '"', '"Thing"'), abrufe:0});
+}
 for (const p of [{slug:'emergency-binder'}, {buy:''}, {buy:link+'2'}, {price:'CHF 19'}, {price:'€29'}, {price:19}]) {
   await pruefen('Fremdes Angebot oder falscher Preis', {liste:[{...artikel,...p}]});
 }
@@ -73,6 +85,10 @@ const ziel = config.NOTFALL_BUY_URL;
 assert.equal(typeof ziel, 'string');
 const liste = JSON.parse(readFileSync(new URL('data/shop-products.json', datei), 'utf8'));
 await pruefen('Tatsächliche Shopzuordnung', {ziel, liste, config, erlaubt:!!ziel, abrufe:ziel ? 1 : 0});
+const karte = liste.find(p => p.slug === 'notfall-ordner' && p.buy);
+if (karte && !ziel) {
+  await pruefen('Shopkarte vor der Freischaltung', {ziel:karte.buy, liste, config, erlaubt:true, abrufe:1});
+}
 
 async function pruefeAnfrage(html, mail, betreff, manuell) {
   const anfrage = new URL(mail);

@@ -164,12 +164,12 @@ def pruefe_stripe_shop(text):
     ok(len(schritte) == 3 and schritte[0].get("uses", "").startswith("actions/checkout@")
        and checkout.get("persist-credentials") is False and "env" not in schritte[0] and "ref" not in checkout,
        "Nur auschecken und prüfen, ohne gespeicherten Git-Zugang")
-    dateien = {"/tools/shop_selfcheck.py", "/automation/stripe_sync.py", "/shop.html",
+    dateien = {"/tools/shop_selfcheck.py", "/automation/stripe_sync.py", "/shop.html", "/notfall-ordner.html",
                "/danke-kit.html", "/functions/api/kit-download.js"}
     dateien.update(f"/data/{name}{sprache}.json" for name in ("kit-catalog", "shop-products", "stripe-state")
                    for sprache in ("", "-en"))
     ok(checkout.get("sparse-checkout-cone-mode") is False and set(checkout.get("sparse-checkout", "").split()) == dateien,
-       "Lesetest braucht beide Kataloge, Exporte und Zuordnungen, keine Paketdateien")
+       "Lesetest braucht beide Kataloge, Exporte, Zuordnungen und die öffentliche Ordnerseite, keine Paketdateien")
     for auswahl, option in (("workbook-pruefen", "--stripe-link ki-sichtbarkeit-audit"),
                             ("kaufziele-pruefen", "--stripe-kaufziele")):
         treffer = [s for s in schritte[1:] if s.get("if") == f"inputs.modus == '{auswahl}'"]
