@@ -1,37 +1,142 @@
 [
- "15447923917185",
- "15448821498241",
- "15448946704769",
- "15449433145729",
- "15450829357441",
- "15450829881729",
- "15450830733697",
- "15450833551745",
- "15450834370945",
- "15450834731393",
- "15450835943809",
- "15450836664705",
- "15450836697473",
- "15450839515521",
- "15450847805825",
- "15450848657793",
- "15450854261121",
- "15450857865601",
- "15452605481345",
- "15454201905537",
- "15495048495489",
- "15495118389633",
- "15503116337537",
- "15509836661121",
- "15519830147457",
- "15523129852289",
- "15523222847873",
- "15523936797057",
- "15525457953153",
- "16604931555719",
- "16770789900679",
- "16775649100167",
- "16778356031879",
- "16793750110599",
- "16803743596935"
+ {
+  "angebot": "15447923917185",
+  "titel": "Intelligente USB-Heizhandschuhe für den Winter Pink, Digitalanzeige, Dritter Gan"
+ },
+ {
+  "angebot": "15448821498241",
+  "titel": "Wiederaufladbare LED-Gesichtsmaske"
+ },
+ {
+  "angebot": "15448946704769",
+  "titel": "Jagd- und Spielversteck für Katzen | LuxeStyle CH Rosa / Anleitung auf Englisch"
+ },
+ {
+  "angebot": "15449433145729",
+  "titel": "Augenbrauen-Stempel-Kit wasserfest & natürlich Grau / Bogenform / 2 Stück"
+ },
+ {
+  "angebot": "15450829357441",
+  "titel": "Kabellose Ladestation mit dimmbarem Nachtlicht Weiss"
+ },
+ {
+  "angebot": "15450829881729",
+  "titel": "Kühlende Liegematte für Haustiere Blau Set / 50×40cm"
+ },
+ {
+  "angebot": "15450830733697",
+  "titel": "Warme Leggings für den Winter Schwarz · 3 Stück / L"
+ },
+ {
+  "angebot": "15450833551745",
+  "titel": "Roboterhund für Kinder mit Fernbedienung und Akku Weiss mit Pink"
+ },
+ {
+  "angebot": "15450834370945",
+  "titel": "Gaming-Maus A867 mit Kabel, 7 Tasten und RGB-Licht Standard"
+ },
+ {
+  "angebot": "15450834731393",
+  "titel": "Hüpfender Plüsch-Hummer, elektrisches Katzenspielzeug Hummer, zufällige Farbe, 3"
+ },
+ {
+  "angebot": "15450835943809",
+  "titel": "Hai-Slippers mit herausnehmbarem Plüschfutter | LuxeStyle CH Hellgrau / 36/37"
+ },
+ {
+  "angebot": "15450836664705",
+  "titel": "Smart LED Schranklicht mit Uhr und Sensor Bewegungssensor"
+ },
+ {
+  "angebot": "15450836697473",
+  "titel": "Beheizbare Wimpernzange mit 2 Temperaturstufen, USB Weiss, 2 Stück"
+ },
+ {
+  "angebot": "15450839515521",
+  "titel": "Elektrischer Springball für Hunde mit LED-Ring Nur Ersatzschale, Orange"
+ },
+ {
+  "angebot": "15450847805825",
+  "titel": "Gefütterte Haussocken mit Noppen an der Sohle | LuxeStyle CH Grau / 3 Paar / 35–"
+ },
+ {
+  "angebot": "15450848657793",
+  "titel": "2-in-1 Damenrasierer für sanfte Körperpflege Pink · 2 Stück, USB"
+ },
+ {
+  "angebot": "15450854261121",
+  "titel": "Universal Haustierbett für alle Jahreszeiten | LuxeStyle CH Schwarz / S"
+ },
+ {
+  "angebot": "15450857865601",
+  "titel": "Nackenmassagegerät, Knet- oder Klopfmassage Beige, Knetmassage, Tasten Englisch"
+ },
+ {
+  "angebot": "15452605481345",
+  "titel": "3D-Teddy-Nachtlampe mit Farbwechsel Ballon, weisser Sockel / Bunter Touch"
+ },
+ {
+  "angebot": "15454201905537",
+  "titel": "Leder-Uhrbox Grau"
+ },
+ {
+  "angebot": "15495048495489",
+  "titel": "Kabellose 5-in-1-Ladestation mit Wecker Weiss / Für Apple Watch"
+ },
+ {
+  "angebot": "15495118389633",
+  "titel": "Elektrisches Augenmassagegerät mit Rotlicht | LuxeStyle CH"
+ },
+ {
+  "angebot": "15503116337537",
+  "titel": "Multifunktionaler Fitness-Expander 2-20kg Blau / Grau"
+ },
+ {
+  "angebot": "15509836661121",
+  "titel": "Wand-Organizer zum Aufhängen mit 2 oder 3 Fächern Elegant Grau / 3Levels"
+ },
+ {
+  "angebot": "15519830147457",
+  "titel": "Business Travel Rucksack mit Laptopfach | LuxeStyle CH Armeegrün"
+ },
+ {
+  "angebot": "15523129852289",
+  "titel": "PC-Soundbar mit Bluetooth und Klinkenanschluss | LuxeStyle CH Mit Bluetooth, ohn"
+ },
+ {
+  "angebot": "15523222847873",
+  "titel": "Hundehalsband mit Fliege oder passende Leine Halsband, Orange / XS"
+ },
+ {
+  "angebot": "15523936797057",
+  "titel": "Wandtuch 150 × 170 cm mit Mandala und mehr, 99 Motive | LuxeStyle CH Motiv 58"
+ },
+ {
+  "angebot": "15525457953153",
+  "titel": "Wasserfester Lippenstift mit Spiegel | LuxeStyle CH Nude 02"
+ },
+ {
+  "angebot": "16604931555719",
+  "titel": "Fitness-Hantel zum Befüllen Rosa"
+ },
+ {
+  "angebot": "16770789900679",
+  "titel": "Nagelknipser mit Doppel-Federklemme | LuxeStyle CH"
+ },
+ {
+  "angebot": "16775649100167",
+  "titel": "Gua-Stein Gesichtsmassage-Set · 2-teilig | LuxeStyle CH"
+ },
+ {
+  "angebot": "16778356031879",
+  "titel": "4G-Smartwatch für Kinder · 1,4′′ Display | LuxeStyle CH"
+ },
+ {
+  "angebot": "16793750110599",
+  "titel": "Ring aus Wolframstahl mit Opal und Abalonmuschel | LuxeStyle CH"
+ },
+ {
+  "angebot": "16803743596935",
+  "titel": "Taillen-Rücken-Massagegerät mit Wärme | LuxeStyle CH"
+ }
 ]
