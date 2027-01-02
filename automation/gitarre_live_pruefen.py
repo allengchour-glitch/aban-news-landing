@@ -111,7 +111,7 @@ def unterricht(browser, soll, revision):
                 seite.tap("#fTeile button[aria-label=Duett]")
                 seite.locator("#fokus.fDuett.spielzeit #fLauf").wait_for()
                 seite.tap("#fPersLos")
-                seite.reload(wait_until="domcontentloaded")
+                seite.goto(DOMAIN + PFAD + "?daniel=weiter", wait_until="domcontentloaded")
                 seite.locator("#fPersLos span:text-is('Fortsetzen')").wait_for()
                 pruefe("Duett · Fingerstyle" in seite.inner_text("#fLektion"), "Persönliche Übung verloren")
                 print("::notice::Geisterhand, laufende Tabs, 20 Minuten Fingerstyle und Fortsetzen im Duett geprüft")

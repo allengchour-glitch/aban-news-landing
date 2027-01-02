@@ -2088,7 +2088,9 @@ function persStopp(){
  root.classList.remove('laeuft');meldung('Korrektur');mikroText();
 }
 function persEnde(){
- persStopp();person=null;persTasten();
+ persStopp();
+ if(ged.offen?.aktiv){ged.offen.aktiv=false;persMerken()}
+ person=null;persTasten();
  root.classList.remove('fFrei','fDuett');
  saitenWahl(vorherBrett,false);
  bild.griff(P.istBeat(kurs.pattern)?'M':kurs.chords[takt]);
@@ -2167,7 +2169,7 @@ async function persStart(){
  if(!person)return;
  persStopp();hinweis();laeuft=true;
  const n=nummer,s=ged.offen,w=ged.wahl;
- D.abschnitt(ged);persBild();persMerken();
+ s.aktiv=true;D.abschnitt(ged);persBild();persMerken();
  el('Pult').scrollTop=0;
  try{
    kopf('Deine Stunde',D.stil[s.art],persZeile(),person.text);
@@ -2185,6 +2187,7 @@ async function persStart(){
      pruefen(n);
      D.abschnitt(ged);persBild();
      const a=person,neu=s.teil!==zuletzt,duett=s.teil===3;
+     if(neu&&zuletzt>=0)persMerken();
      zuletzt=s.teil;
      if(duett&&ohr.aktiv){ohr.stop();mikroText()}
      if(a.blind)blind(true);
@@ -2249,18 +2252,25 @@ el('Planen').onclick=el('Dauer').onclick=planen;
 el('BandFrei').onclick=()=>persOeffnen({frei:true,band:ged.wahl.band==='aus'?'auto':ged.wahl.band},true);
 el('Meine').onclick=()=>persOeffnen({frei:false},true);
 el('PersLos').onclick=()=>laeuft?persPause():persStart();
-el('PersZu').onclick=startseite;
+function persZurueck(){
+ const adresse=new URL(location.href);
+ if(['stunde','geisterhand','frei','band'].includes(adresse.searchParams.get('daniel'))){
+   adresse.searchParams.delete('daniel');pfad(adresse.pathname+adresse.search+adresse.hash);
+ }
+ startseite();
+}
+el('PersZu').onclick=persZurueck;
 el('Geist').onclick=geistWechsel;
 el('PersWeiter').onclick=()=>persTeil(Math.min(3,ged.offen.teil+1));
 el('PersLangsam').onclick=()=>{
  const an=laeuft;
- persStopp();ged.offen.tempo=tempo(ged.offen.tempo-6);persMerken();
+ persStopp();ged.offen.tempo=tempo(ged.offen.tempo-6);ged.offen.aktiv=true;persMerken();
  if(an)persStart();else persPause('Wir nehmen uns etwas mehr Zeit für diese Stelle.');
 };
 el('PersNochmal').onclick=persStart;
 
 if(window.DanielSaiten){
- el('TabWahl').hidden=false;el('TabWahl').onclick=()=>person?startseite():saitenWahl(!saitenAn);
+ el('TabWahl').hidden=false;el('TabWahl').onclick=()=>person?persZurueck():saitenWahl(!saitenAn);
  const wunsch=new URLSearchParams(location.search).get('daniel');
  saitenWahl(saitenAn||['saiten','ghostfret'].includes(wunsch),false);
 }
@@ -2325,7 +2335,7 @@ window.addEventListener('keydown',e=>{
  }
  if(e.key==='Escape'&&!el('Form').hidden){wunschfeld(false);el('WunschAuf').focus()}
  else if(e.key==='Escape'&&(laeuft||aufnahme))pause();
- else if(e.key==='Escape'&&person)startseite();
+ else if(e.key==='Escape'&&person)persZurueck();
  if(e.key===' '&&e.target===document.body&&!e.repeat){e.preventDefault();el(person?'PersLos':'Start').click()}
  if(e.target.closest('#fokus')||e.target===document.body)e.stopPropagation();
 },true);
@@ -2347,7 +2357,10 @@ if(document.documentElement.classList.contains('fokusAn')){
  const q=new URLSearchParams(location.search);
  const geteilt=q.get('songurl')||q.get('geteilt')||q.get('titel');
  if(!geteilt&&q.get('daniel')==='einfach')schrittStart(true,true);
- if(!geteilt&&q.get('daniel')==='weiter'&&(startwahl()==='einzeln'||passendeStelle()?.art==='einzeln'))inRuhe(true);
+ // Nur die zuletzt aktive Stunde automatisch öffnen. Eine bewusste Rückkehr
+ // zur Übersicht lässt das Lesezeichen für den nächsten Start trotzdem stehen.
+ if(!geteilt&&ged.offen?.aktiv&&(!q.has('daniel')||q.get('daniel')==='weiter'))persOeffnen(null);
+ else if(!geteilt&&q.get('daniel')==='weiter'&&(startwahl()==='einzeln'||passendeStelle()?.art==='einzeln'))inRuhe(true);
  if(!geteilt&&q.get('daniel')==='song')songWahl();
  if(!geteilt&&q.get('daniel')==='uebungen')bibliothek();
  if(!geteilt){

@@ -79,7 +79,7 @@ window.DanielStunde=(()=>{
    return {werte,stunden:int(d.stunden,0,1e6,0),wahl:{min:int(d.wahl?.min,1,60,5),stil:wahl(d.wahl?.stil,stil,'auto'),
      band:wahl(d.wahl?.band,band,'auto'),stufe:int(d.wahl?.stufe,-1,2,-1),frei:d.wahl?.frei===true},
      offen:offen&&Object.hasOwn(stil,offen.art)&&offen.art!=='auto'&&(offen.art!=='lied'||lied(offen.kurs))?{
-       art:offen.art,level:int(offen.level,0,2,0),tempo:int(offen.tempo,40,156,56),zeit:int(offen.zeit,0,3600000,0),
+       art:offen.art,aktiv:offen.aktiv===true,level:int(offen.level,0,2,0),tempo:int(offen.tempo,40,156,56),zeit:int(offen.zeit,0,3600000,0),
        nr:int(offen.nr,0,1e5,0),feld:int(offen.feld,0,31,0),teil:int(offen.teil,0,3,0),manuell:int(offen.manuell,0,3,-1),fehler:int(offen.fehler,0,3,0),
        n:int(offen.n,0,1e5,0),gut:int(offen.gut,0,1e5,0),serie:int(offen.serie,0,3,0),
        kurs:offen.art==='lied'?lied(offen.kurs):null}:null};
@@ -101,7 +101,7 @@ window.DanielStunde=(()=>{
    const level=w.stufe<0&&alt?.folge>=4?Math.min(2,basis+1):basis;
    const tempo=int(wunsch.bpm,40,156,alt?.tempo??(art==='lied'?kurs.bpm:[56,72,92][level]));
    d.wahl=w;
-   d.offen={art,level,tempo,zeit:0,nr:0,feld:Math.max(0,alt?.schwach??0),teil:w.frei?3:0,manuell:-1,fehler:0,n:0,gut:0,serie:0,
+   d.offen={art,aktiv:false,level,tempo,zeit:0,nr:0,feld:Math.max(0,alt?.schwach??0),teil:w.frei?3:0,manuell:-1,fehler:0,n:0,gut:0,serie:0,
      kurs:art==='lied'?lied(kurs):null};
    return d.offen;
  }

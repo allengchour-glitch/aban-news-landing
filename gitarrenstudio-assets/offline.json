@@ -1,12 +1,12 @@
 {
-  "version": "732fbbd6cfb81c6ef7b6",
-  "bytes": 175272202,
+  "version": "38e1f54549ac7c3a8a44",
+  "bytes": 175272906,
   "count": 386,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 69074,
-      "sha256": "6d9a62ee1590a898ee5ad7305aa59f69ccc8057b1d32e2b1f4b0ea63cb8494e7"
+      "sha256": "0d1975b7b1a3df72e91f2a636ae79fd9876c225a3046112d75204c59917d5251"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -470,8 +470,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-stunde.js",
-      "bytes": 13682,
-      "sha256": "4c38035a665ff04853eecbce15d0c0d490a5b50ddc6d01439cc2f51af05bb0cb"
+      "bytes": 13719,
+      "sha256": "85bf1767221c074a51f66dc772636b417bbf0065f819d46c3d7202388d361f70"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-technik.js",
@@ -500,8 +500,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus.js",
-      "bytes": 114338,
-      "sha256": "cb08e3fcd0e1e2d658d06245a2bdabc7b5b715732cfd84b16ee75f2c71e3070c"
+      "bytes": 115005,
+      "sha256": "d759d42ec0cdedf45706db594b4182a8bbed5c77072dfe33f11b3fc3e1bb3112"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",
