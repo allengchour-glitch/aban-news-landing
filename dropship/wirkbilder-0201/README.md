@@ -97,6 +97,36 @@ Nach dem Schreiblauf `zurueck` aufzurufen macht die Arbeit rückgängig — es m
 «↩ 1 Bilder zurueck», und die Bilder hingen wieder dran. Die Gegenprobe ist **`pruefen`**:
 sie liest frisch und meldet «schon erledigt». Nach dem erneuten Schreiben so bestätigt.
 
+## ✅ Runde 4: acht Bilder in vier Produkten, darunter eine fremde Arzneimittelzulassung
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Gesichtsmassagegerät Mikrostrom | 2 | «Face Slimming Artifact» mit Sinnbildern Thin Chin, **Fat burning**, Reduce edema — zweimal in der Galerie |
+| Retinol-Feuchtigkeitscreme | 1 | «Retinol is the **#1 dermatologist-recommended** skin care ingredient today» |
+| Beauty-Kissen | 1 | Vergleichstafel «Our home VS **Other people's**» mit «Reduce facial compression» und «Cervical pain» |
+| Repair Lotion | 4 | «Thicken the barrier and **relieve allergies**», ein **Vorher-Nachher-Bild**, «Various skin injuries», und eine **chinesische Arzneimittelzulassung** als Gütesiegel |
+
+Es bleiben 14, 4, 7 und 2 Bilder. Zurückgelesen: 4 von 4. Plan `plan-runde4.json`.
+
+### Drei neue Arten von Versprechen
+1. **Unbelegte Arztempfehlung.** «#1 dermatologist-recommended» ist keine Kosmetikwerbung mehr,
+   sondern eine Bestenbehauptung mit angeblichem Fachurteil dahinter.
+2. **Fremde Arzneimittelzulassung als Gütesiegel.** Die Repair Lotion zeigt eine
+   Registriernummer der chinesischen Arzneimittelbehörde unter «Safe to Use». Für eine
+   Schweizer Käuferin sieht das nach geprüfter Sicherheit aus und ist hier ohne Bedeutung.
+3. **Direkter Konkurrenzvergleich.** «Our home VS Other people's» stellt fremde Ware als
+   schlecht dar (herabsetzender Vergleich, UWG Art. 3 Abs. 1 Bst. e).
+
+### Ein Produkt behält nur noch zwei Bilder
+Bei der Repair Lotion trugen vier von sechs Bildern ein Versprechen. Das ist vertretbar: zwei
+ehrliche Produktfotos sind besser als sechs, von denen vier etwas versprechen, das die Lotion
+nicht halten kann. Wer hier nacharbeitet, holt bessere Fotos beim Lieferanten.
+
+### Nicht angefasst
+Ein Serum, dessen **Verpackung** «ACNE REPAIR SOLUTION» trägt (wie in Runde 2), ein
+Lieferumfang-Bild mit «3 x treatment» (gemeint sind Aufsätze) und ein Schröpfgerät, dessen
+Merkmalsliste «one key pressure relief» nennt — das ist der Druckablass, kein Heilversprechen.
+
 ## Bewusst stehen gelassen
 «Relieve dry skin», «minimize wrinkles», «brightening» auf Kosmetik sind im Handel übliche
 kosmetische Aussagen. Entfernt wurde, was eine **Krankheit oder einen Zustand zu beheben
