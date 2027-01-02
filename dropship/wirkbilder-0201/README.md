@@ -127,6 +127,32 @@ Ein Serum, dessen **Verpackung** «ACNE REPAIR SOLUTION» trägt (wie in Runde 2
 Lieferumfang-Bild mit «3 x treatment» (gemeint sind Aufsätze) und ein Schröpfgerät, dessen
 Merkmalsliste «one key pressure relief» nennt — das ist der Druckablass, kein Heilversprechen.
 
+## ✅ Runde 5: acht Bilder in fünf Produkten — und ein Befund über die Abgrenzung
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Heiss-Kalt-Gesichtsreiniger | 2 | Sinnbildtafel «Acne Removal», «Degrease»; dazu ein **Vorher-Nachher-Gesicht** «CLEAN YOUR SKIN AND IMPROVE ITS CONDITION» mit Blackhead, Acne skin, Couperose |
+| Hyaluronsäure-Gesichtspflege-Set | 1 | **Vorher-Nachher mit Prozentzahlen**: «Delicate skin +56.79%», «Moisturize +68.33%» |
+| LED-Farblicht-Pflaster | 1 | Querschnittsgrafik «Physical light replacement / Chemical stimulation», «Precise acne targeting» |
+| Gesichtsmassagegerät warm/kalt | 2 | «The more you use it, the younger it will be»; dazu «**Machine solves 7 skin problems**: shrink pores, remove fine lines, skin rejuvenation and whitening, Fade the dark circles» |
+| Gesichtsreinigungsgerät LED | 2 | «Skin Firming and Facial Reshaping», «Increase cell activity»; dazu ein Hautschicht-Querschnitt mit «VS»-Vergleich |
+
+Es bleiben 5, 5, 8, 5 und 4 Bilder. Zurückgelesen: 5 von 5. Plan `plan-runde5.json`.
+
+### 🚨 Die Prozentzahl ist das wiederkehrende Muster
+Zum dritten Mal in drei Runden: «+56.79%», «+15.94%», «−24.50%». Zwei Nachkommastellen geben
+einer erfundenen Zahl das Aussehen einer Messung. Das Kleingedruckte unter dem Bild sagt
+sogar «The data are derived from experiments and the effects vary from person to person» —
+ohne Studie, ohne Zahl der Teilnehmenden, ohne Quelle.
+→ **Jede Prozentzahl auf einem Kosmetikbild ist ein Treffer, bis eine Quelle danebensteht.**
+
+### Befund über die Abgrenzung: zwei der neun waren gar keine Kosmetik
+Unter den Treffern dieser Runde: ein **Nagelknipser** («no more dull pain in the feet») und
+ein **Hundespielzeug** («relieve stress and relieve boredom»). Beide sind über Produktart
+oder Tag in die Beauty-Menge geraten. Sie sind harmlos und wurden nicht angefasst, aber sie
+verdünnen die Trefferquote: von neun angesehenen waren nur sieben überhaupt Kosmetik.
+→ Die gemessenen 8,3 % und 8,8 % sind deshalb eher zu niedrig für echte Kosmetik.
+
 ## Bewusst stehen gelassen
 «Relieve dry skin», «minimize wrinkles», «brightening» auf Kosmetik sind im Handel übliche
 kosmetische Aussagen. Entfernt wurde, was eine **Krankheit oder einen Zustand zu beheben
