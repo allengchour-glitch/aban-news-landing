@@ -45,6 +45,7 @@ def zone(m, n=None):
     return z
 SN = {}; ST = []; TS = {'g': [], 'k': [], 'a': [], 's': []}   # Stofftafel und Ebenen je Bildersatz
 def stoffnr(name):
+    name = name if name in STOFFE else name.rsplit('.', 1)[0]   # Blender hängt bei gleichen Namen .001 an
     if name in SN: return SN[name]
     s = STOFFE[name]; hat = bool(s.get('tex') or s.get('bilder')); satz = 's' if s.get('alpha') else 'a' if s.get('tex') == 'anzeigen' else 'g' if s.get('tex') else 'k' if hat else ''
     schl = (s.get('tex') or name) if hat else None
@@ -78,7 +79,7 @@ for i, (n, ka, ort, funk) in enumerate(ZONEN):
     for r in (.2, .4, .6, .8, 1.0): S_.append(rau(C if len(S_) == 1 else C.reshape(6, g0 // 2, 2, g0 // 2, 2, 3).mean((2, 4)) if len(S_) == 2 else S_[-1], r))
     lo, hi = sp(KAST[n][:3], KAST[n][3:]); zl, zh = sp(ka[:3], ka[3:]); k['zonen'].append(dict(name=n, funk=funk, lo=zl, hi=zh, klo=lo, khi=hi, ort=[ort[0], ort[2], -ort[1]], gr=g0, mittel=float((C.mean((0, 1, 2)) * [.2126, .7152, .0722]).sum()), stufen=[P.feld(e5(x)) for x in S_]))
 # ---------------------------------------------------------------- feste Körper als Dreiecke
-SORTE = ['beton', 'metall', 'holz', 'schnee', 'sand', 'fels', 'gitter', 'grenze']; KP, KI, KS = [], [], []
+SORTE = ['beton', 'metall', 'holz', 'schnee', 'sand', 'fels', 'gitter', 'grenze']; KP, KI, KS = [], [], []; HS = 0
 def kd(P_, F_, st):
     v = len(KP); KP.extend([(p[0], p[2], -p[1]) for p in P_])
     for f in F_:
@@ -88,6 +89,7 @@ SM = {'schnee': 'schnee', 'fels': 'fels'}
 for p, n in zip(huelle[1], huelle[2]): pass
 hv = [Vector(v) for v in huelle[0]]
 for art in set(huelle[2]): kd(hv, [f for f, n in zip(huelle[1], huelle[2]) if n == art], SM.get(art, 'beton'))
+HS = len(KS)   # so viele Dreiecke gehören zur Hülle
 for q in KOLL:
     st = q.get('st', 'metall'); st = st if st in SORTE else 'metall'; m = Matrix(q['m']) if 'm' in q else Matrix()
     if q['art'] == 'kasten': quader(q['a'], q['b'], m, st)
@@ -96,5 +98,5 @@ for q in KOLL:
     elif q['art'] == 'schraeg': l, d, h = q['l'], q['dz'], q['h']; E = [m @ Vector(p) for p in ((0, -.03, 0), (l, -.03, d), (l, -.03, d + h), (0, -.03, h), (0, .03, 0), (l, .03, d), (l, .03, d + h), (0, .03, h))]; kd(E, [(0, 1, 2, 3), (5, 4, 7, 6), (3, 2, 6, 7), (0, 4, 5, 1), (0, 3, 7, 4), (1, 5, 6, 2)], 'gitter')
     elif q['art'] == 'netz': kd([Vector(v) for v in KN[q['ob']][0]], KN[q['ob']][1], st)
 KP = np.array(KP, np.float32); used, inv = np.unique(np.array(KI).ravel(), return_inverse=True); KP = KP[used]; k['fest'] = dict(ort=P.feld(KP), i=P.feld(inv.astype(np.uint32)), sorte=P.feld(np.array(KS, np.uint8)), sorten=SORTE); print('fest', len(KS), 'Dreiecke')
-k['spiel'] = SPIEL; P.schreiben(f'{AUS}/{NAME}.bin'); json.dump(dict(stoffe={s['name']: STOFFE[s['name']] for s in ST}, saetze=TS), open(AUS + '/stoffe.json', 'w'), indent=1); print('Zeit', round((time.time() - T0) / 60, 1), 'min', 'Ecken', sum(e['n'] for x in ('waende', 'dinge', 'schilder') for e in k[x]), 'Netze', sum(len(k[x]) for x in ('waende', 'dinge', 'schilder')), 'Dreiecke', sum(e['i']['n'] // 3 for x in ('waende', 'dinge', 'schilder') for e in k[x]), flush=True)
+k['himmel'] = json.load(open(AUS + '/himmel.json')); SPIEL['huelle'] = HS; k['spiel'] = SPIEL; P.schreiben(f'{AUS}/{NAME}.bin'); json.dump(dict(stoffe={s['name']: STOFFE[s['name']] for s in ST}, saetze=TS), open(AUS + '/stoffe.json', 'w'), indent=1); print('Zeit', round((time.time() - T0) / 60, 1), 'min', 'Ecken', sum(e['n'] for x in ('waende', 'dinge', 'schilder') for e in k[x]), 'Netze', sum(len(k[x]) for x in ('waende', 'dinge', 'schilder')), 'Dreiecke', sum(e['i']['n'] // 3 for x in ('waende', 'dinge', 'schilder') for e in k[x]), flush=True)
 bpy.ops.wm.save_as_mainfile(filepath=AUS + '/karte_gebacken.blend')

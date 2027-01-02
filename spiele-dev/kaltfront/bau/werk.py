@@ -163,6 +163,10 @@ def kanten(o, grad):
 
 
 _geladen = {}
+ZIEL = {k: int(v) for k, v in (z.split('=') for z in '''wooden_military_crate=420 ammo_box=360 cardboard_box_01=220 caged_hanging_light=620 plastic_crate_02=480 steel_frame_shelves_01=900 tool_cart=2400 mounted_fluorescent_lights=160 concrete_road_barrier_02=520 Barrel_01=720
+Barrel_02=720 barrel_03=900 hanging_industrial_lamp=640 industrial_wall_lamp=520 GreenChair_01=1300 utility_box_02=1300 utility_box_01=1100 flood_lights=1800 power_box_01=1300 vintage_radio_transceiver=2400 metal_office_desk=1300 industrial_storage_cart=1800 metal_tool_chest=1500
+hand_truck=1600 korean_fire_extinguisher_01=900 drawer_cabinet=1200 old_military_compressor=5000 portable_welding_cart=3000 drill_press_01=3000 portable_generator=2800 covered_car=5500 old_tyre=900 old_gas_mask=2000 propane_tank=1000 metal_jerrycan=900 metal_jerrycan_green=900 small_lpg_tank=900
+old_military_crate=1500 modular_industrial_pipes_01=450 wooden_crate_01=900 wooden_crate_02=900 classic_laptop=1100 cement_bag=600 medical_box=700 wall_clock=500 ladder_sectioned_01=900 metal_trash_can=800'''.split())}   # höchstens so viele Dreiecke je Stück
 
 
 def modell(datei, teile=None, ort=(0, 0, 0), dreh=(0, 0, 0), gross=1.0, rest=1.0, name=None, tausch=None, glut=None):
@@ -183,8 +187,9 @@ def modell(datei, teile=None, ort=(0, 0, 0), dreh=(0, 0, 0), gross=1.0, rest=1.0
                 else: m.name = n; _umbau(m, datei, glut, n)
         me = _verein(N, f'{datei}_{len(_geladen)}'); vorlage = bpy.data.objects.new(me.name, me); bpy.context.collection.objects.link(vorlage)
         for o in neu_: bpy.data.objects.remove(o, do_unlink=True)
+        me.calc_loop_triangles(); n = len(me.loop_triangles); rest = min(rest, ZIEL.get(datei, 1e9) / n)
         if rest < 1:
-            md = vorlage.modifiers.new('weniger', 'DECIMATE'); md.ratio = rest; anwenden(vorlage)
+            md = vorlage.modifiers.new('weniger', 'DECIMATE'); md.ratio = rest; md.use_collapse_triangulate = True; anwenden(vorlage); vorlage.data.set_sharp_from_angle(angle=math.radians(46))
         vorlage.hide_render = True; vorlage.hide_viewport = True; _geladen[key] = vorlage
     v = _geladen[key]; o = bpy.data.objects.new(name or datei, v.data); bpy.context.collection.objects.link(o)
     o.location = ort; o.rotation_euler = [math.radians(a) for a in dreh]; o.scale = (gross,) * 3 if isinstance(gross, (int, float)) else gross

@@ -165,8 +165,8 @@ def netzdaten(o, lage2=True, farbe=None, zone=None):
     for m, z in [(m, z) for m in range(len(me.materials)) for z in np.unique(zo)]:
         mat = me.materials[m]; T = tl[(mi == m) & (zo == z)]
         if not len(T): continue
-        l = T.ravel(); key = np.concatenate([np.round(co[l] * 2048), np.round(no[l] * 100), np.round(uv[l] * 4096), np.round(u2[l] * 16384), np.round(ta[l] * 60), np.round(f[l] * 64)], 1).astype(np.int32)
-        _, erst, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); e = l[erst]; aus.append(dict(stoff=mat.name, zone=int(z), co=co[e], no=no[e], ta=ta[e], uv=uv[e], u2=u2[e], f=f[e], i=inv.reshape(-1).astype(np.uint32)))
+        l = T.ravel(); key = np.concatenate([np.round(co[l] * 2048), np.round(no[l] * 100), np.round(uv[l] * 4096), np.round(u2[l] * 16384), np.round(ta[l] * 30)], 1).astype(np.int32)
+        _, erst, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); e = l[erst]; inv = inv.reshape(-1); za = np.bincount(inv, minlength=len(e))[:, None]; ff = np.stack([np.bincount(inv, f[l][:, c], len(e)) for c in range(f.shape[1])], 1).astype(np.float32) / za if f.shape[1] else f[e]   # Licht gleicher Ecken mitteln aus.append(dict(stoff=mat.name, zone=int(z), co=co[e], no=no[e], ta=ta[e], uv=uv[e], u2=u2[e], f=ff, i=inv.reshape(-1).astype(np.uint32)))
     return aus
 
 

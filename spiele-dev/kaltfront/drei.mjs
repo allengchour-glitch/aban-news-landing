@@ -1,0 +1,6 @@
+// Was das Spiel von three.js braucht; daraus baut `node drei-bauen.mjs` die Datei js/kaltfront/drei.js.
+export {WebGLRenderer, WebGLRenderTarget, Scene, PerspectiveCamera, Camera, Mesh, Points, SkinnedMesh, Skeleton, Bone, Group, Object3D, InstancedMesh, BufferGeometry, InstancedBufferGeometry, BufferAttribute, InstancedBufferAttribute, RawShaderMaterial,
+  CompressedArrayTexture, CompressedTexture, DataArrayTexture, DataTexture, Data3DTexture, CubeTexture, Texture, CanvasTexture, DepthTexture, Vector2, Vector3, Vector4, Matrix3, Matrix4, Quaternion, Euler, Sphere, Box3, Frustum, Color, Ray,
+  AnimationClip, AnimationMixer, VectorKeyframeTrack, QuaternionKeyframeTrack, LoopOnce, LoopRepeat,
+  GLSL3, NoToneMapping, LinearSRGBColorSpace, SRGBColorSpace, NoColorSpace, HalfFloatType, FloatType, UnsignedByteType, UnsignedIntType, UnsignedInt5999Type, RGBAFormat, RGBFormat, RedFormat, RGBA_S3TC_DXT1_Format, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT5_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, RGBA_BPTC_Format, RGBA_ASTC_4x4_Format,
+  LinearFilter, NearestFilter, LinearMipmapLinearFilter, RepeatWrapping, ClampToEdgeWrapping, FrontSide, DoubleSide, BackSide, CustomBlending, NormalBlending, NoBlending, AddEquation, OneFactor, ZeroFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DynamicDrawUsage, PCFShadowMap, REVISION} from 'three';

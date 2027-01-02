@@ -1,0 +1,5 @@
+// node drei-bauen.mjs <Ordner mit node_modules (three, esbuild)>: schreibt js/kaltfront/drei.js
+import fs from 'fs'; import {createRequire} from 'module'; import path from 'path'; import {fileURLToPath} from 'url';
+const ort = path.resolve(process.argv[2] || '.'), hier = path.dirname(fileURLToPath(import.meta.url)), r = createRequire(path.join(ort, 'x.js')), es = r('esbuild'), v = JSON.parse(fs.readFileSync(path.join(ort, 'node_modules/three/package.json'))).version;
+const a = await es.build({entryPoints: [path.join(hier, 'drei.mjs')], bundle: true, minify: true, format: 'esm', target: 'es2022', outfile: path.join(hier, '../../js/kaltfront/drei.js'), nodePaths: [path.join(ort, 'node_modules')], banner: {js: `/* three.js ${v}, Copyright 2010-2026 three.js authors, MIT License (https://threejs.org/license). Auszug fuer dieses Spiel. */`}, legalComments: 'none', metafile: true});
+console.log(Object.entries(a.metafile.outputs).map(([k, o]) => k + ' ' + Math.round(o.bytes / 1000) + ' kB').join('\n'));

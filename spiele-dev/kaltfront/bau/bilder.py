@@ -57,6 +57,15 @@ def blech(g=2048):
             a, b = int(X[i] * m), int((X[i + 1] if i + 1 < len(X) else 3) * m); c, e = int(Y[j] * m), int((Y[j + 1] if j + 1 < len(Y) else 3) * m); feld[c:e, a:b] = r.uniform(-.035, .035)
     ton = ton + feld - zug * .20 - N * .42 - R * .05; col = np.dstack([ton * 255 * .985, ton * 255, ton * 255 * 1.01]); rau = .46 + (w2 - .5) * .22 + zug * .2 + N * .2 + feld * 1.2; ao = 1 - N * .55; sichern('blech', col, nor, np.dstack([ao * 255, rau * 255, np.zeros_like(rau)]))
 
+def riffel(g=1024):
+    """Tränenblech für Stege und Treppen, 0,8 x 0,8 m, abgetreten."""
+    n = 12; z = g / n; y, x = np.mgrid[0:g, 0:g].astype(float); h = np.zeros((g, g))
+    for i in range(-1, n + 1):
+        for j in range(-1, n + 1):
+            cx, cy = (i + .5) * z, (j + .5) * z; w = math.pi / 4 if (i + j) % 2 else -math.pi / 4; u = (x - cx) * math.cos(w) + (y - cy) * math.sin(w); v = -(x - cx) * math.sin(w) + (y - cy) * math.cos(w); d = (np.abs(u) / (z * .50)) ** 2.2 + (np.abs(v) / (z * .135)) ** 2; h = np.maximum(h, np.clip((1 - d) * 2.2, 0, 1))
+    w1, w2, w3, w4 = rausch(g, 3, 21), rausch(g, 12, 22), rausch(g, 48, 23, 4), rausch(g, 5, 24); nor = normal(h * 3.4 + (w3 - .5) * .5, 1.5); dreck = np.clip((w1 * .6 + w2 * .4 - .38) * 2.4, 0, 1) * (1 - h * .75); blank = h * np.clip(w4 * 1.5 - .25, 0, 1); rost = np.clip((w2 * .55 + w4 * .45 - .60) * 7, 0, 1) * (1 - h * .5)
+    ton = .50 + (w3 - .5) * .08 + blank * .26 - dreck * .20; col = np.dstack([ton * .97, ton, ton * 1.03]); col = col * (1 - rost[..., None] * .55) + np.array([.40, .23, .12]) * rost[..., None] * .55; sichern('riffel', col * 255, nor, np.dstack([(1 - dreck * .35 - (1 - h) * .08) * 255, (.52 + dreck * .30 - blank * .20 + rost * .2) * 255, np.clip(.72 - rost * .7 - dreck * .35, 0, 1) * 255]))
+
 def hoehen(w, h, saat=3):
     g = 512; A = rausch(g, 3, saat, 6); return np.asarray(Image.fromarray((A * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)) / 255.
 
@@ -150,5 +159,5 @@ def schilder(w=2048, h=1024):
     Image.fromarray(np.clip(A, 0, 255).astype(np.uint8), 'RGBA').save(p + '/diff.png'); Image.fromarray(np.full((8, 8, 3), (128, 128, 255), np.uint8)).save(p + '/nor.png'); Image.fromarray(np.full((8, 8, 3), (255, 150, 0), np.uint8)).save(p + '/arm.png'); import json; json.dump(SCHILD, open(p + '/felder.json', 'w')); print('schilder fertig')
 
 if __name__ == '__main__':
-    import sys; W = sys.argv[1:] or ['blech', 'anzeigen', 'schilder']
+    import sys; W = sys.argv[1:] or ['blech', 'riffel', 'anzeigen', 'schilder']
     for n in W: globals()[n]()

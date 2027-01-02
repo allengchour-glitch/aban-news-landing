@@ -1,8 +1,11 @@
 # Einrichtung der Kaverne; wird von karte_kaverne.py ausgeführt.
 # ================================================================ Licht von draussen
-w = bpy.data.worlds.new('Himmel'); S.world = w; w.use_nodes = True; nt = w.node_tree; e = nt.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(os.path.join(Q, 'hdri', 'snow_field_2.hdr')); bg = next(n for n in nt.nodes if n.type == 'BACKGROUND'); hm = nt.nodes.new('ShaderNodeMix'); hm.data_type = 'RGBA'; hm.blend_type = 'MULTIPLY'; hm.inputs[0].default_value = 1; nt.links.new(e.outputs[0], hm.inputs[6]); hm.inputs[7].default_value = (.66, .84, 1.16, 1); nt.links.new(hm.outputs[2], bg.inputs[0]); bg.inputs[1].default_value = 2.6
-licht_flaeche((0, -18.8, 4.2), (0, 1, -.22), 7.6, 6.2, 2600, (.62, .80, 1))      # Tageslicht durch das Tor
-for x in (-19.2, 19.2): licht_flaeche((x, -18.7, 2.0), (0, 1, -.15), 3.6, 2.9, 420, (.62, .80, 1))
+# Panorama aus himmel.py (Berge, Himmel); die Sonne steht wie dort tief im Süden und scheint durch das Tor bis zum Flugzeug
+w = bpy.data.worlds.new('Himmel'); S.world = w; w.use_nodes = True; nt = w.node_tree; e = nt.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(os.path.join(AUS, 'himmel.exr')); e.image.colorspace_settings.name = 'Linear Rec.709'; bg = next(n for n in nt.nodes if n.type == 'BACKGROUND'); nt.links.new(e.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.0
+SONNE = Vector((.30, .92, -.245)).normalized(); l = bpy.data.lights.new('sonne', 'SUN'); l.energy = 10.5; l.color = (1, .78, .52); l.angle = math.radians(1.2); q = bpy.data.objects.new('sonne', l); bpy.context.collection.objects.link(q); q.rotation_euler = SONNE.to_track_quat('-Z', 'Y').to_euler()
+def pforte(ort, gx, gy): o = licht_flaeche(ort, (0, 1, 0), gx, gy, 1); o.data.cycles.is_portal = True
+pforte((0, -18.6, 3.0), 8.6, 6.2); [pforte((x, -18.6, 1.7), 4.6, 3.5) for x in (-19.2, 19.2)]
+licht_flaeche((0, -17.4, 4.4), (0, 1, -.3), 7.6, 3.0, 420, (.62, .80, 1))      # kühles Streulicht am Tor
 
 # ================================================================ Halle
 for y in (-14.9, -8.6, -2.3, 4.0, 10.3, 16.6): rippe(y, [(-10.9, 0), (-10.9, 1.5)] + [(x * .992, z) for x, z in bogen(11, 3.0, 6.86, 22)] + [(10.9, 1.5), (10.9, 0)], .62, .22, fase=.03).name = 'rippe'
@@ -27,14 +30,15 @@ steg(-10.6, 8.2, -8.0, 17.5, OB, [('X', 8.2, 17.5), ('y', -10.6, -9.95), ('y', -
 kran(-1.2, -8.55, 8.55, 7.15, -15.2, 17.4, .62); kanal([(9.3, -15.5, 5.35), (9.3, 17.6, 5.35)], .38, halter=None); kanal([(9.3, -10, 5.35), (9.3, -10, 4.1)], .24)
 rohre([(-10.45, -15.4, 3.35), (-10.45, 2.0, 3.35)], .07, 3); rohre([(10.5, -7.6, 2.55), (10.5, 1.2, 2.55)], .055, 4, 'zink', .15)
 for y in (-11.6, -4.6, 4.8, 12.6):
-    for x in (-5.4, 5.4): hallenlampe(x, y, 9.2, 1150, not (x > 0 and y == 4.8))
+    for x in (-5.4, 5.4): hallenlampe(x, y, 9.2, 1700, not (x > 0 and y == 4.8))
+fuell((0, -6, 8.8), 14, 16, 1500, (1, .90, .78)); fuell((0, 9, 8.8), 14, 15, 1400, (.98, .92, .84))   # Streulicht, damit Schattenseiten lesbar bleiben
 strahler(-3.3, -7.6, (0, 1, 2.2), 620, dreh=150); strahler(7.0, 7.4, (1, 2, 2.0), 560, dreh=-118)
 schild('halle', (0, 17.97, 6.95 + .35), 3.0, 1.34, 0); schild('tor1', (0, -15.97, 7.2), 3.4, 1.06, 180); schild('pfeil', (-10.72, -7.3, 2.0), 1.1, .55, 90); schild('weststollen', (-10.72, -5.6, 2.0), 1.9, .30, 90); schild('pfeil', (10.74, -12.9, 2.0), 1.1, .55, -90)
 schild('depot', (-10.74, 3.9, 2.3), 1.7, .5, 90); schild('kraftwerk', (10.74, 7.6, 2.3), 2.2, .42, -90); schild('zahl7', (-6.6, -2.3, .006), 2.6, 1.9, 0, True); schild('oel', (1.7, 6.6, .006), 2.6, 1.6, 40, True); schild('oel2', (-3.0, -3.3, .006), 2.2, 1.5, 10, True); schild('oel', (5.2, -2.6, .006), 1.7, 1.0, 120, True); schild('halt', (0, -13.0, .006), 2.4, .85, 0, True)
 notaus(0, 17.95, 3.45, 0)
 
 # ================================================================ Tor und Vorplatz
-torfluegel(-5.6, -2.5, -16.55, 5.75, .40, 1); torfluegel(2.9, 5.6, -16.55, 5.75, .40, -1); schild('tor1', (0, -18.03, 7.25), 4.6, 1.44, 0); schild('hoch', (-3.35, -18.03, 2.6), 1.1, .22, 0)
+torfluegel(-5.6, -2.5, -16.55, 5.75, .40, 1); torfluegel(2.9, 5.6, -16.55, 5.75, .40, -1); N = Netz('bruestung'); N.kasten((-2.6, -20.0, 6.75), (2.6, -19.84, 8.25), 'grau'); [N.kasten((x - .06, -19.9, 7.0), (x + .06, -18.0, 7.14), 'stahl') for x in (-2.1, 2.1)]; N.fertig(fase=.01).name = 'rahmen'; schild('tor1', (0, -20.01, 7.5), 4.2, 1.31, 0); wandleuchte(-1.5, -20.1, 8.45, 0, 60, WARM); wandleuchte(1.5, -20.1, 8.45, 0, 60, WARM); schild('hoch', (-3.35, -18.03, 2.6), 1.1, .22, 0)
 def felswand(x0, x1, z0, z1, y, tief=.9, fein=.55, saat=1, st='fels'):
     """Felsrelief vor der Bergwand, Blick nach -Y; an den Rändern glatt."""
     nx, nz = max(2, round((x1 - x0) / fein)), max(2, round((z1 - z0) / fein)); P = []
@@ -81,7 +85,7 @@ for s in (-1, 1): strahler(s * 9.5 + 2, -30.8, (s * 6, -20, 2), 500, WARM, 180)
 WP = [(-G, -.02), (-G, 1.0)] + bogen() + [(G, 1.0), (G, -.02)]
 def rippen(x, YY):
     for y in YY: o = rippe(y, WP); o.location.x += x; o.name = 'rippe'
-rippen(-19.2, (-17.6, -14.0, -11.6, -7.4, -4.0, -.75)); rippen(19.2, (-17.6, -14.6, -12.6, -8.4, -5.4, -2.75))
+rippen(-19.2, (-17.6, -14.0, -11.6, -7.4, -4.0, -1.2)); rippen(19.2, (-17.6, -14.6, -12.6, -8.4, -5.4, -3.2))
 def kabel(x, z, y0, y1, s): o = kabelbahn(x, z, y0, y1, s); o.name = 'kabelbahn'; return o
 kabel(-21.4, 2.02, -18.2, -.6, 1); [setattr(o, 'name', 'leitung') for o in leitung(-17.17, 2.08, -7.6, -.8)]; rohre([(-17.12, -18.2, 1.95), (-17.12, -11.4, 1.95)], .06, 3)
 for y, an in ((-16, 1), (-12.4, 1), (-6.9, 0), (-2.6, 1)): stollenlampe(-19.2, y, 3.35, 250, an)
@@ -106,8 +110,8 @@ container((-17.35, 3.35, 0), 2, 'containergruen'); kisten(-21.6, 5.4, STAPEL + [
 steg(-18.2, 7.6, -14, 15, OB, [('x', 9.05, 15), ('y', -18.2, -14)], stuetz=[(-18.0, 7.8), (-18.0, 14.8)]); treppe((-24.0, 8.35, 0), -90, 5.8, 1.25, OB); gelaender_ = None
 stell('hand_truck', -15.0, 12.2, 250, rest=.35, fest=False, kipp=(10, 0)); stell('industrial_storage_cart', -16.4, 13.4, 5, rest=.25); stell('medical_box', -14.9, 9.9, 20, OB, rest=.5, fest=False); kisten(-15.0, 13.6, [(0, 0, 0, 0), (0, .02, 1, 4)], 90, 45)
 for o in [o for o in bpy.data.objects if o.name.startswith('ding_wooden_military_crate') and False]: pass
-for x, y, an in ((-24.6, 3.8, 1), (-19.2, 3.8, 1), (-24.6, 9.6, 1), (-20.4, 12.6, 1)): hallenlampe(x, y, 6.38, 420, bool(an), (1, .74, .46))
-wandleuchte(-27.97, 9.2, 3.0, 90, 30, ROT, True); wandleuchte(-14.03, 5.4, 3.1, -90, 26, ROT, True); wandleuchte(-21.3, 14.97, 3.05, 0, 30, ROT, True); stollenlampe(-16.1, 11.4, 6.38, 170, True, 90, WARM)
+for x, y, an in ((-24.6, 3.8, 1), (-19.2, 3.8, 1), (-24.6, 9.6, 1), (-20.4, 12.6, 1)): hallenlampe(x, y, 6.38, 900, bool(an), (1, .78, .52))
+fuell((-21, 7, 6.2), 12, 14, 900, (1, .84, .66)); wandleuchte(-27.97, 9.2, 3.0, 90, 30, ROT, True); wandleuchte(-14.03, 5.4, 3.1, -90, 26, ROT, True); wandleuchte(-21.3, 14.97, 3.05, 0, 30, ROT, True); stollenlampe(-16.1, 11.4, 6.38, 170, True, 90, WARM)
 schild('A', (-27.96, 5.8, 3.9), 1.9, 2.4, 90); schild('A', (-20.6, 2.9, .006), 1.9, 2.3, 0, True); schild('rauchen', (-25.0, 14.96, 2.9), 2.0, .26, 0); schild('achtung', (-17.2, 14.96, 2.2), .6, .54, 0); schild('halle', (-14.04, 2.95, 3.35), 1.5, .6, -90); schild('lauf', (-23.2, -.965, 4.6), 1.9, 2.2, 180); schild('lauf2', (-27.96, 13.2, 4.6), 1.6, 2.4, 90)
 kanal([(-27.2, -.9, 5.3), (-27.2, 14.9, 5.3)], .32); rohre([(-14.15, -.8, 5.2), (-14.15, 14.8, 5.2)], .06, 3, abstand=.16); rahmen((-12.4, 1.0, 0), 90, 2.72, 2.86); rahmen((-21.3, 15.3, 0), 0, 2.36, 2.56); rahmen((-12.2, 10.3, OB), 90, 1.62, 2.08, streifen=False)
 
@@ -151,7 +155,7 @@ def schott(x, y0, y1):
         if q - p > .05: N.kasten((x - .16, p, 0), (x + .16, q, 3.2), 'beton', 'zZ'); koll((x - .16, p, 0), (x + .16, q, 3.2), st='beton')
     N.kasten((x - .16, y0, 2.15), (x + .16, y1, 3.2), 'beton'); koll((x - .16, y0, 2.15), (x + .16, y1, 3.2), st='beton'); N.fertig(fase=.015).name = 'schott'; rahmen((x, (y0 + y1) / 2, 0), 90, y1 - y0 - .06, 2.12, tief=.38)
 schott(-11.9, 22.9, 24.4); schott(11.9, 21.2, 22.7)
-for x in (-20.6, -16, -8, -3.4, 3.4, 8, 15.4, 20.0): stollenlampe(x, 22.8, 2.9, 150, x not in (-16, 8), 0)
+for x in (-20.6, -16, -8, -3.4, 3.4, 8, 15.4, 20.0): stollenlampe(x, 22.8, 2.9, 210, x not in (-16, 8), 0)
 o = kabelbahn(0, 2.02, -23.4, 24.4, -1); o.name = 'kabelbahn'; o.matrix_world = Matrix(((0, 1, 0, 0), (1, 0, 0, 24.68), (0, 0, 1, 0), (0, 0, 0, 1))) @ Matrix.Scale(1, 4); rohre([(-23.2, 20.98, 1.96), (-2.6, 20.98, 1.96)], .06, 3); rohre([(2.6, 20.98, 1.96), (20.2, 20.98, 1.96)], .06, 3)
 kisten(-8.8, 21.7, WAND, 2, 71); kisten(-16.8, 23.9, WAND, 1, 72); kisten(8.9, 23.9, WAND, -2, 73); kisten(16.2, 21.7, [(0, 0, 0, 0), (0, .02, 1, 5)], 0, 74); stell('wooden_crate_01', 1.6, 24.3, 5, rest=.5, fest=False, st='holz'); stell('utility_box_02', -14, 24.45, 0); stell('utility_box_01', 14.2, 24.45, 0); stell('metal_trash_can', 23.2, 24.1, 0, rest=.3, teile=['can'], fest=False); stell('korean_fire_extinguisher_01', -2.9, 21.15, 180, rest=.3, fest=False)
 for x, t, d in ((-3.6, 'kommando', 0), (-19.0, 'depot', 180), (18.6, 'kraftwerk', 180), (7.6, 'unterkunft', 0)): schild(t, (x, 24.66 if d == 0 else 20.94, 1.72), 1.9, .34, d)
@@ -161,7 +165,8 @@ notaus(5.5, 24.62, 2.62, 0); notaus(-5.5, 24.62, 2.62, 0); rahmen((0, 19.4, 0), 
 for i, x in enumerate((-7.9, -5.6, -3.3, 3.3, 5.6, 7.9)): bett((x, 35.2, 0))
 spinde((-8.72, 31.0, 0), 90, 5); spinde((8.72, 31.0, 0), -90, 5); stell('metal_office_desk', -.0, 32.2, 0, rest=.5); stell('classic_laptop', .35, 32.25, 0, .79, .2, fest=False); stell('vintage_radio_transceiver', -.5, 32.2, 0, .79, .25, fest=False); [stell('GreenChair_01', x, y, d, rest=.5, fest=False) for x, y, d in ((-.5, 31.2, 185), (.6, 33.2, 10))]
 for x in (-3.2, 3.2): saeule(x, 30.6, 3.4, .46)
-for x, y, an in ((-5, 31, 1), (0, 32.2, 1), (5, 31, 1)): stollenlampe(x, y, 3.38, 240, bool(an), 0)
+for x, y, an in ((-5, 31, 1), (0, 32.2, 1), (5, 31, 1)): stollenlampe(x, y, 3.38, 330, bool(an), 0)
+fuell((0, 32, 3.3), 15, 7, 420, (1, .88, .72))
 stell('wooden_military_crate', -8.1, 28.2, 90, 0, KR, st='holz'); stell('wooden_military_crate', 8.0, 28.3, 88, 0, KR, st='holz'); stell('drawer_cabinet', 1.6, 27.72, 180, rest=.15); stell('drawer_cabinet', -1.6, 27.72, 180, rest=.15); stell('wall_clock', 0, 36.36, 0, 2.5, .5, fest=False); schild('anlage', (0, 36.36, 1.9), 2.6, .74, 0); schild('zahl7', (0, 29.4, .006), 1.9, 1.4, 180, True); stell('old_gas_mask', -8.2, 28.1, 120, .62 + .0, .3, fest=False); rohre([(-8.9, 36.2, 2.95), (8.9, 36.2, 2.95)], .05, 2)
 
 # ================================================================ Kommandoraum, Flure oben

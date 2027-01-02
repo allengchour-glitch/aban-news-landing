@@ -13,7 +13,7 @@ def grundstoffe():
     stoff('halle', 'garage_floor', 4.0, (.50, .52, .55), (.62, 0), nass=.55)
     stoff('fels', 'rock_boulder_dry', 3.2, (.62, .62, .64), (1, 0), normal=1.3)
     stoff('stahl', 'metal_plate_02', 1.5, (.9, .95, 1), (1, 0), 1.0)
-    stoff('riffel', 'metal_plate', 1.0, (.50, .64, .80), (1, .04), 1.0)
+    stoff('riffel', 'riffel', .8, (.92, .95, 1.0), (1, .0), None, 1.1)
     stoff('schiene', None, 1, (.42, .40, .38), (0, .28), 1.0)
     stoff('zink', None, 1, (.46, .47, .48), (0, .42), 1.0)
     stoff('rost', 'rusty_metal_02', 1.2, (.55, .42, .34), (1.1, .1), .3)
