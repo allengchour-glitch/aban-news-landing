@@ -1,0 +1,3 @@
+import {g} from '../../tk/g.mjs';import fs from 'fs';const P=new Map();
+for(const l of fs.readFileSync('optname-vorher.jsonl','utf8').split('\n')){if(!l)continue;let d;try{d=JSON.parse(l)}catch{continue}if(!d.p?.id)continue;if(!P.has(d.p.id))P.set(d.p.id,d.h)}
+const I=[...P.keys()];const Z=process.argv[2];fs.writeFileSync(Z,'');let k=0;const lauf=async()=>{for(;;){const a=k;k+=40;if(a>=I.length)return;const r=await g('query($i:[ID!]!){nodes(ids:$i){... on Product{id handle title status options{id name optionValues{id name}}}}}',{i:I.slice(a,a+40)});for(const n of r.nodes)if(n)fs.appendFileSync(Z,JSON.stringify(n)+'\n')}};await Promise.all([1,2,3,4].map(lauf));console.log(I.length)

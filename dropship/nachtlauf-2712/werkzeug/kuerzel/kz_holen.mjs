@@ -1,0 +1,9 @@
+// Ausführungen mit Foto holen: node hl/kz_holen.mjs liste.json aus.jsonl [parallel]   liste = [[handle,option],…]; setzt fort
+import {g} from '../../tk/g.mjs';import fs from 'fs';const [,,Q,Z,P='5']=process.argv;const L=JSON.parse(fs.readFileSync(Q,'utf8'));
+const da=new Set(fs.existsSync(Z)?fs.readFileSync(Z,'utf8').split('\n').filter(Boolean).map(l=>{const d=JSON.parse(l);return d.h+'|'+d.o}):[]);const W=L.filter(([h,o])=>!da.has(h+'|'+o));console.log(L.length,'offen',W.length);let i=0,n=0;
+const txt=s=>(s||'').replace(/<!--[\s\S]*?-->/g,' ').replace(/<[^>]+>/g,' · ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/(\s*·\s*)+/g,' · ').replace(/\s+/g,' ').trim();
+const lauf=async()=>{for(;;){const k=i++;if(k>=W.length)return;const [h,o]=W[k];let c=null,p=null,V=[];do{const r=(await g('query($h:String!,$c:String){p:productByHandle(handle:$h){id title status productType descriptionHtml featuredMedia{preview{image{url}}} options{name} variants(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{sku availableForSale selectedOptions{name value} image{url}}}}}',{h,c})).p;if(!r)break;p=r;V.push(...r.variants.nodes);c=r.variants.pageInfo.hasNextPage?r.variants.pageInfo.endCursor:null}while(c);
+ if(!p){fs.appendFileSync(Z,JSON.stringify({h,o,fehlt:1})+'\n');continue}
+ const M=new Map();for(const v of V){const w=v.selectedOptions.find(x=>x.name===o)?.value;if(w==null)continue;const e=M.get(w)||{w,u:null,s:v.sku,n:0,a:0};e.n++;if(v.availableForSale)e.a++;if(!e.u&&v.image)e.u=v.image.url;M.set(w,e)}
+ fs.appendFileSync(Z,JSON.stringify({h,o,t:p.title,st:p.status,ty:p.productType,b:p.featuredMedia?.preview?.image?.url,op:p.options.map(x=>x.name),d:[...txt(p.descriptionHtml)].slice(0,700).join(''),v:[...M.values()]})+'\n');if(++n%200===0)console.log(n)}};
+await Promise.all(Array.from({length:+P},lauf));console.log('FERTIG',n);

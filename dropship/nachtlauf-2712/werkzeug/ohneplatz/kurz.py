@@ -10,6 +10,7 @@ for a in A:
     for o in a['options']:
         v=[x['name'] for x in o['optionValues']]
         if o['name']=='Title' or GR.search(o['name']):continue
+        if re.search('buchstab|initial',o['name'],re.I) or (len(v)>=15 and sum(len(x.strip())==1 and x.strip().isalpha() for x in v)>.8*len(v)):continue  # BUCHSTABEN
         k=[x for x in v if any(p.match(x.strip()) for p in P) and not OKK.match(x.strip())]
         if len(k)>=2 and len(k)>=.5*len(v):aus.append([a['handle'],a['title'],o['name'],a['productType'],v,len(k),a['tags']])
 json.dump(aus,open(sys.argv[2],'w'),ensure_ascii=False)

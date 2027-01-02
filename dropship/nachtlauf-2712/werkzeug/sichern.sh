@@ -231,5 +231,15 @@ cp hl/bulkopt.mjs hl/kurz.py hl/schwach.py $Z/werkzeug/ohneplatz/; gzip -9 -n -c
 for f in sw0_mt.json sw1_st.json sw2_st.json sw3_st.json sw_on.json sw_on2.json sw_eb.json sw_bw.json mr3.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in sw_tg sw_um_plan sw_ru sw_zur; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
 for f in va60; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
+# Ergaenzung 02.01. gegen 08:00 Zuerich: Kuerzel in der Auswahl, Oberseiten, Leinen, Groessentabellen
+mkdir -p $Z/werkzeug/kuerzel $Z/werkzeug/oberseiten $Z/werkzeug/groessentabelle
+cp hl/kz_holen.mjs hl/kz_bild.py hl/kz_vor.py hl/kz_tafel.py hl/kz_zoom.py hl/kz_teil.py hl/kz_an.py hl/kzsku.py hl/kurz.py hl/galbild.py hl/gal.mjs hl/cjbesch.mjs hl/kz_live.mjs $Z/werkzeug/kuerzel/
+cp kolregelsetz.mjs menureihe.mjs hl/baum.mjs hl/eltern.py hl/eltern_plan.py hl/allekol.mjs hl/menudopp.mjs hl/erste.mjs hl/kolvoll.mjs hl/redir.mjs $Z/werkzeug/oberseiten/; cp menureihe.mjs $Z/werkzeug/menue/
+cp grholen.mjs grholen2.mjs grladen.py grbild.py grlesen.py grtafel.py grauswert.py grhtml.py grsetzen.mjs grschleife.sh hl/mode_bau.mjs hl/gt_cj.mjs hl/gt_mess.mjs $Z/werkzeug/groessentabelle/ 2>/dev/null
+for f in kz0_n kz1a_n kz1a_z kz1b_n kz1b_z; do [ -f hl/$f.txt ] && gzip -9 -n -c hl/$f.txt > $Z/listen/$f.txt.gz; done
+for f in gk_on.json gr_on.json gr_st.json gr_bw.json gr_eb.json le_st.json mr4.json kz0_on.json kz0_tit.json kz0_st.json kz0_tx.json kz1a_on.json kz1a_st2.json kz1b_on.json kz1b_st2.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in le_kol le_tag gr_tg sm_tg sm_tg2 sm_tg3 el_p1 el_p2 schuh_tg; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+[ -f kolregel-vorher.jsonl ] && gzip -9 -n -c kolregel-vorher.jsonl > $Z/sicherung/kolregel-vorher.jsonl.gz
+for f in va61 va62 va63 va64; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
