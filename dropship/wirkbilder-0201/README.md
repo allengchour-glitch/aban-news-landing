@@ -426,3 +426,75 @@ beschreibt die Anwendung des Geräts, nicht die Heilung eines Zustands.
 
 Das ist der Beleg, der bisher fehlte: die Textbereinigung vom 27.12.2026 hat gehalten, und
 die Lücke lag tatsächlich allein im Bild. Bis hierher war das eine Annahme.
+
+## Runde 11: fünfte Charge, 20 Bilder in 16 Produkten
+
+`slice(3400,4400)`: **59 Treffer von 1 000 = 5,9 %**, davon 30 mit hartem Wort, 48 Bilder
+alle einzeln angesehen, 20 gelöst, 16 von 16 zurückgelesen.
+Stand gesamt: **4 400 von 5 993 gemessen, 130 Bilder in 90 Produkten** gelöst.
+
+### 🚨 Die Quote fällt von 10,7 auf 5,9 % — und das ist echt
+Das war zuerst ein Verdacht gegen das eigene Messgerät, weil es zwischen den Runden
+repariert worden war (siehe unten). Zwei Gegenproben, beide allein auf der Maschine:
+
+| Probe | Ergebnis |
+|---|---|
+| 26 bekannte Treffer der vierten Charge neu gelesen | **26 von 26 gefunden, 0 verloren** |
+| Derselbe Leser über 100 Produkte der vierten Charge | **7 Treffer — genau wie vorher** |
+
+Dazu geprüft, ob die Chargen vergleichbar sind: gleiche Grösse, 5,52 gegen 5,52 Bilder je
+Produkt, und dieselbe Mischung aus Geräten, Pflege und Zubehör (188/187/137 gegen
+169/173/162). **Die Differenz liegt also an den Produkten, nicht am Messgerät.**
+Vermutung, unbewiesen: Lieferanten liefern Produktfamilien mit derselben Bildvorlage, und
+eine Charge mit wenigen solchen Familien hat wenige Treffer. Bei rein zufälliger Verteilung
+wäre der Abstand von 10,7 auf 5,9 % mehr als drei Standardabweichungen.
+
+### Die schärfsten Fälle
+
+| Produkt | Im Bild |
+|---|---|
+| Bauchwickel für die Rückbildung | «assist **lochia discharge**», «**Fix the wound**, reduce **Wound tearing pain**» — Wochenfluss und Kaiserschnittnarbe |
+| Kühlende Gel-Mütze | Vier Felder **MIGRAINE · SINUS · CLUSTER · STRESS** mit leidenden Menschen, «**DRUG FREE RELIEF FOR HEADACHES AND MIGRAINES THAT WORKS!**» |
+| Heizhandschuh (2 Bilder) | «Hand **tendon sheath therapy**» · «Reduces **Inflammation**», «Relieves Hand **Pain**», «Accelerates **Healing**» |
+| Centella-Maske | «**TREATING** REDNESS AND ACNE» mit Vorher-Nachher-Gesicht und «93 % sensitive skin treated · 86 % acne problems are treated · 88 % prevents acne» |
+| Lavendelöl (3 Bilder) | «Repair acne-prone skin» · «**Mite removal cleaning**» · «Frequent acne — acne scars are difficult to remove» |
+| Haartrimmer | «95 % [Is it safe?] · 87 % [Is it clean?] · 82 % [Will it hurt?]» — erfundene Quoten auf Angstfragen |
+| Massagekissen | «**acupuncture points**», «**FengChi Point**» als Wirkmechanismus |
+| Pickelpatches | «RESIST **INFLAMMATION**», «ACCELERATE **WOUND HEALING**» |
+
+### Drei neue Formen
+1. **Das Wochenbett.** Ein Bauchwickel warb mit Wochenfluss und Wundschmerz nach der Geburt.
+   Das ist nicht Kosmetik, sondern eine medizinische Anwendung an einer verletzlichen Gruppe.
+2. **Die Angstfrage mit erfundener Quote.** «95 % [Ist es sicher?] — Löst es Hautallergien
+   und Entzündungen aus?» erzeugt erst die Sorge und beantwortet sie mit einer Zahl ohne
+   Quelle. Zwei voneinander unabhängige Produkte benutzten dasselbe Muster.
+3. **Der benannte Akupunkturpunkt.** «FengChi Point» ist ein TCM-Heilkonzept als
+   Wirkmechanismus — dieselbe Klasse wie «Unclogging meridian» aus Runde 9.
+
+### Stehen geblieben, mit Grund
+**Zeitungspapier als Hintergrund** erzeugte vier Falschtreffer bei einem Damenrasierer: die
+Wortsuche las den Zeitungstext. **Verpackungen** mit Produktnamen («BYE BYE ACNE», «Acne
+Care Set», «Acne Pimple Patch») — Produktfrage, zu den Artikeln beim Besitzer gelegt.
+**Abdeckende Kosmetik** («HOW SUPER COVERAGE TARGETS YOUR CONCERNS» über Akne und
+Pigmentflecken) — Abdecken ist nicht Heilen. **Geräte mit echter Angabe** (42 °C, 660/850 nm
+ohne Heilwort). Eine **Schlafmaske** mit «soothes eye fatigue» als Grenzfall.
+
+### 🚨 Das Messgerät war kaputt, und der Test dazu auch
+`galerie_ocr` las **lange Lieferanten-Infografiken gar nicht**: 489 × 8 000 px braucht
+`tesseract --psm 11` **über 400 Sekunden** am Stück. Jetzt werden Bilder über 2 400 px Höhe
+in 1 200-px-Kacheln geschnitten — **4,3 s statt über 400, und 2 196 Zeichen statt 0** bei
+genau dem Bild, das vorher blockierte. Diese Bilder tragen die schärfsten Versprechen.
+
+Die erste Gegenprobe dazu meldete «8 von 16 Treffern verloren», die zweite «7 von 16» —
+**andere sieben**. Ein instabiles Ergebnis ist ein Befund über den Versuchsaufbau, nicht
+über die Sache. Zwei hausgemachte Ursachen: der Test schrieb in **dieselbe Ausgabedatei**
+wie der laufende Messlauf, und danach teilten sich beide die CPU, worauf die Zeitgrenze
+echte Treffer wegwarf (ein normales 900-×-900-Produktbild braucht allein schon **25 s**).
+→ Die Regel «Bildläufe nacheinander fahren» gilt auch für den **Test** des Messgeräts.
+Und eine Zeitgrenze um `tesseract` muss grosszügig sein: 180 s, nicht 60.
+
+### Nebenbefund: der Handle ist ein Fossil
+Das Produkt mit der Migräne-Grafik hat den Handle `kuhlende-migrane-mutze-…`, während der
+Titel längst «Kühlende Gel-Mütze für Kopf & Augen» heisst. Die Textbereinigung hat gewirkt,
+aber **die Adresse trägt das Heilwort weiter** — und die sieht Google. Wie viele Produkte
+das betrifft, ist ungemessen.
