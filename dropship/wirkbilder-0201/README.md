@@ -248,6 +248,27 @@ Zurückgelesen: 3 von 3. Plan `plan-runde8.json`.
 - **Beim Besitzer:** das Wimpernwachstumsserum (siehe Runde 7) und die Kosmetik, deren eigene
   Verpackung «Anti Acne» trägt (Runde 2).
 
+## ✅ Null-Befund: das Wimpernserum ist ein Einzelfall
+Nach dem Fund aus Runde 7 den ganzen Beauty-Bestand (5 993 Artikel) nach Namen durchsucht, die
+ein **Wachstum** versprechen (Wimpern, Augenbrauen, Haar, Bart): **222 Namenstreffer, davon
+kein einziges weiteres Wachstumsmittel.** Alle 222 sind Kunstwimpern, Magnetwimpern, Zangen,
+Pinzetten, Stifte und Schablonen — also Ware, die nichts wachsen lässt, sondern etwas anklebt
+oder formt. `voluminose-wimpern-614300` steht allein.
+→ Es braucht **keinen Arbeitsgang** über diese Warengruppe.
+
+**LIVE 2.1.2027:** der Artikel steht auf **Entwurf**, Tags `wimpernserum-pruefen` und
+`rechtlich-geprueft-2027-01-02` als Grund, frisch zurückgelesen. Umkehrbar: Status auf ACTIVE
+und die zwei Tags weg.
+
+### 🚨 Falle bei dieser Suche: Shopifys Wildcard wird still ignoriert
+`query: "status:ACTIVE AND title:*wimpernserum*"` gab über zehn Suchbegriffe hinweg
+**0 Treffer** — nicht weil es keine gibt, sondern weil die Suche den Ausdruck verwirft.
+Dieselbe Falle wie in [[shopify-filter-still-ignoriert]]. Die 222 fand erst die lokale Suche
+im Bulk-Bestand. **Eine 0 aus einer Shopify-Suchabfrage ist zuerst ein Befund über die
+Abfrage.**
+Zweite Falle am selben Ort: das Feld im Bulk-Bestand heisst `titel`, nicht `title` — eine
+Suche über `x.title` fand ebenfalls 0, und auch das sah aus wie ein Null-Befund.
+
 ## Bewusst stehen gelassen
 «Relieve dry skin», «minimize wrinkles», «brightening» auf Kosmetik sind im Handel übliche
 kosmetische Aussagen. Entfernt wurde, was eine **Krankheit oder einen Zustand zu beheben
