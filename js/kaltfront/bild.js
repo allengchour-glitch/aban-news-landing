@@ -14,6 +14,8 @@ const MISCH = (a, b) => ({transparent: true, depthWrite: false, blending: T.Cust
 export const DECKEND = MISCH(T.OneFactor, T.OneMinusSrcAlphaFactor), DAZU = MISCH(T.OneFactor, T.OneFactor), SCHICHT = MISCH(T.SrcAlphaFactor, T.OneMinusSrcAlphaFactor);
 
 // Feinheit: Auflösung, Kantenglättung, Nebel, Schärfe, Bildstufe (1 = halbe Bilder)
+// Stoffe ohne liegenden Schnee; Modelle mit fast schwarzem Lack: [Helligkeit, Metall]
+const OHNESCHNEE = {schnee: 1, teer: 1}, HELLER = {industrial_storage_cart: [2.3, .15], metal_tool_chest: [1.7, .2], tool_cart: [1.5, .2], covered_car: [2.4], riffel: [1.55]};
 export const STUFEN = [{dpr: 1, kanten: 0, nebel: 0, scharf: 0, bild: 1, aniso: 2, glanz: 4}, {dpr: 1.5, kanten: 4, nebel: 1, scharf: 0, bild: 0, aniso: 4, glanz: 5}, {dpr: 2, kanten: 4, nebel: 1, scharf: 1, bild: 0, aniso: 8, glanz: 6}];
 
 export class Bild {
@@ -45,7 +47,7 @@ export class Bild {
       return {name: s.name, funk: s.funk, a: s.lo, b: s.hi, netze: [], u: {tS: V(c), uSOrt: V(new T.Vector3(...s.ort)), uSLo: V(new T.Vector3(...s.klo)), uSHi: V(new T.Vector3(...s.khi)), uSMittel: V(s.mittel)}}; });
     const ST = k.stoffe, tafel = new Float32Array(ST.length * 16), eb = (s, i) => { const L = k.saetze[s.satz] || []; return s.satz ? L.indexOf(s.schl) : i; };
     const glatt = {g: k.saetze.g.length, k: k.saetze.k.length, a: k.saetze.a.length, s: 0};
-    this.tafelSatz = {}; for (const satz of ['g', 'k', 'a', 's']) { const t = new Float32Array(ST.length * 16); ST.forEach((s, i) => { const e = s.satz === satz ? eb(s) : glatt[satz], h = s.glut || [0, 0, 0]; t.set([...s.farbe, e, s.rau[0], s.rau[1], s.metall ?? -1, s.normal ?? 1, ...h, s.glutbild || 0, s.nass || 0, 0, 0, 0], i * 16); }); const x = new T.DataTexture(t, 4, ST.length, T.RGBAFormat, T.FloatType); x.minFilter = x.magFilter = T.NearestFilter; x.needsUpdate = true; this.tafelSatz[satz] = x; }
+    this.tafelSatz = {}; for (const satz of ['g', 'k', 'a', 's']) { const t = new Float32Array(ST.length * 16); ST.forEach((s, i) => { const e = s.satz === satz ? eb(s) : glatt[satz], h = s.glut || [0, 0, 0]; if (HELLER[s.name]) { const [m, me] = HELLER[s.name]; s = {...s, farbe: s.farbe.map(v => v * m), metall: me ?? s.metall}; } t.set([...s.farbe, e, s.rau[0], s.rau[1], s.metall ?? -1, s.normal ?? 1, ...h, s.glutbild || 0, s.nass || 0, OHNESCHNEE[s.name] ? 2 : 0, 0, 0], i * 16); }); const x = new T.DataTexture(t, 4, ST.length, T.RGBAFormat, T.FloatType); x.minFilter = x.magFilter = T.NearestFilter; x.needsUpdate = true; this.tafelSatz[satz] = x; }
     const B = this.bilder, name = s => s.replace(/\./g, '_'), L = s => [...k.saetze[s].map(name), ...(s === 's' ? [] : [s === 'k' ? 'glatt512' : 'glatt1024'])]; let da = 0, ganz = 0; const zaehl = () => fort(++da, ganz);
     const satz = (s, stufe) => { const N = L(s); if (!k.saetze[s].length) return Promise.resolve({}); ganz += N.length * (s === 's' ? 1 : 3); if (s === 's') return B.stapel(N.map(n => n + '_d'), true, true, stufe, zaehl).then(d => ({d})); return Promise.all([['d', 0, 1], ['n', 1, 0], ['m', 0, 0]].map(([a, mit, f]) => B.stapel(N.map(n => `${n}_${a}`), mit, f, stufe, zaehl))).then(([d, n, m]) => ({d, n, m})); };
     const q = this.q.bild; if (k.saetze.a.length) { k.saetze.a_ = k.saetze.a; } ganz += 1; const [karte, g, kl, a, s] = await Promise.all([webp(`${this.ordner}${k.name}/${k.licht.bild}`, false, false).then(t => (zaehl(), t)), satz('g', q), satz('k', q), this.anzeigen(k, zaehl), satz('s', q)]); this.tex = {g, k: kl, a, s}; this.karte = karte;
@@ -57,7 +59,7 @@ export class Bild {
     const g = new T.BufferGeometry, A = (n, d, s, norm) => g.setAttribute(n, new T.BufferAttribute(d, s, norm)); A('position', k.feld(e.p), 4, true); A('normal', k.feld(e.no), 4, true); A('tangent', k.feld(e.ta), 4, true); A('uv', k.feld(e.uv), 2, true); if (e.u2) A('uv2', k.feld(e.u2), 2, true); if (e.f) A('licht', k.feld(e.f), 4, true); const i = k.feld(e.i); g.setIndex(new T.BufferAttribute(e.n < 65536 ? new Uint16Array(i) : i, 1)); return g;
   }
   weltstoff(e, art) {
-    const satz = e.satz, t = this.tex[satz], D = {}; if (art === 'KARTE') D.KARTE = 1; if (art === 'SCHILD') D.SCHILD = 1; if (satz === 'g' && this.stufe > 0) D.GROSS = 1;
+    const satz = e.satz, t = this.tex[satz], D = {}; if (art === 'KARTE') D.KARTE = 1; if (art === 'SCHILD') D.SCHILD = 1; if (satz === 'g' && this.stufe > 0) D.GROSS = 1; if (/^vorplatz/.test(this.zonen[e.zone].name) && art !== 'SCHILD') D.SCHNEE = 1;
     return new T.RawShaderMaterial({glslVersion: T.GLSL3, vertexShader: G.WELT_E, fragmentShader: G.WELT_F, defines: D, uniforms: {...this.u, ...this.zonen[e.zone].u, tStoffe: V(this.tafelSatz[satz]), uLo: V(new T.Vector3(...e.lo)), uGr: V(new T.Vector3(...e.gr)), uU: V(new T.Vector4(e.ulo[0], e.ulo[1], e.ugr[0], e.ugr[1])), tD: V(t.d), tN: V(t.n || null), tM: V(t.m || null), tK: V(this.karte), uKmx: V(this.k.licht.mx)}, ...(art === 'SCHILD' ? SCHICHT : {})});
   }
   // Stoff für Bewegtes; die Umgebung (Spiegelbild) setzt umgebung() je nach Ort

@@ -6,6 +6,7 @@ import {Anzeige} from './anzeige.js';
 import {Klang} from './klang.js';
 import {Spiel, weltLaden, aufstellung} from './spiel.js';
 import {Menue} from './menue.js';
+import {Netz} from './netz.js';
 import {neuerGang} from './gang.js';
 import {WAFFEN} from './waffen.js';
 const M = Math, $ = s => document.querySelector(s), klemm = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, F = new URLSearchParams(location.search), P = new Profil, feld = $('#feld'), warte = $('#warte'), finger = F.has('finger') || matchMedia('(pointer: coarse)').matches;
@@ -30,28 +31,38 @@ class Schau {
   bild(dt) { const b = this.sp.b, k = b.kam, t = this.t += dt, hoch = b.h > b.w, W = b.w, H = b.h, O = this.ort, seite = hoch ? 0 : O[4] * W, auf = hoch ? .205 * H : 0; this.R.t += dt; k.fov = hoch ? 47 : 31; k.position.set(O[2] + M.sin(t * .11) * .45, 1.38 + M.sin(t * .17) * .05, O[3] + (hoch ? .3 : 0)); k.up.set(0, 1, 0); k.lookAt(O[0] + M.sin(t * .11) * .08, hoch ? 1.02 : 1.06, O[1]); k.setViewOffset(W, H, seite, auf, W, H); k.updateMatrixWorld(); this.sp.fig.bild(dt, this.R, -1, 0); this.sp.wi.zeit(dt); if (this.erst) { this.erst = false; b.belichten(5); } }
 }
 
+async function teilen(url) { const d = {title: 'Kaltfront', text: 'Spiel mit mir Kaltfront:', url}; try { if (finger && navigator.share) { await navigator.share(d); return; } await navigator.clipboard.writeText(url); const k = $('[data-a="raum_teilen"]'); if (k) { const t = k.textContent; k.textContent = 'Link kopiert'; setTimeout(() => { k.textContent = t; }, 1800); } } catch { /* abgebrochen */ } }
+// Kamera-Code zum Raum; die Bibliothek lädt erst hier
+async function qrBild(ziel, url) { try { if (!window.qrcode) await new Promise((j, n) => { const s = document.createElement('script'); s.src = '/js/vendor/qrcode-generator.js'; s.onload = j; s.onerror = n; document.head.append(s); }); const q = window.qrcode(0, 'M'); q.addData(url, 'Byte'); q.make(); const n = q.getModuleCount(), c = document.createElement('canvas'), x = c.getContext('2d'), g = 6; c.width = c.height = (n + 6) * g; x.fillStyle = '#eef4f7'; x.fillRect(0, 0, c.width, c.width); x.fillStyle = '#0b1115'; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) if (q.isDark(a, b)) x.fillRect((b + 3) * g, (a + 3) * g, g, g); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Code für die Kamera: führt in diesen Raum'); ziel.replaceChildren(c); } catch { ziel.hidden = true; } }
+
 async function los() {
   const c = $('#bild'); let b; try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) throw 0; g.getExtension('WEBGL_lose_context')?.loseContext(); b = new Bild(c, {stufe: feinheit()}); } catch { abbruch('Dieser Browser zeigt keine 3D-Grafik (WebGL 2). Mit einem aktuellen Chrome, Firefox, Edge oder Safari läuft das Spiel.'); return; }
   c.addEventListener('webglcontextlost', e => { e.preventDefault(); abbruch('Die Grafikkarte hat abgebrochen. <a href="">Neu laden</a>'); });
   const teil = {karte: 0, bilder: 0, figuren: 0}, balken = $('#warte .lade i'), wort = $('#warte .teil'), fort = (n, a, z) => { teil[n] = z ? a / z : 0; const s = teil.karte * .46 + teil.bilder * .4 + teil.figuren * .14; balken.style.transform = `scaleX(${klemm(s).toFixed(3)})`; wort.textContent = `${M.round(klemm(s) * 100)} %`; };
   b.groesse(innerWidth, innerHeight); addEventListener('resize', () => { b.groesse(innerWidth, innerHeight); });
-  const A = new Anzeige(feld, P, {finger}), K = new Klang(P.ein.ton), gl = new Gleiter(b); let spiel = null, menue, schau, netz = null, lage = 'laden', welt;
+  const A = new Anzeige(feld, P, {finger}), K = new Klang(P.ein.ton), gl = new Gleiter(b); let menue, schau, lage = 'laden', welt;
   const S = new Steuer(feld, P, {ruf: (n, k) => { if (n === 'pause' || n === 'knopf' && k === 'pause') pause(); else if (n === 'stick') A.stick(S.stick); else if (n === 'knopf') navigator.vibrate?.(k === 'feuer' ? 0 : 8); }});
-  const sp = spiel = new Spiel(b, {profil: P, anzeige: A, steuer: S, klang: K});
+  const sp = new Spiel(b, {profil: P, anzeige: A, steuer: S, klang: K});
   welt = await weltLaden(b, 'kaverne', (n, a, z) => fort(n, a, z)); await sp.laden(welt, (a, z) => fort('figuren', a, z)); schau = new Schau(sp);
   const voll = an => { if (!finger || !document.documentElement.requestFullscreen) return; try { if (an && !document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => 0); else if (!an && document.fullscreenElement) document.exitFullscreen().catch(() => 0); } catch { /* geht nicht überall */ } };
-  const runde = plan => { schau.aus(); menue.zu(); lage = 'spiel'; A.finger(S.art === 'finger'); sp.netz = null; if (sp.egoHaupt !== P.haupt) { sp.egoHaupt = P.haupt; sp.ego.laden(P.haupt).catch(() => 0); } sp.starte(plan); gl.pause = 2.5; if (S.art !== 'finger') S.fangen(); voll(true); K.an(); };
+  const runde = plan => { schau.aus(); menue.zu(); lage = 'spiel'; A.finger(S.art === 'finger'); if (sp.egoHaupt !== P.haupt) { sp.egoHaupt = P.haupt; sp.ego.laden(P.haupt).catch(() => 0); } sp.starte(plan); gl.pause = 2.5; if (S.art !== 'finger' && !document.hidden) S.fangen(); voll(true); K.an(); };
+  // Online-Raum: das Menü zeigt ihn, eine Runde des Gastgebers startet von selbst
+  const netz = new Netz({profil: P, ruf: {starte: plan => { if (sp.an) sp.halt(); sp.pauseAn = false; runde(plan); if (document.hidden) pause(); }, male: x => { if (menue.blatt === 'freunde') menue.zeige('freunde', x); else if (x.fehler && lage !== 'spiel') menue.zeige('freunde', x); }, melde: (n, t) => { if (lage === 'spiel') A.funk(n, t); K.spiel('wahl', {laut: .5}); }}});
+  const netzruf = (n, v) => { switch (n) { case 'raum_auf': netz.oeffnen(); break; case 'raum_bei': netz.beitreten(v); break; case 'raum_teams': netz.setzeTeams(v === '1'); break; case 'raum_los': netz.los({art: P.art, klug: P.klug, aufstellung}); break; case 'raum_teilen': teilen(netz.link()); break; case 'name': case 'waffe': netz.neueSachen(); break; case 'freunde_zu': if (lage !== 'spiel' && lage !== 'ergebnis') netz.gehen(); break; case 'qr': qrBild(v, netz.link()); break; } };
   const allein = () => { const haupt = P.haupt, ich = {name: P.name, team: 0, haupt}, L = aufstellung({menschen: [ich], klug: P.klug}); runde({art: P.art, figuren: L, ich: L.findIndex(f => f.mensch)}); };
-  const zumMenue = () => { if (sp.an) sp.halt(); sp.an = false; lage = 'menue'; document.exitPointerLock?.(); voll(false); schau.an(); menue.zeige('start'); };
+  const zumMenue = () => { if (netz.da) netz.gehen(); if (sp.an) sp.halt(); sp.an = false; lage = 'menue'; document.exitPointerLock?.(); voll(false); schau.an(); menue.zeige('start'); };
   function pause() { if (lage !== 'spiel' || sp.pauseAn || sp.schluss) return; sp.pauseAn = true; S.an = false; S.loslassen(); document.exitPointerLock?.(); menue.zeige('pause', {netz: !!sp.netz}); }
   const weiter = () => { menue.zu(); sp.pauseAn = false; S.an = true; if (S.art !== 'finger') S.fangen(); gl.pause = 1; };
-  menue = new Menue(document.body, P, {finger, ruf: (n, v) => { K.an(); switch (n) { case 'ton': K.spiel(v, {laut: .5}); break; case 'los': case 'nochmal': if (netz && netz.da) { schau.an(); lage = 'menue'; menue.zeige('freunde', netz.x); } else allein(); break; case 'waffe': schau.waffe(v); break; case 'weiter': weiter(); break; case 'ende': case 'menue': zumMenue(); break; case 'einstellung': K.stell(P.ein.ton); if (v === 'links') A.finger(finger); break; case 'neuladen': location.reload(); break; default: if (netz) netz.ruf(n, v); } }});
-  sp.ende = x => { lage = 'ergebnis'; voll(false); schau.an(); menue.zeige('ergebnis', {...x, sieg: x.zahl.sieg, netz: !!sp.netz}); };
+  menue = new Menue(document.body, P, {finger, ruf: (n, v) => { K.an(); switch (n) { case 'ton': K.spiel(v, {laut: .5}); break; case 'los': case 'nochmal': if (netz.da) { lage = 'menue'; menue.blatt = ''; menue.stapel.length = 0; menue.zeige('start'); menue.zeige('freunde', netz.x); netz.male(); } else allein(); break; case 'freunde': menue.zeige('freunde', netz.da ? netz.x : {stand: 'aus'}); break; case 'waffe': netzruf(n); schau.waffe(v); sp.ego.laden(v).catch(() => 0); break; case 'weiter': weiter(); break; case 'ende': case 'menue': zumMenue(); break; case 'einstellung': K.stell(P.ein.ton); if (v === 'links') A.finger(finger); break; case 'neuladen': location.reload(); break; default: netzruf(n, v); } }});
+  sp.ende = x => { lage = 'ergebnis'; voll(false); schau.an(); menue.zeige('ergebnis', {...x, sieg: x.zahl.sieg, netz: netz.da}); if (netz.da) netz.sagRaum(); };
   document.addEventListener('visibilitychange', () => { if (document.hidden && lage === 'spiel') pause(); });
   // je Bild
   let alt = performance.now(); const grenze = finger ? 1000 / 72 : 0; const lauf = t => { requestAnimationFrame(lauf); const echt = (t - alt) / 1000; if (t - alt < grenze || F.has('probe') && window.steh) return; alt = t; const dt = klemm(echt, 0, .05); if (lage === 'spiel') { sp.takt(dt); if (!sp.pauseAn) gl.bild(dt, echt); } else if (schau.da) schau.bild(dt); if (lage === 'spiel' && (S.art === 'finger') !== !!A.knoepfe) A.finger(S.art === 'finger'); b.zeichnen(dt); };
   lage = 'menue'; schau.an(); menue.zeige('start'); schau.bild(.016); b.zeichnen(5); requestAnimationFrame(t => { alt = t; lauf(t); }); warte.classList.add('weg'); setTimeout(() => { warte.hidden = true; }, 700);
-  window.KF = {b, sp, S, A, K, P, gl, menue, schau, runde, allein, pause, weiter, zumMenue, aufstellung, get lage() { return lage; }};
+  // Im Hintergrund steht der Bildlauf; der Gastgeber rechnet für die anderen mit einem eigenen Takt weiter
+  try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 45)'], {type: 'text/javascript'}))); let vor = 0; w.onmessage = () => { const t = performance.now(); if (document.hidden && lage === 'spiel' && sp.netz && vor) for (let r = klemm((t - vor) / 1000, 0, .5); r > 0; r -= .05) sp.takt(M.min(r, .05)); vor = document.hidden ? t : 0; }; } catch { /* ohne Nebenläufer */ }
+  const raum = (F.get('raum') || '').toUpperCase(); if (/^[A-Z]{4}$/.test(raum)) { menue.zeige('freunde', {stand: 'sucht', text: 'Ich suche den Raum …'}); netz.beitreten(raum, F.get('server')); } else if (/^[A-Z]{4}$/.test((F.get('gastgeber') || '').toUpperCase())) { menue.zeige('freunde', {stand: 'sucht', text: 'Der Raum geht auf …'}); netz.oeffnen(); }
+  window.KF = {b, sp, netz, S, A, K, P, gl, menue, schau, runde, allein, pause, weiter, zumMenue, aufstellung, get lage() { return lage; }};
 }
 addEventListener('unhandledrejection', e => { if (!window.KF) abbruch(`Beim Laden ging etwas schief (${String(e.reason && e.reason.message || e.reason).slice(0, 80)}). <a href="">Neu laden</a>`); });
 los();

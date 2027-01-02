@@ -39,17 +39,18 @@ notaus(0, 17.95, 3.45, 0)
 
 # ================================================================ Tor und Vorplatz
 torfluegel(-5.6, -2.5, -16.55, 5.75, .40, 1); torfluegel(2.9, 5.6, -16.55, 5.75, .40, -1); N = Netz('bruestung'); N.kasten((-2.6, -20.0, 6.75), (2.6, -19.84, 8.25), 'grau'); [N.kasten((x - .06, -19.9, 7.0), (x + .06, -18.0, 7.14), 'stahl') for x in (-2.1, 2.1)]; N.fertig(fase=.01).name = 'rahmen'; schild('tor1', (0, -20.01, 7.5), 4.2, 1.31, 0); wandleuchte(-1.5, -20.1, 8.45, 0, 60, WARM); wandleuchte(1.5, -20.1, 8.45, 0, 60, WARM); schild('hoch', (-3.35, -18.03, 2.6), 1.1, .22, 0)
-def bergwand(y=-18, fein=.62, tief=1.25):
-    """Eine durchgehende Felswand vor dem Berg mit Öffnungen für Tor und Seitentore; an den Öffnungen glatt."""
+def bergwand(y=-18, fein=.36, tief=1.2):
+    """Eine durchgehende Felswand vor dem Berg mit Öffnungen für Tor und Seitentore; an den Öffnungen glatt. Gebankter Fels: Schichten springen vor und zurück, auf den Absätzen bleibt im Spiel der Schnee liegen."""
     teil = lambda G: [v for a, b in zip(G, G[1:]) for v in [a + (b - a) * i / max(1, round((b - a) / fein)) for i in range(max(1, round((b - a) / fein)))]] + [G[-1]]
-    X = teil([-24, -21.45, -16.95, -4.4, 4.4, 16.95, 21.45, 24]); Z = teil([0, 3.5, 6.3, 13]); LOCH = [(-4.4, 4.4, 6.3), (-21.45, -16.95, 3.5), (16.95, 21.45, 3.5)]; P = []
+    X = teil([-24, -21.45, -16.95, -4.4, 4.4, 16.95, 21.45, 24]); Z = teil([0, 3.5, 6.3, 13]); LOCH = [(-4.4, 4.4, 6.3), (-21.45, -16.95, 3.5), (16.95, 21.45, 3.5)]; P = []; stufe = lambda t: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, t)))
     for z in Z:
         R = []
         for x in X:
             r = min(1, (x + 24) / 1.2, (24 - x) / 1.2, max(0, 13 - z) / .8)
             for a, b, h in LOCH: r = min(r, math.hypot(max(a - x, 0, x - b), max(0, z - h)) / 1.5)
-            r = r * r * (3 - 2 * r); q = Vector((x * .30, z * .34, 3.7)); grat = 1 - abs(noise.noise(Vector((x * .22 + z * .10, z * .16, 9.1)))) * 2; d = (noise.multi_fractal(q, .85, 2.1, 6) * .42 + abs(noise.noise(q * 1.9)) * .75 + max(0, grat) * .55) * (tief * (.62 + .07 * z)) * r
-            R.append(Vector((x + noise.noise(q * 3) * .14 * r, y - .02 - d, z + noise.noise(q * 2.7 + Vector((5, 0, 0))) * .12 * r * (z > 0))))
+            r = r * r * (3 - 2 * r); q = Vector((x * .30, z * .34, 3.7)); u = (z + 1.25 * noise.noise(Vector((x * .15, z * .10, 3.3))) + .42 * noise.noise(Vector((x * .55, z * .3, 8.8)))) / 1.45 + 20; k = math.floor(u); f = u - k; lage = lambda k: .5 + .62 * noise.noise(Vector((x * .30 + k * 7.7, k * 3.1, 1.7))); bank = lage(k) + (lage(k + 1) - lage(k)) * stufe((f - .78) / .22)
+            d = (bank * .80 + .10 * math.sin(math.pi * f) + noise.multi_fractal(q * 1.3, .9, 2.1, 5) * .13 + abs(noise.noise(q * 2.3)) * .22) * tief * r
+            R.append(Vector((x + noise.noise(q * 3) * .12 * r, y - .02 - max(0, d), z + noise.noise(q * 2.7 + Vector((5, 0, 0))) * .10 * r * (z > 0))))
         P.append(R)
     N = Netz('felswand')
     for j in range(len(Z) - 1):
@@ -57,22 +58,15 @@ def bergwand(y=-18, fein=.62, tief=1.25):
             mx, mz = (X[i] + X[i + 1]) / 2, (Z[j] + Z[j + 1]) / 2
             if any(a < mx < b and mz < h for a, b, h in LOCH): continue
             F = (P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]); N.flaeche(F, 'fels', [(p.x, p.z - p.y * .5) for p in F], True)
-    o = N.fertig(winkel=180); o.name = 'felswand'
-    # Schnee auf den Absätzen: eine zweite Haut, die nur dort aus dem Fels tritt, wo er flach genug ist
-    nz, nx = len(Z), len(X); S_ = []
-    for j in range(nz):
-        R = []
-        for i in range(nx):
-            a = P[j][min(i + 1, nx - 1)] - P[j][max(i - 1, 0)]; b = P[min(j + 1, nz - 1)][i] - P[max(j - 1, 0)][i]; n = a.cross(b).normalized(); s = n.z + .22 * noise.noise(P[j][i] * 1.1) + .10 * noise.noise(P[j][i] * 3.1) - .30; h = max(-.10, min(.16, s * .7)); R.append((P[j][i] + Vector((0, -.35, .94)) * h, h))
-        S_.append(R)
-    N = Netz('felswand')
-    for j in range(nz - 1):
-        for i in range(nx - 1):
-            q = (S_[j][i], S_[j][i + 1], S_[j + 1][i + 1], S_[j + 1][i])
-            if max(h for _, h in q) <= 0 or any(a < (X[i] + X[i + 1]) / 2 < b and (Z[j] + Z[j + 1]) / 2 < h + .4 for a, b, h in LOCH): continue
-            F = [p for p, _ in q]; N.flaeche(F, 'schnee', [(p.x, p.z - p.y) for p in F], True)
-    o = N.fertig(winkel=180); o.name = 'felswand_schnee'; return o
-bergwand(fein=.46)
+    o = N.fertig(winkel=180); o.name = 'felswand'; KOLL.append(dict(art='netz', ob=o.name, st='fels'))   # Kugeln treffen den Fels, Leute laufen an einer glatten Wand davor
+    vor = [max(y - P[j][i].y for j in range(len(Z)) if Z[j] < 2.3) for i in range(len(X))]; vor = [max(vor[max(0, i - 1):i + 2]) for i in range(len(vor))]; vor = [sum(vor[max(0, i - 2):i + 3]) / len(vor[max(0, i - 2):i + 3]) for i in range(len(vor))]; zug = []
+    for i, x in enumerate(X):
+        if any(a - .01 < x < b + .01 for a, b, h in LOCH): zug.append((x, y)) if any(abs(x - v) < .02 for a, b, h in LOCH for v in (a, b)) else None
+        else: zug.append((x, y - vor[i]))
+    for (xa, ya), (xb, yb) in zip(zug, zug[1:]):
+        if not any(a - .02 < (xa + xb) / 2 < b + .02 for a, b, h in LOCH): KOLL.append(dict(art='band', p=[(xa, ya), (xb, yb)], z=(-.2, 4.0)))
+    return o
+bergwand()
 for s in (-1, 1): N = Netz('portal'); N.strang([(-.34, -.3), (.02, -.3), (.02, .3), (-.34, .3)], [(s * 19.2 + x, -18.15, z) for x, z in [(-2.2, 0), (-2.2, 1.0)] + bogen() + [(2.2, 1.0), (2.2, 0)]], ['beton', None, 'beton', 'beton'], zu=True, oben=(0, 1, 0), glatt=False); N.fertig(fase=.02).name = 'rippe'
 rippe(-18.1, [(-4.2, 0), (-4.2, 1.7)] + bogen(4.2, 3.4, 2.6, 18) + [(4.2, 1.7), (4.2, 0)], .7, .42, fase=.03).name = 'rippe'
 N = Netz('bruestung'); N.kasten((-24, -33.3, -.6), (24, -33, 1.02), 'beton', 'z'); N.kasten((-24, -33.36, 1.02), (24, -32.94, 1.12), 'beton'); [N.kasten((x - .2, -33.42, -.6), (x + .2, -32.88, 1.16), 'beton', 'z') for x in range(-24, 25, 6)]; N.fertig(fase=.02).name = 'bruestung'; koll((-24, -33.4, 0), (24, -32.9, 1.14), st='beton')
@@ -96,7 +90,8 @@ stell('covered_car', -9.3, -25.2, 64, rest=.5); container((11.0, -24.3, 0), 74, 
 for x, y, d in ((-13.0, -20.9, 88), (15.9, -22.0, 84), (6.1, -21.6, 20), (-6.6, -29.5, -10)): stell('concrete_road_barrier_02', x, y, d, rest=.10, st='beton')
 for x, y in ((8.2, -28.9), (8.85, -28.6), (8.4, -28.1)): stell('Barrel_02', x, y, x * 30)
 stell('exterior_aircon_unit', -12.4, -18.95, 0, 1.0, .3, teile=['~'], fest=False) if False else None
-for x in (-5.6, 5.6): wandleuchte(x, -18.55, 4.3, 0, 260, WARM)
+for x in (-5.6, 5.6): wandleuchte(x, -18.62, 4.3, 0, 260, WARM)
+wandleuchte(10.86, -6.2, 3.1, -90, 130, WARM); fuell((8.2, -12.2, 8.4), 5, 7, 620, (1, .90, .78)); wandleuchte(-14.03, 3.9, 2.7, -90, 100, WARM)
 for x in (-16.9, 16.9): wandleuchte(x, -18.35, 3.1, 0, 120, WARM)
 schild('weststollen', (-19.2, -18.34, 3.85), 2.6, .42, 0); schild('bahnstollen', (19.2, -18.34, 3.85), 2.6, .42, 0)
 for s in (-1, 1): strahler(s * 9.5 + 2, -30.8, (s * 6, -20, 2), 500, WARM, 180)
@@ -175,7 +170,7 @@ def schott(x, y0, y1):
         if q - p > .05: N.kasten((x - .16, p, 0), (x + .16, q, 3.2), 'beton', 'zZ'); koll((x - .16, p, 0), (x + .16, q, 3.2), st='beton')
     N.kasten((x - .16, y0, 2.15), (x + .16, y1, 3.2), 'beton'); koll((x - .16, y0, 2.15), (x + .16, y1, 3.2), st='beton'); N.fertig(fase=.015).name = 'schott'; rahmen((x, (y0 + y1) / 2, 0), 90, y1 - y0 - .06, 2.12, tief=.38)
 schott(-11.9, 22.9, 24.4); schott(11.9, 21.2, 22.7)
-for x in (-20.6, -16, -8, -3.4, 3.4, 8, 15.4, 20.0): stollenlampe(x, 22.8, 2.9, 210, x not in (-16, 8), 0)
+for x in (-20.6, -16, -8, -3.4, 3.4, 8, 15.4, 20.0): stollenlampe(x, 22.8, 2.9, 270, x != 8, 0)
 o = kabelbahn(0, 2.02, -23.4, 24.4, -1); o.name = 'kabelbahn'; o.matrix_world = Matrix(((0, 1, 0, 0), (1, 0, 0, 24.68), (0, 0, 1, 0), (0, 0, 0, 1))) @ Matrix.Scale(1, 4); rohre([(-23.2, 20.98, 1.96), (-2.6, 20.98, 1.96)], .06, 3); rohre([(2.6, 20.98, 1.96), (20.2, 20.98, 1.96)], .06, 3)
 kisten(-8.8, 21.7, WAND, 2, 71); kisten(-16.8, 23.9, WAND, 1, 72); kisten(8.9, 23.9, WAND, -2, 73); kisten(16.2, 21.7, [(0, 0, 0, 0), (0, .02, 1, 5)], 0, 74); stell('wooden_crate_01', 1.6, 24.3, 5, rest=.5, fest=False, st='holz'); stell('utility_box_02', -14, 24.45, 0); stell('utility_box_01', 14.2, 24.45, 0); stell('metal_trash_can', 23.2, 24.1, 0, rest=.3, teile=['can'], fest=False); stell('korean_fire_extinguisher_01', -2.9, 21.15, 180, rest=.3, fest=False)
 for x, t, d in ((-3.6, 'kommando', 0), (-19.0, 'depot', 180), (18.6, 'kraftwerk', 180), (7.6, 'unterkunft', 0)): schild(t, (x, 24.66 if d == 0 else 20.94, 1.72), 1.9, .34, d)

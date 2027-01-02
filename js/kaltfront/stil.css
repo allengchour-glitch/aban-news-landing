@@ -61,8 +61,8 @@ svg{display:block;width:1em;height:1em}
 @keyframes treff{0%{opacity:1;transform:scale(1.25)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 @keyframes trefftot{0%{opacity:1;transform:scale(1.7)}35%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
 .wehtut{position:absolute;left:50%;top:50%}
-.weh{position:absolute;left:0;top:0}
-.weh::before{content:"";position:absolute;width:150px;height:30px;left:-75px;top:calc(-1*min(23vh,180px));background:radial-gradient(60% 100% at 50% 100%,rgba(255,64,34,calc(.95*var(--k))),transparent 72%);clip-path:polygon(0 100%,18% 22%,50% 0,82% 22%,100% 100%,50% 62%)}
+.wehtut>*{position:absolute;left:0;top:0}
+.wehtut>*::before{content:"";position:absolute;width:150px;height:30px;left:-75px;top:calc(-1*min(23vh,180px));background:radial-gradient(60% 100% at 50% 100%,rgba(255,64,34,calc(.95*var(--k))),transparent 72%);clip-path:polygon(0 100%,18% 22%,50% 0,82% 22%,100% 100%,50% 62%)}
 .marken{position:absolute;inset:0}
 .marke{position:absolute;left:0;top:0;white-space:nowrap}
 .marke.name b{position:absolute;transform:translate(-50%,-100%);color:var(--eis);font-size:15px;padding-bottom:9px}
@@ -180,7 +180,7 @@ tr.ich td{background:rgba(247,198,47,.17)}.tafel tr.liegt td{opacity:.5}
 .hud.mitfinger .waffe{bottom:calc(262px + var(--su));left:calc(20px + var(--sl));transform:none}
 .hud.mitfinger .leben{bottom:calc(232px + var(--su))}
 .hud.mitfinger .leben .balken{width:118px}
-.stand{top:calc(52px + var(--so))}
+.stand{top:calc(12px + var(--so));left:calc(50% + 30px)}
 .hud.mitfinger .liste{top:calc(112px + var(--so));right:calc(10px + var(--sr))}
 .gross{top:24%}.plus{top:calc(50% + 48px)}
 .k-feuer{--x:30px;--y:96px;--d:82px}.k-zielen{--x:122px;--y:112px;--d:62px}.k-sprung{--x:18px;--y:190px}.k-duck{--x:22px;--y:26px;--d:58px}.k-laden{--x:92px;--y:30px}.k-wurf{--x:86px;--y:196px}.k-nutzen{--x:36px;--y:262px}
@@ -285,8 +285,9 @@ input[type=checkbox]:checked{background:var(--gelb)}input[type=checkbox]:checked
 .verdient .rangzeile{margin-top:16px}
 .tafeln{grid-area:t;display:flex;flex-wrap:wrap;gap:18px 34px;align-self:start;font-variant-numeric:tabular-nums}.tafeln table{flex:1 1 300px;min-width:0}
 .zwei{grid-area:z}
-.code{display:flex;align-items:center;gap:20px;margin:4px 0 14px}.code b{font-size:46px;letter-spacing:.08em;line-height:1;color:var(--gelb);-webkit-user-select:text;user-select:text}
-.qr{width:150px;margin-bottom:16px}.qr svg,.qr img,.qr canvas{width:150px;height:150px;background:#fff;padding:8px;display:block}.qr:empty{display:none}
+.code{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 12px}.code>div:first-child{display:grid;gap:6px;justify-items:start}.code b{font-size:46px;letter-spacing:.08em;line-height:1;color:var(--gelb);-webkit-user-select:text;user-select:text}
+.qr canvas{width:124px;height:124px;display:block}.raum .streifen{margin:0 0 16px}
+.raum{display:grid;gap:0 30px;align-content:start}.tuch .neben button,.ergebnis .neben button{background:rgba(238,244,247,.13)}.tuch .neben button:hover,.ergebnis .neben button:hover{background:rgba(238,244,247,.26)}.innen>p:first-child{margin-bottom:12px!important}
 .leute{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px!important}
 .leute li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:48px;padding:11px 14px!important;background:rgba(238,244,247,.1)}
 .leute .wir b{color:var(--eis)}.leute .die b{color:var(--glut)}.leute span{font-size:15px;color:var(--matt)}.leute .frei{color:var(--matt);background:none;box-shadow:inset 0 0 0 1.5px rgba(238,244,247,.16)}
@@ -296,7 +297,7 @@ input[type=checkbox]:checked{background:var(--gelb)}input[type=checkbox]:checked
 @media (orientation:portrait){
 .blatt{padding:calc(18px + var(--so)) calc(18px + var(--sr)) calc(14px + var(--su)) calc(18px + var(--sl))}
 .start{background:linear-gradient(0deg,rgba(11,17,21,.94) 0 38%,rgba(11,17,21,.55) 52%,transparent 64%),linear-gradient(180deg,rgba(11,17,21,.55),transparent 22%)}
-.start .titel{font-size:clamp(44px,15.5vw,92px);margin-top:58px}
+#menue .start .titel{font-size:clamp(44px,15.5vw,92px);margin-top:58px}
 .start .oben{top:calc(14px + var(--so));right:calc(16px + var(--sr));left:calc(18px + var(--sl));justify-content:space-between}
 .start .unten{left:calc(18px + var(--sl));right:calc(18px + var(--sr));bottom:calc(48px + var(--su));flex-direction:column-reverse;align-items:stretch;gap:14px}
 .wahl,.waffenwahl{width:100%}
@@ -308,16 +309,17 @@ input[type=checkbox]:checked{background:var(--gelb)}input[type=checkbox]:checked
 .start footer{left:calc(18px + var(--sl));bottom:calc(8px + var(--su))}
 .regler{grid-template-columns:1fr 60px;gap:0 10px;padding:8px 0}.regler input{grid-column:1/3;grid-row:2}
 .ergebnis{grid-template:"a" auto "v" auto "t" auto "z" auto/1fr;gap:18px;padding-bottom:calc(24px + var(--su))}
-.zwei{position:sticky;bottom:0;background:linear-gradient(0deg,var(--tief) 75%,transparent);padding-top:16px}
+.zwei{position:sticky;bottom:calc(-24px - var(--su));margin-bottom:calc(-24px - var(--su));padding:16px 0 calc(20px + var(--su));background:linear-gradient(0deg,var(--tief) 80%,transparent)}
 .neben button{padding:6px 8px;font-size:16px}
 }
-@media (orientation:portrait) and (max-height:700px){.arttext{display:none}.wahl .los{margin-top:8px}.wtext p{display:none}.start .titel{margin-top:50px;font-size:clamp(38px,13vw,70px)}}
+@media (orientation:portrait) and (max-height:700px){.arttext{display:none}.wahl .los{margin-top:8px}.wtext p{display:none}#menue .start .titel{margin-top:50px;font-size:clamp(38px,13vw,70px)}}
 @media (orientation:landscape) and (max-height:560px){
 .blatt{padding-top:calc(14px + var(--so))}
 .start .titel{font-size:clamp(36px,12vh,56px)}.start .oben{top:calc(10px + var(--so))}
 .start .unten{bottom:calc(36px + var(--su))}.start footer{bottom:calc(4px + var(--su));font-size:13px}.start footer a{padding:5px 0}
 .arten button{font-size:22px;padding:4px 0}.arttext{font-size:15px;margin:4px 0 8px!important;min-height:0}.los{min-height:50px;font-size:24px}.neben button{min-height:44px;font-size:16px}
 .wtext p{font-size:15px;min-height:0}.wtext h2{font-size:23px}.streifen button{height:42px;padding:6px}.waffenwahl{gap:6px 12px}.werte{font-size:13px;gap:3px 12px}.werte div{grid-template-columns:70px 1fr}.wurfwahl span{display:none}
-.ergebnis{gap:8px 28px;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr)}.ausgang .titel{font-size:42px}#menue .ausgang p{margin-top:0;font-size:18px}.ausgang p b{font-size:25px}.verdient li{padding:2px 0;font-size:15px}.ergebnis td{padding:2px 6px;font-size:15px}.tafeln{gap:8px 20px}.tafeln table{flex-basis:210px}.tafeln caption{padding-bottom:2px}.ergebnis td:first-child{min-width:80px}
+.ergebnis{gap:6px 24px;grid-template:"a a" auto "t v" auto "t z" 1fr/minmax(0,2fr) minmax(220px,1fr)}.ausgang{display:flex;align-items:baseline;gap:18px}.ausgang .titel{font-size:38px}#menue .ausgang p{margin:0;font-size:18px}.ausgang p b{font-size:25px}.verdient{align-self:start}.verdient .rangzeile{margin-top:8px}.verdient li{padding:2px 0;font-size:15px}.ergebnis td{padding:2px 6px;font-size:15px}.tafeln{gap:8px 18px;flex-wrap:nowrap}.tafeln table{flex:1 1 0}.ergebnis th:nth-child(4),.ergebnis td:nth-child(4){display:none}.tafeln caption{padding-bottom:2px}.ergebnis td:first-child{min-width:80px}
 }
+@media (orientation:landscape) and (max-height:700px){.tuch .raum,.tuch:has(.raum) header{width:min(860px,100%)}.tuch .raum{grid-template-columns:1fr 1fr}.raum .leute{margin-bottom:8px!important}.raum .leute li{min-height:42px;padding:8px 12px!important}.qr canvas{width:100px;height:100px}.raum .streifen{margin:0}}
 @media (prefers-reduced-motion:reduce){.kommt.start .titel,.gross.an b,.zeile,.spruch{animation:none}.marke.ziel.scharf b{animation:none}}

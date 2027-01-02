@@ -8,7 +8,8 @@ export const LICHT = `
 uniform sampler3D tRaum; uniform vec3 uRaumLo, uRaumHi, uRaumN;
 vec3 seite(vec3 q, float s) { return texture(tRaum, vec3(q.xy, (s + q.z) / 6.)).rgb; }
 vec3 raumort(vec3 p) { vec3 q = clamp((p - uRaumLo) / (uRaumHi - uRaumLo), 0., 1.) * (uRaumN - 1.) + .5; return q / uRaumN; }
-vec3 raumlicht(vec3 p, vec3 n) { vec3 q = raumort(p), w = n * n; return w.x * seite(q, n.x > 0. ? 0. : 1.) + w.y * seite(q, n.y > 0. ? 2. : 3.) + w.z * seite(q, n.z > 0. ? 4. : 5.); }
+const vec3 GRUND = vec3(.013, .0135, .015); // nirgends ganz schwarz
+vec3 raumlicht(vec3 p, vec3 n) { vec3 q = raumort(p), w = n * n; return GRUND + w.x * seite(q, n.x > 0. ? 0. : 1.) + w.y * seite(q, n.y > 0. ? 2. : 3.) + w.z * seite(q, n.z > 0. ? 4. : 5.); }
 vec3 raummittel(vec3 p) { vec3 q = raumort(p); return (seite(q, 0.) + seite(q, 1.) + seite(q, 2.) + seite(q, 3.) + seite(q, 4.) + seite(q, 5.)) / 6.; }
 `;
 
@@ -39,10 +40,10 @@ in vec2 uv2; out vec2 vU2;
 #else
 in vec4 licht; out vec3 vL;
 #endif
-out vec3 vP, vN, vT; out float vS; out vec2 vU; flat out vec4 vA, vB, vC; flat out float vE;
+out vec3 vP, vN, vT; out float vS; out vec2 vU; flat out vec4 vA, vB, vC; flat out vec2 vE;
 void main() {
   vP = position.xyz * uGr + uLo; vN = normal.xyz; vT = tangent.xyz; vS = tangent.w < 0. ? -1. : 1.; vU = uv * uU.zw + uU.xy; int s = int(position.w * 65535. + .5);
-  vA = texelFetch(tStoffe, ivec2(0, s), 0); vB = texelFetch(tStoffe, ivec2(1, s), 0); vC = texelFetch(tStoffe, ivec2(2, s), 0); vE = texelFetch(tStoffe, ivec2(3, s), 0).x;
+  vA = texelFetch(tStoffe, ivec2(0, s), 0); vB = texelFetch(tStoffe, ivec2(1, s), 0); vC = texelFetch(tStoffe, ivec2(2, s), 0); vE = texelFetch(tStoffe, ivec2(3, s), 0).xy;
 #ifdef KARTE
   vU2 = uv2;
 #else
@@ -57,7 +58,7 @@ void main() {
 // vA: Farbe, Ebene. vB: Rauheit mal/plus, Metall (-1 = aus der Maske), Normalenstärke. vC: eigenes Leuchten, Leuchten aus der Maske. vE: Nässe
 export const WELT_F = `${KOPF}
 layout(location = 0) out vec4 aus; uniform vec3 cameraPosition; uniform sampler2DArray tD, tN, tM; uniform sampler2D tK, tR; uniform float uKmx, uFlacker;
-in vec3 vP, vN, vT; in float vS; in vec2 vU; flat in vec4 vA, vB, vC; flat in float vE;
+in vec3 vP, vN, vT; in float vS; in vec2 vU; flat in vec4 vA, vB, vC; flat in vec2 vE;
 #ifdef KARTE
 in vec2 vU2;
 #else
@@ -76,17 +77,22 @@ void main() {
   // grossflächige Flecken gegen sichtbare Wiederholung
   float f1 = texture(tR, vP.xz * .027 + vP.y * .031).r, f2 = texture(tR, vP.xz * .11 - vP.y * .09).g; alb *= .80 + .40 * (f1 * .65 + f2 * .35); r = clamp(r * (.9 + .22 * f2), .05, 1.);
 #endif
-  if (vE > 0. && G.y > .9) { // Pfützen in den Senken
-    float w = texture(tR, vP.xz * .043).r * .72 + texture(tR, vP.xz * .19 + .37).g * .22 + texture(tR, vP.xz * .83).b * .06, nass = smoothstep(.50, .60, w + (1. - ao) * .25) * vE, feucht = smoothstep(.34, .56, w) * vE;
+  if (vE.x > 0. && G.y > .9) { // Pfützen in den Senken
+    float w = texture(tR, vP.xz * .043).r * .72 + texture(tR, vP.xz * .19 + .37).g * .22 + texture(tR, vP.xz * .83).b * .06, nass = smoothstep(.50, .60, w + (1. - ao) * .25) * vE.x, feucht = smoothstep(.34, .56, w) * vE.x;
     alb *= mix(1., .42, max(nass, feucht * .6)); r = mix(r, r * .62, feucht); r = mix(r, .05, nass); t.xy *= 1. - nass * .97; ao = mix(ao, 1., nass); me *= 1. - nass; }
   vec3 Tt = vT - G * dot(G, vT); float tl = dot(Tt, Tt); if (tl > 1e-6) { Tt *= inversesqrt(tl); N = normalize(Tt * t.x + cross(G, Tt) * vS * t.y + G * t.z); }
+#ifdef SCHNEE
+  if (vE.y < 1.) { // Schnee bleibt liegen, wo es flach genug ist
+    float w = texture(tR, vP.xz * .17 + vP.y * .11).r * .6 + texture(tR, vP.xz * .71 - vP.y * .53).g * .4, s = N.y * .55 + G.y * .55 + (w - .5) * .8 + (1. - ao) * .22, d = smoothstep(.40, .50, s), q = smoothstep(.18, .46, s) * .35; vec3 sn = vec3(.86, .885, .93) * (.94 + .1 * w);
+    alb = mix(alb * (1. - q * .25) + q * .10, sn, d); r = mix(r, .66, d); me *= 1. - d; ao = mix(ao, 1., d * .8); N = normalize(mix(N, normalize(G + vec3(0., .5, 0.)), d * .8)); }
+#endif
   float gegen = dot(N, V); if (gegen < 0.) N = normalize(N + V * (.02 - gegen));
 #endif
   float nv = clamp(dot(N, V), 1e-3, 1.); vec3 F0 = mix(vec3(.04), alb, me), dif = alb * (1. - me), E;
 #ifdef KARTE
-  vec3 k = texture(tK, vU2).rgb; E = k * k * uKmx;
+  vec3 k = texture(tK, vU2).rgb; E = k * k * uKmx + GRUND;
 #else
-  E = vL;
+  E = vL + GRUND;
 #endif
 #ifndef SCHILD
   E *= clamp(raumlicht(vP, N) / max(raumlicht(vP, G), vec3(.002)), .4, 2.3);

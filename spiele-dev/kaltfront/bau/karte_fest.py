@@ -20,6 +20,7 @@ def fest_sammeln():
         elif q['art'] == 'grenze': quader(q['a'], q['b'], Matrix(), 'grenze')
         elif q['art'] == 'rampe': b, l, h, t = q['b'] / 2, q['l'], q['h'], q['dick']; E = [m @ Vector(p) for p in ((-b, -.12, 0), (b, -.12, 0), (b, l, h), (-b, l, h), (-b, .3, -.02), (b, .3, -.02), (b, l, h - t), (-b, l, h - t))]; kd(E, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 3, 7, 4), (1, 5, 6, 2), (3, 2, 6, 7), (0, 4, 5, 1)], st)
         elif q['art'] == 'schraeg': l, d, h = q['l'], q['dz'], q['h']; E = [m @ Vector(p) for p in ((0, -.03, 0), (l, -.03, d), (l, -.03, d + h), (0, -.03, h), (0, .03, 0), (l, .03, d), (l, .03, d + h), (0, .03, h))]; kd(E, [(0, 1, 2, 3), (5, 4, 7, 6), (3, 2, 6, 7), (0, 4, 5, 1), (0, 3, 7, 4), (1, 5, 6, 2)], 'gitter')
+        elif q['art'] == 'band': (xa, ya), (xb, yb) = q['p']; z0, z1 = q['z']; kd([(xa, ya, z0), (xb, yb, z0), (xb, yb, z1), (xa, ya, z1)], [(0, 1, 2, 3)], 'grenze')
         elif q['art'] == 'netz': o = bpy.data.objects[q['ob']]; kd([o.matrix_world @ v.co for v in o.data.vertices], drei(o)[0], st)
     used, inv = np.unique(np.array(KI).ravel(), return_inverse=True); print('fest', len(KS), 'Dreiecke, davon Hülle', HS, flush=True); return dict(ort=np.array(KP, np.float32)[used], i=inv.astype(np.uint32), sorte=np.array(KS, np.uint8), huelle=HS)
 
