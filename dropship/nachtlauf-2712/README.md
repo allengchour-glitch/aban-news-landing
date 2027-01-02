@@ -619,3 +619,20 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 155. **Vor dem Schreiben die ganze Galerie ansehen, nicht nur das Titelfoto.** Bei 34 von 95 nachgeprüften Artikeln zeigte das erste Foto nur einen Teil der Auswahl: Das «Halsband» war ein Set, die «Leine» gehörte zu einem Geschirr.
 156. **Was im Schlagwort steht, kann eine Hauptseite tragen.** `sort-tier-leinen` klingt nach Leinen, trägt aber die Sammelseite «Leinen, Halsbänder & Geschirre». Vor dem Entfernen nachsehen, welche Kategorien das Schlagwort benutzen (`regel.mjs`, `baum.json`).
 157. **Zuerst die Auswahl umbenennen, dann den Text schreiben.** Der erste Absatz nennt Farben und Ausführungen; in der falschen Reihenfolge steht dort noch der alte Wert.
+
+**Teil 30 (ab 09:45 Zürich, 02.01.): zweiter und dritter Durchgang, Farbe im Namen, Sammelabruf beim Lieferanten**
+
+- **Alle 5 265 Verdachtsfälle sind angesehen** (2 951 im ersten, 1 537 im zweiten, 777 im dritten Durchgang). Falsch waren 2 397 Namen: 1 418, dann 646, dann 333. Alle haben einen neuen Namen, einen sachlichen ersten Absatz und neue Suchdaten. Dazu 119 weitere Titelfotos (insgesamt 252), 257 Google-Kategorien und 27 Auswahllisten.
+- **Farbe im Namen, obwohl man die Farbe wählen kann:** «Sneaker, schwarz» bei fünf Farben ist falsch, sobald jemand Weiss nimmt. 341 eigene neue Namen und 30 ältere berichtigt (`farbe_weg.py`, prüft den ganzen Shop). Bei nur einer Farbe darf sie stehen bleiben.
+- **Auswahl aus verunglückten Übersetzungen:** «September, 06 Monate, Farbe» war die Farbnummer 906, «25. Juli Farbe» eine 725, «9 Ideen» ein Muster mit Punkten. Gefunden mit einer Suche nach Monatsnamen in allen Ausführungen.
+- **Kategorien für alle Kleider, Schuhe und Taschen gerechnet** (27 114 Artikel): 1 419 standen in einer falschen oder fehlten in einer richtigen Kategorie, berichtigt (`alle_um_plan3`).
+- **6 Artikel auf Entwurf:** Rucksäcke mit Tabakmarke, Hundegeschirr und Badeanzug mit nachgemachtem Modemuster, ein Filmschiff als Puzzle, ein Armband mit Wirkversprechen, eine Kopfhaube für Katzen ohne Angaben.
+- **Sammelabruf beim Lieferanten (neu, wichtig):** `product/query` kostet 10 Punkte je Artikel. `product/listV2` kostet 50 Punkte und liefert mit `features=enable_description,enable_category` bis 100 Artikel samt ganzem Originaltext und Massbildern. Die Lieferantennummer steigt mit dem Anlegetag, darum sagt `tage.py`, an welchen Tagen die meisten unserer Artikel angelegt wurden; `cjliste.mjs` holt diese Tage zuerst und behält nur unsere Artikel. Probe: 3 Abrufe brachten 119 eigene Artikel, 98 davon ohne Tabelle. Läuft mit `RESERVE=1500`, damit Punkte für Bestellungen bleiben, und merkt sich fertige Tage (`.tage`).
+- **Grössentabellen:** 95 weitere live (insgesamt 1 059), acht Stichproben Zahl für Zahl mit dem Bild verglichen, alle gleich. Die nächsten folgen aus dem Sammelabruf (`grlauf.sh` lädt und liest laufend, dann `grauswert.py`, `grhtml.py`, `EIN=datei LIVE=1 node grsetzen2.mjs`).
+
+158. **Vor einem langen Lauf die Anleitung des Dienstes ganz lesen.** Der Einzelabruf hätte für die Kleider rund 130 000 Punkte und anderthalb Tage gebraucht. Die Sammelabfrage stand in derselben Anleitung.
+159. **Eine Farbe gehört in die Auswahl, nicht in den Namen,** ausser es gibt nur diese eine.
+160. **Nummern steigen mit der Zeit.** Aus der Lieferantennummer lässt sich der Anlegetag auf einen Tag genau schätzen. So findet man die eigenen Artikel in einem fremden Katalog mit über einer Million Einträgen.
+161. **Wenn Foto und Beschreibung des Lieferanten sich widersprechen, nicht raten.** Bei der Uhr mit neun Ausführungen zeigen zwölf Fotos eine andere Farbe als der Text. Diese zwölf sind abgeschaltet, der Rest ist eindeutig.
+162. **Was im Foto liegt, ist nicht immer dabei.** Halsband neben der Leine, Hose unter dem Pullover: Die Packliste des Lieferanten entscheidet, sonst steht im Text «gehört nicht dazu».
+
