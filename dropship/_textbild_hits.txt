@@ -24603,3 +24603,37 @@ gid://shopify/Product/15495086440833	38->0	Gemustertes langes Kleid mit V-Aussch
 gid://shopify/Product/15495091421569	13->0	LED-Rucksack mit Bluetooth und erweiterbarem Fach
 gid://shopify/Product/15495103709569	26->3	Crossbody-Tasche mit Innenfach
 gid://shopify/Product/15495105773953	8->0	Magnetische Schallzahnbürste mit USB-Ladung
+gid://shopify/Product/15493884445057	8->0	L-förmige Katzenhängematte mit Plüschbezug
+gid://shopify/Product/15495106298241	23->2	Kauspielzeug für Hunde mit Saugfuss, auch im Set
+gid://shopify/Product/15495110918529	17->0	Leder-Laptop-Rucksack mit grossem Fassungsvermögen
+gid://shopify/Product/15495112196481	20->0	Handy-Gamepad mit zwei oben liegenden Analogsticks
+gid://shopify/Product/15495113539969	8->0	Tanzender Weihnachtsbaum mit Musik
+gid://shopify/Product/15495117668737	40->0	10er-Set professionelle Neon Make-up Pinsel
+gid://shopify/Product/15495118913921	22->1	WEST BIKING Thermo-Gesichtsmaske
+gid://shopify/Product/15495120486785	58->2	Diamond Painting Eiffelturm mit rotem Baum
+gid://shopify/Product/15495120585089	53->2	Diamond Painting Elefanten im Abendrot, vierteilig
+gid://shopify/Product/15495121469825	20->0	Bartglätter mit Keramikbeschichtung
+gid://shopify/Product/15495122026881	9->0	Kinder Worker-Boots aus Leder
+gid://shopify/Product/15495134314881	76->3	Herrenquarzuhr mit Ziersteinen und Gliederband
+gid://shopify/Product/15495140508033	65->0	Lenkradbezug mit Strass, 38 cm, oder passendes Zubehör
+gid://shopify/Product/15495141130625	26->0	Bremslicht-Laser-Rücklicht für Velos
+gid://shopify/Product/15495141163393	112->0	Diamond Painting: Wintersee mit Ruderboot und Steg
+gid://shopify/Product/15495141327233	64->3	Malen nach Zahlen: Velo am Strandzaun, 40 × 50 cm
+gid://shopify/Product/15495143555457	26->0	Make-up Pinselset (10-teilig)
+gid://shopify/Product/15495145292161	80->1	Make-up-Pinselset mit Kunstlederetui, 15 Pinsel
+gid://shopify/Product/15495188873601	52->2	Velo-Multifunktions-Ratschenschlüssel-Set
+gid://shopify/Product/15495190512001	20->0	Warme Damen-Schuhe mit Klettverschluss
+gid://shopify/Product/15495195197825	8->0	Malen nach Zahlen «Welpe», Komplettset
+gid://shopify/Product/15495212204417	96->1	Malen nach Zahlen: Samichlaus mit Mädchen am Abend
+gid://shopify/Product/15495212564865	29->0	Küchenhelfer-Set, 6-teilig, steht von selbst, drei Farben
+gid://shopify/Product/15495212859777	24->0	Besteckeinsatz aus Bambus für die Schublade, 7 Fächer
+gid://shopify/Product/15495215448449	80->1	Multifunktionale kabellose Ladestation
+gid://shopify/Product/15495229440385	30->0	Buntes 3D Dinosaurier LED Nachtlicht
+gid://shopify/Product/15495233569153	85->0	Make-up-Pinselset mit Weihnachtsfiguren, 5-teilig
+gid://shopify/Product/15495234355585	96->0	Schminkpinsel-Set, 10 Stück mit braunen Stielen
+gid://shopify/Product/15495234453889	24->0	Runder Make-up Pinselhalter
+gid://shopify/Product/15495237534081	94->1	Malen nach Zahlen: Hafen im Winter
+gid://shopify/Product/15495238091137	133->0	Malen nach Zahlen: Madonna mit Kind
+gid://shopify/Product/15495321584001	34->0	USB-Ladegerät mit Anzeige, 3× USB-A und 1× USB-C
+gid://shopify/Product/15495393444225	20->1	Handyhalter fürs Motorrad mit kabellosem Laden
+gid://shopify/Product/15495398162817	34->1	PD QC3.0 Mini Super Fast Auto-Ladegerät 30W

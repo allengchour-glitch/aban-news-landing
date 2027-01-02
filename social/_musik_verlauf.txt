@@ -1088,3 +1088,5 @@
 2026-12-31T05:04:13.381Z	luxe-epic-winter.wav	5.25	mode	cjreel-CJLY106362201AZ	stimme:nein	anteil		ab:B
 2026-12-31T05:07:07.072Z	luxe-epic-elegant.wav	35.08	mode	cjreel-CJLY176825619SH	stimme:nein	anteil		ab:B
 2026-12-31T05:09:59.083Z	luxe-epic-trailer.wav	31.05	mode	cjreel-CJLY171577201AZ	stimme:nein	anteil		ab:B
+2027-01-02T12:45:50.000Z	luxe-adventure-uplift.wav	22.18	kinder	bildreel-kinder-halbstiefel-aus-kunstleder-356928	stimme:nein	anteil	quelle:bild	ab:A
+2027-01-02T12:47:27.000Z	mixkit-new-york-427.mp3	43.75	mode	bildreel-steppjacke-mit-kapuze-und-stehkragen-633000	stimme:nein	anteil	quelle:bild	ab:A
