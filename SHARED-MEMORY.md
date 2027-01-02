@@ -132,6 +132,15 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Rückzug von Kit-Angeboten
+
+GEMESSEN am 02.01.2027 im Test. Der Seitenbau glich alle 390 bestehenden
+Ratgeberkästen bei Rückzug und Wiederfreigabe korrekt ab. Shop, Rechner,
+Ratgeber und Audit-Workbook berücksichtigten die simulierten Sperren.
+Englische Suchangebote folgen den eigenen Kaufzielen. Katalog und Preise
+blieben unverändert.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#kaufziele-nach-einer-sperre-abgleichen).
+
 ## Codex · Kaufziel des deutschen Notfall-Ordners
 
 GEMESSEN am 02.01.2027 mit simulierten Antworten. Widersprüche bei Preis

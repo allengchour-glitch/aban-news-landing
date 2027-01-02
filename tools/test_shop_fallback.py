@@ -4,6 +4,7 @@ import io
 import json
 import copy
 import re
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -132,6 +133,31 @@ class Ersatzkatalog(unittest.TestCase):
         self.assertTrue(result.endswith('<main>Unchanged visible page</main>'))
         self.assertEqual(shop.en_angebote_schreiben(result,self.en_products),result)
 
+    def test_gesperrter_export_ist_kein_suchangebot(self):
+        for flag in (False, None, 'true'):
+            de = json.loads(shop.itemlist([dict(self.products[0], available=flag)]))
+            self.assertEqual(de['itemListElement'], [])
+            gesperrt = [dict(p, available=flag) for p in self.en_products]
+            en = self.en_tree(shop.en_angebote_schreiben(self.en_html(), gesperrt))
+            self.assertTrue(all('offers' not in zeile['item'] for zeile in en['itemListElement']))
+
+    def test_en_einzelkit_uebernimmt_den_eigenen_link_und_erkennt_veraltete_angebote(self):
+        baum = copy.deepcopy(self.en_itemlist)
+        angebot = baum['itemListElement'][1]['item']['offers']
+        angebot.pop('url')
+        self.paths['EN_SHOP'].write_text(self.en_html(baum))
+        self.run_cli()
+        self.assertEqual(self.en_tree()['itemListElement'][1]['item']['offers']['url'], self.en_products[0]['buy'])
+        self.en_products[0].update(buy='https://example.invalid/neu', price='CHF 12.50')
+        self.paths['EN_DATEN'].write_text(json.dumps(self.en_products))
+        self.run_cli()
+        produkt = self.en_tree()['itemListElement'][1]['item']
+        self.assertEqual(produkt['description'], 'Keep this distinct original description')
+        self.assertEqual(produkt['offers']['url'], self.en_products[0]['buy'])
+        self.assertEqual((produkt['offers']['priceCurrency'], produkt['offers']['price']), ('CHF', '12.50'))
+        with self.assertRaises(ValueError):
+            shop.en_angebote_schreiben(self.en_html(), self.en_products + [self.en_products[0]])
+
     def test_en_bundle_ohne_checkout_hat_keinen_offer_und_kann_wiederkommen(self):
         products=copy.deepcopy(self.en_products);products[-1]['buy']=''
         without=shop.en_angebote_schreiben(self.en_html(),products)
@@ -238,5 +264,62 @@ class Ersatzkatalog(unittest.TestCase):
                 before={k:p.read_bytes() for k,p in self.paths.items()}
                 with self.assertRaises(ValueError):self.run_cli()
                 self.assertEqual(before,{k:p.read_bytes() for k,p in self.paths.items()})
+
+class RatgeberAusgabe(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.site = self.root / '_site'
+        for rel in ('data', 'tools', '_site/data'):
+            (self.root / rel).mkdir(parents=True)
+        for name in ('add_kit_crosslink.py', 'shop_selfcheck.py'):
+            shutil.copyfile(shop.ROOT / 'tools' / name, self.root / 'tools' / name)
+        self.datei = self.site / 'ki-fuer-handwerker.html'
+        self.quelle = self.root / self.datei.name
+        shutil.copyfile(shop.ROOT / self.datei.name, self.quelle)
+        self.karte = dict(slug='handwerker', title='Handwerk & Test', desc='Beispiel', price='CHF 12',
+                          buy='https://buy.stripe.com/Beispiel12')
+        status = {'handwerker': dict(link=self.karte['buy'], cents=1200, currency='chf')}
+        (self.root / 'data/stripe-state.json').write_text(json.dumps(status))
+        build = (shop.ROOT / 'build-pages.sh').read_text()
+        self.befehl, = [z for z in build.splitlines() if 'tools/add_kit_crosslink.py --ausgabe' in z]
+
+    def bauen(self, karte, fehler=False):
+        (self.site / 'data/shop-products.json').write_text(json.dumps([karte]))
+        vorher = self.quelle.read_bytes()
+        self.datei.write_bytes(vorher)
+        code = subprocess.run(['bash', '-eu', '-c', self.befehl], cwd=self.root, capture_output=True)
+        self.assertEqual(code.returncode != 0, fehler, code.stderr[-200:])
+        self.assertEqual(self.quelle.read_bytes(), vorher)
+        return self.datei.read_text()
+
+    def test_statischer_kaufweg_rueckzug_und_wiederanlauf(self):
+        for karte in (dict(self.karte, buy=''), dict(self.karte, available=False)):
+            text = self.bauen(karte)
+            kasten = re.search(r'<aside data-aban-kit.*?</aside>', text, re.S)[0]
+            self.assertIn('href="/shop.html#kit-handwerker"', kasten)
+            self.assertNotRegex(kasten, r'(?i)stripe|sofort|CHF|kaufen"')
+        self.assertNotIn('data-aban-kit', self.bauen(dict(self.karte, slug='anderes', buy='')))
+        self.bauen(dict(self.karte, buy='https://buy.stripe.com/Fremd'), fehler=True)
+        text = self.bauen(self.karte)
+        self.assertIn('Handwerk &amp; Test — CHF 12', text)
+        self.assertIn(self.karte['buy'], text)
+        self.assertEqual(text.count('data-aban-kit'), 1)
+        self.assertEqual(text.split('</aside>', 1)[1].lstrip(), self.quelle.read_text().split('</aside>', 1)[1].lstrip())
+
+    def test_fremde_oder_mehrdeutige_kennung_stoppt_die_ausgabe(self):
+        original = self.quelle.read_text()
+        for ersatz in ('data-kit-slug="aerzte"', 'data-kit-slug="handwerker" data-kit-slug="aerzte"', ''):
+            self.quelle.write_text(original.replace('data-kit-slug="handwerker"', ersatz))
+            self.assertEqual(self.bauen(self.karte, fehler=True), self.quelle.read_text())
+
+    def test_falscher_aufruf_darf_keine_quellseiten_aendern(self):
+        vorher = self.quelle.read_bytes()
+        (self.root / 'data/shop-products.json').write_text(json.dumps([self.karte]))
+        lauf = subprocess.run(['bash', '-eu', '-c', self.befehl + ' _site'], cwd=self.root, capture_output=True)
+        self.assertNotEqual(lauf.returncode, 0)
+        self.assertEqual(self.quelle.read_bytes(), vorher)
+
 
 if __name__=='__main__':unittest.main()

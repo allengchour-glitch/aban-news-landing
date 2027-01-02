@@ -168,6 +168,9 @@ test -d _site/functions && echo "functions/ ok" || { echo "::error::functions/ f
 test -f _site/_redirects && echo "_redirects ok"
 test -f _site/_headers   && echo "_headers ok"
 
+# Auch ohne JavaScript nur die Kaufziele der aktuellen Shopausgabe anbieten.
+python3 -B tools/add_kit_crosslink.py --ausgabe
+
 # aban-Engine in alle Seiten injizieren (gemeinsamer Kopf/Nav/Suche). Quelle bleibt sauber.
 # Tolerant: bricht den Build nicht ab, falls node fehlt.
 ( command -v node >/dev/null 2>&1 && node automation/inject-engine.mjs _site ) || echo "inject-engine übersprungen (node fehlt)"

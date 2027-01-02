@@ -252,7 +252,9 @@ async function pruefen(){
   }
   if(Array.isArray(l)){
     var treffer=l.filter(function(x){return x&&typeof x==="object"&&!Array.isArray(x)&&x.slug==='ki-sichtbarkeit-audit'});
-    if(treffer.length===1)scharf(treffer[0].buy,treffer[0].price,l);
+    if(treffer.length===1&&(!("available" in treffer[0])||treffer[0].available===true)){
+      scharf(treffer[0].buy,treffer[0].price,l);
+    }
   }
   var fokus=hilfe.contains(document.activeElement);
   hilfe.hidden=!stoerung||!preisPasst("");

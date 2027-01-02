@@ -15,6 +15,7 @@ Idempotent über den Marker data-aban-kit: ist ein Block vorhanden, wird er
 ERSETZT (so greifen neue Preise und Texte), sonst vor der FAQ eingefügt.
 
 Aufruf:  python3 tools/add_kit_crosslink.py [--dry]
+Seitenbau: python3 -B tools/add_kit_crosslink.py --ausgabe
 """
 from __future__ import annotations
 
@@ -161,9 +162,9 @@ def familien() -> tuple:
 BLOCK_RE = re.compile(r"<aside[^>]*\bdata-aban-kit\b.*?</aside>\s*", re.S | re.I)
 
 
-def produkte() -> dict:
+def produkte(site: Path | None = None) -> dict:
     """slug -> {title, price, buy} aus den live erzeugten Stripe-Produkten."""
-    f = ROOT / "data" / "shop-products.json"
+    f = (site or ROOT) / "data" / "shop-products.json"
     liste = json.loads(f.read_text(encoding="utf-8"))
     if not isinstance(liste, list) or not all(isinstance(p, dict) and isinstance(p.get("slug"), str)
                                               and p["slug"] for p in liste):
@@ -176,12 +177,16 @@ def produkte() -> dict:
     return {p["slug"]: p for p in liste}
 
 
+def kaufziel(p: dict) -> str:
+    return p.get("buy", "") if p.get("available", True) is True else ""
+
+
 def block(slug: str, p: dict, einleitung: str = "Direkt loslegen?") -> str:
     """Kauf-Kasten. Mit Kauf-Link: ein Klick zur Zahlung. Ohne: zum Shop."""
     titel = html.escape(p.get("title") or f"KI-Starter-Kit {slug}")
     beschr = html.escape(p.get("desc") or "")
     preis = html.escape(p.get("price") or "")
-    kauf = p.get("buy")
+    kauf = kaufziel(p)
 
     rahmen = ("max-width:760px;margin:22px auto;padding:16px 18px;background:#fff7ed;"
               "border:1px solid #fed7aa;border-left:4px solid #d97706;border-radius:14px;"
@@ -193,7 +198,7 @@ def block(slug: str, p: dict, einleitung: str = "Direkt loslegen?") -> str:
     if kauf:
         ziel = (f'<a data-kit-kaufen href="{html.escape(kauf)}" target="_blank" rel="noopener" '
                 f'style="{knopf}">{titel} — {preis}</a>')
-        fuss = (f'<p style="{klein}">Sofort-Download nach der Zahlung. '
+        fuss = (f'<p style="{klein}"><span data-kit-zusage>Sofort-Download nach der Zahlung. </span>'
                 f'<a href="/agb.html" style="color:#b45309">AGB &amp; Widerruf</a> · '
                 f'<a href="/shop.html#kit-{slug}" style="color:#b45309">alle Kits ansehen</a></p>')
     else:
@@ -201,12 +206,56 @@ def block(slug: str, p: dict, einleitung: str = "Direkt loslegen?") -> str:
                 f'{titel} ansehen</a>')
         fuss = f'<p style="{klein}">Im <a href="/shop.html" style="color:#b45309">Shop</a>.</p>'
 
-    beschr_html = f" {beschr}" if beschr else ""
-    return (f'<aside {MARK} data-kit-slug="{slug}" aria-label="{titel} kaufen" '
+    zusage = ' <span data-kit-zusage>Einmalig zahlen, sofort herunterladen, kein Abo.</span>' if kauf else ''
+    beschr_html = f" {beschr}" if beschr and kauf else ""
+    aktion = "kaufen" if kauf else "im Shop ansehen"
+    return (f'<aside {MARK} data-kit-slug="{slug}" aria-label="{titel} {aktion}" '
             f'style="{rahmen}">'
-            f'<strong>{html.escape(einleitung)}</strong>{beschr_html} '
-            f'Einmalig zahlen, sofort herunterladen, kein Abo.<br>'
+            f'<strong>{html.escape(einleitung) if kauf else "Aktuelles Angebot im Shop"}</strong>{beschr_html}{zusage}<br>'
             f'{ziel}{fuss}</aside>\n')
+
+
+def ausgabe() -> None:
+    """Nur vorhandene Kaufkästen in der Veröffentlichung mit ihrem Export abgleichen."""
+    site = ROOT / "_site"
+    if site.is_symlink():
+        raise ValueError("Ausgabe darf keine Verknüpfung sein")
+    kat = produkte(site)
+    if not kat:
+        raise ValueError("Leerer Shop-Export")
+    zuordnung = {}
+    for praefix, kits, einleitung in familien():
+        for slug, aliase in kits.items():
+            for alias in aliase:
+                name = f"{praefix}{alias}.html"
+                if name in zuordnung:
+                    raise ValueError(f"{name} ist mehrfach zugeordnet")
+                zuordnung[name] = (slug, einleitung)
+    anzahl = aktiv = 0
+    for pfad in site.glob("*.html"):
+        if pfad.is_symlink() or not pfad.is_file():
+            continue
+        daten = pfad.read_bytes()
+        if b'data-aban-kit' not in daten:
+            continue
+        seite = daten.decode("utf-8")
+        kaesten = list(BLOCK_RE.finditer(seite))
+        if len(kaesten) != 1 or seite.count(MARK) != 1:
+            raise ValueError(f"{pfad.name} hat keinen eindeutigen Kaufkasten")
+        kasten = kaesten[0]
+        kopf = kasten[0].split(">", 1)[0]
+        slug, einleitung = zuordnung.get(pfad.name, (None, None))
+        if not slug or kopf.count("data-kit-slug") != 1 or f' data-kit-slug="{slug}"' not in kopf:
+            raise ValueError(f"{pfad.name} braucht die eindeutige Kennung aus der Seitenzuordnung")
+        produkt = kat.get(slug)
+        # Bei entfallenem Produkt gibt es auch keinen gültigen Kartenanker mehr.
+        neu = block(slug, produkt, einleitung) if produkt else ""
+        anzahl += 1
+        if produkt and kaufziel(produkt):
+            aktiv += 1
+        if neu != kasten[0]:
+            pfad.write_text(seite[:kasten.start()] + neu + seite[kasten.end():], encoding="utf-8")
+    print(f"Ratgeber geprüft: {anzahl} Kaufkästen, davon {aktiv} mit eigenem Kaufziel.")
 
 
 def einfuegen(h: str, neu: str) -> str:
@@ -274,11 +323,16 @@ def main(*, auswahl: set[str] | None = None) -> int:
 
     ohne = [s for s in set(list(KIT2BRANCH) + list(KIT2SICHT) + list(KIT2THEMA)
                            + [ALLGEMEIN_KIT])
-            if (auswahl is None or s in auswahl) and kat.get(s) and not kat[s].get("buy")]
+            if (auswahl is None or s in auswahl) and kat.get(s) and not kaufziel(kat[s])]
     print(f"✔ Kauf-Kasten auf {gesamt} Seiten"
           + (f" · {len(ohne)} Kits ohne Kauf-Link (Fallback Shop)" if ohne else ""))
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    if sys.argv[1:] == ["--ausgabe"]:
+        ausgabe()
+    elif sys.argv[1:] in ([], ["--dry"]):
+        raise SystemExit(main())
+    else:
+        raise SystemExit("Aufruf: add_kit_crosslink.py [--dry | --ausgabe]")
