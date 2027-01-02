@@ -257,5 +257,15 @@
    "gid://shopify/MediaImage/78619430650247",
    "gid://shopify/MediaImage/78619430683015"
   ]
+ },
+ "bild:gid://shopify/Product/15495118389633": {
+  "titel": "Elektrisches Augenmassagegerät mit Rotlicht",
+  "reihenfolge": [
+   "gid://shopify/MediaImage/70500328833409",
+   "gid://shopify/MediaImage/70500328997249",
+   "gid://shopify/MediaImage/70500329030017",
+   "gid://shopify/MediaImage/70500329062785",
+   "gid://shopify/MediaImage/70500329095553"
+  ]
  }
 }
