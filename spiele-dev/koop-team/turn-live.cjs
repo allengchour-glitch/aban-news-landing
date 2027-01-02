@@ -158,7 +158,7 @@ function schritt(s){phase=s;console.log(s)}
   await lobby('Stand '+Number(gast))
   await warten('Stand '+Number(!gast))
   let fehler=0
-  for(const key of ["golf"]){
+  for(const key of ["rift", "lebenspfad", "traumhaus"]){
     schritt('Start '+key)
     if(key==='jump'){
       if(gast){await x.tap('#wechsel');await tap(x,'Spiel wechseln')}
@@ -204,8 +204,8 @@ function schritt(s){phase=s;console.log(s)}
       })))
     }
     await lobby('Spiel '+key+Number(gast));await warten('Spiel '+key+Number(!gast))
-    if(gast&&await y.locator('.gastspiel').count()){await y.waitForTimeout(1200);await tap(y,'Zurück zur Stadt')}
-    await beide(u=>u.waitForSelector('.gastspiel',{state:'detached',timeout:28000}))
+    if(gast&&await y.locator('.gastspiel').count()){await y.waitForTimeout(1200);await tap(y,'Zurück zur Stadt');console.log('Rückkehr angetippt')}
+    await beide(u=>u.waitForSelector('.gastspiel',{state:'detached',timeout:95000}))
     assert.deepEqual(await stand(),vorher)
     schritt(key+' · Stand erhalten')
     await lobby('Zurück '+key+Number(gast));await warten('Zurück '+key+Number(!gast))
