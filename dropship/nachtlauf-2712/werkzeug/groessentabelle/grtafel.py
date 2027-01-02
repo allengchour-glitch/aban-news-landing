@@ -25,9 +25,9 @@ def wert(t):
     a=[float(x) for x in t.split('–')];return a[0],a[-1]
 # Reihenfolge zählt: das Genauere zuerst
 KOPF=[('x',r'inch|\binc?h?es?\b|英寸|\(in\)'),('x',r'us size|uk size|eu size|\bus\b|\buk\b|\beu\b|\bau\b|\bbr\b|discrepan|gap|error|weight|体重|\bkg\b|jin|catty|recommend|wear|sold|stock|age\b|number|code\b'),
-('Oberteil Länge',r'(top|shirt|blouse|coat|jacket|vest|upper|cardigan|sweater)\w*\s*(\w+\s)?(1|l|I)en(g|gt)h?t?h'),('Rocklänge',r'skirt\s*(1|l|I)ength'),('Hosenlänge',r'(pants?|trousers?|shorts?|jeans)\s*(1|l|I)en(g|gt)h?t?h|outseam|outside (1|l|I)ength|outer (1|l|I)ength'),
+('Oberteil Länge',r'(top|shirt|blouse|coat|jacket|vest|upper|cardigan|sweater)\w*\s*(\w+\s)?(1|l|I)en(g|gt)h?t?h'),('Rocklänge',r'skirt\s*(1|l|I)ength|skirt long'),('Hosenlänge',r'(pants?|trousers?|shorts?|jeans)\s*(1|l|I)en(g|gt)h?t?h|outseam|outside (1|l|I)ength|outer (1|l|I)ength'),
 ('Innenbeinlänge',r'inseam|seam |seam$|inner (1|l|I)ength|inside (1|l|I)eg|inner (1|l|I)eg'),('Ärmel',r'sleeves?\s*((1|l|I)ength)?$|sleeve\s*(1|l|I)ength|sleevelength|^sleeve'),('x',r'zip|\*|cuff|hem\b|hem |swing|opening|spleen|bicep|armhole|arm\b|neck|collar|crotch|rise|wave|knee|calf|foot|mouth|bottom|leg |lower|strap|belt|cup|upper bust|under ?bust|breadth of back'),
-('Schulter',r'shoulder|shou1der'),('Brust',r'bust|chest|breast'),('Taille',r'waist|wa1st'),('Hüfte',r'\bhips?\b|hipline|seat|buttock|hip'),('Oberschenkel',r'thigh'),('Körpergrösse',r'height|stature'),('Länge',r'(1|l|I)ength|lenght|(1|l|I)engh|\blong\b')]
+('Schulter',r'shoulder|shou1der'),('Brust',r'bust|chest|breast'),('Taille',r'waist|wa1st'),('Hüfte',r'\bhips?\b|hipline|seat|buttock|hip'),('Oberschenkel',r'thigh'),('Körpergrösse',r'height|stature'),('Länge',r'(1|l|I)ength|lenght|(1|l|I)engh|^(\w+\s)?long$|long back|mid to long')]
 SPALT=re.compile(r'(sleeve\s?length|clothing length|clothes length|pants length|skirt length|dress length|shoulder width|bust|chest|shoulder|sleeve|waistline|waist|hipline|hip|length|cuff|hem|thigh)',re.I)
 def name(t):
     t=re.sub(r'(\w)-\s+(\w)',r'\1\2',t);t=re.sub(r'\s+',' ',t).strip().lower()
@@ -108,13 +108,45 @@ def tabelle(B,r,d,X,Y,X0,X1,Y0,Y1,quer,sx):
     ZIEL={}
     if not quer:
         weg=set()
-        for i in range(len(C)):
-            for j in range(i+1,min(i+3,len(C))):
-                if i in weg or j in weg:continue
-                try:q=[wert(p)[0]/wert(r_)[0] for p,r_ in zip(C[i][1],C[j][1])]
-                except ZeroDivisionError:continue
-                if all(2.4<v<2.68 for v in q):weg.add(j);ZIEL[i]=((C[i][0]+C[j][0])/2,C[j][0]-C[i][0]);break
-                if all(.373<v<.417 for v in q):weg.add(i);ZIEL[j]=((C[i][0]+C[j][0])/2,C[j][0]-C[i][0]);break
+        # Zoll-Spalte neben der cm-Spalte. Drei Wege, der sicherste zuerst:
+        # 1. über den Spalten stehen abwechselnd «cm» und «inch»: die Beschriftung entscheidet, auch wenn der Hersteller falsch umgerechnet hat
+        # 2. jede Zahl ist wirklich umgerechnet (:2,54 oder mal 0,39). Ein Verhältnis von «rund 2,5» reicht nicht (Länge 65 neben Gewicht 161)
+        # 3. mindestens ein Paar ist sicher und alle Spalten lassen sich zu Paaren legen: dann gilt das Muster für die ganze Tabelle
+        inch=any(re.search(r'\binch|\(in\)|英寸|\bin\b',b['t'],re.I) for b in B)
+        alle=sorted(st.mean([q[1][X] for q in s]) for s in SP);ab0=min([v-u for u,v in zip([c[0] for c in C],[c[0] for c in C][1:])] or [60])
+        EH=sorted((b[X],'in' if re.match(r'^\W*in',b['t'].strip(),re.I) else 'cm') for b in B if top-max(3.2*d,110)<b[Y]<top-d*.3 and re.match(r'^\W*(cm|inc?h\S{0,3}|in)\W*$',b['t'].strip(),re.I))
+        wech=len(EH)>=max(2,.6*len(C)) and len(EH)%2==0 and all(u[1]!=v[1] for u,v in zip(EH,EH[1:]))
+        if wech:
+            halb=min(v[0]-u[0] for u,v in zip(EH,EH[1:]))*.5
+            for i,c in enumerate(C):
+                k=min(range(len(EH)),key=lambda q:abs(EH[q][0]-c[0]))
+                if abs(EH[k][0]-c[0])>halb:continue
+                if EH[k][1]=='in':weg.add(i);continue
+                q=k+1 if k%2==0 else k-1
+                ZIEL[i]=((EH[k][0]+EH[q][0])/2,abs(EH[k][0]-EH[q][0]))
+            if len(weg)==len(C):weg=set();ZIEL={};wech=False
+        def diff(ci,cz):
+            try:c=[wert(p)[0] for p in C[ci][1]];z=[wert(p)[0] for p in C[cz][1]]
+            except Exception:return None
+            if min(z)<4 or min(c)<10:return None
+            return [min(abs(a/2.54-b),abs(a*.39-b)) for a,b in zip(c,z)],[a/b for a,b in zip(c,z)],all(float(v).is_integer() for v in z)
+        def paar(ci,cz,i,j):
+            q=diff(ci,cz)
+            if not q or sum(1 for x in alle if C[i][0]+1<x<C[j][0]-1)>(1 if inch and j-i>1 else 0):return False
+            D,V,ganz=q
+            if ganz:return inch and max(D)<=.75
+            return sum(x<=.45 for x in D)>=.7*len(D) and st.median(D)<=(.45 if inch else .13) and all(2.2<v<2.9 for v in V)
+        if not wech:
+            sicher=0
+            for i in range(len(C)):
+                for j in range(i+1,min(i+3,len(C))):
+                    if i in weg or j in weg:continue
+                    if paar(i,j,i,j):weg.add(j);ZIEL[i]=((C[i][0]+C[j][0])/2,C[j][0]-C[i][0]);sicher=sicher or 1;break
+                    if paar(j,i,i,j):weg.add(i);ZIEL[j]=((C[i][0]+C[j][0])/2,C[j][0]-C[i][0]);sicher=sicher or 2;break
+            if sicher and len(C)%2==0 and len(weg)<len(C)//2:
+                P=[(k,k+1) if sicher==1 else (k+1,k) for k in range(0,len(C),2)];Q=[diff(u,v) for u,v in P]
+                if all(q and all(2.2<v<2.9 for v in q[1]) for q in Q) and any(k[1] in weg for k in P):
+                    weg={v for _,v in P};ZIEL={u:((C[u][0]+C[v][0])/2,abs(C[v][0]-C[u][0])) for u,v in P}
         if weg:
             neu=[i for i in range(len(C)) if i not in weg];ZIEL={neu.index(i):z for i,z in ZIEL.items()};C=[C[i] for i in neu]
     xs=[c[0] for c in C];sp=min([b-a for a,b in zip(xs,xs[1:])] or [80])
@@ -132,6 +164,9 @@ def tabelle(B,r,d,X,Y,X0,X1,Y0,Y1,quer,sx):
         for n,(cx,w,a,e) in enumerate(C):
             li=(xs[n-1]+cx)/2 if n else cx-sp*.55;re_=(cx+xs[n+1])/2 if n<len(xs)-1 else cx+sp*.55
             q=[b for b in kz if li<=b[X]<=re_];q.sort(key=lambda b:(round(b['y']/6),b['x']));K.append(' '.join(b['t'] for b in q))
+        # Eine Bezeichnung über zwei Zeilen («Back length, sleeve length»): ein nacktes «length» darunter gehört nicht zu einer eigenen Zeile
+        for n in range(1,len(K)):
+            if re.fullmatch(r'\W*(length|width|circumference)\W*',K[n],re.I) and not name(K[n-1]) and re.search(r'sleeve|shoulder|back|pants|skirt|hip|waist|bust',K[n-1],re.I):K[n]=''
     else:
         GR=[];kz=[b for b in kz if b[X1]-b[X0]<=2*sp or len(SPALT.findall(b['t']))>=2]
         for b in sorted(kz,key=lambda b:b[X]):
@@ -140,15 +175,25 @@ def tabelle(B,r,d,X,Y,X0,X1,Y0,Y1,quer,sx):
                 if abs(m-b[X])<=max(10,.28*sp) or (min(b[X1],max(v[X1] for v in q))-max(b[X0],min(v[X0] for v in q)))>.6*min(b[X1]-b[X0],max(v[X1] for v in q)-min(v[X0] for v in q)) and b[X1]-b[X0]<sp*1.6:q.append(b);break
             else:GR.append([b])
         GM=[(st.mean([v[X] for v in q]),q) for q in GR]
+        # linksbündige Tabelle: beginnt jede Spalte genau unter einem eigenen Kopf, zählt die linke Kante statt der Mitte
+        LI={}
+        for n,(cx,w,a,e) in enumerate(C):
+            D=sorted((abs(min(v[X0] for v in q)-a),i) for i,(m,q) in enumerate(GM))
+            if D and D[0][0]<=6:LI[n]=D[0][1]
+        LI=LI if len(LI)==len(C)>=2 and len(set(LI.values()))==len(C) else {}
         for n,(cx,w,a,e) in enumerate(C):
             if n in ZIEL:
                 zi,ab=ZIEL[n];D=sorted((abs(m-zi),i) for i,(m,q) in enumerate(GM) if name(' '.join(b['t'] for b in q)) not in(None,'x'))
                 K.append(' '.join(b['t'] for b in sorted(GM[D[0][1]][1],key=lambda b:b['y'])) if D and D[0][0]<=.75*ab else '')
                 if D:ABST[n]=(D[0][1],D[0][0])
                 continue
+            if n in LI:q=sorted(GM[LI[n]][1],key=lambda b:b['y']);K.append(' '.join(b['t'] for b in q));continue
             D=sorted((abs(m-cx),i) for i,(m,q) in enumerate(GM))
             if not D or D[0][0]>max(.45*sp,14):K.append('');continue
             q=sorted(GM[D[0][1]][1],key=lambda b:b['y']);K.append(' '.join(b['t'] for b in q));ABST[n]=(D[0][1],D[0][0])
+        # VERSATZ: stehen alle Köpfe gleich weit neben ihren Zahlen (rechtsbündige Tabelle), ist die Zuordnung unsicher
+        V=[GM[gi][0]-C[n][0] for n,(gi,ab) in ABST.items() if n not in ZIEL]
+        if len(V)>=2 and abs(st.median(V))>.2*sp and sum((v>0)==(st.median(V)>0) for v in V)>=.75*len(V):return 'Köpfe versetzt'
         for n,(gi,ab) in ABST.items():
             if any(g2==gi and a2<ab-1 for m2,(g2,a2) in ABST.items() if m2!=n):K[n]=''
     # verschmolzene Köpfe: ein Kasten über mehrere Spalten

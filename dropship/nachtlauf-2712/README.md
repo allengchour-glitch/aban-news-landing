@@ -636,3 +636,22 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 161. **Wenn Foto und Beschreibung des Lieferanten sich widersprechen, nicht raten.** Bei der Uhr mit neun Ausführungen zeigen zwölf Fotos eine andere Farbe als der Text. Diese zwölf sind abgeschaltet, der Rest ist eindeutig.
 162. **Was im Foto liegt, ist nicht immer dabei.** Halsband neben der Leine, Hose unter dem Pullover: Die Packliste des Lieferanten entscheidet, sonst steht im Text «gehört nicht dazu».
 
+**Teil 31 (ab 10:45 Zürich, 02.01.): alle Auswahllisten bis zwölf Werte lesbar, Grössentabellen nachgerechnet**
+
+- **Auswahl:** 690 Artikel mit 7 bis 12 kodierten Werten («Modell A», «Farbe 7», «PLS30») sind durchgesehen. Rund 670 tragen jetzt Namen nach dem Foto oder nach der Packliste des Lieferanten, zusammen rund 6 100 Werte. «Modell C» heisst jetzt «Mit Seil, Kugeln und Gewichten», «FUT037S» heisst «RGB (FUT037S)», «Modell 4» bei der Schmuckschale «Für Ketten». Dazu neue Namen, erste Absätze und Suchdaten, 47 Google-Kategorien und 141 Shop-Kategorien.
+- **Der Originaltext erklärt die Kürzel:** Bei Technik, Sport und Werkzeug steht beim Lieferanten fast immer «A: …, B: …». `werkzeug/auswahl/cjtext.mjs` holt Text, Packliste und Gewichte (10 Punkte je Artikel). Das Gewicht verrät, ob ein Stück oder zwei geliefert werden.
+- **4XL stand im Farbfeld:** Bei sieben Hemden hiess die Farbe «XXXXL (Code)». `varopt.mjs` verschiebt einzelne Ausführungen in den richtigen Optionswert, ohne sie neu anzulegen (Artikelnummern bleiben).
+- **Auf Entwurf oder abgeschaltet:** 13 Artikel (unklarer Inhalt, Preis pro Quadratmeter ohne Massfeld, Gasgerät, Duftkartusche, Muskelstimulator, fremde Zeichen) und einzelne Ausführungen bei 24 weiteren. Ein «Mini-Desktop-Computer» war ein leeres Gehäuse und heisst jetzt so.
+- **Grössentabellen: 1 623 Kleider haben eine** (vorher 1 059). **Zwei von 16 Stichproben fielen durch** (Gewicht als Länge, Länge als Taille). Darauf alle 1 446 Tabellen im Shop mit einem strengeren Leser nachgerechnet und jede Abweichung am Bild angesehen: 30 waren falsch oder passten nicht zum Kleidungsstück, 70 waren unvollständig, alle berichtigt und zurückgelesen.
+- **Was der Leser jetzt kann** (`werkzeug/groessentabelle`): Zoll-Spalten an der Beschriftung, an der genauen Umrechnung oder am Muster erkennen; ganze Tabellen in Zoll umrechnen; versetzte Köpfe ablehnen; flach gemessene Brust an der Schulter erkennen; Ärmel weglassen, die dem Namen widersprechen. `gr_runde.sh` rechnet alles neu, `grvergleich.py` vergleicht mit dem Shop, `grplaus.py` sucht Unmögliches, `grsicht.py` legt Tabelle und Bild nebeneinander.
+
+163. **Die Packliste entscheidet, was im Set liegt,** nicht das Foto und nicht der Name. Steht dort nichts und ist die Auswahl unklar, gehört der Artikel auf Entwurf.
+164. **Grössen können im Farbfeld stehen** («XXXXL (Code) / S»). Das gleiche Foto zeigt, zu welcher Farbe sie gehören.
+165. **Optionswerte ohne Ausführung sind unsichtbar.** Die Produktseite zeigt nur Werte, zu denen es etwas zu kaufen gibt. Aufräumen lohnt sich nicht.
+166. **Fehlende Fotos je Ausführung liegen meist schon in der Galerie.** Zuerst `automation/cj_variantenbilder.mjs`, dann benennen. Ich hatte drei Farben abgeschaltet, deren Fotos da waren.
+167. **Der Name in einer vorbereiteten Liste ist alt.** Vor dem Schreiben die heutigen Namen lesen (`livetit.mjs`), 16 von 130 hatte eine andere Sitzung schon geändert.
+168. **Ein Artikel mit zehn Motiven darf nicht nach einem heissen.** «Weihnachts-Sweatshirt mit Katze, Eichhorn oder Schaf» statt «Katzen-Sweatshirt».
+169. **Ein Verhältnis ist kein Beweis.** Der Leser hielt 65 cm Länge und 161 g Gewicht für Zoll und Zentimeter, weil 161 : 65 rund 2,5 ist. Eine Umrechnung muss in jeder Zeile stimmen.
+170. **Nach einem Fund in der Stichprobe nicht nur die Stichprobe flicken.** Dieselbe Ursache steckt in allem, was vorher geschrieben wurde: alles neu rechnen und mit dem Shop vergleichen.
+171. **Zwei Prüfungen, die nichts voneinander wissen.** Die Neuberechnung fand falsche Spalten, die Plausibilität (Kleid 50 cm lang, Taille grösser als Hüfte, Kurzarm mit 57 cm Ärmel) fand Tabellen in Zoll, die beide Rechnungen gleich falsch lasen.
+172. **Das Massbild kann zu einem anderen Artikel gehören.** 57 cm Ärmel bei einem Kurzarmhemd: Spalte weglassen, nicht abschreiben.

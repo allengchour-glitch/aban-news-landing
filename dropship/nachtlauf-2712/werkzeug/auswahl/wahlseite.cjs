@@ -1,0 +1,5 @@
+// zeigt die Auswahlwerte, wie sie auf der Produktseite stehen: NODE_PATH=… node hl/wahlseite.cjs handle…
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},locale:'de-CH'});const s=await c.newPage();
+for(const h of process.argv.slice(2)){const r=await s.goto('https://luxestyle.ch/products/'+h,{waitUntil:'domcontentloaded',timeout:60000}).catch(e=>({status:()=>e.message}));await s.waitForTimeout(2500);
+const d=await s.evaluate(()=>({h1:document.querySelector('h1')?.innerText,f:[...document.querySelectorAll('fieldset,variant-picker select,.variant-option')].map(f=>f.tagName+': '+(f.innerText||'').replace(/\s+/g,' ').slice(0,700)),sel:[...document.querySelectorAll('select')].map(x=>[...x.options].map(o=>o.textContent.trim()+(o.disabled?'(aus)':'')).join(' | ').slice(0,700)),inp:[...document.querySelectorAll('input[type=radio]')].map(i=>i.value+(i.getAttribute('aria-disabled')==='true'||i.disabled||i.dataset.optionAvailable==='false'?'(x)':'')).join(' | ').slice(0,900)}));console.log(h,r.status(),JSON.stringify(d,null,1).slice(0,2600))}
+await b.close()})();

@@ -40,6 +40,17 @@ for h,t in json.load(open(T,encoding='utf8')).items():
         if k=='Rocklänge' and n!='Länge':n='Rock'
         if n in('Oberteil','Hose','Rock'):n+=' Länge'
         N[k]=(n,f,w)
+    # Ärmel passt nicht zum Namen (57 cm beim Kurzarmhemd, 17 cm beim Langarmshirt) oder es gibt beide Längen: Spalte weglassen
+    if 'Ärmel' in N:
+        a=wert(N['Ärmel'][2][0])[0];ku=re.search(r'kurzarm|kurz- oder|kurze[nr]? ärmel',p['title'],re.I);la=re.search(r'langarm|lange[nr]? ärmel',p['title'],re.I)
+        if (ku and la) or (ku and a>42) or (la and a<38) or re.search(r'ärmellos|träger(kleid|top)|trägerlos|spaghetti',p['title'],re.I):del N['Ärmel'];C['Ärmel weg']+=1
+    if 'Schulter' in N and re.search(r'träger(kleid|top|los)|spaghetti|schulterfrei|off-shoulder|bandeau|neckholder',p['title'],re.I) and wert(N['Schulter'][2][0])[0]>45:del N['Schulter'];C['Schulter weg']+=1
+    if not set(N)&{'Brust','Taille','Hüfte'}:C['ohne Umfang']+=1;continue
+    # Die Schulter verrät, ob die Brust flach gemessen ist: ein Umfang ist immer deutlich grösser als das Anderthalbfache der Schulter
+    # (Schulter verrät)
+    if 'Schulter' in N and 'Brust' in N and not N['Brust'][1] and 'Brust' in GRENZE:
+        a=wert(N['Schulter'][2][0])[0];b0,b1=wert(N['Brust'][2][0])
+        if b0==b1 and b0<=80 and b0<1.45*a:N['Brust']=(N['Brust'][0],True,N['Brust'][2])
     # Plausibel? Schulter nie breiter als Brustumfang
     if 'Schulter' in N and 'Brust' in N:
         a=wert(N['Schulter'][2][0])[0];b=wert(N['Brust'][2][0])[0]
