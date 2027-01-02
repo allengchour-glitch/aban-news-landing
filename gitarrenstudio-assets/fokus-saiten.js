@@ -10,6 +10,8 @@ window.DanielSaiten=(()=>{
  const kurz={M:'Gedämpft',frei:'Offen',A2:'A-Saite'};
  const grenze=(n,a,b)=>Math.max(a,Math.min(n,b));
  const gold='#ffca69',gruen='#91ebd3',tinte='#122b26';
+ let geistAn=true,nachher,geisterBild,ziel,signal;
+ const ruhig=window.matchMedia?.('(prefers-reduced-motion: reduce)');
  let dom,plan,griff,emZeige,kapo,step,laenge,einzeln,beat,felder,brett,tabs,t,marke,feldNr;
  function teil(tag,klasse){
    const el=document.createElement(tag);
@@ -19,15 +21,17 @@ window.DanielSaiten=(()=>{
    const feld=teil('div','dsSpiel'),kopf=teil('div','dsKopf');
    const griff=teil('strong','dsGriff'),kapo=teil('span','dsKapo'),info=teil('span','dsHinweis');
    const bild=teil('canvas','dsBild'),tab=teil('canvas','dsTab');
+   const hand=teil('canvas','dsHand'),blick=teil('span','dsBlick');
+   hand.setAttribute('aria-hidden','true');
    const spur=teil('div','dsSpur'),strich=teil('i','dsStrich');
    spur.append(tab,strich);
-   kopf.append(griff,kapo,info);feld.append(kopf,bild,spur);
+   kopf.append(griff,kapo,blick,info);feld.append(kopf,bild,hand,spur);
    for(const c of [bild,tab])c.setAttribute('role','img');
    box.replaceChildren(feld);
    if(window.ResizeObserver){
      const messen=new ResizeObserver(groesse);messen.observe(bild);messen.observe(tab);
    }
-   return {box,bild,tab,griff,kapo,info,strich};
+   return {box,bild,tab,griff,kapo,info,strich,hand,blick};
  }
  function format(el,w=el.clientWidth,h=el.clientHeight){
    const d=grenze(window.devicePixelRatio||1,1,3);
@@ -144,7 +148,7 @@ window.DanielSaiten=(()=>{
    }
    c.restore();
    const ziele={K:[stege-r*.48-w*.09,v],T:[w*.394,h*.79],N:[m+r*.65,h*.847],S:[m,v]};
-   return {el,ziele};
+   return {el,ziele,y:n=>v+(3.5-n)*r*.145,ab:r*.145};
  }
  function schlagbild(h){
    const {c,w,h:hoehe,el,ziele}=brett;
@@ -152,7 +156,7 @@ window.DanielSaiten=(()=>{
    const r=grenze(hoehe*.108,10,19);
    const ziel=s=>s==='g'?'T':s;
    for(const [k,[x,y]] of Object.entries(ziele)){
-     if(plan ? !felder.some(f=>ziel(f?.schlag)===k) : k==='S')continue;
+     if(plan ? !felder.some(f=>ziel(f?.schlag)===k)&&!(geistAn&&ziel(nachher?.schlag)===k) : k==='S')continue;
      const an=ziel(h?.schlag)===k;
      if(an)punkt(c,x,y,r+4,'#ffecb1bb');
      punkt(c,x,y,r+1.3,an?'#3a230c':'#ffecc592');
@@ -165,7 +169,8 @@ window.DanielSaiten=(()=>{
    const {bild,tab}=dom;
    if(!bild.clientWidth||!tab.clientHeight||!bild.clientHeight||!tab.clientWidth)return;
    brett={...format(bild),...(beat?korpus:hals)(bild.clientWidth,bild.clientHeight)};
-   tabs=format(tab);marke=feldNr=null;zeit(t);
+   geisterBild=format(dom.hand,bild.clientWidth,bild.clientHeight);
+   tabs=format(tab);marke=feldNr=signal=null;zeit(t);
  }
  function form(g){
    return sonder[g]||FokusPlan.tab[g]||'xxxxxx';
@@ -176,13 +181,34 @@ window.DanielSaiten=(()=>{
      const [art,wo]=schlaege[h.schlag]||['Tap','Holz'];
      return art+' · '+wo;
    }
+   if(h.farbton==='bend')return 'D bis zum E ziehen';
+   if(h.farbton==='vibrato')return 'D schwingen lassen';
    const [n,b]=h.griff[0],art=finger[h.finger]||(h.auf?'↑ Aufschlag':'↓ Abschlag');
+   if(plan?.technik==='tap'&&b===2)return 'Zeigefinger rechts · 2. Bund';
    return art+' · '+(h.griff.length>1?'Saiten '+n+'–'+h.griff.at(-1)[0]:
       'Saite '+n+' · '+(b?b+'. Bund':'leer'));
  }
+ function griffFinger(g){
+   return FokusPlan.fingerbild(g==='A2'?'Em':g,emZeige)||'000000';
+ }
+ // Die Finger einer Gruppe am selben Bund sitzen leicht versetzt.
+ // Die gleichen Punkte werden für den nächsten und den aktiven Griff benutzt.
+ function punktX(g,i,b){
+   const {x,radius:r}=brett;
+   const breite=x(b)-x(b-1),normal=x(b)-Math.min(breite*.38,r+7);
+   if(!geistAn)return normal;
+   const muster=form(g==='A2'?'Em':g),bild=griffFinger(g),f=bild[i];
+   if(f==='0'||+muster[i]!==b)return normal;
+   const gruppe=[...new Set([...bild].filter((v,k)=>v!=='0'&&+muster[k]===b))];
+   const rechts=gruppe.filter(v=>v>f).length;
+   return normal-rechts*Math.min(1.68*r,breite*.45/Math.max(1,gruppe.length-1));
+ }
+ const soloArt=()=>['tap','bend','vibrato'].includes(plan?.technik);
  function zeichneGriff(g,h,treffer){
-   const {c,w,h:hoehe,el,x,y,ab,links,radius:r}=brett;
-   const muster=form(g),finger=FokusPlan.fingerbild(g==='A2'?'Em':g,emZeige)||'000000';
+   const {c,w,h:hoehe,el,y,ab,links,radius:r}=brett;
+   const solo=soloArt(),tappen=plan?.technik==='tap';
+   const muster=!solo?form(g):tappen?'xx0xxx':plan.technik==='bend'?'xxxx30':'xxxx3x';
+   const finger=solo?'000030':griffFinger(g);
    const ziffer=grenze(ab*.68,10,16);
    c.clearRect(0,0,w,hoehe);c.drawImage(el,0,0,w,hoehe);
    const lage=[];
@@ -190,10 +216,10 @@ window.DanielSaiten=(()=>{
      const art=muster[6-n],ton=h?.griff?.find(([nr])=>nr===n);
      const frei=art==='x'&&!ton;
      const b=ton?ton[1]:Number(art);
-     const f=b===Number(art)?Number(finger[6-n]):0;
+     const f=tappen&&b?'i':b===Number(art)?Number(finger[6-n]):0;
      const an=treffer.has(n),farbe=an?gold:gruen;
      const v=y(n);
-     const a=b?x(b)-Math.min((x(b)-x(b-1))*.38,r+7):links*.636;
+     const a=b?punktX(g,6-n,b):links*.636;
      if(an){
        c.save();c.shadowColor='#ffad3c';c.shadowBlur=ab*.48;
        c.fillStyle='#ffaf35ba';c.fillRect(a,v-ab*.125,w-a,ab*.25);
@@ -201,7 +227,7 @@ window.DanielSaiten=(()=>{
      }
      text(c,links*.25,v,namen[n],ziffer,an?gold:frei?'#aebbb4':'#fff9ee');
      if(frei){
-       text(c,a,v,'×',ziffer+2,'#fc9f7e');continue;
+       if(!solo)text(c,a,v,'×',ziffer+2,'#fc9f7e');continue;
      }
      if(!b){
        punkt(c,a,v,r*.56,an?gold:'#c7ded2');
@@ -212,11 +238,230 @@ window.DanielSaiten=(()=>{
      if(n>1&&f&&f===Number(finger[7-n])&&b===Number(muster[7-n])){
        c.fillStyle=gruen;c.fillRect(a-r*.64,v-ab+r*.65,r*1.28,ab-1.3*r);
      }
+     if(solo&&!tappen&&n===2){
+       // Zeige- und Mittelfinger stützen den Ringfinger beim Ziehen.
+       for(const bund of [1,2]){
+         const m=punktX(g,6-n,bund);
+         punkt(c,m,v,r*.81,'#193631');text(c,m,v,bund,ziffer*.93,gruen);
+       }
+       lage.push('Finger 1 und 2 stützen auf H');
+     }
      punkt(c,a,v,r+1.1,'#071413');punkt(c,a,v,r,farbe);
      text(c,a,v,f||'•',ziffer,tinte,840);
-     lage.push(namen[n]+', Bund '+b+(f?', Finger '+f:''));
+     lage.push(namen[n]+', Bund '+b+(f==='i'?', rechter Zeigefinger':f?', Finger '+f:''));
    }
    dom.bild.setAttribute('aria-label',lage.length?'Griffbrett. '+lage.join('. '):'Alle sechs Saiten gedämpft');
+ }
+ // Bläuliche Finger liegen auf einer eigenen Ebene über dem Griffbrett.
+ // Ihre Zielpunkte stammen aus demselben Fingersatz wie die mintfarbenen
+ // Griffpunkte. Beim Wechsel sieht man nur Finger, die wirklich umsetzen.
+ const eis='#c5deff',blau='#385488';
+ function fingerForm(c,x,y,r,winkel,neigung=0,daumen=false){
+   c.save();c.translate(x,y);c.rotate(winkel);c.scale(r,r);
+   c.transform(1,0,neigung,1,0,0);
+   // Zwei Gelenke, leicht verjüngte Kuppe, Nagel und Beugefalten.
+   const breite=daumen?1.25:1;c.scale(breite,1);
+   c.beginPath();c.moveTo(-1.34,-24);
+   c.bezierCurveTo(-1.29,-7.6,-1.48,-6.1,-1.22,-5.4);
+   c.bezierCurveTo(-.94,-4.6,-1.12,-3.2,-1.08,-2.7);
+   c.bezierCurveTo(-1.02,-2.2,-.99,-1.55,-.94,-.86);
+   c.bezierCurveTo(-.85,.23,.77,.32,.91,-.78);
+   c.bezierCurveTo(1,-1.51,.95,-1.97,1.04,-2.56);
+   c.bezierCurveTo(1.16,-3.34,.97,-4.58,1.23,-5.4);
+   c.bezierCurveTo(1.5,-6.43,1.24,-7.42,1.34,-24);
+   c.closePath();
+   c.fillStyle=verlauf(c,-1.2,0,1.25,0,'#385488b8','#84b6ff9c','#b6dcff8e','#75abff94','#34578bbf');
+   c.strokeStyle='#c3e6ffbc';c.lineWidth=.105;c.fill();c.stroke();
+   c.beginPath();c.moveTo(-.58,-1.65);
+   c.bezierCurveTo(-.54,-2.24,.52,-2.2,.56,-1.6);
+   c.lineTo(.6,-.86);c.bezierCurveTo(.52,-.39,-.56,-.39,-.6,-.9);c.closePath();
+   c.fillStyle=verlauf(c,0,-2.1,0,-.56,'#bcd8ff3b','#d5ecff9c');c.fill();c.stroke();
+   c.lineWidth=.08;c.strokeStyle='#d2ebffab';
+   for(const v of [-2.56,-2.8,-5.23,-5.52]){
+     c.beginPath();c.moveTo(-.68,v);c.quadraticCurveTo(-.04,v-.3,.59,v-.02);c.stroke();
+   }
+   c.restore();
+ }
+ function geisterPunkt(c,x,y,r,zeichen){
+   punkt(c,x,y,r+1.4,'#12213a');
+   punkt(c,x,y,r,blau);
+   c.save();c.lineWidth=1.25;c.strokeStyle=eis;c.stroke();c.restore();
+   if(zeichen)text(c,x,y,zeichen,grenze(r*1.55,10,16),'#eef7ff',850);
+ }
+ function greifen(g,alt){
+   const {x,y,radius:r,ab}=brett,{c}=geisterBild;
+   const muster=form(g),belegung=griffFinger(g),da=form(alt),zuvor=griffFinger(alt);
+   const neu=[];
+   for(let i=0;i<6;i++){
+     const f=+belegung[i],b=+muster[i];
+     if(!f||!b||g!==alt&&muster[i]===da[i]&&belegung[i]===zuvor[i])continue;
+     const nr=6-i;
+     // Platz für die vorhandene Ziffer lassen, wenn sich zwei Finger
+     // beim Wechsel am selben Bund derselben Saite ablösen.
+     const a=punktX(g,i,b);
+     const schon=punktX(alt,i,b);
+     const dicht=g!==alt&&muster[i]===da[i]&&Math.abs(a-schon)<r*2.22;
+     const ziel=dicht?(a>schon?Math.min(x(b)-r-3,schon+r*2.32):Math.max(x(b-1)+r+3,schon-r*2.32)):a;
+     neu.push({nr,f,x:ziel,y:y(nr)});
+   }
+   if(!neu.length){
+     // E → Em z.B. verlangt nur das Abheben des Zeigefingers.
+     let geloest=false;
+     for(let i=0;i<6;i++){
+       if(!+da[i]||+muster[i])continue;
+       const a=punktX(alt,i,+da[i]),v=y(6-i),b=a+2.25*r;
+       c.beginPath();c.moveTo(a+r*1.24,v);c.lineTo(b,v);
+       c.lineWidth=1.7;c.strokeStyle=eis;c.stroke();
+       geisterPunkt(c,b,v,r*.85,'○');geloest=true;
+     }
+     return geloest;
+   }
+   for(const p of neu){
+     // Kleines Barré als ein einziger, flacher Finger über zwei Saiten.
+     if(neu.some(q=>q.f===p.f&&q.nr>p.nr))continue;
+     const paar=neu.filter(q=>Math.abs(q.x-p.x)<ab*1.65&&q.f!==p.f);
+     const spreizung=paar.reduce((v,q)=>v+Math.sign(q.f-p.f),0);
+     const neigung=grenze(spreizung*.105+(2.55-p.f)*.065+.05,-.36,.36);
+     fingerForm(c,p.x,p.y-r*.57,r*1.12,0,neigung);
+   }
+   for(const p of neu){
+     if(g===alt){
+       // Bereits gesetzte Finger behalten die Farbe des Griffbilds.
+       c.save();c.globalCompositeOperation='destination-out';punkt(c,p.x,p.y,r+1.2,'#000');c.restore();
+     }else geisterPunkt(c,p.x,p.y,r*.94,p.f);
+   }
+   return true;
+ }
+ function soloGeist(hit,erst){
+   const {c}=geisterBild,{radius:r,y,ab}=brett;
+   const [nr,bund]=hit.griff[0],v=y(nr);
+   const a=punktX(hit.chord,6-nr,bund);
+   if(plan.technik==='tap'&&bund===2){
+     fingerForm(c,a+r*.63,v,r,Math.PI*.34);
+     geisterPunkt(c,a,v,r,'i');return 'Tap · Bund 2';
+   }
+   if(erst&&bund===3||hit.farbton){
+     fingerForm(c,a,v-.60*r,r*1.07,0,-.07);
+     c.save();c.globalCompositeOperation='destination-out';punkt(c,a,v,r+1.2,'#000');c.restore();
+     if(!hit.farbton)return 'Geisterhand';
+     c.save();c.beginPath();c.lineCap='round';c.lineJoin='round';
+     c.strokeStyle=eis;c.lineWidth=2.4;
+     if(hit.farbton==='bend'){
+       const u=a+ab,z=v+1.56*ab;
+       c.moveTo(a+r*.7,v+r);c.quadraticCurveTo(u,v+.75*ab,u,z);
+       c.moveTo(u-r*.47,z-r*.63);c.lineTo(u,z);c.lineTo(u+r*.47,z-r*.63);
+     }else{
+       for(let i=0;i<=56;i++)c.lineTo(a+r*(1.35+i*.085),v+r*.48*Math.sin(i*Math.PI/9));
+     }
+     c.stroke();c.restore();
+     return hit.farbton==='bend'?'D bis E':'Vibrato';
+   }
+   anschlagen(hit);return 'Saite '+nr;
+ }
+ function anschlagen(hit){
+   const {w,y,ab}=brett,{c}=geisterBild;
+   const r=grenze(ab*.47,7,15),v=y(hit.griff[0][0]);
+   const a=beat?w*.61:Math.min(w-r*2.8,Math.max(w*.754,brett.x(3)+r*1.17));
+   const ende=y(hit.griff.at(-1)[0]);
+   if(hit.finger){
+     const winkel=Math.PI/2+(v<geisterBild.h*.4?.27:-.35);
+     fingerForm(c,a+r*.64,v,r,winkel,0,hit.finger==='p');
+     geisterPunkt(c,a,v,r,hit.finger);return;
+   }
+   // Der Pfeil reicht nur über die im Plan angeschlagenen Saiten.
+   const dir=(hit.auf?1:-1)*(beat?-1:1),einTon=hit.griff.length===1;
+   const b=einTon?v-dir*ab*.41:v,z=einTon?v+dir*ab*.41:ende;
+   c.save();c.lineCap='round';c.lineJoin='round';c.lineWidth=2.7;
+   c.strokeStyle=eis;c.beginPath();c.moveTo(a,b);c.lineTo(a,z);
+   c.moveTo(a-r*.47,z-dir*r*.54);c.lineTo(a,z);c.lineTo(a+r*.47,z-dir*r*.54);c.stroke();
+   c.translate(a+1.55*r,v);c.scale(r*dir,r*dir);
+   c.beginPath();c.moveTo(0,.78);c.bezierCurveTo(-.39,.77,-1.09,-.34,-.76,-.68);
+   c.bezierCurveTo(-.38,-1.1,.7,-.92,.79,-.63);
+   c.bezierCurveTo(.93,-.27,.23,.77,0,.78);
+   c.fillStyle=verlauf(c,-.84,-.5,.73,.6,'#93b8ffdf','#36598ae5');c.fill();
+   c.lineWidth=.13;c.stroke();c.restore();
+ }
+ function klopfen(hit){
+   const {c,w,h}=geisterBild;
+   const code=hit.schlag==='g'?'T':hit.schlag;
+   c.save();
+   // Beim Wechsel zwischen Saiten und Holz bleibt der Griff sichtbar.
+   // Der Klopfpunkt liegt in einem kleinen Korpusausschnitt neben dem Griff.
+   if(!beat){
+     const breit=Math.max(8,Math.min(w-brett.x(3)-5,(h-26)*1.31,153));
+     const faktor=breit/180;
+     brett.klein??=korpus(180,132);
+     c.translate(w-breit-2,(h-18-faktor*132)*.5);c.scale(faktor,faktor);
+     c.beginPath();c.roundRect(0,0,180,132,12);c.strokeStyle=eis;c.lineWidth=4;c.stroke();c.clip();
+     c.drawImage(brett.klein.el,0,0,180,132);
+   }
+   const [x,y]=(beat?brett:brett.klein).ziele[code];
+   const r=beat?grenze(h*.108,10,19):16;
+   if(hit.schlag==='K'){
+     c.save();c.translate(x,y);c.scale(r,r);c.rotate(.5);
+     c.beginPath();c.moveTo(-1.65,-6);c.lineTo(-1.86,-1);
+     c.bezierCurveTo(-1.86,1.6,.16,2.4,1.35,.79);
+     c.bezierCurveTo(1.98,-.2,1.33,-2.3,2.04,-6);
+     c.fillStyle=verlauf(c,-1.75,0,1.82,0,'#36649fb8','#b3ddff94','#5b9df3c4');
+     c.strokeStyle=eis;c.lineWidth=.08;c.fill();c.stroke();
+     c.beginPath();c.moveTo(-1.44,-.73);c.quadraticCurveTo(-.8,-2,1.28,-1.87);c.stroke();c.restore();
+   }else{
+     const snare=hit.schlag==='N',daumen=hit.schlag==='S';
+     fingerForm(c,x-(snare?r*.67:0),y-r*.56,r*.61,daumen?-.94:-.39,0,daumen);
+     if(snare)fingerForm(c,x+r*.67,y-r*.65,r*.59,-.39,-.14);
+   }
+   if(beat){
+     c.globalCompositeOperation='destination-out';punkt(c,x,y,r+1,'#000');
+     c.globalCompositeOperation='source-over';
+   }else geisterPunkt(c,x,y,r,code);
+   c.lineWidth=2.4;c.strokeStyle=eis;c.beginPath();c.arc(x,y,r+3,0,Math.PI*2);c.stroke();
+   c.restore();
+ }
+ function vorschauHand(g,j){
+   const {c,w,h}=geisterBild;
+   c.clearRect(0,0,w,h);
+   const erst=!einzeln&&j<0;
+   let i=einzeln?laenge:Math.max(0,j+1);
+   while(i<laenge&&!felder[i])i++;
+   ziel=undefined;
+   const naechster=felder[i]||nachher;
+   let label='',erklaerung='';
+   if(geistAn&&j<laenge){
+     if(soloArt()&&naechster?.griff?.length){
+       label=soloGeist(naechster,erst);erklaerung=anschlag(naechster);
+     }else if(schlaege[naechster?.schlag]){
+       klopfen(naechster);label=schlaege[naechster.schlag][0];erklaerung=anschlag(naechster);
+     }else{
+       const neu=naechster?.chord||g;
+       if(!beat&&(erst||neu!==g)&&greifen(neu,g)){
+         label=neu===g?'Geisterhand':kurz[neu]||neu;
+         erklaerung='Finger für '+(kurz[neu]||neu);
+       }else if(naechster?.griff?.length){
+         anschlagen(naechster);
+         label=naechster.griff.length===1?'Saite '+naechster.griff[0][0]:naechster.auf?'Aufschlag':'Abschlag';
+         erklaerung=anschlag(naechster);
+       }
+     }
+   }
+   dom.blick.textContent=label?(label==='Geisterhand'?label:'→ '+label):'';
+   dom.blick.title=label?'Geisterhand · '+erklaerung:'';
+   if(label)dom.blick.setAttribute('aria-label','Geisterhand zeigt '+erklaerung);
+   else dom.blick.removeAttribute('aria-label');
+   const zu=!!label;
+   dom.hand.style.visibility=zu?'visible':'hidden';
+   if(zu)ziel=i*step;
+   signal=null;
+ }
+ // Sanftes Aufsetzen in den letzten 300 ms. Nur die Tonuhr bestimmt die
+ // Bewegung. Die Finger werden nicht mit jedem Einzelbild neu gezeichnet.
+ function anflug(zeitpunkt,vorschau){
+   if(ziel==null)return;
+   const rest=einzeln||vorschau||ruhig?.matches?0:grenze((ziel-zeitpunkt)/.30,0,1);
+   const a=Math.round(rest*rest*(3-2*rest)*100);
+   if(a===signal)return;
+   signal=a;
+   dom.hand.style.opacity=String(1-a*.0015);
+   dom.hand.style.transform='translateY('+(-a*.021)+'px)';
  }
  function saiten(c,w,h,links,oben,zahl){
    const ab=(h-oben-2)/zahl,y=n=>oben+(n-.5)*ab;
@@ -308,17 +553,19 @@ window.DanielSaiten=(()=>{
    const zustand=j+'-'+g+'-'+[...an].join('');
    if(marke!==zustand){
      marke=zustand;
-     dom.griff.textContent=kurz[g]||g;
+     dom.griff.textContent=soloArt()?(plan.technik==='tap'?'D-Saite':plan.technik==='bend'?'H + e':'H-Saite'):kurz[g]||g;
      const vorher=felder[v-1];
      const ruhe=beat?'Saiten locker dämpfen':plan?'Punkte = Finger · TAB = Bund':'Finger auf die Punkte';
      dom.info.textContent=anschlag(h)||(plan&&zeitpunkt<0&&!vorschau?'Gleich geht’s los':
        vorher?.chord===g&&j===v?anschlag(vorher):ruhe);
      if(beat)schlagbild(h);
-     else zeichneGriff(g,h,an);
+     else zeichneGriff(g,plan?.technik==='tap'&&!h&&j===v?vorher:h,an);
    }
    if(j!==feldNr){
      feldNr=j;tabulatur(g,j);
+     vorschauHand(g,j);
    }
+   anflug(zeitpunkt,vorschau);
    if(plan&&!einzeln){
      const anteil=grenze((pos-tabs.von)/(tabs.bis-tabs.von),0,1);
      dom.strich.style.transform='scaleX('+anteil+')';
@@ -328,6 +575,8 @@ window.DanielSaiten=(()=>{
    const box=document.getElementById('fSaiten');
    if(!box)return;
    if(!dom||dom.box!==box)dom=aufbau(box);
+   if(typeof d.geist==='boolean')geistAn=d.geist;
+   nachher=d.nachher;
    plan=d.plan;griff=d.griff||plan?.bars?.[0]||'frei';
    kapo=Number(d.kapo)||0;emZeige=!!d.emZeige;
    dom.kapo.textContent=kapo?'Kapo '+kapo:'';
@@ -345,5 +594,9 @@ window.DanielSaiten=(()=>{
    }
    brett=tabs=null;t=undefined;groesse();
  }
- return {zeigen,zeit};
+ function geist(an){
+   geistAn=!!an;
+   if(brett){marke=feldNr=null;zeit(t)}
+ }
+ return {zeigen,zeit,geist};
 })();

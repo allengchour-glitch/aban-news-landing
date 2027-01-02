@@ -8,10 +8,13 @@
   const prefix=Schueler.key(''),ort=prefix+bindung,profil=Schueler.id;
   const ziel=id=>id==='ich'?'':'profil.'+id+'.';
   const kurs='aban.daniel.einzel.v1';
-  const felder=new Set([kurs,...['stellen','ersterGriff','stimme','unterricht','woche'].map(n=>kurs+'.'+n),'aban.daniel.uebepunkt.v1']);
+  const felder=new Set([kurs,...['stellen','ersterGriff','stimme','unterricht','woche','stunde'].map(n=>kurs+'.'+n),'aban.daniel.uebepunkt.v1']);
   const bestwert=/^aban\.daniel\.meister\.v1\.(?:technik|timing|finger)\d+\.(?:[A-G][m7]?\.){2}\d+\.(?:lernen|test)$/;
   const katalog='aban.daniel.uebungen.v1',kurse=window.DanielKursdaten;
   const erlaubt=k=>felder.has(k)||bestwert.test(k)||k===katalog||kurse?.erlaubt(k);
+  function stundenwert(roh){
+    return JSON.stringify(DanielStunde.profil(JSON.parse(roh)));
+  }
   function katalogwert(s){
     return JSON.stringify(FokusKatalog.auslesen(s));
   }
@@ -42,7 +45,7 @@
       const id=k.slice(von.length);
       if(!erlaubt(id))continue;
       const roh=localStorage.getItem(k);
-      const wert=kurse?.erlaubt(id)?kurse.lesen(id,roh):id===katalog?katalogwert(roh):roh;
+      const wert=kurse?.erlaubt(id)?kurse.lesen(id,roh):id===katalog?katalogwert(roh):id===kurs+'.stunde'?stundenwert(roh):roh;
       if(wert!==undefined)daten[id]=wert;
     }
     return daten;
@@ -62,7 +65,7 @@
       if(bestwert.test(k)&&(!Number.isInteger(wert)||wert<40||wert>156))throw Error();
       if(k===kurs+'.stellen'&&(!Array.isArray(wert)||wert.length>4))throw Error();
       if(kurse?.erlaubt(k)&&!kurse.pruefen(k,wert))throw Error();
-      daten[k]=k===katalog?katalogwert(v):v;
+      daten[k]=k===katalog?katalogwert(v):k===kurs+'.stunde'?stundenwert(v):v;
     }
     return {name:s.name,werte:daten};
   }
@@ -295,7 +298,7 @@
     if(dort.name!==alt.name&&name!==dort.name)return null;
     const werte={};
     const namen=[...new Set([alt,hier,dort].flatMap(s=>Object.keys(s.werte)))].sort();
-    const getrennt=new Set([kurs+'.stimme',kurs+'.unterricht',kurs+'.woche']);
+    const getrennt=new Set([kurs+'.stimme',kurs+'.unterricht',kurs+'.woche',kurs+'.stunde']);
     let vonHier=false,vonDort=false;
     for(const k of namen){
       const a=alt.werte[k],h=hier.werte[k],d=dort.werte[k];

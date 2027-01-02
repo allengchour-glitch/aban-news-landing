@@ -18,11 +18,28 @@ function haltung(k,form){
  if(!posen.has(key))posen.set(key,links(k,form));
  return posen.get(key);
 }
+// Der dritte Bund der H-Saite wird mit dem Ringfinger gezogen. Die beiden
+// Stützfinger bewegen sich mit. Das Zeitprofil entspricht der Tonhöhenkurve.
+function ziehen(h,seit){
+ if(!h?.farbton)return 0;
+ const t=Math.max(0,Math.min(1,seit/Math.max(.05,h.bis-h.zeit-.03)));
+ const u=Math.min(1,Math.max(0,(t-.12)/.46));
+ return h.farbton==='bend'?.62*u*u*(3-2*u):.15*Math.min(1,t*6)*Math.sin(Math.PI*6*t)**2;
+}
+function stützen(zug){
+ const ziele=[1,2,3,4].map(b=>{
+   if(b===4)return {x:55.1,y:-1.12,z:2.2,breite:0};
+   const x=64.8*2**(-b/12)+.75;
+   return {x,y:-1.5*(1.10-.40*x/64.8)+zug,z:1.14,breite:0};
+ });
+ return Links.etude({dx:0,dy:0,ziele});
+}
 function start(){
  const el=document.getElementById('fBild'),status=document.getElementById('fModell');
  let szene,raf,letztes=-Infinity,flug=null,modus='lehrer',griff='Em',mund=null,hoert=false,freude=-10;
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const ring=document.getElementById('fTreffer');
+ let technik;
  let emForm='EmFrei',aufsetzen=null,ziel=null,position=null;
  function markiere(ton,greifhand=false){
    ziel=ton;position=null;ring.hidden=true;neu();
@@ -61,7 +78,8 @@ function start(){
    return spur;
  }
  const form=k=>k==='Em'?emForm:k==='frei'||k==='A2'?k+emForm:k==='M'?'M':formen[k];
- function greifen(k){
+ function greifen(k,art){
+   technik=art;
    if(k===griff&&aufsetzen)return;
    const einzeln=griff==='A2'&&(k==='frei'||k==='Em')||k==='A2'&&(griff==='frei'||griff==='Em');
    aufsetzen=einzeln&&!still&&!flug?{von:form(griff),ab:performance.now()}:null;
@@ -79,6 +97,12 @@ function start(){
     const t=ms/1000,p=flug?.plan,zeit=flug?Sound.audible()-flug.start:0;
     const talk=!!mund?.spricht,jaw=mund?.mund()||0;
     let hand,arm,klang=[],seit=10,rest=10,vor,danach;
+    const art=p?p.technik:technik;
+    const tap=art==='tap',ziehenAn=art==='bend'||art==='vibrato';
+    const sicht=tap?'rechts':ziehenAn?'links':modus;
+    // Die rechte Hand bleibt beim Tapping über dem Hals. Der Zeigefinger
+    // trifft D2, der Daumen zupft die offene Saite neben dem Sattel.
+    const versatz=tap?64.8*2**(-2/12)+.75-Rechts.kontakt('i',4):0;
     const speed=p ? .5/p.step : 1;
     let zielgriff=griff;
     if(p){
@@ -95,7 +119,7 @@ function start(){
         h.griff?.forEach(([nr,bund],j)=>{
           const ab=j*.015/(h.tempo||1);
           if(alter>=ab&&zeit<h.enden[nr])klang.push({nr,bund,alter:alter-ab,kraft:h.pegel,
-            kontakt:h.finger?Rechts.kontakt(h.finger,nr):h.plektrum?Rechts.plektrumOrt(nr):undefined,
+            kontakt:h.finger?(tap?Rechts.kontakt(h.finger,nr)+versatz:Rechts.kontakt(h.finger,nr)):h.plektrum?Rechts.plektrumOrt(nr):undefined,
             richtung:h.finger&&h.finger!=='p'||h.auf?1:-1});
         });
       }
@@ -107,17 +131,23 @@ function start(){
     // Beim ersten Ton muss die Greifhand schon sitzen. Den Vorlauf der
     // Einzelübung für die Bewegung nutzen, bei kurzer Vorlaufzeit abkürzen.
     if(aufsetzen&&(zielgriff!==griff||vor||rest<.025||ms-aufsetzen.ab>=340))aufsetzen=null;
-    if(aufsetzen)arm=Links.pose(aufsetzen.von,von,(ms-aufsetzen.ab)/340);
+    const zug=ziehenAn&&!still?ziehen(vor,seit):0;
+    if(ziehenAn)arm=stützen(zug);
+    else if(tap)arm=haltung('frei',form('frei'));
+    else if(aufsetzen)arm=Links.pose(aufsetzen.von,von,(ms-aufsetzen.ab)/340);
     else arm=!perc&&nach&&von&&nach!==von&&rest<.22?
       Links.pose(von,nach,1-rest/.22):haltung(zielgriff,von);
     // Beim Erklären bleibt die Anschlaghand in Bereitschaft. In der
     // Einzelschleife kehrt sie auf demselben Weg zur nächsten Saite zurück.
     const einzelnZiel=modus==='rechts'&&ziel?.griff?.length===1;
-    if(!p&&einzelnZiel&&ziel.finger)hand=Rechts.etude([{finger:ziel.finger,nr:ziel.griff[0][0],alter:-.105}]);
+    if(!p&&tap)hand=Rechts.etude([{finger:'i',nr:4,alter:-.083}]);
+    else if(!p&&einzelnZiel&&ziel.finger)hand=Rechts.etude([{finger:ziel.finger,nr:ziel.griff[0][0],alter:-.105}]);
     else if(!p&&einzelnZiel&&ziel.plektrum)hand=Rechts.plektrum(null,ziel.strich,10,.085);
     else if(!p||perc||vor?.schlag&&seit<.20||danach?.schlag&&rest<.18)hand=Rechts.pose(vor?.schlag,danach?.schlag,seit,rest,speed);
-    else if(p.typ==='zupfen'){
-      hand=Rechts.etude(p.hits.filter(h=>Math.abs(zeit-h.zeit)<.5).map(h=>({finger:h.finger,nr:h.griff[0][0],kraft:h.pegel,alter:zeit-h.zeit})),einzelnZiel?undefined:einzeln);
+    else if(p.technik==='hybrid'&&(vor?.plektrum&&seit<.16||danach?.plektrum&&rest<.13)){
+      hand=Rechts.plektrum(vor?.strich,danach?.strich,seit,rest);
+    }else if(p.typ==='zupfen'){
+      hand=Rechts.etude(p.hits.filter(h=>h.finger&&Math.abs(zeit-h.zeit)<.5).map(h=>({finger:h.finger,nr:h.griff[0][0],kraft:h.pegel,alter:zeit-h.zeit})),einzelnZiel?undefined:einzeln);
       if(einzelnZiel&&einzeln!=null&&(einzeln<-.105||einzeln>.19)){
         const ton=ziel;
         const anlegen=einzeln<0?1:Math.min(1,(einzeln-.19)/.28);
@@ -134,17 +164,21 @@ function start(){
       hand=Rechts.plektrum(vor?.strich,strich,seit*.3,vor?Math.max(.085,.68-seit*.3):rest*.3);
     }else hand=Rechts.plektrum(vor?.strich,danach?.strich,seit*(vor?.tempo||1),rest*(danach?.tempo||1),einzeln);
     const f=Math.max(0,1-(t-freude)/2),accent=seit<.36?Math.sin(Math.min(1,seit/.18)*Math.PI):0;
-    szene.stunde(modus,hand,arm,{time:t,motionTime:t,einzelstunde:true,beat:zeit*speed,speed,listen:hoert,
+    if(tap){
+      const y=-.5*.40*versatz/64.8;
+      for(let i=0;i<hand.length;i+=3){hand[i]+=versatz;hand[i+1]+=y}
+    }
+    szene.stunde(sicht,hand,arm,{saitenzug:zug,time:t,motionTime:t,einzelstunde:true,beat:zeit*speed,speed,listen:hoert,
       tonspur:licht(klang,p,vor,seit),griffProjektion:position!=null?zielpunkt:null,
       idle:!p&&!talk,playing:!!p,reduce:still,continuous:true,talk,accent,stress:jaw,jaw,round:jaw*(.35+.25*Math.sin(11*t)),
       fv:0,tongue:0,closed:0,wide:jaw*(.25+.17*Math.cos(19*t)),...mund?.lippen?.(),reaction:f,klang,
       reaktion:f?{lachen:f,nick:Math.sin(f*Math.PI*4)*f*.66,seite:1,ermutigen:0}:null,
       anweisung:talk?{lift:jaw*.4,nick:jaw*.53,focus:0}:null,
-      handblick:modus==='rechts'&&!perc&&p?.typ!=='spanisch'?
+      handblick:tap?{yaw:-.70,pitch:-.28,mitte:[57,.2,2],breite:23,hoehe:17}:modus==='rechts'&&!perc&&p?.typ!=='spanisch'?
         (p?.typ==='zupfen'||einzelnZiel||p?.hits?.[0]?.griff?.length===1?
           {yaw:-.64,pitch:-.105,mitte:[11.7,-2.25,2.25],breite:25,hoehe:19}:
           {yaw:-.59,pitch:-.20,mitte:[12,.3,2],breite:24,hoehe:18}):null,
-      makro:modus!=='lehrer',impact:vor?.schlag||null,since:seit});
+      makro:sicht!=='lehrer',impact:vor?.schlag||null,since:seit});
     status.hidden=true;
    }catch(err){console.warn('Daniel – Darstellung',err);aus();ersatz()}
  }

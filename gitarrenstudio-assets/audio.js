@@ -274,6 +274,7 @@
     if (transport) clearTimeout(transport.timer);
     transport = null;
     if (window.Begleitung) window.Begleitung.stop();
+    window.DanielBand?.stop();
     const at = now();
     for (const node of playing) {
       // Sonst würde beim nächsten Start noch der alte Ton ausblenden.
@@ -362,6 +363,16 @@
           const at=ab+e.zeit+.015*j/tempo;
           const pegel=kraft/Math.sqrt(griff.length);
           const ton=play('vorlage',buffer,at,pegel,{rate,nr,staerke:farbe,damp:false,plektrum:!!e.plektrum});
+          // Die echte Gitarrensaite steigt beim Ziehen von D bis zum vorgespielten E.
+          if(e.farbton&&ton.src.playbackRate.setValueCurveAtTime){
+            const kurve=Float32Array.from({length:121},(_,k)=>{
+              const t=k/120,hoch=Math.min(1,Math.max(0,(t-.12)/.46));
+              const cent=e.farbton==='bend'?200*hoch*hoch*(3-2*hoch):
+                36*Math.min(1,t*6)*Math.sin(Math.PI*6*t)**2;
+              return rate*2**(cent/1200);
+            });
+            ton.src.playbackRate.setValueCurveAtTime(kurve,at,Math.max(.05,e.bis-e.zeit-.03));
+          }
           if(e.plektrum&&ctx.createBuffer)play('kante',kante(),at,.16*pegel,{damp:false});
           release(ton,Math.max(at+.026,ab+(e.enden?.[nr]??e.bis)-.02),griff.length>1?.044:.03);
         });

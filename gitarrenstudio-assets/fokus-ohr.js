@@ -128,8 +128,10 @@ window.FokusOhr=(()=>{
     function anschlag(s,{at}){
       const r=runde;
       if(s!==sitzung||!r||!Number.isFinite(at))return;
+      // Beim Akkord erreicht der Abschlag die letzte Saite bis zu 75 ms
+      // nach der ersten. Es ist dennoch nur ein Einsatz.
       const zeit=at-r.start;
-      if(zeit<0||zeit>=r.dauer||zeit-(r.zeiten.at(-1)??-1)<.072)return;
+      if(zeit<0||zeit>=r.dauer||zeit-(r.zeiten.at(-1)??-1)<(r.mitGriffen?.105:.072))return;
       // Schwebungen ausklingender Akkorde lösen gelegentlich eine neue kurze
       // Flanke aus. Nur bei tatsächlichem Energieanstieg mitzählen. Der
       // Höhenanteil lässt leise Taps über einem klingenden Bass passieren.
@@ -161,7 +163,7 @@ window.FokusOhr=(()=>{
       while(r.bis+5*schritt<=zeit&&r.bis<r.dauer){
         const t=r.bis,k=p.length-Math.round((zeit-t)*rate);
         r.bis+=schritt;
-        if(t-(r.zeiten.at(-1)??-1)<.072||k<10*n+2||k+5*n>p.length)continue;
+        if(t-(r.zeiten.at(-1)??-1)<(r.mitGriffen?.105:.072)||k<10*n+2||k+5*n>p.length)continue;
         let vorher=0,max=0,nachher=0,pegel=0;
         for(let start=k-10*n;start<k+3*n;start+=n){
           let energie=0;
