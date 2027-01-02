@@ -71,7 +71,8 @@ const versionOk = n => Number.isSafeInteger(n) && n > 0;
 function valid(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return false;
   const { key, action, data, version, previous, tag } = body;
-  if (typeof key !== "string" || !/^[0-9a-f]{64}$/.test(key)) return false;
+  if (typeof key !== "string" || !/^[0-9a-f]{64}(?:[0-9a-f]{64})?$/.test(key)) return false;
+  if (key.length === 128 && !["create", "save", "read", "delete"].includes(action)) return false;
   const count = Object.keys(body).length;
   switch (action) {
     case "join":
@@ -92,15 +93,23 @@ const pending = new Set(), cooldown = new Map();
 async function store(kv, body) {
   const { key, action, data, version, previous, tag } = body;
   const invite = ["invite", "join", "cancel"].includes(action);
-  const address = (invite ? INVITES : PROFILE) + await hash(key);
+  const google = key.length === 128;
+  const address = google ? "daniel:google:v1:" + key.slice(0, 64) : (invite ? INVITES : PROFILE) + await hash(key);
   const writing = action !== "read" && action !== "join";
   if (writing && pending.has(address)) return limited(1);
   if (writing) pending.add(address);
   try {
-    let current;
+    let current, zugang = {};
     // Ein negatives get kann bei KV zwischengespeichert werden. Den neuen
     // Einladungscode direkt schreiben, ein neues Profil per Präfix prüfen.
-    if (!invite && action === "create") {
+    if (google) {
+      const raw = await kv.get(address);
+      const record = raw && JSON.parse(raw);
+      if (!record || record.until <= Date.now() || record.nachweis !== await hash(key.slice(64))) return missing();
+      zugang = { salz: record.salz, nachweis: record.nachweis };
+      if (record.version) current = record;
+      else if (action !== "create") return missing();
+    } else if (!invite && action === "create") {
       const { keys } = await kv.list({ prefix: address, limit: 1 });
       if (keys.some(k => k.name === address)) {
         const raw = await kv.get(address);
@@ -140,7 +149,7 @@ async function store(kv, body) {
         if (!versionOk(state.version)) return conflict();
       }
       const ttl = invite ? TEN_MINUTES : DAYS;
-      await kv.put(address, JSON.stringify({ ...state, data, until: now + ttl * 1000 }), { expirationTtl: ttl });
+      await kv.put(address, JSON.stringify({ ...zugang, ...state, data, until: now + ttl * 1000 }), { expirationTtl: ttl });
     }
     cooldown.set(address, Date.now() + 1000);
     return success(state);

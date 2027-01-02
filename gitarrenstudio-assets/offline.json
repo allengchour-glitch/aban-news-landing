@@ -1,12 +1,12 @@
 {
-  "version": "70476dd49d0b31de65bc",
-  "bytes": 175004697,
-  "count": 367,
+  "version": "6bb075badf04a282a057",
+  "bytes": 175016689,
+  "count": 368,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 64288,
-      "sha256": "e02e3b70d952180ae9824d95bac7ce894faf1c80dd51f9a61a6fa3d5dbeb87f5"
+      "bytes": 64486,
+      "sha256": "2f0eedd185c7625ddf699b01b238f62c131a81e009f7fda9229341fe1c81b2dc"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -315,8 +315,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-abgleich.js",
-      "bytes": 20644,
-      "sha256": "3e4b1ffee4b56708fa767cb9ee51c8c35e0d5c3ba637fd088846f5c76965ba5d"
+      "bytes": 25319,
+      "sha256": "05f213ad494f602a7bddb243f78b8f53fb25739796d3f4edbbd7ebc315c5ae09"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-ausschnitt.js",
@@ -345,13 +345,18 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-geraete.css",
-      "bytes": 3863,
-      "sha256": "1f1014375f2d7e1805a4183de5733fc000a499e6fffc2b4640c5df1ee0e8bbfd"
+      "bytes": 5244,
+      "sha256": "c3f7c54196669dfb4d26ffe8b14efa261e764486ceefe65481d696a894ddc210"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-geraete.js",
-      "bytes": 10972,
-      "sha256": "21e410403be8c7836f4470df611c2368feda4bf89a1aaa985904eb76d3ac4b6d"
+      "bytes": 12513,
+      "sha256": "47ac08157ac090b3c4d43fa883218afdf3ed8dfc2be4f7cad8fc9ae6534ecb66"
+    },
+    {
+      "url": "/gitarrenstudio-assets/fokus-google.js",
+      "bytes": 4197,
+      "sha256": "3d6482bbb74f7895b481832a4ef4843dda119ab5c677ea981b20060e26b460a1"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-kursstimme.js",
