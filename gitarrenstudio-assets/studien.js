@@ -958,7 +958,8 @@ function oeffnen(ziel){
   window.FragDaniel?.stumm?.();
   const data=laden(),wunsch=katalog.find(x=>x.id===ziel?.uebung)||katalog.find(x=>x.id===data.aktuell)||katalog[0];
   const rhythmus=ziel?.rhythmus==='1'||ziel?.rhythmus==='beide';
-  const musik=lieder.find(x=>x.id===(ziel?.lied||(rhythmus?'':data.lied)))||null;
+  // Ein leeres Lied wählt ausdrücklich die kurze Etüde, auch nach einem Musikstück.
+  const musik=lieder.find(x=>x.id===(ziel?.lied??(rhythmus?'':data.lied)))||null;
   const g=gruppen.findIndex(([,list])=>list.includes(wunsch));
   aufgabe(g,gruppen[g][1].indexOf(wunsch),musik);
   dialog.showModal();dialog.scrollTop=0;bild3d();

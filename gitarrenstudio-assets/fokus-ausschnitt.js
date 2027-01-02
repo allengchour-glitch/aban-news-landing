@@ -82,6 +82,7 @@ window.FokusAusschnitt=(()=>{
        <div class="fsZeile"><button id="fsDatei">Andere Datei</button><button id="fsWeg">Aufnahme entfernen</button></div>
        </details>`;
      const $=id=>bereich.querySelector('#fs'+id);
+     FokusPlan.stilwahl($('Art'));
      const rand=Math.max(0,ende-.35),raster=$('Suche'),original=$('Original');
      const audio=new Audio(s.url);
      audio.preload='metadata';audio.preservesPitch=true;

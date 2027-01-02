@@ -1,0 +1,146 @@
+/* Die ruhige Startansicht geht beim ersten Ton in die dunkle Bühne über. */
+#fokus{--tinte:#142b28;--papier:#faf7ef;--wald:#136250;--honig:#f6b76a;--mint:#8adfc8;--lim:#dcf496}
+#fokus .fMarke span{background:var(--honig);border-radius:50%}
+#fokus #fModell{top:unset;left:12px;bottom:14px;transform:none;font-size:11px;letter-spacing:0}
+#fokus #fWege #fHeute{display:none}
+#fokus.fEinstieg:not(.einzeln) #fPult{
+ --rand:clamp(19px,2.15vw,36px);
+ display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;
+ gap:16px 9px;box-shadow:0 22px 70px #040f104f;color:var(--tinte);background:var(--papier);
+ padding:var(--rand) var(--rand) calc(var(--rand) * .51 + env(safe-area-inset-bottom));border-radius:27px;
+}
+#fokus.fEinstieg:not(.einzeln) #fPult>:not(#fEinfach,.fTasten){grid-column:1/-1}
+#fokus.fEinstieg:not(.einzeln) #fAktion{text-shadow:none;text-align:left;margin:0}
+#fokus.fEinstieg:not(.einzeln) #fLektion{display:block;font-size:13px;font-weight:790;line-height:1.35;color:var(--wald);margin:0 0 6px;letter-spacing:.015em}
+#fokus.fEinstieg:not(.einzeln) #fTitel{font:500 clamp(30px,3.5vw,54px)/1.04 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#162d26;max-height:3.15em;overflow:auto;text-wrap:pretty}
+#fokus.fEinstieg:not(.einzeln) #fText{color:#48635a;font-size:15px;line-height:1.42;max-width:39ch;margin:9px 0 0}
+#fokus.fEinstieg:not(.einzeln) #fText:empty{display:none}
+#fokus.fEinstieg:not(.einzeln) :is(#fEinfach,#fStart){border-radius:14px;min-height:54px;height:100%;font-size:15px;font-weight:800;letter-spacing:-.018em;padding:8px 9px;line-height:1.26;gap:6px;box-shadow:none}
+#fokus.fEinstieg:not(.einzeln) .fTasten{height:100%;align-items:stretch}
+#fokus.fEinstieg:not(.einzeln) #fEinfach,#fokus.fEinstieg.anfang:not(.einzeln) #fStart{color:#184335;background:#e3ece4;border:1px solid #cfddd3}
+#fokus.fEinstieg.anfang:not(.einzeln) #fEinfach,#fokus.fEinstieg:not(.einzeln,.anfang) #fStart{background:var(--wald);color:white;border-color:transparent}
+#fokus.fEinstieg:not(.einzeln) #fStart svg{width:16px;height:16px;flex:none}
+#fokus.fEinstieg:not(.einzeln) #fEinfach:hover,#fokus.fEinstieg:not(.einzeln) #fStart:hover{background:#174b40;color:#fff}
+#fokus.fEinstieg #fForm{background:#fffefa;border:1px solid #d2dcd4;box-shadow:none;border-radius:14px;height:53px;backdrop-filter:none}
+#fokus.fEinstieg #fForm:focus-within{border-color:var(--wald)}
+#fokus.fEinstieg #fForm #fLos{background:#f7bd79;color:#382818;border-radius:10px}
+#fokus.fEinstieg #fWunsch{color:var(--tinte);font-weight:560}
+#fokus.fEinstieg #fWunsch::placeholder{color:#60716a;opacity:1}
+#fokus.fEinstieg #fWege:not([hidden]){gap:3px}
+#fokus.fEinstieg #fWege button,#fokus.fEinstieg #fWege #fHeute,#fokus.fEinstieg #fWege #fBibliothek{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:1;min-height:65px;border-radius:12px;
+ color:#234d41;background:transparent;padding:5px 2px;letter-spacing:-.02em;font-size:13px;line-height:1.16;white-space:nowrap
+}
+#fokus.fEinstieg #fWege #fBibliothek{position:relative;background:#ece9dc;color:#304133;flex:1.22}
+#fokus.fEinstieg #fWege #fBibliothek:before{content:attr(data-anzahl);font-weight:850;font-variant-numeric:tabular-nums;font-size:18px;line-height:22px}
+#fokus.fEinstieg #fPult #fWege #fBibliothek svg{display:none}
+#fokus.fEinstieg #fWege button:hover{background:#dce8dd}
+#fokus.fEinstieg #fPult #fWege button svg{display:block;width:22px;height:22px;color:#1c6c59;stroke-width:1.65}
+#fokus.fEinstieg #fFuss{justify-content:space-between;gap:8px;border-top:1px solid #dfe5db;padding-top:6px}
+#fokus.fEinstieg #fFuss :is(#fMikro,#fStimmen){color:#425f54;margin:0;min-height:40px;padding:0}
+#fokus.fEinstieg #fFuss #fStimmen{color:#115843;font-weight:800}
+#fokus.fEinstieg #fMikro[aria-pressed=true] i{border-color:#127662}
+#fokus.fEinstieg #fPult :focus-visible{outline-color:#116950}
+#fokus.fEinstieg:has(#fForm:not([hidden])) #fWege #fWunschAuf{display:none}
+#fokus.fEinstieg #fPult:has(#fPuls:not([hidden]),#fsZurueck:not([hidden])) .fTasten{grid-column:1/-1}
+@media(min-width:960px) and (min-height:550px){
+ #fokus.fEinstieg:not(.einzeln) #fBild{right:35%;background-position:50% 44%}
+ #fokus.fEinstieg:not(.einzeln) .fSchirm{background:linear-gradient(90deg,transparent 35%,#0c1c1850 53%,#0d1916 65%),linear-gradient(#0a17164d,transparent 27%)}
+ #fokus.fEinstieg:not(.einzeln) #fPult{width:clamp(394px,39vw,570px);right:3vw;left:auto;top:53.5%;bottom:auto;transform:translateY(-50%);max-height:calc(100dvh - 112px);overflow:auto}
+ #fokus.fEinstieg:not(.einzeln) #fAktion{min-height:110px;display:flex;flex-direction:column;justify-content:center}
+}
+@media(max-width:959px) and (min-height:531px){
+ #fokus.fEinstieg:not(.einzeln) #fBild{right:0}
+ #fokus.fEinstieg:not(.einzeln) .fSchirm{background:linear-gradient(#01161477,transparent 24%,transparent 49%,#0b201eb8 82%)}
+ #fokus.fEinstieg:not(.einzeln) #fPult{left:50%;width:min(100%,600px);bottom:0;right:auto;transform:translateX(-50%);border-radius:26px 26px 0 0;max-height:66dvh;overflow:auto;gap:12px 8px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+ #fokus.fEinstieg:not(.einzeln) #fTitel{font-size:clamp(31px,7vw,42px)}
+ #fokus.fEinstieg:not(.einzeln) #fText{font-size:14px;margin-top:6px}
+ #fokus.fEinstieg:not(.einzeln) #fModell{bottom:auto;top:calc(73px + env(safe-area-inset-top));left:12px}
+ #fokus.fEinstieg:not(.einzeln) :is(#fEinfach,#fStart){font-size:14px;min-height:48px}
+ #fokus.fEinstieg:not(.einzeln) #fFuss{padding:0}
+ #fokus.fEinstieg #fWege button,#fokus.fEinstieg #fWege #fHeute,#fokus.fEinstieg #fWege #fBibliothek{font-size:12px;min-height:54px}
+}
+@media(max-height:744px) and (max-width:959px),(max-width:365px),(max-height:639px){
+ #fokus.fEinstieg:not(.einzeln) #fPult{--rand:14px;gap:7px}
+ #fokus.fEinstieg:not(.einzeln) #fText{display:none}
+ #fokus.fEinstieg #fPult #fWege button{font-size:11px;padding-inline:0}
+ #fokus.fEinstieg #fForm{height:49px}
+ #fokus.fEinstieg #fPult :is(#fEinfach,#fStart){min-height:44px;font-size:13px;padding-inline:3px}
+}
+@media(max-height:530px){
+ #fokus.fEinstieg:not(.einzeln) #fPult{max-height:calc(100dvh - 67px);overflow:auto;--rand:10px;border-radius:16px}
+ #fokus.fEinstieg:not(.einzeln) #fTitel{font-size:24px}
+ #fokus.fEinstieg:not(.einzeln) #fWege button{min-height:44px;gap:3px}
+ #fokus.fEinstieg:not(.einzeln) #fFuss{padding-top:0}
+}
+#fokus.fEinstieg #fWege #fZupfWahl{color:#234d41}
+#fokus #fBlatt.fOptionen:has(#fkListe){width:min(872px,96vw);max-height:94dvh;padding-bottom:12px}
+#fBlatt:has(#fkListe) h2{font:500 30px/1.12 Georgia,serif}
+#fkModus{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;background:#071511;border-radius:15px;grid-column:1/-1}
+#fkModus button{justify-content:center;min-width:0;min-height:43px;padding:6px 2px;border:0;color:#c1d7cf;background:none;font-size:15px;border-radius:11px}
+#fkModus button[aria-pressed=true]{background:var(--papier);color:var(--tinte);font-weight:800}
+#fkModus button[aria-pressed=false]:hover{background:#223d35;color:#fff}
+#fkFilter.tag #fkStufe{grid-column:1/-1}
+#fkFilter :is(select,input){background-color:#182e28;border-color:#3a5a50}
+#fkFilter input{background:#0b1916}
+#fkKopf button{color:var(--mint);font-size:14px}
+#fkKopf button:hover{background:#234137;color:white}
+#fkListe{grid-template-columns:minmax(0,1fr);align-content:start;grid-auto-rows:max-content;gap:8px}
+#fkListe .fkZeile{display:flex;min-width:0;border-radius:16px;background:#1b322b;border:1px solid #2a453c}
+#fkListe .fkZeile:has(button:focus-visible){border-color:var(--mint)}
+#fkListe .fkZeile button{background:transparent;border:0}
+#fkListe .fkZeile button:hover{background:#29493f}
+#fkListe button[data-kurs]{flex:1;padding:13px 5px 13px 13px}
+#fkListe button[data-kurs] svg{width:21px;height:21px;margin:auto;fill:var(--mint);stroke:none}
+#fkListe .fkStern{flex:none;width:44px;justify-content:center;padding:0;color:#b3ccc3}
+#fkListe .fkStern svg{width:22px;height:22px;stroke-width:1.5;stroke:currentColor;fill:none}
+#fkListe .fkStern[aria-pressed=true] svg{fill:var(--honig);stroke:var(--honig)}
+#fkListe button>span:last-child{color:#e2eee7;font-variant-numeric:tabular-nums}
+#fkFilter.tag~#fkListe .fkZeile small:first-child:not(:only-child){color:var(--honig)}
+@media(min-width:840px){
+ #fkFilter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+ #fkFilter:not(.tag) input{grid-column:auto}
+ #fkFilter:not(.tag)~#fkListe{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fokus #fBlatt.fOptionen:has(#fkFilter.tag){width:min(560px,96vw)}
+}
+@media(min-height:541px){
+ #fokus #fBlatt.fOptionen[open]:has(#fkListe){display:flex;flex-direction:column;height:min(92dvh,860px)}
+ #fokus #fBlatt.fOptionen[open]:has(#fkFilter.tag){height:fit-content}
+ #fBlatt:has(#fkListe) .fZeile,#fkFilter,#fkKopf{flex-shrink:0}
+ #fBlatt.fOptionen:has(#fkListe) #fInhalt{min-height:0;flex:1 1 auto;flex-wrap:nowrap;gap:5px}
+ #fkListe{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;scrollbar-color:#58776b transparent;scrollbar-width:thin}
+}
+@media(max-width:420px){
+ #fokus #fBlatt.fOptionen:has(#fkListe){padding-inline:10px}
+ #fkListe button[data-kurs]{padding-left:10px;gap:6px}
+ #fkListe strong{font-size:16px}
+ #fkFilter :is(select,input){padding-inline:6px}
+ #fkFilter{gap:6px}
+}
+#fuSpiel{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#fuOben{display:flex;justify-content:space-between;color:var(--mint);font-size:14px;font-weight:650}
+#fuSpur,#fuWerkzeug{display:flex;gap:6px}
+#fuSpur i{height:5px;flex:1;border-radius:4px;background:#37574d}
+#fuSpur .fertig{background:var(--mint)}
+#fuSpur .aktiv{background:var(--honig)}
+#fuSpur .hoeren{background:white}
+#fuFrage{color:var(--papier);font:500 clamp(25px,6vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;margin-top:4px;text-wrap:balance}
+#fBlatt.fOptionen #fInhalt #fuTipp{font-size:15px;color:#ccded8;padding:0}
+#fuBild{border-radius:16px;background:#0a1816;padding:10px 4px}
+#fuBild svg{display:block;width:100%;max-height:150px;height:auto}
+#fuBild svg text{font-size:12px;text-anchor:middle;fill:#d6ece6;stroke:none}
+#fuBild:has([role=img]){background:var(--papier);color:var(--tinte)}
+#fuSpiel button{justify-content:center;text-align:center;flex:1}
+#fuWerkzeug button{border:1px solid #447367;font-size:15px}
+#fuWerkzeug button[aria-pressed=true]{color:#272013;background:var(--honig)}
+#fuAntwort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(98px,100%),1fr));gap:7px}
+#fuAntwort:has(button:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}
+#fuAntwort button{font-size:16px;padding:9px 3px;min-height:50px;overflow-wrap:anywhere}
+#fuAntwort button:disabled{background:#1c312b;color:#b0bfb7;opacity:1;cursor:default}
+#fuAntwort .richtig:disabled{background:var(--mint);color:#10201c}
+#fuAntwort .falsch:disabled{background:#ffc5aa;color:#321d14}
+#fBlatt.fOptionen #fInhalt #fuRat{font-size:15px;color:#ffe0b6;padding:0}
+#fuRat:empty{display:none}
+#fBlatt.fOptionen #fInhalt #fuHilfe{color:#b2c6bd;font-size:13px;padding:0}
+#fuSpiel #fuWeiter{background:var(--papier);color:var(--tinte);font-size:16px}
+#fuSpiel #fuWeiter:hover{background:var(--mint)}
