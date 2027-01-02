@@ -351,3 +351,63 @@ anderes Foto umhängen.
 ### Stand der Gesamtfläche
 2 400 von 5 993 Beauty-Artikeln gemessen, **88 Bilder in 56 Produkten** gelöst.
 Rund 3 600 Artikel sind weiter ungemessen; bei 9 % wären das noch rund 320 Fälle.
+
+## Runde 10: vierte Charge, 22 Bilder in 18 Produkten
+
+1 000 weitere Beauty-Artikel gemessen (`slice(2400,3400)` der Liste, dieselbe feste
+Reihenfolge wie in Runde 9): **107 Treffer = 10,7 %**, davon **50 mit hartem Wort**.
+Daraus 71 Bilder extrahiert und **alle 71 einzeln angesehen**, in sechs Zwölfer-Montagen
+plus ein sehr langes Einzelbild. **28 beurteilt als Treffer, 22 gelöst**, 18 von 18
+Produkten zurückgelesen.
+
+Damit sind **3 400 von 5 993** Beauty-Artikeln gemessen. Die Quote steigt leicht und
+stetig: 8,3 · 8,8 · 9,2 · **10,7 %**. Stand gesamt: **110 Bilder in 74 Produkten** gelöst.
+
+### Die schärfsten Fälle
+
+| Produkt | Im Bild |
+|---|---|
+| Nackenmassagegerät (3 Bilder) | «**treat** neck, shoulder pain, chronic pain, **pinched nerve**, **migraines**» · Indikationskreis «Tension Headache, Migraine, Sleep Problem» · «**Magnetic therapy** massage point» |
+| Knieschützer mit Wärme | «**Rheumatism** and chills», «**Knee joint hyperplasia**», «Joint pain» |
+| Mini-Kühlgerät | «**alleviates microcirculation issues and peripheral tissue exudation**», «**Decreases and slows the release of histamine and free radicals**» |
+| Hautverjüngungsgerät «UL THERA» | «**reduce inflammation and sterilize**», «**ripen acne, help eliminate bacteria**» |
+| Pink-Clay-Maske | «**Reduces skin inflammation and assists in removing eczema**», «Speeds up the **healing** of pimples» |
+| LED-Handgerät | «Repair the Skin, **inhibit wound deterioration**» |
+| Retinol-Creme | «Retinol is the **#1 dermatologist-recommended** skin care ingredient today», «acne scars» |
+| Kopfhautspray (2 Bilder) | «PURC **vs** Common product» · vier mikroskopische **Vorher-Nachher**-Paare · «solve scalp problems **from the source**» |
+
+### Zwei neue Formen
+
+1. **Die Indikationsliste.** Ein Nackengerät zeigte keinen Werbespruch, sondern einen Kreis
+   aus acht Krankheitsbildern — Spannungskopfschmerz, Migräne, Schlafproblem — wie der
+   Beipackzettel eines Medizinprodukts. Das ist die direkteste Form überhaupt: sie nennt die
+   Krankheit beim Namen, ohne eine Wirkung zu behaupten, und liest sich dadurch sachlich.
+2. **Medizinische Physiologie als Werbung.** «Histaminfreisetzung», «peripheres
+   Gewebeexsudat», «Mikrozirkulation» — kein einziges Wort der Suchliste, aber
+   Arzneimittelsprache. Die Wortsuche traf das Bild nur über «soreness».
+
+### 🚨 Zwei Produkte bleiben mit Versprechen stehen, und das ist kein Freispruch
+Ein **Nacken-Massagegerät** («Slimming belly magic tool, sweating and fat burning», «Fat
+shock, fat burning and fat removal», 4 Bilder) und eine **EMS-Hose** («Flatten belly fat»,
+2 Bilder) hat das Werkzeug **übersprungen, weil ihre Bilder an Ausführungen hängen**.
+Das Lösen würde dort die Variantenanzeige zerstören — dieselbe Regel, die seit Runde 1 gilt.
+**Die 6 Bilder stehen also weiter im Shop.** Der saubere Weg ist, das Bild der Ausführung
+vorher auf ein anderes umzuhängen; das ist ein eigener Arbeitsgang und hier nicht gemacht.
+→ Eine Zahl «22 von 28 gelöst» verschweigt das. Die 6 gehören in jede Fortschrittsmeldung.
+
+### Stehen geblieben, mit Grund
+**Mitesser-Entferner-Set** («puncture matured acne») — das Bild zeigt die
+**bestimmungsgemässe Anwendung** des Werkzeugs, das genau dafür verkauft wird; dieselbe
+Linie wie beim Concealer, der abdeckt. **Tattoo-Abdeckcreme** («2 Layers – body acne,
+bruises & scars») — Abdecken ist nicht Heilen. **Verpackungen** (Annabella-Masken,
+LANBENA-Etikett, eine Packung «ACNE PATCHES») — Produktfrage, nicht Overlay.
+**Lieferumfang-Bilder** der LED-Masken mit «Light Therapy» im Handbuchtitel.
+**Geräte mit echter physikalischer Angabe** (42 °C, 9 Farben, EMS-Frequenz).
+**Lippenmaske** «metabolize cutin» — Keratin lösen ist, was ein Peeling tut.
+
+### Werkzeug verbessert
+`loesen.mjs` hatte **keine Warteschleife bei Drosselung** und brach in dieser Runde nach
+13 von 18 Produkten mit `THROTTLED` ab. Jetzt wartet es acht Sekunden und versucht es bis
+zu achtmal — dieselbe Schleife, die die Messskripte längst haben. Ein Abbruch mittendrin
+war ungefährlich (der zweite Lauf meldete die 13 als «schon erledigt»), aber er sieht aus
+wie ein Fehlschlag.
