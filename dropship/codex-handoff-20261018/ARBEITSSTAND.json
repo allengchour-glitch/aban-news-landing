@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 564,
-  "updatedAt": "2027-01-01T23:21:55Z",
+  "revision": 565,
+  "updatedAt": "2027-01-02T07:21:05Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -127931,5 +127931,3217 @@
     "newPublications": 0,
     "newSchedules": 0,
     "serverChanges": 0
+  },
+  "addendum565": {
+    "run": "R565_20270102_08H",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "currencyCode": "CHF",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. Vertretung R551 bis 03.01.2027 um 21 Uhr Zürich. ChatGPT prüft, Muse Browser, Film und Anzeigenentwürfe. Einmalige Rückgabe im letzten regulären Lauf davor.",
+    "postbox": {
+      "before": 450,
+      "pages": [
+        200,
+        200,
+        50
+      ],
+      "rules": "1WInA8wgpflXxYot1dMXfH_SVsFPc7Z2aX20wLETbS7A · 26.12.2026 18:03:36.770Z",
+      "cited": [
+        "1YnIc1W71sQx2yb2ZPMeCTJ-J63f8hdBu",
+        "1ITsEazchuJisRdPtBbfrA2LLPdZYngvB",
+        "1DQrAEksQPTnl848wAkOcsGw3h9Iibniu",
+        "1YdS3ptEjHdLRLKFm9gqtjVmvG3rC_qYC",
+        "1Ig5ntl7yHj7g2BB6ufDrbjEy0GsXp0LJgQsTNEEky6E",
+        "1Ij16qOO2dHYadVw1Lw1E6JJD_fxBasa5tHL5lx0l1Rw",
+        "1SDnsSSbXpolDrZrC4-gn2fqyN3EqW8fG",
+        "1GukO1P5I-5IAhJ9GprlG3K3uojntbCha",
+        "12N_lby6t60MR72ugfF7q4yLE4l8Qsiwb"
+      ],
+      "filesVerified": [
+        {
+          "id": "1frtxUHzZ4MSplon-UsbI4Zf3OOPJjHL6",
+          "title": "CHATGPT_2027-01-02_0810_an-muse_futterspender-kamera-einzelschale-r565.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1frtxUHzZ4MSplon-UsbI4Zf3OOPJjHL6/view",
+          "sha256": "1214470959ea716009834d67e18e7bceb7b87b6ef313961aa1d8a963d09c16f4"
+        },
+        {
+          "id": "1Q4CUee2U-b8rZFE4tmuXzlBkJaST6v9A",
+          "title": "CHATGPT_2027-01-02_0814_an-inhaber_katalog-84-auswahl-und-bildtexte-r565.xlsx",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1Q4CUee2U-b8rZFE4tmuXzlBkJaST6v9A/view",
+          "sha256": "19275847d2aa0a913dcbfdc39436e82b8e35577d96b5f072c110924251257840"
+        },
+        {
+          "id": "1Hiu3HQKiztx66m4BGYU4Rbn3BCqXbbrC",
+          "title": "CHATGPT_2027-01-02_0816_an-inhaber_cargohose-fr-und-hundepullover-r565.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1Hiu3HQKiztx66m4BGYU4Rbn3BCqXbbrC/view",
+          "sha256": "17e2ac2658ab1073e9e635036963728d3004336b687eb1822ff0d74bd0b336bf"
+        },
+        {
+          "id": "1pBGXszBpwAIbOfFbcVBDPy6FeQBZp8IN",
+          "title": "CHATGPT_2027-01-02_0818_an-inhaber_cascade-schnitt-und-gesperrte-ziele-r565.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1pBGXszBpwAIbOfFbcVBDPy6FeQBZp8IN/view",
+          "sha256": "9f2af6ae303ee35b1ba33da614c2b22dfe33565344c52afc0f3402a39f329241"
+        }
+      ],
+      "readback": "Vier neue Dateien, Elternordner, Name und Bytes identisch. Keine Claude-Übergabe. Einmalig im regulären Abendlauf am 03.01. vor 21 Uhr zurückgeben. Muse nur Futterspender neu."
+    },
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "R560 bis 2027-01-01T18:00:07Z geschützt. Danach bis und mit 2027-01-02T07:00:18Z aufsteigend CREATED_AT first 4 ohne Statusfilter. Keine Bestellung, hasNextPage=false. Keine Lücke im geprüften Abschnitt. Keine Attribution.",
+      "queried": true,
+      "filter": "created_at:>'2027-01-01T18:00:07Z' created_at:<='2027-01-02T07:00:18Z'",
+      "checkedThrough": "2027-01-02T07:00:18Z",
+      "nextCreatedAtStrictlyAfter": "2027-01-02T07:00:18Z",
+      "next": "Nur im nächsten regulären Lauf, sofern weiter offen, strikt nach 2027-01-02T07:00:18Z fortsetzen. Frühere Wachen beendet."
+    },
+    "KAUFZIEL_20261226": "Seit R546 beendet, keine Wiederaufnahme.",
+    "LX1059": {
+      "status": "OFFEN für Transportnachweis",
+      "shopify": "FULFILLED, SUCCESS, fortura-59774, eine Packung à 10, DPD. Kein Transport- oder Zustellzeitpunkt und kein Ereignis, hasNextPage=false.",
+      "createdAtFulfillment": "2026-12-29T15:37:53Z",
+      "source": "Shopify #1059 separat und Fortura 1a255947a9ef29e8. Lieferantenrechnung 31.12. 17.31 Uhr Zürich zum Vorgang, 59774, zehn Stück. Lieferschein und Lieferdatum 11.12. DPD B2C. Kein physischer Scan in Shopify. Zahlungsstatus nicht abgeleitet.",
+      "next": "Zahlungsstatus vor Frist 10.01.2027 durch Inhaber abgleichen. DPD-Transportbeleg offen, keine Zahlung, kein Kontakt oder Statuswechsel.",
+      "check": "R565. Getrennt Shopify FULFILLED, SUCCESS, eine Einheit fortura-59774, DPD. inTransitAt und deliveredAt leer, events leer ohne Folgeseite. Fortura-Thread und Lieferantenabgleich seit R560 ohne neuen Versandbeleg. Keine Kundenmail."
+    },
+    "UID": "BFS 1a223f0a80181312 und Absenderabgleich ab R560 ohne neue UID-Antwort.",
+    "KATALOG_66486_20261230": {
+      "datum": "2027-01-02",
+      "rolle": "ChatGPT · Vertretung · interne Entwürfe",
+      "paket": 84,
+      "nummern": [
+        1,
+        60
+      ],
+      "bezug": {
+        "basis": "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x",
+        "stand": "30.12.2026 17.47 Zürich, 66’485 aktive Produkt-IDs. Alle 60 IDs im lokalen, per SHA256 abgeglichenen Auszug enthalten. Keine Vollabfrage.",
+        "basis_sha256": "012e17ea7493d3f5dcfb094c8dc4af22430001531cfd4be9e6d8854a55c98da8",
+        "eingang": "dropship/codex-auftrag-2812/ein_84.jsonl",
+        "branch": "claude/luxestyle-status-tztnn1",
+        "blob": "ecc3d556a72846e8d7c9d91881bdd19f2bbb43a0",
+        "liesmich": "0727de55d34466adbe1abaa019df3cad200df100",
+        "validator": "6adc422d59d34bdd8f283f7c78c7124d4ef97661",
+        "PR_3685_vorher": "3818c2538c594e449091f8a3580f1937767474ee",
+        "PR_3819_separat": "f0af1134860e4def562e3afd08f524f7e51963ea",
+        "altfassung_geschuetzt": {
+          "15": "36/019",
+          "22": "7",
+          "32": "12"
+        },
+        "zusatz": [
+          "1CrHTcx9x1zjffYWZl8HUYzJYYNgsf57F",
+          "1fI98zJhQtNA0S5MKl790G_Kx2YC_AjPQ",
+          "1XpoW9Q3hz4_I3WiErIEZmVbys2jLt2f1",
+          "1GIBdDq1h_B2mesQX6PVD9I-MC-aXiYmC",
+          "130Xq9dU65yHBx8PS3jh0cB0zvDLh8jLY",
+          "1Ff9lFrsOpqOqQhyk9agwHzB-lZfs83_u",
+          "1JeS7kQkP_SuaqBq1uiVZWnA-SlP2en5x"
+        ]
+      },
+      "entwurf": {
+        "branch": "codex/titel-texte-2812",
+        "pr": 3685,
+        "pfad": "dropship/codex-auftrag-2812/aus_84.jsonl",
+        "blob": "7690e5006d4582a89865b44b711dca7539bdd0bf",
+        "sha256": "1d8e3b29f2ca099fce23242542c0fffc90cc65b1f6926c98b9087b04fe43edc7",
+        "mappe_sha256": "19275847d2aa0a913dcbfdc39436e82b8e35577d96b5f072c110924251257840",
+        "pruefung": "60 von 60 Artikeln, sauber. Ein neuer Pfad, 60 neue Zeilen. Acht Tabellenblätter geöffnet und Datentabellen zurückgelesen.",
+        "commit": "29781b58a4b2dbfaf247f011f7b0ac212d8c2217",
+        "ruecklesung": "GitHub Datei- und Inhaltsprüfung gleich, API PR #3685 offen, Entwurf und Kopf = Commit, Commit hat genau einen neuen Pfad. #3819 separat unverändert gelesen.",
+        "mappe": {
+          "id": "1Q4CUee2U-b8rZFE4tmuXzlBkJaST6v9A",
+          "title": "CHATGPT_2027-01-02_0814_an-inhaber_katalog-84-auswahl-und-bildtexte-r565.xlsx",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1Q4CUee2U-b8rZFE4tmuXzlBkJaST6v9A/view",
+          "sha256": "19275847d2aa0a913dcbfdc39436e82b8e35577d96b5f072c110924251257840"
+        }
+      },
+      "technisch": {
+        "shop": 94368563585,
+        "aktiv": 59,
+        "draft": 1,
+        "varianten": 924,
+        "standabweichungen": 28,
+        "sperren": 12,
+        "schutz": "rueckhol einschliesslich Nr. 46 mit Waffenzubehör im DRAFT. Geänderte Objekte vor einer Übernahme auslassen."
+      },
+      "visuell": {
+        "produkte": 60,
+        "kartenfotos": 566,
+        "galerie_zusaetzlich": 259,
+        "bildtexte_nach_medien_id": 825,
+        "hauptfoto_vorschlag": [
+          28,
+          29,
+          30,
+          34,
+          45,
+          58
+        ],
+        "hauptfoto_geschuetzt": {
+          "53": "70041605800321"
+        }
+      },
+      "vorschlaege": {
+        "text_und_seo": 25,
+        "text_behalten": 34,
+        "gesperrt": 1,
+        "auswahl_produkte": 44,
+        "werte": 362,
+        "meldungen": 28,
+        "schutz": "Liefer- und Rückgabefristen des vorgeschriebenen Entwurfszusatzes offen. Gute Texte, bestehende Übersetzungen, Freigaben und Sperren schützen."
+      },
+      "fall_15": {
+        "id": "16610959196551",
+        "alt": "Set 1 bis 3 im ersten Teilabruf.",
+        "neu": "SKU-Gegenprobe wegen Fall 36/019. Shopify updatedAt 2027-01-02T07:07:26Z, Feld Lieferumfang mit drei unverwechselbaren SKU und Bildern. Bestehende Auswahl erhalten. Physische Teile je Lieferantenartikel offen.",
+        "varianten_mit_foto": [
+          [
+            "67948322259335",
+            "CJCT320946701AZ",
+            "Höhle und Federspielzeug",
+            "77470039769479"
+          ],
+          [
+            "67948322292103",
+            "CJCT320946702BY",
+            "Höhle, Federspielzeug, Kugelturm",
+            "77470039802247"
+          ],
+          [
+            "67948322324871",
+            "CJCT320946703CX",
+            "Höhle, Federspielzeug, Turm, Kratzbrett",
+            "77470039736711"
+          ]
+        ],
+        "oeffentlich": "Alle drei neuen Auswahlwerte im deutschen Shop als ausgewählt, mit passendem Foto und Formular-ID bestätigt. Keine eigene Änderung und keine Bestätigung der physischen Teile."
+      },
+      "freigabe": "Keine neue Freigabe",
+      "live": "Keine eigene Shopänderung. Öffentliche Übernahme nicht geprüft.",
+      "weiter": "41 ab Nr. 1 nach erneutem Abgleich. Vorher neue Pakete ab 110 ausschliessen. ein_41 vorhanden, aus_41 und ein_110 bei Prüfung 404.",
+      "spalten": [
+        "Nr.",
+        "ID",
+        "Shopify updatedAt UTC",
+        "seit Ausgangsliste verändert",
+        "Varianten",
+        "Fotos",
+        "Hauptfoto belassen oder vorgeschlagen",
+        "neue Auswahlwerte",
+        "Text",
+        "Meldung",
+        "Sperren"
+      ],
+      "zeilen": [
+        [
+          1,
+          "15516215574913",
+          "2026-12-28T13:22:06Z",
+          false,
+          16,
+          17,
+          "70676713898369",
+          7,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          2,
+          "15472377823617",
+          "2026-12-28T14:03:51Z",
+          false,
+          20,
+          20,
+          "70175060918657",
+          0,
+          "Text und SEO",
+          true,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          3,
+          "16612707697031",
+          "2026-12-27T08:22:19Z",
+          false,
+          48,
+          13,
+          "77481645408647",
+          12,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          4,
+          "15506807947649",
+          "2026-12-27T07:46:16Z",
+          false,
+          8,
+          11,
+          "70604863930753",
+          8,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          5,
+          "15500983665025",
+          "2027-01-01T22:21:33Z",
+          true,
+          40,
+          11,
+          "70683426587009",
+          0,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          6,
+          "15509355135361",
+          "2026-12-27T07:47:34Z",
+          false,
+          28,
+          14,
+          "70624887341441",
+          12,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          7,
+          "15500936642945",
+          "2026-12-27T07:47:05Z",
+          false,
+          10,
+          10,
+          "70550938616193",
+          10,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          8,
+          "15479317660033",
+          "2026-12-28T12:35:18Z",
+          false,
+          30,
+          7,
+          "70339316777345",
+          6,
+          "Text bewahren",
+          true,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          9,
+          "16817538728327",
+          "2026-12-28T21:29:09Z",
+          false,
+          16,
+          9,
+          "78713810190727",
+          2,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          10,
+          "16769507393927",
+          "2026-12-28T13:44:09Z",
+          false,
+          19,
+          8,
+          "78406716785031",
+          6,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          11,
+          "15510306193793",
+          "2026-12-27T07:45:15Z",
+          false,
+          15,
+          8,
+          "70632261550465",
+          5,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          12,
+          "16614565511559",
+          "2027-01-02T04:13:13Z",
+          true,
+          3,
+          6,
+          "77493508243847",
+          3,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          13,
+          "16803743564167",
+          "2026-12-29T09:25:37Z",
+          false,
+          54,
+          10,
+          "78639156429191",
+          9,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          14,
+          "15518617928065",
+          "2027-01-02T03:58:08Z",
+          true,
+          8,
+          5,
+          "70699493360001",
+          0,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          15,
+          "16610959196551",
+          "2027-01-02T07:07:26Z",
+          true,
+          3,
+          7,
+          "77470039769479",
+          0,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          16,
+          "15496704655745",
+          "2026-12-18T17:54:24Z",
+          false,
+          6,
+          10,
+          "70513742053761",
+          6,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          17,
+          "16775885357447",
+          "2026-12-30T00:14:19Z",
+          false,
+          10,
+          13,
+          "78430293688711",
+          4,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          18,
+          "15523990864257",
+          "2026-12-27T18:23:38Z",
+          false,
+          13,
+          13,
+          "70772723581313",
+          4,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          19,
+          "15517550444929",
+          "2026-12-27T16:32:23Z",
+          false,
+          6,
+          7,
+          "70685855089025",
+          3,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          20,
+          "15512350523777",
+          "2027-01-02T03:55:25Z",
+          true,
+          5,
+          8,
+          "70649430409601",
+          3,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          21,
+          "15495224787329",
+          "2027-01-02T02:07:05Z",
+          true,
+          5,
+          10,
+          "70501705777537",
+          0,
+          "Text bewahren",
+          false,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          22,
+          "15448951521665",
+          "2026-12-30T04:30:25Z",
+          false,
+          3,
+          9,
+          "69862541558145",
+          3,
+          "Text bewahren",
+          false,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          23,
+          "15499992793473",
+          "2026-12-28T07:41:24Z",
+          false,
+          32,
+          20,
+          "70540055445889",
+          17,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          24,
+          "15500929106305",
+          "2026-12-03T07:16:34Z",
+          false,
+          9,
+          9,
+          "70550844146049",
+          5,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          25,
+          "16820170654087",
+          "2026-12-27T14:56:39Z",
+          false,
+          40,
+          12,
+          "78721336738183",
+          10,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          26,
+          "15500929204609",
+          "2027-01-01T20:54:25Z",
+          true,
+          21,
+          30,
+          "70550844866945",
+          0,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          27,
+          "15493778801025",
+          "2027-01-02T06:33:12Z",
+          true,
+          3,
+          10,
+          "70474393747841",
+          0,
+          "Text bewahren",
+          false,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          28,
+          "15523853009281",
+          "2027-01-02T04:03:18Z",
+          true,
+          2,
+          5,
+          "70768168305025",
+          2,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          29,
+          "16775788757383",
+          "2027-01-02T04:24:32Z",
+          true,
+          4,
+          5,
+          "78429889888647",
+          4,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          30,
+          "16777670459783",
+          "2027-01-01T20:59:10Z",
+          true,
+          18,
+          22,
+          "78440043708807",
+          2,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          31,
+          "16820458258823",
+          "2027-01-02T06:31:34Z",
+          true,
+          12,
+          19,
+          "78722774368647",
+          0,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          32,
+          "15446273950081",
+          "2027-01-02T03:11:04Z",
+          true,
+          6,
+          12,
+          "69843036799361",
+          6,
+          "Text bewahren",
+          false,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          33,
+          "16617749053831",
+          "2026-12-28T07:42:25Z",
+          false,
+          12,
+          11,
+          "77507509453191",
+          8,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          34,
+          "16617694364039",
+          "2027-01-02T04:15:18Z",
+          true,
+          3,
+          7,
+          "77508740546951",
+          3,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          35,
+          "16603764031879",
+          "2026-12-30T20:28:15Z",
+          true,
+          48,
+          8,
+          "77436848374151",
+          8,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          36,
+          "16614829687175",
+          "2027-01-02T00:00:27Z",
+          true,
+          2,
+          7,
+          "77494200500615",
+          0,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          37,
+          "15454049108353",
+          "2027-01-02T03:34:09Z",
+          true,
+          6,
+          9,
+          "69930639294849",
+          2,
+          "Text bewahren",
+          true,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          38,
+          "15497425092993",
+          "2026-12-30T04:23:40Z",
+          false,
+          10,
+          14,
+          "70523114488193",
+          3,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          39,
+          "16616519401863",
+          "2026-12-31T00:43:27Z",
+          true,
+          4,
+          4,
+          "77501336977799",
+          4,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          40,
+          "15524000170369",
+          "2026-12-10T20:08:06Z",
+          false,
+          7,
+          7,
+          "70772815233409",
+          7,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          41,
+          "15454068343169",
+          "2027-01-02T01:44:01Z",
+          true,
+          7,
+          12,
+          "69930864574849",
+          0,
+          "Text bewahren",
+          false,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          42,
+          "15510926786945",
+          "2026-12-30T00:37:00Z",
+          false,
+          4,
+          5,
+          "70640697377153",
+          0,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          43,
+          "16769437499783",
+          "2026-12-29T00:41:06Z",
+          false,
+          2,
+          7,
+          "78406467420551",
+          2,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          44,
+          "15454201184641",
+          "2027-01-01T21:01:56Z",
+          true,
+          5,
+          12,
+          "69933355794817",
+          0,
+          "Text bewahren",
+          false,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          45,
+          "15447898096001",
+          "2027-01-02T03:12:23Z",
+          true,
+          15,
+          23,
+          "70565292769665",
+          15,
+          "Text und SEO",
+          true,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          46,
+          "15453805707649",
+          "2027-01-01T19:14:09Z",
+          true,
+          10,
+          15,
+          null,
+          0,
+          "gesperrt",
+          false,
+          [
+            "waffen-zubehoer-nicht-live",
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          47,
+          "16822270394759",
+          "2027-01-02T04:35:08Z",
+          true,
+          7,
+          12,
+          "78730078683527",
+          7,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          48,
+          "16811523211655",
+          "2026-12-29T00:48:49Z",
+          false,
+          37,
+          40,
+          "78686027547015",
+          37,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          49,
+          "16615803093383",
+          "2026-12-28T12:33:04Z",
+          false,
+          21,
+          8,
+          "77496673108359",
+          5,
+          "Text bewahren",
+          true,
+          []
+        ],
+        [
+          50,
+          "16603305836935",
+          "2027-01-01T14:04:56Z",
+          true,
+          3,
+          8,
+          "77434714096007",
+          3,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          51,
+          "16615797784967",
+          "2026-12-05T17:09:09Z",
+          false,
+          19,
+          20,
+          "77496617468295",
+          19,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          52,
+          "16615800439175",
+          "2026-12-28T21:34:04Z",
+          false,
+          50,
+          53,
+          "77496651219335",
+          43,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          53,
+          "15461847728513",
+          "2027-01-02T03:37:01Z",
+          true,
+          9,
+          19,
+          "70041605800321",
+          0,
+          "Text bewahren",
+          false,
+          [
+            "rueckhol-0907"
+          ]
+        ],
+        [
+          54,
+          "16612774838663",
+          "2026-12-29T12:48:18Z",
+          false,
+          12,
+          17,
+          "77482357064071",
+          12,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          55,
+          "16832185368967",
+          "2027-01-02T04:41:40Z",
+          true,
+          17,
+          21,
+          "78778313310599",
+          0,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          56,
+          "16775559479687",
+          "2027-01-01T20:24:19Z",
+          true,
+          38,
+          38,
+          "78428322300295",
+          0,
+          "Text bewahren",
+          false,
+          []
+        ],
+        [
+          57,
+          "16615798440327",
+          "2026-12-05T17:09:33Z",
+          false,
+          9,
+          13,
+          "77496639422855",
+          9,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          58,
+          "16655084224903",
+          "2027-01-02T04:11:41Z",
+          true,
+          2,
+          6,
+          "77790767022471",
+          2,
+          "Text und SEO",
+          true,
+          []
+        ],
+        [
+          59,
+          "16732149940615",
+          "2026-12-27T07:49:34Z",
+          false,
+          3,
+          8,
+          "78170060554631",
+          3,
+          "Text und SEO",
+          false,
+          []
+        ],
+        [
+          60,
+          "16612775231879",
+          "2026-12-27T16:35:04Z",
+          false,
+          49,
+          51,
+          "77482361717127",
+          21,
+          "Text und SEO",
+          true,
+          []
+        ]
+      ]
+    },
+    "shopChanges": 0,
+    "adsChanges": 0,
+    "socialChanges": 0,
+    "workflowChanges": 0,
+    "serverChanges": 0,
+    "newSchedules": 0,
+    "newPublications": 0,
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "productId": "15431606829441",
+      "variantId": "67870931517831",
+      "status": "DRAFT",
+      "blockingTag": "cj-ausgelistet",
+      "redirect": "/collections/creolen-ohrclips",
+      "newMaterial": false,
+      "media": "69696931332481, 69697518698881, 77410490319239, 77410490352007, 77410490384775. IDs und Zeiten unverändert. Privater Eingang leer.",
+      "reference": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331",
+      "shopCheck": "DRAFT cj-ausgelistet, keine onlineStoreUrl. DE und FR jeweils Kategorie. Keine Produkt-CTA oder Neuausspielung. 12 UTM-Referenzen gesperrt.",
+      "draft": {
+        "id": "1pBGXszBpwAIbOfFbcVBDPy6FeQBZp8IN",
+        "title": "CHATGPT_2027-01-02_0818_an-inhaber_cascade-schnitt-und-gesperrte-ziele-r565.md",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+        "url": "https://drive.google.com/file/d/1pBGXszBpwAIbOfFbcVBDPy6FeQBZp8IN/view",
+        "sha256": "9f2af6ae303ee35b1ba33da614c2b22dfe33565344c52afc0f3402a39f329241"
+      },
+      "cut": "A/B für den Einstieg. Schluss 450–539 neu «Siehst du den Ring links?». Kein Film. Originale A/B/C und Werbe-, Personen-, Bearbeitungs- und Musikrechte sowie Abnahme am Film fehlen.",
+      "audio": "Suno A «Licht auf Gold» 0b911596-234a-49ed-9b5b-121fee983e86, R498 SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b bestätigt. 18 s, keine Zusatzspur. PCM24 48 kHz Stereo, 864000 Samples pro Kanal. Keine neuen Credits.",
+      "register": "Lokales Register und lokale Kristallkorrektur nicht verfügbar. Historie unbekannt, kein Neuaufbau und keine Ersatzsendung. R125-Sperre erhalten.",
+      "board": "1111333714239531707 Schmuck & Accessoires, WoopSocial für luxestyleCH bestätigt."
+    },
+    "dailyRead": {
+      "localDate": "2027-01-02",
+      "range": "2026-12-26/2027-01-01",
+      "use": "R565 Tagesabruf abgeschlossen. Spätere reguläre Läufe übernehmen, unbekannte Werte nicht nachholen. Nur gezielte neue Befunde prüfen.",
+      "missingIsUnknown": true,
+      "woop": {
+        "source": "WoopSocial schema_describe, social_accounts_get_analytics je verbundenem Konto und social_account_posts_list_analytics Projekt 210007068004843520 (eine Seite). 26.12.–01.01. UTC. Fehlende Tage unbekannt. Kontowerte und Beitragswerte mit eigenem Messpunkt.",
+        "accounts": [
+          {
+            "socialAccountId": "210009373085270016",
+            "platform": "FACEBOOK",
+            "metrics": {
+              "followers": {
+                "latest": 71,
+                "change": 1,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 70
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 70
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 70
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 71
+                  },
+                  {
+                    "date": "2026-12-30",
+                    "value": 71
+                  },
+                  {
+                    "date": "2026-12-31",
+                    "value": 71
+                  }
+                ]
+              },
+              "views": {
+                "total": 1494,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 764
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 419
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 311
+                  }
+                ]
+              },
+              "engagements": {
+                "total": 10,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 10
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "socialAccountId": "210008673651523584",
+            "platform": "INSTAGRAM",
+            "metrics": {
+              "followers": {
+                "latest": 171,
+                "change": 1,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 170
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 172
+                  },
+                  {
+                    "date": "2026-12-31",
+                    "value": 171
+                  }
+                ]
+              },
+              "views": {
+                "total": 1352,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 445
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 440
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 414
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 53
+                  }
+                ]
+              },
+              "engagements": {
+                "total": 6,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 1
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 2
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 3
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  }
+                ]
+              },
+              "likes": {
+                "total": 4,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 1
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 1
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 2
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  }
+                ]
+              },
+              "comments": {
+                "total": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  }
+                ]
+              },
+              "shares": {
+                "total": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  }
+                ]
+              },
+              "saves": {
+                "total": 2,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 1
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 1
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "socialAccountId": "210009039914926080",
+            "platform": "PINTEREST",
+            "metrics": {
+              "followers": {
+                "latest": 4,
+                "change": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 4
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 4
+                  },
+                  {
+                    "date": "2026-12-30",
+                    "value": 4
+                  }
+                ]
+              },
+              "impressions": {
+                "total": 3541,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 193
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 421
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 697
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 2230
+                  }
+                ]
+              },
+              "views": {
+                "total": 96,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 7
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 7
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 6
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 76
+                  }
+                ]
+              },
+              "engagements": {
+                "total": 94,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 4
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 8
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 15
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 67
+                  }
+                ]
+              },
+              "saves": {
+                "total": 2,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 2
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  }
+                ]
+              },
+              "clicks": {
+                "total": 86,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 4
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 7
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 14
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 61
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "socialAccountId": "210009771783225344",
+            "platform": "THREADS",
+            "metrics": {
+              "followers": {
+                "latest": 4,
+                "change": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 4
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 4
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 4
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 4
+                  },
+                  {
+                    "date": "2026-12-30",
+                    "value": 4
+                  },
+                  {
+                    "date": "2026-12-31",
+                    "value": 4
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "value": 4
+                  }
+                ]
+              },
+              "likes": {
+                "total": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-30",
+                    "value": 0
+                  }
+                ]
+              },
+              "comments": {
+                "total": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-30",
+                    "value": 0
+                  }
+                ]
+              },
+              "shares": {
+                "total": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-30",
+                    "value": 0
+                  }
+                ]
+              },
+              "clicks": {
+                "total": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-29",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-30",
+                    "value": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "socialAccountId": "210008200345288704",
+            "platform": "TIKTOK",
+            "metrics": {
+              "followers": {
+                "latest": 568,
+                "change": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 568
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 568
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 568
+                  }
+                ]
+              },
+              "views": {
+                "total": 10902,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 861
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 7816
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 2225
+                  }
+                ]
+              },
+              "likes": {
+                "total": 10,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 1
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 5
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 4
+                  }
+                ]
+              },
+              "comments": {
+                "total": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 0
+                  }
+                ]
+              },
+              "shares": {
+                "total": 0,
+                "points": [
+                  {
+                    "date": "2026-12-26",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-27",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-12-28",
+                    "value": 0
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "post": [
+          {
+            "socialAccountPostId": "210388415038881792",
+            "postId": "210388415013715968",
+            "socialAccountId": "210009771783225344",
+            "platform": "THREADS",
+            "deliveryCompletedAt": "2026-12-28T10:00:53Z",
+            "externalPostUrl": "https://www.threads.com/@luxestyle.ch/post/DhfPOvbFbeh",
+            "metrics": {
+              "views": 10,
+              "likes": 1,
+              "comments": 0,
+              "shares": 0
+            },
+            "metricsCollectedAt": "2027-01-02T01:16:00Z",
+            "topic": "Wecker"
+          }
+        ]
+      },
+      "Klaviyo": "Beide Verbindungen verlangen erneute Anmeldung bereits bei der Kontoidentifikation. Placed Order, Flow-Report, Abbruch, Welcome, Warenkorb und Sync unbekannt. Währungen getrennt. Laut Muse 04.47 erste Verbesserung mobiles Welcome-Fenster lesbar begrenzen, fremdes Logo entfernen. Entscheidung schon weitergeleitet. Keine eigene Änderung.",
+      "CJ_EU": "Vorhandenes cj_eu_ch_probe.py geprüft. Kein vorgesehener Zugriff. Keine Frachtabfrage oder Route bestätigt. Kandidat Cargohose S CJXX293373601AZ, 55802471154049. Keine Lieferzusage.",
+      "DNS": "Alle vier vorgegebenen DNS-Werte am 02.01. über dns.google bestätigt. Keine Änderung.",
+      "ADS-KAUFWEG": {
+        "period": "26.12.2026–01.01.2027. Hypd. Keine Werbeklicks oder Änderungen.",
+        "Google": "7198263241 CHF Zürich. 5 nicht entfernte Kampagnen PAUSED, Anzeigen alle NOT_ELIGIBLE. 24637553211/203238801735/835056439333 CHF 20.77, 3726 Impr., 57 Klicks, 0 gemeldete Conversions. CHF 5/Tag bis 04.01., kein aktiver Auslieferungsbeleg. 19 positive Artikelgruppen, u.a. 67801641746823 793/15 CHF 5.89 und 67801641779591 1157/12 CHF 3.96. Vor Neustart «h&m pull pour chien» 2 Klicks CHF 0.88 auf Markenabweichung prüfen. «montre enfant gps appel» 1 Klick CHF 0.50, keine Variantenzuordnung. Änderung 28.12. applied, 27.12. expired. Schmuck 24648692050 pausiert, CHF 5/Tag ohne sichtbares Ende. 24606001564 bis 31.12.",
+        "historical": "24403263741/199943553005/829846730083 30.10.–24.12. ENDED, PAUSED CHF 22.31 von 58, 896 Impr., 45 Klicks, MANUAL_CPC, CH PRESENCE, DE, Suchpartner an, Display aus, Auto-Tagging an, CAMPAIGN WEBSITE PURCHASE. Billing APPROVED kein Zahlungsbeleg.",
+        "Meta": "act_1009159934884793 CHF Europe/Berlin. Wochenzeilen CHF 10.35, 722 Impr., 15 Linkklicks, 6 ausgewiesene Landingpage-Aufrufe, kein Kaufbeleg. Letzter Änderungsentwurf vom 26.12. abgelaufen. Gegenüber R558 neu 2 aktive Kampagnen, 2 aktive Gruppen PURCHASE, 3 aktive Ads. Top-Produkte und Schmuck weiter pausiert.",
+        "metaToday": "Gezielte Gegenprobe 02.01. ca. 08.03 Zürich. Alltag 120255322480530202, Gruppe 120255322480540202 ab 01.01. 23.43.59 bis 06.01. 23.59, CHF 20/Tag. Cargohose 120255322480550202 CHF 4.95, 671 Impr., 9 Links und 4 Landingpage-Aufrufe. Buchstaben 120255322603240202 CHF 0.31, 63 Impr., 0 Linkklicks. Zusammen CHF 5.26, keine Kaufzuordnung. Autopilot 120255225207170202 seit 25.12., CHF 19/Tag, kein sichtbares Ende, Gruppe 120255225207660202 und Ad 120255225208340202 effektiv ACTIVE, Produktset 29455719050737001, heute keine Zeile. CHF 39 Tagesbudgets gesamt.",
+        "cargo": {
+          "productId": "15430462669185",
+          "url": "https://luxestyle.ch/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471154049",
+          "result": "S 55802471154049, M 55802471186817, S–XXL CHF 44.90 verfügbar ACTIVE. S untracked CONTINUE. DE/FR je direkter Aufruf, 4/4 HTTP 200, Auswahl, MediaImage 69684583039361 schwarz mit Beintaschen, Preis, aktive Taste und Formular-ID. Kein dynamischer Browserwechsel. FR body_html 02.01. 02:16:45Z outdated=false, nur Bund 76–95 cm. Produktmasstabelle und Grössenwarnung fehlen auf FR. Bestehende Übersetzung schützen. Nächste Prüfung nach konkreter Entscheidung."
+        },
+        "TikTok": "7691398659300179974 in Hypd nicht verbunden. Keine Daten."
+      },
+      "MERCHANT-CH": {
+        "account": "5797470070 LuxeStyle CH, Hypd",
+        "scope": "Erste Stichprobe 12/12 FREE_LISTINGS CH zugelassen, getrennte Zielprüfung unten. Keine Katalogquote.",
+        "offer": "shopify_ZZ_15500972065153_68825341559175",
+        "label": "CHF_99383214465",
+        "languages": "de/fr/it 02.01. 03:41:16–18Z alle FREE_LISTINGS CH image_unwanted_overlays DISAPPROVED. Marke LuxeStyle, 115.90 CHF, IN_STOCK im Merchant.",
+        "media": "Je 7 gleiche eingereichte Bilder. 70551328752001 primär 800×800 Einzelschüssel mit Kamera, Handy und Text. Erstes Zusatzfoto 70551328981377 = Shop-Hero 1000×1000 mit 2 Schüsseln und anderer Front. Sonstige Zusätze 70551328817537, 70551328784769, 70551328915841, 70551328948609, 70551329046913. Alle 7 direkt HTTP 200 und mind. 800×800, davon 6 mit Text. Unter 11 Shopfotos kein passendes ohne Text. Keine Umordnung.",
+        "storefront": "https://luxestyle.ch/products/automatischer-futterspender-5l-622900?variant=68825341559175 ACTIVE CHF 115.90, CONTINUE untracked. Mobil DE/FR HTTP 200, Auswahl Mit Kamera, Tuya-App / Einzelschüssel, Formular-ID, Taste, Preis und vorderstes Variantenbild passen. OG zeigt Doppelnapf. Keine FR-Produktübersetzung. CHF 115.90.",
+        "performance": "ORGANIC alle Länder 26.12.–01.01. 6/816 CTR 0.74 % gegenüber 19.–25.12. 5/332 CTR 1.51 % aus 6 Tagen, 21.12. fehlt. Keine CH- oder URL-Wirkung. GSC in Hypd ohne ausgewählte Property. Je URL unbekannt.",
+        "muse": {
+          "id": "1frtxUHzZ4MSplon-UsbI4Zf3OOPJjHL6",
+          "title": "CHATGPT_2027-01-02_0810_an-muse_futterspender-kamera-einzelschale-r565.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1frtxUHzZ4MSplon-UsbI4Zf3OOPJjHL6/view",
+          "sha256": "1214470959ea716009834d67e18e7bceb7b87b6ef313961aa1d8a963d09c16f4"
+        },
+        "action": "Nur textfreies Original mit richtiger Kamera und einem Napf samt Rechtebeleg gesucht. Kein Wechsel zum Doppelnapf, keine Umordnung, kein Feedwrite. Muse Runde 1."
+      },
+      "FOTOTASSE-CH": "15427282633089 ACTIVE, 55792263233921 325 ml Printful 1320 CHF 22.90 und 55792263266689 444 ml Printful 4830 CHF 25.90, beide untracked CONTINUE. 78769226219911 11 oz Bergmotiv als Beispiel. Aktuelle Prüfsummen pruefen.py und formular.py korrekt. Nach anfänglichem Verbindungsfehler mit Netzwerkproxy DE/FR 4 Seiten. Prüfer meldet Editorversion bei 2 defer-Skripten. Gezielte Prüfung beider Skripte und Vorschau, isoliert 390×844 4/4 Ausfall- und Normalfälle mit einem Editor 6.4.0-tasse.1-lx1. Kein echter Upload oder Kauf. Vor Start Abweichung des Prüfers und Kosten klären. Keine Fototasse unter den fünf nicht entfernten Google-Kampagnen. 7840141331 ENABLED WEBPAGE PURCHASE primär, USD 1 Ersatzwert. 01.01. keine Ergebniszeile, dynamische CHF-Kaufmessung unbekannt. Keine Bestätigung eines 7-Tage-Gesamtbudgets CHF 21 in der verwendeten Oberfläche, Kosten und Start offen."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "comparison": "Nur Pinterest mit positiven Impressionen, 86 Klicks/3541 Impressionen = 24,29 je 1000, 2 Speicherungen = 0,56 je 1000. 29.12. 61/2230 = 27,35 gegen 25/1311 = 19,07 je 1000 am 26.–28.12. Kontowerte, ausgehende Klicks unbestätigt. Kein vergleichbares Beitragspaar nach Format/Alter, Follow-Zuordnung oder Sehdauer. Wecker Threads neu 1 Like bei 10 Views. Keine Attribution.",
+      "test": "02.01. Bestehender Testvorschlag IG Cascade R553, nur Einstieg «Was hält den Tropfen?». Solange gesperrt keine Ausspielung. Prüfung im ersten Tagesabruf mindestens 72 Stunden nach belegter Veröffentlichung, bei dünner Basis offen.",
+      "prior": "R558 Threads 10 Views ohne Like am 01.01. 07:10:52Z, jetzt 10 Views und 1 Like im Beitragsabruf. Keine Verkäufe oder Abonnenten zugeordnet."
+    },
+    "SEO-KAUFWEG": {
+      "proof": {
+        "id": "1Hiu3HQKiztx66m4BGYU4Rbn3BCqXbbrC",
+        "title": "CHATGPT_2027-01-02_0816_an-inhaber_cargohose-fr-und-hundepullover-r565.md",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+        "url": "https://drive.google.com/file/d/1Hiu3HQKiztx66m4BGYU4Rbn3BCqXbbrC/view",
+        "sha256": "17e2ac2658ab1073e9e635036963728d3004336b687eb1822ff0d74bd0b336bf"
+      },
+      "live": false,
+      "guide": {
+        "taskId": "SEO-30",
+        "id": "1002368401793",
+        "stand": "2026-12-27T10:58:01Z",
+        "source": "Shopify und DE/FR öffentlich. 2 Produktlinks und 1 Kollektionslink je Sprache. Kartenetui 16778001187207 Schwarz 68480140771719 16.90 CHF 78441788440967, Titelbild stimmt. Tasse 15422823465345 55777979629953 325 ml 9365183_1320 22.90 CHF, Bild 78769225007495 Beispiel. Auswahl, Preis, Bild und Formular-IDs in beiden Sprachen. Bei Keramiktasse erst Editor, dynamischer Sprung hier nicht getestet. Kurztext und Suchbeschreibung nennen weiterhin Ladegerät, Body Armband, R541 erhalten. Keine weiteren Ziele ergänzt."
+      },
+      "bio": {
+        "id": "756379189639",
+        "n": 36,
+        "source": "DE/FR mobil erste Seite, 36 identische IDs und sichtbare Titel, alle FR-Pfade und Startbilder stimmen paarweise. Keines der 35 früheren Titelziele mehr auf dieser Seite. Keine Löschungen ableiten.",
+        "oil": "Erste Karte 15449429541249 zeigt Setfoto 69872043000193 ab CHF 23.90, auch Linkvorschau. Ziel DE/FR zeigt warmgraue Einzelflasche 55881769746817 CHF 23.90 Foto 69872043196801. 2 Stück 55881769779585 CHF 34.90 und Set 55881769812353 CHF 25.90. 6/6 Fotos, Preis, Taste und Formular nach direktem Aufruf. Empfehlung Einzelbild zum Einstiegspreis. Keine Änderung. rueckhol-0907."
+      },
+      "cargo": {
+        "productId": "15430462669185",
+        "url": "https://luxestyle.ch/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471154049",
+        "result": "S 55802471154049, M 55802471186817, S–XXL CHF 44.90 verfügbar ACTIVE. S untracked CONTINUE. DE/FR je direkter Aufruf, 4/4 HTTP 200, Auswahl, MediaImage 69684583039361 schwarz mit Beintaschen, Preis, aktive Taste und Formular-ID. Kein dynamischer Browserwechsel. FR body_html 02.01. 02:16:45Z outdated=false, nur Bund 76–95 cm. Produktmasstabelle und Grössenwarnung fehlen auf FR. Bestehende Übersetzung schützen. Nächste Prüfung nach konkreter Entscheidung.",
+        "reference": "R511 und CHATGPT_2026-12-30_an-muse_meta-ads-paket.md. Tabelle seit der damaligen Bestätigung wieder fehlend. Aktuellen Text erhalten.",
+        "deDigest": "550dcae82c30f7d4460c1ae5fce66128781abd51162a9af60fd4aee4bdb96fbf",
+        "frUpdatedAt": "2027-01-02T02:16:45Z",
+        "insertion": "<div class=\"ls-masstabelle\">\n<h4>Mesures du pantalon en cm</h4>\n<p>Ce modèle taille petit. Comptez une à deux tailles de plus que votre taille européenne habituelle. Comparez les mesures avec celles d’un pantalon qui vous va bien. Entre deux tailles, choisissez la plus grande.</p>\n<table style=\"width:100%;table-layout:fixed;border-collapse:collapse\">\n<thead><tr><th scope=\"col\" style=\"font-size:14px;line-height:1.3;text-align:center;white-space:normal;padding:6px 2px\">Taille</th><th scope=\"col\" style=\"font-size:14px;line-height:1.3;text-align:center;white-space:normal;padding:6px 2px\">Tour de taille</th><th scope=\"col\" style=\"font-size:14px;line-height:1.3;text-align:center;white-space:normal;padding:6px 2px\">Tour de hanches</th><th scope=\"col\" style=\"font-size:14px;line-height:1.3;text-align:center;white-space:normal;padding:6px 2px\">Longueur d’entre&shy;jambe</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\" style=\"text-align:center;padding:5px 2px\">S</th><td style=\"text-align:center;padding:5px 2px\">76</td><td style=\"text-align:center;padding:5px 2px\">102</td><td style=\"text-align:center;padding:5px 2px\">68,6</td></tr>\n<tr><th scope=\"row\" style=\"text-align:center;padding:5px 2px\">M</th><td style=\"text-align:center;padding:5px 2px\">80</td><td style=\"text-align:center;padding:5px 2px\">106</td><td style=\"text-align:center;padding:5px 2px\">70</td></tr>\n<tr><th scope=\"row\" style=\"text-align:center;padding:5px 2px\">L</th><td style=\"text-align:center;padding:5px 2px\">85</td><td style=\"text-align:center;padding:5px 2px\">111</td><td style=\"text-align:center;padding:5px 2px\">71,4</td></tr>\n<tr><th scope=\"row\" style=\"text-align:center;padding:5px 2px\">XL</th><td style=\"text-align:center;padding:5px 2px\">90</td><td style=\"text-align:center;padding:5px 2px\">116</td><td style=\"text-align:center;padding:5px 2px\">72,8</td></tr>\n<tr><th scope=\"row\" style=\"text-align:center;padding:5px 2px\">XXL</th><td style=\"text-align:center;padding:5px 2px\">95</td><td style=\"text-align:center;padding:5px 2px\">121</td><td style=\"text-align:center;padding:5px 2px\">74,2</td></tr>\n</tbody>\n</table>\n<p>Mesures prises à la main. Un écart de 2 à 3 cm est possible.</p>\n</div>",
+        "proof": "Nur FR vor Serviceblock. Diff additiv, 15/15 Messwerte, lokaler Test 320/375/390/430 ohne Überlauf, Rücknahme im Test exakt ursprünglicher Text. Nur nach Ja Frage 1. Davor Inhalt gegenprüfen, nur unverändert übernehmen, danach Shopify und DE/FR öffentlich."
+      },
+      "band": "Muse 02.47 korrigiert. 15447876174209 623600 sechs Farben CHF 18.90. Pink 56063709118849 Bild 70553504448897 in DE/FR bestätigt, v5 zurückgezogen. 604500 ist ein anderer Artikel. v4 ohne Freigabe."
+    },
+    "VORLAUF": {
+      "run": "R565_20270102_08H",
+      "tz": "Europe/Zurich",
+      "readOnly": true,
+      "projectId": "210007068004843520",
+      "connected": [
+        [
+          "FACEBOOK",
+          "210009373085270016",
+          "LuxeStyle CH",
+          "1049840534888592"
+        ],
+        [
+          "INSTAGRAM",
+          "210008673651523584",
+          "luxestyle.ch",
+          "29462330360075408"
+        ],
+        [
+          "PINTEREST",
+          "210009039914926080",
+          "luxestyleCH",
+          "1111333782956748766"
+        ],
+        [
+          "THREADS",
+          "210009771783225344",
+          "luxestyle.ch",
+          "29590745807218689"
+        ],
+        [
+          "TIKTOK",
+          "210008200345288704",
+          "luxestyle.ch",
+          "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon"
+        ]
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt, keine Prüfung einer Auslieferung möglich.",
+      "horizon": "02.01.2027 ab Morgenlauf bis 09.01.2027 23:59:59 Zürich",
+      "checks": {
+        "match": true,
+        "known": true,
+        "count": 11,
+        "unique": 11,
+        "trex": 0
+      },
+      "read": "39 Kanalobjekte, elf Originale, zehn Fotos, alle Seiten, Termine und Konten passen. 35 Zustände R562 identisch, davon 24 zurückgestellte Entwürfe. 27 Entwürfe insgesamt. 11 künftige NOT_STARTED. 1 PUBLISHED laut WoopSocial älterer Threads-Wecker am 28.12. Keine neuen Kanalfehler belegt.",
+      "channels": [
+        {
+          "postId": "212696443738128384",
+          "channelId": "212696443838791680",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-08T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695992695259136"
+          ]
+        },
+        {
+          "postId": "212696443738128384",
+          "channelId": "212696443817820160",
+          "account": "210009039914926080",
+          "platform": "PINTEREST",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-08T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695992695259136"
+          ]
+        },
+        {
+          "postId": "212696443738128384",
+          "channelId": "212696443792654336",
+          "account": "210008673651523584",
+          "platform": "INSTAGRAM",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-08T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695992695259136"
+          ]
+        },
+        {
+          "postId": "212696443738128384",
+          "channelId": "212696443763294208",
+          "account": "210009373085270016",
+          "platform": "FACEBOOK",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-08T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695992695259136"
+          ]
+        },
+        {
+          "postId": "212696381981196288",
+          "channelId": "212696382090248192",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-04T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695741322231808"
+          ]
+        },
+        {
+          "postId": "212696381981196288",
+          "channelId": "212696382065082368",
+          "account": "210009039914926080",
+          "platform": "PINTEREST",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-04T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695741322231808"
+          ]
+        },
+        {
+          "postId": "212696381981196288",
+          "channelId": "212696382039916544",
+          "account": "210008673651523584",
+          "platform": "INSTAGRAM",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-04T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695741322231808"
+          ]
+        },
+        {
+          "postId": "212696381981196288",
+          "channelId": "212696382002167808",
+          "account": "210009373085270016",
+          "platform": "FACEBOOK",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-04T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695741322231808"
+          ]
+        },
+        {
+          "postId": "212696264465186816",
+          "channelId": "212696264796536832",
+          "account": "210009039914926080",
+          "platform": "PINTEREST",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-02T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388288668696576"
+          ]
+        },
+        {
+          "postId": "212696264465186816",
+          "channelId": "212696264708456448",
+          "account": "210008673651523584",
+          "platform": "INSTAGRAM",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-02T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388288668696576"
+          ]
+        },
+        {
+          "postId": "212696264465186816",
+          "channelId": "212696264574238720",
+          "account": "210009373085270016",
+          "platform": "FACEBOOK",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2027-01-02T10:00:00Z",
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388288668696576"
+          ]
+        },
+        {
+          "postId": "210388415013715968",
+          "channelId": "210388415038881792",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "SCHEDULE_FOR_LATER",
+          "scheduledFor": "2026-12-28T10:00:00Z",
+          "deliveryStatus": "PUBLISHED",
+          "media": [
+            "210388288668696576"
+          ]
+        },
+        {
+          "postId": "212696443738128384",
+          "channelId": "212696443859763200",
+          "account": "210008200345288704",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695992695259136"
+          ]
+        },
+        {
+          "postId": "212696429104201728",
+          "channelId": "212696429230030848",
+          "account": "210008200345288704",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695959467982848"
+          ]
+        },
+        {
+          "postId": "212696429104201728",
+          "channelId": "212696429209059328",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695959467982848"
+          ]
+        },
+        {
+          "postId": "212696429104201728",
+          "channelId": "212696429183893504",
+          "account": "210009039914926080",
+          "platform": "PINTEREST",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695959467982848"
+          ]
+        },
+        {
+          "postId": "212696429104201728",
+          "channelId": "212696429158727680",
+          "account": "210008673651523584",
+          "platform": "INSTAGRAM",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695959467982848"
+          ]
+        },
+        {
+          "postId": "212696429104201728",
+          "channelId": "212696429129367552",
+          "account": "210009373085270016",
+          "platform": "FACEBOOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695959467982848"
+          ]
+        },
+        {
+          "postId": "212696404861124608",
+          "channelId": "212696405066645504",
+          "account": "210008200345288704",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695934436376576"
+          ]
+        },
+        {
+          "postId": "212696404861124608",
+          "channelId": "212696405041479680",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695934436376576"
+          ]
+        },
+        {
+          "postId": "212696404861124608",
+          "channelId": "212696405003730944",
+          "account": "210009039914926080",
+          "platform": "PINTEREST",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695934436376576"
+          ]
+        },
+        {
+          "postId": "212696404861124608",
+          "channelId": "212696404957593600",
+          "account": "210008673651523584",
+          "platform": "INSTAGRAM",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695934436376576"
+          ]
+        },
+        {
+          "postId": "212696404861124608",
+          "channelId": "212696404890484736",
+          "account": "210009373085270016",
+          "platform": "FACEBOOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695934436376576"
+          ]
+        },
+        {
+          "postId": "212696394627022848",
+          "channelId": "212696394979344384",
+          "account": "210008200345288704",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695904740704256"
+          ]
+        },
+        {
+          "postId": "212696394627022848",
+          "channelId": "212696394929012736",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695904740704256"
+          ]
+        },
+        {
+          "postId": "212696394627022848",
+          "channelId": "212696394811572224",
+          "account": "210009039914926080",
+          "platform": "PINTEREST",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695904740704256"
+          ]
+        },
+        {
+          "postId": "212696394627022848",
+          "channelId": "212696394748657664",
+          "account": "210008673651523584",
+          "platform": "INSTAGRAM",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695904740704256"
+          ]
+        },
+        {
+          "postId": "212696394627022848",
+          "channelId": "212696394677354496",
+          "account": "210009373085270016",
+          "platform": "FACEBOOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695904740704256"
+          ]
+        },
+        {
+          "postId": "212696381981196288",
+          "channelId": "212696382111219712",
+          "account": "210008200345288704",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "212695741322231808"
+          ]
+        },
+        {
+          "postId": "212696276695777280",
+          "channelId": "212696276829995008",
+          "account": "210008200345288704",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388299028627456"
+          ]
+        },
+        {
+          "postId": "212696276695777280",
+          "channelId": "212696276809023488",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388299028627456"
+          ]
+        },
+        {
+          "postId": "212696276695777280",
+          "channelId": "212696276783857664",
+          "account": "210009039914926080",
+          "platform": "PINTEREST",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388299028627456"
+          ]
+        },
+        {
+          "postId": "212696276695777280",
+          "channelId": "212696276758691840",
+          "account": "210008673651523584",
+          "platform": "INSTAGRAM",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388299028627456"
+          ]
+        },
+        {
+          "postId": "212696276695777280",
+          "channelId": "212696276720943104",
+          "account": "210009373085270016",
+          "platform": "FACEBOOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388299028627456"
+          ]
+        },
+        {
+          "postId": "212696264465186816",
+          "channelId": "212696264909783040",
+          "account": "210008200345288704",
+          "platform": "TIKTOK",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388288668696576"
+          ]
+        },
+        {
+          "postId": "212696264465186816",
+          "channelId": "212696264872034304",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388288668696576"
+          ]
+        },
+        {
+          "postId": "210388515735732224",
+          "channelId": "210388515756703744",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388299028627456"
+          ]
+        },
+        {
+          "postId": "210388467115360256",
+          "channelId": "210388467136331776",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388294133874688"
+          ]
+        },
+        {
+          "postId": "210388365420265472",
+          "channelId": "210388365453819904",
+          "account": "210009771783225344",
+          "platform": "THREADS",
+          "status": "DRAFT",
+          "scheduledFor": null,
+          "deliveryStatus": "NOT_STARTED",
+          "media": [
+            "210388284382117888"
+          ]
+        }
+      ],
+      "uncoveredByWoop": "IG, FB, PIN 03./05./06./07./09. Threads zusätzlich 02.01., TikTok alle 02.–09.01. YouTube fehlt. Keine Aussage über freie externe Fenster.",
+      "scheduled": "Je 11 Uhr. Wecker 02.01. Bild 210388288668696576 wie Threads 28.12., auf IG FB PIN. 67610349830535 CHF 51.90 DE/FR belegt. PIN Schlaf & Aromatherapie. IG Caption enthält URL ohne belegtes Bio-Ziel. Uhr 04.01. 55743294800257 CHF 69.90, Foto und Preis am Ziel DE. TT-Fotos mit autoAddMusic als DRAFT geschützt.",
+      "dog": {
+        "postId": "212696443738128384",
+        "mediaId": "212695992695259136",
+        "scheduledFor": "2027-01-08T10:00:00Z",
+        "description": "Beige 77918629134727 ab CHF 22.90, XS 67871075598727. Text und Alttext Braun. Link ohne Variante startet mit Braun XS 67871075303815 CHF 21.90, 77918629101959. Vier Direktaufrufe DE/FR korrekt. PIN Products. Geschützte Termine unverändert. Vorschlag Frage 2, nur nach Ja und vollständiger separater Prüfung.",
+        "draft": [
+          {
+            "ch": "PINTEREST",
+            "id": "212696443817820160",
+            "alt": "Weisser Hund im beigen Pullover mit blauem, braunem und orangefarbenem Norwegermuster.",
+            "message": "Kalt draussen? Dieser Hundepullover hat einen gerippten Kragen und zwei kurze Ärmel. Auf dem Foto siehst du Beige mit Blau und Orange, ab CHF 22.90. Miss vor der Grössenwahl den Brustumfang und die Rückenlänge.",
+            "url": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "placement": "Nur im Zielfeld, Titel und Board bleiben gleich."
+          },
+          {
+            "ch": "FACEBOOK",
+            "id": "212696443763294208",
+            "alt": "Weisser Hund im beigen Pullover mit blauem, braunem und orangefarbenem Norwegermuster.",
+            "message": "Kalt draussen? Dieser Hundepullover hat einen gerippten Kragen und zwei kurze Ärmel. Auf dem Foto siehst du Beige mit Blau und Orange, ab CHF 22.90. Miss vor der Grössenwahl den Brustumfang und die Rückenlänge.\n\nhttps://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "url": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "placement": "Ein Link am Textende."
+          },
+          {
+            "ch": "THREADS",
+            "id": "212696443838791680",
+            "alt": "Weisser Hund im beigen Pullover mit blauem, braunem und orangefarbenem Norwegermuster.",
+            "message": "Kalt draussen? Dieser Hundepullover hat einen gerippten Kragen und zwei kurze Ärmel. Auf dem Foto siehst du Beige mit Blau und Orange, ab CHF 22.90. Miss vor der Grössenwahl den Brustumfang und die Rückenlänge.\n\nhttps://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "url": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "placement": "Ein Link am Textende."
+          },
+          {
+            "ch": "INSTAGRAM",
+            "id": "212696443792654336",
+            "alt": "Weisser Hund im beigen Pullover mit blauem, braunem und orangefarbenem Norwegermuster.",
+            "message": "Kalt draussen? Dieser Hundepullover hat einen gerippten Kragen und zwei kurze Ärmel. Auf dem Foto siehst du Beige mit Blau und Orange, ab CHF 22.90. Miss vor der Grössenwahl den Brustumfang und die Rückenlänge.",
+            "url": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=instagram&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "placement": "Kein Link in der Caption. Kein Verweis aufs Profil ohne belegtes Bio-Ziel."
+          }
+        ]
+      },
+      "threads": {
+        "authorization": "Nur die fünf Texte mit Link aus R563 nach allen Bedingungen R564, keine Ersatzfreigabe, höchstens einer pro Lauf.",
+        "channels": [
+          {
+            "day": 3,
+            "stableKey": "luxestyle:threads:20270103:55970904179073",
+            "scheduledFor": "2027-01-03T10:00:00Z",
+            "status": "R564 bedingt, Altbestand offen",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          },
+          {
+            "day": 5,
+            "stableKey": "luxestyle:threads:20270105:55970998452609",
+            "scheduledFor": "2027-01-05T10:00:00Z",
+            "status": "R564 bedingt, Altbestand offen",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          },
+          {
+            "day": 6,
+            "stableKey": "luxestyle:threads:20270106:55970998256001",
+            "scheduledFor": "2027-01-06T10:00:00Z",
+            "status": "R564 bedingt, Altbestand offen",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          },
+          {
+            "day": 7,
+            "stableKey": "luxestyle:threads:20270107:55970999566721",
+            "scheduledFor": "2027-01-07T10:00:00Z",
+            "status": "R564 bedingt, Altbestand offen",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          },
+          {
+            "day": 9,
+            "stableKey": "luxestyle:threads:20270109:55970803581313",
+            "scheduledFor": "2027-01-09T10:00:00Z",
+            "status": "R564 kostuem bleibt gesperrt",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          }
+        ],
+        "first": {
+          "day": 3,
+          "productId": "15470031339905",
+          "variantId": "55970904179073",
+          "price": "31.90",
+          "proposal": "Grosses Maul, kleine Arme. Wer hat den T-Rex schon an diesen zwei Hinweisen erkannt? Der Plüsch-Dino misst 28 cm.\n\nhttps://luxestyle.ch/products/pluschdinosaurier-t-rex-fga20427?variant=55970904179073&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_ideen&utm_content=jan03_de",
+          "status": "R565 technisch validiert, Altbestand weiterhin ungeklärt",
+          "stableKey": "luxestyle:threads:20270103:55970904179073",
+          "scheduledFor": "2027-01-03T10:00:00Z",
+          "zone": "Europe/Zurich",
+          "checkedPriceCurrency": "CHF",
+          "photoId": "70130976424321",
+          "photo340sha256": "a85041904f64ca90284e094a805b177366a1f43211b4b5befddfeff162f547c6",
+          "updatedAt": "2026-12-27T16:53:27Z",
+          "verifiedPublic": true,
+          "tracked": true,
+          "inventoryPolicy": "DENY",
+          "profile": "CH-Lager",
+          "shopifyTags": [
+            "bild-ok",
+            "bildmass-ok-0907",
+            "ch-front-0914",
+            "ch-lager",
+            "dropship",
+            "fortura",
+            "geschenkidee",
+            "geschenkideen",
+            "geschenkwelt-kinder",
+            "kat-kinder-baby",
+            "neu",
+            "pluesch",
+            "plueschdinosaurier",
+            "profil-ch-lager",
+            "schweiz-versand",
+            "sort-kinder-baby",
+            "sort-pluesch-kuscheltiere",
+            "sort-puppen",
+            "spielzeug-ch-front"
+          ],
+          "hold": "Altbestand unbekannt",
+          "scheduleValidation": {
+            "isValid": true,
+            "errors": [],
+            "warnings": []
+          },
+          "attempted": false,
+          "postId": null,
+          "channelPostId": null,
+          "public": "DE/FR Formular 55970904179073, Bild 70130976424321, Preis CHF 31.90 und Taste. SHA 340 gleich. SKU fortura-20427 CH-Lager tracked DENY positiv. Kein Sperrtag. FR Titel und Warnhinweis deutsch, FR translations leer.",
+          "draftFR": "Dinosaure en peluche T-Rex, 28 cm. Ne convient pas aux enfants de moins de 36 mois. Risque d’étouffement dû à de petites pièces susceptibles d’être avalées."
+        },
+        "history": "Keine direkten Treffer bei WoopSocial, im Plan, Bildarchiv für T-Rex oder Halteliste. Alle drei Metricool-Zugänge verlangen Neuanmeldung. 25.12. Warnung bis 10.01. Muse Runde 2 offen, keine dritte. Keine Writes."
+      },
+      "sources": {
+        "dropship/_vorlauf_plan.json": "0ea6b3cb4a892104d08da9e60115148a3d72f3c4",
+        "automation/data/vorlauf_regeln.json": "7ea43db17a30a0fb9e18d6d288a5bc449b3d56dd",
+        "dropship/METRICOOL-HALTEN.txt": "caef8e7ef294621a772284e800d4bb79061ebbaf",
+        "automation/reels_seed.csv": "6e7f621362e916c1ed6631f0df55b29b954fa0f6",
+        "social/_musik_verlauf.txt": "25aa626890a76c32844f06d5ebacfc055aa142fb",
+        "social/_tt_trend_verlauf.txt": "2c8724b1ac8109b769bce057bf5fa7406992b656",
+        "automation/lib/kanal_sperren.mjs": "3adab7369f90945769331910525c08b3778b4371",
+        "dropship/_vorlauf_log.tsv": "af2eb8bf002565ad686490eed81d77d7482a42d0",
+        "social/pins/_bildtext.tsv": "455a34b513110a295747bc41f63a2d98b93bd9a5"
+      },
+      "branches": "Halteliste main, sonst claude/luxestyle-status-tztnn1. sperren.mjs separat beim Koordinator.",
+      "hold": [
+        "-5421925291779143579",
+        "-8016663704173264099",
+        "-7547848086710956417"
+      ],
+      "internal": "02.01. Stand 04:26:11Z, 02.–08.01. je 12 Zeitfenster, 09.01. kein Nachweis. Stand vor 08.05 Zürich 84 Fenster mit 96 verschiedenen IDs, 79 gegenüber R560 gleich, fünf hinzu. Keine doppelten Handles oder PID, sieben Karussells ohne PID. 22 Schutzschlüssel. T-Rex, Bär, Frettchen, Kamel und Hut keine direkten Treffer in Plan, Log, Seed, Pintext oder Halteliste. Keine Aussage über Plattformhistorie.",
+      "slots": [
+        {
+          "id": "tiktok-20270102T0705",
+          "utc": "2027-01-02T07:05:00Z",
+          "oldIds": [
+            488853984
+          ],
+          "pid": "15450849935745",
+          "filmByHandle": "reel_CJNS1619218-White.mp4"
+        },
+        {
+          "id": "youtube-20270102T0905",
+          "utc": "2027-01-02T09:05:00Z",
+          "oldIds": [
+            488855303
+          ],
+          "pid": "15450835943809",
+          "filmByHandle": "reel_CJNS1569674-Distant.mp4"
+        },
+        {
+          "id": "reel_igfb-20270102T1115",
+          "utc": "2027-01-02T11:15:00Z",
+          "oldIds": [
+            488855171,
+            488855186
+          ],
+          "pid": "16822087451015",
+          "filmByHandle": "reel_1641369227074473984.mp4"
+        },
+        {
+          "id": "tiktok-20270102T1205",
+          "utc": "2027-01-02T12:05:00Z",
+          "oldIds": [
+            488856719
+          ],
+          "pid": "15452706996609",
+          "filmByHandle": "reel_2003756732104765441.mp4"
+        },
+        {
+          "id": "pin-20270102T1340",
+          "utc": "2027-01-02T13:40:00Z",
+          "oldIds": [
+            479586404
+          ],
+          "pid": "16656788685191"
+        },
+        {
+          "id": "youtube-20270102T1505",
+          "utc": "2027-01-02T15:05:00Z",
+          "oldIds": [
+            488856573
+          ],
+          "pid": "15450851377537",
+          "filmByHandle": "reel_CJLY198570901AZ.mp4"
+        },
+        {
+          "id": "pin-20270102T1610",
+          "utc": "2027-01-02T16:10:00Z",
+          "oldIds": [
+            479586963
+          ],
+          "pid": "16611548955015"
+        },
+        {
+          "id": "reel_igfb-20270102T1715",
+          "utc": "2027-01-02T17:15:00Z",
+          "oldIds": [
+            489177900
+          ],
+          "pid": "16851034800519",
+          "filmByHandle": "bildreel_patchwork-schal-mit-leopardenmuster-220096.mp4"
+        },
+        {
+          "id": "pin-20270102T1840",
+          "utc": "2027-01-02T18:40:00Z",
+          "oldIds": [
+            479616802
+          ],
+          "pid": "16816157819271"
+        },
+        {
+          "id": "tiktok-20270102T1905",
+          "utc": "2027-01-02T19:05:00Z",
+          "oldIds": [
+            488858222
+          ],
+          "pid": "15450858520961",
+          "filmByHandle": "reel_CJDK1733856-Electric.mp4"
+        },
+        {
+          "id": "karussell-20270102T2015",
+          "utc": "2027-01-02T20:15:00Z",
+          "oldIds": [
+            488979623
+          ]
+        },
+        {
+          "id": "pin-20270102T2050",
+          "utc": "2027-01-02T20:50:00Z",
+          "oldIds": [
+            479617336
+          ],
+          "pid": "16816131441031"
+        },
+        {
+          "id": "tiktok-20270103T0705",
+          "utc": "2027-01-03T07:05:00Z",
+          "oldIds": [
+            488859841
+          ],
+          "pid": "15450858815873",
+          "filmByHandle": "reel_CJNS1568944-Black-Size35.mp4"
+        },
+        {
+          "id": "youtube-20270103T0905",
+          "utc": "2027-01-03T09:05:00Z",
+          "oldIds": [
+            488860168
+          ],
+          "pid": "15450848199041",
+          "filmByHandle": "reel_CJNSFSMZ00164-gules-56x58cm.mp4"
+        },
+        {
+          "id": "reel_igfb-20270103T1115",
+          "utc": "2027-01-03T11:15:00Z",
+          "oldIds": [
+            488861483,
+            488861500
+          ],
+          "pid": "15448916197761",
+          "filmByHandle": "reel_CJNS287621401AZ.mp4"
+        },
+        {
+          "id": "tiktok-20270103T1205",
+          "utc": "2027-01-03T12:05:00Z",
+          "oldIds": [
+            488862288
+          ],
+          "pid": "15450858619265",
+          "filmByHandle": "reel_CJZBLXSL01498-D.mp4"
+        },
+        {
+          "id": "pin-20270103T1340",
+          "utc": "2027-01-03T13:40:00Z",
+          "oldIds": [
+            479589169
+          ],
+          "pid": "16817622811015"
+        },
+        {
+          "id": "youtube-20270103T1505",
+          "utc": "2027-01-03T15:05:00Z",
+          "oldIds": [
+            489557582
+          ],
+          "pid": "16822541418887",
+          "filmByHandle": "reel_CJLY185319601AZ.mp4"
+        },
+        {
+          "id": "pin-20270103T1610",
+          "utc": "2027-01-03T16:10:00Z",
+          "oldIds": [
+            479589890
+          ],
+          "pid": "16820172489095"
+        },
+        {
+          "id": "reel_igfb-20270103T1715",
+          "utc": "2027-01-03T17:15:00Z",
+          "oldIds": [
+            488862683,
+            488862698
+          ],
+          "pid": "15450838892929",
+          "filmByHandle": "reel_CJJT138669301AZ.mp4"
+        },
+        {
+          "id": "pin-20270103T1840",
+          "utc": "2027-01-03T18:40:00Z",
+          "oldIds": [
+            479590336
+          ],
+          "pid": "16820488765831"
+        },
+        {
+          "id": "tiktok-20270103T1905",
+          "utc": "2027-01-03T19:05:00Z",
+          "oldIds": [
+            479566796
+          ],
+          "pid": "15452679635329",
+          "filmByHandle": "reel_CJLY292855001AZ.mp4"
+        },
+        {
+          "id": "karussell-20270103T2015",
+          "utc": "2027-01-03T20:15:00Z",
+          "oldIds": [
+            488981130
+          ]
+        },
+        {
+          "id": "pin-20270103T2050",
+          "utc": "2027-01-03T20:50:00Z",
+          "oldIds": [
+            479591101
+          ],
+          "pid": "16821293220231"
+        },
+        {
+          "id": "tiktok-20270104T0705",
+          "utc": "2027-01-04T07:05:00Z",
+          "oldIds": [
+            489078040
+          ],
+          "pid": "15450830504321",
+          "filmByHandle": "reel_CJYDQTJM00036-Red.mp4"
+        },
+        {
+          "id": "youtube-20270104T0905",
+          "utc": "2027-01-04T09:05:00Z",
+          "oldIds": [
+            488864433
+          ],
+          "pid": "16820398457223",
+          "filmByHandle": "reel_A6EA561E-52BE-40C4-B23B-98CBD3D56956.mp4"
+        },
+        {
+          "id": "reel_igfb-20270104T1115",
+          "utc": "2027-01-04T11:15:00Z",
+          "oldIds": [
+            489178236
+          ],
+          "pid": "15493835850113",
+          "filmByHandle": "bildreel_seidenkissenbezug-25-momme-48x74cm-619400.mp4"
+        },
+        {
+          "id": "tiktok-20270104T1205",
+          "utc": "2027-01-04T12:05:00Z",
+          "oldIds": [
+            488873094
+          ],
+          "pid": "15452706406785",
+          "filmByHandle": "reel_2008850674439389185.mp4"
+        },
+        {
+          "id": "pin-20270104T1340",
+          "utc": "2027-01-04T13:40:00Z",
+          "oldIds": [
+            479591524
+          ],
+          "pid": "16656665772423"
+        },
+        {
+          "id": "youtube-20270104T1505",
+          "utc": "2027-01-04T15:05:00Z",
+          "oldIds": [
+            488867553
+          ],
+          "pid": "15450837352833",
+          "filmByHandle": "reel_CJJT171012401AZ.mp4"
+        },
+        {
+          "id": "pin-20270104T1610",
+          "utc": "2027-01-04T16:10:00Z",
+          "oldIds": [
+            479592157
+          ],
+          "pid": "15524892737921"
+        },
+        {
+          "id": "reel_igfb-20270104T1715",
+          "utc": "2027-01-04T17:15:00Z",
+          "oldIds": [
+            488867690,
+            488867705
+          ],
+          "pid": "16825736233351",
+          "filmByHandle": "reel_D91A56C1-2B17-4BC6-ADE9-E082C09D149E.mp4"
+        },
+        {
+          "id": "pin-20270104T1840",
+          "utc": "2027-01-04T18:40:00Z",
+          "oldIds": [
+            479617846
+          ],
+          "pid": "16814493729159"
+        },
+        {
+          "id": "tiktok-20270104T1905",
+          "utc": "2027-01-04T19:05:00Z",
+          "oldIds": [
+            488830087
+          ],
+          "pid": "15450855997825",
+          "filmByHandle": "reel_CJJT169565101AZ.mp4"
+        },
+        {
+          "id": "karussell-20270104T2015",
+          "utc": "2027-01-04T20:15:00Z",
+          "oldIds": [
+            489316491
+          ]
+        },
+        {
+          "id": "pin-20270104T2050",
+          "utc": "2027-01-04T20:50:00Z",
+          "oldIds": [
+            479618506
+          ],
+          "pid": "16817766498695"
+        },
+        {
+          "id": "tiktok-20270105T0705",
+          "utc": "2027-01-05T07:05:00Z",
+          "oldIds": [
+            491622952
+          ],
+          "pid": "15449059328385",
+          "filmByHandle": "reel_CJMY295667401AZ.mp4"
+        },
+        {
+          "id": "youtube-20270105T0905",
+          "utc": "2027-01-05T09:05:00Z",
+          "oldIds": [
+            491695166
+          ],
+          "pid": "16817638932871",
+          "filmByHandle": "reel_CJLY178237501AZ.mp4"
+        },
+        {
+          "id": "reel_igfb-20270105T1115",
+          "utc": "2027-01-05T11:15:00Z",
+          "oldIds": [
+            491965061,
+            491965097
+          ],
+          "pid": "15449428623745",
+          "filmByHandle": "reel_CJYD183329501AZ.mp4"
+        },
+        {
+          "id": "tiktok-20270105T1205",
+          "utc": "2027-01-05T12:05:00Z",
+          "oldIds": [
+            491964371
+          ],
+          "pid": "16810679763335",
+          "filmByHandle": "reel_CJYD180862301AZ.mp4"
+        },
+        {
+          "id": "pin-20270105T1340",
+          "utc": "2027-01-05T13:40:00Z",
+          "oldIds": [
+            492303014
+          ],
+          "pid": "16828927639943"
+        },
+        {
+          "id": "youtube-20270105T1505",
+          "utc": "2027-01-05T15:05:00Z",
+          "oldIds": [
+            492301785
+          ],
+          "pid": "16818535006599",
+          "filmByHandle": "reel_CJLY274850901AZ.mp4"
+        },
+        {
+          "id": "pin-20270105T1610",
+          "utc": "2027-01-05T16:10:00Z",
+          "oldIds": [
+            493779774
+          ],
+          "pid": "15524474093953"
+        },
+        {
+          "id": "reel_igfb-20270105T1715",
+          "utc": "2027-01-05T17:15:00Z",
+          "oldIds": [
+            492547104,
+            492547113
+          ],
+          "pid": "16810407887239",
+          "filmByHandle": "reel_CJLY190925401AZ.mp4"
+        },
+        {
+          "id": "pin-20270105T1840",
+          "utc": "2027-01-05T18:40:00Z",
+          "oldIds": [
+            492661116
+          ],
+          "pid": "16822626353543"
+        },
+        {
+          "id": "tiktok-20270105T1905",
+          "utc": "2027-01-05T19:05:00Z",
+          "oldIds": [
+            492819600
+          ],
+          "pid": "16809501524359",
+          "filmByHandle": "reel_CJLY244535201AZ.mp4"
+        },
+        {
+          "id": "karussell-20270105T2015",
+          "utc": "2027-01-05T20:15:00Z",
+          "oldIds": [
+            492822343
+          ]
+        },
+        {
+          "id": "pin-20270105T2050",
+          "utc": "2027-01-05T20:50:00Z",
+          "oldIds": [
+            492910543
+          ],
+          "pid": "16820384334215"
+        },
+        {
+          "id": "tiktok-20270106T0705",
+          "utc": "2027-01-06T07:05:00Z",
+          "oldIds": [
+            493666568
+          ],
+          "pid": "16809259467143",
+          "filmByHandle": "reel_CJYD224305804DW.mp4"
+        },
+        {
+          "id": "youtube-20270106T0905",
+          "utc": "2027-01-06T09:05:00Z",
+          "oldIds": [
+            493747694
+          ],
+          "pid": "16799840010631",
+          "filmByHandle": "reel_CJLY154480357EV.mp4"
+        },
+        {
+          "id": "reel_igfb-20270106T1115",
+          "utc": "2027-01-06T11:15:00Z",
+          "oldIds": [
+            494000154,
+            494000159
+          ],
+          "pid": "16800009814407",
+          "filmByHandle": "reel_CJLY182277701AZ.mp4"
+        },
+        {
+          "id": "tiktok-20270106T1205",
+          "utc": "2027-01-06T12:05:00Z",
+          "oldIds": [
+            493999720
+          ],
+          "pid": "16799840371079",
+          "filmByHandle": "reel_CJQB202605001AZ.mp4"
+        },
+        {
+          "id": "pin-20270106T1340",
+          "utc": "2027-01-06T13:40:00Z",
+          "oldIds": [
+            496046618
+          ],
+          "pid": "16820175405447"
+        },
+        {
+          "id": "youtube-20270106T1505",
+          "utc": "2027-01-06T15:05:00Z",
+          "oldIds": [
+            494337846
+          ],
+          "pid": "16800009978247",
+          "filmByHandle": "reel_CJLY152128401AZ.mp4"
+        },
+        {
+          "id": "pin-20270106T1610",
+          "utc": "2027-01-06T16:10:00Z",
+          "oldIds": [
+            494428630
+          ],
+          "pid": "16827472511367"
+        },
+        {
+          "id": "reel_igfb-20270106T1715",
+          "utc": "2027-01-06T17:15:00Z",
+          "oldIds": [
+            494596048,
+            494596060
+          ],
+          "pid": "16798641324423",
+          "filmByHandle": "reel_CJLY177328801AZ.mp4"
+        },
+        {
+          "id": "pin-20270106T1840",
+          "utc": "2027-01-06T18:40:00Z",
+          "oldIds": [
+            495415784
+          ],
+          "pid": "16656788914567"
+        },
+        {
+          "id": "tiktok-20270106T1905",
+          "utc": "2027-01-06T19:05:00Z",
+          "oldIds": [
+            494765435
+          ],
+          "pid": "16799741215111",
+          "filmByHandle": "reel_CJLY261178701AZ.mp4"
+        },
+        {
+          "id": "karussell-20270106T2015",
+          "utc": "2027-01-06T20:15:00Z",
+          "oldIds": [
+            494892411
+          ]
+        },
+        {
+          "id": "pin-20270106T2050",
+          "utc": "2027-01-06T20:50:00Z",
+          "oldIds": [
+            495026202
+          ],
+          "pid": "16854271918471"
+        },
+        {
+          "id": "tiktok-20270107T0705",
+          "utc": "2027-01-07T07:05:00Z",
+          "oldIds": [
+            495720785
+          ],
+          "pid": "16799830245767",
+          "filmByHandle": "reel_CJLY214883601AZ.mp4"
+        },
+        {
+          "id": "youtube-20270107T0905",
+          "utc": "2027-01-07T09:05:00Z",
+          "oldIds": [
+            495825725
+          ],
+          "pid": "16800406110599",
+          "filmByHandle": "reel_CJLY191058301AZ.mp4"
+        },
+        {
+          "id": "reel_igfb-20270107T1115",
+          "utc": "2027-01-07T11:15:00Z",
+          "oldIds": [
+            496028479,
+            496028485
+          ],
+          "pid": "16811457315207",
+          "filmByHandle": "reel_CJLY227118001AZ.mp4"
+        },
+        {
+          "id": "tiktok-20270107T1205",
+          "utc": "2027-01-07T12:05:00Z",
+          "oldIds": [
+            496028191
+          ],
+          "pid": "16798921228679",
+          "filmByHandle": "reel_CJNS103153401AZ.mp4"
+        },
+        {
+          "id": "pin-20270107T1340",
+          "utc": "2027-01-07T13:40:00Z",
+          "oldIds": [
+            496338680
+          ],
+          "pid": "15516107276673"
+        },
+        {
+          "id": "youtube-20270107T1505",
+          "utc": "2027-01-07T15:05:00Z",
+          "oldIds": [
+            496337393
+          ],
+          "pid": "16798986043783",
+          "filmByHandle": "reel_CJLY261245422VE.mp4"
+        },
+        {
+          "id": "pin-20270107T1610",
+          "utc": "2027-01-07T16:10:00Z",
+          "oldIds": [
+            496416184
+          ],
+          "pid": "16817750933895"
+        },
+        {
+          "id": "reel_igfb-20270107T1715",
+          "utc": "2027-01-07T17:15:00Z",
+          "oldIds": [
+            496561079,
+            496561106
+          ],
+          "pid": "15449425248641",
+          "filmByHandle": "reel_CJLX123783807GT.mp4"
+        },
+        {
+          "id": "pin-20270107T1840",
+          "utc": "2027-01-07T18:40:00Z",
+          "oldIds": [
+            496659366
+          ],
+          "pid": "16825928647047"
+        },
+        {
+          "id": "tiktok-20270107T1905",
+          "utc": "2027-01-07T19:05:00Z",
+          "oldIds": [
+            496783435
+          ],
+          "pid": "16799572427143",
+          "filmByHandle": "reel_CJLY201185401AZ.mp4"
+        },
+        {
+          "id": "karussell-20270107T2015",
+          "utc": "2027-01-07T20:15:00Z",
+          "oldIds": [
+            496798428
+          ]
+        },
+        {
+          "id": "pin-20270107T2050",
+          "utc": "2027-01-07T20:50:00Z",
+          "oldIds": [
+            496895557
+          ],
+          "pid": "16862517428615"
+        },
+        {
+          "id": "tiktok-20270108T0705",
+          "utc": "2027-01-08T07:05:00Z",
+          "oldIds": [
+            497398415
+          ],
+          "pid": "15449429541249",
+          "filmByHandle": "reel_CJYD187611401AZ.mp4"
+        },
+        {
+          "id": "youtube-20270108T0905",
+          "utc": "2027-01-08T09:05:00Z",
+          "oldIds": [
+            497480299
+          ],
+          "pid": "15449430229377",
+          "filmByHandle": "reel_CJJJCFCF01196-Pink.mp4"
+        },
+        {
+          "id": "reel_igfb-20270108T1115",
+          "utc": "2027-01-08T11:15:00Z",
+          "oldIds": [
+            497627591,
+            497627595
+          ],
+          "pid": "15450838401409",
+          "filmByHandle": "reel_CJCF173030701AZ.mp4"
+        },
+        {
+          "id": "tiktok-20270108T1205",
+          "utc": "2027-01-08T12:05:00Z",
+          "oldIds": [
+            497627268
+          ],
+          "pid": "15450836074881",
+          "filmByHandle": "reel_CJNSSYCS00008-black.mp4"
+        },
+        {
+          "id": "pin-20270108T1340",
+          "utc": "2027-01-08T13:40:00Z",
+          "oldIds": [
+            497871571
+          ],
+          "pid": "16656788128135"
+        },
+        {
+          "id": "youtube-20270108T1505",
+          "utc": "2027-01-08T15:05:00Z",
+          "oldIds": [
+            497870607
+          ],
+          "pid": "15450829488513",
+          "filmByHandle": "reel_CJCF147582801AZ.mp4"
+        },
+        {
+          "id": "pin-20270108T1610",
+          "utc": "2027-01-08T16:10:00Z",
+          "oldIds": [
+            497932291
+          ],
+          "pid": "16820105150855"
+        },
+        {
+          "id": "reel_igfb-20270108T1715",
+          "utc": "2027-01-08T17:15:00Z",
+          "oldIds": [
+            498067225,
+            498067234
+          ],
+          "pid": "16781668057479",
+          "filmByHandle": "reel_CJNS178517801AZ_d8b7fb39-1118-45bd-9d62-2e5010aad51d.mp4"
+        },
+        {
+          "id": "pin-20270108T1840",
+          "utc": "2027-01-08T18:40:00Z",
+          "oldIds": [
+            498162055
+          ],
+          "pid": "16817643159943"
+        },
+        {
+          "id": "tiktok-20270108T1905",
+          "utc": "2027-01-08T19:05:00Z",
+          "oldIds": [
+            498292748
+          ],
+          "pid": "15450832765313",
+          "filmByHandle": "reel_CJJJCFCF00032-White.mp4"
+        },
+        {
+          "id": "karussell-20270108T2015",
+          "utc": "2027-01-08T20:15:00Z",
+          "oldIds": [
+            498310385
+          ]
+        },
+        {
+          "id": "pin-20270108T2050",
+          "utc": "2027-01-08T20:50:00Z",
+          "oldIds": [
+            498419596
+          ],
+          "pid": "16825926746503"
+        }
+      ],
+      "risk": [
+        {
+          "local": "02.01.2027 08.05 Zürich",
+          "oldLogId": "479564482",
+          "id": "488853984",
+          "uuid": null,
+          "pid": "15450849935745",
+          "seed": "5036–5040 cjreel-CJNS1619218-White. Rosa, Grau und violettes Schlussbild zu CHF 16.90. Zuordnung zu Weiss nicht belegt.",
+          "music": "Z. 939 mixkit-dreamy-jazz-645.mp3",
+          "trend": "Z. 35 Simple / Disco_No439_5, table_1, 6817547151384512514, Zusatz 62 Original 0",
+          "original": "Seed-CDN H264 1080x1920 8.72 s, AAC 48 kHz Stereo Mittel −15,7 dB, Peak −2,8 dB",
+          "sha256": "0e12816167bda889ecf49656f763538aeb41c43a00d89b602d649e999f1b7f73"
+        },
+        {
+          "local": "02.01.2027 13.05 Zürich",
+          "oldLogId": "479565009",
+          "id": "488856719",
+          "uuid": null,
+          "pid": "15452706996609",
+          "seed": "4936–4940 cjreel-2003756732104765441. Runde Meeresmotive, CHF 17.90. Frühere andere Verwendungen wegen Produktverwechslung und Dubletten zurückgezogen Log 936/937/943/945.",
+          "music": "Z. 919 luxe-epic-warm.wav",
+          "trend": "Z. 36 Powerful sound like Star Wars, Yukari Okano, 6817478742114306049, Zusatz 53 Original 0",
+          "original": "Seed-CDN H264 1080x1920 10.48 s, AAC 48 kHz Stereo Mittel −16,0 dB, Peak −2,3 dB",
+          "sha256": "44c67d7a2adade5913e7c00c26718dd4407f62d31b6555793876c60eec88a828"
+        }
+      ],
+      "archive": "Metricool lux fordert Neuanmeldung. Aktuelle UUID, tiktokData.music, originalVolume, Zustellung und Plattformidentität offen. Seed-Videos haben Signal, kein Nachweis der Pflichtmusik. Beide rueckhol-0907 laut Koordinator. Keine Freigabe, kein Ersatz. Zuerst externes Original, Sperre und Zuordnung klären.",
+      "oil": {
+        "id": "497398415",
+        "uuid": null,
+        "local": "08.01.2027 08.05 Zürich",
+        "known": "Archiv CJYD187611401AZ 11.40 s AAC 48 kHz −16.5 dB. Ab CHF 23.90. luxe-epic-spielerisch.wav und damals LET ME BE 7616712288247072785 Zusatz 98, Original 0. Social-Sperre rueckhol-0907. Ton und Zuordnung am Original der Plattform unbekannt. Keine eigene Ausspielung.",
+        "sha256": "0a0d526b05b067b405ea2a2e1e793df22f58fb95dac8f4a518be05ec8f996e5e"
+      },
+      "action": "Fälliger Alttermin 08.05 und weiterer 13.05 nur intern. Externe ID/UUID, tatsächliches Audio und Zuordnung vor jeder Entscheidung am Original prüfen. Keine Dubletten, kein Retry, kein Eingriff."
+    },
+    "LUXE_KI_20270101": {
+      "source": "R562/R564",
+      "roles": {
+        "Vorlauf und Social Media": "Mit einem gemeinsamen Kalenderstand je Kanal bis Ende des siebten Folgetags prüfen. Aktive Termine schützen, erste sichere Lücke vorbereiten, fällige Zustellung je ID nachlesen.",
+        "Verkauf": "Am ersten offenen Ziel Produkt, Variante, CHF-Preis und Kaufweg abgleichen. Bei gleicher Eignung belegtes Schweizer Lager vorziehen. Keine Nachrichten und keine Bestellaktion.",
+        "SEO": "DE/FR und tatsächliches Suchziel mit vorhandenen Tagesdaten prüfen. Je Befund nur die belegte Änderung vorschlagen.",
+        "Redaktion und Gestaltung": "Für die erste freie Lücke genau einen Entwurf auf Grundlage echter Produktbelege erstellen oder passenden Entwurf fortsetzen. Keine Kopien, Credits oder Ersatzfilme.",
+        "Qualitätsprüfung": "Unabhängig Fakten, Produktfotos, IDs, Rechte, Freigabe, Sperren und ältere Konflikte kontrollieren. Ungeklärtes offenlassen und nichts selbst freigeben.",
+        "Serverprüfung": "Nur den bisherigen Puls, den jüngsten Tagesbeleg und Namen offener Aufträge lesen. Überfällige Belege und Direktaufträge markieren. Keine Warteschlange ausführen."
+      },
+      "results": "Ein gemeinsamer Kalender, Kaufweg und SEO, Cargohose und Hundepullover als Entwürfe, Gegenprüfung nach ID und Serverbeleg. Keine eigenen Writes der sechs Rollen."
+    },
+    "hetzner": {
+      "pulse": "2026-11-03T00:11:04.570Z",
+      "latest": "server-zustand-2026-11-03.json",
+      "start": "2026-11-03T00:11:08.399Z",
+      "stand": "ok",
+      "typ": "wartung",
+      "action": "waechter_zustand",
+      "queue": 38,
+      "pin": 10,
+      "all": 38,
+      "doneCount": 542,
+      "package": "https://drive.google.com/file/d/1CIBdoDTQBOTESsbiGuJmHosmx3MR1nIo/view",
+      "muse": "https://drive.google.com/file/d/1GukO1P5I-5IAhJ9GprlG3K3uojntbCha/view",
+      "museRound": 2,
+      "status": "Stand 03.11.2026 veraltet, kein aktueller Betriebsbeleg. Keine Altaufträge ausgeführt. Zielzugang und Installation nicht belegt."
+    },
+    "logCommit": "e3906591d448a2b84b0c07e6ba7bd01d54f5b6d4",
+    "notesCommit": "20120fa4f834e953845efea004eba11d63746aed",
+    "at": "2027-01-02T07:21:05Z"
   }
 }
