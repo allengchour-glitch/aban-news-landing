@@ -1,3 +1,13 @@
+# 02.01.2027 · R569_20270102_19H · Abendlauf
+
+[Abendbericht, Freigabefrage und Schnitt](https://drive.google.com/file/d/1uxUArGdHjI7DKX1wHpOKjM7FcanqCafy/view) · [Prüfmappe 42](https://drive.google.com/file/d/13fxSwNNKZElxc2I2JLpNrMKP4rk0mRwq/view) · [Muse zu Pinterest](https://drive.google.com/file/d/1qsfjpo0U2h1W6dfADBRvZBJNAyOLxBEm/view). Ergänzt R568. ChatGPT vertritt Claude bis 03.01.2027 um 21 Uhr Zürich exklusiv. Einmalige Rückgabe erst im letzten regulären Shoplauf davor. Keine parallele Bestellungskontrolle.
+
+- KAUFZIEL_20261229 offen. Lückenlos nach 13:00:09Z bis einschliesslich 18:07:08Z am 02.01. keine Bestellung. Nächste Prüfung nur nach 2027-01-02T18:07:08Z. LX1059 separat, DPD-Transport weiter offen. Keine neue UID-Antwort.
+- VORLAUF bis 09.01. einschliesslich Zürich. Fünf Konten, YouTube fehlt, 39 Beiträge, 4 PUBLISHED, 8 aktive Termine am 04./08.01., 27 DRAFT. Erste Threads-Lücke 03.01. 11 Uhr. Technische Prüfung auch Frettchen für den 06.01. bestanden. Altbestand ungeklärt, R564 Runde 2 bleibt offen. 91 interne Zeitfenster. TikTok 488858222 um 20.05 Uhr mit rueckhol. Neue Pinterest-IDs 499647439 und 499715424 in Abklärung. Keine Planung, keine neue Sendung.
+- SEO-KAUFWEG · Sandalen 15505485365633, vier HTML-Abrufe DE/FR. 7 fehlende Übersetzungen FR von Titel, zwei Feldnamen und vier Farbwerten als Diff vorgeschlagen. Kein Ja. Originale und Übersetzungsstand vor Umsetzung prüfen. Bestehende mobile Prüfung bei Muse. Smartwatch-Suchfelder sind in R568 erledigt.
+- KATALOG_66486_20261230 · [Entwurfs-PR #3685](https://github.com/allengchour-glitch/aban-news-landing/commit/f8b3eb110ffd0f5a4abae228d410f97df062623f) Paket 42 komplett. 100 Artikel, 49 Textvorschläge und 691 Bildtexte. Nr. 57, 85 und 99 zurückgestellt. Neue Pakete ab 110 prüfen, sonst Paket 43 ab Nr. 1. Kein Live-Auftrag.
+- Cascade · DRAFT und Kategorieumleitung bestehen. R498 geprüft. Einblendungen DE/FR als WebVTT im Bericht. Keine MP4. Originale A/B/C, Rechte und Abnahme ausstehend. Tagesabruf R565 und Verkaufsanalyse R568 geschützt. Klaviyo XEGbTB ungeklärt. Sechs interne Rollen ohne eigene Aktionen. Hetzner-Installation unbelegt.
+
 # 02.01.2027 · R568_20270102 · Chat-Nachtrag
 
 [Beleg](https://drive.google.com/file/d/1j7kPbMj1FDymQHuQDcDfFiPQ_OTwVpUG/view). Ergänzt R567. Tagesdaten aus R565 und offene Aufgaben aus R567 gelten weiter. Die heutige zusätzliche ShopifyQL-Sitzungsanalyse zur Verkaufsfrage ist erledigt. Keine erneute Tagesabfrage.
