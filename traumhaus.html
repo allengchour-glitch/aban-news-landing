@@ -21329,7 +21329,7 @@ function updHUD(){
 // ===================== Audio =====================
 var actx=null,muted=false;
 function beep(f,d,t,v){if(muted)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.type=t||"sine";o.frequency.value=f;var t0=actx.currentTime;g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(v||.05,t0+0.008);/* Anstiegsrampe statt hartem Einsatz: nimmt das Klicken raus */o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(1e-4,t0+(d||.1));o.stop(t0+(d||.1));}catch(e){}}
-var MUS=new Audio("/audio/premium.mp3");MUS.loop=true;MUS.volume=0.22;MUS.preload="none";
+var MUS=new Audio("/audio/arcade/aban-15.mp3");MUS.loop=true;MUS.volume=0.22;MUS.preload="none";
 /* ═══════ 🎬 GTA-V-STIL (Runde 90) ═══════════════════════════════════════════════
    User 2026-09-23: „traumhaus mit gta 5 style wie das spiel kombinieren".
    Fahren, klauen, Polizeijagd, Stunts und Auftraege gab es schon — es fehlte das, woran

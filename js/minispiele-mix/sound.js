@@ -16,9 +16,9 @@
   try { enabled = localStorage.getItem("aban-mini-audio") !== "off"; } catch {}
   let bus;
   try { if (embedded) bus = parent.MiniSound?.bus; } catch {}
-  bus ||= new window.ArcadeMixer(group(slug)[0], enabled);
+  bus ||= new window.ArcadeMixer("aban-16", enabled);
   function select(name) {
-    bus.select(group(name)[0]);
+    bus.select(name === "simon" || name === "tap-duell" ? group(name)[0] : "aban-16");
     bus.music = name === "simon" ? .055 : name === "tap-duell" ? .19 : .31;
     bus.effects = .72;
     bus.mix();

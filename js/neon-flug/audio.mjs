@@ -1,7 +1,7 @@
 import { diff, right, len } from "./space.mjs?v=3f9388df0744";
 export class FlightAudio extends window.ArcadeMixer {
   constructor(settings) {
-    super("perihelion-v1", settings.sound !== false);
+    super("aban-13", settings.sound !== false);
     this.settings = settings;
     this.volumes();
   }
@@ -114,7 +114,7 @@ export class FlightAudio extends window.ArcadeMixer {
   update(active, state, local) {
     this.select(
       ["assault", "orbit"].includes(state.mode)
-        ? "perihelion-v1"
+        ? "aban-13"
         : "nachthimmel",
     );
     if (!this.enabled || !this.ctx || !this.engine) return;

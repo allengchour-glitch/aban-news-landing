@@ -8,7 +8,7 @@
   /* leiser: die Musik weicht grossen Ereignissen aus */
   var WEICH = { win: 4.2, besiegt: 3, gongs: 2.4, dampf: 2.2, seal: 1.6, gong: 1.2, hit: 1.4 };
   var LAUT = { push: 0.8, tick: 0.7, wurf: 0.9, seal: 0.9, dampf: 0.85, blick: 0.75 };
-  function hol(n) { return fetch("/audio/tempel/" + n + ".mp3" + V).then(function (r) { if (!r.ok) throw Error(n); return r.arrayBuffer(); }); }
+  function hol(n) { return fetch(n === "thema" ? "/audio/arcade/aban-10.mp3" : "/audio/tempel/" + n + ".mp3" + V).then(function (r) { if (!r.ok) throw Error(n); return r.arrayBuffer(); }); }
   function entpacke(b) { return new Promise(function (ja, nein) { var p = ac.decodeAudioData(b, ja, nein); if (p && p.catch) p.catch(nein); }); }
   function vorladen() { return roh = roh || hol("effekte").catch(function () { roh = null; return null; }); }
   function start() {
@@ -38,7 +38,7 @@
     if (!ac || !will || !an || laut && laut.n === will || K.laedt === will) return; var n = will; K.laedt = n;
     hol(n).then(entpacke).then(function (b) {
       if (K.laedt === n) K.laedt = null; if (will !== n || !an) { wechsle(); return; } if (laut) stoppe(laut, 1.4);
-      var q = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime; q.buffer = b; q.loop = true; q.loopStart = 0.3; q.loopEnd = Math.min(b.duration, 0.3 + DAUER[n]); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 1.2); q.connect(g); g.connect(mu); q.start(); laut = { n: n, q: q, g: g }; K.musikLaeuft = n;
+      var q = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime; q.buffer = b; q.loop = true; if (n !== "thema") { q.loopStart = 0.3; q.loopEnd = Math.min(b.duration, 0.3 + DAUER[n]); } g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 1.2); q.connect(g); g.connect(mu); q.start(); laut = { n: n, q: q, g: g }; K.musikLaeuft = n;
     }).catch(function () { if (K.laedt === n) K.laedt = null; });
   }
   K.musik = function (n) { will = n; wechsle(); };

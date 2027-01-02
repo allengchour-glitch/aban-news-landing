@@ -1,3 +1,4 @@
+import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
 import {bilder,woerter} from './bilder.mjs?v=1';
 const $=id=>document.getElementById(id),blatt=document.querySelector('canvas'),stift=blatt.getContext('2d');
 // Die ersten sieben Nummern bleiben für frühere App-Versionen reserviert.
@@ -386,3 +387,5 @@ function takt(t){
  if(online&&male()&&t-letzterStand>(neu?(schnell?30:90):phase==='spiel'?1800:7000))stand(true);
 }
 requestAnimationFrame(takt);
+
+spielMusik('/audio/arcade/aban-03.mp3', () => ton && !$('spiel').hidden);

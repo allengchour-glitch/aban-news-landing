@@ -1,3 +1,4 @@
+import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
 import {start,eingabe,ki,schritt,clamp,reihen,weg} from './ball.mjs?v=b8d0e1fcc7a1'
 import {platz} from './bild.mjs?v=d85296ffbb74'
 const $=id=>document.getElementById(id)
@@ -158,3 +159,5 @@ function frame(t){
 if(duo)$('start').hidden=true
 document.body.classList.toggle("duo",duo)
 requestAnimationFrame(frame)
+
+spielMusik('/audio/arcade/aban-01.mp3', () => ton && aktiv && !s.ende);
