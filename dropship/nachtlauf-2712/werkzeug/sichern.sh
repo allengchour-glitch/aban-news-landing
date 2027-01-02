@@ -173,3 +173,9 @@ for f in bo_tit.json bo_opt.json lk_tit.json pt_tit.json ow_tit.json umz3_tag.js
 # Ergaenzung 02.01. gegen 00:50 Zuerich: Schmuck, Waerme, Kueche, Becher, Malen nach Zahlen und Diamond Painting
 cp schwach.py livemini.mjs $Z/werkzeug/auswahl/; cp paare.py $Z/werkzeug/titelfotos/
 for f in sw1a_tit.json sw1b_tit.json kk1_tit.json ow_tag.json ps_tag.json ps3_tag.json ps3_tit.json ps4k.json wk_tit.json sw2_tit.json sw2_on2.json mnall_tit.json mnall_on.json mnall_bw.json mnall_tag.json mnk2.json eb22.json eb23.json eb24.json mnall_eb.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# Ergaenzung 02.01. gegen 01:10 Zuerich: 24 Landekategorien, ausgelistete Armbaender, dritter Fotovergleich
+cp varabgl.mjs prodabgl.mjs kolda.mjs $Z/werkzeug/lieferbar/; cp seitentest.cjs besch.mjs faktlesen.py $Z/werkzeug/auswahl/; cp fotoneu.mjs siegelweg.py galidx.py $Z/werkzeug/titelfotos/
+for f in umz5_tag.json umz5_kat.json shark_va.json kvq_tit.json kvq_on.json zk_tag.json umz6_tag.json va42.json va43.json kw_tit.json kw_on.json fn1.json bw40.json eb40.json e3_tit.json e3_eb.json e4_tit.json e4_eb.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+# Grosse Vorher-Listen nicht jedes Mal ganz neu ablegen (je 6 MB im Verlauf), sondern nur die neuen Zeilen als Teilstueck
+teil(){ f=$1; D=$Z/sicherung; (cd $Z && git checkout -q -- sicherung/$f.gz); alt=$(cat $D/$f.gz $(ls $D/$f.teil-*.gz 2>/dev/null) | gzip -dc | wc -l); neu=$(wc -l < $f); [ $neu -gt $alt ] && tail -n +$((alt+1)) $f | gzip -9 -n -c > $D/$f.teil-$(date -u +%m%d%H%M).gz; echo "$f alt $alt neu $neu"; }
+teil klein-vorher.jsonl; teil optname-vorher.jsonl

@@ -430,3 +430,17 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 87. **Wer malt, sucht «Malen nach Zahlen» und das Motiv.** Ein englischer Setname bringt niemanden auf die Seite.
 88. **Zeigen alle Ausführungen dasselbe Foto, ist die Auswahl ein Ratespiel.** Auch der Lieferant hat dann oft nur ein Bild: lieber herausnehmen als raten.
 89. **`vonhand.py <name>` schreibt `<name>_kat.json` neu.** Eigene Kategorie-Listen darum anders benennen, sonst sind sie danach leer.
+
+**Teil 18 (ab 01:00 Zürich, 02.01.): 24 weitere Landekategorien, ausgelistete Armbänder, dritter Fotovergleich**
+
+- **Ausgelistete Armbänder:** 16 Armbänder einer Kategorie hatten beim Lieferanten kein Datenblatt mehr. Alle 328 Artikel der Reihen CJSL28 bis CJSL30 nachgelesen: **61 von 64 mit CJSL2967 sind ausgelistet**, sonst keiner. Sie stehen auf Entwurf und leiten auf die passende Schmuckkategorie. Gegenprobe: 164 zufällige Artikel der Nachbarreihen aller Anbieter, 0 ausgelistet. Es trifft also einzelne Reihen eines Anbieters, nicht den ganzen Shop.
+- **Landekategorien** (Beamer, Kleider, Halsketten, Fussball, Gesichtsdampfer, Glätteisen, Rollschuhe, Kunstblumen, Lederrucksäcke, Tanzschuhe, Anti-Schling-Näpfe, Halskrausen, Kissen, Teppiche und weitere): 150 Namen, 21 Texte, 33 Auswahllisten. Beamer nennen jetzt ihre echte Auflösung (oft nur 320 × 240 Pixel).
+- **Fotovergleich, Liste 2** (679 Artikel ohne Auswahl): **183 Titelfotos** zeigen jetzt, was geliefert wird; 36 Namen und 18 Texte dazu. Beispiele: «Geschirrset» war ein einzelner Teller, «Camouflage-Tasche» eine schwarze, die Hundeleine rot statt schwarz.
+- **Vorsorglich auf Entwurf (19):** Stadion-Puzzles mit Vereinslogos, Rucksack mit Bandnamen, Modellauto und Zündkerze mit Markenlogo, Kamera in einer Lampe, Augen- und Infrarotgeräte mit Heilversprechen, Luftbefeuchter mit US-Stecker, Sets mit Ölen oder Kosmetik ohne Angaben, ein doppelter Rucksack.
+- **Werkzeuge:** `fotoneu.mjs` (eigene Bilddatei anhängen und nach vorn setzen), `siegelweg.py` (Aufkleber des Lieferanten auf glattem Hintergrund entfernen), `varabgl.mjs` und `prodabgl.mjs` (Ausführungen mit dem Lieferanten vergleichen), `seitentest.cjs` (Seite im Browser prüfen). `einfarb.mjs`, `regal2.mjs` und `regalpruef.mjs` warten jetzt von selbst, wenn beim Lieferanten weniger als 12 000 Punkte übrig sind (`RESERVE=`), damit Bestellungen und Nachtläufe genug haben.
+
+90. **Ein Datenblatt fehlt: gleich die ganze Nummernreihe prüfen**, danach eine Stichprobe der Nachbarn. So sieht man, ob es ein Einzelfall, eine Reihe oder der Lieferant ist.
+91. **Ausführungen verschwinden einzeln.** Ein Hausschuh hatte 96 Ausführungen im Shop und 41 beim Lieferanten.
+92. **Der Name der Ausführung schlägt den Titel.** «8inch moon disc» ist ein Teller, auch wenn darüber «Geschirrset» steht.
+93. **«kg» kann ein chinesisches Pfund (0,5 kg) sein.** Springt eine Grössenreihe von 3,5 auf 8 kg, ist die Einheit falsch übersetzt.
+94. **Lücken bleiben offen sichtbar:** Steht beim Lieferanten nur noch ein Teil der Ausführungen, die fehlenden nicht bestellbar machen statt den Artikel zu löschen.
