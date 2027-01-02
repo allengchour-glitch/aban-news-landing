@@ -281,5 +281,11 @@ for f in erstwahl-ledger.txt erstwahl-vorher.jsonl; do [ -f $f ] && gzip -9 -n -
 for f in hl/vt_schrift hl/vt_teurer hl/vt_roh; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/erstwahl-$(basename $f).json.gz; done
 for f in kz3c_kf kz3d_on kz3d_st kz3d_mt kz4_kf kz3_kf; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 15:00 Zuerich: Auswahllisten ab 21 Werten, besuchte Artikelseiten, Titelfoto ohne eigene Ausfuehrung
+cp hl/g_zoom.py hl/katvon.mjs erstplan.mjs fotolink.mjs titelwieerste.mjs hl/bulkvp.mjs hl/feldbild.mjs hl/fw_ein.py hl/fw_blatt.py hl/umlneu.mjs hl/umlpruef.mjs hl/lp_holen.mjs hl/lp_blatt.py ../bildmodell/skripte/farbwahl.py $Z/werkzeug/auswahl/
+for f in kz3e_m kz3e_s kz3f_m kz3f_s; do [ -f $f.txt ] && gzip -9 -n -c $f.txt > $Z/listen/$f.txt.gz; done
+for f in kz3em_on kz3em_alle kz3es_on kz3es_alle kz3fm_on kz3fm_alle kz3fs_on kz3fs_alle kz3e_kf kz3e_kf2 kz3f_kf bs1_on bs1_sa bs1_mo bs1_kf bs2_on bs2_sa bs2_mo bs3_f bs5_on bs5_sa; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+for f in kz4_um_plan2 kz3e_um_plan2 kz3f_um_plan2; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

@@ -1,0 +1,7 @@
+// Auswahl mit Fotos je Artikel holen: node hl/feldbild.mjs handles.json aus.json   (Feld = erstes Nicht-Grössen-Feld)
+import {g} from '../../tk/g.mjs';import fs from 'fs';const H=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const O=new Array(H.length);let n=0;
+const GR=/^(grösse|abmessung|ringgrösse|länge|handymodell|speicher|masse)/i;
+await Promise.all([0,1,2,3,4].map(async()=>{while(n<H.length){const i=n++;const h=H[i];const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id title status productType options{id name optionValues{name hasVariants}} featuredMedia{preview{image{url}}} variants(first:150){nodes{title availableForSale price sku selectedOptions{name value} image{url}}}}}',{h});if(!p){O[i]={h,t:'?',o:'',op:[],v:[]};continue}
+const f=(p.options.find(o=>!GR.test(o.name))||p.options[0]).name;const M=new Map();for(const v of p.variants.nodes){const w=v.selectedOptions.find(s=>s.name===f)?.value;if(!M.has(w))M.set(w,{w,u:v.image?.url||'',s:v.sku,n:0,a:0,p:v.price});const m=M.get(w);m.n++;if(v.availableForSale)m.a++}
+O[i]={h,id:p.id,o:f,t:p.title,st:p.status,ty:p.productType,b:p.featuredMedia?.preview?.image?.url||'',op:p.options.map(o=>o.name),rest:p.options.filter(o=>o.name!==f).map(o=>[o.name,o.optionValues.map(v=>v.name)]),v:[...M.values()]}}}));
+fs.writeFileSync(process.argv[3],JSON.stringify(O));O.forEach((x,i)=>console.log(i,x.h.slice(0,46),'|',x.t.slice(0,50),'|',x.o,x.v.length,'|',x.rest?.map(r=>r[0]+':'+r[1].length).join(',')));

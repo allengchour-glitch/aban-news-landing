@@ -1,0 +1,3 @@
+// Ziel einer Weiterleitung ändern oder anlegen: LIVE=1 node umlneu.mjs [[pfad,ziel],…] (JSON als Argument)
+import {g} from '../../tk/g.mjs';for(const [p,z] of JSON.parse(process.argv[2])){const r=await g('query($q:String!){u:urlRedirects(first:5,query:$q){nodes{id path target}}}',{q:`path:"${p}"`});const u=r.u.nodes.find(x=>x.path===p);console.log(p,'|',u?u.target:'fehlt','->',z);if(process.env.LIVE!=='1')continue;
+const m=u?await g('mutation($i:ID!,$r:UrlRedirectInput!){x:urlRedirectUpdate(id:$i,urlRedirect:$r){userErrors{message}}}',{i:u.id,r:{target:z}}):await g('mutation($r:UrlRedirectInput!){x:urlRedirectCreate(urlRedirect:$r){userErrors{message}}}',{r:{path:p,target:z}});console.log('  ',JSON.stringify(m.x.userErrors))}
