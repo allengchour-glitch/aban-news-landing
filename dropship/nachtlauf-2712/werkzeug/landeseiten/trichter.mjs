@@ -1,0 +1,8 @@
+import {g} from '../tk/g.mjs';
+async function q(s){const d=await g('query($q:String!){shopifyqlQuery(query:$q){parseErrors tableData{rows}}}',{q:s});const r=d.shopifyqlQuery;if(r.parseErrors?.length){console.log('FEHLER',JSON.stringify(r.parseErrors).slice(0,300));return []}return r.tableData?.rows||[]}
+const M='sessions, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout';
+const z=r=>`${r.sessions} | Korb ${r.sessions_with_cart_additions} | Kasse ${r.sessions_that_reached_checkout} | Kauf ${r.sessions_that_completed_checkout}`;
+for(const [n,w,s] of [['Woche','GROUP BY week','-84d']])for(const r of await q(`FROM sessions SHOW ${M} WHERE session_country = 'Switzerland' ${w} SINCE ${s} UNTIL today ORDER BY week`))console.log(n,r.week,z(r));
+console.log('— 30 Tage nach Quelle, Schweiz');for(const r of await q(`FROM sessions SHOW ${M} WHERE session_country = 'Switzerland' GROUP BY referrer_name SINCE -30d UNTIL today ORDER BY sessions DESC LIMIT 12`))console.log(r.referrer_name,z(r));
+console.log('— 30 Tage nach Gerät, Schweiz, mit Warenkorb');for(const r of await q(`FROM sessions SHOW ${M} WHERE session_country = 'Switzerland' GROUP BY session_device_type SINCE -30d UNTIL today ORDER BY sessions DESC LIMIT 6`))console.log(r.session_device_type,z(r));
+console.log('— Landeseiten mit Warenkorb, Schweiz, 30 Tage');for(const r of (await q(`FROM sessions SHOW ${M} WHERE session_country = 'Switzerland' GROUP BY landing_page_path, referrer_name SINCE -30d UNTIL today ORDER BY sessions_with_cart_additions DESC LIMIT 45`)).filter(r=>+r.sessions_with_cart_additions))console.log(r.landing_page_path,'|',r.referrer_name,'|',z(r));

@@ -23,6 +23,13 @@ Die Umgebung liefert das Secret als `shpss_<32 hex>=SHOPIFY_CLIENT_SECRET`, mit 
 - **CJ-Zugang lebt aus der Sitzung** (`CJ_EMAIL`, `CJ_API_KEY` in der Umgebung), anders als der zu Shopify. **Falle:** Die Trefferzahl von `/product/list` ist kein Mass — CJ sucht jedes Wort einzeln («castor oil» → 20 476 Treffer, davon 6 echte).
 - **🛑 An alle, die Produkte importieren oder die GTIN-Lücke schliessen wollen: CJs Feld `barcode` ist KEINE GTIN.** GEMESSEN 2.1. an 409 Codes aus fünf Warengruppen: nur **9,3 %** haben eine gültige Prüfziffer (die Zufallsquote), alle tragen den Präfix `160`, und Nachbarvarianten desselben Artikels bekommen fortlaufende Nummern (`…992175`, `…992176`). Zur Gegenprobe: **alle 751** Barcodes echter Markenware im Shop sind gültig. Es ist ein interner Zähler des Lieferanten. Wer ihn einträgt, schickt erfundene Kennungen an Google — der Merchant-Feed nimmt `barcode` direkt als `<g:gtin>`. Der Feed prüft jetzt die Prüfziffer (`gtinGueltig()` in `automation/lib/gmc_feed_item.mjs`, PR #3933), aber **bitte die Codes gar nicht erst nach Shopify schreiben.** Doku: `dropship/gtin-pruefung-0201/README.md`.
 
+## Claude · LuxeStyle: Namen, Auswahl und Landeseiten, Stand 02.01.2027, 04:30 Zürich
+- **Sitzung mit dem Nachtlauf (`claude/shop-ordnung-0101`):** Namen, Texte, Auswahllisten und Titelfotos der ersten Kategorieseiten; Stand und nächste Schritte in `dropship/UEBERGABE-2712.md`, Punkte 14 bis 18, Lehren in `dropship/nachtlauf-2712/README.md`, Teil 22.
+- **Bitte vor dem Umbenennen den Live-Namen lesen.** Mehrere Sitzungen ändern gleichzeitig Namen: Wer eine Liste älter als einen Tag benutzt, überschreibt fremde Arbeit.
+- **Nach dem Umbenennen melden:** Geänderte Adressen an Bing geben (`nachtlauf-2712/werkzeug/landeseiten/melden.mjs`). ChatGPT sucht über Bing und zeigt sonst den alten Namen.
+- **Weiterleitungen nie auf «alle Produkte»:** 722 alte Adressen zeigen jetzt auf passende Kategorien.
+- **Nicht anfassen:** `damen-clutches`, `sternenhimmel-projektoren`, `katzen-haengematten` (Sitzung «Wachstum»).
+
 ## Claude · Anime-Werkstatt, Stand 28.12.2026
 - Neu: Anleitung `.claude/skills/anime-machen`, Werkzeuge `tools/anime/` (eigene Zeichnungen aus Code, Umbau von KI-Filmen in gezeichneten Look, Geräusche). Kein KI-Dienst, keine Kosten.
 - «Ein Schlag» in gemalter Fassung: 14 Schlüsselbilder von Geminis Bildmodell, belebt mit Code (`tools/anime/ein-schlag-gemalt/`). Das Gratis-Bildkontingent bei Cloudinary (50) ist aufgebraucht: bitte dort keine Bilder bestellen, ohne den Besitzer zu fragen.
