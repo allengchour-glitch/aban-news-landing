@@ -81,7 +81,8 @@ def unterricht(browser, soll, revision):
         for ziel, auswahl in (("queen", "#fSchritte #fZeigen"), ("song", "#fSongSuche"),
                               ("anpassen", "#fzStil"), ("zupfen", "[data-zupf=zupfen]"),
                               ("kurz", "#fKurzwechselbass"), ("stimmen", "#ftStart"),
-                              ("saiten", "#fSaiten .dsTab"), ("heute", "#fkModus [data-auswahl=heute][aria-pressed=true]"),
+                              ("saiten", "#fSaiten .dsTab"), ("stunde", "#fPersLos"),
+                              ("heute", "#fkModus [data-auswahl=heute][aria-pressed=true]"),
                               ("uebungen", "#fkListe [data-kurs=wechselbass]")):
             r = seite.goto(DOMAIN + PFAD + "?daniel=" + ziel, wait_until="domcontentloaded")
             pruefe(r and r.status == 200 and versionen(r.text()) == soll, "Direktlink fehlt oder veraltet " + ziel)
@@ -95,6 +96,25 @@ def unterricht(browser, soll, revision):
                 seite.tap("#fTabWahl")
                 pruefe(seite.locator("#fSaiten").is_hidden(), "Zurück zur Handkamera fehlgeschlagen")
                 print("::notice::Griffbrett, Tabulatur und Einzelschritt erreichbar")
+            if ziel == "stunde":
+                pruefe(seite.evaluate("!Sound.kontext()"), "Tonstart vor der persönlichen Stunde")
+                seite.locator("#fSaiten .dsHand").wait_for()
+                seite.locator("#fLauf").wait_for()
+                seite.tap("#fGeist")
+                pruefe(seite.get_attribute("#fGeist", "aria-pressed") == "false", "Geisterhand bleibt an")
+                seite.tap("#fGeist")
+                seite.tap("#fDauer")
+                seite.select_option("#fPlanArt", "finger")
+                seite.select_option("#fPlanMin", "20")
+                seite.tap("#fPlanLos")
+                seite.locator("#fokus.spielzeit #fLauf").wait_for()
+                seite.tap("#fTeile button[aria-label=Duett]")
+                seite.locator("#fokus.fDuett.spielzeit #fLauf").wait_for()
+                seite.tap("#fPersLos")
+                seite.goto(DOMAIN + PFAD + "?daniel=weiter", wait_until="domcontentloaded")
+                seite.locator("#fPersLos span:text-is('Fortsetzen')").wait_for()
+                pruefe("Duett · Fingerstyle" in seite.inner_text("#fLektion"), "Persönliche Übung verloren")
+                print("::notice::Geisterhand, laufende Tabs, 20 Minuten Fingerstyle und Fortsetzen im Duett geprüft")
             if ziel == "heute":
                 for stufe in ("einstieg", "aufbau", "profi"):
                     seite.select_option("#fkStufe", stufe)

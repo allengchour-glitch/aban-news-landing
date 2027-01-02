@@ -8,7 +8,7 @@
   display:flex;align-items:center;gap:clamp(6px,2cqw,14px);padding-inline:2px;
   line-height:1.12;font-size:clamp(12px,3.7cqw,17px);text-shadow:0 1px 6px #000a;
 }
-#fSaiten .dsGriff{font-size:clamp(19px,5.85cqw,25px);font-weight:820;color:#9de9ce}
+#fSaiten .dsGriff{white-space:nowrap;font-size:clamp(19px,5.85cqw,25px);font-weight:820;color:#9de9ce}
 #fSaiten .dsKapo{font-size:.9em;font-weight:680;color:#e2d3c4;white-space:nowrap}
 #fSaiten .dsKapo:empty{display:none}
 #fSaiten .dsHinweis{margin-left:auto;text-align:right;color:#ffe1a1;font-weight:680;text-wrap:balance}
@@ -24,3 +24,16 @@
 }
 #fSaiten .dsSpur{position:relative;min-height:0;overflow:hidden;border-radius:12px}
 #fSaiten .dsStrich{position:absolute;bottom:0;right:10px;height:3px;background:#c26d20;transform-origin:left}
+#fSaiten .dsBild,#fSaiten .dsHand{grid-area:2/1}
+#fSaiten .dsHand{
+  display:block;width:100%;height:100%;min-width:0;min-height:0;
+  pointer-events:none;border-radius:10px
+}
+#fSaiten .dsBlick{
+  display:block;border-radius:999px;background:#263954;color:#c5deff;
+  font-size:.91em;font-weight:780;line-height:1.35;padding:2px .65em;white-space:nowrap
+}
+#fSaiten .dsBlick:empty{display:none}
+@container (width < 460px){
+  #fSaiten .dsKopf{min-height:2.24em}
+}

@@ -1,0 +1,126 @@
+/* Startkarte und laufende persönliche Stunde */
+#fokus #fEigene,#fokus #fPersZu,#fokus #fGeist{display:none}
+#fokus.fEinstieg:not(.einzeln) #fEigene{
+ display:flex;gap:1px;align-items:stretch;padding:4px;background:#183f35;color:var(--papier);border-radius:16px;
+ min-width:0
+}
+#fokus #fEigene button{border-radius:12px;min-width:0;min-height:44px}
+#fokus #fMeine{padding:6px 8px;flex:1;display:grid;grid-template-columns:auto 1fr;gap:1px 11px;justify-items:start;background:transparent;text-align:left}
+#fokus #fMeine svg{grid-row:1/3;padding:7px;width:34px;height:34px;color:#15362e;background:var(--mint);border-radius:100%}
+#fokus #fMeine span{color:#fff;font-size:16px;font-weight:800;line-height:1.16}
+#fokus #fMeine small{font-size:12px;font-weight:580;line-height:1.3;color:#abe2d0}
+#fokus #fPlanen{padding:0 14px;font-size:13px;font-weight:760;color:var(--papier);background:#31574d}
+#fokus #fEigene button:hover{background:#356653}
+#fokus #fZeit{display:flex;gap:15px;align-items:center;justify-content:space-between}
+#fokus #fTeile{display:flex;flex:auto;gap:5px}
+#fokus #fTeile button{min-width:20px;min-height:34px;background:transparent;padding:0;flex:1}
+#fokus #fTeile button:before{content:'';display:block;border-radius:6px;height:6px;width:100%;background:#3d5b52}
+#fokus #fTeile button.vorher:before{background:#89dec6}
+#fokus #fTeile button[aria-current=true]:before{background:#ffbf78}
+#fokus #fTeile button:hover:before{background:#fff}
+#fokus #fDauer{font:740 15px/1 Manrope,system-ui;font-variant-numeric:tabular-nums;background:#253f37;color:#fff6df;min-height:37px;padding:0 12px;gap:4px;border-radius:12px}
+#fokus #fDauer svg{width:17px;stroke-width:2px}
+#fokus.fPersAn #fPult :is(#fWege,#fTabKurs,#fStimmen,#fEinfach,.fTasten,#fLangsam,#fZupfHinweis,#fForm,#fEigene){display:none}
+#fokus.fPersAn:not([hidden]) #fPult{
+ background:#142c25;color:var(--papier);display:flex;flex-direction:column;align-items:stretch;
+ padding:clamp(17px,2vw,31px);border-radius:22px;gap:12px;box-shadow:inset 0 0 0 1px #2a493d
+}
+#fokus.fPersAn #fPult>*{flex:none}
+#fokus.fPersAn #fPult #fAktion{margin:4px 0 14px;text-align:left;text-shadow:none}
+#fokus.fPersAn #fPult #fAktion #fText{margin:10px 0 0;min-height:0;color:#d5e4de}
+#fokus.fPersAn #fPult #fLektion{font-size:14px}
+#fokus.fPersAn #fPult #fTitel{font:500 clamp(32px,3.3vw,55px)/1.12 Georgia,serif;letter-spacing:-.045em}
+#fokus #fStundentasten,#fokus #fOhren{display:flex;gap:6px}
+#fokus #fStundentasten button,#fokus #fOhren button{border-radius:13px;background:#2c493e;min-height:50px;padding:0 12px;font-weight:770;font-size:14px;white-space:nowrap}
+#fokus #fStundentasten #fPersLos{flex:auto;background:var(--mint);color:#12382a;font-size:16px}
+#fokus #fStundentasten #fPersLos svg{fill:currentColor;stroke:none;width:15px;flex:none}
+#fokus #fStundentasten #fPersWeiter,#fokus #fStundentasten #fPersNochmal{padding:0;width:44px;min-width:41px}
+#fokus #fStundentasten #fPersWeiter svg{fill:currentColor;stroke:none}
+#fokus #fStundentasten button:hover,#fokus #fOhren button:hover{background:#ffdaa3;color:#132c23}
+#fokus.fPersAn #fFuss{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;border-top:1px solid #355246;padding-top:9px}
+#fokus.fPersAn #fFuss :is(#fPersZu,#fGeist,#fMikro){display:flex;min-height:38px;font-size:13px;line-height:1.17;letter-spacing:-.01em;white-space:normal;margin:0;padding:0 8px;background:#1d392f;border-radius:11px}
+#fokus.fPersAn #fFuss #fGeist[aria-pressed=true]{color:#b9e8ff;background:#214a51}
+#fokus.fPersAn #fFuss #fMikro{font-size:0;padding:0 10px;gap:6px}
+#fokus.fPersAn #fFuss #fMikro span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#fokus.fPersAn #fFuss #fMikro:after{content:'Mikro aus';font-size:13px}
+#fokus.fPersAn #fFuss #fMikro[aria-pressed=true]:after{content:'Mit Mikro'}
+#fokus.fPersAn #fFuss #fMikro.aktiv:after{content:'Mikro an'}
+#fokus.fPersAn.fFrei #fFuss #fMikro{display:none}
+#fokus #fOhrschutz{z-index:1;grid-area:2/1/4/2;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+ background:radial-gradient(ellipse at 50% 38%,#225343,#102820 78%);color:var(--papier)}
+#fokus #fOhrschutz strong{font:500 clamp(28px,4vw,45px)/1.15 Georgia,serif}
+#fokus #fOhrschutz svg{width:54px;height:54px;color:var(--honig)}
+#fokus.fBlind #fBild,#fokus.fBlind #fSaiten,#fokus.fBlind #fTitel{visibility:hidden}
+#fokus #fOhren button{flex:1}
+#fokus #fOhren #fAufloesen{color:#142e22;background:var(--honig)}
+#fokus #fPlanForm{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px;margin-top:8px}
+#fokus #fPlanForm label{display:grid;gap:5px;min-width:0;font-size:14px;color:#c0dbcf}
+#fokus #fPlanForm :is(label:last-of-type,p,button){grid-column:1/-1}
+#fokus #fPlanForm select{height:50px;min-width:0;width:100%;color:#fff;background:#203f34;border:1px solid #426556;padding:0 9px;border-radius:12px;font:650 16px Manrope,system-ui}
+#fokus #fPlanForm #fPlanLos{text-align:center;justify-content:center;color:var(--tinte);background:var(--mint);font-size:17px}
+@media(max-width:1100px){
+ #fokus #fStundentasten button,#fokus #fOhren button{min-height:44px;font-size:13px;padding:0 8px}
+ #fokus #fStundentasten #fPersLos{font-size:14px;gap:6px}
+ #fokus.fPersAn #fFuss :is(#fPersZu,#fGeist,#fMikro){font-size:12px;padding-inline:6px}
+}
+@media(max-width:929px) and (min-height:531px),(max-width:620px){
+ #fokus.fPersAn:not([hidden]) #fPult{padding:5px 11px 7px;gap:5px;max-height:clamp(221px,32dvh,270px);border-radius:16px}
+ #fokus.fPersAn #fPult #fAktion{margin:0 0 4px}
+ #fokus.fPersAn #fPult #fAktion #fText{font-size:13px;margin:4px 0 0;line-height:1.28}
+ #fokus.fPersAn #fPult #fAktion #fTitel{font:750 21px/1.14 Manrope,system-ui;letter-spacing:-.03em}
+ #fokus.fPersAn #fPult #fAktion #fLektion{font-size:12px}
+ #fokus #fDauer{min-height:34px;font-size:14px}
+ #fokus.saitenAn.fEinstieg #fEigene{order:-1}
+ #fokus.saitenAn.fEinstieg #fPult{max-height:clamp(205px,32dvh,280px)}
+ #fokus.saitenAn.fEinstieg #fEigene{padding:0;background:#24463c}
+ #fokus.saitenAn.fEinstieg #fMeine{padding-block:4px}
+ #fokus.saitenAn.fEinstieg #fMeine svg{width:28px;height:28px}
+ #fokus.saitenAn.fEinstieg #fMeine span{font-size:14px}
+ #fokus.fPersAn #fPult #fFuss{gap:3px;flex-wrap:nowrap;justify-content:space-between}
+ #fokus.fPersAn #fPult #fFuss #fMikro{min-height:38px}
+}
+@media(max-width:380px),(max-height:530px){
+ #fokus.fPersAn #fPult #fFuss :is(#fGeist,#fPersZu,#fMikro),#fokus.fPersAn #fFuss #fMikro:after,#fokus.fPersAn #fFuss #fMikro[aria-pressed=true]:after{font-size:11px;padding-inline:4px}
+ #fokus #fStundentasten #fPersLos svg{display:none}
+ #fokus #fStundentasten #fPersLos{font-size:13px}
+ #fokus #fStundentasten button{padding-inline:6px}
+ #fokus #fMeine{gap:0 7px}
+ #fokus #fMeine span{font-size:14px}
+}
+@media(max-height:530px) and (min-width:621px){
+ #fokus.fPersAn:not([hidden]) #fPult{padding:8px;gap:4px}
+ #fokus.fPersAn #fPult #fAktion{margin-bottom:3px}
+ #fokus.fPersAn #fPult #fTitel{font:750 20px/1.16 Manrope,system-ui}
+ #fokus.fPersAn #fPult #fAktion #fText{font-size:13px;line-height:1.27;margin-top:3px}
+ #fokus.fPersAn #fFuss{gap:3px;margin:0;padding:0}
+ #fokus #fOhrschutz{grid-area:2/1/3/2}
+}
+#fokus.fPersAn:not([hidden]) #fPult #fFuss #fTabKurs{display:none}
+#fokus #fTeile button{border:0;box-shadow:none;border-radius:0}
+#fokus #fTeile button:before{height:5px}
+#fokus.fPersAn #fPult #fFuss #fPersZu{white-space:nowrap}
+#fokus.fPersAn #fPult #fFuss #fMikro{white-space:nowrap}
+#fokus.fPersAn #fPult #fFuss #fMikro:after{padding:0}
+@media(max-width:620px) and (max-height:720px){
+ #fokus.fPersAn.saitenAn{grid-template-rows:auto minmax(32px,1fr) clamp(188px,37dvh,260px) auto;gap:5px;padding-block:5px}
+ #fokus.fPersAn:not([hidden]) #fPult{padding:4px 7px 6px;gap:3px;max-height:clamp(188px,39dvh,248px)}
+ #fokus.fPersAn #fPult #fAktion #fText{font-size:12px;line-height:1.2}
+ #fokus.fPersAn #fPult #fAktion #fTitel{font-size:18px}
+ #fokus.fPersAn #fPult #fAktion #fLektion{font-size:11px}
+ #fokus.fPersAn #fPult #fFuss button{min-height:34px}
+ #fokus #fDauer,#fokus #fTeile button{min-height:30px}
+ #fokus.saitenAn #fSaiten .dsSpiel{gap:3px}
+}
+#fokus #fEigene #fBandFrei{font-size:13px;line-height:1.2;padding:0 10px;color:#ffe4b7;max-width:76px;white-space:normal;background:transparent;border:0}
+#fokus #fEigene #fBandFrei:hover{background:#31574d}
+#fokus #fTeile button{flex-direction:column;gap:4px;font-size:11px;font-weight:630;color:#a1b9af;min-width:0;letter-spacing:-.02em}
+#fokus #fTeile button[aria-current=true]{color:#ffcb8f}
+#fokus.fPersAn.fDuett #fPult #fFuss #fMikro{display:none}
+@media(max-width:375px),(max-height:530px){
+ #fokus #fEigene #fBandFrei{padding:0 5px;font-size:12px;max-width:60px}
+ #fokus #fEigene #fMeine span{font-size:13px}
+ #fokus #fEigene #fMeine small{font-size:11px}
+ #fokus #fPlanen{font-size:12px;padding-inline:6px}
+ #fokus #fZeit{gap:7px}
+ #fokus #fTeile button{font-size:10px}
+}

@@ -15,6 +15,7 @@ uniform vec3 centre,axisX,axisY;
 uniform float width,aspect,shadowScale,perspektive;
 uniform int mode,part;
 uniform vec4 snap;
+uniform float saitenzug;
 uniform mat4 pose;
 uniform vec4 saiten[6]; // Länge, Grundschwingung, Tiefenschwingung, Licht
 uniform vec4 belichtung[6]; // Halbe Schwingungsbreite je Mode
@@ -44,6 +45,13 @@ void main() {
       float hub=ton.x*(ton.w+.055*spiel+.09*stark);
       world.yz+=normal.yz*hub;
       if(!bewegungsspur)markierung=ton.xyz;
+    }
+    // Beim Ganzton-Bending und Vibrato bleibt H an Steg und Sattel
+    // verankert. Die drei Finger führen die Saite gemeinsam.
+    if(index==1 && saitenzug>0.){
+      world.y+=saitenzug*clamp(min(x/55.24,(64.8-x)/2.89),0.,1.);
+      float slope=x<55.24?1./55.24:(x>61.91?-1./2.89:0.);
+      localNormal.x-=saitenzug*slope*normal.y;
     }
     // Gezogene Basssaite mit festem Steg, Kontaktpunkt und Sattel.
     if(index==5){
@@ -2117,7 +2125,7 @@ function create(canvas){
    }
    const bg=program(backgroundV,backgroundF),main=program(vertex,surface);
    const depth=program(vertex,'#version 300 es\nprecision highp float;void main(){}');
-   const loc=p=>Object.fromEntries(['lernspur[0]','bewegungsspur','belichtung[0]','saiten[0]','obersaite[0]','anschlag[0]','centre','axisX','axisY','width','aspect','perspektive','mode','part','shadowScale','depthMap','pose','quality','snap','pulse','hue','blick','ausdruck'].map(k=>[k,gl.getUniformLocation(p,k)]));
+   const loc=p=>Object.fromEntries(['lernspur[0]','bewegungsspur','belichtung[0]','saiten[0]','obersaite[0]','anschlag[0]','centre','axisX','axisY','width','aspect','perspektive','mode','part','shadowScale','depthMap','pose','quality','snap','saitenzug','pulse','hue','blick','ausdruck'].map(k=>[k,gl.getUniformLocation(p,k)]));
    const mainU=loc(main),shadowU=loc(depth);
    function upload(target,array,dynamic){
      const b=gl.createBuffer();
@@ -2546,6 +2554,7 @@ function create(canvas){
        gl.useProgram(shadow?depth:main);
        const u=shadow?shadowU:mainU;
        gl.uniform1i(u.mode,(full?2:0)+(shadow?1:0));
+       gl.uniform1f(u.saitenzug,options.saitenzug||0);
        gl.uniform4fv(u['lernspur[0]'],lernspur);
        gl.uniform1i(u.bewegungsspur,0);
        gl.uniform4fv(u['saiten[0]'],schwingung);
