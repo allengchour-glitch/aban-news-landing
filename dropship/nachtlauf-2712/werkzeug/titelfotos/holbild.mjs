@@ -1,0 +1,2 @@
+// Ein Foto eines Artikels in voller Grösse laden: node holbild.mjs handle Medien-Ziffern aus.jpg   (nur lesend)
+import {g} from '../tk/g.mjs';import fs from 'fs';const [h,i,z]=process.argv.slice(2);const {p}=await g('query($h:String!){p:productByHandle(handle:$h){media(first:60){nodes{id ... on MediaImage{image{url width height}}}}}}',{h});const m=p.media.nodes.find(x=>x.id.endsWith('/'+i));const r=await fetch(m.image.url);fs.writeFileSync(z,Buffer.from(await r.arrayBuffer()));console.log(m.image.width,m.image.height,z);

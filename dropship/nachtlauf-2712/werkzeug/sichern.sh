@@ -179,3 +179,7 @@ for f in umz5_tag.json umz5_kat.json shark_va.json kvq_tit.json kvq_on.json zk_t
 # Grosse Vorher-Listen nicht jedes Mal ganz neu ablegen (je 6 MB im Verlauf), sondern nur die neuen Zeilen als Teilstueck
 teil(){ f=$1; D=$Z/sicherung; (cd $Z && git checkout -q -- sicherung/$f.gz); alt=$(cat $D/$f.gz $(ls $D/$f.teil-*.gz 2>/dev/null) | gzip -dc | wc -l); neu=$(wc -l < $f); [ $neu -gt $alt ] && tail -n +$((alt+1)) $f | gzip -9 -n -c > $D/$f.teil-$(date -u +%m%d%H%M).gz; echo "$f alt $alt neu $neu"; }
 teil klein-vorher.jsonl; teil optname-vorher.jsonl
+# Ergaenzung 02.01. gegen 01:40 Zuerich: weitere 24 Kategorien, vierter Fotovergleich, fremde Schriftzuege
+cp kolwegliste.mjs menutitel.mjs $Z/werkzeug/landeseiten/; cp schriftweg.py galocr.py varbild.mjs holbild.mjs $Z/werkzeug/titelfotos/; cp ereig.mjs stich.mjs $Z/werkzeug/lieferbar/
+for f in kwl1.json mt9.json e5_tit.json e5_eb.json fn2.json bw41.json lwq_tit.json lwq_on.json lwq_eb.json va44.json umz7_tag.json umz7_kat.json hb_tag.json hb_tit.json fn3.json vm21.json bw42.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+[ -f kollweg-vorher.json ] && cp kollweg-vorher.json $Z/sicherung/; for f in menu-vorher-*.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done

@@ -444,3 +444,17 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 92. **Der Name der Ausführung schlägt den Titel.** «8inch moon disc» ist ein Teller, auch wenn darüber «Geschirrset» steht.
 93. **«kg» kann ein chinesisches Pfund (0,5 kg) sein.** Springt eine Grössenreihe von 3,5 auf 8 kg, ist die Einheit falsch übersetzt.
 94. **Lücken bleiben offen sichtbar:** Steht beim Lieferanten nur noch ein Teil der Ausführungen, die fehlenden nicht bestellbar machen statt den Artikel zu löschen.
+
+**Teil 19 (ab 01:15 Zürich, 02.01.): 24 weitere Kategorien, eine doppelte Kategorie, vierter Fotovergleich**
+
+- **Doppelte Kategorie aufgelöst:** Alle 71 Artikel von `malen-nach-zahlen` standen auch in `malen-nach-zahlen-sets` (176). Der Menüpunkt zeigt jetzt auf die grössere, die kleinere leitet weiter (`kolwegliste.mjs`, Rückweg mit `ZURUECK=1`; Menüstand vorher in `sicherung/menu-vorher-…`).
+- **Kategorien:** Umhängetaschen Herren, Figuren, Aufbewahrungsbeutel, Blusen, Vorhänge, Golf, Yogamatten, Pumps, Armreife, Vintage-Schmuck, Lederarmbänder, Gürtel, Haltungsgurte, Badematten, Leinenkleider, Sofabezüge, Schlösser, Konsolenzubehör, Nail-Art, Tierhilfen, Schmuckaufbewahrung, Giessformen, PC-Gaming: 207 Namen, 21 Texte, rund 110 Artikel mit lesbarer Auswahl. Aus «Modell 1» bis «Modell 9» wurden neun Frösche, aus «Muster 12» ein «Sitzbezug» statt einer ganzen Husse.
+- **Falsch benannt:** Eine «Damenbluse» war ein Herrenhemd, eine «lange Hose» ein Rock, ein «Vakuumbeutel» eine Pumpe, eine «Bambusmatte» aus Kunststoff, ein Lederarmband «mit Edelsteinen» ohne Stein.
+- **Vierter Fotovergleich** (419 Artikel): 109 Titelfotos, 11 Namen, 9 Texte. Ein «Dampfkochtopf» war ein Suppentopf mit nachgeahmtem Markenzeichen, ein «LED-Anhänger» ein ganzes Hunde-Set.
+- **Fremde Schriftzüge auf Fotos:** Bei einer Umhängetasche stand in fast jedem Bild ein Luxusname auf der Unterlage. `schriftweg.py` entfernt solche Schrift von heller Fläche, `galocr.py` liest Schrift auf allen Galeriefotos. Der frühere Lauf kannte nur das Titelfoto.
+- **Adressen ändern sich:** Eine andere Sitzung nimmt «leder» aus Adressen, wo es nicht stimmt, mit Weiterleitung. Wer mit Listen nach Adresse arbeitet, findet solche Artikel danach nicht mehr: über die Artikelnummer oder die Weiterleitung suchen, nicht als gelöscht melden.
+
+95. **«Nicht gefunden» heisst nicht gelöscht.** Erst Artikelnummer und Weiterleitungen prüfen, dann die Ereignisliste (`ereig.mjs`).
+96. **Das Datenblatt erklärt Buchstaben oft am Ende.** «A: 20 weisse Steine, F: 5 Farbwechsel-Steine» stand im Text, im Shop hiess es «Modell A».
+97. **Zweite Wahl steht im Foto:** «Printing and dyeing defects» neben einer Yogamatte heisst Ware mit Druckfehler.
+98. **«Same style» im englischen Namen ist eine Warnung:** Der Topf «im gleichen Stil» trug ein nachgeahmtes Zeichen.
