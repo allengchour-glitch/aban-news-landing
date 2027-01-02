@@ -329,5 +329,9 @@ cp hl/nn_info.py hl/nn3_bau.py hl/nn3_lese.mjs $Z/werkzeug/auswahl/
 cp hl/katerste.mjs hl/fasnkat.mjs hl/poolkat.mjs hl/poolneu.mjs hl/themelesen.mjs hl/themekopie.mjs hl/vorschau.cjs hl/startlinks.cjs $Z/werkzeug/kategorie/
 for f in nn3_sa nn3_mo nn3_kf nn3_kf2 nn3_tg nn3_gk nn3_eb nn3_on; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 20:45 Zuerich: Uhren, falsche Mengen
+mkdir -p $Z/werkzeug/wahrheit; cp hl/mengenpruef.py hl/mengenpruef2.py $Z/werkzeug/wahrheit/; cp hl/nn4_bau.py $Z/werkzeug/auswahl/
+for f in nn4_sa nn4_mo nn4_kf nn4_tg nn4_gk nn4_gk2 mg_mo2 mg_sa2 mg_kf2 mg_kf3 mg2_tg mg2_gk mg3_mo mg3_on mg3_tg mg3_gk mg4_sa mg4_on mg4_kf; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
