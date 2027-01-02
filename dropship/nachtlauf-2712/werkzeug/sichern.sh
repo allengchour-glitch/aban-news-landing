@@ -241,5 +241,11 @@ for f in gk_on.json gr_on.json gr_st.json gr_bw.json gr_eb.json le_st.json mr4.j
 for f in le_kol le_tag gr_tg sm_tg sm_tg2 sm_tg3 el_p1 el_p2 schuh_tg; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
 [ -f kolregel-vorher.jsonl ] && gzip -9 -n -c kolregel-vorher.jsonl > $Z/sicherung/kolregel-vorher.jsonl.gz
 for f in va61 va62 va63 va64; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
+# Ergaenzung 02.01. gegen 08:40 Zuerich: alle Artikel mit bis zu sechs Ausfuehrungen benannt (kz1b bis kz1g)
+cp hl/kzkeys.py hl/kzrest.py hl/titdopp.py modetext.mjs sachtext.mjs $Z/werkzeug/kuerzel/
+for f in kz1b_n kz1c_n kz1d_n kz1e_n kz1f_n kz1g_n; do [ -f hl/$f.txt ] && gzip -9 -n -c hl/$f.txt > $Z/listen/$f.txt.gz; done
+for f in kz1b_on.json kz1b_st.json kz1c_on.json kz1c_st.json kz1d_on.json kz1d_st.json kz1e_on.json kz1e_st.json kz1f_on.json kz1f_st.json kz1g_on.json kz1g_st.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+[ -f hl/um_kz_plan.json ] && gzip -9 -n -c hl/um_kz_plan.json > $Z/listen/um_kz_plan.json.gz
+for f in va65 va66 va67; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
