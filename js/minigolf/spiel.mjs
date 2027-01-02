@@ -1,4 +1,4 @@
-import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
+import {spielMusik} from '../spiel-musik.mjs?v=780824a19a5c';
 import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt,ballkontakt,uebung} from './physik.mjs?v=9fabcab20f1f';
 import {szene,farben} from './bild.mjs?v=97aafbee3945';
 import {geraeusch} from './klang.mjs?v=3';

@@ -1,4 +1,4 @@
-import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
+import {spielMusik} from '../spiel-musik.mjs?v=780824a19a5c';
 import {arena} from './arena.mjs?v=2f6b02c3cda5'
 import {pokal,verbuchen,tabelle,runde,laender,staedte} from './pokal.mjs?v=b9e855ac9750'
 import {neu,tick,schuss,gegner,hz,vorschau} from './scheiben.mjs?v=42581acd3384'
