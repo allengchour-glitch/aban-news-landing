@@ -115,3 +115,40 @@ Startseiten-Pools. Nichts gesperrt. Ein Namensmuster ist ein Vorfilter, kein Urt
 ## Ungemessen
 Ob das Sperren der zehn Seiten die echten Kategorien im Index besser stellt. Crawl-Budget
 ist bei 65 709 Produkten plausibel ein Thema, aber von hier nicht messbar.
+
+---
+
+# Nachtrag 2.1.2027 abends: die Agenten-Schnittstelle läuft, und sie kann kaufen
+
+Der Befund oben hielt fest, dass `/.well-known/ucp` antwortet. Jetzt auch gemessen, **was**
+dahinter steht. Der MCP-Endpunkt `https://luxestyle.ch/api/ucp/mcp` antwortet auf
+`tools/list` und bietet **14 Werkzeuge**:
+
+| Gruppe | Werkzeuge |
+|---|---|
+| Suchen und Ansehen | `search_catalog`, `lookup_catalog`, `get_product` |
+| Warenkorb | `create_cart`, `get_cart`, `update_cart`, `cancel_cart` |
+| **Kaufen** | `create_checkout`, `get_checkout`, `update_checkout`, **`complete_checkout`**, `cancel_checkout` |
+| Danach | `get_order`, `ask_business` |
+
+→ **Der Agenten-Kaufweg ist technisch offen.** Ein Assistent kann im Namen einer Kundin
+suchen, in den Warenkorb legen und den Kauf abschliessen, ohne dass jemand die Seite öffnet.
+Für den Shop ist das der Kanal, über den ohnehin am meisten verkauft wird (ChatGPT, 6 von 19
+Käufen seit dem 5.12.) — er ist also nicht nur auffindbar, sondern bedienbar.
+
+## Was von hier NICHT prüfbar ist
+Ein Aufruf von `search_catalog` wird abgewiesen:
+
+> `UCP discovery failed` · `profile_unreachable` · «Unable to fetch agent profile: Http error»
+
+Die Schnittstelle verlangt im Feld `meta.ucp-agent.profile` die **erreichbare Adresse eines
+Agentenprofils** und holt sie ab. **Das ist richtig so, kein Mangel:** der Shop prüft, wer
+fragt, bevor er einen Kaufweg öffnet. Diese Sitzung hat kein solches Profil und soll auch
+keines veröffentlichen.
+
+**Offen bleibt damit, was ChatGPT als Suchergebnis wirklich sieht** — Reihenfolge, Preise,
+Verfügbarkeit, und ob die Texte dort sinnvoll ankommen. Wer das messen will, braucht ein
+echtes, veröffentlichtes Agentenprofil; ohne das ist jede Aussage darüber eine Vermutung.
+
+**Nicht verwechseln:** Die Produktseiten bleiben für diese Sitzung gesperrt (Cloudflare, 429).
+Erreichbar waren nur `robots.txt`, `agents.md`, die Sitemap und die UCP-Dateien.
