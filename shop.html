@@ -97,7 +97,8 @@
       });
       return Array.from(karten.values(),function(karte){
         var p=karte.produkt;
-        if(!karte.mehrdeutig && p.buy===karte.ziel && links.get(p.buy)===1
+        if(!karte.mehrdeutig && (!('available' in p)||p.available===true)
+           && p.buy===karte.ziel && links.get(p.buy)===1
            && (!bisher||!bisher.has(p.buy)||bisher.get(p.buy)===p.slug)
            && typeof p.title==='string' && p.title.trim()
            && typeof p.price==='string' && /^(?:[A-Z]{3} |€|\$)\d+(?:\.\d{2})?$/.test(p.price))return p;

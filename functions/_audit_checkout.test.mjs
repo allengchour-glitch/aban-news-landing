@@ -99,6 +99,9 @@ for (const zentral of ['https://demo.invalid/zentral-audit?quelle=demo#kauf', ' 
 
 for (const [name, katalog] of [
   ['Leerer Katalog', []],
+  ['Gesperrt mit altem Link', [{ ...own, available:false }]],
+  ['Freigabe unklar', [{ ...own, available:null }]],
+  ['Freigabe als Text', [{ ...own, available:'true' }]],
   ['Kein eigenes Produkt', [{ slug: 'anderes-produkt', buy: own.buy }]],
   ['Andere Schreibweise des Slugs', [{ ...own, slug: 'KI-Sichtbarkeit-Audit' }]],
   ['Slug nur als Teilstring', [{ ...own, slug: 'ki-sichtbarkeit-audit-demo' }]],

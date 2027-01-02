@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schreibt DE-Suchliste, EN-Bundleangebot und Ersatzanzeigen aus eigenen Shop-Katalogen.
+"""Schreibt Suchangebote und Ersatzanzeigen aus den eigenen Shop-Katalogen beider Sprachen.
 
 Ersatzkatalog und Suchmaschinenliste dürfen nicht vom regulären Shop abweichen. Der bestehende
 Stripe-Katalogworkflow ruft dieses Werkzeug nach dem Abgleich auf; es selbst liest nur lokale Dateien.
@@ -31,7 +31,7 @@ def itemlist(produkte: list) -> str:
     items = []
     for p in produkte:
         betrag, waehrung = preis(p.get("price", ""))
-        if not p.get("buy") or not betrag:
+        if p.get("available", True) is not True or not p.get("buy") or not betrag:
             continue  # nur Kaufbares mit bestätigtem Stripe-Link
         items.append({"@type": "ListItem", "position": len(items) + 1, "item": {
             "@type": "Product", "name": p["title"], "description": p.get("desc", ""),
@@ -56,15 +56,13 @@ def neu_schreiben(html: str, produkte: list) -> str:
 
 
 def en_angebote_schreiben(html: str, produkte: list) -> str:
-    """Bundle abgleichen und nicht kaufbare Angebote entfernen; übrigen Umfang erhalten."""
-    bundles = [p for p in produkte if p.get("bundle")]
-    ziel = {p["title"]: p for p in bundles}
-    if len(ziel) != len(bundles):
-        raise ValueError("Bundle-Titel nicht eindeutig")
+    """Eigene Kaufziele abgleichen und die redaktionellen Texte erhalten."""
     b = _itemlist_block(html)
     daten = json.loads(b.group(2))
     alle = {p["title"]: p for p in produkte}
-    gefunden = {name: 0 for name in ziel}
+    if len(alle) != len(produkte):
+        raise ValueError("Englischer Produkttitel nicht eindeutig")
+    gefunden = {name: 0 for name in alle}
     for eintrag in daten.get("itemListElement", []):
         produkt = eintrag.get("item", {})
         name = produkt.get("name")
@@ -72,28 +70,25 @@ def en_angebote_schreiben(html: str, produkte: list) -> str:
             if produkt.get("offers"):
                 raise ValueError("Suchangebot ohne eigene Katalogzuordnung")
             continue
-        if name in ziel:
-            gefunden[name] += 1
+        gefunden[name] += 1
         quelle = alle[name]
-        if not quelle.get("buy"):
+        if quelle.get("available", True) is not True or not quelle.get("buy"):
             produkt.pop("offers", None)
-            if name not in ziel:
+            if not quelle.get("bundle"):
                 produkt["description"] = quelle.get("desc", "")
             continue
-        if name not in ziel and "offers" in produkt:
-            continue
-        if name not in ziel:
+        if not quelle.get("bundle") and "offers" not in produkt:
             produkt["description"] = quelle.get("desc", "")
         text = quelle.get("price", "")
         if not isinstance(text, str) or not re.fullmatch(r"\s*(CHF|€|\$|[A-Z]{3})\s*\d+(?:\.\d{1,2})?\s*", text):
-            raise ValueError("Bundle-Preis nicht prüfbar")
+            raise ValueError("Englischer Angebotspreis nicht prüfbar")
         betrag, waehrung = preis(text)
         angebot = produkt.setdefault("offers", {"@type": "Offer"})
         if not isinstance(angebot, dict) or angebot.get("@type") != "Offer":
-            raise ValueError("Bundle-Angebot nicht eindeutig")
+            raise ValueError("Englisches Angebot nicht eindeutig")
         angebot.update(price=betrag, priceCurrency=waehrung, url=quelle["buy"])
-    if any(anzahl != 1 for anzahl in gefunden.values()):
-        raise ValueError("Bundle nicht eindeutig in Suchdaten zugeordnet")
+    if any(anzahl > 1 or (anzahl == 0 and alle[name].get("bundle")) for name, anzahl in gefunden.items()):
+        raise ValueError("Englisches Produkt nicht eindeutig in Suchdaten zugeordnet")
     payload = json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return html[:b.start(2)] + payload + html[b.end(2):]
 

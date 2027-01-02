@@ -75,6 +75,16 @@ class TestBlock(unittest.TestCase):
         b = k.block("maler", P_OHNE)
         self.assertIn('href="/shop.html#kit-maler"', b)
         self.assertNotIn("buy.stripe.com", b)
+        self.assertNotIn("sofort herunterladen", b)
+        self.assertNotIn("Maler kaufen", b)
+
+    def test_gesperrter_artikel_auch_mit_altem_link_nur_zur_karte(self):
+        for sperre in (False, None, 'true'):
+            b = k.block("aerzte", {**P_KAUF, "available": sperre})
+            self.assertIn('href="/shop.html#kit-aerzte"', b)
+            self.assertNotIn("buy.stripe.com", b)
+            self.assertNotIn("sofort", b.lower())
+            self.assertNotIn("CHF", b)
 
     def test_slug_steht_als_datenattribut_fuer_den_preisabgleich(self):
         self.assertIn('data-kit-slug="aerzte"', k.block("aerzte", P_KAUF))

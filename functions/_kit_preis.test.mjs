@@ -40,8 +40,10 @@ function kasten(slug = 'demo', mitKnopf = true) {
     set(wert) { href = String(wert); },
   });
   const attrs = { 'data-kit-slug': slug, 'aria-label': 'Alter Titel kaufen' };
+  const zusage = { hidden:false };
   return {
-    knopf, attrs,
+    knopf, attrs, zusage,
+    querySelectorAll(sel) { return sel === '[data-kit-zusage]' ? [zusage] : []; },
     getAttribute(name) { return attrs[name]; },
     setAttribute(name, wert) { attrs[name] = wert; },
     querySelector() { return mitKnopf ? knopf : null; },
@@ -342,8 +344,24 @@ async function karten(liste, ok, ersatz = [beispiel]) {
   return grid.innerHTML;
 }
 const einzeln = aenderung => [{ ...beispiel, ...aenderung }];
+for (const available of [false, null, 'false', 'true', 1]) {
+  const liste = einzeln({ available });
+  const k = kasten();
+  k.knopf.href = beispiel.buy;
+  await lauf(liste, { kaesten: [k] });
+  pruefe(k.knopf.getAttribute('href') === '/shop.html#kit-demo' && !k.knopf.target &&
+    !k.knopf.textContent.includes('CHF') && k.zusage.hidden, 'Ratgeber ohne Direktkauf bei Sperre ' + available);
+  pruefe(!(await karten(null, false, liste)).includes(beispiel.buy), 'DE gesperrte Ersatzkarte ' + available);
+  const frei = einzeln({ available:true });
+  await lauf(frei, { kaesten: [k] });
+  pruefe(k.knopf.href === beispiel.buy && (await karten(frei, true, liste)).includes(beispiel.buy),
+    'Ratgeber und Shop nach ausdrücklicher Freigabe wieder kaufbar');
+}
 for (const [fall, liste] of [
   ['Rückzug', einzeln({ buy: '' })],
+  ['Gesperrt mit altem Link', einzeln({ available:false })],
+  ['Freigabe unklar', einzeln({ available:null })],
+  ['Freigabe als Text', einzeln({ available:'true' })],
   ['Fremddomain', einzeln({ buy: 'https://example.invalid/fremd' })],
   ['Relativer Pfad', einzeln({ buy: '/anderes-produkt' })],
   ['Falscher Linktyp', einzeln({ buy: [beispiel.buy] })],
@@ -543,6 +561,9 @@ for (const [positionen, erwartet] of [[[100, 920], '1,2'], [[100, 400], '1'], [[
 }
 for (const [fall, zeilen] of [
   ['Kennung doppelt', [enA, { ...enB, slug: enA.slug }]],
+  ['Gesperrt mit altem Link', [{ ...enA, available:false }]],
+  ['Freigabe unklar', [{ ...enA, available:null }]],
+  ['Freigabe als Text', [{ ...enA, available:'true' }]],
   ['Kennung zurückgezogen und aktiv', [{ ...enA, buy: '' }, enA]],
   ['Ziel doppelt', [enA, { ...enB, buy: enA.buy }]],
   ['Ziel mit Kampagne wiederverwendet', [{ ...enB, buy: enA.buy + '?utm_source=demo' }, enA]],

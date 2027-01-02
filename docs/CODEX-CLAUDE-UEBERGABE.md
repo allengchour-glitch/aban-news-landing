@@ -1,5 +1,32 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kaufziele nach einer Sperre abgleichen
+
+GEMESSEN am 02.01.2027. Bei den 390 deutschen Ratgeberkästen stimmten
+die vorhandenen Links mit dem Katalog überein. Nach einem simulierten
+Rückzug blieb der alte Link im kopierten HTML. In Kopien der öffentlichen
+Seiten blieb er bei ausdrücklicher Sperre auch mit JavaScript aktiv.
+Betroffen waren der deutsche und englische Shop, der Handwerksratgeber,
+der Budgetrechner und das Audit-Workbook. Kein Kundenfall belegt.
+
+Der Seitenbau aktualisiert nur markierte Kästen in `_site`. Ohne Kaufziel
+entfallen Kaufpreis und Sofortzusage. Fehlt der Artikel ganz, entfällt
+der Kasten. Der Browser berücksichtigt auch eine später gemeldete Sperre.
+Die englischen Suchangebote übernehmen Betrag, Währung und Link der
+eigenen Shopkarte. GEMESSEN vor der Änderung fehlte die URL bei 19
+Einzelkits in den Suchdaten. Die sichtbaren Knöpfe hatten ihre Links.
+
+GEMESSEN lokal. Alle 390 Direktlinks verschwanden beim simulierten
+Rückzug und stimmten nach Wiederfreigabe wieder mit dem Export überein.
+In Chromium bestanden je 15 Sperren und Freigaben. Keine Zahlung.
+
+Zum Wiederanlauf bei einem Widerspruch die Seitenzuordnung und die
+Produktkennung im Kaufkasten mit dem Export und dem gespeicherten
+Zahlungsziel abgleichen. Danach `python3 -B -m unittest discover -s tools
+-p test_shop_fallback.py`, `node functions/_kit_preis.test.mjs` und
+`node functions/_audit_checkout.test.mjs` ausführen. Den Seitenbau
+aus frischen Quellen wiederholen. Keine Preisänderung auslösen.
+
 ## Notfall-Ordner vor dem Stripe-Abgleich prüfen
 
 GEMESSEN am 02.01.2027 mit Testkatalog und simulierten Stripe-Antworten.

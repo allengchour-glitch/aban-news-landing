@@ -27,6 +27,11 @@
       return x && x.slug !== slug && stripeZiel(x.buy) === ziel;
     });
   }
+  // Ältere Exporte haben kein Freigabefeld. Eine ausdrückliche Sperre
+  // gilt auch dann, wenn die Zeile noch den alten Link enthält.
+  function gesperrt(p) {
+    return 'available' in p && p.available !== true;
+  }
   // Bei Rechnern ist der feste Kartenlink auch die Produktkennung. Ist der
   // Katalog unklar, bleibt der Weg zur passenden Karte im selben Tab erhalten.
   function rechnerKauf(a, titel, liste) {
@@ -37,7 +42,7 @@
     var p = treffer[0];
     var bisher = window.ABAN_SHOP;
     if (!Array.isArray(bisher) || bisher.filter(function (x) { return x && x.slug === p.slug; }).length !== 1) return;
-    if (!p.buy || stripeZiel(p.buy) !== p.buy
+    if (gesperrt(p) || !p.buy || stripeZiel(p.buy) !== p.buy
         || typeof p.price !== 'string' || !/^(?:[A-Z]{3} |€|\$)\d+(?:\.\d{2})?$/.test(p.price)
         || anderweitigBelegt(liste, p.slug, p.buy)
         || anderweitigBelegt(bisher, p.slug, p.buy)) return;
@@ -94,13 +99,14 @@
         // Preis oder Titel auf der eigenen Shopkarte neu wählen lassen.
         var aktiv = gewaehlt(knopf);
         var neueWahl = aktiv && text && text !== knopf.textContent;
-        if (p.buy === '' || konflikt || anderweitigBelegt(liste, slug, frisch)
+        if (gesperrt(p) || p.buy === '' || konflikt || anderweitigBelegt(liste, slug, frisch)
             || (gebaut && ziel && (frisch !== gebaut || neueWahl))) {
           knopf.href = '/shop.html#kit-' + encodeURIComponent(slug);
           knopf.removeAttribute('target');
           knopf.removeAttribute('rel');
           knopf.textContent = titel + ' im Shop ansehen';
           kasten.setAttribute('aria-label', titel + ' im Shop ansehen');
+          kasten.querySelectorAll('[data-kit-zusage]').forEach(function (el) { el.hidden = true; });
         } else if (ziel && text && !aktiv) {
           knopf.href = ziel;
           knopf.rel = 'noopener';
