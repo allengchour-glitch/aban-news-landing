@@ -1,0 +1,4 @@
+// Welche Artikel einer Kategorie sind Entwurf und warum: node hl/katentw.mjs handle…
+import {g} from '../../tk/g.mjs';for(const h of process.argv.slice(2)){let a=null,P=[];for(;;){const {c}=await g('query($h:String!,$a:String){c:collectionByHandle(handle:$h){title products(first:100,after:$a){pageInfo{hasNextPage endCursor} nodes{handle title status tags updatedAt}}}}',{h,a});P.push(...c.products.nodes);if(!c.products.pageInfo.hasNextPage)break;a=c.products.pageInfo.endCursor}
+const Z={};for(const p of P){const k=p.status==='ACTIVE'?'AKTIV':p.status+': '+(p.tags.filter(t=>/nicht-live|gehalten|dublette-cj|ausgelistet|recht-|ueberwachung|entwurf|ausverkauft|nicht-bewerben|personal/.test(t)).join(' ')||'(kein Grund)');(Z[k]??=[]).push(p.handle)}
+console.log('##',h,P.length);for(const [k,v] of Object.entries(Z).sort((x,y)=>y[1].length-x[1].length))console.log('  ',v.length,k,'|',v.slice(0,3).join(' , '))}

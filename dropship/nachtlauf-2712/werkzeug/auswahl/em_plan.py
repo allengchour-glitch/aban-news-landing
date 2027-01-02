@@ -1,8 +1,10 @@
 # Erstes Ausführungsfoto trägt fremde Schrift: eine gleich teure Ausführung mit sauberem Foto nach vorn. python3 hl/em_plan.py plan.json blatt.json
-# braucht hl/et2_mehr.json (Artikel), hl/em.jsonl (Fotos der anderen Ausführungen), hl/em_ocr_*.jsonl (gelesener Text), hl/vp.jsonl (Ausführungen)
+# LISTE=em12.jsonl für eine andere Artikelliste; schon angesehene (hl/em_ja.json) fallen weg. braucht hl/et2_mehr.json (Artikel), hl/em.jsonl (Fotos der anderen Ausführungen), hl/em_ocr_*.jsonl (gelesener Text), hl/vp.jsonl (Ausführungen)
 import json,re,glob,sys,collections
 B='/tmp/claude-0/s/427061884732/scratchpad/gmc/hl/';R={}
-for f in glob.glob(B+'em_ocr_*.jsonl'):
+import os
+LISTE=os.environ.get('LISTE','em.jsonl')
+for f in glob.glob(B+'em_ocr_*.jsonl')+glob.glob(B+'em12_ocr_*.jsonl'):
     for l in open(f,encoding='utf8'):
         try:d=json.loads(l)
         except Exception:continue
@@ -10,12 +12,14 @@ for f in glob.glob(B+'em_ocr_*.jsonl'):
 nam=lambda u:(u or '').split('?')[0].split('/')[-1]
 def txt(z):
     s=' '.join(a for a,c in z if c>.6);b=re.sub(r'(?i)\b\d+([.,]\d+)?\s*(mm|cm|m|inch|inches|in|g|kg|ml|l|oz|w|v|mah)\b','',s);return len(re.findall(r'[A-Za-z]',b)),len(re.findall(r'[\u4e00-\u9fff]',s))
-E={x['h']:x for x in json.load(open(B+'et2_mehr.json'))};N=json.load(open(B+'neue_namen.json'));V={}
+E={x['h']:x for x in json.load(open(B+'et2_mehr.json'))} if LISTE=='em.jsonl' else {json.loads(l)['h']:{'fak':1} for l in open(B+LISTE,encoding='utf8')}
+G=set(json.load(open(B+'em_ja.json'))['gesehen'])
+E={h:x for h,x in E.items() if h not in G};N=json.load(open(B+'neue_namen.json'));V={}
 for l in open(B+'vp.jsonl',encoding='utf8'):
     d=json.loads(l)
     if d['h'] in E:V[d['h']]=d
 C=collections.Counter();P=[]
-for l in open(B+'em.jsonl',encoding='utf8'):
+for l in open(B+LISTE,encoding='utf8'):
     d=json.loads(l);h=d['h'];x=E.get(h);v=V.get(h)
     if not x or not v:C['weg']+=1;continue
     K=[y for y in v['v'] if y[2] and y[4]]
