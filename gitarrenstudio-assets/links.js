@@ -17,7 +17,7 @@ data.poses.M=[
 // Abstand zum Bundstäbchen abgestimmt. E und A bleiben Em und Am.
 // G-Dur 320003 mit dem kleinen Finger auf der hohen e-Saite.
 data.poses.G=[
-  8.43931416,28.98671999,-19.85220674,-68.63118364,
+  4.698305,29.928707,-21.245224,-70.393569,
   8.82482006,27.81571797,-21.76894065,-66.42520499,
   -9.2,69,-17,-74,
   -22.10000417,66.74031907,-16.98962283,-59.17065983,
@@ -27,7 +27,7 @@ data.poses.G=[
 // greift die A-Saite, der kleine Finger folgt ihm ohne Saitenkontakt.
 data.poses.C=[
   ...data.poses.A.slice(0,8),
-  8.39138177,31.43761288,-9.99746621,-55.57285592,
+  8.39138177,31.83761288,-9.99746621,-55.57285592,
   4,...data.poses.A.slice(13)
 ];
 // Em 022000 in der Einzelstunde. Der freie Zeigefinger krümmt sich
@@ -59,6 +59,27 @@ data.poses.ADur=[
   -19.35866212,54.87158276,-35.65140208,-96.83931344,
   -7,61,6,-51,
   -.67977003,-.21627700
+];
+// Greifwinkel für die Liedbegleitungen. Gemeinsame Saiten werden mit
+// denselben Gelenkwinkeln gegriffen, wenn das Handgelenk am Ort bleibt.
+// Bei D7 steht der Ringfinger knapp vor dem Mittelfinger im zweiten Bund.
+data.poses.D7=[
+  ...data.poses.A.slice(0,4),
+  5.337618,45.529941,-47.863564,-101.926182,
+  -15.690067,64.508993,-50.773255,-94.814116,
+  -5.145946,62.952506,3.961230,-40.302889, 0,0
+];
+data.poses.G7=[
+  5.387890,48.774918,-59.025176,-109.366147,
+  ...data.poses.E.slice(4,8),
+  6.355665,21.772396,-.839674,-38.432382,
+  5.592812,59.167661,9.571447,-33.025571, 0,0
+];
+data.poses.F=[
+  4.745557,50.323569,-61.446791,-92.775147,
+  ...data.poses.D7.slice(4,8),
+  9.583245,40.840034,-19.277808,-67.257418,
+  6.196380,59.607881,9.360139,-33.446093, 0,0
 ];
 // Freie Finger locker einrollen. Beim Wechsel von H nach C oder
 // E nach F bewegt sich nur der Zeigefinger.
@@ -347,6 +368,16 @@ const ausschnitt=netz=>ausschnitte.get(netz);
 const auflage=new Map(Object.values(data.poses).map(q=>[
   q,kuppen.map((_,d)=>abheben(d,q.slice(d*4+1,d*4+4).map(v=>v*rad)))
 ]));
+// Dieselbe Kuppe bleibt im selben Bund auf dem Draht. Bei Em mit
+// Zeigefinger kann der Mittelfinger beim Wechsel zu Am oder C längs
+// der D-Saite Platz machen. Beim kleinen F rollt die Fingerbeere über
+// die gemeinsame H- oder e-Saite. Die Handfläche führt die Bewegung.
+function fuehrt(d,a,b){
+  if(a===b)return false;
+  const paar=(k,ziele)=>a===k&&ziele.includes(b)||b===k&&ziele.includes(a);
+  if(d===0)return paar('F',['A','C','D7','G7'])||paar('G',['EmZeige','A2EmZeige']);
+  return d===1&&(paar('EmZeige',['A','C'])||paar('ADur',['F','D7']));
+}
 function pose(from,to,phase,abstand=0,locker=0){
   const a=data.poses[from]||data.poses.R,b=data.poses[to]||data.poses.R;
   const t=a===b?1:Math.max(0,Math.min(1,Number.isFinite(phase)?phase:1));
@@ -377,8 +408,9 @@ function pose(from,to,phase,abstand=0,locker=0){
     const rand=solo?.085:.135;
     // In derselben Lage hebt nur der bisherige Finger ab. Die anderen
     // verharren am Platz, während die Zielkuppe zeitversetzt aufsetzt.
-    const beginn=anker?(auflage.get(a)[digit]<1.2?.08:.26):tap?(from.endsWith('0')?.27:.03):rand+loesen;
-    const dauer=anker?.66:tap?.69:1-2*rand+anlegen-loesen;
+    const fuehrung=fuehrt(digit,from,to);
+    const beginn=fuehrung?.135:anker?(auflage.get(a)[digit]<1.2?.08:.26):tap?(from.endsWith('0')?.27:.03):rand+loesen;
+    const dauer=fuehrung?.73:anker?.66:tap?.69:1-2*rand+anlegen-loesen;
     const s=gleiten((t-beginn)/dauer);
     // Der vierte Finger federt frei mit. Die drei Kontaktfinger halten
     // ihre genaue Höhe, damit bei einem Kick kein Bundton entsteht.
@@ -387,7 +419,7 @@ function pose(from,to,phase,abstand=0,locker=0){
     let yaw=rad*angle(0,s);
     // Das Endglied folgt dem Grundgelenk um wenige Millisekunden.
     // Alle Bahnen hängen direkt von der Audiouhr ab, auch in Zeitlupe.
-    const nachlauf=tap||anker?0:solo?.009:.014;
+    const nachlauf=fuehrung||tap||anker?0:solo?.009:.014;
     const w=[0,1,2].map(k=>rad*angle(k+1,gleiten((t-beginn+(1-k)*nachlauf)/dauer)));
     // Gemeinsame Grifffinger bleiben beim Wechsel auf der Saite.
     // Das betrifft Am ↔ C und Em ↔ E-Dur, auch in der Zeitlupe.
@@ -397,7 +429,7 @@ function pose(from,to,phase,abstand=0,locker=0){
     if(digit===1&&from==='R'&&to==='R'){
       const hub=.38*smooth(abstand)*rad;
       w[0]+=12*hub;w[1]+=5.5*hub;w[2]+=4.5*hub;
-    }else if(!bleibt&&!tap&&!anker&&t>0&&t<1){
+    }else if(!fuehrung&&!bleibt&&!tap&&!anker&&t>0&&t<1){
       const vorher=auflage.get(a)[digit],nachher=auflage.get(b)[digit];
       // Erst den Druck lösen, dann die Lage wechseln und senkrecht
       // aufsetzen. Beim Solo reichen gut zwei Millimeter Saitenabstand.
@@ -440,6 +472,10 @@ function pose(from,to,phase,abstand=0,locker=0){
         v[j+1]+=sy*x-cy*down+y;
         v[j+2]+=-sp*y+(cp-1)*z;
       }
+    }
+    if(digit===0&&(from==='F'||to==='F')){
+      const druck=from==='F'&&to==='F'?1:to==='F'?s:1-s;
+      if(druck>0)barre(v,digit,{x:62.14,y:-1.42,z:1.10,breite:druck});
     }
   }
   // Der Blick bewegt sich schon kurz vor der Hand und läuft nach dem
@@ -533,6 +569,18 @@ for(let d=0;d<4;d++){
     rollen[i]+=(facher[d]-rollen[i])*k;
   }
 }
+// Beim Mini-Barré die Beere auf die Seite rollen und unter Druck
+// abflachen. Der Nagel und der Fingeransatz behalten ihre Form.
+function barre(v,d,t){
+  const b=t.breite,h=Math.min(1,b),weit=Math.max(0,b-1);
+  for(const i of vectors[d*3+2][0]){
+    const j=3*i,x=v[j]-t.x,y=v[j+1]-t.y,z=Math.max(0,v[j+2]-t.z);
+    const lokal=smooth(1-z/1.3)*smooth((1.43-Math.abs(y))/.67);
+    v[j+1]+=lokal*(h*.17*y+weit*(.14+.34*y+.29*z));
+    const flach=1-smooth((Math.abs(x)-.10)/.44);
+    v[j+2]-=flach*(h*.89+weit*.05)*z*smooth((.97-z)/.58);
+  }
+}
 function etude({dx,dy,roll=0,ziele}){
   const v=shape.slice();
   for(let i=0,j=0;j<v.length;j+=3,i++){v[j]+=dx;v[j+1]+=dy*thumb[i]}
@@ -553,18 +601,7 @@ function etude({dx,dy,roll=0,ziele}){
         v[j+2]+=-sp*y+(cp-1)*z;
       }
     }
-    // Beim Mini-Barré die Beere auf die Seite rollen und unter Druck
-    // abflachen. Der Nagel und der Fingeransatz behalten ihre Form.
-    if(t.breite>0){
-      const b=t.breite,h=Math.min(1,b),weit=Math.max(0,b-1);
-      for(const i of vectors[d*3+2][0]){
-        const j=3*i,x=v[j]-t.x,y=v[j+1]-t.y,z=Math.max(0,v[j+2]-t.z);
-        const lokal=smooth(1-z/1.3)*smooth((1.43-Math.abs(y))/.67);
-        v[j+1]+=lokal*(h*.17*y+weit*(.14+.34*y+.29*z));
-        const flach=1-smooth((Math.abs(x)-.10)/.44);
-        v[j+2]-=flach*(h*.89+weit*.05)*z*smooth((.97-z)/.58);
-      }
-    }
+    if(t.breite>0)barre(v,d,t);
     v.kuppen.push({x:punkt.x+dx,y:punkt.y+dy+versatz,z:punkt.z});
   }
   ausschnitte.set(v,{von:59+dx,nach:59+dx,u:0,breite:0});
@@ -572,14 +609,16 @@ function etude({dx,dy,roll=0,ziele}){
 }
 // Der Griffpunkt ist die tiefste Stelle der Fingerbeere. Zwei Finger
 // stehen im selben Bund versetzt und brauchen getrennte Markierungen.
-function druckpunkt(hand,digit){
+function druckstelle(hand,digit){
   let tief;
   for(const i of vectors[digit*3+2][0]){
     if(tief===undefined||hand[3*i+2]<hand[3*tief+2])tief=i;
   }
-  return hand[3*tief];
+  const i=3*tief;
+  return [hand[i],hand[i+1],hand[i+2]];
 }
-window.Links={etude,pose,druckpunkt,anatomie,modellieren,einzel,maxBund,ausschnitt};
+function druckpunkt(hand,digit){return druckstelle(hand,digit)[0]}
+window.Links={etude,pose,druckpunkt,druckstelle,anatomie,modellieren,einzel,maxBund,ausschnitt};
 })(window);
 
 /* MIT License

@@ -2103,6 +2103,66 @@ function setHD(on){
   hd=!!on;
   try{w.localStorage.setItem(hdKey,hd?'1':'0')}catch{}
 }
+// Die Nummer steht neben der Kuppe. Der Punkt darunter bleibt am
+// Kontakt mit der Saite. Alle Koordinaten durchlaufen dieselbe Kamera.
+function greifpunkte(svg,info,hand,projekt,breite,hoehe){
+  const g=info.naechster&&info.anteil>.5?info.naechster:info.name;
+  const bild=g==='A2'?(info.zeige?'010000':'020000'):w.FokusPlan.fingerbild(g,info.zeige);
+  const abstand=Math.min(25,Math.max(15,Math.min(breite/17,hoehe/10)));
+  const belegt=[];
+  const labels=[];
+  for(let f=1;f<=4;f++){
+    const i=bild?.indexOf(String(f))??-1;
+    if(i<0)continue;
+    const [x,y,z]=w.Links.druckstelle(hand,f-1);
+    if(z>=1.31)continue;
+    const saite=6-i,breit=bild.lastIndexOf(String(f))-i;
+    const sy=(saite-3.5-breit/2)*(1.10-.40*x/64.8);
+    if(Math.abs(y-sy)>.46+.37*breit)continue;
+    const [u,v]=projekt(x,sy,1.14);
+    if(u<0||v<0||u>1||v>1)continue;
+    const druck=breit?[-1,1].map(sign=>projekt(x,sy+sign*.5*(1.10-.40*x/64.8),1.14)):null;
+    labels.push({f,x:u*breite,y:v*hoehe,druck,alpha:Math.min(1,(1.31-z)/.13),saite,breit});
+  }
+  if(!svg.firstChild){
+    const knoten=art=>document.createElementNS('http://www.w3.org/2000/svg',art);
+    for(let f=1;f<=4;f++){
+      const gruppe=knoten('g'),linie=knoten('line'),punkt=knoten('circle'),ring=knoten('circle'),nummer=knoten('text');
+      nummer.textContent=f;punkt.setAttribute('r','2.6');
+      gruppe.append(linie,punkt,ring,nummer,knoten('line'),punkt.cloneNode());svg.append(gruppe);
+    }
+  }
+  const set=(e,d)=>{for(const k in d)if(e.getAttribute(k)!==String(d[k]))e.setAttribute(k,d[k])};
+  for(let f=1;f<=4;f++){
+    const el=svg.children[f-1],p=labels.find(l=>l.f===f);
+    if(!p){set(el,{opacity:0});continue}
+    const {x,y,saite,breit}=p;
+    // Die sechs Saiten rücken bei flachem Blick eng zusammen. Lege die
+    // Nummern in freie Richtungen und halte die anderen Druckpunkte frei.
+    let best=Infinity,a,b;
+    for(const [dx,dy] of [[0,1],[.82,.73],[-.82,.73],[0,-1],[1.1,0],[-1.1,0],[0,1.75],[0,-1.75]]){
+      const xx=x+dx*abstand,yy=y+dy*abstand;
+      let kosten=Math.hypot(dx,dy)+Math.abs(dx)*.3+(dy<0?.24:0);
+      const rand=Math.min(xx,yy,breite-xx,hoehe-yy);
+      if(rand<abstand*.6)kosten+=100;
+      for(const q of belegt)kosten+=Math.max(0,abstand*1.06-Math.hypot(xx-q.x,yy-q.y))*4;
+      for(const q of labels)kosten+=Math.max(0,abstand*.76-Math.hypot(xx-q.x,yy-q.y))*3;
+      if(kosten<best){best=kosten;a=xx;b=yy}
+    }
+    belegt.push({x:a,y:b});
+    set(el,{opacity:p.alpha.toFixed(2),class:info.finger===f?'aktiv':'','data-saite':breit?'2 1':saite});
+    const [line,point,circle,number,steg,oben]=el.children;
+    set(line,{x1:x,y1:y,x2:a,y2:b});
+    set(steg,{opacity:+!!breit});set(oben,{opacity:+!!breit});
+    if(breit){
+      const [[u,v],[r,s]]=p.druck;
+      set(steg,{x1:u*breite,y1:v*hoehe,x2:r*breite,y2:s*hoehe});
+      set(point,{cx:u*breite,cy:v*hoehe});set(oben,{cx:r*breite,cy:s*hoehe});
+    }else set(point,{cx:x,cy:y});
+    set(circle,{cx:a,cy:b,r:abstand*.47});
+    set(number,{x:a,y:b+abstand*.21,'font-size':abstand*.64});
+  }
+}
 function create(canvas){
  let gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'});
  if(!gl)throw new Error('Diese Ansicht braucht WebGL 2. Aktualisiere deinen Browser.');
@@ -2521,7 +2581,10 @@ function create(canvas){
      // In der Gesprächsansicht ein kürzerer Porträtabstand. Bei der
      // Rückfahrt zum Instrument geht die Perspektive stufenlos zurück.
      const perspektive=full?1/(144+286*Math.min(1,Math.max(0,(span-66)/55))):ich?1/56:0;
-     if(options.detail||!full&&options.griffProjektion){
+     const finger=options.einzelstunde&&canvas.parentElement?.querySelector('#fFinger');
+     const punkte=finger&&left&&options.griffInfo&&w.Links?.druckstelle;
+     if(finger)finger.style.display=punkte?'':'none';
+     if(punkte||options.detail||!full&&options.griffProjektion){
        // Dieselbe Projektion wie im Vertex-Shader, einschliesslich des
        // mitbewegten Instruments. Damit bleiben die Zielringe am Holz.
        const m=full?actor.instrument:identity;
@@ -2532,6 +2595,7 @@ function create(canvas){
          const d=span*(1-dot(Z)*perspektive);
          return [.5+dot(X)/d,.5-dot(Y)*aspect/d];
        };
+       if(punkte)greifpunkte(finger,options.griffInfo,leftXYZ,projekt,rw,rh);
        if(!full)options.griffProjektion?.(projekt);
        options.detail?.project?.(view,projekt,rightXYZ,leftXYZ,snap);
      }

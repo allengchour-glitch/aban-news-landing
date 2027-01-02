@@ -1,5 +1,5 @@
-/* Daniels Ansagen in der Einzelstunde. Vorhandene Piper-Sprachclips zuerst.
-   Freie Sätze gehen nur an eine auf dem Gerät installierte Stimme. */
+/* Daniel spricht feste Unterrichtssätze mit ElevenLabs. Nur deren Kennung
+   verlässt den Browser. Eigene Texte und Gerätestimmen bleiben lokal. */
 window.FokusStimme=(()=>{
   'use strict';
   const themen={
@@ -93,6 +93,52 @@ window.FokusStimme=(()=>{
       rest=rest.slice(teil.length).trimStart();
     }
     return zeilen;
+  }
+  // Bereits bezahlte Aufnahmen mit Original-Lippenkurve wiederverwenden.
+  const original=new Map([
+    ['Hör, ob beim Wechsel alle Saiten klingen. Ein toter Ton zeigt dir, welcher Finger zu spät kam.',13183],
+    ['Hör, ob E-Moll und A-Moll gleich laut klingen. Meist ist der zweite Akkord schwächer, weil die Hand mit dem Wechsel beschäftigt ist.',13213],
+    ['Hör, ob jede gestrichene Saite klar klingt. E-Moll klingt offen und leicht dunkel.',10073],
+    ['Greif E-Moll und streich nur einmal ab, zähl bis vier und lass es ausklingen. Danach löse die Finger und greif neu.',10072]
+  ]);
+  const [probe,vergleich]=original.keys();
+  const stapel=new Map(),clips=new Map(),wartenBis=new Map();
+  let index;
+  function paket(id){
+    if(window.Lehrertipps?.[id])return Promise.resolve(window.Lehrertipps[id]);
+    const basis=id-id%10;
+    if(!stapel.has(basis))stapel.set(basis,new Promise(resolve=>{
+      const tag=document.createElement('script');
+      tag.src='gitarrenstudio-assets/tipps/t'+basis+'.js';
+      tag.onload=()=>{tag.remove();resolve()};
+      tag.onerror=()=>{tag.remove();stapel.delete(basis);resolve()};
+      document.head.append(tag);
+    }));
+    return stapel.get(basis).then(()=>window.Lehrertipps?.[id]);
+  }
+  function elf(text){
+    if(original.has(text))return paket(original.get(text));
+    if(!window.DanielWortlaut||!/^https?:$/.test(window.location?.protocol))return null;
+    index??=new Map(Object.entries(window.DanielWortlaut).map(([id,s])=>[s,id]));
+    const id=index.get(text);
+    if(!id||Date.now()<wartenBis.get(id))return null;
+    if(clips.has(id))return clips.get(id);
+    if(clips.size>=24)clips.delete(clips.keys().next().value);
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),9500);
+    const auftrag=fetch('/api/gitarre-ansage',{method:'POST',credentials:'omit',redirect:'error',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({id}),signal:controller.signal})
+      .then(async r=>{
+        if(!r.ok)throw Error('Keine Aufnahme');
+        const daten=await r.json();
+        if(!daten.ok||!daten.stimme?.audio||!daten.stimme.lip)throw Error('Kein Ton');
+        return daten.stimme;
+      }).catch(()=>{
+        wartenBis.set(id,Date.now()+60000);clips.delete(id);
+        return null;
+      }).finally(()=>clearTimeout(timer));
+    clips.set(id,auftrag);
+    return auftrag;
   }
   const kennung=v=>v.voiceURI||v.lang+'|'+v.name;
   function lokal(){
@@ -230,7 +276,7 @@ window.FokusStimme=(()=>{
                 const pos=basis+(performance.now()-anfang)*.014*rede.rate;
                 return mundbild(worte,pos);
               };
-              melde('Stimme');
+              melde('Gerätestimme');
             };
             rede.onboundary=e=>{
               if(e.name==='word'&&Number.isFinite(e.charIndex)){
@@ -291,10 +337,25 @@ window.FokusStimme=(()=>{
             quelle.onended=fertig;
             frist=setTimeout(fertig,dauer*1000+1250);
             quelle.start(ab,von,dauer);
-            melde('Stimme');
+            melde(clip.elf?'ElevenLabs':'Aufnahme');
           }catch{if(lauf.laden===schritt)sprechen()}
         }
         abspielen();
+      });
+    }
+    async function aufnahme(lauf,anfrage){
+      if(!anfrage)return null;
+      // Späte Antworten bleiben höchstens für die nächste Wiederholung im
+      // Speicher. Nach Stopp dürfen weder Ton noch Mundbewegung nachlaufen.
+      return new Promise(resolve=>{
+        function fertig(clip){
+          clearTimeout(timer);
+          if(lauf.beenden===abbruch)lauf.beenden=null;
+          resolve(clip);
+        }
+        const abbruch=()=>fertig(null),timer=setTimeout(abbruch,4800);
+        lauf.beenden=abbruch;
+        anfrage.then(fertig,abbruch);
       });
     }
     async function sag(text,stil='erklaeren'){
@@ -303,6 +364,14 @@ window.FokusStimme=(()=>{
       const lauf=aktuell={},bank=aufnahmen();
       const wahl=stimmId&&lokal().find(v=>kennung(v)===stimmId);
       try{
+        if(!wahl&&ac&&stil!=='englisch'){
+          const clip=await aufnahme(lauf,elf(text));
+          if(aktuell!==lauf)return;
+          if(clip){
+            await sageTeil(lauf,text,{...clip,elf:true},stil,null);
+            return;
+          }
+        }
         for(const teil of abschnitte(text,bank)){
           if(aktuell!==lauf)break;
           await sageTeil(lauf,teil,bank.get(teil),stil,wahl);
@@ -1132,5 +1201,5 @@ window.FokusStimme=(()=>{
       'PwQAAHkRAACDIQAAdjQAAGFEAABNUAAAPlcAADthAAA0VQAAKjoAACYoAAAVDwAAAAAAAAAAAAAAAAAAAAAAAA=='
     }
   };
-  return Object.freeze({create,satz,stimmen,einstieg:i=>anfang[i].text});
+  return Object.freeze({create,satz,stimmen,probe,vergleich,einstieg:i=>anfang[i].text});
 })();

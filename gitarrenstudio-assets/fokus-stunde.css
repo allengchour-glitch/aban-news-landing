@@ -124,3 +124,65 @@
  #fokus #fZeit{gap:7px}
  #fokus #fTeile button{font-size:10px}
 }
+
+/* Klarer Bezug zwischen Finger und Saite, ohne die Kuppe zu verdecken. */
+#fokus #fFinger{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;color:#a5f0d8;fill:currentColor;stroke:none}
+#fokus #fFinger.aus,#fokus #fBild:has(#fModell:not([hidden])) #fFinger{display:none}
+#fokus #fFinger g.aktiv{color:#ffcb76}
+#fokus #fFinger line{stroke:currentColor;stroke-width:1.6}
+#fokus #fFinger circle{stroke:#123329;stroke-width:1.2}
+#fokus #fFinger text{text-anchor:middle;fill:#102822;font-family:Manrope,system-ui,sans-serif;font-weight:850}
+#fokus #fSprachquelle:not(:empty){color:var(--mint);font-weight:760}
+
+/* Ein Song, ein durchgehender Zeitstrahl. */
+#fInhalt #fLieder{flex:1 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#fInhalt #fLieder h3{margin:10px 0 0;font:500 25px/1.1 Georgia,serif}
+#fInhalt #fLieder p{margin:0 0 8px;line-height:1.45;color:#bfdbd3}
+#fInhalt #fLieder button{display:grid;width:100%;align-items:center;grid-template-columns:auto 1fr auto;gap:3px 12px;padding:11px 12px;background:#203831;color:#f7faf6}
+#fInhalt #fLieder button:hover{background:#2e5045}
+#fLieder button span{grid-row:1/3;display:grid;place-items:center;background:#a4edd8;color:#0b261e;width:34px;height:34px;border-radius:50%;font:15px/1 system-ui}
+#fLieder button span:before{content:"";border-block:6px solid transparent;border-left:9px solid currentColor;margin-left:2px}
+#fLieder button strong{font-size:16px;line-height:1.19;letter-spacing:-.025em}
+#fLieder button small{grid-column:2;line-height:1.35;font-size:12px;font-weight:550;color:#bcd2ca}
+#fLieder button time{grid-column:3;grid-row:1/3;font:720 14px Manrope,system-ui;color:#b9e9d8}
+#fokus.fKonzertAn #fPult>:not(#fKonzert,#fHinweis){display:none}
+#fokus.fKonzertAn #fPult{display:block;background:#142d25;color:#fffaf0;box-shadow:inset 0 0 0 1px #29483e;border-radius:18px;padding:22px;max-height:100%}
+#fKonzert{font-variant-numeric:tabular-nums;text-align:left;text-shadow:none}
+#fKonzert :is(.fkOben,.fkStand,.fkPlayer){display:flex;align-items:center;justify-content:space-between;gap:6px}
+#fKonzert #fSongTeil{font-size:14px;font-weight:690;color:#96e7cd}
+#fKonzert #fSongTitel{color:#fff9ee;letter-spacing:-.04em;font:500 clamp(28px,3.3vw,46px)/1.06 Georgia,serif;margin:11px 0 25px}
+#fKonzert .fkStand{font-size:14px;color:#d6e8df;font-weight:700}
+#fKonzert #fSongPosition{width:100%;height:35px;accent-color:#f6c47e;cursor:pointer;margin:0 0 10px;padding:0}
+#fKonzert .fkPlayer :is(button,select){border:0;border-radius:12px;min-width:0;background:#2c493e;color:#eefbf6;font:730 14px/1.14 Manrope,system-ui;padding:9px 11px;min-height:47px}
+#fKonzert #fSongLos{flex:1;background:var(--mint);color:#112f27;gap:8px}
+#fKonzert #fSongLos svg{fill:currentColor;stroke:none;flex:none;width:14px}
+#fKonzert #fMelodie,#fKonzert #fSongListe{background:none;min-height:38px;padding:0 4px;font:700 14px/1.2 Manrope,system-ui;color:#bbe1d4}
+#fKonzert #fMelodie{margin-top:9px;gap:8px}
+#fKonzert #fMelodie:before{content:'';width:24px;height:14px;border-radius:15px;background:radial-gradient(circle at 7px,#eefaf3 4px,transparent 5px) #435d55}
+#fKonzert #fMelodie[aria-pressed=true]:before{background:radial-gradient(circle at 17px,#1b322b 4px,transparent 5px) var(--mint)}
+@media(max-width:929px),(max-height:575px){
+ #fokus.saitenAn.fKonzertAn #fPult{padding:4px 12px;max-height:245px}
+ #fKonzert #fSongTitel{margin:0 0 7px;font-size:25px}
+ #fKonzert #fSongPosition{height:30px;margin:0}
+ #fKonzert #fMelodie{margin:0}
+ #fKonzert #fSongTeil,#fKonzert .fkStand,#fKonzert #fSongListe,#fKonzert #fMelodie{font-size:12px}
+ #fKonzert .fkPlayer :is(button,select){padding:6px 8px;min-height:43px;font-size:13px}
+}
+@media(max-width:357px){
+ #fKonzert #fSongLos svg{display:none}
+ #fKonzert .fkPlayer :is(button,select){font-size:12px;padding-inline:5px}
+}
+
+#fokus #fSongMp3{font-size:13px;color:var(--mint);display:inline-flex;min-height:38px;align-items:center;float:right;margin-top:9px;padding:0 6px}
+#fokus #fSongMp3[hidden]{display:none}
+@media(max-width:929px),(max-height:575px){
+ #fokus #fSongMp3{margin-top:0;font-size:12px}
+}
+@media(max-width:620px) and (max-height:650px){
+ #fokus.fKonzertAn #fSongTitel{font-size:20px;margin:0 0 2px}
+ #fokus.fKonzertAn #fSongListe,#fokus.fKonzertAn #fMelodie,#fokus.fKonzertAn #fSongMp3{min-height:32px}
+ #fokus.saitenAn.fKonzertAn #fPult{padding:2px 8px}
+}
+
+#fokus #fBild #fHandWahl{position:absolute;right:7px;bottom:7px;z-index:2;pointer-events:auto;background:#0a1718da;color:#edfff8;border:1px solid #d7fff238;border-radius:20px;font-size:12px;min-height:34px;padding:5px 12px}
+#fokus #fBild:has(#fModell:not([hidden])) #fHandWahl{display:none}
