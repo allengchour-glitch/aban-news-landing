@@ -1,0 +1,2066 @@
+{
+ "gid://shopify/ProductVariant/55775764545921": {
+  "h": "samt-cap-velours-retro-baseball-mutze-verstellbar",
+  "id": "gid://shopify/ProductVariant/55775764545921",
+  "sku": "CJMZ292572206FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55775764578689": {
+  "h": "samt-cap-velours-retro-baseball-mutze-verstellbar",
+  "id": "gid://shopify/ProductVariant/55775764578689",
+  "sku": "CJMZ292572207GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55775764611457": {
+  "h": "samt-cap-velours-retro-baseball-mutze-verstellbar",
+  "id": "gid://shopify/ProductVariant/55775764611457",
+  "sku": "CJMZ292572208HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56052127564161": {
+  "h": "edelstahl-bratpfanne-mit-wabenstruktur-626300",
+  "id": "gid://shopify/ProductVariant/56052127564161",
+  "sku": "CJ-CJYD295075901AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56063525060993": {
+  "h": "huteball-fur-hunde-mit-griffen-45-cm-548482",
+  "id": "gid://shopify/ProductVariant/56063525060993",
+  "sku": "CJ-CJCT294988902BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873563296129": {
+  "h": "ethno-strandtuch-mit-vielseitigem-design-631400",
+  "id": "gid://shopify/ProductVariant/55873563296129",
+  "sku": "CJ-CJYD285112335IR",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873563853185": {
+  "h": "ethno-strandtuch-mit-vielseitigem-design-631400",
+  "id": "gid://shopify/ProductVariant/55873563853185",
+  "sku": "CJ-CJYD285112352ZA",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873563885953": {
+  "h": "ethno-strandtuch-mit-vielseitigem-design-631400",
+  "id": "gid://shopify/ProductVariant/55873563885953",
+  "sku": "CJ-CJYD285112353AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873591116161": {
+  "h": "retro-zip-up-hoodie-mit-3d-digitalprint-614100",
+  "id": "gid://shopify/ProductVariant/55873591116161",
+  "sku": "CJ-CJWY271082581CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873591148929": {
+  "h": "retro-zip-up-hoodie-mit-3d-digitalprint-614100",
+  "id": "gid://shopify/ProductVariant/55873591148929",
+  "sku": "CJ-CJWY271082582DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873591181697": {
+  "h": "retro-zip-up-hoodie-mit-3d-digitalprint-614100",
+  "id": "gid://shopify/ProductVariant/55873591181697",
+  "sku": "CJ-CJWY271082583EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873591214465": {
+  "h": "retro-zip-up-hoodie-mit-3d-digitalprint-614100",
+  "id": "gid://shopify/ProductVariant/55873591214465",
+  "sku": "CJ-CJWY271082584FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873591247233": {
+  "h": "retro-zip-up-hoodie-mit-3d-digitalprint-614100",
+  "id": "gid://shopify/ProductVariant/55873591247233",
+  "sku": "CJ-CJWY271082585GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873591280001": {
+  "h": "retro-zip-up-hoodie-mit-3d-digitalprint-614100",
+  "id": "gid://shopify/ProductVariant/55873591280001",
+  "sku": "CJ-CJWY271082586HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873591312769": {
+  "h": "retro-zip-up-hoodie-mit-3d-digitalprint-614100",
+  "id": "gid://shopify/ProductVariant/55873591312769",
+  "sku": "CJ-CJWY271082587IR",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873591345537": {
+  "h": "retro-zip-up-hoodie-mit-3d-digitalprint-614100",
+  "id": "gid://shopify/ProductVariant/55873591345537",
+  "sku": "CJ-CJWY271082588JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873996751233": {
+  "h": "elegantes-langarmshirt-mit-v-ausschnitt-633600",
+  "id": "gid://shopify/ProductVariant/55873996751233",
+  "sku": "CJ-CJCS294001181CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873996784001": {
+  "h": "elegantes-langarmshirt-mit-v-ausschnitt-633600",
+  "id": "gid://shopify/ProductVariant/55873996784001",
+  "sku": "CJ-CJCS294001182DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873996816769": {
+  "h": "elegantes-langarmshirt-mit-v-ausschnitt-633600",
+  "id": "gid://shopify/ProductVariant/55873996816769",
+  "sku": "CJ-CJCS294001183EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873996849537": {
+  "h": "elegantes-langarmshirt-mit-v-ausschnitt-633600",
+  "id": "gid://shopify/ProductVariant/55873996849537",
+  "sku": "CJ-CJCS294001184FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873996882305": {
+  "h": "elegantes-langarmshirt-mit-v-ausschnitt-633600",
+  "id": "gid://shopify/ProductVariant/55873996882305",
+  "sku": "CJ-CJCS294001185GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873996915073": {
+  "h": "elegantes-langarmshirt-mit-v-ausschnitt-633600",
+  "id": "gid://shopify/ProductVariant/55873996915073",
+  "sku": "CJ-CJCS294001186HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873996947841": {
+  "h": "elegantes-langarmshirt-mit-v-ausschnitt-633600",
+  "id": "gid://shopify/ProductVariant/55873996947841",
+  "sku": "CJ-CJCS294001187IR",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55873996980609": {
+  "h": "elegantes-langarmshirt-mit-v-ausschnitt-633600",
+  "id": "gid://shopify/ProductVariant/55873996980609",
+  "sku": "CJ-CJCS294001188JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55874015887745": {
+  "h": "samt-shirt-mit-wasserfallausschnitt-454210",
+  "id": "gid://shopify/ProductVariant/55874015887745",
+  "sku": "CJ-CJWL290418320TG",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55874015920513": {
+  "h": "samt-shirt-mit-wasserfallausschnitt-454210",
+  "id": "gid://shopify/ProductVariant/55874015920513",
+  "sku": "CJ-CJWL290418321UF",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55874015953281": {
+  "h": "samt-shirt-mit-wasserfallausschnitt-454210",
+  "id": "gid://shopify/ProductVariant/55874015953281",
+  "sku": "CJ-CJWL290418322VE",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55874015986049": {
+  "h": "samt-shirt-mit-wasserfallausschnitt-454210",
+  "id": "gid://shopify/ProductVariant/55874015986049",
+  "sku": "CJ-CJWL290418323WD",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55874016018817": {
+  "h": "samt-shirt-mit-wasserfallausschnitt-454210",
+  "id": "gid://shopify/ProductVariant/55874016018817",
+  "sku": "CJ-CJWL290418324XC",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55874210005377": {
+  "h": "blumenprint-camisole-im-beach-style-619200",
+  "id": "gid://shopify/ProductVariant/55874210005377",
+  "sku": "CJ-CJCS285321902BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67821334036871": {
+  "h": "diamond-painting-tiere-und-pflanzen-890496",
+  "id": "gid://shopify/ProductVariant/67821334036871",
+  "sku": "CJZS112886720TG",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720671617": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720671617",
+  "sku": "CJ-CJNS241683921UF",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720704385": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720704385",
+  "sku": "CJ-CJNS241683922VE",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720737153": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720737153",
+  "sku": "CJ-CJNS241683923WD",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720769921": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720769921",
+  "sku": "CJ-CJNS241683924XC",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720802689": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720802689",
+  "sku": "CJ-CJNS241683925YB",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720835457": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720835457",
+  "sku": "CJ-CJNS241683926ZA",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720868225": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720868225",
+  "sku": "CJ-CJNS241683927AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720900993": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720900993",
+  "sku": "CJ-CJNS241683928BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720933761": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720933761",
+  "sku": "CJ-CJNS241683929CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56107720966529": {
+  "h": "bequeme-sneaker-623600",
+  "id": "gid://shopify/ProductVariant/56107720966529",
+  "sku": "CJ-CJNS241683930DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67821272400263": {
+  "h": "panyi-diy-baustein-bilderrahmen-627300",
+  "id": "gid://shopify/ProductVariant/67821272400263",
+  "sku": "CJYD241665203CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67821272433031": {
+  "h": "panyi-diy-baustein-bilderrahmen-627300",
+  "id": "gid://shopify/ProductVariant/67821272433031",
+  "sku": "CJYD241665204DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67821272465799": {
+  "h": "panyi-diy-baustein-bilderrahmen-627300",
+  "id": "gid://shopify/ProductVariant/67821272465799",
+  "sku": "CJYD241665205EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67821272498567": {
+  "h": "panyi-diy-baustein-bilderrahmen-627300",
+  "id": "gid://shopify/ProductVariant/67821272498567",
+  "sku": "CJYD241665206FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67821272531335": {
+  "h": "panyi-diy-baustein-bilderrahmen-627300",
+  "id": "gid://shopify/ProductVariant/67821272531335",
+  "sku": "CJYD241665207GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67821272564103": {
+  "h": "panyi-diy-baustein-bilderrahmen-627300",
+  "id": "gid://shopify/ProductVariant/67821272564103",
+  "sku": "CJYD241665208HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56110630273409": {
+  "h": "berglaufschuhe-629600",
+  "id": "gid://shopify/ProductVariant/56110630273409",
+  "sku": "CJ-CJYD240639204DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56110630699393": {
+  "h": "berglaufschuhe-629600",
+  "id": "gid://shopify/ProductVariant/56110630699393",
+  "sku": "CJ-CJYD240639217QJ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56110631125377": {
+  "h": "berglaufschuhe-629600",
+  "id": "gid://shopify/ProductVariant/56110631125377",
+  "sku": "CJ-CJYD240639230DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56110631551361": {
+  "h": "berglaufschuhe-629600",
+  "id": "gid://shopify/ProductVariant/56110631551361",
+  "sku": "CJ-CJYD240639243QJ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56110631977345": {
+  "h": "berglaufschuhe-629600",
+  "id": "gid://shopify/ProductVariant/56110631977345",
+  "sku": "CJ-CJYD240639256DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127026049": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127026049",
+  "sku": "CJ-CJWJXDNY00247-Blue-2 style-22",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127222657": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127222657",
+  "sku": "CJ-CJWJXDNY00247-Blue-2 style-23",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126305153": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126305153",
+  "sku": "CJ-CJWJXDNY00247-Blue-2 style-24",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126894977": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126894977",
+  "sku": "CJ-CJWJXDNY00247-Blue-2 style-25",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115128107393": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115128107393",
+  "sku": "CJ-CJWJXDNY00247-Blue-2 style-26",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126174081": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126174081",
+  "sku": "CJ-CJWJXDNY00247-Blue-2 style-27",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126927745": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126927745",
+  "sku": "CJ-CJWJXDNY00247-Blue-2 style-28",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126206849": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126206849",
+  "sku": "CJ-CJWJXDNY00247-Blue-2 style-29",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127648641": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127648641",
+  "sku": "CJ-CJWJXDNY00247-Blue-2 style-30",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126403457": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126403457",
+  "sku": "CJ-CJWJXDNY00247-Red Black-2 style-22",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127484801": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127484801",
+  "sku": "CJ-CJWJXDNY00247-Red Black-2 style-23",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126337921": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126337921",
+  "sku": "CJ-CJWJXDNY00247-Red Black-2 style-24",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126862209": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126862209",
+  "sku": "CJ-CJWJXDNY00247-Red Black-2 style-25",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126731137": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126731137",
+  "sku": "CJ-CJWJXDNY00247-Red Black-2 style-26",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127452033": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127452033",
+  "sku": "CJ-CJWJXDNY00247-Red Black-2 style-27",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127517569": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127517569",
+  "sku": "CJ-CJWJXDNY00247-Red Black-2 style-28",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127681409": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127681409",
+  "sku": "CJ-CJWJXDNY00247-Red Black-2 style-29",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115128041857": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115128041857",
+  "sku": "CJ-CJWJXDNY00247-Red Black-2 style-30",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126534529": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126534529",
+  "sku": "CJ-CJWJXDNY00247-Red-2 style-22",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127583105": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127583105",
+  "sku": "CJ-CJWJXDNY00247-Red-2 style-23",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127189889": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127189889",
+  "sku": "CJ-CJWJXDNY00247-Red-2 style-24",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127124353": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127124353",
+  "sku": "CJ-CJWJXDNY00247-Red-2 style-25",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126960513": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126960513",
+  "sku": "CJ-CJWJXDNY00247-Red-2 style-26",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115126567297": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115126567297",
+  "sku": "CJ-CJWJXDNY00247-Red-2 style-27",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127812481": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127812481",
+  "sku": "CJ-CJWJXDNY00247-Red-2 style-28",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127320961": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127320961",
+  "sku": "CJ-CJWJXDNY00247-Red-2 style-29",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56115127255425": {
+  "h": "beachschuhe-fur-kinder-5e7e3d",
+  "id": "gid://shopify/ProductVariant/56115127255425",
+  "sku": "CJ-CJWJXDNY00247-Red-2 style-30",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67866325844359": {
+  "h": "nagelfraser-bit-aus-wolframstahl-625100",
+  "id": "gid://shopify/ProductVariant/67866325844359",
+  "sku": "CJYD217871103CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67866325877127": {
+  "h": "nagelfraser-bit-aus-wolframstahl-625100",
+  "id": "gid://shopify/ProductVariant/67866325877127",
+  "sku": "CJYD217871104DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67866325909895": {
+  "h": "nagelfraser-bit-aus-wolframstahl-625100",
+  "id": "gid://shopify/ProductVariant/67866325909895",
+  "sku": "CJYD217871105EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67866325942663": {
+  "h": "nagelfraser-bit-aus-wolframstahl-625100",
+  "id": "gid://shopify/ProductVariant/67866325942663",
+  "sku": "CJYD217871106FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67866325975431": {
+  "h": "nagelfraser-bit-aus-wolframstahl-625100",
+  "id": "gid://shopify/ProductVariant/67866325975431",
+  "sku": "CJYD217871107GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56129189806465": {
+  "h": "sommer-fashion-strand-sandale-626200",
+  "id": "gid://shopify/ProductVariant/56129189806465",
+  "sku": "CJ-CJYD211265806FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56129190592897": {
+  "h": "sommer-fashion-strand-sandale-626200",
+  "id": "gid://shopify/ProductVariant/56129190592897",
+  "sku": "CJ-CJYD211265830DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948119818631": {
+  "h": "gtsonic-ultraschall-reinigungsgerat-fur-brille-625664",
+  "id": "gid://shopify/ProductVariant/67948119818631",
+  "sku": "CJZN108038107GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948036227463": {
+  "h": "retro-glockenwecker-aus-metall-4-zoll-471424",
+  "id": "gid://shopify/ProductVariant/67948036227463",
+  "sku": "CJZN106177702BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948031902087": {
+  "h": "usb-mini-aroma-diffusor-fur-den-schreibtisch-034944",
+  "id": "gid://shopify/ProductVariant/67948031902087",
+  "sku": "CJZN102047803CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948031934855": {
+  "h": "usb-mini-aroma-diffusor-fur-den-schreibtisch-034944",
+  "id": "gid://shopify/ProductVariant/67948031934855",
+  "sku": "CJZN102047804DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55877725684097": {
+  "h": "schlanke-jeansjacke-fur-herren-632962",
+  "id": "gid://shopify/ProductVariant/55877725684097",
+  "sku": "CJ-CJMJ291798506FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56053515977089": {
+  "h": "diy-nagel-accessoires-set-625200",
+  "id": "gid://shopify/ProductVariant/56053515977089",
+  "sku": "CJ-CJMJ289210903CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56053516009857": {
+  "h": "diy-nagel-accessoires-set-625200",
+  "id": "gid://shopify/ProductVariant/56053516009857",
+  "sku": "CJ-CJMJ289210904DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56053516075393": {
+  "h": "diy-nagel-accessoires-set-625200",
+  "id": "gid://shopify/ProductVariant/56053516075393",
+  "sku": "CJ-CJMJ289210906FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56053516140929": {
+  "h": "diy-nagel-accessoires-set-625200",
+  "id": "gid://shopify/ProductVariant/56053516140929",
+  "sku": "CJ-CJMJ289210908HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56063897928065": {
+  "h": "sportuhr-mit-silikonarmband-504960",
+  "id": "gid://shopify/ProductVariant/56063897928065",
+  "sku": "CJ-CJZN124874810JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56063897960833": {
+  "h": "sportuhr-mit-silikonarmband-504960",
+  "id": "gid://shopify/ProductVariant/56063897960833",
+  "sku": "CJ-CJZN124874811KP",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56053912600961": {
+  "h": "high-speed-haartrockner-mit-ionen-technologie-634100",
+  "id": "gid://shopify/ProductVariant/56053912600961",
+  "sku": "CJ-CJYD276560402BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56053912699265": {
+  "h": "high-speed-haartrockner-mit-ionen-technologie-634100",
+  "id": "gid://shopify/ProductVariant/56053912699265",
+  "sku": "CJ-CJYD276560405EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68825464897927": {
+  "h": "smartes-roll-und-zahnspielzeug-fur-haustiere-621400",
+  "id": "gid://shopify/ProductVariant/68825464897927",
+  "sku": "CJYD282624210JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68825464930695": {
+  "h": "smartes-roll-und-zahnspielzeug-fur-haustiere-621400",
+  "id": "gid://shopify/ProductVariant/68825464930695",
+  "sku": "CJYD282624211KP",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68825464963463": {
+  "h": "smartes-roll-und-zahnspielzeug-fur-haustiere-621400",
+  "id": "gid://shopify/ProductVariant/68825464963463",
+  "sku": "CJYD282624212LO",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879249297793": {
+  "h": "cartoon-print-loose-hoodie-fur-damen-631600",
+  "id": "gid://shopify/ProductVariant/55879249297793",
+  "sku": "CJ-CJWY275914161IR",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879249330561": {
+  "h": "cartoon-print-loose-hoodie-fur-damen-631600",
+  "id": "gid://shopify/ProductVariant/55879249330561",
+  "sku": "CJ-CJWY275914162JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879249363329": {
+  "h": "cartoon-print-loose-hoodie-fur-damen-631600",
+  "id": "gid://shopify/ProductVariant/55879249363329",
+  "sku": "CJ-CJWY275914163KP",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879249396097": {
+  "h": "cartoon-print-loose-hoodie-fur-damen-631600",
+  "id": "gid://shopify/ProductVariant/55879249396097",
+  "sku": "CJ-CJWY275914164LO",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879249428865": {
+  "h": "cartoon-print-loose-hoodie-fur-damen-631600",
+  "id": "gid://shopify/ProductVariant/55879249428865",
+  "sku": "CJ-CJWY275914165MN",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879249461633": {
+  "h": "cartoon-print-loose-hoodie-fur-damen-631600",
+  "id": "gid://shopify/ProductVariant/55879249461633",
+  "sku": "CJ-CJWY275914166NM",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879346618753": {
+  "h": "elegantes-kurzarm-t-shirt-mit-rundhals-601400",
+  "id": "gid://shopify/ProductVariant/55879346618753",
+  "sku": "CJ-CJCS293232302BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879346815361": {
+  "h": "elegantes-kurzarm-t-shirt-mit-rundhals-601400",
+  "id": "gid://shopify/ProductVariant/55879346815361",
+  "sku": "CJ-CJCS293232308HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879347011969": {
+  "h": "elegantes-kurzarm-t-shirt-mit-rundhals-601400",
+  "id": "gid://shopify/ProductVariant/55879347011969",
+  "sku": "CJ-CJCS293232314NM",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879347208577": {
+  "h": "elegantes-kurzarm-t-shirt-mit-rundhals-601400",
+  "id": "gid://shopify/ProductVariant/55879347208577",
+  "sku": "CJ-CJCS293232320TG",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/55879757037953": {
+  "h": "denim-jacke-fur-herren-fruhling-herbst-627600",
+  "id": "gid://shopify/ProductVariant/55879757037953",
+  "sku": "CJ-CJXZ291537106FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67801685524871": {
+  "h": "u-formiges-schwangerschaftskissen-fur-rucken-u-470592",
+  "id": "gid://shopify/ProductVariant/67801685524871",
+  "sku": "CJZT102043402BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67801685557639": {
+  "h": "u-formiges-schwangerschaftskissen-fur-rucken-u-470592",
+  "id": "gid://shopify/ProductVariant/67801685557639",
+  "sku": "CJZT102043403CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67801685590407": {
+  "h": "u-formiges-schwangerschaftskissen-fur-rucken-u-470592",
+  "id": "gid://shopify/ProductVariant/67801685590407",
+  "sku": "CJZT102043404DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67801685754247": {
+  "h": "u-formiges-schwangerschaftskissen-fur-rucken-u-470592",
+  "id": "gid://shopify/ProductVariant/67801685754247",
+  "sku": "CJZT102043409IR",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67801685787015": {
+  "h": "u-formiges-schwangerschaftskissen-fur-rucken-u-470592",
+  "id": "gid://shopify/ProductVariant/67801685787015",
+  "sku": "CJZT102043410JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56164343939457": {
+  "h": "elegantes-armelloses-plissee-maxi-kleid-630900",
+  "id": "gid://shopify/ProductVariant/56164343939457",
+  "sku": "CJ-CJLY292723703CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56164344234369": {
+  "h": "elegantes-armelloses-plissee-maxi-kleid-630900",
+  "id": "gid://shopify/ProductVariant/56164344234369",
+  "sku": "CJ-CJLY292723712LO",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506658183": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506658183",
+  "sku": "CJJT276367019SH",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506690951": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506690951",
+  "sku": "CJJT276367020TG",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506723719": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506723719",
+  "sku": "CJJT276367021UF",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506756487": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506756487",
+  "sku": "CJJT276367022VE",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506789255": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506789255",
+  "sku": "CJJT276367023WD",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506822023": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506822023",
+  "sku": "CJJT276367024XC",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506854791": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506854791",
+  "sku": "CJJT276367025YB",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506887559": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506887559",
+  "sku": "CJJT276367026ZA",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506920327": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506920327",
+  "sku": "CJJT276367027AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122506953095": {
+  "h": "retro-deko-kunstset-fur-eingang-und-schlafzimm-626000",
+  "id": "gid://shopify/ProductVariant/68122506953095",
+  "sku": "CJJT276367028BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948186599815": {
+  "h": "elektrischer-essenswarmer-und-reiskocher-629600",
+  "id": "gid://shopify/ProductVariant/67948186599815",
+  "sku": "CJYD275245804DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948186632583": {
+  "h": "elektrischer-essenswarmer-und-reiskocher-629600",
+  "id": "gid://shopify/ProductVariant/67948186632583",
+  "sku": "CJYD275245805EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948186861959": {
+  "h": "elektrischer-essenswarmer-und-reiskocher-629600",
+  "id": "gid://shopify/ProductVariant/67948186861959",
+  "sku": "CJYD275245812LO",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948186894727": {
+  "h": "elektrischer-essenswarmer-und-reiskocher-629600",
+  "id": "gid://shopify/ProductVariant/67948186894727",
+  "sku": "CJYD275245813MN",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67801572770183": {
+  "h": "van-gaali-yogamatte-aus-kautschuk-wildleder-3e0f4a",
+  "id": "gid://shopify/ProductVariant/67801572770183",
+  "sku": "CJJJJFZT00691-14style-5mm",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67844580573575": {
+  "h": "fujiwara-tofu-shop-bausteine-modell-596160",
+  "id": "gid://shopify/ProductVariant/67844580573575",
+  "sku": "CJJM171345201AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122740457863": {
+  "h": "smarter-schuhtrockner-mit-desinfektion-139584",
+  "id": "gid://shopify/ProductVariant/68122740457863",
+  "sku": "CJYD201743401AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122740523399": {
+  "h": "smarter-schuhtrockner-mit-desinfektion-139584",
+  "id": "gid://shopify/ProductVariant/68122740523399",
+  "sku": "CJYD201743405EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67844497801607": {
+  "h": "3d-puzzle-kleinpartikel-baustein-spielzeug-855424",
+  "id": "gid://shopify/ProductVariant/67844497801607",
+  "sku": "CJJM166127307GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68294241812871": {
+  "h": "sonnensystem-bausatz-fur-kreative-kopfe-477056",
+  "id": "gid://shopify/ProductVariant/68294241812871",
+  "sku": "CJJM165810218RI",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68294241845639": {
+  "h": "sonnensystem-bausatz-fur-kreative-kopfe-477056",
+  "id": "gid://shopify/ProductVariant/68294241845639",
+  "sku": "CJJM165810219SH",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67844431708551": {
+  "h": "programmierbarer-bausteine-roboter-mit-fernste-445760",
+  "id": "gid://shopify/ProductVariant/67844431708551",
+  "sku": "CJJM165812305EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67844431806855": {
+  "h": "programmierbarer-bausteine-roboter-mit-fernste-445760",
+  "id": "gid://shopify/ProductVariant/67844431806855",
+  "sku": "CJJM165812308HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67844548428167": {
+  "h": "roboter-bausatz-fur-kinder-904192",
+  "id": "gid://shopify/ProductVariant/67844548428167",
+  "sku": "CJJM165586306FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948032786823": {
+  "h": "solar-led-outdoor-kerze-109312",
+  "id": "gid://shopify/ProductVariant/67948032786823",
+  "sku": "CJZN164551204DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67789413515655": {
+  "h": "keramik-tiki-tasse-fur-cocktails-088704",
+  "id": "gid://shopify/ProductVariant/67789413515655",
+  "sku": "CJCJ107434901AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56221685711233": {
+  "h": "prinzessinnen-strandschuhe-mit-weicher-sohle-970944",
+  "id": "gid://shopify/ProductVariant/56221685711233",
+  "sku": "CJ-CJBB111869809IR",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56221685744001": {
+  "h": "prinzessinnen-strandschuhe-mit-weicher-sohle-970944",
+  "id": "gid://shopify/ProductVariant/56221685744001",
+  "sku": "CJ-CJBB111869810JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56221686038913": {
+  "h": "prinzessinnen-strandschuhe-mit-weicher-sohle-970944",
+  "id": "gid://shopify/ProductVariant/56221686038913",
+  "sku": "CJ-CJBB111869819SH",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56221686071681": {
+  "h": "prinzessinnen-strandschuhe-mit-weicher-sohle-970944",
+  "id": "gid://shopify/ProductVariant/56221686071681",
+  "sku": "CJ-CJBB111869820TG",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56221686366593": {
+  "h": "prinzessinnen-strandschuhe-mit-weicher-sohle-970944",
+  "id": "gid://shopify/ProductVariant/56221686366593",
+  "sku": "CJ-CJBB111869829CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56221686399361": {
+  "h": "prinzessinnen-strandschuhe-mit-weicher-sohle-970944",
+  "id": "gid://shopify/ProductVariant/56221686399361",
+  "sku": "CJ-CJBB111869830DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948107661703": {
+  "h": "waschekorb-auf-rollen-602100",
+  "id": "gid://shopify/ProductVariant/67948107661703",
+  "sku": "CJYD242923701AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948406407559": {
+  "h": "led-farblicht-pflaster-fur-die-gesichtspflege-603600",
+  "id": "gid://shopify/ProductVariant/67948406407559",
+  "sku": "CJYD306288906FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948406440327": {
+  "h": "led-farblicht-pflaster-fur-die-gesichtspflege-603600",
+  "id": "gid://shopify/ProductVariant/67948406440327",
+  "sku": "CJYD306288907GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948406473095": {
+  "h": "led-farblicht-pflaster-fur-die-gesichtspflege-603600",
+  "id": "gid://shopify/ProductVariant/67948406473095",
+  "sku": "CJYD306288908HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617485750663": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617485750663",
+  "sku": "CJ-CJLY316408701AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617485783431": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617485783431",
+  "sku": "CJ-CJLY316408702BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617485816199": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617485816199",
+  "sku": "CJ-CJLY316408703CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617485881735": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617485881735",
+  "sku": "CJ-CJLY316408705EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617485914503": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617485914503",
+  "sku": "CJ-CJLY316408706FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617485947271": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617485947271",
+  "sku": "CJ-CJLY316408707GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617485980039": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617485980039",
+  "sku": "CJ-CJLY316408708HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486012807": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486012807",
+  "sku": "CJ-CJLY316408709IR",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486045575": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486045575",
+  "sku": "CJ-CJLY316408710JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486078343": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486078343",
+  "sku": "CJ-CJLY316408711KP",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486111111": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486111111",
+  "sku": "CJ-CJLY316408712LO",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486143879": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486143879",
+  "sku": "CJ-CJLY316408713MN",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486176647": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486176647",
+  "sku": "CJ-CJLY316408714NM",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486209415": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486209415",
+  "sku": "CJ-CJLY316408715OL",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486242183": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486242183",
+  "sku": "CJ-CJLY316408716PK",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486274951": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486274951",
+  "sku": "CJ-CJLY316408717QJ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486307719": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486307719",
+  "sku": "CJ-CJLY316408718RI",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486340487": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486340487",
+  "sku": "CJ-CJLY316408719SH",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486406023": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486406023",
+  "sku": "CJ-CJLY316408721UF",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486438791": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486438791",
+  "sku": "CJ-CJLY316408722VE",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486471559": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486471559",
+  "sku": "CJ-CJLY316408723WD",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486504327": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486504327",
+  "sku": "CJ-CJLY316408724XC",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486537095": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486537095",
+  "sku": "CJ-CJLY316408725YB",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486569863": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486569863",
+  "sku": "CJ-CJLY316408726ZA",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486602631": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486602631",
+  "sku": "CJ-CJLY316408727AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486635399": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486635399",
+  "sku": "CJ-CJLY316408728BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486668167": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486668167",
+  "sku": "CJ-CJLY316408729CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486700935": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486700935",
+  "sku": "CJ-CJLY316408730DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486733703": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486733703",
+  "sku": "CJ-CJLY316408731EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486766471": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486766471",
+  "sku": "CJ-CJLY316408732FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486799239": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486799239",
+  "sku": "CJ-CJLY316408733GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486832007": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486832007",
+  "sku": "CJ-CJLY316408734HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486864775": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486864775",
+  "sku": "CJ-CJLY316408735IR",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486897543": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486897543",
+  "sku": "CJ-CJLY316408736JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486930311": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486930311",
+  "sku": "CJ-CJLY316408737KP",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486963079": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486963079",
+  "sku": "CJ-CJLY316408738LO",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617486995847": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617486995847",
+  "sku": "CJ-CJLY316408739MN",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67617487028615": {
+  "h": "kord-kleid-mit-a-linie-und-taschen-607200",
+  "id": "gid://shopify/ProductVariant/67617487028615",
+  "sku": "CJ-CJLY316408740NM",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122437222791": {
+  "h": "neonlicht-fur-wanddekoration-602200",
+  "id": "gid://shopify/ProductVariant/68122437222791",
+  "sku": "CJHD297716602BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122437321095": {
+  "h": "neonlicht-fur-wanddekoration-602200",
+  "id": "gid://shopify/ProductVariant/68122437321095",
+  "sku": "CJHD297716605EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67870800740743": {
+  "h": "blumentopf-mond-bonsai-aus-purpursand-619700",
+  "id": "gid://shopify/ProductVariant/67870800740743",
+  "sku": "CJYL252928802BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948140986759": {
+  "h": "korkenzieher-aus-zinklegierung-rose-gold-98ecdf",
+  "id": "gid://shopify/ProductVariant/67948140986759",
+  "sku": "CJJZGJSD02142-Rose gold set1",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948141019527": {
+  "h": "korkenzieher-aus-zinklegierung-rose-gold-98ecdf",
+  "id": "gid://shopify/ProductVariant/67948141019527",
+  "sku": "CJJZGJSD02142-Set1",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948141052295": {
+  "h": "korkenzieher-aus-zinklegierung-rose-gold-98ecdf",
+  "id": "gid://shopify/ProductVariant/67948141052295",
+  "sku": "CJJZGJSD02142-Set2",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122759168391": {
+  "h": "edo-asterism-kristallglas-607600",
+  "id": "gid://shopify/ProductVariant/68122759168391",
+  "sku": "CJYD224549027AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67948235751815": {
+  "h": "keramik-futternapf-mit-holzstander-844160",
+  "id": "gid://shopify/ProductVariant/67948235751815",
+  "sku": "CJMY107731402BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/68122746356103": {
+  "h": "holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400",
+  "id": "gid://shopify/ProductVariant/68122746356103",
+  "sku": "CJYD252410413MN",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67659314692487": {
+  "h": "kinder-stiefeletten-mit-weicher-sohle-schwarz-603300",
+  "id": "gid://shopify/ProductVariant/67659314692487",
+  "sku": "CJ-CJYD322290127AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67659314725255": {
+  "h": "kinder-stiefeletten-mit-weicher-sohle-schwarz-603300",
+  "id": "gid://shopify/ProductVariant/67659314725255",
+  "sku": "CJ-CJYD322290128BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67659315151239": {
+  "h": "kinder-stiefeletten-mit-weicher-sohle-schwarz-603300",
+  "id": "gid://shopify/ProductVariant/67659315151239",
+  "sku": "CJ-CJYD322290141OL",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67671104749959": {
+  "h": "mini-projektor-1080p-yg300-kompakt-leicht-e96804",
+  "id": "gid://shopify/ProductVariant/67671104749959",
+  "sku": "CJXFJTTY00142-BLACK-EU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": -1
+ },
+ "gid://shopify/ProductVariant/67874128396679": {
+  "h": "bluetooth-grillthermometer-fuhler-553f4f",
+  "id": "gid://shopify/ProductVariant/67874128396679",
+  "sku": "CJXFLPJY00230-TY530 3pcs",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67874128429447": {
+  "h": "bluetooth-grillthermometer-fuhler-553f4f",
+  "id": "gid://shopify/ProductVariant/67874128429447",
+  "sku": "CJXFLPJY00230-TY530 4pcs",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67843670835591": {
+  "h": "holz-bausatz-zum-selberbauen-529600",
+  "id": "gid://shopify/ProductVariant/67843670835591",
+  "sku": "CJJM132790503CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047500679": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047500679",
+  "sku": "CJ-CJNS146058301AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047533447": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047533447",
+  "sku": "CJ-CJNS146058302BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047566215": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047566215",
+  "sku": "CJ-CJNS146058303CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047598983": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047598983",
+  "sku": "CJ-CJNS146058304DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047631751": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047631751",
+  "sku": "CJ-CJNS146058305EV",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047664519": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047664519",
+  "sku": "CJ-CJNS146058306FU",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047697287": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047697287",
+  "sku": "CJ-CJNS146058307GT",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047730055": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047730055",
+  "sku": "CJ-CJNS146058308HS",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047762823": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047762823",
+  "sku": "CJ-CJNS146058309IR",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047795591": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047795591",
+  "sku": "CJ-CJNS146058310JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047828359": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047828359",
+  "sku": "CJ-CJNS146058311KP",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047861127": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047861127",
+  "sku": "CJ-CJNS146058312LO",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047893895": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047893895",
+  "sku": "CJ-CJNS146058313MN",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047926663": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047926663",
+  "sku": "CJ-CJNS146058314NM",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047959431": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047959431",
+  "sku": "CJ-CJNS146058315OL",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666047992199": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666047992199",
+  "sku": "CJ-CJNS146058316PK",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048024967": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048024967",
+  "sku": "CJ-CJNS146058317QJ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048057735": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048057735",
+  "sku": "CJ-CJNS146058318RI",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048090503": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048090503",
+  "sku": "CJ-CJNS146058319SH",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048123271": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048123271",
+  "sku": "CJ-CJNS146058320TG",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048156039": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048156039",
+  "sku": "CJ-CJNS146058321UF",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048188807": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048188807",
+  "sku": "CJ-CJNS146058322VE",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048221575": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048221575",
+  "sku": "CJ-CJNS146058323WD",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048254343": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048254343",
+  "sku": "CJ-CJNS146058324XC",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048287111": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048287111",
+  "sku": "CJ-CJNS146058325YB",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048319879": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048319879",
+  "sku": "CJ-CJNS146058326ZA",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048352647": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048352647",
+  "sku": "CJ-CJNS146058327AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048385415": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048385415",
+  "sku": "CJ-CJNS146058328BY",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048647559": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048647559",
+  "sku": "CJ-CJNS146058336JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048680327": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048680327",
+  "sku": "CJ-CJNS146058337KP",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048713095": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048713095",
+  "sku": "CJ-CJNS146058338LO",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048745863": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048745863",
+  "sku": "CJ-CJNS146058339MN",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048778631": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048778631",
+  "sku": "CJ-CJNS146058340NM",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048811399": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048811399",
+  "sku": "CJ-CJNS146058341OL",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666048844167": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666048844167",
+  "sku": "CJ-CJNS146058342PK",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666049499527": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666049499527",
+  "sku": "CJ-CJNS146058362JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666049532295": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666049532295",
+  "sku": "CJ-CJNS146058363KP",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666049565063": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666049565063",
+  "sku": "CJ-CJNS146058364LO",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666049597831": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666049597831",
+  "sku": "CJ-CJNS146058365MN",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666049630599": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666049630599",
+  "sku": "CJ-CJNS146058366NM",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67666049663367": {
+  "h": "kreative-sandalen-457344",
+  "id": "gid://shopify/ProductVariant/67666049663367",
+  "sku": "CJ-CJNS146058367OL",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67790136770951": {
+  "h": "olmalerei-zum-ausmalen-106944",
+  "id": "gid://shopify/ProductVariant/67790136770951",
+  "sku": "CJHB182826310JQ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67790136803719": {
+  "h": "olmalerei-zum-ausmalen-106944",
+  "id": "gid://shopify/ProductVariant/67790136803719",
+  "sku": "CJHB182826311KP",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67790137295239": {
+  "h": "olmalerei-zum-ausmalen-106944",
+  "id": "gid://shopify/ProductVariant/67790137295239",
+  "sku": "CJHB182826326ZA",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67790137328007": {
+  "h": "olmalerei-zum-ausmalen-106944",
+  "id": "gid://shopify/ProductVariant/67790137328007",
+  "sku": "CJHB182826327AZ",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/67822172373383": {
+  "h": "moppstiel-adapter-fur-us-grobgewinde-622300",
+  "id": "gid://shopify/ProductVariant/67822172373383",
+  "sku": "CJYD275394903CX",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56080159408513": {
+  "h": "herren-canvas-schuhe-mit-rutschfester-sohle-524160",
+  "id": "gid://shopify/ProductVariant/56080159408513",
+  "sku": "CJ-CJNS203998104DW",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ },
+ "gid://shopify/ProductVariant/56080159703425": {
+  "h": "herren-canvas-schuhe-mit-rutschfester-sohle-524160",
+  "id": "gid://shopify/ProductVariant/56080159703425",
+  "sku": "CJ-CJNS203998113MN",
+  "policy": "DENY",
+  "tracked": true,
+  "menge": 0
+ }
+}
