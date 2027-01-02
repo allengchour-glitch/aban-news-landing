@@ -27468,3 +27468,5 @@ gid://shopify/Product/16747798233479	Farbe	gid://shopify/ProductOptionValue/5999
 gid://shopify/Product/16750068334983	Farbe	gid://shopify/ProductOptionValue/60004332536199	Weiss-Apricot	Weiss-Aprikose	2027-01-02T09:56Z
 gid://shopify/Product/16763500855687	Farbe	gid://shopify/ProductOptionValue/60071406469511	Apricot	Aprikose	2027-01-02T10:24Z
 gid://shopify/Product/16765779181959	Farbe	gid://shopify/ProductOptionValue/60079366275463	Rice apricot	Beige-Aprikose	2027-01-02T10:25Z
+gid://shopify/Product/16767432556935	Farbe	gid://shopify/ProductOptionValue/60118608445831	Schwarzes Set1	Schwarzes Set 1	2027-01-02T10:41Z
+gid://shopify/Product/16767432556935	Farbe	gid://shopify/ProductOptionValue/60118608478599	Blaues Set1	Blaues Set 1	2027-01-02T10:41Z
