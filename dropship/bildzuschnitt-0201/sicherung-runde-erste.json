@@ -1,0 +1,77 @@
+[
+ {
+  "produkt": "gid://shopify/Product/15448949522817",
+  "handle": "futter-und-wasserspender-fur-haustiere-959297",
+  "wiederHinzu": [],
+  "varianten": [],
+  "neueMedien": [
+   "gid://shopify/MediaImage/78967401120135"
+  ]
+ },
+ {
+  "produkt": "gid://shopify/Product/16820132118919",
+  "handle": "kompaktes-massagegerat-fur-nacken-und-schulter-612900",
+  "wiederHinzu": [
+   "gid://shopify/MediaImage/78721155367303",
+   "gid://shopify/MediaImage/78721155400071",
+   "gid://shopify/MediaImage/78721155432839",
+   "gid://shopify/MediaImage/78721155531143",
+   "gid://shopify/MediaImage/78721155596679",
+   "gid://shopify/MediaImage/78721155498375",
+   "gid://shopify/MediaImage/78721155563911"
+  ],
+  "varianten": [
+   {
+    "id": "gid://shopify/ProductVariant/68633629262215",
+    "vorher": "gid://shopify/MediaImage/78721155367303"
+   },
+   {
+    "id": "gid://shopify/ProductVariant/68633629294983",
+    "vorher": "gid://shopify/MediaImage/78721155400071"
+   },
+   {
+    "id": "gid://shopify/ProductVariant/68633629163911",
+    "vorher": "gid://shopify/MediaImage/78721155432839"
+   },
+   {
+    "id": "gid://shopify/ProductVariant/68633629229447",
+    "vorher": "gid://shopify/MediaImage/78721155531143"
+   },
+   {
+    "id": "gid://shopify/ProductVariant/68633629196679",
+    "vorher": "gid://shopify/MediaImage/78721155596679"
+   }
+  ],
+  "neueMedien": [
+   "gid://shopify/MediaImage/78967403381127",
+   "gid://shopify/MediaImage/78967403577735",
+   "gid://shopify/MediaImage/78967403676039",
+   "gid://shopify/MediaImage/78967404069255",
+   "gid://shopify/MediaImage/78967404102023"
+  ]
+ },
+ {
+  "produkt": "gid://shopify/Product/15448647106945",
+  "handle": "microcurrent-massage-hose-fur-straffe-kurven-635600",
+  "wiederHinzu": [
+   "gid://shopify/MediaImage/69859314172289",
+   "gid://shopify/MediaImage/69859314205057",
+   "gid://shopify/MediaImage/69859314139521",
+   "gid://shopify/MediaImage/69859314106753"
+  ],
+  "varianten": [
+   {
+    "id": "gid://shopify/ProductVariant/55876611408257",
+    "vorher": "gid://shopify/MediaImage/69859314172289"
+   },
+   {
+    "id": "gid://shopify/ProductVariant/55876611375489",
+    "vorher": "gid://shopify/MediaImage/69859314205057"
+   }
+  ],
+  "neueMedien": [
+   "gid://shopify/MediaImage/78967407804807",
+   "gid://shopify/MediaImage/78967408329095"
+  ]
+ }
+]

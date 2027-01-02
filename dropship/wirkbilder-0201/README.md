@@ -526,3 +526,60 @@ Eine Adresse zu ändern bricht jeden bestehenden Link. **ChatGPT ist der beste V
 des Shops**, und dessen Index wie auch Googles enthält diese Adressen — das wäre ein
 sicherer Schaden gegen einen ungemessenen Nutzen. Dazu steht die heikle Aussage weder im
 Titel noch im Text noch im Bild. **Festgehalten, nicht angefasst.**
+
+## Runde 12: sechste Charge, 28 Bilder in 23 Produkten
+
+1 000 weitere Beauty-Artikel gemessen (`slice(4400,5400)`): **87 Treffer = 8,7 %**, davon
+48 mit hartem Wort. Daraus **71 Bilder extrahiert und alle 71 einzeln angesehen**, in sechs
+Zwölfer-Montagen. 31 als Treffer beurteilt.
+
+Damit sind **5 400 von 5 993** Beauty-Artikeln gemessen. Quote über sechs Chargen:
+8,3 · 8,8 · 9,2 · 10,7 · 5,9 · **8,7 %**. Stand gesamt: **158 Bilder in 113 Produkten**.
+
+| | |
+|---|---:|
+| mit `loesen.mjs` gelöst (hingen an keiner Ausführung) | 24 Bilder in 20 Produkten |
+| mit `bildzuschnitt-0201` beschnitten, weil sie an Ausführungen hingen | 3 Bilder |
+| Ausführung auf ein sauberes Foto umgehängt, Werbebild gelöst | 1 Bild |
+| Produkt auf Entwurf, weil die **Packung** das Versprechen trägt | 1 Artikel |
+
+### Die schärfsten Fälle
+
+| Produkt | Im Bild |
+|---|---|
+| **Vein Cream** | «VARICOSE VEINS CREAM — **Relief Phlebitis Angiitis**», «**VASCULITIS** · VARICOSE VEINS · SPIDER VEINS», «Relieve Symptoms», dazu zwei **Vorher-Nachher**-Paare von Krampfaderbeinen |
+| Haaröl | «hair **regrowth** oil», «GROW SAFELY, REFUSE INJURY», vier Vorher-Nachher-Paare von Glatzen |
+| Gesichtscreme | «**Treat melasma**, freckles, age spots», «Effective after 2 to 3 weeks of use» mit Hautbildern |
+| Sprühgerät | Vergleichstabelle gegen «**Clinic-Level Care**» und «**Hospital-level nursing**», «0 Pain 0 Skin Damage 0 Recovery Period», Preise in Yuan |
+| Rotlicht-Matte | «BENEFITS OF RED LIGHT THERAPY: Reduce Inflammation · **Heal Wounds** · Relieve Pain» |
+| Grünkohl-Reiniger | Zutatentafel: «anti-inflammatory, immune-enhancing, **pro-ulcer healing**» |
+| Augenmassagegerät | «22 natural **health magnets**», «High frequency **magnetic field** Massage Acupoint» |
+| Handtrainer | «**Say Goodbye to Wrist Pain**» |
+
+### 🚨 Der Null-Befund bei den Handles war richtig und trotzdem unvollständig
+`vein-cream-gegen-besenreiser-krampfadern-202304` war einer der fünf Artikel, deren Adresse
+ein Heilwort trägt und deren **Text** ich als sauber gemessen hatte — er heisst im Shop
+«Vein Cream · Pflege für müde Beine». Das stimmte. Erst das Bild zeigte, dass die
+**Verpackung selbst** «Relief Phlebitis Angiitis» trägt: Phlebitis und Vaskulitis sind
+Krankheiten. Der Artikel steht jetzt auf Entwurf (`heilversprechen-packung-besitzerentscheid`)
+mit Weiterleitung auf die Körperpflege.
+→ Ein sauberer Text ist **kein Beleg für ein sauberes Produkt**. Wer nach Adressen oder
+Titeln sucht, misst die Arbeit früherer Runden, nicht den Artikel.
+
+### Zwei neue Formen
+1. **Der Vergleich mit der Arztpraxis.** Ein Sprühgerät stellte sich in einer Tabelle neben
+   «Clinic-Level Care» und «Hospital-level nursing» und behauptete dasselbe Ergebnis ohne
+   «Trauma» und ohne «Recovery Period», zum Zehntel des Preises.
+2. **Der Gesundheitsmagnet.** «22 natural health magnets» nennt keine Krankheit, behauptet
+   aber eine Gesundheitswirkung eines Magneten — zweite Auflage nach «Magnetic therapy
+   massage point» aus Runde 10.
+
+### Stehen geblieben, mit Grund
+Augenmasken mit «Relieves Eye Fatigue» (Grenzfall, wie in Runde 11) · «Lip **Treatment**
+Balm Set» und «CENTELLA ACNE CLEANSING FOAM» (Produktname auf der Packung) · «Red Light
+Therapy Belt» (Produktname neben echten physikalischen Angaben) · ein koreanisches Gel mit
+«Decrease swelling» auf der Flasche.
+
+### Falschtreffer: wieder das Zeitungspapier
+Eine Lidschattenpalette lag auf einer englischen Zeitung. Dieselbe Falle wie der Damenrasierer
+in Runde 11 — das ist damit kein Einzelfall, sondern eine wiederkehrende Bildvorlage.

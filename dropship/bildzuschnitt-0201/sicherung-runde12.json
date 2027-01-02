@@ -1,0 +1,30 @@
+[
+ {
+  "produkt": "gid://shopify/Product/16809509683591",
+  "handle": "elektrischer-porenreiniger-mit-funf-stufen-205056",
+  "wiederHinzu": [
+   "gid://shopify/MediaImage/78671492546951",
+   "gid://shopify/MediaImage/78671493628295",
+   "gid://shopify/MediaImage/78671493693831"
+  ],
+  "varianten": [
+   {
+    "id": "gid://shopify/ProductVariant/68583040156039",
+    "vorher": "gid://shopify/MediaImage/78671492546951"
+   },
+   {
+    "id": "gid://shopify/ProductVariant/68583040123271",
+    "vorher": "gid://shopify/MediaImage/78671493628295"
+   },
+   {
+    "id": "gid://shopify/ProductVariant/68581835243911",
+    "vorher": "gid://shopify/MediaImage/78671493693831"
+   }
+  ],
+  "neueMedien": [
+   "gid://shopify/MediaImage/78967491953031",
+   "gid://shopify/MediaImage/78967492018567",
+   "gid://shopify/MediaImage/78967492051335"
+  ]
+ }
+]
