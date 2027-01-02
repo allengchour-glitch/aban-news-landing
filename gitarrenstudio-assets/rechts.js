@@ -554,7 +554,7 @@ const auslauf={p:.19,i:.182,m:.20,a:.207};
 const zupfhand=[8.736,9.156,6.162,-9.927,-.133,12.925,
   29.4,95.6,39.5, 24.4,95.25,38.4, 15.2,82.1,38.45,
   13,55,32, 14.94,-10.71,-10.65,.797];
-function etude(aktionen){
+function etude(aktionen,alter){
   const q=zupfhand.slice(),kontakte=[];
   let impuls=0,ruhe=1;
   const frei={i:1,m:1,a:1},beugung={i:0,m:0,a:0};
@@ -611,13 +611,25 @@ function etude(aktionen){
   q[16]+=.42*(q[13]-zupfhand[13])+1.7*impuls;
   q[17]+=.35*(q[14]-zupfhand[14]);
   q[2]+=.14*ruhe*impuls/(1+.5*impuls);
-  const haut=clear(skin(q),false);
+  // In der Einzelansicht vor und nach dem Ton die Gelenke weich zur
+  // Ruhepose führen. Am Saitenkontakt bleibt die Zupfbahn unverändert.
+  const anteil=Number.isFinite(alter)?rampe((alter+.40)/.30)*rampe((.62-alter)/.46):1;
+  const haut=clear(skin(anteil<1?mix(data.idle,q,anteil):q),false);
   for(const k of kontakte){
     const i=3*zupfziele[k.finger+k.nr][0];
     k.x=haut[i];k.y=haut[i+1];k.z=haut[i+2];
   }
   haut.kontakte=kontakte;
   return haut;
+}
+// Die Welle beginnt unter der zupfenden Kuppe. Den Abstand zum Steg
+// je Finger und Saite einmal am gerenderten Handnetz bestimmen.
+const zupforte=new Map();
+function zupfort(finger,nr){
+  const key=finger+nr;
+  if(!Object.hasOwn(zupfziele,key))return;
+  if(!zupforte.has(key))zupforte.set(key,etude([{finger,nr,alter:0}]).kontakte[0].x);
+  return zupforte.get(key);
 }
 // ---- Spiel mit dem Plektrum ----
 // Der Daumenballen liegt auf der Seite des eingerollten Zeigefingers, das
@@ -660,7 +672,7 @@ const PX=13.6;
 // k: {von,bis,auf} von der ersten zur letzten Saite, bei einem Einzelton beide
 // gleich. Der Ton jeder Saite fällt auf den Durchgang der Spitze (15 ms je
 // Saite wie in der Tonspur). Dazwischen hebt die Hand ab und kehrt zurück.
-function plektrum(k,n,seit,rest){
+function plektrum(k,n,seit,rest,alter){
   const richtung=s=>s.auf?1:-1;
   const lauf=s=>.015*Math.abs(s.von-s.bis);
   const start=s=>saitenort(s.von,PX)-.46*richtung(s),ende=s=>saitenort(s.bis,PX)+.52*richtung(s);
@@ -689,21 +701,37 @@ function plektrum(k,n,seit,rest){
     // Über die Saiten zurück braucht Luft, ein kurzer Weg fast keine.
     z+=.10+bogen*Math.min(.95,.16+.27*Math.abs(b-a));
   }
-  const q=halten.slice();
+  let q=halten.slice();
   // Rund die Hälfte des Wegs kommt aus dem Handgelenk, der Rest aus dem Arm.
   q[5]+=2.7*y;
   q[3]+=1.1*y-2.2*tief;
   q[4]+=.9*y;
   for(let i=0;i<3;i++){q[9+3*i]+=1.5*y*(1-.2*i);q[10+3*i]-=2.1*y*(1-.2*i);}
-  const lage=blatt(q),ziel=[PX+.05*y,y,z];
+  let lage=blatt(q),ziel=[PX+.05*y,y,z];
   for(let i=0;i<3;i++)q[i]=ziel[i]-lage.spitze[i];
+  if(Number.isFinite(alter)){
+    // Seit und rest folgen dem verlangsamten Strich. Das Öffnen der
+    // Hand beginnt erst nach der letzten Saite und läuft in Echtzeit.
+    const aus=seit>0?alter*nach/seit:0;
+    const griff=alter<0?rampe((alter+.40)/.28):1-rampe((aus-.20)/.54);
+    if(griff<1){
+      q=mix(data.idle,q,griff);
+      q[2]+=2*griff*(1-griff);
+      // Das Blatt erscheint erst zwischen den fast geschlossenen Fingern.
+      const frei=rampe((griff-.7)/.3);
+      if(!frei)return clear(skin(q),false);
+      lage=blatt(q);
+      lage.ab=lage.ab.map(w=>w*frei);
+      ziel=lage.mitte.map((w,i)=>w+SPITZE*lage.ab[i]+q[i]);
+    }
+  }
   const haut=skin(q),vorher=haut[2];
   const v=clear(haut,false),hub=v[2]-vorher;
   v.plektrum={n:lage.n,ab:lage.ab,mitte:lage.mitte.map((x,i)=>x+q[i]+(i===2?hub:0)),
     spitze:[ziel[0],ziel[1],ziel[2]+hub],hub};
   return v;
 }
-window.Rechts=Object.freeze({pose,snap,zupfen,plektrum,etude});
+window.Rechts=Object.freeze({pose,snap,zupfen,plektrum,etude,kontakt:zupfort});
 })();
 
 /* MIT License

@@ -194,6 +194,17 @@ function abheben(d,w,minimum,breite=0){
     w[0]+=hub;w[1]+=hub;w[2]+=.56*hub;
   }
 }
+// E-Moll schrittweise aufbauen. Handgelenk und erster Kontakt bleiben
+// beim Aufsetzen des zweiten Fingers exakt am Ort des vollständigen Griffs.
+for(const [griff,erster] of [['EmFrei',1],['EmZeige',0]]){
+  const q=data.poses[griff].slice();
+  for(const d of [erster+1,erster]){
+    const j=d*4+1,w=q.slice(j,j+3).map(a=>a*rad);
+    abheben(d,w,1.9);
+    q.splice(j,3,...w.map(a=>a/rad));
+    data.poses[(d===erster?'frei':'A2')+griff]=q.slice();
+  }
+}
 // Einzeltöne in den ersten fünf Bünden. Für jede Lage sind der Drehwinkel
 // und die drei Beugewinkel der greifenden Kuppe sowie die Verschiebung des
 // Handgelenks in cm vorab aus dem Netz bestimmt. Der Sollkontakt liegt
@@ -559,7 +570,16 @@ function etude({dx,dy,roll=0,ziele}){
   ausschnitte.set(v,{von:59+dx,nach:59+dx,u:0,breite:0});
   return modellieren(v,true);
 }
-window.Links={etude,pose,anatomie,modellieren,einzel,maxBund,ausschnitt};
+// Der Griffpunkt ist die tiefste Stelle der Fingerbeere. Zwei Finger
+// stehen im selben Bund versetzt und brauchen getrennte Markierungen.
+function druckpunkt(hand,digit){
+  let tief;
+  for(const i of vectors[digit*3+2][0]){
+    if(tief===undefined||hand[3*i+2]<hand[3*tief+2])tief=i;
+  }
+  return hand[3*tief];
+}
+window.Links={etude,pose,druckpunkt,anatomie,modellieren,einzel,maxBund,ausschnitt};
 })(window);
 
 /* MIT License

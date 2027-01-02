@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/premium.css?v=efe6a7419d">
 <link rel="stylesheet" href="gitarrenstudio-assets/erklaerung.css?v=f4fc04ce43">
 <link rel="stylesheet" href="gitarrenstudio-assets/studien.css?v=c77338d4b9">
-<link rel="stylesheet" href="gitarrenstudio-assets/fokus.css?v=39625b63bd">
+<link rel="stylesheet" href="gitarrenstudio-assets/fokus.css?v=477b3743e2">
 <script src="gitarrenstudio-assets/fokus-start.js?v=8e01c230eb"></script>
 </head>
 <body>
@@ -588,13 +588,14 @@
 <div id="body"></div>
 </dialog>
 <section id="fokus" aria-label="Gitarrenstunde mit Daniel" hidden>
-  <div id="fBild"><span id="fModell" role="status">Daniel nimmt die Gitarre …</span></div>
+  <div id="fBild"><span id="fTreffer" aria-hidden="true" hidden></span><span id="fModell" role="status">Daniel nimmt die Gitarre …</span></div>
   <div class="fSchirm"></div>
   <div class="fKopf">
     <div class="fMarke"><span><svg><use href="#wave"/></svg></span><div>Daniel<small id="fZustand">Gitarrenlehrer</small></div></div>
     <button id="fProfil" aria-haspopup="dialog" aria-controls="lernprofil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span>Profil</span></button>
     <button type="button" id="fSprache" title="Mit Daniel sprechen" aria-label="Mit Daniel sprechen" aria-pressed="false"><svg><use href="#mic"/></svg></button>
     <button id="fStimme" aria-label="Stimme ausschalten" title="Stimme ausschalten"><svg><use href="#speaker"/></svg></button>
+    <button type="button" id="fBeenden" hidden>Schliessen</button>
     <button id="fMenu" title="Einstellungen" aria-label="Unterricht und Einstellungen" aria-haspopup="dialog" aria-controls="fBlatt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
   </div>
   <div class="fEigen"><video playsinline muted id="fSpiegel" hidden></video><button id="fSpiegelZu" aria-label="Kamera und Verbindung beenden"><svg><use href="#close"/></svg></button></div>
@@ -620,6 +621,17 @@
       <button id="fLos" type="submit" aria-label="Wunsch abschicken" hidden><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       <button id="fAuswahl" aria-label="Lieder und Übungen auswählen" type="button"><svg><use href="#note"/></svg></button>
     </form>
+    <div id="fSchritte" hidden>
+      <div class="fSpur"><div id="fFortschritt"></div></div>
+      <div id="fLage" role="img"></div>
+      <button id="fTonprobe" type="button">Nur Ton</button>
+      <div class="fSchritttasten">
+        <button id="fZurueck" type="button">Zurück</button>
+        <button id="fZeigen" type="button">Zeig es mir</button>
+        <button id="fVor" type="button">Weiter</button>
+      </div>
+    </div>
+    <button type="button" id="fEinfach" hidden>Schritt für Schritt</button>
     <div class="fTasten">
       <button id="fStart"><svg><use href="#play"/></svg><span>Unterricht starten</span></button>
       <button id="fNochmal" aria-label="Hören und nachspielen" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#loop"/></svg><span>Hören &amp; nachspielen</span></button>
@@ -630,7 +642,10 @@
       <button id="fWunschAuf" aria-expanded="false" aria-controls="fForm"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 3v-3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M8 9h8m-8 4h5"/></svg>Wunsch</button>
       <button id="fProfi" aria-haspopup="dialog" aria-label="Profi · Fortgeschritten"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20v-4h3v4zm7 0v-9h3v9zm7 0V5h3v15z"/></svg>Profi</button>
     </div>
-    <button id="fMikro" aria-pressed="true"><i></i><span>Mit Mikrofon · dein Ton bleibt hier</span></button>
+    <div id="fFuss">
+      <button type="button" id="fLangsam" hidden>Zu schnell?</button>
+      <button id="fMikro" aria-pressed="true"><i></i><span>Mit Mikrofon · dein Ton bleibt hier</span></button>
+    </div>
   </div>
   <input id="fDatei" type="file" accept="video/*,audio/*" hidden>
   <dialog id="fBlatt" aria-labelledby="fFensterTitel">
@@ -730,8 +745,8 @@
 <script src="gitarrenstudio-assets/notenstimme.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
-<script src="gitarrenstudio-assets/links.js?v=50679102a6" defer></script>
-<script src="gitarrenstudio-assets/rechts.js?v=d7ca6fa084" defer></script>
+<script src="gitarrenstudio-assets/links.js?v=d32d9f4370" defer></script>
+<script src="gitarrenstudio-assets/rechts.js?v=be14c5c5c6" defer></script>
 <script src="gitarrenstudio-assets/nah.js?v=b8dc93a726" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=fef02f7c27" defer></script>
 <script src="gitarrenstudio-assets/vollbild.js?v=1" defer></script>
@@ -763,14 +778,14 @@
 <script src="gitarrenstudio-assets/fokus-song.js?v=e196b7da28" defer></script>
 <script src="gitarrenstudio-assets/fokus-tiktok.js?v=0a6ee220aa" defer></script>
 <script src="gitarrenstudio-assets/fokus-ausschnitt.js?v=3b707cbe4d" defer></script>
-<script src="gitarrenstudio-assets/fokus-stimme.js?v=d8c3814d5d" defer></script>
+<script src="gitarrenstudio-assets/fokus-stimme.js?v=abef13edde" defer></script>
 <script src="gitarrenstudio-assets/fokus-ohr.js?v=71163fa93f" defer></script>
 <script src="gitarrenstudio-assets/fokus-paar.js?v=74a6e49c10" defer></script>
-<script src="gitarrenstudio-assets/fokus-bild.js?v=60fdca0580" defer></script>
+<script src="gitarrenstudio-assets/fokus-bild.js?v=8a4be2bde8" defer></script>
 <script src="gitarrenstudio-assets/fokus-etueden.js?v=5d3affb5db" defer></script>
 <script src="gitarrenstudio-assets/fokus-feedback.js?v=b301762f05" defer></script>
 <script src="gitarrenstudio-assets/fokus-englisch.js?v=21aa3fe63d" defer></script>
 <script data-kursstimme="gitarrenstudio-assets/fokus-kursstimme.js?v=7f0c983775" src="gitarrenstudio-assets/fokus-meister.js?v=e703610160" defer></script>
-<script src="gitarrenstudio-assets/fokus.js?v=f6db8be88f" defer></script>
+<script src="gitarrenstudio-assets/fokus.js?v=db2ff9486f" defer></script>
 </body>
 </html>

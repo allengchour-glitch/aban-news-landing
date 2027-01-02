@@ -375,3 +375,82 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
  #fokus #fUeben:not([hidden]){padding:5px 7px}
  #fBilanz:not([hidden]){padding:4px 6px;gap:6px}
 }
+
+/* Einstieg ohne Metronom. Eine Spielbewegung bleibt bis zum nächsten Tipp stehen. */
+#fokus [hidden]{display:none!important}
+#fFuss{display:flex;align-items:center;justify-content:center;gap:10px}
+#fokus #fLangsam{font-size:14px;background:#18392f;color:#b3ffde;min-height:42px;padding:4px 13px;flex-shrink:0}
+#fokus #fLangsam:not([hidden])+#fMikro{margin:0;gap:6px;line-height:1.25}
+#fokus #fEinfach{border-radius:18px;text-align:center;min-height:47px;color:#d4fff1;background:#16352ee6;border:1px solid #7bd6be55}
+#fokus.anfang #fEinfach{background:var(--lim);color:#14231a;border:0;font-size:18px;min-height:58px;box-shadow:0 5px 17px #071e1780}
+#fokus.anfang #fStart{background:#243830d9;color:#f4fbf8;min-height:46px;font-size:15px}
+#fokus.anfang #fStart svg{width:18px;height:18px}
+#fokus.anfang #fAktion{margin-bottom:3px}
+#fokus:has(#fForm:not([hidden])) #fEinfach,#fokus:has(#fPuls:not([hidden])) #fEinfach,#fokus:has(#fsZurueck:not([hidden])) #fEinfach,#fokus:has(#fBilanz:not([hidden])) #fEinfach{display:none}
+#fokus.einzeln .fKopf :is(#fProfil,#fSprache,#fMenu),#fokus.einzeln #fPult>:not(#fSchritte,#fAktion,#fHinweis){display:none}
+#fokus.einzeln #fZustand{max-width:none}
+#fokus.einzeln #fBeenden{padding:0 16px;font-size:14px}
+#fokus.einzeln .fSchirm{background:linear-gradient(#010b09a8 0%,transparent 17%,transparent 39%,#06151088 58%,#081611ef 75%,#081611)}
+#fokus.einzeln #fPult{width:min(100%,534px);gap:10px}
+#fokus.einzeln #fAktion{margin-bottom:0}
+#fokus.einzeln #fTitel{font-size:clamp(24px,4.6vw,35px)}
+#fokus.einzeln #fText{font-size:clamp(15px,1.3vw,18px);max-width:43ch;line-height:1.4;min-height:2.8em;text-wrap:balance}
+#fSchritte{position:relative;display:grid;gap:10px}
+.fSpur{height:4px;overflow:hidden;background:#40554d;border-radius:10px}
+#fFortschritt{height:100%;background:var(--mint);border-radius:inherit}
+#fLage{border:1px solid #6aac9333;background:#0b201cef;border-radius:16px;padding:5px 8px;text-align:center}
+#fokus #fLage svg{width:100%;height:clamp(92px,13.2dvh,134px);display:block;stroke:none;font-size:13px;font-weight:750;text-anchor:middle;letter-spacing:0}
+#fokus #fTonprobe{position:absolute;right:3px;top:19px;min-height:44px;min-width:44px;transform:translateY(-2px);font-size:12px;color:#b1fce8;border:0;background:none;padding:0 4px}
+#fokus #fTonprobe:disabled{visibility:hidden}
+#fSchritte:has(#fTonprobe:not([hidden])) #fLage{padding-right:54px}
+#fSchritte .fSchritttasten{display:grid;grid-template-columns:1fr 1.25fr 1.2fr;gap:8px}
+#fokus .fSchritttasten button{min-height:54px;font-size:16px;padding:0 5px;background:#20382ff5;border-radius:16px}
+#fokus .fSchritttasten button:disabled{opacity:.45}
+#fokus #fVor,#fokus.bereit #fZeigen{color:#112313;background:var(--lim);border-color:transparent}
+#fokus.bereit #fVor{color:var(--fg);background:#20382ff5}
+#fokus.vorspiel #fZeigen{color:var(--mint)}
+#fokus.einzeln #fBild{bottom:21%}
+@media(orientation:landscape) and (min-aspect-ratio:3/2){
+ #fokus.einzeln #fBild{bottom:0;right:38%}
+ #fokus.einzeln .fSchirm{background:linear-gradient(90deg,transparent 36%,#091812a0 54%,#0b1a16 62%),linear-gradient(#0007,transparent 22%)}
+ #fokus.einzeln #fPult{width:39vw;padding-left:0;text-align:left}
+ #fokus.einzeln #fText{margin:12px 0 0;text-wrap:pretty}
+ #fokus #fLage svg{height:clamp(90px,15dvh,158px)}
+}
+@media(max-height:700px){
+ #fokus.einzeln #fPult{gap:6px}
+ #fokus.einzeln #fText{font-size:14px;line-height:1.3;margin-top:5px}
+ #fokus .fSchritttasten button{min-height:46px;font-size:14px}
+ #fSchritte{gap:6px}
+ #fokus #fLage svg{height:81px}
+ #fokus.anfang #fEinfach{min-height:50px}
+}
+@media(max-width:365px){
+ #fokus .fSchritttasten button{font-size:14px}
+ #fokus #fBeenden{font-size:13px;padding:0 10px}
+ #fokus #fLangsam{padding:0 10px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #fokus.einzeln #fPult{width:48vw;gap:5px;top:57px;max-height:calc(100dvh - 57px);padding-right:10px}
+ #fokus.einzeln #fBild{right:50%}
+ #fokus.einzeln .fSchirm{background:linear-gradient(90deg,transparent 40%,#091812 51%)}
+ #fokus.einzeln #fText{font-size:13px;margin-top:3px;line-height:1.2}
+ #fokus.einzeln #fTitel{font-size:19px}
+ #fokus #fLage svg{height:70px}
+ #fSchritte .fSchritttasten{gap:4px}
+ #fokus .fSchritttasten button{font-size:13px;min-height:44px}
+ #fokus #fFuss{gap:5px}
+ #fokus #fLangsam{font-size:12px;padding:2px 8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #fFortschritt{transition:width .36s ease}
+ #fokus #fLage svg{animation:fEinblenden .25s ease-out}
+ @keyframes fEinblenden{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
+
+#fTreffer{display:block;position:absolute;z-index:1;transform:translate(-50%,-50%);width:clamp(25px,4vw,39px);aspect-ratio:1;border:2px solid var(--lim);border-radius:50%;box-shadow:0 0 0 2px #10190f9c,0 0 13px #baff7099,inset 0 0 4px #132b1b}
+#fTreffer:not(:empty){display:grid;place-items:center;color:#15251c;background:var(--lim);font-size:23px;font-weight:800;line-height:1;width:32px}
+@media(prefers-reduced-motion:no-preference){
+ #fTreffer::after{content:'';position:absolute;inset:-2px;border:2px solid var(--lim);border-radius:inherit;animation:fSignal 2s ease-out 3}
+ @keyframes fSignal{0%,18%{opacity:0;transform:scale(1)}23%{opacity:.88}70%,100%{opacity:0;transform:scale(1.8)}}
+}

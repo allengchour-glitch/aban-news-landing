@@ -1,12 +1,12 @@
 {
-  "version": "4a9868802c28072e317e",
-  "bytes": 174622206,
+  "version": "e54c78a042072725f09e",
+  "bytes": 174939026,
   "count": 364,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 61692,
-      "sha256": "82b9f01cc117ac529e4b59ddd36108d849d5211b87bfd6bf4f8cf3ff435305cd"
+      "bytes": 62426,
+      "sha256": "2ed9acc269ada5be20f0ef717a474cf3d462d89cf1ac460f2043c104c8b768cc"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -320,8 +320,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-bild.js",
-      "bytes": 4199,
-      "sha256": "60fdca0580050f3f6ab7d8ab3fc6ea56d9e524777ae05fd686caa809dfed73c8"
+      "bytes": 6396,
+      "sha256": "8a4be2bde835e2c26f0ee75be5bdb73b13965f7eeae5a07648e570517d387f79"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-englisch.js",
@@ -375,8 +375,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-stimme.js",
-      "bytes": 102801,
-      "sha256": "d8c3814d5d794614631a363ebd7bad56f334d58eb22cfb31a4efda276f08ccec"
+      "bytes": 399825,
+      "sha256": "abef13edde8d34c6d12c1f3eb99c2cf12d340ee6a7354da1807c5f6e60c61a81"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-tiktok.js",
@@ -385,13 +385,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus.css",
-      "bytes": 27244,
-      "sha256": "39625b63bd5a21d7e67a0ea1fbbcee37b1bacd3841dfb7aa511813126a070b95"
+      "bytes": 32570,
+      "sha256": "477b3743e209973df8d3a16db5abf685977d9f38f74d6bed0bf477793254eb62"
     },
     {
       "url": "/gitarrenstudio-assets/fokus.js",
-      "bytes": 68487,
-      "sha256": "f6db8be88f273fdda511949daeacb968be6c3ebc49b9a24aa6cb3dad2bd23a10"
+      "bytes": 77935,
+      "sha256": "db2ff9486fc1f65c00f9b03005e1ebba3202e52030860a0b453afea880ee9b44"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",
@@ -490,8 +490,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/links.js",
-      "bytes": 288202,
-      "sha256": "50679102a645a7f15ab04ad09fae18cc8bf8ddde31d6bc0e6edde7918de354e3"
+      "bytes": 288985,
+      "sha256": "d32d9f4370d0d4b5284d5112172c74a95c90bced339e1aa5da4660d4f07ed52e"
     },
     {
       "url": "/gitarrenstudio-assets/lippen.js",
@@ -725,8 +725,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/rechts.js",
-      "bytes": 125917,
-      "sha256": "d7ca6fa0840eae40a77355e94755ead4b42f8df0bfdef7bfef18a8add82722f1"
+      "bytes": 127225,
+      "sha256": "be14c5c5c6116eb627452974cca04f3d15f2f10aa54b3ea02f92695c414754ee"
     },
     {
       "url": "/gitarrenstudio-assets/reise.css",
