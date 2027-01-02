@@ -131,7 +131,7 @@ function hilfe(){
 }
 $('los').onclick=()=>{if(!ball&&!finger){hilfe();$('los').blur()}};
 $('hilfe').onclick=()=>{
- $('parkMenue').hidden=platz===1||!aktiv;
+ $('parkMenue').hidden=!!raum?.namen||platz===1||!aktiv;
  $('parkMenue').disabled=!!ball;
  $('optionen').showModal();
 };
@@ -447,7 +447,7 @@ function ergebnis(){
     training=[ueben];start(namen,training);
   }));
  }
- if(!raum||platz===0){
+ if(!raum||platz===0&&!raum.namen){
   const id=einzel.indexOf(bahnen);
   if(id>=0&&id<111)teil.push(knopf('Nächste · '+atlas[(id+1)%111].name,()=>parkStart((id+1)%111),true));
   if(id>=0)teil.push(knopf('Zufallsbahn',zufallsbahn));
@@ -463,7 +463,7 @@ function ergebnis(){
  if(fertig&&parallel()&&platz===0)teil.push(knopf('Andere Welt',weltwahl,true));
  if(!raum||platz===0)teil.push(knopf(fertig?'Noch eine Tour':'Weiter · '+bahnen[stand.nr+1].name,()=>{
   if(!ende())return;
-  if(fertig){if(einzel.includes(bahnen))parkStart(einzel.indexOf(bahnen));else if(parallel()){serie++;start(namen,bahnen);sync()}else if(raum)parent.postMessage('nochmal',location.origin);else start(namen,bahnen)}
+  if(fertig){if(raum?.namen){serie++;start(namen,bahnen);sync()}else if(einzel.includes(bahnen))parkStart(einzel.indexOf(bahnen));else if(parallel()){serie++;start(namen,bahnen);sync()}else if(raum)parent.postMessage('nochmal',location.origin);else start(namen,bahnen)}
   else{naechste(stand.nr+1);sync()}
  },true));
  else teil.push(text('Der Gastgeber startet die nächste Runde.'));
@@ -526,7 +526,7 @@ function hud(){
  const gesamt=zwischenstand(spieler);
  $('karte').textContent=parallel()?gesamt+' : '+zwischenstand(1-platz)+' · Punkte':'Σ '+gesamt+' · Wertung';
  $('karte').setAttribute('aria-label','Wertung öffnen, '+namen[spieler]+' gesamt '+gesamt);
- const wahl=raum&&platz===0&&bahnen===tour&&!stand.nr&&!ball&&!dran().zahl;
+ const wahl=raum&&!raum.namen&&platz===0&&bahnen===tour&&!stand.nr&&!ball&&!dran().zahl;
  $('kurse').hidden=!wahl;$('duotropen').disabled=$('duocup').disabled=!verbunden;$('tipp').hidden=!!wahl;
  $('zug').textContent=parallel()&&dran().aus&&verbunden&&!ende()?(dran().loch?'Im Ziel':'Limit erreicht'):!verbunden?'Verbinde erneut …':ende()?'Bahn beendet':(raum&&stand.wer===platz||namen.length===1?'Du':namen[stand.wer])+' · Schlag '+(dran().zahl+(ball?0:1));
  $('tipp').textContent=parallel()&&dran().aus&&verbunden&&!ende()?kurzname(namen[1-platz],1-platz)+' spielt noch.':!verbunden?'Der Raum bleibt offen.':ball?'Ball unterwegs …':wartet?'Gleiche Spielstand ab …':!meins()?raum&&bild.zuschauen&&!parallel()&&!ende()?'Zum Mitlaufen am Rand tippen.':'Dein Gegenüber ist am Zug.':b.xxl?b.titel+' · '+Math.round(Math.hypot(b.ziel[0]-dran().pos[0],b.ziel[1]-dran().pos[1]))+' m zum Loch':b.titel?b.titel+' · '+(b.welt===4?'Leichte Schwerkraft':b.teile.some(o=>o[0]==='tor')?'Portal nutzen':b.teile.some(o=>o[0]==='rampe')?'Über die Rampe':b.teile.some(o=>o[0]==='loop')?'Looping':b.tipp.split(',')[0]):b.tropen?['Rechts außen um die Sperre.','Links vorbei, dann über die Bande.','Mit Schwung über die Lagune.','In Etappen durch die Kurven.','Der linke Tunnel kürzt ab.','Schwung für den Gipfel sparen.','Gerade durch den Looping.','Links springen, rechts vorbei.','Rechts liegt das erste Portal.'][b.nr]:b.cup?['Über die Schanze ans andere Ufer.','Auf Eis rollt der Ball weiter.','Links durch den Tunnel abkürzen.'][b.nr]:tipps[b.nr];
@@ -596,7 +596,7 @@ function endeSchlag(){
   }
  }
  const notiz=k.loch?(p.zahl===1?'Hole-in-one!':k.flug?'Flugtreffer!':k.banden?'Über Bande!':'Eingelocht!'):p.aus?'Schlaglimit':k.wasser?(bahn().welt===3?'In die Lava!':bahn().welt===4?'Ins All!':'Ins Wasser!'):'';
- ball=null;spur=[];if(!parallel())folge++;wartet=platz===1&&!parallel();
+ ball=null;spur=[];if(!parallel())folge++;wartet=platz>0&&!parallel();
  if(notiz){
   $('info').hidden=false;$('info').textContent=notiz;
   const alt=stand,zahl=p.zahl;setTimeout(()=>{if(alt===stand&&zahl===p.zahl)$('info').hidden=true},1270);
@@ -710,7 +710,7 @@ flaeche.addEventListener('webglcontextrestored',()=>{parkNeu=true},true);
 flaeche.onpointerdown=e=>{
  if(imPark){parkZiel(e);return}
  if(wiedergabe!==null){filmEnde();return}
- if(raum&&verbunden&&stand.wer!==platz&&!parallel()&&!ende()&&bild.zuschauen){
+ if(raum&&!raum.namen&&verbunden&&stand.wer!==platz&&!parallel()&&!ende()&&bild.zuschauen){
   const r=flaeche.getBoundingClientRect(),z=Math.max(-1,Math.min(1,2*(e.clientY-r.top)/r.height-1));
   bild.zuschauen(platz,z);raum.send({art:'rand',serie,folge,z});return;
  }
@@ -766,7 +766,7 @@ function abschlag(){
  if(!meins())return;
  finger=null;
  if(parallel()){protokoll[platz].push(aim.slice());rollen(aim);cupSenden();return}
- if(raum&&platz===1){wartet=true;hud();raum.send({art:'wunsch',folge,a:aim});return}
+ if(raum&&platz>0){wartet=true;hud();raum.send({art:'wunsch',folge,a:aim});return}
  starten(aim);
 }
 function starten(a){
@@ -868,7 +868,7 @@ function passt(a){return Array.isArray(a)&&a.length===3&&a.every(Number.isFinite
 function uebernehmen(m){
  const kurs=Number.isInteger(m.lochId)&&einzel[m.lochId]||Number.isInteger(m.xxl)&&riesen[m.xxl]|| (m.meister===true?meister:tour);
  const r=m.serie??0;
- if(!Number.isSafeInteger(r)||r<serie||(r===serie&&(parallel()||m.folge<folge))||!m.stand||!kurs[m.stand.nr]||!Array.isArray(m.stand.balls)||m.stand.balls.length!==2||!passt(m.aim)||!Array.isArray(m.punkte)||!Array.isArray(m.namen))return;
+ if(!Number.isSafeInteger(r)||r<serie||(r===serie&&(parallel()||m.folge<folge))||!m.stand||!kurs[m.stand.nr]||!Array.isArray(m.stand.balls)||m.stand.balls.length!==(raum?.namen?.length||2)||!passt(m.aim)||!Array.isArray(m.punkte)||!Array.isArray(m.namen))return;
  if(imPark){
   if(r<=serie)return;
   unterbrechen();kameraMenue(false);parkSchliessen();$('spiel').className='aktiv';$('runde').hidden=$('bahn').hidden=false;$('kamera').hidden=!bild.kamera;
@@ -881,6 +881,29 @@ function uebernehmen(m){
  if(ende()&&neu)ergebnis();
 }
 window.KoopStart=s=>{
+ if(s.namen){
+  raum=s;platz=s.platz;
+  start(s.namen);anzeigen();
+  const bereit=new Set([0]);
+  window.TischZahl=()=>platz? (verbunden?stand.balls.length:0):bereit.size;
+  function abgleich(){if(!platz)sync();else s.send({art:'holen'})}
+  s.onMessage(m=>{
+   if(platz&&m.art==='stand'){uebernehmen(m);return}
+   if(!platz&&m.art==='holen'){bereit.add(m._von);sync();return}
+   if(ende()||ball||m.folge!==folge||!passt(m.a))return;
+   if(!platz&&m._von!==stand.wer)return;
+   if(m.art==='ziel'&&stand.wer!==platz){
+    aim=m.a;aufzug=m.zug===1?1:0;linie();
+    if(!platz)s.sendFastAusser(m._von,m);
+   }
+   if(!platz&&m.art==='wunsch')starten(m.a);
+   if(platz&&m.art==='los')rollen(m.a);
+  });
+  s.onStatus(st=>{verbunden=st==='connected';if(verbunden)abgleich();else unterbrechen();hud()});
+  setInterval(()=>{if(verbunden&&wartet)abgleich()},3500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)abgleich()});
+  return;
+ }
  raum=s;platz=s.role==='host'?0:1;
  outfit(1-platz,1-platz);
  const partner=parent.KoopRaum?.partner||'Gast';

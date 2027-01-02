@@ -3705,6 +3705,35 @@ addEventListener("koopwechsel",function(){
   window.koopBeendet=true;MUS.pause();music.on=false;voiceStop();clearInterval(NET._chk);
 },{once:true});
 window.KoopStart=function(s){
+  if(s.namen){
+    NET.host=s.role==="host";NET.my=s.platz;NET.code=s.code;
+    NET.names=s.namen.map(n=>n.slice(0,12));NET.ready=NET.names.map(()=>false);
+    NET.cfgs=[];NET.cfgs[0]=loadChar(0);NET.ready[0]=true;
+    NET.conns=NET.host?NET.names.slice(1).map((_,j)=>({
+      open:true,_idx:j+1,send:t=>s.sendAn(j+1,JSON.parse(t)),close:()=>{}
+    })):[{open:true,send:t=>s.send(JSON.parse(t)),close:()=>{}}];
+    window.TischZahl=()=>NET.started?NET.names.length:0;
+    s.onStatus(st=>{
+      if(!NET.host&&st==="connected")s.send({t:"beitritt",cfg:loadChar(0)});
+    });
+    s.onMessage(m=>{
+      if(!NET.host){netApply(m);return;}
+      const i=m._von,c=NET.conns[i-1];
+      if(!c)return;
+      if(m.t==="beitritt"){
+        if(NET.started){netSyncTo(c);netBroadcastPres();return;}
+        NET.cfgs[i]=sanCfg(m.cfg)||loadChar(i);NET.ready[i]=true;
+        if(NET.ready.every(Boolean))netLaunch();
+        return;
+      }
+      if(!NET.started)return;
+      if(m.t==="resync"){netSyncTo(c);return;}
+      if(!["roll","pick","chat","emo","meetact"].includes(m.t))return;
+      if((m.t==="roll"||m.t==="pick")&&G&&G.turn!==i)return;
+      m.i=i;netOnMsg(m,c);
+    });
+    return;
+  }
   NET.host=s.role==="host";NET.my=NET.host?0:1;NET.code=s.code;
   var c={open:true,_idx:1,send:text=>s.send(JSON.parse(text)),close:()=>s.close()};
   NET.conns=[c];

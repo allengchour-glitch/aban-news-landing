@@ -115,5 +115,37 @@
 <script src="/assets/rift-rush/v1/battlehud.js?hochformat=128be5f7088d"></script>
 <script src="/assets/rift-rush/v1/input.js?joystick=8"></script>
 <script src="/assets/rift-rush/v1/online.js?raum=13"></script>
+<script>
+// Am Stadttisch liefert die bestehende Verbindung jedem Gast seine Platznummer.
+window.KoopStart=s=>{
+  const ich=s.platz,anzahl=s.namen.length;
+  playerNames[0]=Profiles.clean(s.namen[ich].slice(0,14))||('Spieler '+(ich+1));
+  let gestartet=false;
+  window.TischZahl=()=>gestartet?anzahl:0;
+  RoomLink.connect=(_,h)=>{
+    queueMicrotask(()=>{
+      h.open('TISCHX',ich);
+      if(!ich)for(let k=1;k<anzahl;k++)h.join(k);
+    });
+    const da=new Set();
+    s.onMessage(m=>{
+      const k=ich?0:m._von;
+      if(m.t==='__weg')return;
+      if(!ich&&m.t==='hello')da.add(k);
+      h.message(k,m);
+      if(ich&&m.t==='lobby'&&m.players.length===anzahl&&!m.players.find(p=>p.id===ich)?.ready&&!gestartet)Room.action('roomReady');
+      if(!ich&&m.t==='ready'&&m.ready&&!gestartet)Room.action('roomStart');
+      if(ich&&m.t==='start')gestartet=true;
+    });
+    return {send(k,m){
+      if(m.t==='start')gestartet=true;
+      if(ich)s.send(m);
+      else if(k)s.sendAn(k,m);
+      else for(const i of da)s.sendAn(i,m);
+    },close(){},kick(){}};
+  };
+  Room.open(ich?'TISCHX':'');
+};
+</script>
 </body>
 </html>

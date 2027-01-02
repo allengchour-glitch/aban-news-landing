@@ -21416,6 +21416,19 @@ function lobbyAnzeigen(code){
   document.getElementById("mpStatus").textContent=mpHost?"Raum wird erstellt …":"Verbinde …";
   document.getElementById("mpBackBtn").style.display="inline-block";
   lobbyStartKnopf(false);lobbyNamenUpd();}
+// Der Metropole-Tisch hat bereits verbundene, nummerierte Plätze.
+window.KoopStart=function(kanal){
+  if(!kanal.namen)return;
+  document.getElementById("mpName").value=kanal.namen[kanal.platz].slice(0,12);
+  MP.host=MP.mehrHost=MP.joinMehr=()=>kanal;
+  if(kanal.platz)beitreten(kanal.code);
+  else document.getElementById("hostBtn").click();
+  window.TischZahl=function(){
+    var n=LOBBY.spieler.filter(Boolean).length;
+    if(mpHost&&!LOBBY.gestartet&&n===kanal.namen.length)lobbyStarten();
+    return LOBBY.gestartet?n:0;
+  };
+};
 function hostStatus(st){
   if(st==="waiting"&&running&&LOBBY.spieler.filter(Boolean).length<=1){document.getElementById("netBadge").style.background="rgba(190,150,60,.9)";}
   var txt={waiting:"Warte auf Mitspieler … (bis zu "+MAX_SP+" Spieler)",connected:"Verbunden!",lost:"Verbindung verloren — versuche Reconnect …",closed:"Verbindung beendet"}[st];
