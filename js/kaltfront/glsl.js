@@ -27,7 +27,7 @@ vec3 ggx(vec3 N, vec3 V, vec3 L, vec3 alb, vec3 F0, float r, vec3 rad) {
   vec3 H = normalize(V + L); float nl = max(dot(N, L), 0.), nv = max(dot(N, V), 1e-3), nh = max(dot(N, H), 0.), vh = max(dot(V, H), 0.), a = r * r, a2 = max(a * a, 1e-4), d = nh * nh * (a2 - 1.) + 1.;
   float D = a2 / (3.14159 * d * d), k = a * .5, G = .25 / ((nl * (1. - k) + k) * (nv * (1. - k) + k)); vec3 F = F0 + (1. - F0) * pow(1. - vh, 5.); return (alb / 3.14159 * (1. - F) + min(D * G, 40.) * F) * rad * nl; }
 vec3 bewegt(vec3 P, vec3 N, vec3 V, vec3 alb, vec3 F0, float r) { vec3 s = vec3(0.);
-  for (int i = 0; i < uLZ; i++) { vec3 d = uLO[i].xyz - P; float e = length(d), w = uLO[i].w; if (e > w) continue; vec3 L = d / e; float q = e / w, f = pow(clamp(1. - q * q * q * q, 0., 1.), 2.) / (e * e + .02); if (uLR[i].w > -1.5) { float c = dot(-L, uLR[i].xyz); f *= smoothstep(uLR[i].w, mix(uLR[i].w, 1., .55), c); } if (f > 1e-5) s += ggx(N, V, L, alb, F0, r, uLF[i].rgb * uLF[i].w * f); } return s; }
+  for (int i = 0; i < uLZ; i++) { vec3 d = uLO[i].xyz - P; float e = length(d), w = uLO[i].w; if (e > w) continue; vec3 L = d / e; float q = e / w, f = pow(clamp(1. - q * q, 0., 1.), 2.) / (e * e + .02); if (uLR[i].w > -1.5) { float c = dot(-L, uLR[i].xyz); f *= smoothstep(uLR[i].w, mix(uLR[i].w, 1., .55), c); } if (f > 1e-5) s += ggx(N, V, L, alb, F0, r, uLF[i].rgb * uLF[i].w * f); } return s; }
 `;
 
 // Welt: alle Stoffe eines Bildersatzes in einem Aufruf, die Nummer des Stoffs reist in position.w mit

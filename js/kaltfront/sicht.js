@@ -23,8 +23,8 @@ class Hand {
   stellen(lage, w, ell) {
     const {M, kopf, a, b, r, v} = this, S = this.links ? SPIEGEL : null; if (S) { a.multiplyMatrices(S, lage); } else a.copy(lage); // a: Ruhe der rechten Hand -> Blickraum (bei links gespiegelt)
     M[1].identity(); for (let f = 0; f < 5; f++) { b.identity(); for (let i = 0; i < 3; i++) { const j = f * 3 + i, h = kopf[j + 2]; r.makeTranslation(h.x, h.y, h.z); b.multiply(r); r.makeRotationAxis(this.achse[f], w[j * 2] * GR); b.multiply(r); if (w[j * 2 + 1]) { r.makeRotationAxis(this.spreiz, w[j * 2 + 1] * GR); b.multiply(r); } r.makeTranslation(-h.x, -h.y, -h.z); b.multiply(r); M[j + 2].copy(b); } }
-    // Unterarm zeigt zum Ellbogen, höchstens 62 Grad geknickt
-    r.copy(a).invert(); v.copy(ell).applyMatrix4(r).sub(kopf[1]).normalize(); const c = klemm(v.dot(this.unter), -1, 1), w_ = Math.acos(c), m = 62 * GR; this.qq.setFromUnitVectors(this.unter, v); if (w_ > m) this.qq.slerpQuaternions(EINS, this.qq, m / w_); r.makeRotationFromQuaternion(this.qq); const h = kopf[1]; this.u.copy(h).applyMatrix4(r); r.setPosition(h.x - this.u.x, h.y - this.u.y, h.z - this.u.z); M[0].copy(r);
+    // Unterarm zeigt zum Ellbogen; der Knick am Handgelenk hat eine Grenze
+    r.copy(a).invert(); v.copy(ell).applyMatrix4(r).sub(kopf[1]).normalize(); const c = klemm(v.dot(this.unter), -1, 1), w_ = Math.acos(c), m = (S ? 72 : 128) * GR; this.qq.setFromUnitVectors(this.unter, v); if (w_ > m) this.qq.slerpQuaternions(EINS, this.qq, m / w_); r.makeRotationFromQuaternion(this.qq); const h = kopf[1]; this.u.copy(h).applyMatrix4(r); r.setPosition(h.x - this.u.x, h.y - this.u.y, h.z - this.u.z); M[0].copy(r);
     // Netz der linken Hand ist schon gespiegelt: B = A * M * S
     for (let i = 0; i < this.n; i++) { b.multiplyMatrices(a, M[i]); if (S) b.multiply(S); b.toArray(this.daten, i * 16); } this.bild.needsUpdate = true;
   }
@@ -32,17 +32,17 @@ class Hand {
 const SPIEGEL = new T.Matrix4().makeScale(-1, 1, 1), EINS = new T.Quaternion;
 
 const GLAS_E = `${G.KOPF} uniform mat4 projectionMatrix, viewMatrix, modelMatrix; in vec3 position; out vec3 v; void main() { v = position; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }`;
-const GLAS_F = `${G.KOPF} layout(location = 0) out vec4 aus; in vec3 v; uniform vec3 uAuge, uFarbe; uniform float uArt, uHell; void main() { vec3 d = v - uAuge; vec2 q = d.xy / max(-d.z, 1e-4); float r = length(q), px = max(fwidth(q.y), 1e-5); float a = 1. - smoothstep(.0011, .0011 + px * 1.6, r); a += .30 * exp(-r * r / .000012);
+const GLAS_F = `${G.KOPF} layout(location = 0) out vec4 aus; in vec3 v; uniform vec3 uAuge, uFarbe; uniform float uArt, uHell; void main() { vec3 d = v - uAuge; vec2 q = d.xy / max(-d.z, 1e-4); float r = length(q), px = max(fwidth(q.y), 1e-5); float R = max(.0017, px * 1.25), a = 1. - smoothstep(R, R + px * 1.6, r); a += .34 * exp(-r * r / .000022);
   if (uArt > .5) { float k = 1. - smoothstep(.0005, .0005 + px * 1.5, abs(r - .0135)); k *= step(.0022, min(abs(q.x), abs(q.y))); a += k * .9; } float rand = .018; aus = vec4(stauchen(uFarbe * a * uHell + vec3(.6, .75, 1.) * rand * .12 * uHell), 0.); }`;
 
 // Grundstellungen [Ort x, y, z, Drehung x, y, z in Grad] je Art; dazu Abstand des Auges vom Visier und Öffnung beim Zielen
 const HALT = {
-  sturm: {huefte: [.088, -.150, -.215, .6, 1.4, 1], renn: [.050, -.168, -.190, -7, 44, 12], auge: .205, oeffnung: 41, ell: [[.30, -.44, .12], [-.34, -.46, -.10]]},
-  mp: {huefte: [.090, -.146, -.235, .6, 1.6, 1], renn: [.060, -.160, -.215, 16, 30, 16], auge: .20, oeffnung: 42, ell: [[.30, -.44, .10], [-.34, -.44, -.04]]},
-  schrot: {huefte: [.092, -.152, -.200, .4, 1.4, 1], renn: [.055, -.172, -.180, -8, 46, 12], auge: .24, oeffnung: 44, ell: [[.30, -.44, .12], [-.34, -.46, -.12]]},
-  praez: {huefte: [.094, -.160, -.190, .4, 1.3, 1], renn: [.055, -.178, -.170, -9, 48, 12], auge: .12, oeffnung: 36, ell: [[.30, -.44, .12], [-.34, -.48, -.10]]},
-  lmg: {huefte: [.098, -.172, -.200, .6, 1.5, 1], renn: [.060, -.190, -.180, -8, 42, 10], auge: .22, oeffnung: 41, ell: [[.30, -.44, .12], [-.34, -.48, -.10]]},
-  pistole: {huefte: [.070, -.128, -.300, .4, 1.0, 0], renn: [.080, -.190, -.255, 34, 10, 8], auge: .335, oeffnung: 42, ell: [[.27, -.42, .06], [-.28, -.42, .06]]},
+  sturm: {huefte: [.116, -.168, -.285, .4, 3.0, -2.5], renn: [.050, -.168, -.190, -7, 44, 12], auge: .205, oeffnung: 41, ell: [[.30, -.44, .12], [-.34, -.46, -.10]]},
+  mp: {huefte: [.112, -.160, -.290, .4, 3.2, -2.5], renn: [.060, -.160, -.215, 16, 30, 16], auge: .20, oeffnung: 42, ell: [[.30, -.44, .10], [-.34, -.44, -.04]]},
+  schrot: {huefte: [.116, -.166, -.270, .3, 2.8, -2.5], renn: [.055, -.172, -.180, -8, 46, 12], auge: .24, oeffnung: 44, ell: [[.30, -.44, .12], [-.34, -.46, -.12]]},
+  praez: {huefte: [.118, -.176, -.250, .3, 2.6, -2.5], renn: [.055, -.178, -.170, -9, 48, 12], auge: .12, oeffnung: 36, ell: [[.30, -.44, .12], [-.34, -.48, -.10]]},
+  lmg: {huefte: [.124, -.190, -.265, .5, 2.9, -2.5], renn: [.060, -.190, -.180, -8, 42, 10], auge: .22, oeffnung: 41, ell: [[.30, -.44, .12], [-.34, -.48, -.10]]},
+  pistole: {huefte: [.088, -.136, -.330, .4, 2.2, -2], renn: [.080, -.190, -.255, 34, 10, 8], auge: .335, oeffnung: 42, ell: [[.27, -.42, .06], [-.28, -.42, .06]]},
 };
 
 export class EgoSicht {
@@ -98,15 +98,15 @@ export class EgoSicht {
     const A = {o: [0, 0, 0], r: [0, 0, 0], mag: [0, 0, 0], magr: 0, magda: true, hebel: 0, offen: false, pump: 0, kammer: [0, 0], links: [['links', 1]], lo: [0, 0, 0], rechts: null, patrone: null}, art = this.art, gr = this.w.griff; if (f.laden <= 0) { if (this.ladeT >= 0) { this.ladeT = -1; } this.marke = 0; }
     if (f.laden > 0 && !W.einzeln) {
       const ganz = f.ladenGanz || W.laden, t = klemm(1 - f.laden / ganz), leer = this.ladeleer ?? false; if (this.ladeT < 0) { this.ladeleer = w.mag === 0; this.marke = 0; } this.ladeT = t; const L = this.ladeleer, e = L ? .80 : 1, u = klemm(t / e), pi = art === 'pistole'; A.offen = L && t < .86 && art !== 'lmg';
-      const H = verlauf([[0, 0, 0, 0, 0, 0, 0], [.13, -.012, .030, .012, 7, 4, 15], [.34, -.018, .040, .018, 10, 6, 20], [.56, -.014, .030, .014, 8, 5, 17], [.60, -.012, .046, .008, 10, 4, 15], [.68, -.010, .028, .012, 6, 4, 14], [.84, -.006, .012, .006, 3, 2, 6], [1, 0, 0, 0, 0, 0, 0]], u); A.o = H.slice(0, 3); A.r = H.slice(3);
+      const H = verlauf([[0, 0, 0, 0, 0, 0, 0], [.13, -.030, .072, -.030, 11, 7, -25], [.34, -.042, .088, -.040, 15, 10, -32], [.55, -.036, .076, -.034, 13, 8, -28], [.60, -.034, .094, -.036, 16, 8, -27], [.68, -.030, .070, -.030, 11, 7, -25], [.86, -.010, .020, -.006, 3, 2, -6], [1, 0, 0, 0, 0, 0, 0]], u); if (pi) { H[1] *= .55; H[2] *= .3; H[5] *= .8; } A.o = H.slice(0, 3); A.r = H.slice(3);
       const m = verlauf([[0, 0, 0, 0, 0], [.15, 0, 0, 0, 0], [.19, 0, -.018, 0, 0], [.33, -.06, -.34, .07, 18], [.40, -.05, -.34, .06, 14], [.54, -.006, -.075, .004, 4], [.575, 0, -.030, 0, 0], [.60, 0, 0, 0, 0]], u); A.mag = m.slice(0, 3); A.magr = m[3]; if (pi) { A.mag[1] *= .8; A.mag[2] += -A.mag[1] * .28; }
       const hin = weich((u - .02) / .11), her = weich((u - (L ? .74 : .66)) / .24); A.links = [['links', 1 - hin + hin * her], ['magazin', hin * (1 - her)]]; A.lo = her > 0 ? [0, 0, 0] : A.mag.map(x => x * hin); if (!gr.magazin) A.links = [['links', 1]];
       if (L) { const s = weich((t - .60) / .10), b = weich((t - .82) / .14), q = s * (1 - b); if (pi) { A.hebel = 0; } A.links = [['links', (1 - q) * (1 - hin + hin * her) + 0], ['magazin', (1 - q) * hin * (1 - her)], ['links', 0]]; A.schlag = q; A.r[0] += Math.sin(klemm((t - .72) / .08) * Math.PI) * 3; }
       for (const [m, n] of [[.15, 'magRaus'], [.585, 'magRein'], ...(L ? [[.93, 'verschluss']] : [])]) if (u >= m && !(this.marke & (1 << Math.round(m * 20)))) { this.marke |= 1 << Math.round(m * 20); this.ton(n); if (n === 'magRein') { this.F.hoch.v += .16; this.F.x.v += 9; } }
       if (this.leer && t > .86) { this.leer = false; } }
     else if (f.laden > 0) { // Patrone für Patrone
-      const t = klemm(1 - f.laden / W.laden), ein = this.einz = Math.min(1, (this.einz || 0) + .09); A.o = [-.02 * ein, .035 * ein, .02 * ein]; A.r = [14 * ein, 8 * ein, 26 * ein]; const q = verlauf([[0, 0, -.16, .05], [.30, 0, -.05, .012], [.55, 0, 0, 0], [.72, 0, -.01, -.02], [1, 0, -.16, .05]], t); if (gr.magazin) { A.links = [['links', 1 - ein], ['magazin', ein]]; A.lo = q.map(x => x * ein); } A.patrone = t < .62 ? q.slice() : null; if (t > .5 && !this.klick) { this.klick = true; this.F.x.v += 6; this.ton('patrone'); } if (t < .3) this.klick = false; }
-    else if (this.einz > 0) { this.einz = Math.max(0, this.einz - .06); const e = weich(this.einz); A.o = [-.02 * e, .035 * e, .02 * e]; A.r = [14 * e, 8 * e, 26 * e]; if (gr.magazin) A.links = [['links', 1 - e], ['magazin', e]]; A.lo = [0, -.1 * e, .03 * e]; }
+      const t = klemm(1 - f.laden / W.laden), ein = this.einz = Math.min(1, (this.einz || 0) + .09); A.o = [-.035 * ein, .080 * ein, -.030 * ein]; A.r = [17 * ein, 10 * ein, -34 * ein]; const q = verlauf([[0, 0, -.16, .05], [.30, 0, -.05, .012], [.55, 0, 0, 0], [.72, 0, -.01, -.02], [1, 0, -.16, .05]], t); if (gr.magazin) { A.links = [['links', 1 - ein], ['magazin', ein]]; A.lo = q.map(x => x * ein); } A.patrone = t < .62 ? q.slice() : null; if (t > .5 && !this.klick) { this.klick = true; this.F.x.v += 6; this.ton('patrone'); } if (t < .3) this.klick = false; }
+    else if (this.einz > 0) { this.einz = Math.max(0, this.einz - .06); const e = weich(this.einz); A.o = [-.035 * e, .080 * e, -.030 * e]; A.r = [17 * e, 10 * e, -34 * e]; if (gr.magazin) A.links = [['links', 1 - e], ['magazin', e]]; A.lo = [0, -.1 * e, .03 * e]; }
     if (art === 'schrot' && this.nachT < .8 && f.laden <= 0) { const t = this.nachT, p = verlauf([[.16, 0], [.30, 1], [.36, 1], [.52, 0]], t)[0]; A.pump = p; A.r[0] += p * 4; A.r[2] += p * 3; A.o[1] += p * .008; A.lo = [0, 0, p * (this.w.punkte.pump || .075)]; if (t > .18 && !this.pk) { this.pk = true; this.ton('pump'); } } else this.pk = false;
     if (art === 'praez' && this.nachT < 1.2 && f.laden <= 0 || art === 'praez' && f.laden > 0 && this.ladeleer && this.ladeT > .78) { const t = f.laden > 0 ? (this.ladeT - .78) / .22 * .9 + .16 : this.nachT, r = verlauf([[.20, 0], [.34, 62], [.86, 62], [.98, 0]], t)[0], z = verlauf([[.34, 0], [.50, 1], [.62, 1], [.84, 0]], t)[0]; A.kammer = [z, r]; const q = weich((t - .10) / .12) * (1 - weich((t - .98) / .14)); A.rechts = {q, z, r}; A.r[2] += q * 6 * (1 - this.zielen * .6); A.r[0] += q * 2; if (t > .3 && !this.kk) { this.kk = true; this.ton('kammer'); } } else this.kk = false;
     return A;

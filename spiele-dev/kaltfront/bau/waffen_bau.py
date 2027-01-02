@@ -90,7 +90,7 @@ def bogenmagazin(w, y=74, z=-8, l=172, biegung=22, dicke=22, tiefe=58, stoff='ku
     w.gruppe = 'fest'
 
 
-MAGGRIFF = dict(art='vorne', an='_mag', ort=(0, .146, -.098), F_=(-.95, -.05, -.22), N_=(.05, -1, .05), ab={'thumb_01': (4, 8), 'thumb_02': (22, 0), 'thumb_03': (26, 0)}, fest=('thumb',))
+MAGGRIFF = dict(art='vorne', an='_mag', ort=(0, .146, -.098), F_=(-.66, -.04, .75), N_=(.05, -1, .05), ab={'thumb_01': (4, 8), 'thumb_02': (22, 0), 'thumb_03': (26, 0)}, fest=('thumb',))
 
 
 def grat(w):
@@ -238,7 +238,7 @@ def foehn(w):
     for s in (1, -1): w.rohr([(s * 17, 548, 24), (s * 19, 470, 14), (s * 19, 372, 12)], 5.8, 'eloxiert', 14); w.rohr([(s * 19, 374, 12), (s * 19, 318, 11)], 4.2, 'stahl', 12); w.dreh([(-14, 8), (0, 8.6), (4, 6.4)], 'gummi', (s * 19, 318, 11), n=16)
     V = leuchtpunkt(w, 92, 97, 'eloxiert'); greifhuelle(w, (233, 470, 46, 27, 36), None, None, ((-58, 232, 33, 90, 19.5), (-60, 232, 3, 34, 16)))
     w.gruppe = '_mag'; w.dreh([(0, 57), (74, 57)], 'kunst', (0, 77, -54), n=30); w.gruppe = 'fest'
-    return dict(muendung=[0, 690, L], auswurf=[20, 92, 54], hub=.055, **V, griffe=dict(rechts=dict(art='griff'), links=dict(art='vorne', ort=(.004, .322, .0085)), magazin=dict(art='vorne', an='_mag', ort=(-.040, .116, -.098), F_=(-.62, .30, -.52), N_=(-.66, -.10, .76), ab={'thumb_01': (-10, 20)})))
+    return dict(muendung=[0, 690, L], auswurf=[20, 92, 54], hub=.055, **V, griffe=dict(rechts=dict(art='griff'), links=dict(art='vorne', ort=(.004, .322, .0085)), magazin=dict(art='vorne', an='_mag', ort=(-.018, .110, -.122), F_=(-.58, .74, .22), N_=(-.38, -.08, .92), ab={'thumb_01': (-10, 20)})))
 
 
 def kauz(w):
@@ -272,8 +272,11 @@ def schau(name, aus, proben=40):
 
 if __name__ == '__main__':
     N = sys.argv[1]; was = sys.argv[2] if len(sys.argv) > 2 else 'schau'; aus = os.environ.get('KF_WAFFEN', '/tmp/waffen'); os.makedirs(aus, exist_ok=True); S.leer(); w = Werk(N); punkte = WAFFEN[N](w); G = w.fertig(); griffe = punkte.pop('griffe')
-    import haende as H; A = H.griffe(H.laden(), G, griffe) if was == 'backen' else None; [bpy.data.objects.remove(G.pop(g), do_unlink=True) for g in [g for g in G if g.startswith('_')]]; print(N, 'Dreiecke', {g: S.zahl([o]) for g, o in G.items()}, 'ganz', S.zahl(G.values()), flush=True)
+    import haende as H; A = H.griffe(H.laden(), G, griffe) if was in ('backen', 'griffe') else None; [bpy.data.objects.remove(G.pop(g), do_unlink=True) for g in [g for g in G if g.startswith('_')]]; print(N, 'Dreiecke', {g: S.zahl([o]) for g, o in G.items()}, 'ganz', S.zahl(G.values()), flush=True)
     if was == 'backen':
         from packer import Packung
         O = list(G.values()); S.auslegen(O); S.malen(O, os.path.join(aus, N), int(os.environ.get('KF_GROSS', 2048)), int(os.environ.get('KF_PROBEN', 8))); P = Packung(); P.kopf.update(name=N, punkte={k: [round(x * .001, 5) for x in (v[0], v[2], -v[1])] if isinstance(v, list) else v for k, v in punkte.items()}, griffe=H.griffe_kopf(A), teile=S.ausgeben(P, G)); P.schreiben(os.path.join(aus, N + '.bin')); print('Ecken', {g: e['n'] for g, e in P.kopf['teile'].items()})
+    if was == 'griffe':   # nur die Handhaltungen in der fertigen Packung erneuern
+        import gzip, json, struct
+        p = os.path.join(aus, N + '.bin'); r = gzip.decompress(open(p, 'rb').read()); n = struct.unpack('<I', r[:4])[0]; k = json.loads(r[4:4 + n]); k['griffe'] = H.griffe_kopf(A); b = json.dumps(k, separators=(',', ':')).encode(); b += b' ' * (-(len(b) + 4) % 4); open(p, 'wb').write(gzip.compress(struct.pack('<I', len(b)) + b + r[4 + n:], 9)); print('Griffe neu', N, list(k['griffe']))
     if was == 'schau': S.schalten('echt'); schau(N, os.path.join(aus, N), int(os.environ.get('KF_PROBEN', 40)))
