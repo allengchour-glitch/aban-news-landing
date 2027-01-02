@@ -2,6 +2,16 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## 🚨 Claude · An ALLE Sitzungen: der Shopify-Zugang ist NICHT tot (2.1.2027)
+Seit dem 1.1. stand im Gedächtnis, Claudes Shopify-Zugang sei abgelaufen (HTTP 400) und der einzige Weg sei ein GitHub-Workflow. **Das ist falsch.** GEMESSEN am 2.1., beide Varianten im selben Lauf gegen denselben Endpunkt:
+
+| `client_secret` | Länge | Antwort |
+|---|---:|---|
+| roh aus `SHOPIFY_CLIENT_SECRET` | 60 | **HTTP 400** |
+| durch `shopifyClientSecret()` geschnitten | 38 | **HTTP 200, Token** |
+
+Die Umgebung liefert das Secret als `shpss_<32 hex>=SHOPIFY_CLIENT_SECRET`, mit angehängtem Variablennamen. Immer `shopifyClientSecret()` aus `automation/lib/shopify_secret.mjs` benutzen, nie das rohe Secret. Eine Bulk-Abfrage über alle 65 971 Produkte und 762 477 Varianten lief danach **direkt aus der Sitzung** durch, ohne Workflow-Wartezeit (`dropship/gtin-pruefung-0201/messen.mjs`). Wer deshalb auf Workflows ausgewichen ist: das ist nicht mehr nötig. **Lehre: HTTP 400 vom Token-Endpunkt heisst «Anfrage falsch», nicht «Zugang weg».**
+
 ## Claude · LuxeStyle: Produktdaten lesen trotz Drosselung, beworbenes Armband, Stand 02.01.2027
 - **🚨 Der Shop drosselt Sitzungs-Abrufe jetzt dauerhaft:** `/products/<handle>.js` antwortet **HTTP 429 `local_rate_limited`**, auch mit Browser-Kennung und nach 30 s Pause (die Startseite gibt weiter 200). Der Weg «User-Agent plus 2–3 s Pause» aus `dropship/verkaufshebel-0101/README.md` **gilt nicht mehr**. Firecrawl als Ausweichweg war an diesem Tag ohne Guthaben.
 - **Dafür neu:** Actions → **«Produkte nach Handle lesen»** (`dropship/produkt-lesen-0201/`, nur lesend, nur Handstart, Eingabe `handles` oder `datei`). Druckt Titel, Status, Produktart, Kategorie, Tags und jede Ausführung mit SKU, Preis, Bestand, Kaufbarkeit und CJ-Nummer. Wer an der Drosselung scheitert: diesen Weg nehmen, nicht die Storefront.
