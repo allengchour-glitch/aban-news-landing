@@ -298,5 +298,11 @@ cp hl/bulktext.mjs lobputz.mjs hl/lobzahl.mjs hl/lobneu.mjs hl/titwort.py hl/tit
 for f in gn_sa gn_mo wg_sa wg_mo; do gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 for f in wf_regeln gn_umplan2 gn_tag3 gn_kat; do gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 16:30 Zuerich: Artikel und Endungen, Titelfotos von hinten, erste Fotos
+cp hl/genus.py hl/genus_regeln.py hl/genus_tit2.py hl/titelblatt.py hl/paarblatt.py hl/ts_setz.py hl/em_plan.py $Z/werkzeug/auswahl/
+mkdir -p $Z/werkzeug/bildmodell; cp ../bildmodell/skripte/titelsicht.py ../bildmodell/skripte/titelwahl.py ../bildmodell/skripte/neuvek.py hl/ts_fragen.txt $Z/werkzeug/bildmodell/
+for f in mk_sa mk_mo gt_sa gt_mo kf_sa kf_mo hh_sa cx_sa cx_mo ts1_ti ts1_eb ts1_fl ts2_eb ts3_ti em_eins ma_sa ma_mo; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+for f in genus_regeln mk_regeln mg_umplan2 mg_kat hl_tag; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
