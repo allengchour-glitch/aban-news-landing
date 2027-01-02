@@ -115,7 +115,7 @@
   function platzieren(){
     const raum=duell && document.querySelector("#room:not([hidden])");
     rand.hidden=((auswahl || duell) && !offen() && !raum) || (seite==="/versteck" && !!document.querySelector("dialog[open]")) ||
-      (seite==="/menschheit" && !!document.querySelector("#questbuch[open],#baukasten[open],#kmBlatt[open]"));
+      (seite==="/menschheit" && !!document.querySelector("#questbuch[open],#baukasten[open],#kmBlatt[open],#weltgeschichte[open],#bewohnerBlick[open]"));
     if(duell && raum && !offen() && !window.KoopRaum?.spiel){
       // In der Lobby hat der Ausgang einen eigenen Platz neben dem Raumcode.
       const platz=document.getElementById("raumMenue");
