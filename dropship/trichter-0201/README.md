@@ -91,6 +91,51 @@ nicht. **Das ist zu prüfen, bevor irgendetwas am Preis geändert wird** — es 
 **Ungemessen:** warum die 13 Körbe über CHF 50 abbrachen; ob die Erinnerungsmail technisch
 verschickt wird; die Wirkung jeder Änderung.
 
+---
+
+# 🚨 KORREKTUR (gleicher Tag, wenige Stunden später): die Zahlen oben sind zu hoch
+
+Beim Durchsehen der grossen Körbe fielen **vier identische Körbe am 13.10.** auf. Nachgezählt:
+die 49 Kassen stammen von **29 Kundenkonten** und enthalten **neun Körbe, die mehrfach
+gezählt wurden** — derselbe Kunde, derselbe Inhalt, derselbe Tag (einmal viermal).
+
+| | vorher gemeldet | **richtig** |
+|---|---:|---:|
+| abgebrochene Körbe | 49 | **37** |
+| Summe | CHF 2 187 | **CHF 1 498** |
+| Median des Korbs | CHF 46.90 | **CHF 32.90** |
+| zwischen CHF 40 und 50 | 10 | **5** |
+
+## Was sich dadurch ändert
+
+**Eine Aussage war falsch.** Ich hatte geschrieben, die Abbrecher hätten **grössere** Körbe
+als die Käufer (46.90 gegen 35.41). Das Gegenteil stimmt: der Median des abgebrochenen Korbs
+ist **CHF 32.90**, der der bezahlten Bestellung CHF 35.41. Die Abbrecher haben eher
+**kleinere** Körbe. Die Erklärung «Schreck beim Gesamtbetrag» trägt damit nicht.
+
+**Die Aussage zur Versandschwelle bleibt, in kleinerem Massstab.** Die fünf Körbe knapp
+unter der Schwelle liegen bei 42.12, 44.73, 44.82, 48.80 und 49.90.
+- Eine Schwelle von **CHF 45** erfasst davon **zwei**.
+- Eine Schwelle von **CHF 42** erfasst **alle fünf**.
+
+Die Richtung der Empfehlung ändert sich nicht, der Betrag dahinter schon: statt CHF 446 geht
+es um rund **CHF 230**.
+
+**Und der Vergleich mit dem Umsatz verschiebt sich:** CHF 1 498 abgebrochen gegen CHF 2 398
+eingenommen. Das ist weiterhin viel, aber nicht mehr «fast so viel wie der Umsatz».
+
+## Die Lehre
+Shopify legt für **jeden Anlauf** eine eigene abgebrochene Kasse an. Wer sie zählt, zählt
+Anläufe, nicht Menschen. **Vor jeder Aussage über eine Menge abgebrochener Kassen nach
+Kunde und Inhalt zusammenfassen.** Aufgefallen ist es nur, weil ich die grossen Körbe
+einzeln ansehen wollte — in der Summenstatistik war nichts zu sehen.
+
+Die Häufung am 10. und 13.10. (sieben der neun Mehrfachzählungen, mehrfach dasselbe
+Print-T-Shirt «Alphorn») sieht zudem nach **Testbestellungen** aus, nicht nach Kundschaft.
+Ungeprüft, wessen Tests das waren.
+
+---
+
 ## 7. Nachtrag: die Erinnerungsmail lässt sich von aussen nicht messen
 
 Versucht und nicht gelungen: Ob Shopifys Erinnerung für abgebrochene Kassen wirklich
