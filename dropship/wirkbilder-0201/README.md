@@ -38,6 +38,38 @@ mindestens zwei echte Produktfotos (2, 3 und 2). Die Dateien bleiben unter *Inha
 entfernt ist nur die Verknüpfung. Zurückgelesen: 3 von 3 «schon erledigt».
 Rücknahme: `loesen.mjs zurueck`.
 
+## ✅ Runde 2: 1 000 weitere Artikel, die Quote hält — sieben Bilder in fünf Produkten
+
+**GEMESSEN: 88 Treffer von 1 000 = 8,8 %** (Runde 1: 8,3 %). Die Quote ist also stabil, und
+die Hochrechnung auf rund 500 Artikel steht. 52 Bilder in 42 Produkten tragen ein hartes Wort.
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Handmassagegerät fürs Handgelenk | 1 | «Relieve hand pain», «infrared therapy ems heating» |
+| Gesichtsmassagegerät mit Licht | 1 | «Relieve skin inflammation», «Reduce acne, wrinkles and scars» |
+| EVA Yoga-Rolle | 1 | «Relieve pain and get slim legs» |
+| Augenmassagestift | 1 | «Red Light Therapy … backed by science», «Therapeutic Warmth» |
+| LED-Hals-Massagegerät | 2 | **Vorher-Nachher-Bilder** «Improve the eight major wrinkles on the skin» und Wirkkreise «relieve fatigue» |
+
+Es bleiben 4, 5, 7, 4 und 4 Bilder; alle Zielbilder waren frei von Ausführungen.
+Zurückgelesen: 5 von 5. Plan `plan-runde2.json`, Sicherung `sicherung-runde2.json`
+(`PLAN=plan-runde2.json node loesen.mjs …`).
+
+### 🚨 Vorher-Nachher-Bilder sind der schärfste Fall
+Das Hals-Massagegerät zeigte eine schwarze Tafel mit acht Augenpaaren vorher und nachher und
+dem Satz «The statistical results indicate that around the age of 25, the pores that break down
+collagen become less active». Das ist kein Werbespruch mehr, sondern eine **behauptete Studie**
+mit Vorher-Nachher-Beleg — in der Schweiz für Kosmetik nicht zulässig. Die Wortsuche fand es
+nur über «relieve»; gefunden hat es erst der Blick in die ganze Galerie.
+→ **Immer die ganze Galerie ansehen, nicht nur das Bild mit dem Treffer.**
+
+### Zweimal bewusst nichts getan
+Zwei Treffer waren **Produktverpackungen**: ein Salicylsäure-Serum «ANTI ACNE SERUM» und ein
+Teebaum-Tonic «ACNE FACIAL TONER». Der Text steht **auf dem Produkt**, nicht als Grafik
+darüber — dieselbe Unterscheidung wie bei den Google-Bildsperren. Ob solche Produkte im Shop
+stehen dürfen, ist eine Produktfrage, keine Bildfrage, und liegt beim Besitzer.
+Ebenfalls gelassen: ein Lieferumfang-Bild, in dem «Eye Cup Therapy» der Name eines Zubehörs ist.
+
 ## Bewusst stehen gelassen
 «Relieve dry skin», «minimize wrinkles», «brightening» auf Kosmetik sind im Handel übliche
 kosmetische Aussagen. Entfernt wurde, was eine **Krankheit oder einen Zustand zu beheben
