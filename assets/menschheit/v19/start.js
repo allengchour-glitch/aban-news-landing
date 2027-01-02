@@ -1,3 +1,4 @@
+import './zeitpfad.js?v=74243acc08d3'
 import {servergast,serverkarte,serverliste} from './serverstadt.js?v=10c9952ddf1a'
 import {freunde} from '../v18/duo.js?v=17e7248ec6e3'
 import {kompass} from './kompass.js?v=643117dac758'
@@ -98,7 +99,7 @@ function vorbereiten(){
  if(gestartet||$('vorbereitet')||navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return
  const link=document.createElement('link')
  link.id='vorbereitet'
- link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=2a1ba31f88a0',import.meta.url).href
+ link.rel='preload';link.as='script';link.href=new URL('./welt.js?v=b41e355df198',import.meta.url).href
  document.head.append(link)
 }
 function neueWelt(){
@@ -284,7 +285,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
   bereit(){clearTimeout(hilfe);knopf.remove();welten=[]}
  })
  const script=document.createElement('script')
- script.src=new URL('./welt.js?v=2a1ba31f88a0',import.meta.url)
+ script.src=new URL('./welt.js?v=b41e355df198',import.meta.url)
  script.onerror=()=>fehler('Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.')
  document.head.appendChild(script)
 }
