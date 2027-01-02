@@ -1,4 +1,4 @@
-import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
+import {spielMusik} from '../spiel-musik.mjs?v=780824a19a5c';
 import {start,eingabe,ki,schritt,clamp,reihen,weg} from './ball.mjs?v=b8d0e1fcc7a1'
 import {platz} from './bild.mjs?v=7c79267964a0'
 const $=id=>document.getElementById(id)

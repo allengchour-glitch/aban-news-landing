@@ -1,5 +1,5 @@
 // A single decoded stereo loop plus short, independent Web Audio effects.
-function musicURL(key){return key==='stahlherz'?'/audio/arcade/aban-11.mp3':'/audio/rift-rush/v1/'+key+'.mp3'}
+function musicURL(key){return key==='stahlherz'?'/audio/arcade/aban-11-mix.mp3':'/audio/rift-rush/v1/'+key+'.mp3'}
 const AudioFX = (() => {
   let ctx,master,fx,music,noise,current,pending=0,serial=0
   let mode='off',fxLevel=.68,musicLevel=0,stage=0,selection=0,intensity=0

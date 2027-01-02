@@ -141,9 +141,9 @@ const studio = tonstudio();
 function klang(a, e) {
   if (ton && !mix.aktiv) studio.spiele(a, e, ichJetzt());
 }
-const musik = new Audio("/audio/arcade/aban-04.mp3");
+const musik = new Audio();
 musik.preload = "none";
-musik.loop = true;
+window.arcadeRotation(musik, "/audio/arcade/aban-04.mp3");
 function musizieren() {
   if (!look.musik || document.hidden || mix.aktiv || !["verstecken", "jagd"].includes(s.phase)) {
     musik.pause();

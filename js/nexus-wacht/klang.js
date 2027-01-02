@@ -9,7 +9,7 @@
   var WEICH = { geschafft: 2.6, verloren: 2.4, welleweg: 1, welle: 0.9, letzte: 1.3, schildhoch: 1.1, phase: 1.8, cheftot: 3.2, auftritt: 2.2, erfolg: 1.4, titel: 1.4, prisma2: 0.9, nesttot: 1, bauweg: 0.7, anfuehrer: 0.8, stufe: 0.7, splittern: 2 };
   var STREU = /^(treffer|tot\d|knall|autsch|rolle|tbolzen|tblitz|bauautsch|abprall|wirft|schlag|speit|beute)/;
 
-  var TITEL = "lager", TITEL_URL = "/audio/arcade/aban-06.mp3";
+  var TITEL = "lager", TITEL_URL = "/audio/arcade/aban-06-mix.mp3";
   function hol(n) { return roh[n] = roh[n] || fetch(n === TITEL ? TITEL_URL : ORT + n + ".mp3" + V).then(function (r) { if (!r.ok) throw Error(n); return r.arrayBuffer(); }).catch(function (e) { delete roh[n]; throw e; }); }
   function entpacke(b) { return new Promise(function (ja, nein) { var p = ac.decodeAudioData(b.slice(0), ja, nein); if (p && p.catch) p.catch(nein); }); }
   /* im Voraus holen, ohne zu entpacken */

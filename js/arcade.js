@@ -115,7 +115,8 @@
     track = new Audio(titles[slug] ? "/audio/arcade/aban-" + titles[slug] + ".mp3" : "/audio/" + slug + ".mp3");
     track.preload = "none";
     track.volume = 0.23;
-    track.loop = true;
+    if (titles[slug] && window.arcadeRotation) window.arcadeRotation(track, track.src);
+    else track.loop = true;
     function retry() { blocked = false; sync(); }
     document.addEventListener("visibilitychange", retry);
     window.addEventListener("pageshow", retry);

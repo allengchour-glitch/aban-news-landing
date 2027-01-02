@@ -73,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
   .stats{margin:2px 0}
 }
 </style>
-<script src="/js/arcade.js?v=7fe4adfb03ea"></script>
+<script src="/js/arcade.js?v=537aaaa11c37"></script>
 <link rel="stylesheet" href="/assets/arcade/paper.css?v=63ab378aa018">
 <style data-spielfeld>
 #board .tile{border-radius:9px;background-image:linear-gradient(155deg,#ffffff20,transparent 57%);box-shadow:inset 0 -3px #25140614,0 2px 3px #41160912}
@@ -102,6 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
  @keyframes buchdruck{0%{transform:translateY(-4px) rotate(-5deg)}55%{transform:translateY(2px) scale(.94)}}
 }
 </style>
+<script src="/js/arcade-rotation.js?v=e0a72d271fb0"></script>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wort des Tages · tägliches Worträtsel</span></header>
@@ -279,7 +280,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
 (function(){var MUS=null,on=false,btn=document.getElementById("musBtn");
 try{on=localStorage.getItem("aban_wort_musik")==="1";}catch(e){}
 function paint(){btn.style.opacity=on?"1":"0.55";btn.textContent=on?"🎵":"🔇";btn.setAttribute("aria-pressed",String(on));btn.setAttribute("aria-label",on?"Musik ausschalten":"Musik einschalten");}
-function sync(){if(on){if(!MUS){MUS=new Audio("/audio/arcade/aban-17.mp3");MUS.loop=true;MUS.volume=0.18;}MUS.play().catch(function(){});}else if(MUS)MUS.pause();}
+function sync(){if(on){if(!MUS){MUS=new Audio();window.arcadeRotation(MUS,"/audio/arcade/aban-17.mp3");MUS.volume=0.18;}MUS.play().catch(function(){});}else if(MUS)MUS.pause();}
 btn.onclick=function(){on=!on;try{localStorage.setItem("aban_wort_musik",on?"1":"0");}catch(e){}paint();sync();};
 paint();if(on)document.addEventListener("pointerdown",function f(){document.removeEventListener("pointerdown",f);sync();});
 })();
