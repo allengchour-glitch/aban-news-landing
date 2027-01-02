@@ -66,6 +66,14 @@
   }
   let verschoben=false;
   function freieKante(){
+    if(seite==="/traumhaus"){
+      rand.style.left="var(--haus-x,0px)";
+      rand.style.visibility="var(--haus-sicht,visible)";
+      rand.style.borderRadius="14px";
+      rand.style.zIndex="24";
+      if(!verschoben)rand.style.setProperty("--position","var(--haus-y,36%)");
+      return;
+    }
     if(verschoben || rand.hidden || box.open)return;
     if(duell && ["racer","sprung"].includes(window.KoopRaum?.spiel)){
       rand.style.setProperty("--position","44%");
@@ -83,7 +91,7 @@
       rand.style.setProperty("--position","max(66px,calc(env(safe-area-inset-top) + 56px))");
       return;
     }
-    if((seite==="/traumhaus" && document.querySelector("#start")?.getClientRects().length) || document.getElementById("tutOv")?.getClientRects().length){
+    if(document.getElementById("tutOv")?.getClientRects().length){
       rand.style.setProperty("--position","max(8px,env(safe-area-inset-top))");
       return;
     }

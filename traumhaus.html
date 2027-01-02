@@ -407,9 +407,9 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 </style>
 <script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
-<script src="/js/arcade-licht.js?v=225baa9c3d1d"></script>
+<script src="/js/arcade-licht.js?v=fe1843043548"></script>
 <link rel="stylesheet" href="/assets/arcade/szene.css?v=bc12bc2159af">
-<script defer src="/js/spielmenue.js?v=b9637820eb4d"></script>
+<script defer src="/js/spielmenue.js?v=788d3bb3bc32"></script>
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 <style>#aban-recht{white-space:nowrap;opacity:1!important;background:#17293cdb!important}#aban-recht a{display:inline-flex;min-height:28px;align-items:center;padding:0 5px}</style>
@@ -423,6 +423,53 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 #start h1{font-size:32px}
 #start .start-features{display:none}
 }
+/* Gemeinsame Plätze für Menü und Chat, außerhalb der Werkzeugleisten. */
+:root{--haus-x:max(10px,env(safe-area-inset-left));--haus-y:calc(8px + env(safe-area-inset-top))}
+:root:has(body.spielt){--haus-x:176px;--haus-y:calc(120px + env(safe-area-inset-top))}
+#arcadeChat.spielchat{width:44px;left:calc(var(--haus-x) + 53px);right:auto;top:var(--haus-y)}
+body:not(.spielt) #arcadeChat.spielchat{width:44px;left:auto;right:max(10px,env(safe-area-inset-right))}
+#start{z-index:22;padding-top:calc(64px + env(safe-area-inset-top));overflow-y:auto}
+:root:has(#modusWahl,#introCard[style*="display: flex"],#introCard[style*="display:flex"]){--haus-sicht:hidden}
+body:has(#modusWahl,#introCard[style*="display: flex"],#introCard[style*="display:flex"]) #arcadeChat.spielchat{display:none!important}
+#arcadeChat.spielchat{z-index:24}
+#hint{pointer-events:none;overflow-wrap:anywhere}
+@media(orientation:portrait) and (max-width:600px){
+ :root:has(body.spielt){--haus-x:118px;--haus-y:calc(160px + env(safe-area-inset-top))}
+ :root:has(body.spielt #modeBtn.building){--haus-x:10px;--haus-y:calc(108px + env(safe-area-inset-top))}
+ body.spielt #modeBtn.building{left:auto;right:10px;transform:none}
+ body.spielt #tools{top:calc(163px + env(safe-area-inset-top))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%);flex-direction:row!important;gap:5px!important;width:max-content!important;flex-wrap:nowrap!important}
+ body.spielt #tools .tbtn{width:clamp(44px,13.8vw,48px);height:46px}
+ body.spielt #hint{bottom:auto!important;top:calc(268px + env(safe-area-inset-top));max-width:86vw}
+ body.spielt:has(#modeBtn.building) #hint{top:calc(221px + env(safe-area-inset-top))}
+}
+@media(orientation:landscape){
+ :root:has(body.spielt){--haus-x:calc(66px + env(safe-area-inset-left));--haus-y:calc(63px + env(safe-area-inset-top))}
+ body.spielt #hint{top:52%;bottom:auto!important;width:max-content;max-width:42vw;font:600 13px/1.3 system-ui}
+ body.spielt:has(#modeBtn.building) #hint{top:35%;max-width:36vw}
+}
+@media(max-width:1366px),(max-height:550px){
+ #gtaBanner .gb-band{box-sizing:border-box;border-radius:18px;width:min(78vw,416px);padding:12px;background:#102b26ed;box-shadow:0 4px 18px #071d2140}
+ #gtaBanner .gb-band .gb-titel{font:800 clamp(16px,4.8vw,22px)/1.15 system-ui;letter-spacing:0;text-transform:none;overflow-wrap:anywhere;text-shadow:none;color:#ffda86}
+ #gtaBanner .gb-band .gb-unter{font:600 14px/1.25 system-ui}
+ #gtaBanner.schlecht .gb-band .gb-titel{color:#ff997f}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #gtaBanner .gb-band{width:40vw;padding:8px}
+ #gtaBanner .gb-band .gb-titel{font-size:16px}
+ #gtaBanner .gb-band .gb-unter{margin-top:3px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ :root:has(body.spielt #modeBtn.building){--haus-x:calc(10px + env(safe-area-inset-left))}
+ body.spielt:has(#modeBtn.building) #achBtn{display:none!important}
+ body.spielt #villaBtn{left:calc(116px + env(safe-area-inset-left))!important;top:var(--haus-y);bottom:auto!important;width:98px;padding:4px!important;font:700 12px/1.3 system-ui}
+ body.spielt #modeBtn.building{top:var(--haus-y);padding:10px 14px;min-height:44px}
+}
+@media(max-width:420px){
+ .pal-head #palSuche{flex-basis:110px;width:110px}
+ .pal-head .pcat{padding-inline:10px;scroll-snap-align:start}
+ .pal-head #palCats{scroll-snap-type:x proximity}
+}
+body.spielt:has(#modeBtn.building) #netBadge{display:none!important}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -539,7 +586,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 </div>
 <div id="bauMass"></div>
 <div id="palette">
-  <div class="pal-head"><div id="palCats"></div><input id="palSuche" type="search" placeholder="Möbel suchen …" aria-label="Alle Bauteile und Möbel durchsuchen" autocomplete="off"></div>
+  <div class="pal-head"><div id="palCats"></div><input id="palSuche" type="search" placeholder="Suchen …" aria-label="Alle Bauteile und Möbel durchsuchen" autocomplete="off"></div>
   <div id="palItems"></div>
 </div>
 <div id="rotHint" style="position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;background:#241d15;color:#fff;text-align:center;padding:24px;font-size:1.1rem">
@@ -1422,24 +1469,35 @@ function ladeTex(url,rx,ry,cb){TEXLOADER.load(url,function(t){
   if(THREE.sRGBEncoding!==undefined)t.encoding=THREE.sRGBEncoding;
   try{t.anisotropy=renderer.capabilities.getMaxAnisotropy();}catch(e){}
   cb(t);},undefined,function(){});}
-var grasTex=(function(){var cv=document.createElement("canvas");cv.width=cv.height=256;var c=cv.getContext("2d");
-  // Eine feste Saat hält die Wiese über Geräte und Wiederbeitritte hinweg gleich.
-  var saat=691;function zufall(){saat=saat*16807%2147483647;return saat/2147483647;}
-  c.fillStyle="#659c4f";c.fillRect(0,0,256,256);
-  for(var b=0;b<38;b++){
-    var x=zufall()*256,y=zufall()*256,r=12+zufall()*39;
-    var g=c.createRadialGradient(x,y,0,x,y,r);
-    g.addColorStop(0,b%2?"rgba(163,184,66,.23)":"rgba(20,91,62,.24)");
-    g.addColorStop(1,"rgba(44,118,68,0)");c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);
+var grasTex=(function(){
+  // Nahtlose Kachel aus Farbwolken, kleinen Horsten und einzelnen Blattspitzen.
+  var cv=document.createElement("canvas");cv.width=cv.height=512;
+  var c=cv.getContext("2d"),saat=691;
+  function rnd(){saat=saat*16807%2147483647;return saat/2147483647;}
+  c.fillStyle="#639845";c.fillRect(0,0,512,512);
+  for(var b=0;b<95;b++){
+    var x=rnd()*512,y=rnd()*512,r=15+rnd()*76;
+    for(var i=-512;i<=512;i+=512)for(var j=-512;j<=512;j+=512){
+      var u=x+i,v=y+j;if(u+r<0||v+r<0||u-r>512||v-r>512)continue;
+      var g=c.createRadialGradient(u,v,0,u,v,r);
+      g.addColorStop(0,["#b7ca572d","#185b3d40","#a7bf602a","#2a782639"][b%4]);
+      g.addColorStop(1,"#578c4000");c.fillStyle=g;c.fillRect(u-r,v-r,r*2,r*2);
+    }
   }
-  for(var i=0;i<4700;i++){
-    var x=zufall()*256,y=zufall()*256;
-    c.fillStyle=i%3?"rgba(47,103,60,.31)":"rgba(217,226,116,.39)";
-    c.fillRect(x,y,1,1+zufall()*2);
-    if(i%91===0){c.fillStyle=i%2?"#ffd55f":"#f1edd0";c.fillRect(x,y,2,2);}
-  }
-  var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(20,15);
-  try{t.anisotropy=renderer.capabilities.getMaxAnisotropy();}catch(e){}return t;})();
+  ["#22573372","#3f772883","#dbe88985","#9cca4a94"].forEach(function(col){
+    c.fillStyle=col;
+    for(var batch=0;batch<16;batch++){
+      c.beginPath();
+      for(var i=0;i<125;i++){
+        var x=rnd()*512,y=rnd()*512,l=1+rnd()*4;
+        c.moveTo(x-1,y);c.lineTo(x-2.8,y-l*.76);c.lineTo(x,y-.8);
+        c.lineTo(x+rnd()*1.6,y-l);c.lineTo(x+1.4,y);c.closePath();
+      }
+      c.fill();
+    }
+  });
+  var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(17,13);
+  t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t;})();
 var rasen=new THREE.Mesh(new THREE.PlaneGeometry(GW*CS+60,GH*CS+60),_standardMat({map:grasTex,roughness:0.95,envMapIntensity:0.22}));
 /* 📐 Klare Hoehen-Staffelung, damit sich keine zwei Flaechen um dieselbe Tiefe streiten
    (das war das Flimmern): Fernebene -0.08, Fern-Overlay -0.06, Rasen -0.05,
@@ -1469,26 +1527,6 @@ rasen.rotation.x=-Math.PI/2;rasen.position.y=-0.05;rasen.receiveShadow=true;scen
     _standardMat({map:tex,transparent:true,roughness:1,depthWrite:false}));
     m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);return m;}
   overlay(GW*CS+60,GH*CS+60,-0.035,blotchTex(46,0.3,BLOT_WIESE)); // nahe Wiese — traegt jetzt die grossflaechige Variation
-  /* 🌱 MAEHSTREIFEN auf dem Baugrundstueck. Es ist die groesste zusammenhaengende
-     Flaeche der Karte und das Erste, was man beim Start sieht — und es war ein
-     einziges gleichmaessiges Gruen. Streifen wie nach dem Rasenmaeher geben ihm
-     Struktur, ohne etwas zu verstellen: flaches Overlay, kein Kollider, das
-     Bauraster bleibt frei. */
-  (function maehstreifen(){
-    var cv=document.createElement("canvas");cv.width=64;cv.height=8;
-    var c=cv.getContext("2d");
-    /* Erst 0,065/0,05 mit 16 Bahnen: aus der Uebersicht (Zoom 120, th-spielerblick Bild 7)
-       las sich das Grundstueck damit als Fussballplatz — helle Bahnen, harte Kante, Hecke
-       drumherum. Halb so kraeftig und breitere Bahnen: aus der Naehe noch Struktur, von
-       oben ein Rasen. */
-    c.fillStyle="rgba(255,255,255,0.034)";c.fillRect(0,0,32,8);
-    c.fillStyle="rgba(24,62,24,0.028)";c.fillRect(32,0,32,8);
-    var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;
-    t.repeat.set(10,1);
-    var m=new THREE.Mesh(new THREE.PlaneGeometry(GW*CS+6,GH*CS+6),
-      _standardMat({map:t,transparent:true,roughness:1,depthWrite:false}));
-    m.rotation.x=-Math.PI/2;m.position.y=-0.02;m.receiveShadow=true;scene.add(m);
-  })();
   /* 🏗️ DER BAUPLATZ SIEHT JETZT AUS WIE EINER. Der User: „die Platzierung in Mitte
      passt nicht" — gemeint war das eigene Grundstueck, die Mitte der Welt und das
      Erste, was man beim Start sieht. Es war blanke Wiese mit Maehstreifen.
@@ -20451,7 +20489,9 @@ document.getElementById("achClose").onclick=function(){document.getElementById("
       +l.kat+"/"+z[2]+" · Komfort (nutzbare Möbel) "+l.zuf+"/"+z[3]
       +"  (Abnahme an Tag "+naechsteAbnahme+") · "+rangName()+" "+rangPunkte()+" Pkt");};})();
 var hintT=null;
-function hint(t){var h=document.getElementById("hint");h.textContent=t;h.style.opacity=1;h.classList.add("an");
+function hint(t){
+  if(window._gbAktiv){window._hausHinweis=t;return;}
+  var h=document.getElementById("hint");h.textContent=t;h.style.opacity=1;h.classList.add("an");
   /* 🩹 Schwarm-7: im Bau-Modus lag der Hinweis (bottom 76) HINTER/UNTER der
      Palette — "Da ist kein Platz" & Co. waren unsichtbar. Ueber die Palette heben. */
   h.style.bottom=(typeof buildMode!=="undefined"&&buildMode)?"calc(168px + env(safe-area-inset-bottom))":"";
@@ -21041,6 +21081,8 @@ function zeitlupe(f,sek){
 /* ── Grosse Einblendung ───────────────────────────────────────────────────────── */
 function gtaBanner(titel,unter,art){
   var el=document.getElementById("gtaBanner");if(!el)return;
+  var h=document.getElementById("hint");
+  if(h.classList.contains("an")){window._hausHinweis=h.textContent;clearTimeout(hintT);h.classList.remove("an");h.style.opacity=0;}
   el.querySelector(".gb-titel").textContent=titel;
   el.querySelector(".gb-unter").textContent=unter||"";
   el.className="";void el.offsetWidth;el.className="an "+(art||"gut");
@@ -21056,7 +21098,7 @@ function gtaBanner(titel,unter,art){
   else{zeitlupe(0.6,0.8);
     [523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,.18,"triangle",.05);},i*110);});}
   clearTimeout(window._gbT);
-  window._gbT=setTimeout(function(){el.className="";cv.style.filter=window._gbBasis||"";window._gbAktiv=false;},(art==="stunt"||art==="info")?1900:3200);}
+  window._gbT=setTimeout(function(){el.className="";cv.style.filter=window._gbBasis||"";window._gbAktiv=false;if(window._hausHinweis){hint(window._hausHinweis);window._hausHinweis=null;}},(art==="stunt"||art==="info")?1900:3200);}
 
 /* ── Gegend und Wagen unten rechts ────────────────────────────────────────────── */
 var WAGEN_NAMEN={th37_limousine:"Limousine",th37_kombi:"Kombi",th37_sportwagen:"Sportwagen",
@@ -21811,6 +21853,7 @@ function loop(now){
        lag alles ausserhalb der Box und wurde komplett schwarz (User-Screenshot).
        Licht UND Ziel wandern jetzt mit der Kamera mit, die Box ist immer um den Spieler. */
     _sonneAufKamera(camTx,camTz,Math.cos((hh-5.75)/14*Math.PI)*34,4+dayA*36,18); // tiefer bei Daemmerung -> lange Schatten
+    window.traumSonne=dayA*(wetter==="sonne"?1:wetter==="schnee"?.28:.08);
     renderer.toneMappingExposure=0.62+dayA*0.34*(wetter==="sonne"?1:.86); // Wetter dimmt das Sonnenlicht, nicht nochmals den Nacht-Sockel.
     /* 🌙 DIE NACHT WAR TAGHELL — und diese eine Zeile war der Grund.
        `scene.environmentIntensity` gibt es erst ab three.js r163; geladen ist
