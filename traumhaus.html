@@ -13644,9 +13644,20 @@ function _texKlein(wurzel){
   }
   GL.load=function(url,ok,fort,fehl){
     window._ladeStand.gefordert++;
+    var wiederholt=false;
     var auftrag=function(){ echt(url,
       function(g){ try{ if(_sparHandy&&g&&g.scene)try{_texKlein(g.scene);}catch(e){} if(ok)ok(g); } finally { fertig(); } }, fort,
-      function(e){ try{ if(fehl)fehl(e); } finally { fertig(); } }); };
+      function(e){
+        // Bei kurzem Netzausfall einmal nachladen. Der Auftrag belegt bis dahin
+        // seinen Platz, damit die Welt erst nach dem letzten Modell aufräumt.
+        var status=e?.target?.status ?? e?.response?.status;
+        if(!wiederholt && [0,408,500,502,503,504].includes(status)){
+          wiederholt=true;
+          setTimeout(auftrag,650+Math.random()*400);
+          return;
+        }
+        try{ if(fehl)fehl(e); } finally { fertig(); }
+      }); };
     var d=vorrang(url)?-1:(typeof window._ladePrioD==="number"?window._ladePrioD:60);
     var job={f:auftrag,d:d,url:url}; schlange.push(job); jobs[url]=job;
     planen();
