@@ -55,7 +55,7 @@
     function los(nachFilm) {
       B.film = null; B.kamera(null); B.neuStart(); rest = 0; G.lage = "spiel"; ortet(true); I.stelle("spiel"); I.leeren(); T.los(st); B.zt = st.t; A.zeige(true); A.zeigeNamen(6); wege(); var d = R.def;
       if (!nachFilm) { B.schnitt(); st.h.forEach(function (h, i) { B.ereignis({ k: "zurueck", i: i, x: h.x, y: h.y }, st); }); if (A.zu) A.vorhang(false); }
-      var w = D.WELT[d.welt - 1], k = NEU[d.id] || (L.tanz ? [["s"], "im Takt"] : null); A.ansage({ nr: R.modus === "kampagne" ? w.name + " · " + d.id : { tag: "Heute", jagd: "Endlos", bau: "Baukasten", probe: "Probelauf" }[R.modus] || "", name: d.name, text: d.ziel, farbe: w.farbe, tasten: k && !R.w.halt ? tasten(k) : "", dauer: k && !R.w.halt ? 6 : 3.4 }); if (N.nachStart) N.nachStart(R);
+      var w = D.WELT[d.welt - 1], k = NEU[d.id] || (L.tanz ? [["s"], "im Takt"] : null); A.ansage({ nr: R.modus === "kampagne" ? w.name + " · " + d.id : { tag: "Heute", jagd: "Endlos", bau: "Baukasten", probe: "Probelauf" }[R.modus] || "", name: d.name, text: I.geraet === "tipp" && d.id === "1-1" ? "Für hohe Sprünge gedrückt halten" : d.ziel, farbe: w.farbe, tasten: k && !R.w.halt && !(I.geraet === "tipp" && d.id === "1-1") ? tasten(k) : "", dauer: k && !R.w.halt ? 6 : 3.4 }); if (N.nachStart) N.nachStart(R);
     }
     function tasten(k) { var h = "", i; for (i = 0; i < k.length; i += 2) h += "<span>" + k[i].map(function (t) { return "<kbd>" + root.JumpEsc(I.taste(t)) + "</kbd>"; }).join("") + (k[i + 1] || "") + "</span>"; return h; } G.tasten = tasten;
     function ortet(neu) { st.h.forEach(function (h, i) { alt[i] = { x: h.x, y: h.y }; if (neu || !vis[i]) vis[i] = { x: h.x, y: h.y }; }); vis.length = st.h.length; }
@@ -72,7 +72,9 @@
     function schritt() {
       var e = [], i, h; for (i = 0; i < R.zahl; i++) { alt[i].x = st.h[i].x; alt[i].y = st.h[i].y; }
       if (R.netz) { e[R.eigen] = I.hol(0); if (e[R.eigen].g) gestik(R.eigen); } else for (i = 0; i < R.zahl; i++) { e[i] = I.hol(i); if (e[i].g) gestik(i); } if (N.tester) N.tester(e, st, L);
-      var runde = st.runde; st.ev = []; if (R.netz) { N.netz.schritt(L, st, e, R); N.netz.nachgereicht(st); } else K.schritt(L, st, e); var ev = st.ev; ev.forEach(ereignis); if (st.runde !== runde) neueRunde();
+      var lokal = e[R.eigen || 0];
+      if (lokal && (lokal.x || lokal.sn || lokal.d)) A.ansageWeg();
+      var runde = st.runde; st.ev = []; if (R.netz) { N.netz.schritt(L, st, e, R); N.netz.nachgereicht(st); } else K.schritt(L, st, e); I.vorrat(st.h[R.eigen || 0]); var ev = st.ev; ev.forEach(ereignis); if (st.runde !== runde) neueRunde();
       for (i = 0; i < R.zahl; i++) { h = st.h[i]; if (h.gr) R.kette[i] = 0; if (Math.abs(h.x - alt[i].x) + Math.abs(h.y - alt[i].y) > 3) { alt[i].x = h.x; alt[i].y = h.y; } }
       if (R.flussT > 0 && (R.flussT -= DT) <= 0) flussEnde(); if (!R.netz && R.zahl > 1 && !st.won) nachzuegler();
       if (++zaehl % 6 === 0) { h = st.h[R.eigen || 0]; if (R.pfadOk && R.pfad.length < 1900) R.pfad.push([h.x - L.start[0], h.y - L.start[1]]); }
