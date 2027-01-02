@@ -404,6 +404,38 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 #palSuche:focus{outline:2px solid #567e5b;outline-offset:1px}.pal-leer{min-height:58px;display:flex;align-items:center;color:#5c6d60;font-size:.85rem;padding:8px}
 .pitem.on{border-color:#42694e;box-shadow:0 0 0 2px #42694e30}
 .grafik-profile{display:flex;gap:6px;flex-wrap:wrap}.grafik-profile button{flex:1;border:1px solid #d2d8c8;border-radius:8px;background:#f1f3e9;color:#405a47;padding:10px 8px;min-height:44px;font-weight:700;cursor:pointer}.grafik-profile button[aria-pressed="true"]{background:#305a45;color:#fff;border-color:#305a45}#start .grafik-hilfe{font-size:.72rem;margin:10px 0}.fps-wahl{font-size:.8rem;display:flex;align-items:center;gap:8px;min-height:32px}.fps-wahl input{accent-color:#305a45}
+#quartier:has(#ePlan){width:min(430px,96vw)}
+#quartier:has(#ePlan) header{padding:10px 54px 8px 16px}
+#quartier:has(#ePlan) #qInfo{margin:5px 14px}
+#ePlan{grid-column:1/-1;min-width:0;font:600 13px system-ui}
+#eLeiste,#eNav{display:flex;gap:4px}
+#ePlan select,#quartier #ePlan button{width:auto;flex:1;min-width:0;text-align:center;min-height:39px;padding:2px;border-radius:9px;font:700 14px system-ui;background:#e9eee5;color:#154138;border:1px solid #c9d7cc}
+#ePlan #eWerk,#quartier #eNav button:last-child{flex:2}
+#eFelder{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:7px 0;padding:5px;background:#d6e2cd;border-radius:13px}
+#quartier #eFelder button{min-height:0;aspect-ratio:1;width:100%;border-radius:6px;background:#f8faef}
+#quartier #eFelder button:disabled{background:#a5b4a7}
+#quartier #eFelder [data-art="1"]{background:#f1cd95}
+#quartier #eFelder [data-art="2"]{background:#23564e;color:white}
+#quartier #eFelder [data-art="3"]{background:#ffd471}
+#quartier #eFelder [data-art="4"]{background:#b05634;color:white}
+#quartier #eFelder [data-art="5"]{background:#2796b0;color:white}
+#quartier #eFelder .unten{border-bottom:4px solid #9e6840}
+#quartier #eFelder .hier{box-shadow:inset 0 0 0 3px #ef7852}
+#eInfo,#eHilfe{margin-top:5px}
+@media(orientation:landscape) and (max-height:520px){
+ #quartier:has(#ePlan){width:min(670px,97vw)}
+ #quartier:has(#ePlan) header{padding:4px 12px}
+ #quartier:has(#ePlan) #qZu{top:0}
+ #quartier:has(#ePlan) :is(header small,#qInfo){display:none}
+ #ePlan{display:grid;grid-template-columns:min(45%,72vh) 1fr;column-gap:10px;align-content:start}
+ #eFelder{grid-column:1;grid-row:1/6;margin:0}
+ #eLeiste,#eNav{align-self:center}
+}
+#quartier{inset:0;margin:auto}
+#quartier:has(#ePlan) #qInfo{padding:4px 0}
+#quartier:has(#ePlan) #qStatus{font-size:12px}
+#quartier #eNav button:last-child{background:#17584c;color:#fff}
+#quartier #eFelder button{font-size:clamp(11px,3.3vw,15px)}
 </style>
 <script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
@@ -3708,19 +3740,26 @@ for(var pi=0;pi<partN;pi++){partPos[pi*3]=(Math.random()-0.5)*56;partPos[pi*3+1]
 partGeo.setAttribute("position",new THREE.BufferAttribute(partPos,3));
 var partMat=new THREE.PointsMaterial({color:0x9ec8e8,size:0.13,transparent:true,opacity:0.65,sizeAttenuation:true});
 var partSys=new THREE.Points(partGeo,partMat);partSys.visible=false;partSys.frustumCulled=false;scene.add(partSys);
+// Regen als kurze, gedämpfte Linien statt aufblitzender weißer Pixel.
+var tropfen=new THREE.BufferGeometry(),linien=new Float32Array(partN*6);
+tropfen.setAttribute('position',new THREE.BufferAttribute(linien,3));
+var regenLinien=new THREE.LineSegments(tropfen,new THREE.LineBasicMaterial({color:0x749ab0,transparent:true,opacity:.31,depthWrite:false,toneMapped:false}));
+regenLinien.visible=false;regenLinien.frustumCulled=false;regenLinien._bewegt=true;scene.add(regenLinien);
 function setWetter(w){wetter=w;
   if(w==="regen"){partMat.color.setHex(0x9ec8e8);partMat.size=0.13;partMat.opacity=0.65;}
   if(w==="schnee"){partMat.color.setHex(0xffffff);partMat.size=0.24;partMat.opacity=0.9;}
-  partSys.visible=w!=="sonne";}
+  partSys.visible=w==="schnee";regenLinien.visible=w==="regen";}
 function rollWetter(){var sa=calcSaison(),r=Math.random();
   setWetter(sa===3?(r<0.55?"schnee":"sonne"):(r<0.25?"regen":"sonne"));
   if(MPs&&mpHost)netSend({t:"wetter",w:wetter});}
 function updWetter(dt){
-  if(!partSys.visible)return;
+  if(!partSys.visible&&!regenLinien.visible)return;
   var sp=wetter==="regen"?15:3.2,pp=partGeo.attributes.position.array;
   for(var i=0;i<partN;i++){pp[i*3+1]-=sp*dt*(0.75+((i%5)*0.1));
     if(wetter==="schnee")pp[i*3]+=Math.sin(partDrift[i]+pp[i*3+1]*0.5)*dt*0.7;
-    if(pp[i*3+1]<0)pp[i*3+1]=17;}
+    if(pp[i*3+1]<0)pp[i*3+1]=17;
+    if(regenLinien.visible){let j=6*i,k=3*i;linien[j]=pp[k];linien[j+1]=pp[k+1];linien[j+2]=linien[j+5]=pp[k+2];linien[j+3]=pp[k]-.06;linien[j+4]=pp[k+1]+.45;}}
+  if(regenLinien.visible){regenLinien.position.set(camTx,0,camTz);tropfen.attributes.position.needsUpdate=true;return}
   partSys.position.set(camTx,0,camTz);
   partGeo.attributes.position.needsUpdate=true;}
 // Parkett/Fliesen-Texturen
@@ -15714,7 +15753,7 @@ function onNetMsg(m){
   else if(m.t==="los"&&!mpHost){LOBBY.gestartet=true;if(!running)startGame();}
   else if(m.t==="state"&&!mpHost){loadSnapshot(m.sn);if(LOBBY.gestartet&&!running)startGame();}  /* Start wartet auf {t:"los"} vom Host */
   else if(m.t==="sims"&&!mpHost){var _jt=performance.now();
-    m.a.forEach(function(sd,i){if(!sims[i]&&i<MAX_SP&&!sd.w)simExtra(i);if(sims[i]){if(i>=2&&!!sd.w!==!!sims[i].weg)simPlatz(i,!sd.w);sims[i]._deckNet=!!sd.et;netAnnehmen(sims[i],sd,_jt);}});
+    m.a.forEach(function(sd,i){if(!sims[i]&&i<MAX_SP&&!sd.w)simExtra(i);if(sims[i]){if(i>=2&&!!sd.w!==!!sims[i].weg)simPlatz(i,!sd.w);sims[i]._stock=Math.max(0,Math.min(2,sd.st|0));sims[i]._deckNet=!!sd.et;netAnnehmen(sims[i],sd,_jt);}});
     var cm9=m.ca?((m.ca.vi>=0&&verkehr[m.ca.vi])?verkehr[m.ca.vi]:window.autoRec):null;
     if(cm9&&cm9.mesh){cm9.mesh.visible=true;cm9.mesh.position.x=m.ca.x;cm9.mesh.position.z=m.ca.z;cm9.mesh.rotation.y=m.ca.r;}
     if(!arbeiten&&sims[0]&&sims[0].mesh)sims[0].mesh.visible=!m.ca;
@@ -18887,7 +18926,7 @@ function updVerdecker(){
       o2.material=Array.isArray(o2.material)?o2.material.map(_vdKl):_vdKl(o2.material);}bleibt.push(o2);}
   _vdAktiv=bleibt;}
 
-var _eigenRing=null,_eigenRingDunkel=null,_eigenRingT=0;
+var _eigenRing=null,_eigenRingDunkel=null;
 function updEigenRing(dt){
   /* 👤 WER BIN ICH? Auf dem Startbild (844x390) stehen vier aehnliche Figuren am
      Zebrastreifen, die eigene ohne Kennzeichen (th-spielerblick, Bild 1). Ein weicher,
@@ -18914,10 +18953,10 @@ function updEigenRing(dt){
   var an=running&&me&&me.mesh&&me.mesh.visible&&!fahren&&!egoMode&&!buildMode;
   _eigenRing.visible=!!an;if(_eigenRingDunkel)_eigenRingDunkel.visible=!!an;
   if(!an)return;
-  _eigenRingT+=dt;var p9=0.5+0.5*Math.sin(_eigenRingT*3.2);
-  _eigenRing.position.set(me.x,(me.mesh.position.y||0)+0.04,me.z);
-  var sc9=Math.max(1,Math.min(2,camR/30))*(1+p9*.045);_eigenRing.scale.set(sc9,sc9,1);_eigenRing.material.opacity=.78+p9*.20;
-  if(_eigenRingDunkel){_eigenRingDunkel.position.set(me.x,(me.mesh.position.y||0)+0.035,me.z);
+
+  _eigenRing.position.set(me.x,(me._gelH||0)+0.04,me.z);
+  var sc9=Math.max(1,Math.min(2,camR/30));_eigenRing.scale.set(sc9,sc9,1);_eigenRing.material.opacity=.86;
+  if(_eigenRingDunkel){_eigenRingDunkel.position.set(me.x,(me._gelH||0)+0.035,me.z);
     _eigenRingDunkel.scale.set(sc9,sc9,1);}}
 function updFollow(dt){
   if(!followSim)return;
@@ -20604,6 +20643,7 @@ function hint(t){
 var ZIMMER_DEF={id:"zimmer",n:"Zimmer ziehen",e:"🏠",cost:0,zimmer:1};
 function renderPalette(){
   var cats=document.getElementById("palCats");cats.innerHTML="";
+  var et=document.createElement("button");et.className="pcat";et.textContent="Etagen";et.onclick=function(){quartier.planer()};cats.appendChild(et);
   var suchAktiv=!!document.getElementById("palSuche").value.trim();
   if(curCat==="zuletzt"&&!ZULETZT.length)curCat="bau";
   (ZULETZT.length?[["zuletzt","🕘 Zuletzt"]]:[]).concat(CATS).forEach(function(ct){var b=document.createElement("button");b.className="pcat"+(ct[0]===(suchAktiv?"alle":curCat)?" on":"");
@@ -21848,7 +21888,7 @@ var quartier=(function(){
  const namen=['Lindenhof','Seeblick','Rosenhang','Abendrot'],stil=['Gartenhaus','Alpenchalet','Stadtloft','Poolvilla'];
  const preise=[550,800,1000,1350], lack=[0xf0c57a,0x90b49b,0x809ab9,0xc77458];
  const ort=i=>({x:i%2?21:-21,z:i<2?-12:12});
- let welt={haus:[0,0,0,0],farbe:{},betrieb:0,fest:0,besuche:{},ruf:0},bauten=[],wiese,regen,wind,letzteZeit=0;
+ let welt={haus:[0,0,0,0],farbe:{},betrieb:0,fest:0,besuche:{},ruf:0},bauten=[],wiese,wind,letzteZeit=0;
  function bewegt(o){o._bewegt=true;o.userData._bewegt=true;o.userData.nieAusblenden=true;return o}
  function pflanzen(){
   let seed=439,rand=()=>((seed=seed*16807%2147483647)/2147483647);
@@ -21883,13 +21923,6 @@ var quartier=(function(){
     s.vertexShader='uniform float brisen; attribute float spitze;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.x+=spitze*(.047*sin(brisen+position.x*.63+position.z*.41)+.02*sin(brisen*1.7+position.z));');
   };
   wiese=bewegt(new T.Mesh(g,m));wiese.name='Blütenwiese';wiese.receiveShadow=true;scene.add(wiese);
-  // Ein gemeinsamer Spiegelglanz auf den feuchten Wegsteinen.
-  let p=new T.InstancedMesh(new T.CircleGeometry(1,16),new T.MeshStandardMaterial({color:0x95bcd2,roughness:.09,metalness:.35,transparent:true,opacity:.48,depthWrite:false}),24);
-  let a=new T.Object3D();
-  for(let i=0;i<24;i++){
-   a.position.set(5+rand()*51,.048,(rand()-.5)*1.45);a.rotation.x=-Math.PI/2;a.scale.set(.25+rand()*.65,.1+rand()*.31,1);a.updateMatrix();p.setMatrixAt(i,a.matrix);
-  }
-  regen=bewegt(p);p.visible=false;p.frustumCulled=false;scene.add(p);
  }
  function bauBild(i){
   const art=welt.haus[i];if(!art)return;
@@ -21944,7 +21977,200 @@ var quartier=(function(){
   teile.forEach(([a,b,c,l,h,t,f],j)=>{o.position.set(a,b,c);o.scale.set(l,h,t);o.updateMatrix();m.setMatrixAt(j,o.matrix);m.setColorAt(j,new T.Color(f).convertSRGBToLinear())});
   m.frustumCulled=false;m.castShadow=m.receiveShadow=true;gruppe.add(m);bauten[i]=gruppe;
  }
+ // Raster identisch mit dem Baumenü. Die Richtung der Treppe zeigt zum oberen Ausstieg.
+ const D=[[0,-1],[1,0],[0,1],[-1,0]],pfeil=['↑','→','↓','←'],H=3;
+ const teile=['Abbau','Parkett','Zimmer','Treppe','Balkon','Pool'],kosten=[0,12,35,65,32,55];
+ const pos=(x,y,l)=>x+','+y+','+l, art=v=>v>>2, gx=x=>Math.floor(x/CS+GW/2),gy=z=>Math.floor(z/CS+GH/2);
+ let raster={},ebenen=[],planX=36,planY=23,stock=0,werk=2,richtung=2;
+ const feld=(x,y,l)=>raster[pos(x,y,l)]||0;
+ function reserviert(x,y){
+  return welt.haus.some((a,i)=>a&&Math.abs(cx(x)-ort(i).x)<=7&&cz(y)-ort(i).z>=-5&&cz(y)-ort(i).z<=6);
+ }
+ function planLesen(){
+  raster=welt.plan||{};
+  zeichnen();planAnzeige();
+ }
+ function setzen(m,i){
+  let [x,y,l,v,vor]=Array.isArray(m.n)?m.n:[];
+  if(![x,y,l,v,vor].every(Number.isInteger)||!inBau(x,y)||l<0||l>2||v<0||v>23||(v&&v<4))return;
+  const k=pos(x,y,l),a=art(v),alt=feld(x,y,l);
+  const nein=t=>{meldung(i,t);if(i===meinSi())id('qStatus').textContent=t};
+  if(v===alt)return;
+  if(alt!==vor)return nein('Das Feld wurde gerade geändert.');
+  if(v&&reserviert(x,y))return nein('Hier steht bereits ein fertiges Haus.');
+  if(v&&!l&&(!cellFree(x,y)||floors[fkey(x,y)]!==undefined))return nein('Der Platz im Erdgeschoss ist belegt.');
+  if(a===3&&l===2||a===4&&!l||a===5&&l)return nein('Wähle ein passendes Stockwerk.');
+  if(v&&art(feld(x,y,l-1))===3||a===3&&feld(x,y,l+1))return nein('Der Treppenschacht muss frei bleiben.');
+  if(v&&!alt&&Object.keys(raster).length>=480)return nein('Das Viertel hat 480 Felder erreicht.');
+  if(geld<kosten[a])return nein('Euer Budget reicht noch nicht.');
+  if(v)raster[k]=v;else delete raster[k];
+  welt.plan=raster;geld-=kosten[a];geldSend();zeichnen();planAnzeige();sync('');
+ }
+ function zeichnen(){
+  for(const b of ebenen){scene.remove(b);b.geometry.dispose();b.material.dispose()}
+  ebenen=[];
+  const obj=new T.Object3D(),holz=0xb57548,dunkel=0x29464a,hell=0xffeed2;
+  for(let l=0;l<=2;l++){
+   const liste=[];
+   for(const k of Object.keys(raster)){
+    const [x,y,h]=k.split(',').map(Number);
+    if(h!==l||!inBau(x,y))continue;
+    const v=raster[k],a=art(v),r=v&3;
+    function box(dx,u,dz,w,b,t,c,d=0){
+     let [fx,fz]=D[d];
+     liste.push([cx(x)-fz*dx-fx*dz,l*H+u,cz(y)+fx*dx-fz*dz,w,b,t,c,d]);
+    }
+    // Tragwerk unter Überständen, der Treppenbereich bleibt frei.
+    if(l&&!feld(x,y,l-1)&&floors[fkey(x,y)]===undefined){
+     let tiefe=H;
+     if(l===2&&!feld(x,y,0))tiefe+=H;
+     for(let dx of [-.85,.85])for(let dz of [-.85,.85]){
+      if(!feld(x+Math.sign(dx),y,l)&&!feld(x,y+Math.sign(dz),l)){
+       box(dx,-tiefe/2,dz,.16,tiefe,.16,dunkel);
+       box(dx,.16-tiefe,dz,.26,.32,.26,hell);
+      }
+     }
+    }
+    if(a===3){
+     for(let j=0;j<12;j++){
+      box(0,.25*(j+1)-.09,.9167-j/6,1.94,.18,.167,j%2?holz:0xc28a5b,r);
+      if(j%3===0)box(-.91,.25*(j+1)+.45,.9167-j/6,.07,.94,.07,dunkel,r);
+      box(-.91,.25*(j+1)+.91,.9167-j/6,.105,.27,.17,holz,r);
+      for(let s of [-.92,.92])box(s,.25*(j+1)-.24,.9167-j/6,.09,.36,.16,dunkel,r);
+     }
+     continue;
+    }
+    if(a===5){
+     box(0,.085,0,2,.12,2,0x168a9e);
+     if(art(feld(x-1,y,l))!==5&&art(feld(x,y-1,l))!==5){
+      for(let t of [-.27,.27]){
+       box(t,.46,-.71,.065,.68,.065,hell);box(t,.78,-.85,.065,.07,.32,hell);
+       box(t,.48,-.99,.065,.61,.065,dunkel);
+      }
+      box(0,.35,-.71,.56,.06,.11,holz);
+     }
+     for(let j=0;j<4;j++)box(.38*Math.sin(x+y+j),.151,.39*j-.59,.35+.2*(j%2),.01,.038,0x72d8d9);
+    }else{
+     box(0,-.035,0,2,.18,2,dunkel);
+     for(let j=0;j<5;j++)box(.4*j-.8,.076,0,.393,.042,2,a===4?holz:j%2?0xd19e69:0xd9ae81);
+    }
+    D.forEach(([dx,dy],d)=>{
+     const n=art(feld(x+dx,y+dy,l)),unten=feld(x+dx,y+dy,l-1);
+     if(n&&!(a===5&&n!==5)||art(unten)===3&&((unten+2)&3)===d)return;
+     function rand(t,u,w,b,c,tiefe=.11){box(t,u,-.93,w,b,tiefe,c,d)}
+     if(a===5){rand(0,.16,2,.16,hell,.15);rand(0,.247,1.98,.02,0x92ccc9,.08)}
+     if(a===4){
+      rand(0,1.1,2,.1,holz);
+      for(let j=-2;j<=2;j++)rand(.45*j,.58,.055,1,dunkel);
+     }
+     if(a===2){
+      rand(0,2.74,2,.5,hell);
+      for(let s of [-1,1])rand(.82*s,1.28,.36,2.44,hell);
+      if(d!==r){
+       rand(0,.54,1.32,.92,hell);rand(0,1.02,1.48,.12,holz,.21);
+       rand(0,1.78,.06,1.42,dunkel);rand(0,1.85,1.29,.05,dunkel);
+      }else rand(0,2.45,1.43,.11,holz,.18);
+     }
+    });
+   }
+   if(!liste.length)continue;
+   const mesh=bewegt(new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial({roughness:.82,envMapIntensity:.2}),liste.length));
+   liste.forEach(([x,y,z,w,h,t,c,d],i)=>{
+    obj.position.set(x,y,z);obj.rotation.y=-d*Math.PI/2;obj.scale.set(w,h,t);obj.updateMatrix();
+    mesh.setMatrixAt(i,obj.matrix);mesh.setColorAt(i,new T.Color(c).convertSRGBToLinear());
+   });
+   mesh.userData.etage=l;mesh.frustumCulled=false;mesh.receiveShadow=mesh.castShadow=true;scene.add(mesh);ebenen.push(mesh);
+  }
+ }
+ function sichtbar(){
+  if(!ebenen.length)return;
+  const s=sims[meinSi()];if(!s)return;
+  let l=Math.floor((s._gelH||0)/H),x=gx(s.x),y=gy(s.z);
+  let innen=feld(x,y,l+1)||feld(x,y,l+2);
+  for(let b of ebenen)b.visible=buildMode?b.userData.etage===0:!innen||b.userData.etage<=l;
+ }
+ function hoehe(s,x,z){
+  const X=gx(x),Y=gy(z),l=s._stock||0,v=feld(X,Y,l);
+  if(!v){s._stock=0;return 0}
+  if(art(v)!==3)return H*l+(art(v)===5?.16:.1);
+  let [dx,dy]=D[v&3];
+  return H*l+.1+H*Math.max(0,Math.min(1,.5+((x-cx(X))*dx+(z-cz(Y))*dy)/2));
+ }
+ function schritt(s,x,z){
+  if(!ebenen.length)return false;
+  let X=gx(s.x),Y=gy(s.z),l=s._stock||0,v=feld(X,Y,l);
+  if(!v&&l){s._stock=l=0;v=feld(X,Y,0)}
+  const A=gx(x),B=gy(z),dx=A-X,dy=B-Y;
+  let n=feld(A,B,l),d=D.findIndex(t=>t[0]===dx&&t[1]===dy);
+  if(!v&&!n)return false;
+  if(dx&&dy){
+   // Erst eine Achse über die Zellgrenze führen, damit diagonales Gehen nicht hängen bleibt.
+   if(!schritt(s,x,s.z))return false;
+   return true;
+  }
+  if(d>=0){
+   if(art(v)===3){
+    if((v&3)===d){l++;n=feld(A,B,l);if(!n)return true}
+    else if(((v+2)&3)!==d)return true;
+   }else if(l&&art(feld(A,B,l-1))===3&&((feld(A,B,l-1)+2)&3)===d){l--;n=feld(A,B,l)}
+   else if(art(n)===3&&(n&3)!==d)return true;
+   if(l&&!n)return true;
+   if(!n&&art(v)===2&&(v&3)!==d||!v&&art(n)===2&&((n+2)&3)!==d)return true;
+  }
+  s._stock=l;
+  if(!l&&art(n)!==3&&art(v)!==3)return false;
+  s.x=x;s.z=z;return true;
+ }
+ function planAnzeige(){
+  const g=id('eFelder');if(!g||!dlg.open)return;
+  const me=sims[meinSi()];
+  id('eInfo').textContent=(planX-BAUX0+1)+' / '+(planY-BAUY0+1)+' · '+Object.keys(raster).length+' Felder · '+geld+' $';
+  id('eDreh').textContent='Drehen '+pfeil[richtung];
+  id('eHilfe').textContent=werk===3?'Pfeil zeigt nach oben. Im nächsten Stock direkt vor der Treppe Parkett legen.':werk===2?'Pfeil zeigt zur Tür. Nebenräume verbinden sich automatisch.':'Tippe auf ein Feld. Die Markierung zeigt deine Figur.';
+  g.replaceChildren();
+  for(let y=planY-3;y<=planY+3;y++)for(let x=planX-3;x<=planX+3;x++){
+   const v=feld(x,y,stock),a=art(v),b=document.createElement('button');
+   b.type='button';b.dataset.zelle=pos(x,y,stock);b.dataset.art=a;
+   b.disabled=!inBau(x,y)||reserviert(x,y)||(!stock&&!v&&(floors[fkey(x,y)]!==undefined||!cellFree(x,y)));
+   b.textContent=b.disabled?'×':['','▤','▣','≋','╫','≈'][a]+([2,3].includes(a)?pfeil[v&3]:'');
+   if(me&&gx(me.x)===x&&gy(me.z)===y)b.className='hier';
+   if(stock&&feld(x,y,stock-1))b.classList.add('unten');
+   b.setAttribute('aria-label',(x-BAUX0+1)+' / '+(y-BAUY0+1)+' '+(a?teile[a]:'frei'));
+   b.onclick=()=>{
+    const m={t:'vauftrag',art:'plan',n:[x,y,stock,werk?werk*4+richtung:0,v]};
+    if(MPs&&!mpHost)netSend(m);else handeln(m,meinSi());
+   };
+   g.append(b);
+  }
+ }
+ function planer(){
+  const me=sims[meinSi()];
+  if(buildMode){planX=gx(camTx);planY=gy(camTz)}
+  else if(!planer.besucht){planX=gx(me.x);planY=gy(me.z)}
+  planer.besucht=true;
+  seite('Etagen bauen','');id('qInfo').textContent='EG und zwei Obergeschosse · 2 m je Feld';
+  inhalt.innerHTML='<section id="ePlan"><div id="eLeiste"><select id="eStock" aria-label="Stockwerk"><option>EG</option><option>1. OG</option><option>2. OG</option></select><select id="eWerk" aria-label="Bauteil"></select><button id="eDreh"></button></div><div id="eFelder"></div><div id="eNav"></div><div id="eInfo"></div><div id="eHilfe"></div></section>';
+  const w=id('eWerk'),st=id('eStock');st.selectedIndex=stock;
+  function wahl(){
+   w.replaceChildren();teile.forEach((t,i)=>{if(i===3&&stock===2||i===4&&!stock||i===5&&stock)return;w.add(new Option(t+(kosten[i]?' · '+kosten[i]+' $':''),i))});
+   w.value=werk;if(!w.value)w.value=werk=1;
+  }
+  function pan(a,b){
+   planX=Math.max(BAUX0+3,Math.min(BAUX0+BAUW-4,planX+a));planY=Math.max(BAUY0+3,Math.min(BAUY0+BAUH-4,planY+b));planAnzeige();
+  }
+  for(let j of [3,0,2,1]){
+   const b=document.createElement('button');b.textContent=pfeil[j];b.onclick=()=>pan(D[j][0]*5,D[j][1]*5);id('eNav').append(b);
+  }
+  const ansicht=document.createElement('button');ansicht.textContent='3D ansehen';ansicht.onclick=()=>{
+   dlg.close();if(buildMode)id('modeBtn').click();if(egoMode)egoToggle();followSim=null;camTx=cx(planX);camTz=cz(planY);camR=23;camB=.93;updCam();
+  };id('eNav').append(ansicht);
+  st.onchange=()=>{stock=st.selectedIndex;wahl();planAnzeige()};
+  w.onchange=()=>{werk=+w.value;planAnzeige()};
+  id('eDreh').onclick=()=>{richtung=(richtung+1)%4;planAnzeige()};
+  wahl();pan(0,0);
+ }
  function deck(s,x,z){
+  if(ebenen.length){const h=hoehe(s,x,z);if(h)return h}
   for(let i=0;i<4;i++)if(welt.haus[i]){
    const o=ort(i),a=x-o.x,b=z-o.z;
    if(a>5&&a<7&&b>=0&&b<=5)return Math.min(2.8,(5-b)*.57);
@@ -21953,6 +22179,8 @@ var quartier=(function(){
   return 0;
  }
  function aufTreppe(s,x,z){
+  if(schritt(s,x,z))return true;
+  if(ebenen.length&&(feld(gx(x),gy(z),0)||feld(gx(s.x),gy(s.z),0)))return false;
   if(!(s._gelH>.1)||!deck(s,s.x,s.z))return deck(s,x,z)>.35;
   let h=deck(s,x,z);
   if(h||s._gelH<.28){
@@ -21961,11 +22189,11 @@ var quartier=(function(){
   return true;
  }
  function takt(dt,now){
-  if(!wiese)pflanzen();
+  if(!wiese)pflanzen();sichtbar();
   let p=spielerPos();
   wiese.visible=!buildMode&&Math.abs(p.x)<112&&Math.abs(p.z)<94;
   wind.value=now*.00165;
-  regen.visible=wetter==='regen'&&!buildMode&&Math.abs(p.x-30)<90&&Math.abs(p.z)<65;
+
   if(now-letzteZeit<100)return;letzteZeit=now;
   bauten.forEach((b,i)=>{if(!b)return;
    let a=p.x-b.position.x,c=p.z-b.position.z;
@@ -21987,7 +22215,9 @@ var quartier=(function(){
   f.mesh._anstrich=n;
  }
  function einrichten(i,art){
-  const p=ort(i),a=(p.x-1)/2+GW/2-2,b=p.z/2+GH/2-2;
+  const p=ort(i);
+  if(Object.keys(raster).some(k=>{let [x,y]=k.split(',').map(Number);return Math.abs(cx(x)-p.x)<=7&&cz(y)-p.z>=-5&&cz(y)-p.z<=6}))return false;
+  const a=(p.x-1)/2+GW/2-2,b=p.z/2+GH/2-2;
   for(let x=a-1;x<=a+5;x++)for(let y=b;y<=b+5;y++){
    let k=fkey(x,y);
    if(!inBau(x,y)||!cellFree(x,y)||floors[k]!==undefined||walls[k+',0']||walls[k+',1'])return false;
@@ -22062,6 +22292,7 @@ var quartier=(function(){
   if(!v||!Array.isArray(v.haus)||v.haus.length!==4||!v.haus.every(n=>Number.isInteger(n)&&n>=0&&n<=4))return;
   if(!v.farbe||!v.besuche||!Number.isSafeInteger(v.ruf)||v.ruf<0)return;
   let alt=welt;welt=v;
+  if(JSON.stringify(alt.plan)!==JSON.stringify(v.plan))planLesen();
   for(let i=0;i<4;i++)if(alt.haus[i]!==v.haus[i]){
    let g=bauten[i];if(g){scene.remove(g);g.children.forEach(o=>{o.geometry.dispose();o.material.dispose()});bauten[i]=null}
    bauBild(i);
@@ -22069,6 +22300,7 @@ var quartier=(function(){
  }
  function handeln(m,i){
   const s=sims[i];if(!s||s.weg)return;
+  if(m.art==='plan'){setzen(m,i);return}
   let n=m.n;
   if(m.art==='haus'&&Number.isInteger(n)&&n>=1&&n<=4&&!welt.haus[i]){
    if(geld<preise[n-1])return meldung(i,'Euer Budget reicht noch nicht.');
@@ -22191,6 +22423,9 @@ var quartier=(function(){
  function seite(t,sub){
   id('qTitel').textContent=t;id('qInfo').textContent=sub;inhalt.replaceChildren();status.textContent=raum?notiz:'';
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  // Das zentrale Spielmenü hängt sich sonst über die Bedienelemente des Dialogs.
+  const rand=id('abanSpielmenue')?.shadowRoot?.getElementById('rand');
+  if(rand){rand.style.display='none';dlg.onclose=()=>rand.style.removeProperty('display')}
  }
  function start(){
   if(MPs||running)return;
@@ -22237,6 +22472,7 @@ var quartier=(function(){
   seite('Mein Viertel','Tag '+tag+' · '+(MPs?spielerZahl()+' von 4 online':'Allein')+' · '+geld+' $');
   knopf(namen[meinSi()],haus,welt.haus[meinSi()]?'Haus & Nachbarn':'Grundstück bebauen');
   knopf('Marktring',leben,'Drei Treffpunkte · Ruf '+welt.ruf);
+  knopf('Etagen bauen',planer,'Treppen, Balkone und Pools');
   knopf(egoMode?'Zur Übersicht':'Ego-Perspektive',()=>{dlg.close();egoToggle()}).disabled=buildMode;
   const p=spielerPos(),nah=furn.filter(f=>f.mesh&&!f.def?.car).sort((a,b)=>Math.hypot(cx(a.gx)-p.x,cz(a.gy)-p.z)-Math.hypot(cx(b.gx)-p.x,cz(b.gy)-p.z))[0];
   const f=editSel||nah;
@@ -22264,7 +22500,7 @@ var quartier=(function(){
  id('geld').onclick=menue;id('geld').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();menue()}};
  id('qStart').onclick=start;id('qZu').onclick=()=>{if(!inhalt.inert)dlg.close()};dlg.oncancel=e=>{if(inhalt.inert)e.preventDefault()};
  if(hash&&window===top)setTimeout(start,0);
- return {takt,stadt,deck,aufTreppe,laden,post,menue,stand:()=>welt,spiel:()=>raum?.spiel||'traumhaus',slot:()=>raum?'th_heim_'+raum.key.slice(0,16):'th_save_coop'};
+ return {planer,takt,stadt,deck,aufTreppe,laden,post,menue,stand:()=>welt,spiel:()=>raum?.spiel||'traumhaus',slot:()=>raum?'th_heim_'+raum.key.slice(0,16):'th_save_coop'};
 })();
 
 function loop(now){
@@ -22603,7 +22839,7 @@ function loop(now){
       window._thHbT=(window._thHbT||0)-dt; /* 🩹 Schwarm-P1: Keepalive alle 2s — der 6s-Watchdog in mp.js trennte idle Gäste */
       if(window._thHbT<=0){window._thHbT=2;netSend({t:"hb"});}}
     simTick+=dt;if(simTick>0.35){simTick=0;updHUD();if(!MPs||mpHost){checkAch();checkQuest();checkTeamQ();missCheck();rangPruef();orteCheck();}
-      if(MPs&&mpHost)netFast({t:"sims",ca:(fahren&&driveCar&&!DUELL.an?{x:driveCar.mesh.position.x,z:driveCar.mesh.position.z,r:carRot,vi:verkehr.indexOf(driveCar)}:null),a:sims.map(function(s){return {x:s.x,z:s.z,r:s.rot,et:s._gelH>2.35?1:0,p:s.pose,nd:s.needs,v:s.mesh.visible,w:s.weg?1:0};}),k:kinder.map(function(k){return {x:k.x,z:k.z,r:k.rot,b:k.baby,n:k.name};}),np:npcs.map(function(n){return {t:n.typ,x:n.x,z:n.z,r:n.rot};})});
+      if(MPs&&mpHost)netFast({t:"sims",ca:(fahren&&driveCar&&!DUELL.an?{x:driveCar.mesh.position.x,z:driveCar.mesh.position.z,r:carRot,vi:verkehr.indexOf(driveCar)}:null),a:sims.map(function(s){return {x:s.x,z:s.z,r:s.rot,st:s._stock||0,et:s._gelH>2.35?1:0,p:s.pose,nd:s.needs,v:s.mesh.visible,w:s.weg?1:0};}),k:kinder.map(function(k){return {x:k.x,z:k.z,r:k.rot,b:k.baby,n:k.name};}),np:npcs.map(function(n){return {t:n.typ,x:n.x,z:n.z,r:n.rot};})});
       if(MPs&&mpHost){netTick++;if(netTick%8===0){netSend({t:"uhr",u:uhrzeit,d:tag});
         netSend({t:"love",v:liebe,ve:verlobt,he:verheiratet,sk:skills,ar:arbeiten,st:stats,ac:achDone});
         var wa9=furn.filter(function(f9){return f9.grow||f9.beet;}).map(function(f9){return {fid:f9.fid,w:f9.wachs||0};});
