@@ -1,0 +1,4 @@
+// Regeln, Grösse, Sortierung und Menüplatz von Kategorien: node kolinfo.mjs handle…   (nur lesend)
+import {g} from '../tk/g.mjs';
+for(const h of process.argv.slice(2)){const d=await g('query($h:String!){c:collectionByHandle(handle:$h){id title descriptionHtml sortOrder updatedAt productsCount{count} ruleSet{appliedDisjunctively rules{column relation condition}} seo{title description}}}',{h});const c=d.c||d.data?.c;if(!c){console.log(h,'FEHLT');continue}
+ console.log('##',h,'|',c.title,'|',c.productsCount.count,'|',c.sortOrder,'|',c.seo.title,'|',(c.ruleSet?.appliedDisjunctively?'ODER':'UND'),(c.ruleSet?.rules||[]).slice(0,12).map(r=>r.column+' '+r.relation+' '+r.condition).join(' ; '),(c.ruleSet?.rules||[]).length,'| Text',c.descriptionHtml.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,240))}
