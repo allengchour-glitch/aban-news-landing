@@ -28,6 +28,14 @@ export function arena(canvas,rasen){
  }
  const gras=textur(768,1200,c=>{
   c.drawImage(rasen,rasen.width*20/360,rasen.height*25/550,rasen.width*320/360,rasen.height*500/550,0,0,768,1200)
+  // Mähstreifen und eine Rautenprägung im Rasen, beide im Texturatlas.
+  for(let j=0;j<12;j++){
+   c.fillStyle=j%2?'#bef17c29':'#061a4119';c.fillRect(0,100*j,768,100)
+  }
+  c.strokeStyle='#e2ffb32e';c.lineWidth=9
+  for(let r=44;r<110;r+=26){
+   c.beginPath();c.moveTo(384,600-r);c.lineTo(384+r,600);c.lineTo(384,600+r);c.lineTo(384-r,600);c.closePath();c.stroke()
+  }
   for(let i=0;i<68000;i++){c.fillStyle=i%2?'#18391417':'#d9ffaf17';c.fillRect(Math.random()*768,Math.random()*1200,1,4)}
   const l=c.createRadialGradient(384,600,60,384,600,720)
   l.addColorStop(0,'#cffe7030');l.addColorStop(1,'#06102d66')
@@ -172,6 +180,15 @@ export function arena(canvas,rasen){
  pokal.rotation.x=-1.12
  let langsam=0,ratio=Math.min(1.65,devicePixelRatio)
 
+ const visier=platte(0,.45,0,64,64,new T.MeshBasicMaterial({
+  map:textur(128,128,c=>{
+   c.translate(64,64);c.fillStyle='#fff1b0';c.strokeStyle='#ffd66b';c.lineWidth=4
+   for(let j=0;j<4;j++){
+    c.beginPath();c.arc(0,0,51,.17,1.39);c.stroke()
+    c.beginPath();c.moveTo(49,0);c.lineTo(61,-6);c.lineTo(61,6);c.fill();c.rotate(Math.PI/2)
+   }
+  }),transparent:true,depthWrite:false}))
+
  function render(s,f,t,intro,wahl,dran,z,h,still){
   if(weg)return false
   canvas.hidden=false
@@ -206,6 +223,9 @@ export function arena(canvas,rasen){
    p.needsUpdate=true
   }
   publikum.position.y=still?0:Math.sin(u*6)*(s.tor>=0?2.4:.68)
+  const fokus=s.feld[wahl]
+  visier.visible=!!(wahl>0&&fokus&&!intro&&!s.rollt)
+  if(visier.visible){visier.position.set(f*fokus.x,.45,f*fokus.y);visier.rotation.z=still?0:u*.67}
   chips.forEach(({o,band,deck,rand},i)=>{
    const p=s.feld[i+1],col=farben[(p.team+(f<0?1:0))%2],an=wahl===i+1
    o.position.set(f*p.x,an&&!still?1.6:0,f*p.y)

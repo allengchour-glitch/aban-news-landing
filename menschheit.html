@@ -158,7 +158,18 @@ body #splash{background-image:radial-gradient(ellipse at center,#ffb24824,transp
  .lbLeiste>div{transition:none}
  .lbLeiste:not([aria-valuenow])>div{width:100%;opacity:.45}
 }
-</style></head>
+</style><style>
+/* Landschaftsminiatur auf dem Ortschild */
+body #explore button[data-explore="ort"] .exWords{position:relative;isolation:isolate}
+#explore [data-explore="ort"] .exWords::before,#explore [data-explore="ort"] .exWords::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+#explore [data-explore="ort"] .exWords::before{inset:-4px -6px;border-radius:16px;background:radial-gradient(circle at 82% 30%,#ffd475 0 8%,transparent 9%),linear-gradient(#9dded7,#fff6d6 65%);opacity:.46}
+#explore [data-explore="ort"] .exWords::after{inset:0 -4px -4px;border-radius:10px;background:linear-gradient(145deg,#70bd96,#167c6d);opacity:.27;clip-path:polygon(0 76%,18% 59%,32% 82%,59% 60%,70% 73%,88% 39%,100% 57%,100% 100%,0 100%)}
+@media(prefers-reduced-motion:no-preference){
+ #explore [data-explore="ort"] .exWords::before{animation:dorfMorgen 12s ease-in-out infinite alternate}
+ @keyframes dorfMorgen{to{transform:translate(-6px,3px);opacity:.25}}
+}
+</style>
+</head>
 <body>
 <div id="eingang">
 <header>

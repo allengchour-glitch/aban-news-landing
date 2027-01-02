@@ -14,8 +14,27 @@
 <script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
 <link rel="stylesheet" href="/css/spielbilder.css?v=kulisse1">
-<script defer src="/js/spielmenue.js?v=2d28e353fc88"></script>
-</head><body>
+<script defer src="/js/spielmenue.js?v=60122fa96e8b"></script>
+<style>
+#stage .stageVisual{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 45% 115%,#cb63ff80,transparent 58%),linear-gradient(125deg,#151831,#312056 55%,#102536)}
+#stage .stageVisual::before,#stage .stageVisual::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:conic-gradient(from 152deg at 16% 0,#acfcff55,transparent 21deg,transparent 354deg,#acfcff55);transform-origin:16% top}
+#stage .stageVisual::after{scale:-1 1;transform-origin:center;background:conic-gradient(from 150deg at 17% 0,#ffbe7059,transparent 24deg,transparent 354deg,#ffbe7059)}
+#stageIcon{filter:drop-shadow(0 8px 10px #0c0429ad)}
+#match .scoreCard{box-shadow:inset 0 3px #62e2ff,inset 0 -2px #0004}
+#match .playerTwo{box-shadow:inset 0 3px #ff8099,inset 0 -2px #0004}
+@media(prefers-reduced-motion:no-preference){
+ #stage .stageVisual::before,#stage .stageVisual::after{animation:podiumLicht 5s ease-in-out infinite alternate}
+ #stage .stageVisual::after{animation-delay:-3s}
+ @keyframes podiumLicht{to{transform:rotate(14deg)}}
+}
+</style>
+<style>
+body.mixArcade .top{min-height:64px;box-sizing:border-box;padding-inline:54px 62px;gap:6px;padding-top:max(12px,env(safe-area-inset-top))}
+body.mixArcade #arcadeChat.spielchat{top:max(8px,env(safe-area-inset-top))}
+@media(max-width:490px){body.mixArcade .top nav>a{display:none}body.mixArcade .top .brand{font-size:14px;gap:3px}}
+@media(max-width:355px){body.mixArcade .brandMark{display:none}}
+</style>
+</head><body class="mixArcade">
 <header class="top"><a class="brand" href="/minispiele/" aria-label="Mix Arena Startseite"><span class="brandMark" aria-hidden="true">✦</span> MIX<span>ARENA</span></a><nav aria-label="Spielmenü"><button type="button" id="sound" class="quiet" aria-pressed="false">♫ Klang aus</button><a href="/spiele.html">Arcade ↗</a></nav></header>
 <main id="lobby">
  <a href="/spiele.html#zu=minis" style="display:block;grid-column:1/-1;padding:16px 22px;border-radius:18px;background:#113354;color:white;font:700 16px/1.4 system-ui;text-decoration:none">⇄　Online zu zweit spielen　→ <small style="display:block;color:#92f1e3">20 Minispiele · Ein Raum · Jeder am eigenen Gerät</small></a>

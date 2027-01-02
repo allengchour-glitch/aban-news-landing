@@ -2,7 +2,7 @@ import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
 import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt,ballkontakt,uebung} from './physik.mjs?v=9fabcab20f1f';
 import {szene,farben} from './bild.mjs?v=97aafbee3945';
 import {geraeusch} from './klang.mjs?v=3';
-import {platz as golfplatz} from './platz.mjs?v=fdfcf7bc64fa';
+import {platz as golfplatz} from './platz.mjs?v=48b86f492b62';
 export function spielen(){
 const $=id=>document.getElementById(id),fenster=$('fenster');
 const stadt=document.documentElement.classList.contains('inStadt');

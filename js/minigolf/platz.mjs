@@ -56,6 +56,11 @@ export function platz(feld){
  let sicht='stadt';
  const marke=mesh(welt,new T.RingGeometry(.29,.326,48),schirm,0,.023,0);
  marke.rotation.x=-pi/2;
+ // Gezahnte Kraftskala. Nur der sichtbare Ausschnitt ändert sich beim Aufziehen.
+ const skala=new T.RingGeometry(.425,.52,64)
+ const dosierung=mesh(welt,skala,new T.MeshBasicMaterial({color:0xffda65,side:T.DoubleSide}),0,0,0)
+ dosierung.rotation.x=-pi/2
+ const golfRuhe=matchMedia('(prefers-reduced-motion: reduce)')
  const kugeln=golfbaelle(werkzeug,welt,farben),achse=new T.Vector3();
  // Der Halbschatten öffnet sich mit der Flughöhe. Eine Textur für alle Bahnen.
  const kontakt=document.createElement('canvas');kontakt.width=kontakt.height=64;
@@ -454,6 +459,14 @@ export function platz(feld){
   }
   marke.visible=!p.aus&&!ball;marke.position.set(vx,hoehe(b,vx,vz)+.028,vz);
   marke.scale.setScalar(1+zug*kraft*.74+.038*Math.cos(t*.006));
+  dosierung.visible=marke.visible
+  if(dosierung.visible){
+   dosierung.position.copy(marke.position);dosierung.position.y+=.01
+   dosierung.rotation.z=pi/2-aim[0]+(zug||golfRuhe.matches?0:.08*Math.sin(t*.004))
+   dosierung.scale.copy(marke.scale)
+   skala.setDrawRange(0,6*Math.max(3,Math.round(64*Math.min(1,zug?kraft:0))))
+   dosierung.material.color.set(!zug?0xfdfbd4:kraft>.85?0xff8054:kraft>.5?0xffd158:0x55ffcd)
+  }
   const flug=Math.min(2,Math.max(0,ball?.y||0)),sx=vx-.045-.09*flug,sz=vz+.026;
   schattenBall.visible=!p.aus;
   schattenBall.position.set(sx,hoehe(b,sx,sz)+.019,sz);

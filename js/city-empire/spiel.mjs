@@ -1,7 +1,7 @@
 import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
 import {freunde} from './freunde.mjs?v=64f446502a74'
 import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=0cc5ded2af13'
-import {stadt} from './stadt.mjs?v=32002d71d73a'
+import {stadt} from './stadt.mjs?v=51ddf92d5bd8'
 const $=id=>document.getElementById(id),fenster=document.querySelector('dialog')
 const rahmen=parent!==window&&new URLSearchParams(location.search).has('duo')
 const lesen=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}

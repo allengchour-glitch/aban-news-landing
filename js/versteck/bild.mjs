@@ -1335,6 +1335,15 @@ export function grafik(canvas,klang, eingebettet=false) {
     new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide }),
   );
   halo.rotation.x = -pi / 2;
+  // Vier Kompassbögen um die eigene Figur. Bei einem Scan wird der Kreis weiter.
+  const kompassGeo = new T.RingGeometry(.62,.674,48);
+  const segmente=[];
+  for(let j=0;j<48;j++)if(j%12<7){
+    const v=j+49;segmente.push(j,j+1,v+1,j,v+1,v);
+  }
+  kompassGeo.setIndex(segmente);
+  const kompass=new T.Mesh(kompassGeo,new T.MeshBasicMaterial({color:0xfff0b3,side:T.DoubleSide}));
+  halo.add(kompass);
   const kontur = new T.Mesh(new T.RingGeometry(.55,.592,36),
     new T.MeshBasicMaterial({color:0x502542, side:T.DoubleSide}));
   kontur.rotation.x = -pi / 2;
@@ -1714,6 +1723,9 @@ export function grafik(canvas,klang, eingebettet=false) {
       }
     }
     halo.visible = !menue && !ich.aus;
+    kompass.rotation.z=ruhig.matches?0:t*(ich.boost?2:.48);
+    kompass.material.color.set(ich.scan?0xff9168:ich.boost?0x69faff:0xffefac);
+    kompass.scale.setScalar(ich.scan&&!ruhig.matches?1.12+.08*Math.sin(t*7):1);
     kontur.visible = halo.visible;
     kontur.position.copy(halo.position);
     zeiger.visible = halo.visible && s.phase !== "platz" && !ich.tanz;
@@ -1737,7 +1749,7 @@ export function grafik(canvas,klang, eingebettet=false) {
       if (!["treffer", "fang", "pfiff", "scan", "tunnel"].includes(e.a)) continue;
       let o = effekte.get(e.uid);
       if (!o) {
-        o = halo.clone();
+        o = halo.clone(false);
         o.material = halo.material.clone();
         o.material.color.set(e.a === "treffer" ? 0xff323d : 0xa7fffb);
         effekte.set(e.uid, o);

@@ -866,12 +866,13 @@ export class SpaceView {
       o.lookAt(v(q).sub(q.f));
       o.rotateZ(-q.steer * 0.54);
       o.rotateX(q.pitch * 0.13);
+      const burn = reduced ? 1 : 1 + .08*Math.sin(s.t*24+i) + .04*Math.cos(s.t*39);
       for (const part of o.children) {
         if (part.name === "guard") part.visible = q.inv > 0;
         if (part.name === "flame")
-          part.scale.y = q.dash ? 3 : 0.9 + q.speed / 65;
+          part.scale.y = burn * (q.dash || s.overdrive > 0 ? 3 : 0.9 + q.speed / 65);
         if (part.name === "engineGlow")
-          part.scale.setScalar(q.dash ? 3.5 : 1.6);
+          part.scale.setScalar(burn * (q.dash || s.overdrive > 0 ? 3.5 : 1.6));
         if (part.name === "engineGlow" || part.name === "flame")
           part.visible = q.hp > 0;
       }
@@ -1032,6 +1033,26 @@ export class SpaceView {
       this.overlay.height = h;
     }
     c.clearRect(0, 0, w, h);
+    // Beweglicher Fluglageanzeiger mit freier Sicht auf den Zielpunkt
+    if (p.hp > 0) {
+      c.save();
+      c.translate(w/2,h/2);
+      if (!reduced) c.rotate(-p.steer*.22);
+      const radius = Math.min(w,h)*.144;
+      c.strokeStyle = p.dash || s.overdrive > 0 ? "#ffcf78" : "#9afaff";
+      c.globalAlpha=.7;
+      c.lineWidth=Math.max(1,radius*.019);
+      c.beginPath();
+      for (let side=0;side<2;side++){
+        c.moveTo(radius,-radius*.11); c.lineTo(radius,0); c.lineTo(radius*1.42,0);
+        for(let j=-3;j<=3;j++) if(j){
+          const y=radius*.115*j;
+          c.moveTo(radius*1.19,y); c.lineTo(radius*(j%2?1.26:1.34),y);
+        }
+        c.scale(-1,1);
+      }
+      c.stroke(); c.restore();
+    }
     const hit = a.fx.find(
       (e) => e.kind === "impact" && s.t - e.t < 0.45 && len(diff(e, p)) < 20,
     );

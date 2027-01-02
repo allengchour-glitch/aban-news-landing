@@ -50,8 +50,21 @@
     function weg() { if (!scene) return; dyn.length = 0; akt.forEach(function (d) { d.weg(); }); akt.length = 0; geister.forEach(function (x) { x.weg(); }); geister = []; if (chef) { chef.weg(); chef = null; } if (A) A.weg(); if (E) E.weg(); var wg = []; scene.traverse(function (o) { if (o.geometry) wg.push(o.geometry); }); wg.forEach(function (g) { g.dispose(); }); scene = null; }
     function dazu(o, x0, x1, tick) { var q = { o: o, g: o.g || o, x0: x0, x1: x1, tick: tick }; scene.add(q.g); dyn.push(q); return o; }
     var TF = ["#4fd8ff", "#ff6fc0"], RF = { 1: "#5ff0ff", 2: "#ffe14d", 3: "#ff7ad0", 4: "#ff4fa8", 5: "#6ff0ff", 6: "#ff5fae" };
+    var funken;
     B.lade = function (lv, o) {
       o = o || {}; weg(); L = lv; scene = new T.Scene();
+      // Lichtstaub in der Tiefe, mit langsamer Parallaxe
+      var stern=document.createElement("canvas"); stern.width=stern.height=32;
+      var ctx=stern.getContext("2d");
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(16,0);
+      ctx.quadraticCurveTo(17,15,30,16);ctx.quadraticCurveTo(17,17,16,32);
+      ctx.quadraticCurveTo(15,17,2,16);ctx.quadraticCurveTo(15,15,16,0);ctx.fill();
+      var staub=new T.BufferGeometry(), punkte=[];
+      for(var n=0;n<(klein?84:160);n++)punkte.push((n*.618034%1-.5)*36,(n*.3711%1-.5)*24,-1.6-n%4);
+      staub.setAttribute("position",new T.Float32BufferAttribute(punkte,3));
+      funken=new T.Points(staub,new T.PointsMaterial({map:new T.CanvasTexture(stern),size:.44,
+        color:RF[lv.def.welt]||0xffefbd,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+      scene.add(funken);
       if (!opt.ruhig) root.AbanLicht?.(T, scene, "neon-jump-kampagne");
       B.scene = scene; B.L = L; E = root.JumpEffekte(T, W, scene, { klein: klein }); B.E = E; var nr = L.def.welt, i; P = root.JumpWelten.P[nr]; Q.farben(P); B.P = P; B.nr = nr; G.u.kraft.value = P.kraft || 0.6; G.u.ecke.value = P.ecke || 0.75; E.mass = nr === 4 || nr === 6 ? 0.55 : nr === 3 ? 0.85 : 1;
       A = root.JumpLandschaft(T, W, D, scene, nr, L, { klein: klein, asp: BW / BH, schlicht: klein && handy && stufe < 1 }); B.A = A; liste = { p: {}, k: {}, g: {}, c: {}, s: {}, o: {}, q: {}, h: {}, l: {}, r: {}, n: {}, takt: [] }; brocken = []; glimmer = []; truhe = null; B.frei = 0;
@@ -270,6 +283,8 @@
       /* vorderster und hinterster Held, für Truhe, Glimmer und Endgegner */
       var echt = B.solo ? held.slice(0, 1) : held.filter(function (o) { return !o.blase; }), vorn = echt.reduce(function (a, o) { return !a || o.x > a.x ? o : a; }, null), hinten = echt.reduce(function (a, o) { return !a || o.x < a.x ? o : a; }, null);
       if (B.sieg && !filmK) fuehrer = [{ x: L.ziel[0] - 1.2, y: L.ziel[1] + HH, vx: 0, vy: 0, gr: 1, schiene: -1 }]; kamera(dt, fuehrer, st);
+      funken.position.set(K0.x*.96,K0.y+(opt.ruhig?0:Math.sin(zeit*.56)*.45),0);
+      funken.material.opacity=opt.ruhig ? .55:.64+.24*Math.sin(zeit*2);
       var bf = B.blickfeld(), tz = B.zt; dyn.forEach(function (q) { var s = !karg && q.x1 > bf.x - bf.b - 7 && q.x0 < bf.x + bf.b + 7 && !q.o.fort; q.g.visible = s; if (s && q.tick) q.tick(tz, dt); });
       for (i in liste.p) { o = liste.p[i]; if (o.l && o.zustand) { if (o.zustand === 1) o.l.forEach(function (g, j) { g.position.y = S(zeit * 60 + j * 2) * 0.045; g.rotation.z = S(zeit * 47 + j) * 0.03; }); else { o.fallt += dt; var zu = st && st.br[i] === undefined; o.l.forEach(function (g, j) { if (zu) { g.position.y = 0; g.rotation.z = 0; g.scale.setScalar(Math.min(1, (g.scale.x || 0.01) + dt * 6)); } else { var f = Math.max(0, o.fallt - j * 0.05); g.position.y = -16 * f * f; g.rotation.z = f * (j % 2 ? 3 : -2.4); g.scale.setScalar(f > 1 ? 0.01 : 1); } }); if (zu && o.l[0].scale.x >= 1) o.zustand = 0; } } if (o.an) { var p = o.p, da = K.an(p, tz), fz = (tz % (2 * K.TAKT)) / K.TAKT; fz = p.takt ? (fz + 1) % 2 : fz; var rest = (1.16 - fz) * K.TAKT, bl = da && rest < 0.42 && Math.floor(zeit * 14) % 2; o.an.visible = da && !bl; o.aus.visible = !da || !!bl; var ks = da ? 1 + 0.12 * Math.exp(-fz * 9) : 1; o.an.scale.set(ks, ks, ks); } if (o.innen) { o.auf2 = (o.auf2 || 0) + ((o.auf ? 1 : 0) - (o.auf2 || 0)) * Math.min(1, dt * 4); o.innen.position.y = -o.auf2 * (o.p.h + 0.6); o.innen.position.x = o.auf2 > 0.02 && o.auf2 < 0.97 ? S(zeit * 50) * 0.03 : 0; } }
       wuerfe(dt); begleiter(dt, B.eigen !== undefined && aus[B.eigen] ? aus[B.eigen] : vorn); jagdhund(dt, vorn, st); if (chef) endgegner(dt, st, hinten); geister.forEach(function (g, i) { verfolger(dt, st, g, i); });

@@ -1,6 +1,6 @@
 import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
 import {start,eingabe,ki,schritt,clamp,reihen,weg} from './ball.mjs?v=b8d0e1fcc7a1'
-import {platz} from './bild.mjs?v=d85296ffbb74'
+import {platz} from './bild.mjs?v=7c79267964a0'
 const $=id=>document.getElementById(id)
 const tisch=document.body.dataset.spiel==='tischkicker',canvas=$('feld'),malen=platz(canvas,tisch)
 const duo=parent!==window&&new URLSearchParams(location.search).has('duo')

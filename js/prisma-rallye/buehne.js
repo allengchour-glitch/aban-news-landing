@@ -49,6 +49,29 @@
     var kopf = null, marke = null, geschosse = [], fallen = {}, gkugel = new T.SphereGeometry(0.75, 16, 12), gstoff = null;
     function rampe(k) { var f = St.fach[M.floor(St.mod(k.s) / 24)] || [], i; for (i = 0; i < f.length; i++) if (f[i].a === "rampe") { var d = St.mod(k.s - f[i].s); if (d <= f[i].l && k.q > f[i].q0 - 1 && k.q < f[i].q1 + 1) return d / f[i].l * 1.7; } return 0; }
     function setze(dt, k, a, alpha, z) {
+      if(a===karts[B.ich]){
+        if(!a.pfeile){
+          a.pfeile=(function(){
+    var tex=document.createElement("canvas");tex.width=128;tex.height=256;
+    var c=tex.getContext("2d");
+    c.strokeStyle="white";c.lineWidth=11;
+    for(var i=0;i<4;i++){
+      c.globalAlpha=(i+1)*.25;c.beginPath();c.moveTo(12,60+i*60);
+      c.lineTo(64,16+i*60);c.lineTo(116,60+i*60);c.stroke();
+    }
+    var mat=new T.MeshBasicMaterial({map:new T.CanvasTexture(tex),transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+    var band=new T.Mesh(new T.PlaneGeometry(2,3),mat);
+    band.rotation.x=-Math.PI/2;
+    return band;
+  })();
+          a.K.g.add(a.pfeile);
+        }
+        var spurP=a.pfeile;
+        spurP.visible=!k.luft&&!k.fall&&(k.turbo>0||!!k.drift||k.wind>.3);
+        spurP.position.set(0,.055,-2.3);
+        spurP.material.color.setHex(k.turbo>0?0xffbb47:k.drift?0x61edff:0xb790ff);
+        spurP.material.opacity=opt.ruhig ? .7 : .72+.22*Math.sin(z.t*12);
+      }
       var s = k.s, q = k.q, zh = k.z, psi = k.psi; if (a.vs !== undefined && M.abs(s - a.vs) < 5) { s = a.vs + (s - a.vs) * alpha; q = a.vq + (q - a.vq) * alpha; zh = a.vz + (zh - a.vz) * alpha; psi = a.vp + (psi - a.vp) * alpha; }
       St.ort(s, q, o); var re = k.luft && !k.hopp ? 0 : rampe(k); if (re > 0 || !k.luft) a.hebe = re > a.hebe || re === 0 && a.hebe < 0.05 ? re : M.max(re, a.hebe - dt * 9); else a.hebe = M.max(0, a.hebe - dt * (k.vz < 0 ? 2.4 : 0.4));
       var g = St.bei(St.g, s), h = o[3] + psi; a.x = o[0]; a.y = o[1] + zh + a.hebe; a.z = o[2]; a.h = h; a.o = o[1]; a.sicht = !(k.fall > 0 && k.fall < 0.35);
