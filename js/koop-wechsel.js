@@ -39,6 +39,7 @@
     rallye: ["/prisma-rallye", "Prisma Rallye", "🏎️"],
     jump: ["/neon-jump-kampagne", "Neon Jump", "⚡"],
     wacht: ["/nexus-wacht", "Nexus-Wacht", "🛡️"],
+    kaltfront: ["/kaltfront", "Kaltfront", "❄️"],
     rift: ["/rift-rush", "Rift Rush", "🥊"],
     menschheit: ["/menschheit", "Menschheit", "🌍"],
   };
@@ -59,7 +60,7 @@
     return (key === "rift" ? /^[A-HJ-NP-Z]{6}$/ : /^[A-HJ-NP-Z]{4}$/).test(code || "");
   }
   const kampagnen={rallye:"PrismaRallye",jump:"NeonJump",wacht:"NexusWacht"};
-  const vierer=new Set(["wacht","jump","rallye","rift","lebenspfad","traumhaus"]);
+  const vierer=new Set(["wacht","kaltfront","jump","rallye","rift","lebenspfad","traumhaus"]);
   function spielAdresse(o) {
     const url = path(o.key) + ".html";
     if((o.tisch && o.key==="traumhaus") || Object.hasOwn(kampagnen,o.key))return url+"?duo=1";

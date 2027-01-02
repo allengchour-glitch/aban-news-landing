@@ -20,6 +20,7 @@
     bruecke: { n: "Wortbrücke", p: "/wortbruecke.html", max: 2, t: 1 },
     wort: { n: "Wort des Tages", p: "/wort-des-tages.html", max: 2, t: 1 },
     menschheit: { n: "Menschheit", p: "/menschheit.html", max: 2, stadt: true },
+    kaltfront: { n: "Kaltfront", p: "/kaltfront.html", max: 4, c: 4 },
     wacht: { n: "Nexus-Wacht", p: "/nexus-wacht.html", max: 4, c: 4 },
     rallye: { n: "Prisma Rallye", p: "/prisma-rallye.html", max: 4, c: 4 },
     jump: { n: "Neon Jump", p: "/neon-jump-kampagne.html", max: 4, c: 4 },

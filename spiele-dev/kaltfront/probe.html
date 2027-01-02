@@ -1,0 +1,17 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Kaltfront, Bildprobe</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Bildprobe: bild([x,y,z],[x,y,z]) zeichnet die Karte von einem Ort aus (Achsen des Spiels). Mit ?waffe=grat dazu die Ego-Ansicht.
+import {Bild, T} from '/js/kaltfront/bild.js'; import {packung} from '/js/kaltfront/laden.js'; import {EgoSicht} from '/js/kaltfront/sicht.js'; import {Wirkung} from '/js/kaltfront/wirkung.js'; import {WAFFEN} from '/js/kaltfront/waffen.js'; import {neuerGang} from '/js/kaltfront/gang.js';
+const q = new URLSearchParams(location.search), b = window.b = new Bild(document.getElementById('c'), {stufe: +(q.get('stufe') ?? 2)}), karte = q.get('karte') || 'kaverne'; window.T = T;
+const t0 = performance.now(), k = window.k = await packung(`/assets/kaltfront/${karte}/${karte}.bin`); const w = await packung(`/assets/kaltfront/${karte}/wege.bin`).catch(() => null); if (w) { k.sicht = w.sicht; k.zelle = w.zelle; k.zellen = w.zelle && w.feld(w.felder.zellen); }
+b.groesse(innerWidth, innerHeight, +(q.get('dpr') || 1)); await b.welt(k, (a, n) => { window.fort = [a, n]; }); if (q.get('bel')) b.belMal = +q.get('bel');
+const wi = window.wi = new Wirkung(b); await wi.laden('/assets/kaltfront/wirkung.webp');
+const name = q.get('waffe'); let ego = null; if (name) { ego = window.ego = new EgoSicht(b); await ego.arme(); await ego.nehmen(name, WAFFEN[name].art); }
+window.ladezeit = Math.round(performance.now() - t0); window.bildbytes = b.bilder.bytes;
+// F: Zustand der Figur für die Ego-Ansicht, z. B. {zielen: 1} oder {laden: .5}
+const fig = window.fig = (F = {}) => { const W = WAFFEN[name], g = Object.assign(neuerGang(), F.g || {}); return {g, dreh: 0, neig: 0, zieh: 0, laden: 0, zielen: 0, wurfT: 0, messerT: 0, waffen: [{k: name, w: W, mag: F.mag ?? 20}], nr: 0, ...F, g}; };
+window.bild = (o, z, l = [], F, vor = 0) => { b.kam.position.set(...o); b.kam.lookAt(...z); b.kam.updateMatrixWorld(); if (ego) { b.zone = b.zoneAn(b.kam.position); const f = fig(F); for (let i = 0; i < 40; i++) ego.bild(1 / 60, f); if (vor) vor(); } b.lichtsetzen([...l, ...wi.lichter]); b.zeichnen(5); b.zeichnen(.016); return b.r.info.render; };
+window.fertig = true;
+</script></html>

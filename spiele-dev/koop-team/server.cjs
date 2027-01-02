@@ -30,7 +30,7 @@ function kopf(url) {
   }
   return aus;
 }
-const ART = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".json": "application/json", ".mp3": "audio/mpeg", ".glb": "model/gltf-binary" };
+const ART = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".json": "application/json", ".mp3": "audio/mpeg", ".glb": "model/gltf-binary", ".wasm": "application/wasm", ".woff2": "font/woff2" };
 
 // Die echte Funktion functions/api/arcade-online.js mit einem Speicher im Arbeitsspeicher.
 const speicher = new Map();

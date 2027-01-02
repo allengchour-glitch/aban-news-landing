@@ -1,0 +1,18 @@
+// Profil: Name, Einstellungen, Ausrüstung, Erfahrung und Zahlen. Liegt nur im Browser dieses Geräts.
+import {WAFFEN} from './waffen.js';
+const ORT = 'kaltfront_v1', lies = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const VOR = {name: '', xp: 0, haupt: 'grat', wurf: 'splitter', art: 'gefecht', klug: 1, ein: {maus: 1, daumen: 1, sicht: 92, bild: -1, ton: .8, auto: true, hilfe: true, umschalt: false, links: false, invers: false, beben: 1}, zahl: {spiele: 0, siege: 0, tote: 0, tode: 0, kopf: 0, hilfen: 0, schuss: 0, treffer: 0, gelegt: 0, entschaerft: 0, serie: 0, zeit: 0}, waffe: {}};
+// Ränge: jeder braucht etwas mehr als der vorige
+export const RAENGE = ['Rekrut', 'Schütze', 'Gefreiter', 'Obergefreiter', 'Korporal', 'Wachtmeister', 'Feldweibel', 'Fourier', 'Adjutant', 'Leutnant', 'Oberleutnant', 'Hauptmann', 'Major', 'Oberstleutnant', 'Oberst', 'Brigadier', 'Divisionär', 'Korpskommandant'];
+export const schwelle = n => 600 * n + 130 * n * n, rang = xp => { let n = 0; while (n < RAENGE.length - 1 && xp >= schwelle(n + 1)) n++; const a = schwelle(n), b = schwelle(n + 1); return {n, name: RAENGE[n], teil: n === RAENGE.length - 1 ? 1 : (xp - a) / (b - a), bis: Math.max(0, b - xp)}; };
+const mische = (a, b) => { const o = Array.isArray(a) ? a.slice() : {...a}; if (b && typeof b === 'object') for (const k in b) if (k in a && typeof a[k] === 'object' && a[k] && !Array.isArray(a[k]) && Object.keys(a[k]).length) o[k] = mische(a[k], b[k]); else if (!(k in a) || typeof b[k] === typeof a[k]) o[k] = b[k]; return o; };
+export const sauber = (t, n = 14) => String(t ?? '').replace(/[\u0000-\u001f<>&"']/g, '').trim().slice(0, n);
+
+export class Profil {
+  constructor() { const a = lies(ORT); Object.assign(this, mische(structuredClone(VOR), a || {})); if (!WAFFEN[this.haupt] || this.haupt === 'kauz') this.haupt = 'grat'; if (!['gefecht', 'ladung'].includes(this.art)) this.art = 'gefecht'; if (!this.name) this.name = gemeinsam() || 'Gast'; this.neu = !a; }
+  sichern() { try { const {name, xp, haupt, wurf, art, klug, ein, zahl, waffe} = this; localStorage.setItem(ORT, JSON.stringify({name, xp, haupt, wurf, art, klug, ein, zahl, waffe})); } catch { /* ohne Speicher geht es auch */ } }
+  // Ergebnis einer Runde verbuchen; gibt die Erfahrung je Posten zurück
+  buche(f, o) { const z = this.zahl, L = [['Ausgeschaltet', f.tote, 100], ['Kopftreffer', o.kopf, 25], ['Geholfen', f.hilfen, 50], ['Ladung gelegt', o.gelegt, 150], ['Entschärft', o.entschaerft, 200], ['Runde gespielt', 1, 150], ['Gewonnen', o.sieg ? 1 : 0, 250]].filter(x => x[1] > 0).map(([n, a, w]) => ({n, a, xp: a * w})), vor = this.xp; for (const p of L) this.xp += p.xp; z.spiele++; if (o.sieg) z.siege++; z.tote += f.tote; z.tode += f.tode; z.hilfen += f.hilfen; z.kopf += o.kopf; z.schuss += o.schuss; z.treffer += o.treffer; z.gelegt += o.gelegt; z.entschaerft += o.entschaerft; z.serie = Math.max(z.serie, o.serie); z.zeit += Math.round(o.zeit); for (const k in o.je) this.waffe[k] = (this.waffe[k] || 0) + o.je[k]; this.sichern(); return {posten: L, vor, nach: this.xp, plus: this.xp - vor}; }
+}
+// Name aus dem gemeinsamen Spielprofil der Arcade
+export function gemeinsam() { const p = lies('abanProfile'); if (p) { const L = p.liste || p.profile || p.l, a = Array.isArray(L) ? L.find(q => q && (q.id === p.aktiv || q.id === p.ich)) || L[0] : p; if (a && (a.name || a.n)) return sauber(a.name || a.n); } for (const k of ['mpName', 'aban_name', 'abanName']) { try { const t = localStorage.getItem(k); if (t) return sauber(t.replace(/^"|"$/g, '')); } catch { /* weiter */ } } return ''; }

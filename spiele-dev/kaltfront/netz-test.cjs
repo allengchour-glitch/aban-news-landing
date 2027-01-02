@@ -1,0 +1,32 @@
+// Online mit echten Datenkanälen (WebRTC), jedes Gerät mit eigenem Speicher und den echten Kopfzeilen der Website.
+//   node spiele-dev/kaltfront/netz-test.cjs [Fall …]     Fälle: gefecht ladung vier spaet gast chef voll netz
+// Alle Figuren steuert der Computer; geprüft wird, dass jedes Gerät dieselbe Runde sieht.
+const assert = require('node:assert/strict');
+const {starteBrowser, geraet} = require('../koop-team/geraet.cjs'), {starten} = require('../koop-team/server.cjs');
+const FAELLE = ['gefecht', 'ladung', 'vier', 'spaet', 'gast', 'chef', 'voll', 'netz'], was = process.argv.slice(2).length ? process.argv.slice(2) : FAELLE;
+const warte = ms => new Promise(f => setTimeout(f, ms));
+(async () => {
+  const s = await starten(0), browser = await starteBrowser(); let rot = 0;
+  for (const fall of was) {
+    const t0 = Date.now(), G = [];
+    const auf = async (name, q = '') => { const g = await geraet(browser, s.url, name, {breite: 640, hoehe: 360}); await g.kontext.addInitScript(() => { try { if (!localStorage.getItem('kaltfront_v1')) localStorage.setItem('kaltfront_v1', JSON.stringify({name: JSON.parse(localStorage.abanProfile).liste[0].name})); } catch { /* egal */ } }); await g.seite('/kaltfront?stufe=0&probe=1' + q); await g.p.waitForFunction(() => window.KF, null, {timeout: 120000}); await g.p.evaluate(() => { KF.b.zeichnen = () => {}; }); G.push(g); return g; };
+    const lage = g => g.p.evaluate(() => { const R = KF.sp.R, s = KF.sp; return !R ? null : {an: s.an, ich: s.ich, stand: R.stand.join(':'), zeit: R.zeit, runde: R.runde, phase: R.phase, ende: !!R.ende, tafel: R.figuren.map(f => f.tote + '/' + f.tode).join(' '), namen: R.figuren.map(f => f.name), mensch: R.figuren.filter(f => f.mensch).length, fern: R.figuren.filter(f => f.fern).length, ort: R.figuren.map(f => [f.g.x, f.g.y, f.g.z, f.lebt])}; });
+    const gleich = async (sek, weit = 1.1) => { for (let t = 0; t < sek; t += 3) { await warte(3000); const L = await Promise.all(G.filter(g => !g.zu).map(lage)), a = L[0]; for (const q of L.slice(1)) { assert.equal(q.runde, a.runde, 'Runde'); assert.ok(Math.abs(q.zeit - a.zeit) < 1.2 || q.phase !== a.phase, `Zeit ${a.zeit} ${q.zeit}`); let m = 0; q.ort.forEach((p, i) => { const r = a.ort[i]; if (p[3] && r[3]) m = Math.max(m, Math.hypot(p[0] - r[0], p[2] - r[2])); }); weitest = Math.max(weitest, m); if (m > weit) zuweit++; } } const L = await Promise.all(G.filter(g => !g.zu).map(lage)); await warte(900); const N = await Promise.all(G.filter(g => !g.zu).map(lage)); if (L[0].tafel === N[0].tafel) for (const q of N.slice(1)) { assert.equal(q.stand, N[0].stand, 'Stand'); assert.equal(q.tafel, N[0].tafel, 'Tafel'); } return N[0]; };
+    const selbst = g => g.p.evaluate(() => { KF.sp.selbst = true; KF.sp.R.figuren[KF.sp.ich].mensch = false; });
+    let weitest = 0, zuweit = 0; const raum = async (n, gegen = false) => { const a = await auf('Mia'); await a.p.evaluate(g => { KF.netz.gegen = g; KF.menue.tu('freunde'); KF.netz.oeffnen(); }, gegen); await a.p.waitForFunction(() => KF.netz.x.stand === 'raum' && KF.netz.code, null, {timeout: 20000}); const code = await a.p.evaluate(() => KF.netz.code); for (let i = 1; i < n; i++) { const g = await auf(['Tom', 'Lea', 'Nik'][i - 1], '&raum=' + code); await g.p.waitForFunction(() => KF.netz.x.stand === 'raum', null, {timeout: 30000}); } await a.p.waitForFunction(n => KF.netz.leute.length === n, n, {timeout: 10000}); return code; };
+    const los = async (art = 'gefecht') => { await G[0].p.evaluate(a => { KF.P.art = a; KF.netz.los({art: a, klug: 2, aufstellung: KF.aufstellung}); }, art); for (const g of G) { await g.p.waitForFunction(() => KF.sp.an, null, {timeout: 20000}); await selbst(g); } };
+    try {
+      if (fall === 'gefecht') { await raum(2); await los(); const e = await gleich(24); assert.ok(e.stand !== '0:0', 'niemand ausgeschaltet'); assert.equal(e.mensch, 1); }
+      else if (fall === 'ladung') { await raum(2, true); await los('ladung'); const L = await Promise.all(G.map(lage)); assert.notEqual(L[0].ich % 2, L[1].ich % 2, 'gegeneinander in zwei Teams'); await gleich(45); }
+      else if (fall === 'vier') { await raum(4); await los(); await gleich(18, 1.4); }
+      else if (fall === 'spaet') { const code = await raum(2); await los(); await warte(5000); const g = await auf('Lea', '&raum=' + code); await g.p.waitForFunction(() => KF.sp.an, null, {timeout: 30000}); await selbst(g); const e = await gleich(9); assert.ok(e.namen.includes('Lea')); }
+      else if (fall === 'gast') { await raum(3); await los(); await warte(4000); const vor = await lage(G[0]); await G[1].kontext.close(); G[1].zu = true; await G[0].p.waitForFunction(() => KF.sp.R.figuren.filter(f => f.fern).length === 1, null, {timeout: 20000}); const e = await gleich(6); assert.equal(vor.fern, 2); assert.equal(e.fern, 1); }
+      else if (fall === 'chef') { await raum(2); await los(); await warte(4000); await G[0].kontext.close(); G[0].zu = true; await G[1].p.waitForFunction(() => !KF.sp.netz && !KF.sp.R.gast, null, {timeout: 40000}); const a = await lage(G[1]); await warte(6000); const b = await lage(G[1]); assert.equal(b.fern, 0); assert.ok(b.an && b.zeit < a.zeit - 3, 'Runde läuft allein weiter'); }
+      else if (fall === 'voll') { const code = await raum(4), g = await auf('Zu', '&raum=' + code); await g.p.waitForFunction(() => KF.netz.x.fehler, null, {timeout: 30000}); assert.match(await g.p.evaluate(() => KF.netz.x.fehler), /voll/); }
+      else if (fall === 'netz') { await raum(2); await los(); await warte(3000); await G[1].p.evaluate(() => { const s = KF.netz.s; window.zaehl = [0, 0]; s.onMessage(m => { zaehl[m.t === 's' ? 0 : 1] += JSON.stringify(m).length; }); }); await warte(10000); const z = await G[1].p.evaluate(() => zaehl); console.log(`   Gast empfängt ${(z[0] / 10240).toFixed(1)} kB/s Stände, ${(z[1] / 10240).toFixed(1)} kB/s Ereignisse`); assert.ok(z[0] > 0); }
+      const F = G.flatMap(g => g.fehler); assert.deepEqual(F, []); console.log('ok ', fall, ((Date.now() - t0) / 1000).toFixed(0) + ' s', weitest ? `grösster Abstand ${weitest.toFixed(2)} m, über der Grenze ${zuweit}` : '');
+    } catch (e) { rot++; console.log('ROT', fall, e.message.split('\n')[0], JSON.stringify(G.flatMap(g => g.fehler)).slice(0, 700)); }
+    for (const g of G) await g.kontext.close().catch(() => 0);
+  }
+  await browser.close(); s.server?.close?.(); s.schliessen?.(); console.log(rot ? rot + ' rot' : 'alles ok'); process.exit(rot ? 1 : 0);
+})();

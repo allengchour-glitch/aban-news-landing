@@ -48,6 +48,7 @@ const mime = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".glb": "model/gltf-binary",
+  ".wasm": "application/wasm",
 };
 const server = http.createServer((req, res) => {
   let url;
