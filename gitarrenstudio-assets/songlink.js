@@ -2,22 +2,48 @@
    das Bild und den Ton des offiziellen Players, keine Notendaten. */
 window.Songlink=(()=>{
   'use strict';
-  function zeit(raw){
-    if(!raw)return 0;
-    const teile=/^(?:(\d+)h)?(?:(\d+)m)?(\d+)?s?$/.exec(raw);
+  const workerPfad='gitarrenstudio-assets/liedquelle.js?v=2';
+  const medien=/\.(?:mp[34]|m4[av]|aac|aiff?|wav|flac|ogg|oga|opus|webm|mov)$/i;
+  function finden(text){
+    // Den URL-Teil eines geteilten Titels erkennen. Insbesondere signierte
+    // Parameter weder neu sortieren noch über URLSearchParams kodieren.
+    const treffer=text.trim().match(/(?:^|[\s(<"'«„“])((?:https?:\/\/|(?:[a-z0-9-]+\.)+[a-z]{2,63}\/)[^\s<>"«»“”]+)/i);
+    if(!treffer)return '';
+    let link=treffer[1].replace(/&amp;/gi,'&').replace(/[.!?,…'’]+$/,'');
+    if(link.endsWith(')')&&!link.includes('('))link=link.slice(0,-1);
+    return link;
+  }
+  function zeit(u){
+    const hash=u.hash.slice(1),parameter=new URLSearchParams(hash);
+    const raw=u.searchParams.get('t')||u.searchParams.get('start')||u.searchParams.get('time_continue')||
+      parameter.get('t')||parameter.get('start')||hash;
+    const wert=raw.replace(/^npt:/,'').split(',')[0];
+    const teile=/^(?:(\d+)h)?(?:(\d+)m)?(\d+(?:\.\d+)?)?s?$/i.exec(wert)||
+      /^(?:(\d+):)?(\d+):([0-5]?\d(?:\.\d+)?)$/.exec(wert);
     return teile?Math.min(86400,Number(teile[1]||0)*3600+Number(teile[2]||0)*60+Number(teile[3]||0)):0;
+  }
+  function fehler(code){
+    return ({
+      gross:'Die Datei ist zu gross. Wähle einen kürzeren Ausschnitt.',
+      seite:'Der Link öffnet eine Webseite. Für die Analyse brauche ich den Ton als Datei oder einen direkten Audiolink.',
+      format:'Dieses Format kann ich nicht auswerten. Eine MP3 oder WAV mit Ton funktioniert meist.',
+      leer:'Die Tondatei ist leer. Prüfe den Link oder wähle eine andere Aufnahme.',
+      fehlt:'Die Datei ist nicht mehr verfügbar. Prüfe, ob der Link abgelaufen ist.',
+      gesperrt:'Die Datei braucht eine Freigabe. Du kannst sie direkt von deinem Gerät wählen.',
+      zeit:'Der Download dauert zu lange. Wähle einen kürzeren Ausschnitt oder versuche es noch einmal.'
+    })[code]||'Der Browser konnte die Datei nicht direkt lesen. Der Anbieter muss den Zugriff erlauben. Du kannst die Datei vom Gerät wählen.';
   }
   function lesen(text){
     const eingabe=text.trim();
-    if(!eingabe || eingabe.length>4096)throw Error();
+    if(!eingabe || eingabe.length>4096||/[\x00-\x1f\\]/.test(eingabe))throw Error();
     const u=new URL(/^https?:/i.test(eingabe)?eingabe:'https://'+eingabe);
     if(u.username || u.password || u.port || !/^https?:$/.test(u.protocol))throw Error();
     const host=u.hostname.toLowerCase().replace(/^www\./,'');
     if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com','youtu.be'].includes(host)){
-      const id=host==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v'):
+      const id=host==='youtu.be'?u.pathname.slice(1).replace(/\/$/,''):/^\/watch\/?$/.test(u.pathname)?u.searchParams.get('v'):
         /^\/(?:embed|shorts|live)\/([\w-]{11})\/?$/.exec(u.pathname)?.[1];
       if(!id || !/^[a-zA-Z0-9_-]{11}$/.test(id))throw Error();
-      const start=zeit(u.searchParams.get('t')||u.searchParams.get('start')||u.hash.slice(3));
+      const start=Math.floor(zeit(u));
       return {video:id,start,url:'https://www.youtube.com/watch?v='+id+(start?'&t='+start+'s':'')};
     }
     if(u.protocol!=='https:' || !/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(host))throw Error();
@@ -31,10 +57,10 @@ window.Songlink=(()=>{
       if(!kurz&&!id)throw Error();
       return {dienst:'tiktok.com',tiktok:id||null,url:u.origin+u.pathname};
     }
-    if(/(^|\.)(suno\.com|spotify\.com|soundcloud\.com|music\.apple\.com|deezer\.com|tidal\.com)$/.test(host)){
-      return {dienst:host,url:u.href};
+    if(!medien.test(u.pathname)&&/(^|\.)(suno\.com|spotify\.com|soundcloud\.com|music\.apple\.com|deezer\.com|tidal\.com)$/.test(host)){
+      return {dienst:host,url:u.href,start:zeit(u)};
     }
-    return {datei:u.href};
+    return {datei:u.href,start:zeit(u)};
   }
 
   function init(box,{vorher,laden}){
@@ -142,25 +168,20 @@ window.Songlink=(()=>{
       }
       $('Tipp').textContent=q.video?'Viermal im Puls tippen, dann drei Kicks und eine Snare dazu üben.':'Hör eine kurze Stelle und tippe viermal mit. Für Tabs singst oder spielst du die Melodie selbst vor oder wählst eine Audiodatei. Der Link allein gibt die Tonspur nicht zur Analyse frei.';
     }
-    function ladenLink(url){
-      const fehler={
-        gross:'Die Datei ist grösser als 80 MB. Nimm einen kürzeren Ausschnitt.',
-        seite:'Der Link führt zu einer Webseite. Für die Tonanalyse brauchst du die Audiodatei.',
-        zugriff:'Der Browser konnte die Datei nicht direkt lesen. Wähle sie vom Gerät oder sing die Stelle vor.'
-      };
-      function abbruch(code){abbrechen();melde(fehler[code]||fehler.zugriff)}
+    function ladenLink(url,start){
+      function abbruch(code){abbrechen();melde(code==='gross'?'Die Datei ist grösser als 80 MB. Nimm einen kürzeren Ausschnitt.':fehler(code))}
       try{
-        const w=new Worker('gitarrenstudio-assets/liedquelle.js?v=1');
+        const w=new Worker(workerPfad);
         worker=w;
         $('Laden').textContent='Abbrechen';
         melde('Lade die Aufnahme …');
-        timer=setTimeout(()=>abbruch('zugriff'),45000);
+        timer=setTimeout(()=>abbruch('zeit'),45000);
         w.onerror=()=>{if(worker===w)abbruch('zugriff')};
         w.onmessage=({data})=>{
           if(worker!==w)return;
           if(!data.file){abbruch(data.fehler);return}
           abbrechen();
-          laden(data.file);
+          laden(data.file,start?{a:start}:undefined);
         };
         w.postMessage(url);
       }catch(_){abbruch('zugriff')}
@@ -175,8 +196,8 @@ window.Songlink=(()=>{
       if(worker){abbrechen();return}
       abbrechen();vorher();
       let q;
-      try{q=lesen(eingabe.value)}catch(_){melde('Bitte einen YouTube-Videolink oder eine vollständige HTTPS-Adresse einfügen.');return}
-      if(q.datei)ladenLink(q.datei);
+      try{q=lesen(finden(eingabe.value)||eingabe.value)}catch(_){melde('Bitte einen YouTube-Videolink oder eine vollständige HTTPS-Adresse einfügen.');return}
+      if(q.datei)ladenLink(q.datei,q.start);
       else zeigen(q);
     };
     // Nur eine gültige YouTube-ID im ausdrücklich verlinkten Vergleich.
@@ -219,5 +240,5 @@ window.Songlink=(()=>{
     window.addEventListener('pagehide',abbrechen);
     return {abbrechen};
   }
-  return Object.freeze({lesen,init});
+  return Object.freeze({lesen,finden,fehler,worker:workerPfad,init});
 })();

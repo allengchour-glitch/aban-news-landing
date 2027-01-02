@@ -78,6 +78,22 @@ def unterricht(browser, soll, revision):
         seite.tap("#fStart")
         seite.locator('#fZustand:text-is("Pause")').wait_for()
         pruefe(seite.locator("#fBilanz").is_hidden(), "Wertung ohne Messung")
+        for ziel, auswahl in (("queen", "#fSchritte #fZeigen"), ("song", "#fSongSuche"),
+                              ("anpassen", "#fzStil"), ("zupfen", "[data-zupf=zupfen]"),
+                              ("uebungen", "#fkListe [data-kurs=wechselbass]")):
+            r = seite.goto(DOMAIN + PFAD + "?daniel=" + ziel, wait_until="domcontentloaded")
+            pruefe(r and r.status == 200 and versionen(r.text()) == soll, "Direktlink fehlt oder veraltet " + ziel)
+            seite.locator(auswahl).wait_for()
+            pruefe(seite.evaluate("!Sound.kontext()"), "Tonstart beim Öffnen von " + ziel)
+        alle = seite.locator("#fkListe [data-kurs]")
+        anzahl = alle.count()
+        pruefe(anzahl >= 64, "Übungen fehlen")
+        seite.select_option("#fkTechnik", "plektrum")
+        pruefe(0 < alle.count() < anzahl, "Technikfilter fehlerhaft")
+        seite.select_option("#fkTechnik", "alle")
+        seite.fill("#fkSuche", "Wechselbass")
+        seite.locator("#fkListe [data-kurs=wechselbass]").wait_for()
+        print(f"::notice::Direktlinks, {anzahl} Übungen, Technikfilter und Suche auf dem Handy geprüft")
     finally:
         context.close()
 

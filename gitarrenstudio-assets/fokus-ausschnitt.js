@@ -15,11 +15,12 @@ window.FokusAusschnitt=(()=>{
    }
    function neu(ton,file,titel,start=0){
      const p=S.puls(ton);
-     const ab=start>0&&start<ton.duration-.5?start:p.offset||0;
+     const zuSpaet=start>Math.max(0,ton.duration-.35);
+     const ab=start>0&&!zuSpaet?start:p.offset||0;
      weg();
      song={ton,url:URL.createObjectURL(file),titel:titel.slice(0,80),tempo:p.bpm||80,
        quelle:p.bpm?p.sicher?'Tempo geschätzt':'Tempo unsicher':'Startwert · Puls unklar',
-       ab,anzahl:4,rate:1,art:'easy',gehoert:null};
+       ab,zuSpaet,anzahl:4,rate:1,art:'easy',gehoert:null};
      oeffnen();
    }
    function oeffnen(){
@@ -34,11 +35,6 @@ window.FokusAusschnitt=(()=>{
          <canvas width="750" height="84" aria-hidden="true"></canvas>
          <input id="fsSuche" aria-label="Anfang im Lied verschieben" type="range" min="0" step="0.01">
        </div>
-       <div class="fsRaster">
-         <label>Ab Sekunde<input id="fsVon" type="number" step=".01" min="0" inputmode="decimal"></label>
-         <label>Tempo · BPM<input id="fsTempo" type="number" step=".1" min="40" max="200" inputmode="decimal"></label>
-         <label>Takte<select id="fsTakte"><option>1</option><option>2</option><option>4</option><option>8</option></select></label>
-       </div>
        <div class="fsZeile">
          <button id="fsVor" aria-label="Vorherige Stelle">‹</button>
          <button id="fsOriginal" aria-pressed="false">▶︎ Original im Loop</button>
@@ -46,16 +42,44 @@ window.FokusAusschnitt=(()=>{
          <button id="fsNach" aria-label="Nächste Stelle">›</button>
        </div>
        <h3 id="fsQuelle"></h3>
-       <div id="fsListe"></div>
+       <div id="fsFolge" aria-label="Geschätzte Akkorde"></div>
        <p id="fsTipp" role="status"></p>
+       <label id="fsTechnik">Begleitung
+         <select id="fsArt" aria-label="Übung für die Stelle">
+           <optgroup label="Akkorde">
+             <option value="easy">Abschläge</option><option value="pop">Pop-Strumming</option>
+             <option value="folk">Folk-Schlag</option><option value="off">Offbeat</option>
+             <option value="funk">Synkopen</option><option value="spanisch">Spanischer Rhythmus</option>
+           </optgroup>
+           <optgroup label="Mit den Fingern">
+             <option value="zupfen">Zupfen</option><option value="wechselbass">Wechselbass</option>
+             <option value="wechselschlag">Zwei Finger im Wechsel</option><option value="ballade">Zupfballade</option>
+             <option value="pedalton">Pedalton</option><option value="ruecklauf">Rückwärts zupfen</option>
+           </optgroup>
+           <optgroup label="Mit Plektrum">
+             <option value="plektrum">Plektrum · Auf und ab</option><option value="plektrumballade">Plektrum-Ballade</option>
+             <option value="saitensprung">Saitensprünge</option><option value="bassmelodie">Bass und Melodie</option>
+           </optgroup>
+           <optgroup label="Percussion">
+             <option value="beat">Drei Kicks, eine Snare</option><option value="holz">Leise Zwischenschläge</option>
+             <option value="backbeat">Backbeat</option><option value="antwort">Frage und Antwort</option>
+           </optgroup>
+         </select>
+       </label>
        <button id="fsUeben" class="fHaupt"></button>
-       <div class="fsZeile">
-         <select id="fsArt" aria-label="Übung für die Stelle"><option value="easy">Abschläge</option><option value="pop">Pop-Strumming</option><option value="zupfen">Zupfen</option></select>
-         <button id="fsGriff">Einzelgriff</button>
+       <details id="fsAnpassen">
+       <summary>Anpassen</summary>
+       <div class="fsRaster">
+         <label>Ab Sekunde<input id="fsVon" type="number" step=".01" min="0" inputmode="decimal"></label>
+         <label>Tempo · BPM<input id="fsTempo" type="number" step=".1" min="40" max="200" inputmode="decimal"></label>
+         <label>Takte<select id="fsTakte"><option>1</option><option>2</option><option>4</option><option>8</option></select></label>
        </div>
+       <div id="fsListe"></div>
+       <p class="fsHilfe">Ein Vorschlag pro 4/4-Takt. Tippe auf einen Akkord, um ihn zu ändern. B entspricht B♭, H dem englischen B.</p>
+       <div class="fsZeile"><button id="fsGriff">Einzelgriff</button></div>
        <button id="fsWechsel">Griffwechsel trainieren</button>
-       <p class="fsHilfe">Schätzung pro 4/4-Takt. Tippe einen Akkord an, um ihn zu ändern. B entspricht B♭, H dem englischen B. Die Schlagmuster sind Übevorschläge.</p>
-       <div class="fsZeile"><button id="fsDatei">Andere Datei</button><button id="fsWeg">Aufnahme entfernen</button></div>`;
+       <div class="fsZeile"><button id="fsDatei">Andere Datei</button><button id="fsWeg">Aufnahme entfernen</button></div>
+       </details>`;
      const $=id=>bereich.querySelector('#fs'+id);
      const rand=Math.max(0,ende-.35),raster=$('Suche'),original=$('Original');
      const audio=new Audio(s.url);
@@ -64,7 +88,7 @@ window.FokusAusschnitt=(()=>{
      function anhalten(){
        cancelAnimationFrame(raf);audio.pause();spielt=false;aktuell=-1;
        original.textContent='▶︎ Original im Loop';original.setAttribute('aria-pressed','false');
-       bereich.querySelector('.fsAktiv')?.classList.remove('fsAktiv');
+       bereich.querySelectorAll('.fsAktiv').forEach(e=>e.classList.remove('fsAktiv'));
      }
      pausieren=anhalten;
      stoppen=()=>{anhalten();audio.removeAttribute('src');audio.load()};
@@ -94,23 +118,48 @@ window.FokusAusschnitt=(()=>{
        });
        ctx.fillStyle='#d2fa86';ctx.fillRect(von/ende*750,0,4,84);
      }
-     function starten(griffe,kapo,einzeln){
+     function starten(griffe,kapo,einzeln,von=0){
        if(griffe.includes('?')||!griffe.length)return;
        anhalten();zurueck.hidden=false;
-       const name=(einzeln?griffe[0]+' · ':zeit(s.ab)+' · ')+s.titel;
+       const name=(einzeln?griffe[0]+' · ':zeit(s.ab+von*dauer())+' · ')+s.titel;
        wahl({title:name.slice(0,61),chords:griffe,kapo,pattern:einzeln?'einmal':s.art,
          bpm:begrenze(Math.round(s.tempo*s.rate),40,156)});
      }
      function vorschlag(){
-       const kapo=S.kapo(s.gehoert),griffe=S.griffe(s.gehoert,kapo);
-       const luecke=s.gehoert.includes('?'),teil=griffe.includes('?');
-       $('Tipp').textContent=luecke?'? ist unklar. Ergänze den Akkord oder wähle einen einzelnen Griff.':
-         teil?'Für diese Folge gibt es noch keinen gemeinsamen offenen Fingersatz. Übe die Griffe einzeln.':
-         kapo?'Kapo an Bund '+kapo+' · Daniel zeigt die Griffe ab Kapo.':'Ohne Kapo · Übe die ganze Stelle oder einen Einzelgriff.';
-       $('Ueben').disabled=teil;
-       $('Ueben').textContent=teil?'Stelle ergänzen':'Üben · '+griffe.join('  ')+'   ›';
-       $('Ueben').setAttribute('aria-label','Stelle üben mit Daniel · '+griffe.join(' '));
-       $('Ueben').onclick=()=>starten(griffe,kapo,false);
+       // Lücken nicht mit erfundenen Akkorden füllen. Der längste Abschnitt
+       // mit einem gemeinsamen Kapo gewinnt, bei gleicher Länge die tiefste Lage.
+       let von=0,kapo=0,griffe=[];
+       for(let bund=0;bund<=11;bund++){
+         const alle=S.griffe(s.gehoert,bund);
+         let anfang=0;
+         for(let i=0;i<alle.length;i++){
+           if(alle[i]==='?'){anfang=i+1;continue}
+           if(i+1-anfang>griffe.length){
+             von=anfang;kapo=bund;griffe=alle.slice(von,i+1);
+           }
+         }
+       }
+       const teil=griffe.length<s.gehoert.length,kein=!griffe.length,rhythmus=FokusPlan.istBeat(s.art);
+       $('Folge').replaceChildren(...s.gehoert.map((akkord,i)=>{
+         const feld=document.createElement('span');
+         feld.textContent=akkord;
+         feld.className=akkord==='?'?'fsUnklar':!rhythmus&&i>=von&&i<von+griffe.length?'fsTeil':'';
+         feld.setAttribute('aria-label','Takt '+(i+1)+' · '+(akkord==='?'?'unklar':akkord));
+         return feld;
+       }));
+       const takt='Takt '+(von+1)+(griffe.length>1?'–'+(von+griffe.length):'');
+       $('Tipp').textContent=rhythmus?'Ein Takt auf dem Gitarrenkorpus. Die Saiten bleiben stumm.':
+         kein?'Noch kein Akkord erkennbar. Wähle eine andere Stelle oder ergänze einen Griff.':
+         (teil?(s.gehoert.includes('?')?'? bedeutet unklar. ':'Kein gemeinsamer Griffplan. ')+'Wir üben '+takt+'. ':'')+
+         (kapo?'Kapo an Bund '+kapo+' · '+griffe.join('  '):'');
+       if(kein&&!rhythmus)$('Anpassen').open=true;
+       $('Ueben').textContent=rhythmus?'Rhythmus üben':kein?'Akkord wählen':teil?takt+' üben':'Mit Daniel üben';
+       $('Ueben').setAttribute('aria-label',$('Ueben').textContent+(kein||rhythmus?'':' · '+griffe.join(' ')));
+       $('Ueben').onclick=()=>{
+         if(rhythmus){starten(['Em'],0,false);return}
+         if(kein){$('Anpassen').open=true;$('Liste').querySelector('select')?.focus();return}
+         starten(griffe,kapo,false,von);
+       };
        $('Wechsel').hidden=teil||new Set(griffe).size<2;
        $('Wechsel').onclick=()=>{
          anhalten();zurueck.hidden=false;
@@ -142,7 +191,9 @@ window.FokusAusschnitt=(()=>{
        welle(s.ab);
        const zahl=Math.min(s.anzahl,Math.max(1,Math.ceil((bis-s.ab)/dauer()-.02)));
        if(neu||!s.gehoert)s.gehoert=S.akkorde(s.ton,s.ab,s.tempo,zahl);
-       $('Quelle').textContent='Akkorde · '+s.quelle+(bis-s.ab<s.anzahl*dauer()-.05?' · bis Liedende':'');
+       if(neu)s.zuSpaet=false;
+       $('Quelle').textContent=(s.zuSpaet?'Die Startzeit liegt zu nah am Liedende oder dahinter. ':'')+
+         'Akkordvorschlag · '+Math.round(s.tempo)+' BPM'+(/unklar|unsicher/.test(s.quelle)?' · Puls unklar':'');
        $('Liste').replaceChildren(...s.gehoert.map((a,i)=>{
          const feld=document.createElement('label'),wahl=document.createElement('select');
          feld.textContent='Takt '+(i+1);wahl.className='fsAkkord';
@@ -160,7 +211,8 @@ window.FokusAusschnitt=(()=>{
        }
        const i=Math.floor((audio.currentTime-s.ab)/dauer());
        if(i!==aktuell){
-         aktuell=i;Array.from($('Liste').children).forEach((e,j)=>e.classList.toggle('fsAktiv',i===j));
+         aktuell=i;
+         for(const id of ['Liste','Folge'])Array.from($(id).children).forEach((e,j)=>e.classList.toggle('fsAktiv',i===j));
        }
        raf=requestAnimationFrame(tick);
      }
@@ -174,7 +226,7 @@ window.FokusAusschnitt=(()=>{
        }catch{anhalten();$('Tipp').textContent='Die Wiedergabe ist hier blockiert. Eine MP3 oder WAV funktioniert meist.'}
      };
      $('Rate').onchange=()=>{s.rate=Number($('Rate').value);audio.playbackRate=s.rate};
-     $('Art').onchange=()=>{s.art=$('Art').value};
+     $('Art').onchange=()=>{s.art=$('Art').value;vorschlag()};
      raster.oninput=()=>{anhalten();$('Von').value=raster.value;welle(+raster.value)};
      raster.onchange=()=>{s.ab=+raster.value;aktualisieren()};
      $('Von').onchange=()=>{s.ab=Number($('Von').value);aktualisieren()};

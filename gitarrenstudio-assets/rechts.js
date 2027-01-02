@@ -542,9 +542,12 @@ const zupfziele={
   p4:[4505,14.5567,-3.1691,-21.2348, -3.40,3.93,-6.47, -1.87,-4.30,1.77],
   p5:[4505,16.9852,-6.6708,-11.6812, -2.74,3.18,-5.06, -2.04,-4.04,1.03],
   p6:[4505,18.4700,-9.3120, -3.2828, -2.41,2.81,-4.39, -2.14,-3.88,.60],
+  // Im Wechselschlag greifen Zeige- und Mittelfinger auch zur hohen e-Saite.
+  i1:[3562,23.4323,74.8601,29.7319, 2.00,7.33,2.82, -6.44,7.03,3.06],
   i2:[3562,27.2094,81.9248,33.5265, 4.31,5.22,1.87, -5.87,6.86,3.07],
   i3:[ 778,34.6398,88.3899,36.5265, 6.37,3.25,.95, -5.27,7.23,2.96],
   i4:[ 778,43.4455,90.0031,39.3127, 8.09,1.08,-.01, -4.39,7.26,3.01],
+  m1:[2649,24.4066,83.9073,32.8917, 3.46,5.10,1.79, -5.99,6.81,2.74],
   m2:[2649,29.7905,88.5405,35.6442, 5.39,3.24,1.00, -5.40,6.72,2.78],
   m3:[2649,37.4215,90.5073,38.3161, 7.05,1.38,.17, -4.69,6.72,2.84],
   a1:[1626,21.7496,75.1864,34.9761, 3.23,5.87,2.26, -6.53,6.87,3.48],
@@ -669,6 +672,10 @@ function blatt(q){
 }
 const saitenort=(nr,x)=>(nr-3.5)*(1.10-.40*x/64.8);
 const PX=13.6;
+// Das Blatt bewegt sich leicht schräg. An der tatsächlichen Spitze ist
+// der Abstand der Saiten etwas anders als in der Mitte des Schalllochs.
+const spitzenort=y=>y/(1+.05*.40*y/(64.8*1.10-.40*PX));
+const plektrumOrt=nr=>PX+.05*spitzenort(saitenort(nr,PX));
 // k: {von,bis,auf} von der ersten zur letzten Saite, bei einem Einzelton beide
 // gleich. Der Ton jeder Saite fällt auf den Durchgang der Spitze (15 ms je
 // Saite wie in der Tonspur). Dazwischen hebt die Hand ab und kehrt zurück.
@@ -701,6 +708,7 @@ function plektrum(k,n,seit,rest,alter){
     // Über die Saiten zurück braucht Luft, ein kurzer Weg fast keine.
     z+=.10+bogen*Math.min(.95,.16+.27*Math.abs(b-a));
   }
+  y=spitzenort(y);
   let q=halten.slice();
   // Rund die Hälfte des Wegs kommt aus dem Handgelenk, der Rest aus dem Arm.
   q[5]+=2.7*y;
@@ -731,7 +739,7 @@ function plektrum(k,n,seit,rest,alter){
     spitze:[ziel[0],ziel[1],ziel[2]+hub],hub};
   return v;
 }
-window.Rechts=Object.freeze({pose,snap,zupfen,plektrum,etude,kontakt:zupfort});
+window.Rechts=Object.freeze({pose,snap,zupfen,plektrum,plektrumOrt,etude,kontakt:zupfort});
 })();
 
 /* MIT License

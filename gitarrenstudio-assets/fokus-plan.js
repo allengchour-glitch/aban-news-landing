@@ -178,8 +178,41 @@ function wechselPaar(chords,takt){
  const g=chords[takt];
  return [g,({Am:'C',C:'Am',G:'C',D:'G',E:'Em',A:'D',F:'C',G7:'C',D7:'G'})[g]||'Am'];
 }
-const muster={einmal:'D.......',easy:'D.D.D.D.',pop:'D.DU.UDU',off:'.U.U.U.U',funk:'D..U.UD.',beat:'K.K.K.N.',holz:'K.T.K.gT',zupfen:'p.i.m.a.',spanisch:'D.TU.UDU'};
-const namen={einmal:'Erster Akkord',easy:'Grundpuls',pop:'Pop-Strumming',off:'Offbeat',funk:'Synkopen',beat:'Drei Kicks, eine Snare',holz:'Leise Zwischenschläge',zupfen:'Fingerstyle',spanisch:'Spanischer Rhythmus'};
+// Ein Feld pro Achtel. Bei den Zupfübungen sind Finger und Saite unabhängig.
+// Die 0 steht für die tiefste klingende Saite des aktuellen Griffs.
+const saitenwechsel={griffe:['Em'],bpm:50,saiten:[3,3,2,2,1,1,2,2],pegel:[.93,.83,.92,.84,.96,.87,.89,.82]};
+const bogen={griffe:['C','G','Am','Em'],bpm:58,saiten:[0,3,2,1,2,3,2,3],pegel:[.83,.77,.86,1.04,.85,.72,.86,.68]};
+const spielarten={
+ zupfen:{titel:'Fingerstyle',griffe:['Em'],bpm:56,muster:'p.i.m.a.'},
+ wechselbass:{titel:'Wechselbass',griffe:['Em','Am'],bpm:52,muster:'pipmpipa',
+   saiten:[0,3,4,2,0,3,4,1],pegel:[.94,.80,.72,.89,.90,.79,.73,1]},
+ wechselschlag:{...saitenwechsel,titel:'Wechselschlag',muster:'imimimim'},
+ ballade:{...bogen,titel:'Zupfballade',muster:'pimamimi'},
+ pedalton:{titel:'Pedalton',griffe:['Em','C','Am','Em'],bpm:52,muster:'paiamaia',
+   pegel:[1,.72,.92,.71,.96,.72,.87,.68]},
+ ruecklauf:{titel:'Rückwärts zupfen',griffe:['Am','C','G','Em'],bpm:54,muster:'pamipami',
+   saiten:[0,1,2,3,4,1,2,3],pegel:[.88,1,.86,.74,.83,.95,.80,.70]},
+ plektrum:{...saitenwechsel,titel:'Plektrum',muster:'DUDUDUDU'},
+ plektrumballade:{...bogen,titel:'Plektrum-Ballade',muster:'DUDUDUDU'},
+ saitensprung:{titel:'Saitensprünge',griffe:['Em','Am'],bpm:48,muster:'DUDUDUDU',
+   saiten:[3,1,3,1,4,2,4,2],pegel:[1,.82,.91,.76,.98,.81,.89,.75]},
+ bassmelodie:{titel:'Bass und Melodie',griffe:['C','G','Am','Em'],bpm:54,muster:'D.DUD.DU',
+   saiten:[0,null,3,2,4,null,2,1],pegel:[.96,0,.82,.91,.88,0,.84,1]},
+ folk:{titel:'Folk-Schlag',griffe:['G','D','Em','C'],bpm:66,muster:'D.DUD.DU',
+   pegel:[1,0,.84,.58,.94,0,.87,.62]},
+ backbeat:{titel:'Backbeat',griffe:['Em'],bpm:62,muster:'K.N.KgN.',
+   pegel:[.95,0,1.06,0,.91,.35,1.06,0]},
+ antwort:{titel:'Frage und Antwort',griffe:['Em'],bpm:56,muster:'K.TgT.Kg',
+   pegel:[1,0,.83,.34,.98,0,.87,.32]}
+};
+const istZupfen=k=>Object.hasOwn(spielarten,k)&&/[pima]/.test(spielarten[k].muster);
+const istPlektrum=k=>!!spielarten[k]?.saiten&&!istZupfen(k);
+const muster={einmal:'D.......',easy:'D.D.D.D.',pop:'D.DU.UDU',off:'.U.U.U.U',funk:'D..U.UD.',beat:'K.K.K.N.',holz:'K.T.K.gT',spanisch:'D.TU.UDU'};
+const namen={einmal:'Erster Akkord',easy:'Grundpuls',pop:'Pop-Strumming',off:'Offbeat',funk:'Synkopen',beat:'Drei Kicks, eine Snare',holz:'Leise Zwischenschläge',spanisch:'Spanischer Rhythmus'};
+for(const [k,z] of Object.entries(spielarten)){
+ muster[k]=z.muster;
+ namen[k]=z.titel;
+}
 const folge=[
  ['E-Moll entdecken','Em','einmal',56],['Vier ruhige Abschläge','Em','easy',60],
  ['Dein erster Wechsel','Em Am','easy',60],['Pop ohne Stopp','Am Em','pop',62],
@@ -194,45 +227,67 @@ const lektion=(n=0)=>{
  return {title,chords:s.split(' '),pattern,bpm,n};
 };
 const song=s=>LIEDER.find(a=>[a.title,...a.aliases].some(t=>normal(t)===normal(s)));
-const istBeat=k=>k==='beat'||k==='holz';
+const istBeat=k=>k==='beat'||k==='holz'||k==='backbeat'||k==='antwort';
 function lesen(s){
  const t=s.trim().replace(/[.!?]+$/,'');
  const lied=song(t)||song(t.replace(/^(?:ich (?:möchte|will)|spiel(?:e)?(?: mir)?|zeig mir|lerne?)\s+/i,'').replace(/\s+(?:spielen|lernen|üben|spielen lernen)$/i,''));
  if(lied)return {...lied};
  const w=t.toLowerCase();
- const griffe=t.replace(/\b([ae])[- ]?moll\b/ig,'$1m').replace(/\b([acdegf])[- ]?dur\b/ig,'$1')
+ const griffe=t.replace(/\ba (?=(?:ballad|pick|plectrum|fingerstyle|pedal|folk)\b)/g,'')
+   .replace(/\b([ae])[- ]?moll\b/ig,'$1m').replace(/\b([acdegf])[- ]?dur\b/ig,'$1')
    .replace(/\b(\d+)\s*bpm\b/i,'').split(/[\s,;→|–-]+/).map(x=>Object.keys(tab).find(k=>k.toLowerCase()===x.toLowerCase())).filter(Boolean).slice(0,32);
- let pattern=/flamenco|spanisch|rumba/.test(w)?'spanisch':/fingerstyle|zupf|arpeggio|fingerpick/.test(w)?'zupfen':
+ const ohnePick=/\b(?:ohne|without|kein) (?:a |ein )?(?:ple[ck]tr|pick)/.test(w);
+ const pick=!ohnePick&&/ple[ck]tr(?:on|um|en)|alternat(?:e|ing)[- ]?pick|\bpick\b/.test(w);
+ const ballade=/ballad(?:e|en)?\b/.test(w);
+ let pattern=/pedal[- ]?(?:ton|point|note)|hohes? e als pedal/.test(w)?'pedalton':
+  /r(?:ü|ue|u)ck[- ]?(?:lauf|w(?:ä|ae|a)rts ?zupf)|abwärts zupf|descending arpeggio/.test(w)?'ruecklauf':
+  /saiten[- ]?spr(?:u|ü|ue)ng|string[- ]?skip/.test(w)?'saitensprung':
+  /bass(?:[- ]?(?:und|and|&)?)?[- ]?melod/.test(w)?'bassmelodie':
+  /\bfolk(?:[- ]?(?:schlag|strum(?:ming)?|rhythmus))?\b/.test(w)?'folk':
+  /back[- ]?beat/.test(w)?'backbeat':
+  /^antwort\b|frage[- ]?(?:und|&)[- ]?antwort|call[- ]?(?:and|&)[- ]?response/.test(w)?'antwort':
+  pick?(ballade?'plektrumballade':'plektrum'):
+  /wechsel[- ]?bass|alternat(?:e|ing)[- ]bass|travis[- ]?pick/.test(w)?'wechselbass':
+  /wechsel[- ]?schlag|finger[- ]?wechsel|alternat(?:e|ing)[- ]finger(?:s|[- ]?picking)?\b/.test(w)?'wechselschlag':
+  ballade?'ballade':ohnePick?'zupfen':
+  /flamenco|spanisch|rumba/.test(w)?'spanisch':/finger[- ]?style|zupf|arpeggio|finger[- ]?pick/.test(w)?'zupfen':
   /ghost|zwischenschlag|leise(r)? tap/.test(w)?'holz':/perkussion|percussion|drumm|snare|kick|korpus/.test(w)?'beat':
   /offbeat/.test(w)?'off':/synkop|funk|schwer|profi/.test(w)?'funk':/pop|strum|schlagmuster|rhythmus/.test(w)?'pop':
   /abschl|viertel|einfach|anfänger/.test(w)||griffe.length>1?'easy':null;
  if(!pattern&&!griffe.length)return null;
  pattern=pattern||'einmal';
  const tempo=w.match(/(\d+)\s*bpm/);
- const chords=griffe.length?griffe:pattern==='spanisch'?['Am','G','F','E']:['Em'];
+ const art=spielarten[pattern];
+ const chords=griffe.length?griffe:art?art.griffe.slice():pattern==='spanisch'?['Am','G','F','E']:['Em'];
  return {title:griffe.length===1&&pattern==='einmal'?(AkkordOhr.name(chords[0])==='?'?chords[0]:AkkordOhr.name(chords[0])):namen[pattern],
-  pattern,chords,bpm:tempo?Math.min(156,Math.max(40,+tempo[1])):pattern==='einmal'?56:68};
+  pattern,chords,bpm:tempo?Math.min(156,Math.max(40,+tempo[1])):art?.bpm??(pattern==='einmal'?56:68)};
 }
 function plan(song,bar,bpm,anzahl=1){
  const step=30/bpm,hits=[],bars=[];
  const pat=song.eigen||muster[song.pattern];
+ const art=!song.eigen&&spielarten[song.pattern];
  for(let n=0;n<anzahl;n++){
    const chord=song.chords[(bar+n)%song.chords.length];
    const saiten=Array.from(tab[chord],(bund,j)=>[6-j,bund==='x'?null:+bund]).filter(e=>e[1]!==null);
+   const saite=nr=>nr?saiten.find(a=>a[0]===nr):saiten[0];
    bars.push(chord);
    for(let i=0;i<8;i++){
      const c=pat[i];if(c==='.')continue;
      const zeit=(8*n+i)*step,hit={zeit,c,chord,pegel:i===0?1:.84,bis:zeit+(8-i)*step};
      if('KTNgS'.includes(c)){hit.schlag=c;hit.pegel=c==='g'?.37:.96}
      else if('pima'.includes(c)){
-       hit.griff=[c==='p'?saiten[0]:saiten.find(a=>a[0]==='ami'.indexOf(c)+1)];
+       hit.griff=[saite(art?.saiten?.[i]??'pami'.indexOf(c))];
        hit.finger=c;
+       // Beim Wechselbass löst der nächste Daumenton den bisherigen ab.
+       // Die hohen Saiten klingen unabhängig davon weiter.
+       if(c==='p'&&song.pattern==='wechselbass')hit.bis=zeit+2*step;
      }else{
        hit.auf=c==='U';hit.plektrum=true;
-       hit.griff=hit.auf?saiten.slice(-3).reverse():saiten;
+       hit.griff=art?.saiten?[saite(art.saiten[i])]:hit.auf?saiten.slice(-3).reverse():saiten;
        hit.strich={von:hit.griff[0][0],bis:hit.griff.at(-1)[0],auf:hit.auf};
        if(hit.auf)hit.pegel=.62;
      }
+     if(art?.pegel)hit.pegel=art.pegel[i];
      hits.push(hit);
    }
  }
@@ -244,7 +299,7 @@ function plan(song,bar,bpm,anzahl=1){
      prev[nr]=h;
    }
  }
- return {step,hits,bars,pat,dauer:anzahl*8*step,typ:song.pattern};
+ return {step,hits,bars,pat,dauer:anzahl*8*step,typ:istZupfen(song.pattern)?'zupfen':song.pattern};
 }
 // Eigene Gitarrenaufnahme. Nur eindeutige Akkorde übernehmen. Die Zeit
 // entsteht aus den Abständen der Akzente, die Schlagrichtung ist ein Vorschlag.
@@ -276,5 +331,5 @@ function hoerprobe(zeiten,griff){
   tip:k?'Mein Griffvorschlag ist '+AkkordOhr.name(k)+'. Ich habe die Einsätze auf Achtel gerundet.':
         'Der Griff klingt für mich unklar. Wir üben den geschätzten Rhythmus mit E-Moll.'};
 }
-return {lesen,normal,fingerbild,wechsel,wechselPaar,tab,formen,muster,istBeat,lektion,plan,clip,hoerprobe,lieder:LIEDER,anzahl:folge.length};
+return {lesen,normal,fingerbild,wechsel,wechselPaar,tab,formen,muster,istBeat,istZupfen,istPlektrum,lektion,plan,clip,hoerprobe,lieder:LIEDER,anzahl:folge.length};
 })();

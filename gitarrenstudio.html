@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/premium.css?v=efe6a7419d">
 <link rel="stylesheet" href="gitarrenstudio-assets/erklaerung.css?v=f4fc04ce43">
 <link rel="stylesheet" href="gitarrenstudio-assets/studien.css?v=c77338d4b9">
-<link rel="stylesheet" href="gitarrenstudio-assets/fokus.css?v=288c2896ea">
+<link rel="stylesheet" href="gitarrenstudio-assets/fokus.css?v=4ec980ffe7">
 <link rel="stylesheet" href="gitarrenstudio-assets/fokus-geraete.css?v=c3f7c54196">
 <script src="gitarrenstudio-assets/fokus-start.js?v=67c459c92b"></script>
 </head>
@@ -640,6 +640,7 @@
       <h2 id="fTitel">Was möchtest du spielen?</h2>
       <p id="fText" role="status" aria-live="polite"></p>
       <div id="fGriff" role="group" aria-label="Saiten von der tiefen zur hohen E-Saite" hidden></div>
+      <div id="fZupfHinweis" hidden></div>
       <div id="fTakt" hidden aria-label="Dein Takt"></div>
       <div id="fKorrektur" hidden></div>
     </div>
@@ -649,8 +650,8 @@
     </div>
     <button id="fPuls" hidden>Viermal im Puls tippen</button>
     <form id="fForm" hidden>
-      <input id="fWunsch" autocomplete="off" placeholder="Frage, Akkorde oder Link …" aria-label="Songtitel, Link oder Wunsch an Daniel" maxlength="1024" enterkeyhint="go">
-      <button id="fLos" type="submit" aria-label="Wunsch abschicken" hidden><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <input id="fWunsch" autocomplete="off" placeholder="Song, Link oder Frage" aria-label="Songtitel, Link oder Wunsch an Daniel" maxlength="4096" enterkeyhint="go">
+      <button id="fLos" type="submit">Lernen</button>
       <button id="fAuswahl" aria-label="Lieder und Übungen auswählen" type="button"><svg><use href="#note"/></svg></button>
     </form>
     <div id="fSchritte" hidden>
@@ -670,7 +671,9 @@
       <button id="fWeiter" aria-label="Weiter" hidden><svg><use href="#next"/></svg></button>
     </div>
     <div id="fWege">
-      <button id="fSongLernen" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#note"/></svg>Song lernen</button>
+      <button id="fBibliothek" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h3v3H4zm0 6h3v3H4zm0 6h3v3H4zm7-10.5h9m-9 6h9m-9 6h9"/></svg><span>Übungen</span></button>
+      <button id="fSongLernen" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#note"/></svg>Songs</button>
+      <button id="fZupfWahl" aria-haspopup="dialog" aria-label="Zupfen mit Fingern oder Plektrum"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5Q12 1 20 5C24 8 16 20 12 21 8 20 0 8 4 5Z"/><path d="M7 8Q11 6 15 7"/></svg>Zupfen</button>
       <button id="fWunschAuf" aria-expanded="false" aria-controls="fForm"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 3v-3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M8 9h8m-8 4h5"/></svg>Wunsch</button>
       <button id="fProfi" aria-haspopup="dialog" aria-label="Profi · Fortgeschritten"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20v-4h3v4zm7 0v-9h3v9zm7 0V5h3v15z"/></svg>Profi</button>
     </div>
@@ -739,7 +742,7 @@
 <script src="gitarrenstudio-assets/mitspielohr.js?v=3ed64d40e8"></script>
 <script src="gitarrenstudio-assets/mitspielhand.js?v=ba3a035f4b"></script>
 <script src="gitarrenstudio-assets/vorbild.js?v=44e56516c8"></script>
-<script src="gitarrenstudio-assets/songlink.js?v=db5c7ee31f"></script>
+<script src="gitarrenstudio-assets/songlink.js?v=ea4ebeaecb"></script>
 <script src="gitarrenstudio-assets/musikraum.js?v=e1f1a0b96f"></script>
 <script src="gitarrenstudio-assets/songtab.js?v=5711b05def"></script>
 <script src="gitarrenstudio-assets/spielhilfe.js?v=d1766e4cb9"></script>
@@ -778,8 +781,8 @@
 <script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/links.js?v=d32d9f4370" defer></script>
-<script src="gitarrenstudio-assets/rechts.js?v=be14c5c5c6" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=b8dc93a726" defer></script>
+<script src="gitarrenstudio-assets/rechts.js?v=74630a17f0" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=f5fa63636d" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=fef02f7c27" defer></script>
 <script src="gitarrenstudio-assets/vollbild.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/eigenklang.js?v=75a4d75a47" defer></script>
@@ -806,19 +809,22 @@
 <script src="gitarrenstudio-assets/studien-rhythmus.js?v=643fa5b93e" defer></script>
 <script src="gitarrenstudio-assets/studien-taktcoach.js?v=6b838d4158" defer></script>
 <script src="gitarrenstudio-assets/studien.js?v=2e3fcb37d9" defer></script>
-<script src="gitarrenstudio-assets/fokus-plan.js?v=301c8cbcf0" defer></script>
+<script src="gitarrenstudio-assets/fokus-plan.js?v=e6096462ea" defer></script>
 <script src="gitarrenstudio-assets/fokus-song.js?v=e196b7da28" defer></script>
 <script src="gitarrenstudio-assets/fokus-tiktok.js?v=0a6ee220aa" defer></script>
-<script src="gitarrenstudio-assets/fokus-ausschnitt.js?v=3b707cbe4d" defer></script>
+<script src="gitarrenstudio-assets/fokus-ausschnitt.js?v=00a193bb2f" defer></script>
 <script src="gitarrenstudio-assets/fokus-stimme.js?v=abef13edde" defer></script>
 <script src="gitarrenstudio-assets/fokus-ohr.js?v=71163fa93f" defer></script>
 <script src="gitarrenstudio-assets/fokus-paar.js?v=12f8cf6057" defer></script>
-<script src="gitarrenstudio-assets/fokus-bild.js?v=8a4be2bde8" defer></script>
+<script src="gitarrenstudio-assets/fokus-bild.js?v=13b413434a" defer></script>
 <script src="gitarrenstudio-assets/fokus-etueden.js?v=5d3affb5db" defer></script>
 <script src="gitarrenstudio-assets/fokus-feedback.js?v=b301762f05" defer></script>
 <script src="gitarrenstudio-assets/fokus-englisch.js?v=21aa3fe63d" defer></script>
 <script data-kursstimme="gitarrenstudio-assets/fokus-kursstimme.js?v=7f0c983775" src="gitarrenstudio-assets/fokus-meister.js?v=6f77ba99b9" defer></script>
-<script src="gitarrenstudio-assets/fokus.js?v=5f92731976" defer></script>
+<script src="gitarrenstudio-assets/fokus-hoerprobe.js?v=ee63dc9149" defer></script>
+<script src="gitarrenstudio-assets/fokus-zupfen.js?v=4f3544dfc8" defer></script>
+<script src="gitarrenstudio-assets/fokus-katalog.js?v=5fd5e5b1b1" defer></script>
+<script src="gitarrenstudio-assets/fokus.js?v=3a5eb75815" defer></script>
 <script src="/js/vendor/qrcode-generator.js?v=18ae399f81" defer></script>
 <script src="gitarrenstudio-assets/fokus-geraete.js?v=47ac08157a" defer></script>
 <script src="gitarrenstudio-assets/fokus-google.js?v=3d6482bbb7" defer></script>
