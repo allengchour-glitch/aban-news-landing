@@ -17,15 +17,39 @@ window.Schueler=(()=>{
   const {namen,id}=lesen();
   const key=name=>id==='ich'?name:'profil.'+id+'.'+name;
   const wahl=$('werLernt'),dialog=$('lernprofil'),edit=$('profilName'),status=$('profilStatus');
+  const form=$('profilForm'),uebersicht=$('profilUebersicht');
+  const normal=name=>name.trim().normalize('NFC').toLocaleLowerCase('de');
+  const kuerzel=name=>Array.from(name)[0].toLocaleUpperCase('de');
+  const ohneName=()=>id==='ich'&&namen.get(id)==='Mein Profil';
   function zeigen(){
-    if(wahl)wahl.textContent=namen.get(id);
-    $('profilListe').replaceChildren(...[...namen].map(([k,name])=>{
+    const aktiv=namen.get(id);
+    if(wahl)wahl.textContent=aktiv;
+    $('profilAktiv').textContent=aktiv;
+    $('profilBild').textContent=ohneName()?'♪':kuerzel(aktiv);
+    $('profilUmbenennen').textContent=ohneName()?'Name wählen':'Name ändern';
+    const weitere=[...namen].filter(([k])=>k!==id);
+    $('profilWechsel').hidden=!weitere.length;
+    $('profilListe').hidden=!weitere.length;
+    $('profilListe').replaceChildren(...weitere.map(([k,name])=>{
       const b=document.createElement('button');
-      b.type='button';b.textContent=name;
-      b.setAttribute('aria-pressed',String(k===id));
-      b.onclick=()=>{if(k===id)dialog.close();else speichern(k)};
+      b.type='button';
+      const bild=document.createElement('span');
+      bild.textContent=kuerzel(name);bild.setAttribute('aria-hidden','true');
+      const titel=document.createElement('bdi');titel.textContent=name;
+      b.append(bild,titel);
+      b.setAttribute('aria-label','Zu '+name+' wechseln');
+      b.onclick=()=>speichern(k);
       return b;
     }));
+  }
+  function zurueck(){
+    const neu=form.dataset.modus==='neu';
+    form.hidden=true;uebersicht.hidden=false;edit.value='';
+    $('profilTitel').textContent='Dein Profil';
+    status.textContent='';edit.removeAttribute('aria-invalid');
+    zeigen();
+    if(dialog.open)$(neu?'profilNeu':'profilUmbenennen').focus({preventScroll:true});
+    dialog.scrollTop=0;
   }
   function speichern(k,name){
     const aktuell=lesen().namen;
@@ -35,8 +59,7 @@ window.Schueler=(()=>{
     catch(_){status.textContent='Der Browser lässt das Speichern gerade nicht zu.';return}
     if(k!==id){
       window.Sound?.stop();
-      // Beim Profilwechsel denselben Einstieg behalten. Geteilte Texte und
-      // fremde Songlinks gehören nicht in das nächste Profil.
+      // Ein neuer Schüler bekommt seinen eigenen Unterricht ohne fremde Songlinks.
       if(!window.FokusPortabel){
         const ziel=document.documentElement.classList.contains('fokusAn')?'#daniel':'#gitarre';
         history.replaceState(null,'',location.pathname+ziel);
@@ -44,38 +67,54 @@ window.Schueler=(()=>{
       location.reload();
       return;
     }
-    if(name)namen.set(k,name);
-    zeigen();dialog.close();
+    namen.clear();aktuell.forEach((wert,nr)=>namen.set(nr,wert));
+    zurueck();
+    status.textContent='Name gespeichert. Dein Lernstand bleibt erhalten.';
   }
   function eingabe(neu){
-    $('profilForm').hidden=false;
-    $('profilForm').dataset.modus=neu?'neu':'name';
-    $('profilLabel').textContent=neu?'Neuer Vorname oder Spitzname':'Profil umbenennen';
-    status.textContent='';
-    edit.value=neu?'':namen.get(id);
-    edit.focus();edit.select();
+    uebersicht.hidden=true;form.hidden=false;
+    form.dataset.modus=neu?'neu':'name';
+    $('profilTitel').textContent=neu?'Weitere Person':'Dein Name';
+    $('profilLabel').textContent=neu?'Name der Person':'So soll dein Profil heissen';
+    $('profilHilfe').textContent=neu?'Diese Person startet mit eigenen Übungen und Einstellungen. Danach wechselt Daniel zum neuen Profil.':'Du behältst deine Übungen, deinen Lernstand und deine Einstellungen.';
+    form.querySelector('[type=submit]').textContent=neu?'Erstellen & wechseln':'Speichern';
+    status.textContent='';edit.removeAttribute('aria-invalid');
+    edit.value=neu||ohneName()?'':namen.get(id);
+    dialog.scrollTop=0;edit.focus();edit.select();
   }
   zeigen();
-  function oeffnen(neu=false){
-    $('profilForm').hidden=true;
-    status.textContent='';
-    dialog.showModal();
+  function oeffnen(neu=false,stand=null){
+    const aktuell=lesen().namen;
+    aktuell.forEach((wert,nr)=>namen.set(nr,wert));
+    zurueck();$('profilStudio').open=false;
+    $('profilStand').hidden=!stand;
+    $('profilStelle').textContent=stand?.stelle||'';
+    $('profilMessung').textContent=stand?.messung||'';
+    $('profilWeiter').textContent=stand?.aktion||'Zurück zu Daniel';
+    $('profilWeiter').onclick=()=>{dialog.close();stand?.weiter?.()};
+    $('profilSicherung').hidden=!stand?.sichern;
+    $('profilSicherung').onclick=()=>{dialog.close();stand?.sichern?.()};
+    dialog.showModal();dialog.scrollTop=0;
     if(neu)eingabe(true);
   }
   if(wahl)wahl.onclick=()=>oeffnen();
+  dialog.oncancel=e=>{if(!form.hidden){e.preventDefault();zurueck()}};
   $('profilZu').onclick=()=>dialog.close();
   $('profilNeu').onclick=()=>eingabe(true);
   $('profilUmbenennen').onclick=()=>eingabe(false);
-  $('profilForm').onsubmit=e=>{
+  $('profilAbbruch').onclick=zurueck;
+  edit.oninput=()=>{status.textContent='';edit.removeAttribute('aria-invalid')};
+  form.onsubmit=e=>{
     e.preventDefault();
-    const neu=e.target.dataset.modus==='neu',name=edit.value.trim();
-    if(!name){status.textContent='Bitte einen kurzen Namen wählen.';return}
-    if([...lesen().namen].some(([k,n])=>(neu||k!==id)&&n.toLowerCase()===name.toLowerCase())){
-      status.textContent='Diesen Namen gibt es schon.';return
+    const neu=form.dataset.modus==='neu',name=edit.value.trim();
+    function fehler(t){status.textContent=t;edit.setAttribute('aria-invalid','true');edit.focus()}
+    if(!name)return fehler('Bitte gib einen Namen ein.');
+    if([...lesen().namen].some(([k,n])=>(neu||k!==id)&&normal(n)===normal(name))){
+      return fehler('Diesen Namen gibt es schon. Wähle einen anderen oder wechsle das Profil.');
     }
     const nr=neu?Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join(''):id;
     speichern(nr,name);
   };
   return Object.freeze({key,oeffnen,get name(){return namen.get(id)},
-    get erstes(){return namen.size===1&&namen.get(id)==='Mein Profil'}});
+    get erstes(){return namen.size===1&&ohneName()},get unbenannt(){return ohneName()}});
 })();

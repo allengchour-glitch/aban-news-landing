@@ -108,11 +108,38 @@ function stundenPlan(profilDaten) {
   return schritte;
 }
 
-/** Alle eigenen Schlüssel, die «Daten löschen» entfernt (nur vorhandene). */
+/** Export und Löschen teilen dieselbe Liste. Auch andere Seiten nutzen aban.* und profil.*. */
 function eigeneSchluessel(speicher) {
-  const alle = [];
-  for (let i = 0; i < speicher.length; i++) { const k = speicher.key(i); if (k) alle.push(k); }
-  return alle.filter(k => k.startsWith('aban.') || k.startsWith('beatstudio.') || k.startsWith('profil.'));
+  const gemeinsam = new Set([
+    'aban.lernprofile.v1', 'aban.begleitung.v1', 'aban.korpus.v1', 'aban.hoertest.stimme',
+    'aban.studio.hd', 'aban.studio.mitlesen', 'aban.gitarrenstudio.ausschnitt',
+    'beatstudio.daniel-stimme.1', 'beatstudio.koennenscheck.1', 'beatstudio.meisterklasse.1',
+    'beatstudio.satzrotation.1', 'beatstudio.stufe.1',
+  ]);
+  const proPerson = new Set([
+    ...PROFIL_BEREICHE.map(b => b.key), 'aban.studio.path', 'aban.buehne.v1',
+    'aban.daniel.stimme.v1', 'aban.daniel.uebepunkt.v1', 'aban.drumming.schritte.v1',
+    'aban.einzelstunde.v1', 'aban.fortgeschritten.v1', 'aban.fragdaniel.v1',
+    'aban.griffe.v1', 'aban.griffplan.v1', 'aban.livebegleiter.v1', 'aban.stueck.zuletzt',
+    'aban.stuecke.favoriten.1', 'aban.toncheck.v1', 'aban.wechsel.v1',
+    'beatstudio.studien.1', 'beatstudio.tag.1', 'guitarpercussion.noten.1',
+  ]);
+  const muster = [
+    /^aban\.daniel\.einzel\.v1(?:\.(?:ersterGriff|mikro|stimme|unterricht))?$/,
+    /^aban\.daniel\.meister\.v1\.(?:technik|timing|finger)\d+\.(?:[A-G][m7]?\.){2}\d+\.(?:lernen|test)$/,
+    /^aban\.stunde\.v2\.(?:gitarre|perc|pro|reise)$/,
+    /^aban\.stueck\.1\.[a-zA-Z0-9_-]+$/,
+    /^aban\.toncheck\.solo\.v1\.[0-6.]+-[0-6.]+$/,
+  ];
+  const liste = [];
+  for (let i = 0; i < speicher.length; i++) {
+    const k = speicher.key(i);
+    if (!k) continue;
+    // Das erste Profil hat keinen Präfix. Weitere IDs entsprechen schueler.js.
+    const basis = k.replace(/^profil\.[a-z0-9]{8,32}\./, '');
+    if (gemeinsam.has(k) || proPerson.has(basis) || muster.some(m => m.test(basis))) liste.push(k);
+  }
+  return liste;
 }
 
 /* ---------- Übungsstücke (Etüden aus Projekt-Material) ---------- */
@@ -433,10 +460,13 @@ if (typeof document !== 'undefined') {
           } } catch (_) {}
           return '<p><strong>Kannst du schon:</strong> Noch kein Könnens-Check gespeichert – sobald der Check gemessen hat, führt Daniel Gekonntes hier und serviert es nicht mehr als Übung.</p>'; })() +
         '<p class="profil-hinweis">Alles bleibt lokal in diesem Browser – kein Konto, kein Server.</p>' +
-        '<div class="row"><button type="button" id="profilExport">Daten exportieren (JSON)</button>' +
-        '<button type="button" id="profilLoeschen">Alle Daten löschen</button></div><p role="status" id="profilDatenStatus"></p>';
-      const form = $('profilForm');
-      if (form) dialog.insertBefore(box, form); else dialog.appendChild(box);
+        '<div class="row"><button type="button" id="profilExport">Alle Profile exportieren (JSON)</button>' +
+        '<button type="button" id="profilLoeschen">Daten aller Profile löschen</button></div><p role="status" id="profilDatenStatus"></p>';
+      const verwaltung = $('profilStudio');
+      if (verwaltung) {
+        verwaltung.appendChild(box);
+        verwaltung.hidden = false;
+      } else dialog.appendChild(box);
       $('profilExport').onclick = () => {
         const exportDaten = {};
         for (const k of eigeneSchluessel(speicher)) { try { exportDaten[k] = JSON.parse(speicher.getItem(k)); } catch (_) { exportDaten[k] = speicher.getItem(k); } }
@@ -446,7 +476,7 @@ if (typeof document !== 'undefined') {
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       };
       $('profilLoeschen').onclick = () => {
-        if (!window.confirm('Wirklich alle Übungsdaten auf diesem Gerät löschen? Das kann nicht rückgängig gemacht werden.')) return;
+        if (!window.confirm('Wirklich alle Profile und Übungsdaten in diesem Browser löschen? Das kann nicht rückgängig gemacht werden.')) return;
         for (const k of eigeneSchluessel(speicher)) speicher.removeItem(k);
         $('profilDatenStatus').textContent = 'Alle Daten gelöscht. Die Seite lädt neu …';
         setTimeout(() => location.reload(), 600);
