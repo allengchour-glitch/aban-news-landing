@@ -5,7 +5,9 @@ const HIER=path.dirname(new URL(import.meta.url).pathname);
 const SHOP='au3j0y-hq.myshopify.com';
 const MODUS=process.argv[2]||'pruefen';
 const T=(await(await fetch(`https://${SHOP}/admin/oauth/access_token`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client_id:process.env.SHOPIFY_CLIENT_ID,client_secret:shopifyClientSecret(),grant_type:'client_credentials'})})).json()).access_token;
-const gql=async(q,v)=>{const r=await fetch(`https://${SHOP}/admin/api/2025-01/graphql.json`,{method:'POST',headers:{'X-Shopify-Access-Token':T,'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v})});const j=await r.json();if(j.errors)throw new Error(JSON.stringify(j.errors).slice(0,300));return j.data};
+// Drosselung: Shopify antwortet unter Last mit THROTTLED. Ohne Warteschleife bricht
+// ein Lauf mitten in der Liste ab (Runde 10, nach 13 von 18 Produkten).
+const gql=async(q,v)=>{for(let i=0;i<8;i++){const r=await fetch(`https://${SHOP}/admin/api/2025-01/graphql.json`,{method:'POST',headers:{'X-Shopify-Access-Token':T,'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v})});const j=await r.json();if(j.errors){if(JSON.stringify(j.errors).includes('THROTTLED')){await new Promise(z=>setTimeout(z,8000));continue}throw new Error(JSON.stringify(j.errors).slice(0,300))}return j.data}throw new Error('8 mal gedrosselt, abgebrochen')};
 const LESEN=`query($h:String!){productByHandle(handle:$h){id title media(first:30){nodes{id preview{image{url}}}}}}`;
 const plan=JSON.parse(fs.readFileSync(path.join(HIER,process.env.PLAN||'plan.json'),'utf8'));
 const sPfad=path.join(HIER,(process.env.PLAN||'plan.json').replace('plan','sicherung'));
