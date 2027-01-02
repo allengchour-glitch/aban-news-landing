@@ -820,3 +820,17 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 233. **Suchwörter gehören als Schlagwort `wort-…` an den Artikel, nicht ins Boost-Feld.** Gemessen am 2. Januar: Schlagwort nach zwei Minuten, Boost-Feld nach 80 Minuten ohne Wirkung. Umlaute im Schlagwort funktionieren.
 234. **Ein übersetztes Merkmal erst am Foto prüfen.** «Off-Shoulder» im Lieferantennamen war bei jedem zehnten Artikel falsch; die Übersetzung machte den Fehler erst sichtbar.
 235. **Steht eine Eigenschaft im Namen, lässt sie sich mit der Bildsuche gegenprüfen:** zwei bis drei englische Sätze für «richtig», drei bis fünf für «falsch», dann nur die Artikel ansehen, bei denen «falsch» gewinnt.
+
+**Teil 43 (ab 20:30 Zürich, 02.01.): Schuhe, Kleider, Taschen und Haustierartikel beim richtigen Namen, Google-Kategorie gegen den Namen**
+
+- **Namen und Texte:** 719 Schuhe, 504 Kleider, 192 Taschen und Tücher, 362 Haustierartikel. Gefunden über seltene Wörter im Namen (`werkzeug/namen/rarliste.py`), dann am Foto angesehen und von Hand geschrieben (`listen/namen/*.txt`). Beispiele: «Kunststoffpflegeschüssel mit schrägen Öffnungen» ist ein schräger Katzennapf, «Hanfseil-Säule» eine Katzenliege als Schaukelpferd, «Hundemütze aus Wollpullover» eine Strickweste, «Rindslederschnur» ein Halsband, «Kopflayer-Geldbörse» ein Portemonnaie, «Halskappe Langarm Jumpsuit» ein Shirt.
+- **Google-Kategorie:** Ein Auszug aller 65 700 Artikel vergleicht das Hauptwort im Namen mit beiden Kategoriefeldern (`gksoll.py`, `gkregel2.py`). 1 526 berichtigt: Hemden standen unter T-Shirts, Blusen unter Hemden, Jeans unter Hosen, Velo- und Motorradtaschen unter Handtaschen, Kühlrucksäcke und Fotorucksäcke unter Rucksäcken.
+- **Tier-Kategorien:** `tier_kat.py` prüft jeden Tierartikel gegen sein Hauptwort. 244 berichtigt, zum Beispiel Halskrausen unter Halsbändern und Hundebetten, die in «Betten, Kratzbäume & Möbel» fehlten.
+- **Auswahl:** 110 Tierartikel mit verständlichen Werten («Zugseilhalsband» → «Halsband und Leine», «Neck 38cm» → «38 cm»).
+
+236. **Namen mit seltenen Wörtern sind die schnellste Liste wörtlicher Übersetzungen.** Ein Wort, das im ganzen Shop nur ein- oder zweimal vorkommt, ist oft Unsinn.
+237. **Nach dem Kürzen eines Textes die Sachangaben zurückholen.** Bei den Schuhen waren Sohle, Absatz und Obermaterial weg; `schuhdaten.mjs` setzt sie aus der Sicherung als «Auf einen Blick» wieder ein. Bei den Tierartikeln zeigt `fakten.py` die Masse vor dem Schreiben.
+238. **Der Satz «Fällt kleiner aus» gehört nur zu Kleidern und Schuhen.** Er stand kurz bei acht Taschen und einem Gürtel, weil sie eine Auswahl «Grösse» haben. `modetext.mjs` lässt ihn dort jetzt weg.
+239. **«Slipper» heisst beim Lieferanten Pantolette, «Hundegehege» Halsband, «Lengthen» lang, «Suit» Set.**
+240. **Bevor ein Artikel aus dem Verkauf geht, mit gleichen Artikeln vergleichen, die bleiben.** Eine Velobrille mit sichtbarer Kamera war kurz gesperrt, obwohl fünf ähnliche Brillen mit Hinweis im Shop stehen; sie ist wieder da. Zurück geht es mit `sperrzurueck.mjs`.
+241. **Shopify-Kategorie und Google-Feld sind zwei Felder.** Bei 1 100 Artikeln nannten sie verschiedene Warengruppen. Immer beide prüfen und beide setzen.

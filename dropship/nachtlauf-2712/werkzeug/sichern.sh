@@ -338,5 +338,14 @@ mkdir -p $Z/werkzeug/namen $Z/werkzeug/bildmodell; cp hl/denglisch.py hl/denglis
 cp hl/mk1_bau.py hl/sf_txt.py $Z/werkzeug/auswahl/
 for f in deng_kf deng4_kf deng_tg wt_test wt_2 sf_mo sf_kf2 wid_kf wid_mo mk1_mo; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 21:15 Zuerich: Schuhe, Kleider, Taschen, Haustier beim richtigen Namen, Google-Kategorie gegen den Namen
+cp ../bildmodell/skripte/merkmal.py ../bildmodell/mk_schuh.json ../bildmodell/mk_tasche.json ../bildmodell/mk_schmuck.json $Z/werkzeug/bildmodell/
+cp hl/mkblatt.py hl/rarliste.py hl/nummerblatt.py hl/wahlblatt.py hl/namebau.py hl/fakten.py hl/optzeig.py hl/gksoll.py hl/gkplan.py hl/gkregel2.py hl/gk3bau.py $Z/werkzeug/namen/
+cp hl/schuhfakt.py schuhdaten.mjs hl/sr_bau.py hl/fm_bau.py hl/ta_bau.py hl/ht_opt.py hl/br_bau.py sperrzurueck.mjs $Z/werkzeug/auswahl/
+cp hl/bulkkat.mjs hl/tier_kat.py $Z/werkzeug/kategorie/
+mkdir -p $Z/listen/namen; cp hl/sr_neu1.txt hl/sr_neu2.txt hl/schuh_neu.txt hl/fm_neu.txt hl/ta_neu.txt hl/ht_neu.txt $Z/listen/namen/
+for f in schuh_mo sr_mo mt_mo sr_tg mt_tg sr_gk tf_eb mt_eb fm_mo fm_tg ta_mo ta_tg gk_all gk2_all gk3_all br_sa br_mo ht_sa ht_on ht_tg; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+[ -f hl/sfk2.json ] && gzip -9 -n -c hl/sfk2.json > $Z/listen/sfk2.json.gz
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

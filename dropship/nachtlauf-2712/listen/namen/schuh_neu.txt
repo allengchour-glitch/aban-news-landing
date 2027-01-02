@@ -1,0 +1,164 @@
+m3|Halbhohe Kindersneaker mit Klettverschluss|Halbhohe Turnschuhe für Kinder aus Kunstleder. Sie werden mit einem breiten Klettriemen geschlossen, die Sohle ist gedämpft.
+m4|Plateau-Sneaker mit Sternen, Grösse 36 bis 44|Sneaker aus Stoff mit aufgenähten Sternen und einer 3 cm dicken Sohle. Sie werden geschnürt; auf den Bändern sitzen bunte Perlen.
+m5|Herrenschuhe mit Doppelschnalle (Monkstraps)|Flache Businessschuhe mit zwei Schnallen statt Schnürsenkeln, in Lederoptik. Sie passen zu Anzug und Chino.
+m6|Barfussschuhe mit Schnellschnürung und Profilsohle|Leichte, flache Schuhe aus dehnbarem Mesh. Die Sohle ist dünn und hat ein Profil mit Zehenform, geschlossen wird mit Kordel und Stopper. Sie eignen sich für Wasser, Strand und Training.
+m9|Leichte Arbeitsschuhe für Herren mit Schnürung|Niedrige Arbeitsschuhe im Sneaker-Stil für Werkstatt und Lager. Keine geprüften Sicherheitsschuhe: Eine Schutzklasse nennt der Hersteller nicht.
+m10|Lederschuhe für Herren mit Klettriemen, Worker-Stil|Halbhohe Schuhe mit breiten, gekreuzten Riemen und Klettverschluss. Die Zehenkappe ist dunkler abgesetzt, die Sohle hat ein Profil. Material laut Hersteller: Rindsleder.
+m11|Halbschuhe für Kinder im Budapester Stil, drei Farben|
+m12|Weiche Babyschuhe mit Klettverschluss|Weiche, biegsame Schuhe für Babys und Kleinkinder, innen gefüttert. Ein breiter Klettriemen hält sie am Fuss.
+m13|Gefütterte Klettschuhe für Kleinkinder|Warme, weiche Schuhe für Kleinkinder mit Klettverschluss und flauschigem Futter.
+m14|Gefütterte Babyschuhe mit Tiergesicht|Warme Babyschuhe aus Plüschstoff mit gesticktem Tiergesicht und weichem Futter. Die Auswahl nennt die Sohlenlänge: Gr. 13 bedeutet 13 cm.
+m15|Gefütterte Schlupfschuhe für Herren, knöchelhoch|Warme Schuhe zum Hineinschlüpfen mit flauschigem Futter und Gummizug an den Seiten. Die Sohle hat ein flaches Profil.
+m16|Schnürschuhe für Herren mit Riemen und Handnaht|Flache Freizeitschuhe aus Mikrofaser mit sichtbarer Naht rund um die Sohle. Sie werden geschnürt und haben zusätzlich einen Klettriemen.
+m20|Schnürschuhe im Bergsteiger-Stil, auch gefüttert|
+m21|Arbeitsschuhe mit Stahlkappe, niedriger Schaft|Leichte Arbeitsschuhe im Sneaker-Stil mit Stahlkappe laut Hersteller. Keine geprüften Sicherheitsschuhe: Eine Schutzklasse nennt der Hersteller nicht.
+m24|Hinten offene Sneaker mit Schnürung für Herren|Sneaker zum schnellen Hineinschlüpfen: vorne geschnürt, hinten offen. Die Seiten sind aus Mesh, die Sohle ist aus Gummi.
+m26|Leichte Mesh-Schuhe für Herren, Strand und Freizeit|Leichte, geschlossene Schuhe aus Mesh mit Schnürung. Sie trocknen nach dem Strand schnell, die Sohle aus EVA dämpft.
+m27|Hinten offene Loafer für Herren, weiss oder bunt|Flache Loafer ohne Fersenteil mit Metallspange. Vorne geschlossen, hinten offen zum Hineinschlüpfen.
+m29|Sandaletten mit Fesselriemen und eckiger Zierschnalle|Sandaletten mit kleinem Absatz, eckiger Spitze und grosser Zierschnalle. Ein Riemen hält sie am Knöchel.
+m30|Flache Mules mit eckiger Spitze und Schleife|Flache Schuhe ohne Fersenteil mit eckiger Spitze. Vorne sitzt eine kleine Schleife mit Zierperlen.
+m31|Flache Slingpumps mit langer, schmaler Spitze|Fast flache Slingpumps: vorne geschlossen und spitz, hinten mit Riemen über der Ferse.
+m32|Schlupfschuhe für Damen mit Klettriemen, 4 cm Sohle|Geschlossene, weiche Schuhe aus Stoff und Kunstleder mit Klettriemen. Die Sohle ist 4 cm dick.
+m34|Ballerinas mit Cut-outs und kleinem Absatz|Flache Schuhe mit gerafften Streifen und offenen Seiten. Der Absatz ist klein, die Spitze geschlossen.
+m35|Ballerinas mit Fesselriemen und Cut-outs, Retro-Stil|Flache Schuhe in Veloursoptik mit geschlossener Spitze, offenen Seiten und einem Riemen um den Knöchel.
+m36|Spitze Sling-Ballerinas in Flechtoptik für Damen|Flache, spitze Schuhe in Flechtoptik. Die Ferse ist offen und wird mit einem verstellbaren Riemen gehalten.
+m38|Slipper für Herren aus Rindsleder mit dicker Sohle|Schuhe zum Hineinschlüpfen mit Gummizug an den Seiten und dicker Profilsohle. Obermaterial laut Hersteller: Rindsleder.
+m40|Mary-Jane-Sneaker mit eckiger Spitze|Flache Sneaker im Ballerina-Stil mit eckiger Spitze, Riemen und Zierschnürung.
+m42|Gefütterte Babystiefel mit Klettverschluss|Warme, halbhohe Stiefel für Babys mit Plüschfutter und Klettverschluss. Die Sohle ist weich und biegsam.
+m49|Schlupfschuhe aus Strick mit weicher Sohle für Damen|Leichte Schuhe aus dehnbarem Strick zum Hineinschlüpfen. Die Sohle ist gedämpft und leicht abgerundet.
+m51|Weisse Mary Janes aus Canvas für Kinder|Weisse Stoffschuhe mit Klettriemen für Schule, Turnen und Auftritte. Die Sohle ist aus Gummi.
+m63|Halbschuhe für Jungen mit Klettverschluss|Flache Halbschuhe mit breitem Klettriemen und Profilsohle.
+m64|Schnürpumps im Brogue-Stil mit Blockabsatz|Geschnürte Schuhe mit Lochmuster, eckiger Spitze und einem 5 cm hohen Blockabsatz. Obermaterial laut Hersteller: Schafleder.
+m65|Overknee-Stiefel mit Stilettoabsatz, dehnbar|Dehnbare Stiefel, die bis über das Knie reichen. Sie sind vorne spitz, der dünne Absatz ist rund 8 cm hoch.
+m67|Zehentrenner mit Schmucksteinen und Fersenriemen|Flache Sandalen mit Zehensteg, blauen Schmucksteinen und einem Riemen an der Ferse.
+m68|Pantoletten mit Korkfussbett für Herren|Flache Pantoletten mit breitem Riemen und geformtem Fussbett in Korkoptik.
+m69|Plateau-Pantoletten mit Klettriemen für Damen|Sommerschuhe mit dicker Profilsohle und verstellbaren Klettriemen, hinten offen.
+m70|Pantoletten mit Kreuzriemen für Herren, Veloursleder|Flache Pantoletten mit zwei gekreuzten, breiten Riemen. Obermaterial laut Hersteller: Veloursleder.
+m71|Riemchensandalen für Mädchen mit Strass|Leichte Sandalen mit funkelnden Riemen, die mit Schnalle oder Klett am Knöchel geschlossen werden.
+m72|Badeschlappen für Herren mit Streifen|
+m73|Plateau-Pantoletten mit Ketten für Damen|Pantoletten mit dicker Sohle und zwei Riemen, die mit Zierketten besetzt sind.
+m74|Pantoletten für Herren aus Rindsleder, weiche Sohle|Flache Sommerschuhe mit breitem Riemen, hinten offen. Obermaterial laut Hersteller: Rindsleder.
+m75|Pantoletten für Herren mit breiten Riemen|Flache Sommerschuhe mit mehreren breiten Riemen, hinten offen.
+m76|Pantoletten für Herren mit Nieten und Schnalle|Flache Sommerschuhe aus Kunstleder mit Nieten und verstellbarer Schnalle.
+m77|Keilpantoletten mit Klettriemen für Damen|Pantoletten mit Keilabsatz und einem breiten Riemen, der mit Klett verstellt wird.
+m78|Sportliche Pantoletten für Herren mit Kordeln|Pantoletten mit Profilsohle und gemustertem Oberteil mit Kordeln, hinten offen.
+m79|Pantoletten aus Rindsleder mit Kreuzriemen für Herren|Flache Sommerschuhe mit gekreuztem Riemen. Obermaterial laut Hersteller: Rindsleder.
+m80|Plateau-Pantoletten mit Pailletten und Keilsohle|
+m81|Plateau-Pantoletten mit gerafftem Riemen|Pantoletten mit dicker, leichter Sohle und einem breiten, gerafften Riemen.
+m82|Pantoletten mit gekreuztem Riemen, Veloursoptik|Flache Pantoletten mit dicker Sohle und gekreuzten, weichen Riemen.
+m83|Weiche Badeschlappen in Haiform|Leichte Badeschlappen aus EVA mit Haigesicht. Es gibt sie mit normaler oder 4 cm dicker Sohle, in Grössen für Damen und Herren.
+m84|Badeschlappen für Herren mit Profilsohle|
+m85|Spitze Mules mit Strass-Schnalle, flach|Flache, spitze Schuhe ohne Fersenteil mit funkelnder Zierschnalle.
+m86|Keilpantoletten mit gekreuzten Riemen|Pantoletten mit Keilsohle und mehreren gekreuzten Riemen.
+m87|Zehentrenner mit 4 cm Keilsohle für Damen|Zehentrenner mit breitem, gewebtem Riemen und einer 4 cm hohen Keilsohle.
+m88|Spitze Mules mit Schleife und Blockabsatz|Spitze Schuhe ohne Fersenteil mit Schleife und kleinem Blockabsatz.
+m89|Clogs für Kinder mit Tiermotiv|Leichte Clogs zum Hineinschlüpfen mit Löchern, Fersenriemen und bunten Ansteckern mit Tiermotiven.
+m101|Basketballschuhe für Kinder und Jugendliche|Knöchelhohe Sportschuhe mit Schnürung und gedämpfter Sohle für Basketball und Turnhalle.
+m102|Knöchelhohe Sportschuhe für Kinder mit Mesh|Knöchelhohe Sportschuhe mit Mesh-Einsätzen und gedämpfter Sohle.
+m114|Sandalen mit Klettriemen für Gross und Klein, 30 bis 45|Leichte Outdoor-Sandalen mit drei Klettriemen und Profilsohle. Es gibt sie von Kindergrösse 30 bis Grösse 45.
+m117|Pantoletten mit Kreuzriemen für Herren|Flache Pantoletten mit zwei breiten, gekreuzten Riemen und weichem Fussbett.
+m118|Loafer mit Leopardenmuster und dicker Profilsohle|Schuhe zum Hineinschlüpfen aus Mikrofaser mit Leopardenmuster, Riemen und dicker Profilsohle. Es gibt sie in den Grössen 36 bis 43.
+m124|Leichte Schlupfschuhe mit Gummizug und Profilsohle|Leichte, flache Schuhe zum Hineinschlüpfen mit Gummischnürung. Die Sohle aus EVA hat ein griffiges Profil.
+m127|Geta: japanische Holzsandalen mit 5,5 cm Absatz|Zehentrenner nach japanischer Art mit einer Sohle aus Massivholz und zwei Stegen. Die Auswahl nennt die Fusslänge in cm.
+m129|Pantoletten für Herren mit breitem Riemen|
+m136|Flache Sneaker mit breiter Zehenbox, Gr. 36 bis 46|Leichte Schuhe aus Strickstoff mit flacher, dünner Sohle und viel Platz für die Zehen.
+m141|Cowboystiefel für Damen in Krokooptik|Halbhohe Westernstiefel mit Ziernähten und Prägung in Krokooptik. Der Absatz ist schräg und rund 4 bis 5 cm hoch.
+s6|Sneaker für Herren mit dicker Sohle, aus Mesh|
+s12|Quasten-Slipper für Herren im britischen Stil|
+s13|Slip-on-Schuhe für Herren in Veloursoptik, flach|Schlichte Schuhe zum Hineinschlüpfen mit heller Sohle und Gummizug an den Seiten.
+s14|Sneaker für Herren mit dicker Sohle, bis Grösse 49|Sneaker in Lederoptik mit dicker, leichter Sohle und Schnürung.
+s15|Hinten offene Slipper für Herren mit Lochmuster|
+s16|Riemchensandalen mit Plateausohle, grosse Grössen|
+s17|Zehentrenner mit hoher Plateausohle|
+s18|Plateau-Sandalen mit gepolsterten Riemen|
+s19|Sportliche Sandalen mit Plateausohle für Damen|
+s20|Keilsandalen mit weicher Sohle und Gummizug|Sandalen mit Keilabsatz und dehnbaren, funkelnden Riemen. Das Fussbett ist gepolstert.
+s21|Outdoor-Sandalen mit Zehenschutz und Schnellzug|Sandalen mit geschlossener Zehenkappe, vielen Riemen und Profilsohle. Der Schnellzug mit Stopper passt sie dem Fuss an.
+s24|Warme Kinderfinken mit Einhorn und Regenbogen|Gefütterte Hausschuhe für Kinder mit gesticktem Einhorn und Regenbogen und weicher Sohle.
+s25|Hinten offene Sneaker mit Plateausohle für Damen|
+s30|Stoffsneaker für Herren mit dicker, heller Sohle|Sneaker aus Canvas mit breiten Schnürsenkeln und dicker, heller Sohle.
+s34|Hinten offene Mokassins mit Schleife für Damen|Flache Schuhe aus Mikrofaser mit Ziernaht und Schleife, hinten offen zum Hineinschlüpfen.
+s35|Mokassins mit Noppensohle für Herren|Flache, weiche Schuhe zum Hineinschlüpfen mit Gumminoppen an der Sohle und Metallspange.
+s36|Sneaker für Herren mit dicker, zweifarbiger Sohle|
+s38|Clogs für Kinder in Autoform mit Licht|Leichte Clogs aus EVA in Form eines Sportwagens. Die Lichter leuchten beim Gehen. Die Auswahl nennt die Sohlenlänge in mm.
+s41|Flache Mules mit Strass und eckiger Spitze|
+s45|Hinten offene Canvas-Schuhe mit Muster für Herren|
+s48|Schnürstiefel für Herren mit dicker Sohle, Retro-Stil|
+s51|Mules mit Blumenmuster, Strass und Blockabsatz|
+s56|Plateau-Mules mit Blockabsatz und Zierkette|Lackschuhe ohne Fersenteil mit grosser Zierkette und einem 8 cm hohen Blockabsatz.
+s59|Stiefeletten mit 10 cm hohem Blockabsatz|
+s60|Riemchensandalen mit Plateausohle|
+s61|Plateau-Sandalen mit Schnallen und Profilsohle|
+s62|Sneaker für Herren mit Gummizug statt Schnürung|
+s64|Mokassins für Herren mit Ziernaht und Schnürung|
+s65|Sandalen mit Klettriemen für Damen, grosse Grössen|
+s66|Laufschuhe aus Mesh mit dicker Sohle|
+s68|Keilpantoletten mit Bastsohle und Strassriemen|Pantoletten mit hohem Keilabsatz in Bastoptik und zwei funkelnden Riemen.
+s69|Sneaker für Herren mit Ethno-Muster und Schriftzug|
+s72|Sneaker aus Mesh mit dicker Sohle, mehrfarbig|
+s76|Keilsandalen mit Bastsohle und Knöchelriemen|
+s80|Canvas-Sneaker mit dicker Sohle und Schnürung|
+s85|Zehentrenner mit hoher Keilsohle|
+s86|Jeans-Mules mit Zierschnalle und kleinem Absatz|Hinten offene Sandaletten aus Jeansstoff mit Nieten, Zierschnalle und dünnem, niedrigem Absatz.
+s87|Keilsandalen mit Bastsohle und Riemen, hoch|
+s88|Riemchensandalen mit Plateau und Blockabsatz|
+s89|Sandaletten mit Blockabsatz, geschlossene Spitze|
+s90|Keilpantoletten mit Glitzerriemen|
+s91|Zehentrenner mit Fersenriemen und flacher Keilsohle|
+s92|Flache Pantoletten mit Zehenriemen in Metallic|Flache Sommerschuhe mit breitem, schrägem Riemen, der den grossen Zeh umfasst.
+s93|Sportliche Sandalen mit Klettriemen und Profilsohle|
+s94|Sportliche Sneaker für Herren mit dicker Sohle|
+s96|Peeptoe-Keilsandalen mit Bastsohle|
+s97|Keilpantoletten mit breitem Riemen|
+s98|Plateau-Sandaletten mit Schleife und Blockabsatz|
+s100|Slip-on-Schuhe für Herren in Veloursoptik, grau|
+s102|Plateau-Sandalen mit Nieten und Reissverschluss|
+s103|Sportliche Plateau-Sandalen mit Klettriemen|
+s104|Espadrilles mit Knöchelriemen und Keilsohle|
+s105|Sneaker für Herren mit dicker Sohle und Kordeln|
+s108|Plateau-Sandalen mit Schnallen und Kreuzriemen|
+s109|Sandaletten mit Blockabsatz und breiten Riemen|
+s110|Plateau-Sandalen mit Schnalle in Schlangenoptik|
+s115|Slip-on-Sneaker aus Mesh mit Keilsohle|
+s116|Wasserschuhe mit Klettriemen, elastisch|
+s117|Römersandalen mit Plateausohle|
+s118|Plateau-Sandalen mit Schnallen, hinten Reissverschluss|
+s120|Zehentrenner mit Schmucksteinen und Keilsohle|
+s121|Chunky-Sneaker aus Mesh mit dicker Sohle|
+s122|Plateau-Sandalen mit vielen Schnallen, Gothic-Stil|
+s124|Plateau-Sandalen mit Fesselriemen|
+s126|Quasten-Slipper für Herren in Veloursoptik|Schuhe zum Hineinschlüpfen mit zwei Quasten, heller Ziernaht und flacher Gummisohle.
+s128|Sneaker für Herren mit dicker Profilsohle, Schnürung|
+s129|Bunte Sneaker für Herren mit dicker Sohle|
+s130|Peeptoe-Sandaletten mit Keilabsatz und Fersenriemen|
+s131|Stiletto-Sandaletten mit Riemchen und Plateau|
+s132|Keilpumps mit Pfauenmuster an der Ferse|Geschlossene Schuhe mit hoher, durchgehender Keilsohle. An der Ferse sitzt ein Einsatz mit Pfauenfedern-Muster.
+s135|Wasserschuhe für Damen und Herren mit Schnellzug|
+s138|Plateau-Loafer für Damen mit Profilsohle|
+s140|Satin-Mules mit Pfingstrosen-Stickerei|
+s142|Clogs aus Leinen mit Blumenstickerei, dicke Sohle|Hinten offene Schuhe aus Leinenstoff mit gestickten Blumen und dicker, leichter Sohle.
+s145|Pantoletten mit breitem Riemen und eckiger Spitze|
+s146|Weiche Plateau-Pantoletten für Damen mit Nieten|Pantoletten mit weichem, breitem Riemen und dicker Sohle mit kleinen Nieten am Rand.
+s147|Flache Pantoletten mit grosser Zierschnalle|Flache Pantoletten mit eckiger Spitze und breitem Riemen mit Zierschnalle, auch mit Leopardenmuster.
+s148|Outdoor-Sandalen für Herren mit Zehenschutz|
+s149|Sandalen für Herren in Krokooptik, vorne offen|
+s151|Hausschuhe in Haiform mit herausnehmbarem Futter|
+s156|Plüsch-Hausschuhe für Kinder in Kätzchenform|Warme Hausschuhe aus Plüsch mit Ohren und aufgesticktem Gesicht.
+s163|Sandalen für Herren mit Klettriemen|
+s165|Flache Mules mit Spitze und Schleife|
+s167|Badeschlappen mit breitem Riemen|
+s168|Gestrickte Mules für Damen, flach|
+s169|Hinten offene Loafer für Herren mit Metallspange|
+s170|Hinten offene Clogs für Herren in Lederoptik|
+s175|Hinten offene Halbschuhe für Herren mit Schnalle|
+s176|Sandalen für Herren mit Gummizug, vorne offen|
+s177|Kreuzriemen-Sandalen mit flacher Keilsohle|
+s185|Spitze Ballerinas in Schlangenoptik, bunt|Flache, spitze Schuhe mit buntem Muster in Schlangenoptik.
+s186|Hinten offene Slipper für Herren in Flechtoptik|
+s187|Slip-on-Sneaker für Herren mit Strickschaft|
+s188|Schnürsandalen mit Plateausohle|
+s190|Ballerinas mit Plateausohle, rund|
+s192|Clogs in Flechtoptik mit Korkfussbett für Herren|Hinten offene Schuhe aus Kunstleder mit breiten, verflochtenen Riemen und geformtem Fussbett.
+s193|Plateau-Stiefeletten mit Schnalle für Damen|
+s203|Pantoletten mit zwei Schnallen und Korkfussbett|Flache Pantoletten mit zwei verstellbaren Riemen und geformtem Fussbett in Korkoptik.
+s206|Sneaker mit dicker Sohle in Schwarz-Weiss|

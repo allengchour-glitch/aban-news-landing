@@ -1,0 +1,9 @@
+[{"n":"stiefel","ty":"[Ss]chuh","rx":"Stiefel|Boots|Stiefelette","ja":["a pair of boots","ankle boots","a high boot"],"nein":["a pair of sandals","a pair of sneakers","a pair of pumps with high heels","a pair of slippers","a pair of loafers"]},
+{"n":"sandalen","rx":"[Ss]andale|Sandalette|Zehentrenner","ja":["a pair of sandals with straps","open toe sandals","flip flops"],"nein":["a pair of sneakers","a pair of boots","a pair of closed pumps","a pair of closed ballet flats","a pair of loafers"]},
+{"n":"sneaker","rx":"Sneaker|Turnschuh","ja":["a pair of sneakers","a sports shoe with laces"],"nein":["a pair of sandals","a pair of leather dress shoes","a pair of high heel pumps","a pair of winter boots","a pair of slippers","a pair of ballet flats"]},
+{"n":"pumps","rx":"Pumps|High Heels|Stiletto","ja":["a pair of pumps with high heels","a high heel shoe"],"nein":["a pair of flat shoes","a pair of sneakers","a pair of boots","a pair of slippers"]},
+{"n":"haus","rx":"Hausschuh|Pantoffel|Finken","ja":["a pair of slippers","fluffy house slippers","indoor slippers"],"nein":["a pair of sneakers","a pair of high heel shoes","a pair of boots","a pair of leather dress shoes"]},
+{"n":"loafer","rx":"Loafer|Mokassin|Slipper","ja":["a pair of loafers","slip-on moccasins","slip-on shoes without laces"],"nein":["a pair of sandals","a pair of boots","shoes with laces","a pair of high heel pumps"]},
+{"n":"kinder","rx":"Kinder|Mädchen|Jungen|Baby","ja":["children's shoes","small kids shoes","baby shoes"],"nein":["men's leather shoes","women's high heel shoes","adult men's sneakers"]},
+{"n":"herren","rx":"für Herren|Herren-|Herrens","ja":["men's shoes"],"nein":["women's high heel shoes","women's sandals with heels","children's shoes","girl's shoes"]},
+{"n":"damen","rx":"für Damen|Damen-|Damens","ja":["women's shoes","ladies shoes"],"nein":["men's dress shoes","men's work boots","children's shoes"]}]

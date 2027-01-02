@@ -643,3 +643,68 @@ Nagellampe mit «Manicurist recommends nail light **therapy** machine» (Aushär
 Gellack, keine Gesundheitsaussage; die Fachempfehlung ist unbelegt, aber harmlos) ·
 Hundetragetuch mit «Beauty/**Medical** Assistance» (Tragehilfe zum Tierarzt) ·
 Gesichtsgerät mit «5 COLORS LED **PHOTON THERAPY**» auf der Verpackung.
+
+---
+
+# Nachtrag 2.1.2027 abends: die 59 weichen Treffer sind angesehen — NULL-BEFUND
+
+Die Akte liess offen, dass Treffer mit **weichen** Wörtern («collagen», «whitening») nie
+einzeln beurteilt wurden. Das ist jetzt nachgeholt: alle 65 692 aktiven Produkte gegen elf
+weiche Wirkwörter gelesen, **jede Fundstelle im Satzzusammenhang angesehen**.
+
+| Wort | Treffer |
+|---|---:|
+| lifting-effekt | 18 |
+| aufhellend | 14 |
+| anti-falten | 8 |
+| collagen | 8 |
+| verjüngt | 6 |
+| faltenfrei | 3 |
+| whitening | 2 |
+| zellerneuerung | 1 |
+
+**59 verschiedene Produkte. Kein einziger Fall rechtfertigt einen Eingriff.**
+
+## Warum die rohe Zahl nichts wert war
+Ein grosser Teil der Treffer ist **gar keine Kosmetik**:
+
+| Produkt | Wort | was es wirklich heisst |
+|---|---|---|
+| Kurzarm-Top | anti-falten | **knitterfrei** (Stoff) |
+| Retro-Arbeitshose | faltenfrei | ebenso |
+| Boots-Lenkrad, 32 cm | verjüngt | die **Form** verjüngt sich |
+| Nahtloser Body Shaper | lifting-effekt | Formwäsche, optisch |
+
+→ Wieder dasselbe Muster wie bei der Markenliste (dort waren 2 968 von 5 239 Treffern die
+Farbe «Braun»): **ein Wortfilter über einen gemischten Katalog misst zur Hälfte etwas
+anderes als gemeint.**
+
+## Die Kosmetikfälle, beurteilt
+Was übrig bleibt, ist **übliche, zulässige Kosmetikwerbung**: «aufhellendes Rouge»
+(Farbe), «Matt, aufhellend und farbgebend» (Lidschatten), «Arbutin wirkt aufhellend»
+(Wirkstoff, kosmetisch zulässig), «Anti-Falten-Creme» (in CH und EU verbreiteter,
+zulässiger Anspruch), «fühlt sich straffer und verjüngt an» (bewusst abgeschwächt),
+«regt die Zellerneuerung an» bei einem Mikrodermabrasionsgerät (physikalisch zutreffend,
+Peeling tut genau das).
+
+**Was fehlt, ist entscheidend: der Krankheitsbezug.** Die harten Treffer dieser Akte hiessen
+«Relief Phlebitis Angiitis», «Therapie», «Hautverjüngung» als Behandlung. Nichts davon
+kommt hier vor.
+
+→ **Die Trennlinie ist damit schärfer: Nicht das Wort entscheidet, sondern ob eine Krankheit
+oder eine Behandlung benannt wird.** «Aufhellend» ist in einem Rouge eine Farbe, in einer
+Creme ein zulässiger Pflegeanspruch und erst dann ein Problem, wenn daneben eine Diagnose
+steht.
+
+**Nichts geändert, nichts gesperrt.** Ein Null-Befund, der 59 Produkte vor einem unnötigen
+Eingriff bewahrt.
+
+## ⚠️ Das schliesst die offene Zeile dieser Akte NICHT
+Weiter oben steht unter «Offen»: «Die **68 Treffer mit weichem Wort** sind nie angesehen
+worden.» Diese 68 sind **Funde in BILDERN**, aus der Texterkennung. Geprüft wurden hier
+**Titel und Beschreibung** — andere Fundstellen, andere Menge. Die 68 Bildtreffer bleiben
+offen, und sie zu prüfen ist schwerer als gedacht: die Texterkennung liest auf schräg
+liegenden Verpackungen kaum etwas (`dropship/ocr-grenze-0201/`).
+
+→ **Eine Zahl, die gleich klingt, ist nicht dieselbe Menge.** Beinahe hätte ich eine offene
+Zeile als erledigt gemeldet, weil «59 weiche Treffer» wie «68 weiche Treffer» aussah.
