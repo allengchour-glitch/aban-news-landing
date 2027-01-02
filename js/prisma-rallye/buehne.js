@@ -147,7 +147,7 @@
     B.tick = function (dt, z, alpha) {
       B.zeit += dt; B.dt = dt; U.t.value = B.zeit; U.puls.value *= M.exp(-dt * 6); U.linie.value = BH * PR * 1.1; if (B.takt) { B.takt(dt); }
       z.karts.forEach(function (k, i) { if (karts[i]) setze(dt, k, karts[i], alpha === undefined ? 1 : alpha, z); }); if (marke) { var mk = karts[B.ich] || karts[0]; if (mk) { marke.visible = !!mk.sicht; marke.position.set(mk.x, mk.y + 3.15 + M.sin(B.zeit * 3.2) * 0.16, mk.z); marke.rotation.y = B.zeit * 2.4; } } var e = karts[B.ich] || karts[0]; if (e) U.held.value[0].set(e.x, e.y + 0.5, e.z);
-      kamera(dt, z); A.tick(dt, B.zeit, z, kam.position); flug(z); E.tick(dt);
+      kamera(dt, z); A.tick(dt, B.zeit, z, kam.position, kam); flug(z); E.tick(dt);
     };
     B.male = function () { G.male(scene, kam); };
     B.punkt = function (i, hoch) { var a = karts[i]; v3.set(a.x, a.y + (hoch || 2.6), a.z).project(kam); return { x: (v3.x + 1) / 2 * BW, y: (1 - v3.y) / 2 * BH, da: v3.z < 1 && M.abs(v3.x) < 1.1 && M.abs(v3.y) < 1.1, fern: kam.position.distanceTo(karts[i].K.g.position) }; };
