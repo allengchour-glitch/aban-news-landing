@@ -1,0 +1,5 @@
+import {g} from '../tk/g.mjs';
+async function q(s){const d=await g('query($q:String!){shopifyqlQuery(query:$q){parseErrors tableData{rows}}}',{q:s});const r=d.shopifyqlQuery;if(r.parseErrors?.length){console.log('FEHLER',JSON.stringify(r.parseErrors).slice(0,300));return []}return r.tableData?.rows||[]}
+const M='sessions, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout';const z=r=>`${r.sessions} | Korb ${r.sessions_with_cart_additions} | Kasse ${r.sessions_that_reached_checkout} | Kauf ${r.sessions_that_completed_checkout}`;
+for(const [n,w] of [['utm chatgpt.com',"utm_source = 'chatgpt.com'"],['Herkunft chatgpt',"referrer_name = 'chatgpt'"],['google',"referrer_name = 'google' AND session_country = 'Switzerland'"]]){console.log('##',n);for(const r of await q(`FROM sessions SHOW ${M} WHERE ${w} GROUP BY week SINCE -84d UNTIL today ORDER BY week`))console.log(r.week,z(r))}
+console.log('## Tage utm');for(const r of await q(`FROM sessions SHOW ${M} WHERE utm_source = 'chatgpt.com' GROUP BY day SINCE -24d UNTIL today ORDER BY day`))console.log(r.day,z(r));

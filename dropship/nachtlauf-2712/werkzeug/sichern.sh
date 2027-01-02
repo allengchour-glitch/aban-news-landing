@@ -154,7 +154,7 @@ for f in erstbild-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/
 mkdir -p $Z/werkzeug/auswahl
 for f in mischgr.py mischles.mjs mischfix.mjs usopt.mjs usplan.py codeputz.py codeputz2.py uhrwerte.py wortwerte.py zollfix.mjs plugpruef.mjs einmalig.py; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
 [ -f varstapel.py ] && cp varstapel.py $Z/werkzeug/titelfotos/
-for f in ew1_tit.json ew2_tit.json ew3_tit.json ewf_tit.json ewn_tit.json lg_tit.json mg1_tit.json tm_tit.json ewopt_opt.json cp_opt.json cp2_opt.json us_opt.json uhr_opt.json wort_opt.json zoll_opt.json nurgr_opt.json lg_opt.json ew_tags.json mg_tags.json lg_erst.json eb5.json tm_plan.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in ew1_tit.json ew2_tit.json ew3_tit.json ewf_tit.json ewn_tit.json lg_tit.json mg1_tit.json tm_tit.json ewopt_opt.json cp_opt.json cp2_opt.json us_opt.json uhr_opt.json wort_opt.json zoll_opt.json nurgr_opt.json lg_opt.json ew_tags.json mg_tags.json lg_erst.json tm_plan.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in optname-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 for f in mischvar.json mischvar4.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 rm -f $Z/sicherung/liste-klein20.json; (cd $Z && git checkout -- sicherung/liste-kl_kat.json sicherung/liste-kl_tit.json)
@@ -194,5 +194,13 @@ cp titelregel.mjs titelstand.mjs herausgefallen.py menulos.mjs regelplus.mjs $Z/
 for f in mcq_tit.json mcq_on.json mcq_eb.json mc_kat.json mc_tag.json mc_tag2.json bw45.json hg_tag.json hg_tit.json ko_tit.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 [ -f regel-vorher.jsonl ] && cp regel-vorher.jsonl $Z/sicherung/
 for f in va47; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
+# Ergaenzung 02.01. gegen 04:00 Zuerich: Landeseiten, alte Adressen, Franzoesisch, 24 Kategorien (na), falsch benannte Artikel
+mkdir -p $Z/werkzeug/landeseiten $Z/werkzeug/franzoesisch $Z/werkzeug/wahrheit
+for f in umleitall.mjs umleitziel.py umleitziel2.py umleitsetz.mjs totland.mjs landpr.mjs gpt14.mjs trichter.mjs gptwoche.mjs melden.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in sprachen.mjs frbesucht.mjs frsetz.mjs fr_wieder.mjs; do [ -f $f ] && cp $f $Z/werkzeug/franzoesisch/; done
+for f in widerspruch.py faktn.py pinfo.mjs nbtext.mjs artereig.mjs optliste.mjs cjfarb.mjs zweibild.py; do [ -f $f ] && cp $f $Z/werkzeug/wahrheit/; done
+for f in tierpruefung.py tpblatt.py; do [ -f ../bildmodell/skripte/$f ] && cp ../bildmodell/skripte/$f $Z/werkzeug/wahrheit/; done
+for f in umleitneu.json umleit7.json umleit20.json lpq_tit.json lpq_on.json lpq_eb.json bw46.json lpr_tit.json fr1.json fr2.json fr_recht.json naq_tit.json naq_on.json naq_eb.json bw47.json na_tag.json na_tag2.json ef5_eb.json efpq_tit.json efpq_eb.json tpq_tit.json tpq_on.json tpq_eb.json bw48.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in va48 va49 va50; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

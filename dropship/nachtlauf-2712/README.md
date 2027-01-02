@@ -485,3 +485,24 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 104. **Widersprechen sich Foto und Bestellnummer, keine Wahl anbieten.** Beim Glockenwecker zeigte die Nummer «RM» (römisch) arabische Ziffern: eine Ausführung, und im Text steht, dass beides kommen kann.
 105. **Umbenennen löscht die französische Übersetzung.** So ist `kleinfix.mjs` gebaut, weil ein neuer Name meist einen falschen alten ersetzt. Bleibt der Sinn gleich (Kostüme), `FR_BEHALTEN=1` setzen: Die Texte werden mit dem neuen Fingerabdruck wieder eingetragen. 67 geprüfte Texte fehlten nach der ersten Hälfte, sie stehen wieder (`fr_wieder.mjs`).
 106. **Alte Vorlagen tragen alte Angaben.** Die französischen Kostümtexte im Repo nannten noch «2 à 3 jours», live galten längst 5 bis 20 Werktage. Vor dem Wiedereinspielen mit dem Live-Text vergleichen; die Vorlage ist berichtigt.
+
+**Teil 22 (ab 03:00 Zürich, 02.01.): Wo Leute wirklich landen, alte Adressen, Französisch, falsch benannte Artikel**
+
+- **Gemessen:** Die grossen Besucherzahlen seit dem 14.12. sind Maschinen. Aus der Schweiz kamen in 30 Tagen 71 Warenkörbe, 43 begonnene Kassen und 17 Käufe. ChatGPT schickte in 14 Tagen 218 Besuche auf 163 Adressen: 10 Warenkörbe, 2 Käufe. Werkzeuge: `trichter.mjs`, `gptwoche.mjs`, `gpt14.mjs`, `landpr.mjs`.
+- **Landeseiten:** 81 Artikel, auf denen ChatGPT und Google Leute absetzen, von Hand am Foto und am Datenblatt geprüft und neu geschrieben.
+- **Alte Adressen:** 722 Weiterleitungen gelöschter Artikel führten auf «alle Produkte». Sie führen jetzt in die passende Kategorie (`umleitziel.py` schlägt vor, `umleitsetz.mjs` setzt). 26 besuchte Adressen ohne Weiterleitung haben jetzt eine.
+- **Bing:** 14 631 geänderte Adressen gemeldet (`melden.mjs`, IndexNow). ChatGPT sucht über Bing.
+- **Französisch:** `/fr/`-Seiten von Artikeln und Kategorien stehen auf `noindex`, nur rund 0,5 % der Artikel haben einen französischen Namen. Besucher auf Französisch legen trotzdem öfter in den Warenkorb (8 % gegen 5,7 %). 31 besuchte Seiten sind übersetzt. Der ganze Katalog ginge gratis mit Shopifys eigener App, das braucht einen Klick des Besitzers.
+- **24 weitere Kategorien:** 213 Namen, 222 Texte, 97 lesbare Auswahllisten, 3 Artikel auf Entwurf.
+- **Titelfotos:** fünfter Vergleich mit dem Lieferantenfoto, 479 Titelfotos zeigen jetzt die gelieferte Ausführung (`listen/ef5_eb.json.gz`).
+- **Falsch benannt:** 67 Artikel, deren Name dem Datenblatt der gelieferten Ausführung widersprach («28 cm» bei einer 24er Pfanne, «Roboter-Katze» bei einem Hund), und 93, deren Name ein falsches Tier oder eine falsche Blume nannte. Werkzeuge: `wahrheit/widerspruch.py` (Name gegen Lieferantenname der Ausführung), `wahrheit/tierpruefung.py` (Name gegen Titelfoto, mit dem Bildmodell).
+
+107. **Zuerst nachsehen, wo Leute landen.** Eine Stunde an den 81 Landeseiten ist mehr wert als eine Nacht an Artikeln ohne Besuch. Die Besucherzahl allein täuscht: nach Warenkorb und Land filtern.
+108. **«Alle Produkte» ist eine Sackgasse.** Wer einen alten Artikel sucht, will etwas Ähnliches. Weiterleitungen gehören in die passende Kategorie, und ihr Ziel darf selbst keine Weiterleitung sein.
+109. **Nach dem Umbenennen Bing Bescheid geben.** Sonst zeigt ChatGPT wochenlang den alten Namen.
+110. **Der Name des Lieferanten für die Ausführung verrät Teile:** «Pillowcase» (nur Bezug), «Bare Unit» (ohne Akku), «Lamps» (nur die Beleuchtung zum Bausatz), «Handle» (nur der Griff), «without» (fehlt etwas). Der Artikelname des Lieferanten nennt dagegen oft das ganze Set.
+111. **Das Bildmodell findet falsche Tiere und Blumen zuverlässig, falsche Farben nicht.** Gesucht wird nach «ein Foto von einem Hirsch» gegen alle anderen Tiere; Treffer mit grossem Abstand immer auf einer Tafel ansehen, rund zwei Drittel waren echt.
+112. **Übersetzungsfallen:** «self-hi» bei Tierspielzeug heisst «spielt von allein», nicht «selbsterwärmend». «Palm» bei Broschen ist die Hand, nicht die Palme. «Catapult Squirrel» ist ein Wurfspielzeug mit Eichhörnchen.
+113. **Paar oder Stück, Set oder Einzelteil:** «Anti-Rutsch-Keile» war ein einzelner Keil, «Strampler» ein Dreierpack. Zahl und Gewicht im Datenblatt entscheiden.
+114. **Ein Gerät als «Set» enthält oft Kosmetik ohne Zutatenliste.** Die Auswahl «Set» oder «Suit» bei Schönheitsgeräten ansehen und abschalten.
+115. **Fotos von Motiven, die es nicht gibt, entfernen.** Die Pinguin-Socken zeigten Kuh, Panda und Schwein; bestellbar ist nur der Pinguin.
