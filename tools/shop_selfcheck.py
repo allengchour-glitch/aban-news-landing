@@ -29,6 +29,7 @@ import os
 import sys
 import re
 import urllib.error
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -54,9 +55,10 @@ def shoppreis(text):
     return cents, waehrung
 
 
-def preisfehler(catalog, produkte):
+def preisfehler(catalog, produkte, *, site=None, englisch=False):
     """Gespeicherten Shop-Export mit dem Katalog vergleichen, ohne Kontozugriff."""
     katalog = {k['slug']: k for k in catalog}
+    anzahl = Counter(k['slug'] for k in catalog)
     fehler = []
     for p in produkte:
         slug = p.get('slug')
@@ -66,6 +68,15 @@ def preisfehler(catalog, produkte):
         if not p.get('buy'):
             continue  # Kein kaufbares Angebot; bisherige Hinweisregel bleibt.
         k = katalog[slug]
+        if anzahl[slug] != 1 or k.get('available', True) is not True or p.get('available', True) is not True:
+            fehler.append(f"Produkt {slug}: Kaufziel ohne eindeutige freigegebene Quelle")
+            continue
+        if slug == 'notfall-ordner':
+            from automation.stripe_sync import notfall_angebot_passt
+            if (englisch or p.get('bundle') or p.get('title') != k.get('title') or p.get('price') != '€19'
+                    or not notfall_angebot_passt(k, (site or REPO) / 'notfall-ordner.html')):
+                fehler.append("Notfall-Ordner: Kaufziel passt nicht zur deutschen Einzelausgabe")
+                continue
         if type(k.get('price_cents')) is not int or not isinstance(k.get('currency'), str):
             fehler.append(f"Produkt {slug}: Preiszuordnung nicht prüfbar")
         elif shoppreis(p.get('price')) != (k['price_cents'], k['currency'].lower()):
@@ -258,7 +269,7 @@ def main(deploy=False, vorschau=False, stripe_link=None, stripe_kaufziele=False)
     sp = site / "data" / "shop-products.json"
     live = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else []
     live_slugs = {p["slug"] for p in live}
-    fail.extend(preisfehler(catalog, live))
+    fail.extend(preisfehler(catalog, live, site=site))
     belegte_ziele = set()
     fail.extend(kaufzielfehler(live, REPO / 'data/stripe-state.json', belegte_ziele))
     # Englischer Export hat einen eigenen Katalog und darf keine DE-Zuordnung erben.
@@ -267,7 +278,7 @@ def main(deploy=False, vorschau=False, stripe_link=None, stripe_kaufziele=False)
     if en_cat.exists() and en_shop.exists():
         en_catalog = json.loads(en_cat.read_text(encoding='utf-8'))
         englisch = json.loads(en_shop.read_text(encoding='utf-8'))
-        fail.extend(preisfehler(en_catalog, englisch))
+        fail.extend(preisfehler(en_catalog, englisch, site=site, englisch=True))
         fail.extend(kaufzielfehler(englisch, REPO / 'data/stripe-state-en.json', belegte_ziele))
     elif ausgabe:
         fail.append("Englischer Kit-Katalog oder Shop-Export fehlt")
@@ -349,6 +360,5 @@ if __name__ == "__main__":
     modus.add_argument("--stripe-link", metavar="SLUG", help="Einen angebotenen Link bei Stripe nur lesen")
     modus.add_argument("--stripe-kaufziele", action="store_true", help="Alle angebotenen Links bei Stripe nur lesen")
     args = parser.parse_args()
-    if args.stripe_link is not None or args.stripe_kaufziele:
-        sys.path.insert(0, str(REPO))
+    sys.path.insert(0, str(REPO))
     sys.exit(main(**vars(args)))

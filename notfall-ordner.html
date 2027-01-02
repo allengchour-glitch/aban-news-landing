@@ -187,8 +187,13 @@ for (const knopf of document.querySelectorAll('[data-kopie]')) {
   }
   if (Object.keys(config).some(k => k !== 'NOTFALL_BUY_URL' && gleicherLink(config[k]))) return;
   try {
-    const angebot = JSON.parse(document.getElementById('ordner-produkt').textContent).offers;
-    const preis = document.querySelector('.buybox .price').firstChild.nodeValue.trim();
+    const produkte = document.querySelectorAll('#ordner-produkt');
+    const preise = document.querySelectorAll('.buybox .price');
+    if (produkte.length !== 1 || preise.length !== 1) return;
+    const produkt = JSON.parse(produkte[0].textContent);
+    const angebot = produkt.offers;
+    if (produkt['@type'] !== 'Product' || angebot['@type'] !== 'Offer') return;
+    const preis = preise[0].firstChild.nodeValue.trim();
     if (angebot.priceCurrency !== 'EUR' || angebot.price !== '19' || preis !== angebot.price + ' €') return;
     const antwort = await fetch('/data/shop-products.json', {cache:'no-cache', signal:AbortSignal.timeout(8000)});
     if (!antwort.ok || antwort.redirected) return;
@@ -196,6 +201,7 @@ for (const knopf of document.querySelectorAll('[data-kopie]')) {
     if (!Array.isArray(liste) || liste.some(p => !p || typeof p.slug !== 'string' || typeof p.buy !== 'string')) return;
     const ordner = liste.filter(p => p.slug === 'notfall-ordner');
     if (ordner.length !== 1 || ordner[0].buy !== ziel || ordner[0].price !== '€' + angebot.price) return;
+    if (ordner[0].bundle || ('available' in ordner[0] && ordner[0].available !== true)) return;
     if (typeof ordner[0].title !== 'string' || !ordner[0].title.trim()) return;
     if (liste.some(p => p.slug !== 'notfall-ordner' && gleicherLink(p.buy))) return;
     document.getElementById('checkout').href = ziel;

@@ -1,5 +1,27 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Notfall-Ordner vor dem Stripe-Abgleich prüfen
+
+GEMESSEN am 02.01.2027 mit Testkatalog und simulierten Stripe-Antworten.
+Der Abgleich akzeptierte für den deutschen Ordner auch 19 CHF oder
+29 EUR. Eine leere Währung stoppte den Lauf. Bei abweichendem Altpreis
+versuchte er einen neuen Preis anzulegen. Jetzt prüft er vor dem Aufruf
+die Einzelausgabe, den sichtbaren und den hinterlegten Preis von 19 EUR,
+die Rückkehrseite und das gespeicherte Ziel. Bei Widerspruch bleibt der
+Status erhalten und die übrigen Artikel laufen weiter. Die Shopprüfung
+weist aktive Kaufziele mit gesperrter oder doppelter Quelle zurück.
+
+GEMESSEN lokal. Alle 52 bisherigen Kaufziele blieben beim Export gleich.
+Der Kaufknopf blieb bei gesperrter Testkarte verborgen. Nach Korrektur
+gelang der simulierte Download auch nach einem abgebrochenen Versuch.
+
+Zum Wiederanlauf die gemeldete Abweichung an der Quelle klären.
+`python3 -B -m unittest discover -s tools -p 'test_shop_availability.py'`
+und `node tools/pruefe_notfall_kaufziel.mjs` erneut ausführen. Vor dem
+Direktkauf fehlen die Katalogfreigabe und ein eigener bestätigter
+Stripe-Link mit Rückkehr zu `/danke-kit.html`. Für die Kontrolle nach
+Freigabe nur `kaufziele-pruefen` verwenden. Die Anfrage bleibt verfügbar.
+
 ## Deutscher Notfall-Ordner im geschützten Paketbau
 
 GEMESSEN am 01.01.2027 mit einem privaten Testkatalog. Der frühere

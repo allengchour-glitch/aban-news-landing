@@ -52,10 +52,11 @@ class ShopVerfuegbarkeitTest(unittest.TestCase):
                                 'cents': 1200, 'currency': 'eur'},
         }
 
-    def run_sync(self, key='sk_demo_not_real', api=None):
+    def run_sync(self, key='sk_demo_not_real', api=None, danke='/danke-kit.html'):
         self.catalog.write_text(json.dumps(self.products))
         self.state.write_text(json.dumps(self.old_state))
-        argv = ['stripe_sync.py', '--catalog', str(self.catalog), '--state', str(self.state), '--out', str(self.out)]
+        argv = ['stripe_sync.py', '--catalog', str(self.catalog), '--state', str(self.state), '--out', str(self.out),
+                '--danke', danke]
         env = {'STRIPE_API_KEY': key, 'DOWNLOAD_SALT': 'nur-demo-salt'}
         with patch('sys.argv', argv), patch.dict(os.environ, env, clear=True), \
              patch.object(sync, 'stripe', side_effect=api or AssertionError('Kein Stripe-Schreibaufruf im Test')) as write_api, \
@@ -66,6 +67,91 @@ class ShopVerfuegbarkeitTest(unittest.TestCase):
                 write_api.assert_not_called()
             read_api.assert_not_called()
         return {p['slug']: p for p in json.loads(self.out.read_text())}
+
+    def notfall(self, **werte):
+        self.products[0] = {'slug': 'notfall-ordner', 'title': 'Der Notfall-Ordner',
+                            'standalone': True, 'price_cents': 1900, 'currency': 'eur', **werte}
+        return self.products[0]['slug']
+
+    def kein_ordner(self, **optionen):
+        result = self.run_sync(**optionen)
+        self.assertNotIn('notfall-ordner', result)
+        self.assertEqual(result['en-demo-branche']['buy'], self.old_state['en-demo-branche']['link'])
+        self.assertEqual(json.loads(self.state.read_text()), self.old_state)
+
+    def test_notfall_vor_stripe_und_status_export_pruefen(self):
+        for daten in ({'currency': 'chf'}, {'currency': None}, {'price_cents': 2900},
+                      {'price_cents': 1900.5}, {'price_cents': '1900'}, {'price_cents': True},
+                      {'title': '  '}, {'standalone': False}, {'standalone': 'true'}, {'bundle': True}):
+            with self.subTest(daten=daten):
+                self.notfall(**daten)
+                self.kein_ordner()
+                self.kein_ordner(key='')
+        for feld in ('currency', 'price_cents', 'standalone', 'title'):
+            self.notfall()
+            del self.products[0][feld]
+            self.kein_ordner()
+        self.notfall()
+        self.kein_ordner(danke='/en/danke-kit.html')
+        self.products.append(dict(self.products[0]))
+        self.kein_ordner()
+
+    def test_notfall_seite_und_sichtbarer_einmalpreis_mussen_zum_knopf_passen(self):
+        self.notfall()
+        page = self.root / 'notfall-ordner.html'
+        source = (ROOT / page.name).read_text()
+        with patch.object(sync, 'REPO', self.root):
+            self.kein_ordner()
+            for alt, neu in (('19 €<small>', '19 EUR<small>'), ('19 €<small>', '29 €<small>'),
+                             ('"price": "19"', '"price": "19.00"'), ('"priceCurrency": "EUR"', '"priceCurrency": "CHF"'),
+                             ('id="ordner-produkt"', 'id="fremd"'), ('"@type": "Product"', '"@type": "Service"')):
+                self.assertIn(alt, source)
+                page.write_text(source.replace(alt, neu))
+                self.kein_ordner()
+            page.write_text(source + source)
+            self.kein_ordner()
+
+    def test_notfall_keine_umstellung_eines_abweichenden_altstatus(self):
+        slug = self.notfall()
+        for cents, waehrung in ((2900, 'eur'), (1900, 'chf'), ('1900', 'eur')):
+            self.old_state[slug] = dict(self.old_state['en-demo-eigen'], cents=cents, currency=waehrung,
+                                        link='https://buy.stripe.com/Demo')
+            self.kein_ordner()
+            self.kein_ordner(key='')
+
+    def test_notfall_eigenes_kaufziel_erforderlich(self):
+        slug = self.notfall()
+        self.old_state['en-demo-branche']['link'] = 'https://buy.stripe.com/Branche'
+        for link in ('', 'https://example.invalid/fremd', 'https://buy.stripe.com/Branche'):
+            self.old_state[slug] = dict(self.old_state['en-demo-eigen'], link=link)
+            self.kein_ordner()
+            self.kein_ordner(key='')
+
+    def test_notfall_freigabe_und_wiederanlauf_nur_mit_eigenem_rueckweg(self):
+        slug = self.notfall(available=False)
+        self.assertFalse(self.run_sync()[slug]['buy'])
+        self.products[0]['available'] = True
+        aufrufe = []
+
+        def antwort(pfad, parameter, key):
+            aufrufe.append((pfad, dict(parameter)))
+            if pfad == '/payment_links':
+                return demo_link(slug, 'prod_Demo', 'price_Demo', 1900)
+            return {'id': 'prod_Demo' if pfad == '/products' else 'price_Demo'}
+
+        produkt = self.run_sync(api=antwort)[slug]
+        self.assertEqual([p for p, _ in aufrufe], ['/products', '/prices', '/payment_links'])
+        self.assertEqual((aufrufe[1][1]['currency'], aufrufe[1][1]['unit_amount']), ('eur', '1900'))
+        self.assertEqual(aufrufe[2][1]['metadata[slug]'], slug)
+        self.assertEqual(aufrufe[2][1]['after_completion[redirect][url]'],
+                         sync.SITE + '/danke-kit.html?slug=notfall-ordner&session_id={CHECKOUT_SESSION_ID}')
+        self.assertEqual((produkt['price'], produkt['buy']), ('€19', 'https://buy.stripe.com/Demo'))
+        self.old_state = json.loads(self.state.read_text())
+        self.assertEqual(self.run_sync(key='')[slug], produkt)
+        self.notfall(currency='chf')
+        self.kein_ordner()
+        self.notfall()
+        self.assertEqual(self.run_sync()[slug], produkt)
 
     def workbook(self, **werte):
         self.products[0] = {'slug': 'ki-sichtbarkeit-audit', 'title': 'Test-Workbook',

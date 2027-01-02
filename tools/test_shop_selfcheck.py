@@ -188,6 +188,28 @@ class PreisabgleichTest(unittest.TestCase):
     def test_passende_preise_beider_sprachen(self):
         self.assertEqual(self.lauf(), 0)
 
+    def test_kein_aktives_kaufziel_bei_gesperrter_oder_doppelter_quelle(self):
+        for sperre in (False, None, 'true'):
+            self.assertEqual(self.lauf(fehler=lambda c, p, s: c[0].update(available=sperre)), 1)
+            self.assertEqual(self.lauf(fehler=lambda c, p, s: p[0].update(available=sperre)), 1)
+        self.assertEqual(self.lauf(fehler=lambda c, p, s: c.append(dict(c[0]))), 1)
+        self.assertEqual(self.lauf(buy='', fehler=lambda c, p, s: c[0].update(available=False)), 0)
+
+    def test_ordner_auch_bei_passendem_stripe_status_mit_seite_vergleichen(self):
+        kit = dict(slug='notfall-ordner', title='Der Notfall-Ordner', standalone=True, price_cents=1900, currency='eur')
+        karte = dict(slug=kit['slug'], title=kit['title'], price='€19', buy='https://buy.stripe.com/Demo')
+        self.assertFalse(check.preisfehler([kit], [karte]))
+        self.assertTrue(check.preisfehler([dict(kit, price_cents=2900)], [dict(karte, price='€29')]))
+        self.assertTrue(check.preisfehler([kit], [dict(karte, price='EUR 19')]))
+        self.assertTrue(check.preisfehler([kit], [dict(karte, bundle=True)]))
+        self.assertTrue(check.preisfehler([kit], [dict(karte, title='Anderes Produkt')]))
+        self.assertTrue(check.preisfehler([kit], [karte], englisch=True))
+        with tempfile.TemporaryDirectory() as tmp:
+            seite = Path(tmp) / 'notfall-ordner.html'
+            self.assertTrue(check.preisfehler([kit], [karte], site=seite.parent))
+            shutil.copyfile(check.REPO / seite.name, seite)
+            self.assertFalse(check.preisfehler([kit], [karte], site=seite.parent))
+
     def test_vertauschte_ziele_zum_selben_preis(self):
         def tauschen(catalog, products, status):
             catalog.append(dict(catalog[0], slug='zweites'))
