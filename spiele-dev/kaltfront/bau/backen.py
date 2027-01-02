@@ -66,11 +66,23 @@ def entrauschen(a, name='e'):
     bpy.data.scenes.remove(sz); bpy.data.node_groups.remove(ng); os.remove(p); os.remove(q); return b
 
 
-def ecken(o, proben=128):
-    """Licht je Ecke (für Dinge): Farbe je Eckpunkt, linear."""
-    s = bpy.context.scene; me = o.data; c = me.color_attributes.new('Licht', 'FLOAT_COLOR', 'CORNER'); me.color_attributes.active_color = c; _waehlen([o]); backmodus(True)
-    b = s.render.bake; b.use_pass_direct = True; b.use_pass_indirect = True; b.use_pass_color = False; b.target = 'VERTEX_COLORS'; s.cycles.samples = proben; s.cycles.use_denoising = False; t = time.time(); bpy.ops.object.bake(type='DIFFUSE'); backmodus(False)
-    a = np.empty(len(c.data) * 4, np.float32); c.data.foreach_get('color', a); a = a.reshape(-1, 4)[:, :3]; print('Ecken', len(a), round(time.time() - t, 1), 's', 'Mittel', a.mean().round(3), flush=True); return a
+def ecken(o, proben=128, hinein=.12, vor=.006):
+    """Licht je Ecke (für Dinge), linear. Gemessen wird an einem Messnetz: jede Ecke ein Stück zur Flächenmitte gerückt und knapp vor der Fläche.
+    Sonst sitzen die wenigen Ecken einer Kiste alle in dunklen Ritzen und die ganze Seite wird schwarz."""
+    s = bpy.context.scene; me = o.data; nl = len(me.loops); np_ = len(me.polygons); g = lambda q, n, k, z, d=np.float32: (lambda a: (q.foreach_get(n, a), a.reshape(-1, k) if k > 1 else a)[1])(np.empty(z * k, d))
+    co = g(me.vertices, 'co', 3, len(me.vertices)); vi = g(me.loops, 'vertex_index', 1, nl, np.int32); cn = g(me.corner_normals, 'vector', 3, nl); ls = g(me.polygons, 'loop_start', 1, np_, np.int32); lt = g(me.polygons, 'loop_total', 1, np_, np.int32); pn = g(me.polygons, 'normal', 3, np_); pc = g(me.polygons, 'center', 3, np_)
+    pol = np.empty(nl, np.int32); pol[np.concatenate([np.arange(a, a + b) for a, b in zip(ls, lt)]) if (ls != np.arange(np_) * 3).any() else np.arange(nl)] = np.repeat(np.arange(np_), lt)
+    p = co[vi]; d = pc[pol] - p; l = np.linalg.norm(d, axis=1, keepdims=True); q = p + d * np.minimum(.34, hinein / np.maximum(l, 1e-6)) + pn[pol] * vor
+    m = bpy.data.meshes.new('messdinge'); m.vertices.add(nl); m.vertices.foreach_set('co', q.astype(np.float32).ravel()); m.loops.add(nl); m.loops.foreach_set('vertex_index', np.arange(nl, dtype=np.int32)); m.polygons.add(np_); m.polygons.foreach_set('loop_start', ls); m.update(calc_edges=True); m.normals_split_custom_set(cn.tolist())
+    mw = bpy.data.materials.new('messweiss'); mw.use_nodes = True; nt = mw.node_tree
+    for k in list(nt.nodes):
+        if k.type != 'OUTPUT_MATERIAL': nt.nodes.remove(k)
+    w = nt.nodes.new('ShaderNodeBsdfDiffuse'); w.inputs[0].default_value = (1, 1, 1, 1); nt.links.new(w.outputs[0], nt.nodes[0].inputs['Surface']); m.materials.append(mw)
+    x = bpy.data.objects.new('messdinge', m); x.matrix_world = o.matrix_world; bpy.context.collection.objects.link(x)
+    for k in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow', 'visible_volume_scatter'): setattr(x, k, False)
+    c = m.color_attributes.new('Licht', 'FLOAT_COLOR', 'CORNER'); m.color_attributes.active_color = c; _waehlen([x])
+    b = s.render.bake; b.use_pass_direct = True; b.use_pass_indirect = True; b.use_pass_color = False; b.target = 'VERTEX_COLORS'; s.cycles.samples = proben; s.cycles.use_denoising = False; t = time.time(); bpy.ops.object.bake(type='DIFFUSE')
+    c = m.color_attributes['Licht']; a = np.empty(nl * 4, np.float32); c.data.foreach_get('color', a); a = a.reshape(-1, 4)[:, :3].copy(); bpy.data.objects.remove(x, do_unlink=True); print('Ecken', len(a), round(time.time() - t, 1), 's', 'Mittel', a.mean().round(3), flush=True); return a
 
 
 def lichtraum(a, b, weite=1.0, proben=768):

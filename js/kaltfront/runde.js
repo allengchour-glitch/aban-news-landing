@@ -33,7 +33,7 @@ export class Runde {
   // ein(f): Eingabe der Figur. Liefert die Ereignisse dieses Schritts.
   schritt(dt, ein) {
     this.ereignisse = []; this.t += dt; if (this.vorher) this.vorher(dt); if (this.ende) return this.ereignisse; const still = this.phase === 'bereit';
-    for (const f of this.figuren) { if (f.fern) { this.fernfigur(f, dt, still); continue; } if (!f.lebt) { this.tot(f, dt); continue; } const e = ein(f) || leer(); f.ein = e; this.figur(f, still ? {...e, feuer: false, wurf: '', messer: false, nutzen: false, ...(this.seite[f.team] === 0 && {vx: 0, vz: 0, sprung: false, renn: false})} : e, dt); /* die Verteidigung darf sich schon aufstellen */ }
+    for (const f of this.figuren) { if (f.fern) { this.fernfigur(f, dt, still); continue; } if (!f.lebt) { if (f.mensch) f.ein = ein(f) || leer(); this.tot(f, dt); continue; } const e = ein(f) || leer(); f.ein = e; this.figur(f, still ? {...e, feuer: false, wurf: '', messer: false, nutzen: false, ...(this.seite[f.team] === 0 && {vx: 0, vz: 0, sprung: false, renn: false})} : e, dt); /* die Verteidigung darf sich schon aufstellen */ }
     this.fliegen(dt); for (let i = this.rauch.length - 1; i >= 0; i--) if ((this.rauch[i].t += dt) > GRANATEN.rauch.dauer) this.rauch.splice(i, 1); this.regeln(dt); return this.ereignisse;
   }
   // Figur eines anderen Geräts: Ort und Blick kommen übers Netz, hier laufen nur die Uhren. Beim Gastgeber auch Heilen, Wiederkommen und die Ladung.

@@ -16,7 +16,7 @@ vec3 raummittel(vec3 p) { vec3 q = raumort(p); return (seite(q, 0.) + seite(q, 1
 export const SPIEGEL = `
 uniform samplerCube tS; uniform vec3 uSOrt, uSLo, uSHi; uniform float uSMittel;
 vec3 kasten(vec3 R, vec3 P) { vec3 a = (uSHi - P) / R, b = (uSLo - P) / R, m = max(a, b); float t = max(min(min(m.x, m.y), m.z), .05); return P + R * t - uSOrt; }
-vec3 spiegelbild(vec3 R, vec3 P, float r) { return textureLod(tS, kasten(R, P), r * 5.).rgb; }
+vec3 spiegelbild(vec3 R, vec3 P, float r) { return (exp2(textureLod(tS, kasten(R, P), r * 5.).rgb * 12.5852) - 1.) / 256.; } // log. Helligkeit, siehe bau/dicht.py
 vec2 glanz(float r, float nv) { const vec4 c0 = vec4(-1., -.0275, -.572, .022), c1 = vec4(1., .0425, 1.04, -.04); vec4 q = r * c0 + c1; float a = min(q.x * q.x, exp2(-9.28 * nv)) * q.x + q.y; return vec2(-1.04, 1.04) * a + q.zw; }
 `;
 
@@ -158,13 +158,13 @@ void main() { vec3 d = normalize(vR); vec2 u = vec2(atan(d.x, -d.z) / 6.2831853 
 
 export const VOLL = `${KOPF} in vec3 position; out vec2 v; void main() { v = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }`;
 
-export const NEBEL = `${KOPF} layout(location = 0) out vec4 aus; in vec2 v; uniform sampler2D tT; uniform mat4 uInv; uniform vec3 uK; uniform float uDichte, uBild, uZeit; uniform sampler2D tR; uniform vec4 uLO[4], uLF[4], uLR[4]; uniform int uLZ; ${LICHT}
+export const NEBEL = `${KOPF} layout(location = 0) out vec4 aus; in vec2 v; uniform sampler2D tT; uniform mat4 uInv; uniform vec3 uK; uniform float uDichte, uBild, uZeit; uniform vec2 uAus; uniform sampler2D tR; uniform vec4 uLO[4], uLF[4], uLR[4]; uniform int uLZ; ${LICHT}
 float rausch(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 void main() {
   vec4 h = uInv * vec4(v * 2. - 1., 1., 1.); vec3 D = normalize(h.xyz / h.w - uK); float l = min(texelFetch(tT, min(ivec2(gl_FragCoord.xy) * 4 + 1, textureSize(tT, 0) - 1), 0).a, 60.); const int N = 12; float j = rausch(gl_FragCoord.xy + uBild * 5.588238), tr = 1., vor = 0.; vec3 a = vec3(0.);
   for (int i = 0; i < N; i++) { float x = (float(i) + 1.) / float(N), bis = l * x * x, s = bis - vor; vec3 p = uK + D * (vor + s * j), e = raummittel(p); vor = bis;
     for (int k = 0; k < uLZ; k++) { vec3 w = uLO[k].xyz - p; float r2 = dot(w, w), f = 1. / (r2 * 12. + .3); if (uLR[k].w > -1.5) f *= smoothstep(uLR[k].w, 1., dot(-normalize(w), uLR[k].xyz)); e += uLF[k].rgb * uLF[k].w * f * .25; }
-    float o = uDichte * (1. - .35 * smoothstep(0., 6., p.y)) * (.6 + .8 * texture(tR, p.xz * .05 + vec2(uZeit * .006, p.y * .07)).r); float t = exp(-o * s); a += e * tr * (1. - t); tr *= t; }
+    float o = uDichte * (1. - .80 * smoothstep(uAus.x, uAus.y, p.z)) * (1. - .35 * smoothstep(0., 6., p.y)) * (.6 + .8 * texture(tR, p.xz * .05 + vec2(uZeit * .006, p.y * .07)).r); float t = exp(-o * s); a += e * tr * (1. - t); tr *= t; }
   aus = vec4(a, tr);
 }`;
 

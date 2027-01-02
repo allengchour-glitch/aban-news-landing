@@ -12,7 +12,7 @@ const ARTEN = ["freund","einladung", "gruss", "ja", "nein", "gleich", ...CHATART
 const SPIEL = /^[a-z]{2,16}$/;
 const RAUM = /^(?:[A-HJ-NP-Z]{4}|[A-HJ-NP-Z]{6}|[a-z0-9]{20})$/; // Raumcode oder Nummer eines Zweierteams
 // Eine zeitlich begrenzte Suche pro Online-Profil. Keine Raumcodes im öffentlichen Verzeichnis.
-const SPIELE = ["schnippkick","tischkicker","kaefigkick","cityempire","versteck","kritzelblitz","minigolf","menschheit","wacht","rallye","jump","tempel","rift","lebenspfad","flug","orbital","survivor","traumhaus","minis","wort","bruecke","racer","sprung","park","wildnis","dungeon","zusammen",
+const SPIELE = ["schnippkick","tischkicker","kaefigkick","cityempire","versteck","kritzelblitz","minigolf","menschheit","kaltfront","wacht","rallye","jump","tempel","rift","lebenspfad","flug","orbital","survivor","traumhaus","minis","wort","bruecke","racer","sprung","park","wildnis","dungeon","zusammen",
   "drei-gewinnt","vier-gewinnt","memory","schere-stein-papier","reaktions-duell","tap-duell","pong","tauziehen","mathe-duell","farb-klick","elfmeter","hoch-tief","simon","schlange-duell","ballon-pump","auto-rennen","maulwurf","quiz-buzzer","stapel-turm","punkte-jagd"];
 const STILE = ["locker","lernen","rekord"];
 const kosten = { pushInfo:3, entfernen:6, bestaetigen:8, pushKey: 12, pushOn: 12, pushOff: 3, platz: 1, schreiben: 18, suche: 9, list: 1, holen: 1, join: 3, leave: 3, post: 6 };

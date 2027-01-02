@@ -1,7 +1,7 @@
 // Zeichnet die Welt: vorberechnetes Licht, Foto-Oberflächen, Spiegelbilder je Ort, Nebel, Filmbild.
 import * as T from './drei.js';
 import * as G from './glsl.js';
-import {Bilder, webp} from './laden.js';
+import {Bilder, webp, punkte} from './laden.js';
 
 const V = value => ({value});
 function rauschbild(g = 256) { // kachelndes Wolkenrauschen in drei Feinheiten
@@ -15,8 +15,9 @@ export const DECKEND = MISCH(T.OneFactor, T.OneMinusSrcAlphaFactor), DAZU = MISC
 
 // Feinheit: Auflösung, Kantenglättung, Nebel, Schärfe, Bildstufe (1 = halbe Bilder)
 // Stoffe ohne liegenden Schnee; Modelle mit fast schwarzem Lack: [Helligkeit, Metall]
-const OHNESCHNEE = {schnee: 1, teer: 1}, HELLER = {industrial_storage_cart: [2.3, .15], metal_tool_chest: [1.7, .2], tool_cart: [1.5, .2], covered_car: [2.4], riffel: [1.55]};
-export const STUFEN = [{dpr: 1, kanten: 0, nebel: 0, scharf: 0, bild: 1, aniso: 2, glanz: 4}, {dpr: 1.5, kanten: 4, nebel: 1, scharf: 0, bild: 0, aniso: 4, glanz: 5}, {dpr: 2, kanten: 4, nebel: 1, scharf: 1, bild: 0, aniso: 8, glanz: 6}];
+const OHNESCHNEE = {schnee: 1, teer: 1, sack: 1}, HELLER = {industrial_storage_cart: [2.3, .15], metal_tool_chest: [1.7, .2], tool_cart: [1.5, .2], covered_car: [2.4], riffel: [1.55], wooden_military_crate: [[1.55, 1.95, 1.9]], military_crate_m_01: [1.35], old_military_crate: [1.4]};
+// bild: wie viele grosse Bildstufen wegfallen: d Farbe der grossen Flächen, n deren Relief, k Dinge, s Schilder und Anzeigen
+export const STUFEN = [{dpr: 1, kanten: 0, nebel: 0, scharf: 0, bild: {d: 1, n: 1, k: 1, s: 1}, aniso: 2, glanz: 4}, {dpr: 1.5, kanten: 4, nebel: 1, scharf: 0, bild: {d: 0, n: 1, k: 1, s: 0}, aniso: 4, glanz: 5}, {dpr: 2, kanten: 4, nebel: 1, scharf: 1, bild: {d: 0, n: 0, k: 0, s: 0}, aniso: 8, glanz: 6}];
 
 export class Bild {
   constructor(canvas, {stufe = 2, ordner = '/assets/kaltfront/'} = {}) {
@@ -24,10 +25,10 @@ export class Bild {
     this.q = STUFEN[stufe]; this.stufe = stufe; this.ordner = ordner; this.szene = new T.Scene; this.vorn = new T.Scene; this.szene.matrixWorldAutoUpdate = this.vorn.matrixWorldAutoUpdate = true;
     this.kam = new T.PerspectiveCamera(74, 1, .05, 220); this.vkam = new T.PerspectiveCamera(52, 1, .012, 6); this.vkam.matrixAutoUpdate = false; this.zeit = 0; this.nr = 0; this.bel = 1; this.belZiel = 1; this.belMal = 1; this.zone = 0; this.zonen = []; this.aniso = Math.min(this.q.aniso, r.capabilities.getMaxAnisotropy());
     const v4 = () => Array.from({length: 4}, () => new T.Vector4); this.u = {tRaum: V(null), uRaumLo: V(new T.Vector3), uRaumHi: V(new T.Vector3), uRaumN: V(new T.Vector3), uLO: V(v4()), uLF: V(v4()), uLR: V(v4()), uLZ: V(0), tR: V(rauschbild()), uZeit: V(0), uFlacker: V(1)};
-    this.bilder = new Bilder(r, ordner + 'bild/', {stufe: this.q.bild, aniso: this.aniso});
+    this.bilder = new Bilder(r, ordner + 'bild/', {stufe: this.q.bild.k, aniso: this.aniso});
     const g = new T.BufferGeometry; g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); g.boundingSphere = new T.Sphere(new T.Vector3, 1e9); this.voll = new T.Mesh(g); this.voll.frustumCulled = false; this.vs = new T.Scene; this.vs.add(this.voll); this.vk = new T.Camera;
     const M = (f, u, d) => new T.RawShaderMaterial({glslVersion: T.GLSL3, vertexShader: G.VOLL, fragmentShader: f, uniforms: u, defines: d || {}, depthTest: false, depthWrite: false, blending: T.NoBlending});
-    this.m = {nebel: M(G.NEBEL, {...this.raumU(), tR: this.u.tR, tT: V(null), uInv: V(new T.Matrix4), uK: V(new T.Vector3), uDichte: V(.0105), uBild: V(0)}), runter: M(G.RUNTER, {t: V(null), uP: V(new T.Vector2), uErst: V(0)}), hoch: M(G.HOCH, {t: V(null), tB: V(null), uP: V(new T.Vector2), uM: V(.6)}),
+    this.m = {nebel: M(G.NEBEL, {...this.raumU(), tR: this.u.tR, tT: V(null), uInv: V(new T.Matrix4), uK: V(new T.Vector3), uDichte: V(.0105), uAus: V(new T.Vector2(1e5, 2e5)), uBild: V(0)}), runter: M(G.RUNTER, {t: V(null), uP: V(new T.Vector2), uErst: V(0)}), hoch: M(G.HOCH, {t: V(null), tB: V(null), uP: V(new T.Vector2), uM: V(.6)}),
       film: M(G.FILM, {tB: V(null), tG: V(null), tNe: V(null), uPx: V(new T.Vector2), uNp: V(new T.Vector2), uBel: V(1), uGluehen: V(.075), uZeit: this.u.uZeit, uKorn: V(.018), uRand: V(.34), uTreffer: V(0), uGrau: V(0), uBlitz: V(0), uZoom: V(0), uTon: V(new T.Vector3(1, 1, 1))}, {...(this.q.nebel && {NEBELBILD: 1}), ...(this.q.scharf && {SCHARF: 1})})};
   }
   raumU() { const {tRaum, uRaumLo, uRaumHi, uRaumN, uLO, uLF, uLR, uLZ, uZeit} = this.u; return {tRaum, uRaumLo, uRaumHi, uRaumN, uLO, uLF, uLR, uLZ, uZeit}; }
@@ -41,20 +42,23 @@ export class Bild {
   async welt(k, fort = () => {}) {
     this.k = k; const R = k.raum, u = this.u, F = k.feld(R.feld), nz = R.n[0] * R.n[1] * R.n[2]; u.tRaum.value = this.e5(F, R.n[0], R.n[1], R.n[2] * 6); u.uRaumLo.value.fromArray(R.lo); u.uRaumHi.value.fromArray(R.hi); u.uRaumN.value.fromArray(R.n);
     this.hell = new Float32Array(nz); for (let i = 0; i < nz; i++) { let s = 0; for (let j = 0; j < 6; j++) { const v = F[i + j * nz], e = 2 ** ((v >>> 27) - 24); s += ((v & 511) * .2126 + (v >>> 9 & 511) * .7152 + (v >>> 18 & 511) * .0722) * e; } this.hell[i] = s / 6; }
-    this.zonen = k.zonen.map(s => { const S = s.stufen.map(f => k.feld(f)), g = s.gr, teil = (d, q, f) => d.subarray(f * q * q, (f + 1) * q * q);
-      const c = new T.CubeTexture([0, 1, 2, 3, 4, 5].map(f => new T.DataTexture(teil(S[0], g, f), g, g, T.RGBFormat, T.UnsignedInt5999Type))); c.format = T.RGBFormat; c.type = T.UnsignedInt5999Type; c.minFilter = T.LinearMipmapLinearFilter; c.magFilter = T.LinearFilter; c.generateMipmaps = false; c.colorSpace = T.NoColorSpace;
-      c.mipmaps = S.slice(1).map((d, i) => ({image: [0, 1, 2, 3, 4, 5].map(f => { const q = g >> (i + 1); return {image: {data: teil(d, q, f), width: q, height: q}}; })})); c.needsUpdate = true;
+    const SB = await punkte(`${this.ordner}${k.name}/${k.spiegel.bild}`);
+    this.zonen = k.zonen.map(s => { // Spiegelbilder: sechs Seiten je Stufe, grosse Stufen aus dem gemeinsamen Bild, kleine aus der Karte
+      const g = s.gr, kl = k.feld(s.klein), S = []; let x1 = s.bild[0], o = 0;
+      for (let nr = 0; nr < s.anzahl; nr++) { const q = g >> nr, L = []; for (let f = 0; f < 6; f++) { const d = new Uint8Array(q * q * 4); if (q >= 32) { const X = (nr ? x1 : s.bild[0]) + f * q, Y = s.bild[1] + (nr ? g : 0); for (let y = 0; y < q; y++) { const a = ((Y + y) * SB.b + X) * 4; d.set(SB.d.subarray(a, a + q * 4), y * q * 4); } } else { const n = q * q; for (let i = 0; i < n; i++) { const a = o + f * n + i; d[i * 4] = kl[a]; d[i * 4 + 1] = kl[a + n * 6]; d[i * 4 + 2] = kl[a + n * 12]; d[i * 4 + 3] = 255; } } L.push(d); } if (q < 32) o += q * q * 18; else if (nr) x1 += 6 * q; S.push(L); }
+      const c = new T.CubeTexture(S[0].map(d => new T.DataTexture(d, g, g, T.RGBAFormat, T.UnsignedByteType))); c.format = T.RGBAFormat; c.type = T.UnsignedByteType; c.minFilter = T.LinearMipmapLinearFilter; c.magFilter = T.LinearFilter; c.generateMipmaps = false; c.colorSpace = T.NoColorSpace;
+      c.mipmaps = S.slice(1).map((L, i) => ({image: L.map(d => ({image: {data: d, width: g >> (i + 1), height: g >> (i + 1)}}))})); c.needsUpdate = true;
       return {name: s.name, funk: s.funk, a: s.lo, b: s.hi, netze: [], u: {tS: V(c), uSOrt: V(new T.Vector3(...s.ort)), uSLo: V(new T.Vector3(...s.klo)), uSHi: V(new T.Vector3(...s.khi)), uSMittel: V(s.mittel)}}; });
     const ST = k.stoffe, tafel = new Float32Array(ST.length * 16), eb = (s, i) => { const L = k.saetze[s.satz] || []; return s.satz ? L.indexOf(s.schl) : i; };
     const glatt = {g: k.saetze.g.length, k: k.saetze.k.length, a: k.saetze.a.length, s: 0};
-    this.tafelSatz = {}; for (const satz of ['g', 'k', 'a', 's']) { const t = new Float32Array(ST.length * 16); ST.forEach((s, i) => { const e = s.satz === satz ? eb(s) : glatt[satz], h = s.glut || [0, 0, 0]; if (HELLER[s.name]) { const [m, me] = HELLER[s.name]; s = {...s, farbe: s.farbe.map(v => v * m), metall: me ?? s.metall}; } t.set([...s.farbe, e, s.rau[0], s.rau[1], s.metall ?? -1, s.normal ?? 1, ...h, s.glutbild || 0, s.nass || 0, OHNESCHNEE[s.name] ? 2 : 0, s.fein ? k.saetze[satz].indexOf(s.fein[0]) + 1 : 0, s.fein ? s.fein[1] : 0], i * 16); }); const x = new T.DataTexture(t, 4, ST.length, T.RGBAFormat, T.FloatType); x.minFilter = x.magFilter = T.NearestFilter; x.needsUpdate = true; this.tafelSatz[satz] = x; }
+    this.tafelSatz = {}; for (const satz of ['g', 'k', 'a', 's']) { const t = new Float32Array(ST.length * 16); ST.forEach((s, i) => { const e = s.satz === satz ? eb(s) : glatt[satz], h = s.glut || [0, 0, 0]; if (HELLER[s.name]) { const [m, me] = HELLER[s.name]; s = {...s, farbe: s.farbe.map((v, j) => v * (m[j] ?? m)), metall: me ?? s.metall}; } t.set([...s.farbe, e, s.rau[0], s.rau[1], s.metall ?? -1, s.normal ?? 1, ...h, s.glutbild || 0, s.nass || 0, OHNESCHNEE[s.name] ? 2 : 0, s.fein ? k.saetze[satz].indexOf(s.fein[0]) + 1 : 0, s.fein ? s.fein[1] : 0], i * 16); }); const x = new T.DataTexture(t, 4, ST.length, T.RGBAFormat, T.FloatType); x.minFilter = x.magFilter = T.NearestFilter; x.needsUpdate = true; this.tafelSatz[satz] = x; }
     const B = this.bilder, name = s => s.replace(/\./g, '_'), L = s => [...k.saetze[s].map(name), ...(s === 's' ? [] : [s === 'k' ? 'glatt512' : 'glatt1024'])]; let da = 0, ganz = 0; const zaehl = () => fort(++da, ganz);
-    const satz = (s, stufe) => { const N = L(s); if (!k.saetze[s].length) return Promise.resolve({}); ganz += N.length * (s === 's' ? 1 : 3); if (s === 's') return B.stapel(N.map(n => n + '_d'), true, true, stufe, zaehl).then(d => ({d})); return Promise.all([['d', 0, 1], ['n', 1, 0], ['m', 0, 0]].map(([a, mit, f]) => B.stapel(N.map(n => `${n}_${a}`), mit, f, stufe, zaehl))).then(([d, n, m]) => ({d, n, m})); };
-    const q = this.q.bild; if (k.saetze.a.length) { k.saetze.a_ = k.saetze.a; } ganz += 1; const [karte, g, kl, a, s] = await Promise.all([webp(`${this.ordner}${k.name}/${k.licht.bild}`, false, false).then(t => (zaehl(), t)), satz('g', q), satz('k', q), this.anzeigen(k, zaehl), satz('s', q)]); this.tex = {g, k: kl, a, s}; this.karte = karte;
+    const satz = (s, sd, sn = sd) => { const N = L(s); if (!k.saetze[s].length) return Promise.resolve({}); ganz += N.length * (s === 's' ? 1 : 3); if (s === 's') return B.stapel(N.map(n => n + '_d'), true, true, sd, zaehl).then(d => ({d})); return Promise.all([['d', 0, 1], ['n', 1, 0], ['m', 0, 0]].map(([a, mit, f]) => B.stapel(N.map(n => `${n}_${a}`), mit, f, a === 'd' ? sd : sn, zaehl))).then(([d, n, m]) => ({d, n, m})); };
+    const q = this.q.bild; if (k.saetze.a.length) { k.saetze.a_ = k.saetze.a; } ganz += 1; const [karte, g, kl, a, s] = await Promise.all([webp(`${this.ordner}${k.name}/${k.licht.bild}`, false, false).then(t => (zaehl(), t)), satz('g', q.d, q.n), satz('k', q.k), this.anzeigen(k, zaehl), satz('s', q.s)]); this.tex = {g, k: kl, a, s}; this.karte = karte;
     for (const [L_, art] of [[k.waende, 'KARTE'], [k.dinge, 'ECKEN'], [k.schilder, 'SCHILD']]) for (const e of L_ || []) { const o = new T.Mesh(this.netz(k, e), this.weltstoff(e, art)); o.matrixAutoUpdate = false; o.frustumCulled = true; o.name = art + e.satz; o.renderOrder = art === 'SCHILD' ? 1 : 0; const c = new T.Vector3(e.lo[0] + e.gr[0] / 2, e.lo[1] + e.gr[1] / 2, e.lo[2] + e.gr[2] / 2); o.geometry.boundingSphere = new T.Sphere(c, Math.hypot(...e.gr) / 2); this.szene.add(o); this.zonen[e.zone].netze.push(o); }
-    if (k.spiel.kegel) this.kegel(k.spiel.kegel); if (k.spiel.schnee) this.schneefall(k.spiel.schnee); if (k.himmel) await this.himmel(k.himmel).then(zaehl);
+    this.aussen = k.spiel.aussen || null; if (this.aussen) this.m.nebel.uniforms.uAus.value.set(...this.aussen); if (k.spiel.kegel) this.kegel(k.spiel.kegel); if (k.spiel.schnee) this.schneefall(k.spiel.schnee); if (k.himmel) await this.himmel(k.himmel).then(zaehl);
   }
-  async anzeigen(k, zaehl) { const B = this.bilder, N = k.saetze.a; if (!N.length) return {}; const [d, n, m] = await Promise.all([['d', 0, 1], ['n', 1, 0], ['m', 0, 0]].map(([a, mit, f]) => B.stapel(N.map(x => `${x}_${a}`), mit, f, this.q.bild, zaehl))); return {d, n, m}; }
+  async anzeigen(k, zaehl) { const B = this.bilder, N = k.saetze.a; if (!N.length) return {}; const [d, n, m] = await Promise.all([['d', 0, 1], ['n', 1, 0], ['m', 0, 0]].map(([a, mit, f]) => B.stapel(N.map(x => `${x}_${a}`), mit, f, this.q.bild.s, zaehl))); return {d, n, m}; }
   netz(k, e) {
     const g = new T.BufferGeometry, A = (n, d, s, norm) => g.setAttribute(n, new T.BufferAttribute(d, s, norm)); A('position', k.feld(e.p), 4, true); A('normal', k.feld(e.no), 4, true); A('tangent', k.feld(e.ta), 4, true); A('uv', k.feld(e.uv), 2, true); if (e.u2) A('uv2', k.feld(e.u2), 2, true); if (e.f) A('licht', k.feld(e.f), 4, true); const i = k.feld(e.i); g.setIndex(new T.BufferAttribute(e.n < 65536 ? new Uint16Array(i) : i, 1)); return g;
   }
@@ -81,7 +85,7 @@ export class Bild {
   // Welche Zonen sieht man vom Ort der Kamera aus? Masken je Feld (wege.bin); ausserhalb der Felder gilt die grobe Liste je Zone
   sichtmaske(p) { const k = this.k, c = k.zelle, e = 1 << this.zone; if (c && k.zellen) { const x = Math.floor((p.x - c.lo[0]) / c.g), z = Math.floor((p.z - c.lo[1]) / c.g); if (x >= 0 && z >= 0 && x < c.nx && z < c.nz) { const i = (z * c.nx + x) * 2 + (p.y > 3.9 ? 1 : 0), m = k.zellen[i] || k.zellen[i ^ 1]; if (m) return m | e; } } const s = k.sicht; if (!s) return -1; let m = e; for (const i of s[this.zone]) m |= 1 << i; return m; }
   belichten(dt) { // Auge: Helligkeit des Lichtraums am Ort und ein Stück voraus
-    const e = this.kam.matrixWorld.elements, p = this.kam.position; let s = 0, w = 0; for (const [d, g] of [[0, 1], [2.5, 1.4], [6, 1.3], [11, .8]]) { s += Math.log(this.helligkeit(p.x - e[8] * d, p.y - e[9] * d * .6, p.z - e[10] * d) + .015) * g; w += g; } const L = Math.exp(s / w); this.belZiel = Math.min(6, Math.max(.16, .62 / Math.pow(L, .74))); this.bel += (this.belZiel - this.bel) * (dt >= 1 ? 1 : 1 - Math.exp(-dt * (this.belZiel < this.bel ? 4.5 : 2.2)));
+    const e = this.kam.matrixWorld.elements, p = this.kam.position; let s = 0, w = 0; for (const [d, g] of [[0, 1], [2.5, 1.4], [6, 1.3], [11, .8]]) { s += Math.log(this.helligkeit(p.x - e[8] * d, p.y - e[9] * d * .6, p.z - e[10] * d) + .015) * g; w += g; } const L = Math.exp(s / w); const a = this.aussen ? Math.min(1, Math.max(0, (p.z - this.aussen[0]) / (this.aussen[1] - this.aussen[0]))) : 0; this.belZiel = Math.min(6, Math.max(.16, .62 / Math.pow(L, .74))) * (1 + .34 * a); this.bel += (this.belZiel - this.bel) * (dt >= 1 ? 1 : 1 - Math.exp(-dt * (this.belZiel < this.bel ? 4.5 : 2.2)));
   }
   pass(m, ziel) { this.voll.material = m; this.r.setRenderTarget(ziel); this.r.render(this.vs, this.vk); }
   zeichnen(dt) {

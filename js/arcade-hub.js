@@ -166,6 +166,7 @@
   const genre = {
     schnippkick:"chips fußball schnippen aufziehen",tischkicker:"wm weltmeisterschaft schnippkick käfigkick kaefigkick aufziehen fussball fußball kicker tischfussball sport", kaefigkick:"fussball fußball straße sport käfig bolzplatz", cityempire:"stadt city empire immobilien handel brettspiel würfel", kritzelblitz:"malen kritzel zeichnen raten party", versteck:"verstecken prop hunt party 3d versteck dich", minigolf:"minigolf golf sport physik",
     rallye:"kart racing auto rennen coast rush", jump:"jump and run platformer hüpfen",
+    kaltfront:"ego shooter fps schießen schiessen action",
     wacht:"tower defense strategie", tempel:"puzzle rätsel plattform", rift:"kampf fighting",
     lebenspfad:"brettspiel würfel", minis:"minispiele duell", flug:"neon flug fliegen shooter",
     survivor:"action survival shooter", traumhaus:"bauen simulation",
@@ -173,7 +174,7 @@
   };
   const modus = {
     schnippkick:"Duell", tischkicker:"Duell", kaefigkick:"Duell", cityempire:"Duell", kritzelblitz:"Koop", versteck:"Duell", minigolf:"Duell",
-    menschheit:"Koop", wacht:"Koop", rallye:"Koop · Duell", jump:"Koop",
+    menschheit:"Koop", kaltfront:"Koop · Duell", wacht:"Koop", rallye:"Koop · Duell", jump:"Koop",
     tempel:"Koop", rift:"Duell", lebenspfad:"Koop · Duell", flug:"Koop · Duell", orbital:"Duell",
     survivor:"Koop", traumhaus:"Koop", minis:"Duell", wort:"Duell", bruecke:"Duell",
     racer:"Duell", sprung:"Duell", park:"Koop", wildnis:"Koop", dungeon:"Koop", zusammen:"Koop"
@@ -692,7 +693,7 @@
     fenster.scrollTop = 0;
   }
   const bildVon = (spiel) => Object.hasOwn(fussText,spiel) ? "/assets/platz/"+spiel+".webp" : spiel === "orbital" ? bildVon("flug") : O.SPIELE[spiel]?.mini ? bildVon("minis") : document.querySelector(`.spiel[data-spiel="${spiel}"] img`)?.getAttribute("src");
-  const mitTeam = (spiel) => window.AbanTeam?.verbunden && (O.SPIELE[spiel]?.t || ["tempel", "flug", "survivor", "lebenspfad", "jump", "rallye", "wacht", "rift", "menschheit"].includes(spiel));
+  const mitTeam = (spiel) => window.AbanTeam?.verbunden && (O.SPIELE[spiel]?.t || ["tempel", "flug", "survivor", "lebenspfad", "jump", "rallye", "wacht", "kaltfront", "rift", "menschheit"].includes(spiel));
 
   $("stadtbild")?.addEventListener("stadt-spielen", e => {
     const leute=e.detail.ids.map(id=>O.leute?.find(a=>!a.self && a.stadt && "aban-city-"+a.stadt===id));
@@ -767,7 +768,7 @@
       b.append(i, el("span", "", gruppe ? O.SPIELE[spiel].n : spiel === "flug" ? "Aether Run · Koop" : spiel === "orbital" ? "Aether Run · Duell" : O.SPIELE[spiel].n + " · " + modus[spiel]));
       if(gruppe){
         const mini=O.SPIELE[spiel].mini;
-        const vier=["traumhaus","jump","wacht","rallye","rift","lebenspfad"].includes(spiel);
+        const vier=["traumhaus","jump","kaltfront","wacht","rallye","rift","lebenspfad"].includes(spiel);
         const art=mini?"Zwei Teams":vier?(ausStadt.leute.length>3?"Mehrere Tische":"Gemeinsam"):
           ["wort","bruecke","sprung","racer"].includes(spiel)?"Rangliste":spiel==="versteck"?"Gemeinsam":"Gruppenvariante";
         b.lastChild.append(el("small","gruppenart",art));

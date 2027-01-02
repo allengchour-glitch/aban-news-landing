@@ -2,12 +2,11 @@
 from backen import *
 from PIL import Image
 schnell = 'schnell' in was; T0 = time.time()
-KARTE = ('huelle', 'container', 'steg', 'treppe', 'saeule', 'traeger', 'torfluegel', 'rahmen', 'generator', 'jet', 'pult', 'schraenke', 'spinde', 'rippe', 'schott', 'bruestung', 'wehe', 'felswand', 'fahrbahn', 'linien', 'lagewand', 'lore', 'matratze', 'tafel', 'ding_concrete_road_barrier')
+KARTE = ('huelle', 'steg', 'treppe', 'saeule', 'traeger', 'torfluegel', 'rahmen', 'generator', 'jet', 'pult', 'schraenke', 'spinde', 'rippe', 'schott', 'bruestung', 'wehe', 'felswand', 'fahrbahn', 'linien', 'lagewand', 'lore', 'matratze', 'tafel', 'ding_concrete_road_barrier')
 alle = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render]
 FEST = fest_sammeln()
 A = [o for o in alle if o.name.startswith('schild')]; W = [o for o in alle if o.name.startswith(KARTE)]; D = [o for o in alle if o not in A and o not in W]
 print('Karte', len(W), dreiecke(W), '| Ecken', len(D), dreiecke(D), '| Schilder', len(A), dreiecke(A), flush=True)
-W = verbinden(W, 'waende'); D = verbinden(D, 'dinge'); A = verbinden(A, 'schilder')
 def teilen(o, lang, runden=4):
     """Lange Kanten teilen, damit Licht je Ecke genau genug ist."""
     bm = bmesh.new(); bm.from_mesh(o.data)
@@ -16,6 +15,9 @@ def teilen(o, lang, runden=4):
         if not E: break
         bmesh.ops.subdivide_edges(bm, edges=E, cuts=1, use_grid_fill=False)
     bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3]); bm.to_mesh(o.data); bm.free(); return o
+for m_ in {o.data for o in D if o.name.startswith('container')}:   # Wellblech: schmale, hohe Streifen brauchen Messpunkte auf halber Höhe
+    h_ = bpy.data.objects.new('h', m_); teilen(h_, .8, 3); bpy.data.objects.remove(h_)
+W = verbinden(W, 'waende'); D = verbinden(D, 'dinge'); A = verbinden(A, 'schilder')
 teilen(D, 1.5, 3); teilen(A, .45)
 lichtuv(W, .0009); gr, pr = (1024, 12) if schnell else (2048, 72)
 a = karte(W, gr, pr); a = entrauschen(a, 'karte'); mx = float(np.percentile(a, 99.9)); mx = max(2.0, min(mx, 20)); print('Höchstwert Karte', a.max(), 'gedeckelt', mx)

@@ -1,5 +1,6 @@
 // Ton: spielt fertige Geräusche ab, mit Ort im Raum, Entfernung und Nachhall. Welche Datei zu welchem Namen gehört, steht in tonplan.js.
 import {PLAN, LAUT} from './tonplan.js';
+import {stand} from './stand.js';
 const klemm = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
 
 export class Klang {
@@ -7,7 +8,7 @@ export class Klang {
   // erst nach einer Berührung: Browser erlauben Ton nicht früher
   async an() {
     if (this.c) { if (this.c.state === 'suspended') this.c.resume().catch(() => 0); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const c = this.c = new C({latencyHint: 'interactive'}); this.aus = c.createGain(); this.aus.gain.value = this.laut; const k = c.createDynamicsCompressor(); k.threshold.value = -14; k.ratio.value = 5; k.attack.value = .002; k.release.value = .16; this.dumpf = c.createBiquadFilter(); this.dumpf.type = 'lowpass'; this.dumpf.frequency.value = 20000; this.dumpf.connect(k); k.connect(this.aus); this.aus.connect(c.destination);
-    this.hall = c.createConvolver(); this.hall.buffer = nachhall(c, 1.9, 2.6); this.hallein = c.createGain(); this.hallein.gain.value = this.raum; this.hallein.connect(this.hall); this.hall.connect(this.dumpf); const D = new Set; for (const n in PLAN) for (const p of PLAN[n].datei ? [PLAN[n]] : PLAN[n].liste || []) D.add(p.datei); await Promise.all([...D].map(async u => { try { const a = await fetch(u); if (!a.ok) return; this.puffer.set(u, await c.decodeAudioData(await a.arrayBuffer())); } catch { /* ohne diese Datei */ } }));
+    this.hall = c.createConvolver(); this.hall.buffer = nachhall(c, 1.9, 2.6); this.hallein = c.createGain(); this.hallein.gain.value = this.raum; this.hallein.connect(this.hall); this.hall.connect(this.dumpf); const D = new Set; for (const n in PLAN) for (const p of PLAN[n].datei ? [PLAN[n]] : PLAN[n].liste || []) D.add(p.datei); await Promise.all([...D].map(async u => { try { const a = await fetch(stand(u)); if (!a.ok) return; this.puffer.set(u, await c.decodeAudioData(await a.arrayBuffer())); } catch { /* ohne diese Datei */ } }));
   }
   stell(l) { this.laut = l; if (this.aus) this.aus.gain.setTargetAtTime(l, this.c.currentTime, .05); }
   // nach einer Explosion: dumpf

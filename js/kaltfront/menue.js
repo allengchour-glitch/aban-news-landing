@@ -1,4 +1,5 @@
 // Menü über der laufenden Halle. Immer nur ein Blatt: Start, Einstellungen, Profil, Freunde, Pause, Ergebnis.
+import {stand} from './stand.js';
 import {WAFFEN, HAUPT, GRANATEN} from './waffen.js';
 import {rang, RAENGE, sauber} from './profil.js';
 import {zeichen, tafelBild} from './anzeige.js';
@@ -37,7 +38,7 @@ export class Menue {
   wert(k, v) { return k === 'sicht' ? `${v}°` : k === 'ton' || k === 'beben' ? `${M.round(v * 100)} %` : v.toFixed(2).replace('.', ','); }
 
   // ---------- Blätter ----------
-  streifen() { const P = this.P; return `<div class="streifen" role="radiogroup" aria-label="Waffe">${HAUPT.map(k => `<button type="button" role="radio" aria-checked="${k === P.haupt}" tabindex="${k === P.haupt ? 0 : -1}" data-a="haupt" data-v="${k}" aria-label="${WAFFEN[k].name}"><i style="--b:url(/assets/kaltfront/waffen/${k}.webp)"></i></button>`).join('')}</div>`; }
+  streifen() { const P = this.P; return `<div class="streifen" role="radiogroup" aria-label="Waffe">${HAUPT.map(k => `<button type="button" role="radio" aria-checked="${k === P.haupt}" tabindex="${k === P.haupt ? 0 : -1}" data-a="haupt" data-v="${k}" aria-label="${WAFFEN[k].name}"><i style="--b:url(${stand('/assets/kaltfront/waffen/' + k + '.webp')})"></i></button>`).join('')}</div>`; }
   waffenwahl() { const P = this.P, w = WAFFEN[P.haupt]; return `<section class="waffenwahl" aria-label="Ausrüstung">${this.streifen()}<div class="wtext"><h2>${w.name}</h2><p>${w.text}</p></div><dl class="werte">${WERTE.map(([n, f]) => `<div><dt>${n}</dt><dd><i style="--w:${M.min(1, M.max(.06, f(w))).toFixed(3)}"></i></dd></div>`).join('')}</dl><button type="button" class="wurfwahl" data-a="wurf" aria-label="Granate wechseln, gewählt: ${GRANATEN[P.wurf].name}">${zeichen(P.wurf)}<span>${GRANATEN[P.wurf].name}</span></button></section>`; }
   start() { const P = this.P, r = rang(P.xp); return `<div class="blatt start"><h1 class="titel">Kaltfront</h1><div class="oben"><button type="button" class="ichknopf" data-a="profil" aria-label="Profil von ${sicher(P.name)}"><b>${sicher(P.name)}</b><span>${r.name}</span><i style="--w:${r.teil.toFixed(3)}"></i></button><button type="button" class="rund" data-a="einstellungen" aria-label="Einstellungen">${zeichen('zahn')}</button></div>
 <div class="unten"><section class="wahl" aria-label="Spielen"><div class="arten" role="radiogroup" aria-label="Spielart">${Object.entries(ARTEN).map(([k, a]) => `<button type="button" role="radio" aria-checked="${k === P.art}" tabindex="${k === P.art ? 0 : -1}" data-a="art" data-v="${k}">${a.name}</button>`).join('')}</div><p class="arttext">${ARTEN[P.art].text}</p><button type="button" class="los" data-a="los" data-fokus>Spielen</button><div class="neben"><button type="button" data-a="freunde">${zeichen('leute')}<span>Mit Freunden</span></button><button type="button" data-a="klug"><span>Gegner: <b>${KLUG[P.klug].name}</b></span></button></div></section>${this.waffenwahl()}</div>

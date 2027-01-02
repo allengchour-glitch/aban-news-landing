@@ -9,7 +9,7 @@ def dingstoffe():
     stoff('jet', 'blech', 3.0, (.50, .53, .56), (.95, 0), 0.0); stoff('jetdunkel', 'blech', 3.0, (.20, .22, .24), (1, .02), 0.0); stoff('maschine', 'blech', 2.2, (.10, .36, .34), (.85, 0), 0.0); stoff('maschinehell', 'blech', 2.2, (.62, .62, .56), (.9, 0), 0.0)
     stoff('blau', 'blue_metal_plate', 2.0, (1.2, 1.2, 1.2), (1, 0)); stoff('containerrot', 'rusty_painted_metal', 2.4, (.72, .62, .60), (1, 0)); stoff('containergruen', 'green_metal_rust', 2.4, (1.0, 1.15, 1.05), (1, .05), 0.0)
     stoff('kachel', None, 1, (.60, .63, .60), (0, .22), 0); stoff('schnee', 'schnee', 4.0, (.98, .99, 1.0), (1, 0), 0.0, 1.0); stoff('teer', 'asphalt_snow', 4.0, (.55, .57, .60), (1, 0), 0.0)
-    stoff('sack', 'hessian_230', .5, (.62, .58, .48), (1, 0), 0.0, 1.3); stoff('decken', 'rough_linen', .6, (.42, .38, .17), (1, 0), 0.0); stoff('kissen', 'rough_linen', .6, (1.1, .95, .78), (1, 0), 0.0); stoff('sperrholz', 'plywood', 1.6, (1.0, .95, .85), (1, 0), 0.0); stoff('bretter', 'wood_planks_grey', 1.4, (1.5, 1.35, 1.15), (1, 0), 0.0)
+    stoff('sack', 'hessian_230', .42, (.50, .49, .40), (1, 0), 0.0, 1.5); stoff('decken', 'rough_linen', .6, (.42, .38, .17), (1, 0), 0.0); stoff('kissen', 'rough_linen', .6, (1.1, .95, .78), (1, 0), 0.0); stoff('sperrholz', 'plywood', 1.6, (1.0, .95, .85), (1, 0), 0.0); stoff('bretter', 'wood_planks_grey', 1.4, (1.5, 1.35, 1.15), (1, 0), 0.0)
     stoff('gummi', None, 1, (.022, .022, .024), (0, .75), 0); stoff('kanzel', None, 1, (.006, .009, .012), (0, .05), 0.0); stoff('chrom', None, 1, (.62, .62, .60), (0, .16), 1.0); stoff('messing', None, 1, (.62, .42, .16), (0, .3), 1.0); stoff('rotlack', None, 1, (.42, .025, .02), (0, .34), 0); stoff('dunkel', None, 1, (.012, .013, .014), (0, .6), 0); stoff('grau', None, 1, (.26, .28, .28), (0, .45), 0); stoff('creme', None, 1, (.50, .47, .38), (0, .42), 0); stoff('gelblack', None, 1, (.72, .44, .03), (0, .38), 0); stoff('plane', 'rough_linen', .5, (.20, .22, .11), (1, 0), 0.0); stoff('glasaus', None, 1, (.20, .22, .22), (0, .12), 0)
     stoff('anzeigen', 'anzeigen', 1, (1, 1, 1), (1, 0), 0.0, glutbild=6.0); stoff('schilder', 'schilder', 1, (.85, .85, .85), (1, 0), 0.0, alpha=True)
 
@@ -250,9 +250,9 @@ _sack = {}
 def sandsaecke(ort, dreh=0, n=4, reihen=5, saat=1):
     """Brustwehr aus Sandsäcken längs X, n Säcke breit."""
     if 'v' not in _sack or _sack['v'].name not in bpy.data.objects:
-        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=8, radius=1.0); uv = bm.loops.layers.uv.new('UV')
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=1.0); uv = bm.loops.layers.uv.new('UV')
         for v in bm.verts:
-            p = v.co; e = lambda a, k: math.copysign(abs(a) ** k, a); v.co = Vector((e(p.x, .62) * .31, e(p.y, .7) * .185, e(p.z, .8) * .088)); k = noise.noise(v.co * 7); v.co += v.co.normalized() * k * .012; v.co.z -= max(0, -v.co.z - .06) * .5
+            p = v.co; e = lambda a, k: math.copysign(abs(a) ** k, a); q = Vector((e(p.x, .55) * .31, e(p.y, .62) * .185, e(p.z, .62) * .082)); z_ = max(0, (abs(q.x) - .22) / .09); q.z *= 1 - .62 * z_; q.y *= 1 - .10 * z_ + .05 * math.sin(q.x * 19); q.z += .012 * math.sin(q.x * 11 + 1) * (1 - z_); k = noise.noise(q * 7); v.co = q + q.normalized() * (k * .016 + noise.noise(q * 23) * .005)
         for f in bm.faces:
             f.smooth = True
             for l in f.loops: l[uv].uv = (l.vert.co.x * 2, (l.vert.co.y + l.vert.co.z) * 2)
@@ -260,7 +260,7 @@ def sandsaecke(ort, dreh=0, n=4, reihen=5, saat=1):
     r = random.Random(saat); O = []
     for z in range(reihen):
         for i in range(n - (z % 2)):
-            for q in ((-.17, .17) if z < 2 else (0,)): o = bpy.data.objects.new('sack', _sack['v'].data); bpy.context.collection.objects.link(o); o.matrix_world = M_(ort, dreh) @ Matrix.Translation(((i - (n - 1 - z % 2) / 2) * .56 + r.uniform(-.02, .02), q + r.uniform(-.02, .02), .08 + z * .145)) @ Matrix.Rotation(r.uniform(-.09, .09), 4, 'Z') @ Matrix.Rotation(r.uniform(-.05, .05), 4, 'Y'); O.append(o)
+            for q in ((-.17, .17) if z < 2 else (0,)): o = bpy.data.objects.new('sack', _sack['v'].data); bpy.context.collection.objects.link(o); o.matrix_world = M_(ort, dreh) @ Matrix.Translation(((i - (n - 1 - z % 2) / 2) * .56 + r.uniform(-.02, .02), q + r.uniform(-.02, .02), .08 + z * .145)) @ Matrix.Rotation(r.uniform(-.09, .09), 4, 'Z') @ Matrix.Rotation(r.uniform(-.07, .07), 4, 'Y') @ Matrix.Rotation(r.uniform(-.06, .06), 4, 'X') @ Matrix.Diagonal((r.uniform(.94, 1.06), r.uniform(.92, 1.08), r.uniform(.9, 1.06), 1)); O.append(o)
     h = reihen * .145; koll((-n * .28, -.32, 0), (n * .28, .32, h * .45), ort, dreh, 'sand'); koll((-n * .28, -.19, 0), (n * .28, .19, h), ort, dreh, 'sand'); return O
 
 def werk_mat(n): import werk; return werk._mat[n]
