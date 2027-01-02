@@ -1,6 +1,6 @@
 import {gemeinschaft} from './gilde.js?v=7b6042dd1617'
 import {stimmenraum} from './stimmenraum.js?v=6a46d960e56f'
-import {rundgangFreunde} from '../v18/duo.js?v=17e7248ec6e3'
+import {rundgangFreunde} from '../v18/duo.js?v=93211300fe46'
 
 const basis='https://menschheit-inseln.allengchour.workers.dev'
 const gueltig=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)

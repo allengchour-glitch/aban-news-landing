@@ -1,3 +1,4 @@
+import {spielrunde} from '../v19/spielrunde.js?v=9e884ae82baf'
 import {dauerwelt} from '../v19/dauerwelt.js?v=3c88d674e32e'
 import {gemeinschaft} from '../v19/gilde.js?v=7b6042dd1617'
 import {stimmenraum} from '../v19/stimmenraum.js?v=6a46d960e56f'
@@ -63,6 +64,9 @@ export function freunde(kompass,serverkarte){
  const orte=kompass?.({gast,liste,spiel:()=>spiel,kanal:()=>kanal,sende,name:rufname,menue,
   mitbauen:()=>!gast||bereit()&&rechte})
  const feld=el('dialog')
+ const runde=spielrunde({gast,liste,feld,sende,kanal:()=>kanal,name:rufname,el,hinweis:t=>spiel?.note?.(t)})
+ // Die private Hofkennung bleibt beim Gast. Die Freigabe gilt nur in dieser Sitzung.
+ const plaetze=new Map()
  feld.onclose=()=>clearInterval(zaehler)
  feld.oncancel=e=>{if(gast&&!spiel)e.preventDefault()}
  feld.id='mwRaum';feld.setAttribute('aria-label','Freunde')
@@ -104,7 +108,7 @@ export function freunde(kompass,serverkarte){
   stadt=id
   const token=raumFuer(id)
   if(raum===token)return
-  trennen();raum=token;bund.wechsel();dauer.wechsel();verbinde()
+  trennen();plaetze.clear();raum=token;bund.wechsel();dauer.wechsel();verbinde()
  }
  function aktualisiere(){
   orte?.abgleich()
@@ -159,6 +163,7 @@ export function freunde(kompass,serverkarte){
   }else if(offline){
    feld.append(el('p','Du spielst offline. In den Einstellungen kannst du deine Stadt wieder verbinden.'))
   }else{
+   runde.auswahl()
    if(liste.size&&orte)feld.append(orte.treffpunkt())
    const teile=el('section'),status=el('output')
    teile.className='mwTeilen'
@@ -186,6 +191,7 @@ export function freunde(kompass,serverkarte){
     row.append(el('b',p.name+' · '+p.nr),el('button',p.darf?'Recht entziehen':'Mitbauen erlauben',()=>{
      if(!liste.has(c))return
      p.darf=!p.darf
+     if(p.besuch)plaetze.set(p.besuch,{nr:p.nr,darf:p.darf,bis:Date.now()+1200000})
      if(!p.darf)orte?.abmelden(p.nr)
      if(!sende(c,{t:'recht',darf:p.darf}))c.close()
      menue()
@@ -248,7 +254,10 @@ export function freunde(kompass,serverkarte){
    if(!verbindungen.delete(c))return
    const p=liste.get(c)
    clearTimeout(p?.timer);liste.delete(c)
-   if(p){orte?.abmelden(p.nr);ton.entfernt(p)}
+   if(p){
+    if(p.besuch)plaetze.set(p.besuch,{nr:p.nr,darf:p.darf,bis:Date.now()+1200000})
+    runde.ende();orte?.abmelden(p.nr);ton.entfernt(p)
+   }
    if(gast){
     if(!begruesst)server=1-server
     getrennt();erneut()
@@ -275,7 +284,7 @@ export function freunde(kompass,serverkarte){
    if(!verbindungen.has(c)||!d||typeof d!=='object')return
    zuletzt=Date.now()
    if(!begruesst){
-    if(d.t!=='hello'||typeof d.name!=='string'||(!gast&&(liste.size>=MAX||d.token!==raum.slice(32)))){c.close();return}
+    if(d.t!=='hello'||typeof d.name!=='string'||(!gast&&d.token!==raum.slice(32))){c.close();return}
     clearTimeout(frist);begruesst=true
     if(gast){
      if(!Number.isInteger(d.nr)||d.nr<1||d.nr>MAX)return abbrechen()
@@ -283,10 +292,16 @@ export function freunde(kompass,serverkarte){
      frist=setTimeout(abbrechen,22000)
      host=d.name.slice(0,24)||'Gastgeber';rechte=false;kanal=c;empfangen=0;versuch=0;clearTimeout(wieder)
     }else{
+     const besuch=gueltig(d.hof)?d.hof:null
+     for(const [k,v] of plaetze)if(v.bis<Date.now())plaetze.delete(k)
+     if(besuch)for(const [alt,p] of liste)if(p.besuch===besuch){verbindungen.get(alt)?.();alt.close()}
+     if(liste.size>=MAX)return abbrechen()
+     const vorher=plaetze.get(besuch)
      const belegt=new Set(Array.from(liste.values(),p=>p.nr))
-     const id=[1,2,3,4].find(n=>!belegt.has(n))
-     liste.set(c,{name:d.name.trim().slice(0,24)||'Gast',nr:id,spur:++vergabe,darf:false,i:0})
+     const id=vorher&&!belegt.has(vorher.nr)?vorher.nr:[1,2,3,4].find(n=>!belegt.has(n))
+     liste.set(c,{name:d.name.trim().slice(0,24)||'Gast',nr:id,spur:++vergabe,besuch,darf:!!vorher?.darf,i:0})
      sende(c,{t:'hello',name:rufname(),nr:id,team:!!orte})
+     if(vorher?.darf)sende(c,{t:'recht',darf:true})
      orte?.begruesse(c)
      if(gueltig(d.hof)&&crypto.subtle){
       crypto.subtle.digest('SHA-256',new TextEncoder().encode(d.hof)).then(bytes=>{
@@ -303,6 +318,7 @@ export function freunde(kompass,serverkarte){
    if(!gast){
     const p=liste.get(c)
     if(!p||stadt!==spiel.id())return
+    if(d.t==='stadtPost'||d.t==='stadtEnde')return runde.eingang(d,p.nr)
     if(d.t==='stimme'){ton.meldung(p,d);return}
     if(d.t==='ort'){
      const vorher=p.name
@@ -353,6 +369,7 @@ export function freunde(kompass,serverkarte){
     return
    }
    if(kanal!==c)return
+   if(d.t==='stadtPost'||d.t==='stadtStart'||d.t==='stadtEnde')return runde.eingang(d,sitz)
    if(d.t==='stimmen'){ton.besetzung(d.alle);return}
    if(d.t==='hof'&&gueltig(d.id)){heimId=d.id;spiel?.update();bund.aktuell();return}
    if(d.t==='treffpunkt'&&team){orte?.nachricht(d);return}
@@ -404,6 +421,7 @@ export function freunde(kompass,serverkarte){
   c.on('close',beenden)
  }
  function getrennt(){
+  runde.ende(false)
   const warDa=empfangen>0
   ton.ende()
   kanal=null;host=null;rechte=false;team=false;empfangen=0;ladeprozent=null
@@ -418,7 +436,10 @@ export function freunde(kompass,serverkarte){
   clearTimeout(wieder);wieder=null;naechster=0;clearTimeout(geplant);geplant=null
   const alt=peer;peer=null;offen=false;getrennt()
   orte?.ende()
-  for(const p of liste.values())clearTimeout(p.timer)
+  for(const p of liste.values()){
+   clearTimeout(p.timer)
+   if(p.besuch)plaetze.set(p.besuch,{nr:p.nr,darf:p.darf,bis:Date.now()+1200000})
+  }
   liste.clear()
   const altverbindungen=[...verbindungen];verbindungen.clear()
   for(const [c,beenden] of altverbindungen){beenden();c.close()}
@@ -463,13 +484,15 @@ export function freunde(kompass,serverkarte){
  }
  function wach(){
   if(document.hidden)return
-  if(gast&&kanal)sende(kanal,{t:'refresh'})
+  if(gast&&kanal?.open)sende(kanal,{t:'refresh'})
+  else if(gast&&!kanal&&!verbindungen.size){versuch=0;verbinde()}
   else if(peer?.disconnected&&!liste.size){trennen();verbinde()}
   else if(!peer)verbinde()
   else publish()
  }
  addEventListener('pageshow',e=>{if(e.persisted){weg=false;wach()}})
  addEventListener('online',wach)
+ document.addEventListener('resume',wach)
  addEventListener('offline',trennen)
  addEventListener('pagehide',()=>{weg=true;trennen()})
  document.addEventListener('visibilitychange',wach)
