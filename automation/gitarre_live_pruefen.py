@@ -1,5 +1,6 @@
 """Nach dem Upload die öffentliche Gitarrenstunde im mobilen Chrome prüfen."""
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -70,6 +71,70 @@ def unterricht(browser, soll, revision):
         context.close()
 
 
+def geraetewechsel(browser):
+    """Nur zwei frische Testprofile. Kein bestehender Lernstand, kein Mikrofon."""
+    def geraet(breite, hoehe):
+        context = browser.new_context(
+            viewport={"width": breite, "height": hoehe}, has_touch=True, is_mobile=breite < 600,
+            service_workers="block", reduced_motion="reduce", locale="de-CH",
+        )
+        context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(DOMAIN + "/") else r.abort())
+        context.set_default_timeout(25000)
+        context.add_init_script("window.mikroTest=0;navigator.mediaDevices.getUserMedia=async()=>{mikroTest++;throw Error()}")
+        return context.new_page()
+
+    def oeffnen(seite, modus):
+        r = seite.goto(DOMAIN + PFAD + "?daniel=" + modus, wait_until="domcontentloaded")
+        pruefe(r and r.status == 200, "Direktlink zum Profil nicht erreichbar")
+
+    def schritt(seite, n):
+        seite.wait_for_function(
+            "n=>window.FokusUnterricht && !fSchritte.hidden && fLektion.textContent==='Schritt '+n+' von 4'",
+            arg=n, timeout=65000)
+        pruefe(seite.evaluate("!mikroTest && !Sound.kontext()"), "Tonstart beim Öffnen")
+
+    pc, handy = geraet(1280, 800), geraet(390, 844)
+    quelle = None
+    try:
+        oeffnen(pc, "weiter")
+        schritt(pc, 1)
+        pc.tap("#fVor")
+        oeffnen(pc, "geraete")
+        pc.tap("#dgErstellen")
+        pc.locator("#dgCode:visible").wait_for()
+        quelle = pc
+        pruefe(pc.locator("#dgQR:visible").count(), "QR-Code fehlt")
+        oeffnen(handy, "geraete")
+        handy.fill("#dgEingabe", pc.locator("#dgCode").text_content())
+        handy.tap("#dgVerbinden")
+        schritt(handy, 2)
+        quelle = handy
+        with handy.expect_response(lambda r: r.url == DOMAIN + "/api/gitarre-profil" and r.ok
+                                  and r.request.post_data_json.get("action") == "save"):
+            handy.tap("#fVor")
+        oeffnen(pc, "weiter")
+        schritt(pc, 3)
+    finally:
+        try:
+            if quelle:
+                oeffnen(quelle, "geraete")
+                quelle.tap("#dgLoeschen")
+                quelle.tap("#dgBestaetigen")
+                quelle.locator("#dgEingabe:visible").wait_for()
+        finally:
+            pc.context.close()
+            handy.context.close()
+
+
+def profiltest_gewuenscht():
+    # Eine Testkopie nur bei ausdrücklich markierten Veröffentlichungen anlegen.
+    pfad = os.environ.get("GITHUB_EVENT_PATH")
+    if not pfad or os.environ.get("GITHUB_EVENT_NAME") != "push":
+        return False
+    ereignis = json.loads(Path(pfad).read_text(encoding="utf-8"))
+    return "[Profiltest]" in (ereignis.get("head_commit") or {}).get("message", "")
+
+
 def main():
     soll = versionen(Path("gitarrenstudio.html").read_text(encoding="utf-8"))
     pruefe(any("/fokus.js?" in v for v in soll) and any("/fokus.css?" in v for v in soll),
@@ -89,6 +154,13 @@ def main():
                 if pause == 30:
                     raise
                 print("Veröffentlichung noch nicht bestätigt. Erneuter Abruf mit frischem Profil.", flush=True)
+        if profiltest_gewuenscht():
+            # Keine Playwright-Aufrufdetails mit temporären Codes ins Protokoll.
+            try:
+                geraetewechsel(browser)
+            except Exception:
+                raise RuntimeError("Gerätewechsel oder Entfernen der Testkopie fehlgeschlagen") from None
+            print("::notice::Profilabgleich · PC → Handy Schritt 2 · Handy → PC Schritt 3 · Testkopie gelöscht")
         browser.close()
     print(f"::notice::abannews.com/gitarrenstudio · HTTP 200 mit und ohne Versionslink · {revision} · "
           f"{len(soll)} Dateiprüfsummen · Menü, Vorspiel, Nachspielen und Pause bestanden")

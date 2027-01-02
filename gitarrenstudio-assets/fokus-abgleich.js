@@ -1,0 +1,469 @@
+// Freiwillige Verbindung eines einzigen Profils. Der Kurzcode öffnet nur
+// die befristete Einladung, der dauerhafte Schlüssel bleibt auf den Geräten.
+(()=>{
+  'use strict';
+  if(!window.Schueler||!window.DanielGeraete||window.FokusPortabel)return;
+  const personen='aban.lernprofile.v1',bindung='aban.daniel.abgleich.v1';
+  const prefix=Schueler.key(''),ort=prefix+bindung,profil=Schueler.id;
+  const ziel=id=>id==='ich'?'':'profil.'+id+'.';
+  const kurs='aban.daniel.einzel.v1';
+  const felder=new Set([kurs,...['stellen','ersterGriff','stimme','unterricht','woche'].map(n=>kurs+'.'+n),'aban.daniel.uebepunkt.v1']);
+  const bestwert=/^aban\.daniel\.meister\.v1\.(?:technik|timing|finger)\d+\.(?:[A-G][m7]?\.){2}\d+\.(?:lernen|test)$/;
+  const erlaubt=k=>felder.has(k)||bestwert.test(k);
+  const verbindenCode=window.danielEinladung||'';
+  delete window.danielEinladung;
+  const encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
+  const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+  const zufall=n=>crypto.getRandomValues(new Uint8Array(n));
+  const pause=ms=>new Promise(r=>setTimeout(r,ms));
+  const ablauf=600000,wartezeit=1300;
+  const offline='Lokal gespeichert. Daniel versucht den Abgleich später erneut.';
+  const platz='Dein Browser konnte die Verbindung nicht speichern. Prüfe den freien Speicher und die Website-Einstellungen.';
+  const fehler=text=>{throw Error(text)};
+  const istId=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+  const gueltig=d=>Number.isSafeInteger(d?.version)&&d.version>0&&/^[a-f0-9]{32}$/.test(d.tag);
+  function lesen(k=ort){
+    const roh=localStorage.getItem(k);
+    if(!roh)return null;
+    const d=JSON.parse(roh);
+    if(!istId(d?.seed)||!gueltig(d)||!d.basis?.werte)fehler('Verbindungsdaten unvollständig. Bitte neu verbinden.');
+    return d;
+  }
+  // Weder fremde Profile noch Mikrofonfreigaben, Musik, Links oder Zugangsdaten übertragen.
+  function werte(von){
+    const daten={};
+    for(const k of Object.keys(localStorage).sort()){
+      if(k.startsWith(von)&&erlaubt(k.slice(von.length)))daten[k.slice(von.length)]=localStorage.getItem(k);
+    }
+    return daten;
+  }
+  function stand(d){
+    const name=Schueler.lesen().namen.get(profil);
+    if(!name)fehler('Dieses Profil ist hier nicht mehr vorhanden.');
+    return {name:d?.alias===name?d.basis.name:name,werte:werte(prefix)};
+  }
+  function pruefen(s){
+    if(typeof s?.name!=='string'||!s.name.trim()||s.name.length>25||!s.werte||typeof s.werte!=='object'||Array.isArray(s.werte))throw Error();
+    const daten={};
+    for(const k of Object.keys(s.werte).sort()){
+      const v=s.werte[k];
+      if(!erlaubt(k)||typeof v!=='string')throw Error();
+      const wert=JSON.parse(v);
+      if(bestwert.test(k)&&(!Number.isInteger(wert)||wert<40||wert>156))throw Error();
+      if(k===kurs+'.stellen'&&(!Array.isArray(wert)||wert.length>4))throw Error();
+      daten[k]=v;
+    }
+    return {name:s.name,werte:daten};
+  }
+  const gleich=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  // Ein Name ist kein Zugang. Auch bei Namensgleichheit auf dem zweiten Gerät
+  // bleibt die bisherige Person mit ihren lokalen Daten erhalten.
+  function uebernehmen(id,d,wechsel=false){
+    const alt=Schueler.lesen(),von=ziel(id),vorher=werte(von);
+    const {name,werte:daten}=d.basis;
+    const belegt=n=>[...alt.namen].some(([i,t])=>i!==id&&t.toLowerCase()===n.toLowerCase());
+    let lokal=name;
+    for(let n=2;belegt(lokal);n++)lokal=name.slice(0,19)+' ('+n+')';
+    alt.namen.set(id,lokal);
+    d.alias=lokal;
+    const personenliste=[...alt.namen].map(([id,name])=>({id,name}));
+    const aenderungen=new Map();
+    for(const k of new Set([...Object.keys(vorher),...Object.keys(daten)])){
+      if(vorher[k]!==daten[k])aenderungen.set(von+k,daten[k]);
+    }
+    aenderungen.set(von+bindung,JSON.stringify(d));
+    aenderungen.set(personen,JSON.stringify({id:wechsel?id:alt.id,personen:personenliste}));
+    const backup=[];
+    try{
+      for(const [k,v] of aenderungen){
+        const alt=localStorage.getItem(k);
+        if(alt===v)continue;
+        if(v===undefined)localStorage.removeItem(k);else localStorage.setItem(k,v);
+        backup.push([k,alt]);
+      }
+    }catch{
+      for(const [k,v] of backup.reverse())try{
+        if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);
+      }catch{}
+      fehler(platz);
+    }
+  }
+
+  // Verschiedene Verwendungszwecke für die Zugangsadresse und den AES-Schlüssel.
+  async function schluessel(seed,art){
+    if(!crypto.subtle)fehler('Die sichere Verbindung benötigt HTTPS und einen aktuellen Browser.');
+    const ableiten=zweck=>crypto.subtle.digest('SHA-256',encoder.encode('Daniel-v1/'+art+'/'+zweck+'/'+seed));
+    const key=hex(new Uint8Array(await ableiten('adresse')));
+    const aes=await crypto.subtle.importKey('raw',await ableiten('inhalt'),'AES-GCM',false,['encrypt','decrypt']);
+    return {key,aes};
+  }
+  async function verpacken(s,inhalt,kennung){
+    const iv=zufall(12),bytes=encoder.encode(JSON.stringify(inhalt));
+    if(bytes.length>36836)fehler('Der Lernstand ist zu gross für den Abgleich. Er bleibt hier gespeichert.');
+    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(kennung)},s.aes,bytes);
+    return btoa(String.fromCharCode(...iv,...new Uint8Array(data)));
+  }
+  async function auspacken(s,data,kennung){
+    try{
+      const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+      const klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:encoder.encode(kennung)},s.aes,bytes.slice(12));
+      return JSON.parse(decoder.decode(klar));
+    }catch{fehler('Der verschlüsselte Stand ist nicht lesbar. Deine lokalen Daten bleiben erhalten.')}
+  }
+  async function api(action,key,parameter={},nochmal=true){
+    let r;
+    try{
+      r=await fetch('/api/gitarre-profil',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action,key,...parameter}),cache:'no-store',credentials:'omit',redirect:'error',
+        referrerPolicy:'no-referrer',keepalive:['save','cancel'].includes(action),signal:AbortSignal.timeout(9500)});
+    }catch{fehler('Keine Verbindung zum Speicher. Bitte prüfe das Internet.')}
+    if(r.status===429&&nochmal&&r.headers.get('Retry-After')==='1'){
+      await pause(wartezeit);return api(action,key,parameter,false);
+    }
+    if(!r.ok)throw Object.assign(Error(({
+      404:'Kein Stand gefunden. Prüfe den Code oder erstelle einen neuen.',
+      409:'Ein anderes Gerät hat das Profil geändert.',
+      413:'Dieses Profil ist zu gross für den Abgleich.',
+      429:'Bitte warte kurz und versuche es erneut.'
+    })[r.status]||'Der Speicher ist gerade nicht erreichbar.'),{status:r.status});
+    const daten=await r.json().catch(()=>null);
+    if(daten?.ok!==true)fehler('Der Speicher hat die Anfrage nicht bestätigt.');
+    return daten;
+  }
+  async function holen(seed){
+    const s=await schluessel(seed,'profil'),d=await api('read',s.key);
+    if(!gueltig(d))fehler('Keine gültige Profilversion erhalten.');
+    const paket=await auspacken(s,d.data,d.version+':'+d.tag);
+    let basis;
+    try{basis=pruefen(paket.stand)}catch{fehler('Dieser Lernstand ist unvollständig. Die lokalen Daten bleiben erhalten.')}
+    return {seed,version:d.version,tag:d.tag,basis,zeit:paket.zeit};
+  }
+  async function vorbereiten(d,basis){
+    const seed=d?.seed||hex(zufall(32)),s=await schluessel(seed,'profil');
+    const version=(d?.version||0)+1,tag=hex(zufall(16)),zeit=Date.now();
+    const data=await verpacken(s,{stand:basis,zeit},version+':'+tag);
+    const parameter=d?{version:d.version,previous:d.tag,tag,data}:{tag,data};
+    return {key:s.key,parameter,neu:{seed,version,tag,basis,zeit,alias:d?.alias}};
+  }
+  function abschicken(paket){
+    if(paket.lauf)return paket.lauf;
+    const {key,parameter,neu}=paket;
+    paket.lauf=api(parameter.previous?'save':'create',key,parameter).then(ack=>{
+      if(ack.version!==neu.version||ack.tag!==neu.tag)fehler('Speicherung nicht bestätigt.');
+      return neu;
+    }).catch(e=>{paket.lauf=null;throw e});
+    return paket.lauf;
+  }
+  // Schon während des Übens verschlüsseln. Beim Tabwechsel kann der
+  // Browser das fertige Paket sofort mit keepalive versenden.
+  let bereitZumSenden=null,aenderung=0;
+  function passt(paket,d,basis){
+    return paket&&d&&paket.parameter.previous===d.tag&&gleich(paket.neu.basis,basis);
+  }
+  async function senden(d,basis){
+    const paket=passt(bereitZumSenden,d,basis)?bereitZumSenden:await vorbereiten(d,basis);
+    return abschicken(paket);
+  }
+  async function vormerken(n){
+    if(n!==aenderung||!aktiv||gestoppt)return;
+    const d=lesen();
+    if(!d)return;
+    const basis=stand(d);
+    if(gleich(basis,d.basis))return;
+    const paket=await vorbereiten(d,basis);
+    if(n===aenderung&&gleichesProfil(d))bereitZumSenden=paket;
+  }
+
+  let ui,aktiv=false,gestoppt=false,konflikt=null,einladung=null;
+  let timer,erster=0,zuletzt=0,beschaeftigt=false,folge=Promise.resolve(),neuLaden=false;
+  function status(phase,info='',d=null){
+    ui.anzeigen({aktiv,phase,info,zeit:d?.zeit||null});
+  }
+  // Alle Schreiber dieses Browsers arbeiten der Reihe nach. Direkt vor
+  // einer lokalen Übernahme werden Profil und Versionsmarke erneut geprüft.
+  function exklusiv(fn){
+    const lauf=folge.then(()=>navigator.locks?navigator.locks.request('daniel:'+ort,fn):fn());
+    folge=lauf.catch(()=>{});
+    return lauf;
+  }
+  function gleichesProfil(d){
+    const jetzt=lesen();
+    return !gestoppt&&jetzt?.seed===d.seed&&jetzt.tag===d.tag&&Schueler.lesen().namen.has(profil);
+  }
+  function speichern(d){
+    try{localStorage.setItem(ort,JSON.stringify(d))}catch{fehler(platz)}
+    aktiv=true;
+    zuletzt=Date.now();
+    status('sicher','',d);
+  }
+  function wechseln(weiter=true){
+    neuLaden=true;
+    const q=new URLSearchParams(location.search);
+    const ansicht=!weiter&&document.getElementById('lernprofil').open?'profil':'weiter';
+    if(weiter||!['titel','geteilt','songurl'].some(k=>q.has(k))){
+      location.replace(location.pathname+'?daniel='+ansicht);
+    }else location.reload();
+  }
+  function planen(ms){
+    clearTimeout(timer);
+    if(aktiv&&!gestoppt&&!neuLaden&&!konflikt)timer=setTimeout(()=>automatisch(true),ms);
+  }
+  function merken(){
+    if(!aktiv||gestoppt||neuLaden||konflikt)return;
+    const nr=++aenderung;
+    queueMicrotask(()=>vormerken(nr).catch(()=>{}));
+    status('offen',navigator.onLine?'':offline);
+    erster||=Date.now();
+    // Kurze Folgen von Anschlägen bündeln, auch bei dauerndem Üben senden.
+    planen(Math.max(0,zuletzt+wartezeit-Date.now(),Math.min(550,erster+2500-Date.now())));
+  }
+  function bereit(){
+    return !document.hidden&&Schueler.lesen().id===profil&&window.FokusUnterricht?.wechselbar;
+  }
+  function ortText(d){
+    try{
+      const s=JSON.parse(d.werte[kurs+'.stellen']||'[]')[0]||JSON.parse(d.werte[kurs]||'null');
+      if(s)return [s.kurs.title,!s.kurs.et?'Takt '+(s.takt+1):'',s.art==='einzeln'?'Schritt '+(s.index+1):''].filter(Boolean).join(' · ');
+    }catch{}
+    return 'E-Moll · Schritt '+(Number(d.werte[kurs+'.ersterGriff']||0)+1);
+  }
+  function auswahl(hier,dort){
+    konflikt=dort;
+    status('konflikt','Hier · '+ortText(hier)+'  /  Online · '+ortText(dort.basis));
+    if(bereit()&&!document.querySelector('dialog[open]'))ui.oeffnen();
+  }
+  // Nur voneinander unabhängige Änderungen kombinieren. Ein Lernstand
+  // mit Zählern und die zugehörigen Lesezeichen gehören immer zusammen.
+  function kombinieren(alt,hier,dort){
+    const name=hier.name===alt.name?dort.name:hier.name;
+    if(dort.name!==alt.name&&name!==dort.name)return null;
+    const werte={};
+    const namen=[...new Set([alt,hier,dort].flatMap(s=>Object.keys(s.werte)))].sort();
+    const getrennt=new Set([kurs+'.stimme',kurs+'.unterricht',kurs+'.woche']);
+    let vonHier=false,vonDort=false;
+    for(const k of namen){
+      const a=alt.werte[k],h=hier.werte[k],d=dort.werte[k];
+      if(bestwert.test(k)){
+        if(h||d)werte[k]=String(Math.max(Number(h)||0,Number(d)||0));
+        continue;
+      }
+      if(h!==a&&d!==a&&h!==d)return null;
+      if(!getrennt.has(k)&&h!==d){
+        vonHier||=h!==a;vonDort||=d!==a;
+        if(vonHier&&vonDort)return null;
+      }
+      const wert=h!==a?h:d;
+      if(wert!==undefined)werte[k]=wert;
+    }
+    return {name,werte};
+  }
+  async function sync(nurSenden=false,erzwungen=false){
+    if(!aktiv||gestoppt||konflikt||neuLaden)return;
+    const d=lesen();
+    if(!d){aktiv=false;status('getrennt');return}
+    erster=0;
+    let hier=stand(d);
+    if(nurSenden&&gleich(hier,d.basis)){status('sicher','',d);return}
+    if(!navigator.onLine){status('offen',offline);return}
+    if(!gleich(hier,d.basis)){
+      status('offen');
+      try{
+        const neu=await senden(d,hier);
+        if(!gleichesProfil(d))return;
+        speichern(neu);
+        if(!gleich(stand(neu),hier))merken();
+        return;
+      }catch(e){if(e.status!==409)throw e}
+    }else if(erzwungen)status('pruefen');
+    const dort=await holen(d.seed);
+    if(!gleichesProfil(d))return;
+    hier=stand(d);
+    if(dort.version<d.version){status('offen','Der Speicher wird aktualisiert.');planenLesen();return}
+    if(dort.tag===d.tag){
+      if(gleich(d.basis,hier))status('sicher','',d);else merken();
+      return;
+    }
+    if(gleich(hier,dort.basis)){speichern(dort);return}
+    const zusammen=dort.version===d.version?null:kombinieren(d.basis,hier,dort.basis);
+    if(!zusammen){auswahl(hier,dort);return}
+    if(!gleich(zusammen,hier)&&!erzwungen&&!bereit()){
+      status('offen','Neuer Stand verfügbar. Daniel wartet auf eine Pause.');
+      planenLesen();return;
+    }
+    let neu=dort;
+    if(!gleich(zusammen,dort.basis))neu=await senden(dort,zusammen);
+    if(!gleichesProfil(d)||!gleich(stand(d),hier)){planenLesen();return}
+    if(gleich(zusammen,hier)){speichern(neu);return}
+    uebernehmen(profil,neu);
+    wechseln(false);
+  }
+  function planenLesen(){
+    clearTimeout(timer);
+    if(!document.hidden)timer=setTimeout(()=>automatisch(),5000);
+  }
+  function problem(e){
+    if(!aktiv||gestoppt)return;
+    if(e.status===404){
+      status('fehler','Online-Kopie nicht gefunden. Dein Stand bleibt lokal. Prüfe die Verbindung oder trenne dieses Gerät.');
+      return;
+    }
+    status('offen',e.status===413?e.message:offline);
+    if(!document.hidden&&navigator.onLine)planenLesen();
+  }
+  function automatisch(nurSenden=false){
+    if(gestoppt||!aktiv||konflikt||neuLaden||(!nurSenden&&beschaeftigt))return;
+    beschaeftigt=true;
+    exklusiv(()=>sync(nurSenden)).catch(problem).finally(()=>{beschaeftigt=false});
+  }
+  function abbrechen(){
+    const alt=einladung;
+    einladung=null;
+    if(!alt)return;
+    clearInterval(alt.timer);
+    return api('cancel',alt.key);
+  }
+  async function einladen(){
+    if(!navigator.onLine)fehler('Für die erste Verbindung brauchst du Internet.');
+    try{localStorage.setItem(ort+'.probe','1');localStorage.removeItem(ort+'.probe')}catch{fehler(platz)}
+    const d=lesen();
+    if(!d){
+      const basis=stand(null),neu=await senden(null,basis);
+      if(gestoppt||lesen())fehler('Das Profil wurde inzwischen geändert. Öffne es erneut.');
+      speichern(neu);
+      if(!gleich(stand(neu),basis))merken();
+    }else{
+      await sync(false,true);
+      if(konflikt||neuLaden)fehler('Bitte prüfe den aktuellen Stand.');
+    }
+    const zeichen='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const code=Array.from(zufall(16),n=>zeichen[n%32]).join('');
+    const s=await schluessel(code,'einladung'),bis=Date.now()+ablauf;
+    const data=await verpacken(s,{seed:lesen().seed,bis},'einladung');
+    await api('invite',s.key,{data});
+    const link=new URL(location.pathname,location.origin);
+    link.searchParams.set('daniel','geraete');
+    link.hash='dg='+code;
+    // Nach erfolgreicher Übernahme entfernt das zweite Gerät die Einladung.
+    const aktuell=einladung={key:s.key};
+    aktuell.timer=setInterval(async()=>{
+      if(Date.now()>=bis){clearInterval(aktuell.timer);return}
+      if(document.hidden||!navigator.onLine)return;
+      try{await api('join',s.key)}catch(e){
+        if(e.status===404&&einladung===aktuell){
+          clearInterval(aktuell.timer);einladung=null;ui.verbunden();
+        }
+      }
+    },6000);
+    return {code,link:String(link),ablauf:bis};
+  }
+  async function verbinden(code){
+    if(!/^[A-HJ-NP-Z2-9]{16}$/.test(code)||aktiv)fehler('Bitte prüfe den Code und dein Profil.');
+    const s=await schluessel(code,'einladung'),antwort=await api('join',s.key);
+    const {seed,bis}=await auspacken(s,antwort.data,'einladung');
+    if(!istId(seed)||!Number.isSafeInteger(bis)||bis<Date.now())fehler('Dieser Code ist abgelaufen.');
+    const daten=await holen(seed);
+    const ids=[...Schueler.lesen().namen.keys()];
+    // Beim erneuten Scannen den vorhandenen Stand zuerst normal abgleichen.
+    const bekannt=ids.find(id=>lesen(ziel(id)+bindung)?.seed===seed);
+    if(bekannt){
+      const p=Schueler.lesen();
+      localStorage.setItem(personen,JSON.stringify({id:bekannt,personen:[...p.namen].map(([id,name])=>({id,name}))}));
+    }else{
+      const leer=profil==='ich'&&Schueler.erstes&&!Object.keys(werte('')).length&&!lesen();
+      uebernehmen(leer?'ich':hex(zufall(12)),daten,true);
+    }
+    gestoppt=true;
+    await api('cancel',s.key).catch(()=>{});
+    wechseln();
+  }
+  async function waehlen(wahl){
+    if(!konflikt)return;
+    const d=lesen(),dort=await holen(d.seed);
+    if(!gleichesProfil(d))return;
+    const hier=stand(d);
+    if(dort.tag!==konflikt.tag){
+      auswahl(hier,dort);
+      fehler('Der Stand hat sich erneut geändert. Prüfe die Auswahl.');
+    }
+    if(wahl==='dort'){
+      uebernehmen(profil,dort);
+      wechseln();
+    }else{
+      const neu=await senden(dort,hier);
+      if(gleichesProfil(d)){
+        konflikt=null;speichern(neu);
+        if(!gleich(stand(neu),hier))merken();
+      }
+    }
+  }
+  function trennen(){
+    clearTimeout(timer);
+    localStorage.removeItem(ort);
+    aktiv=false;konflikt=null;status('getrennt','Dein Stand bleibt auf diesem Gerät.');
+  }
+  async function loeschen(){
+    const d=lesen();
+    const s=await schluessel(d.seed,'profil');
+    const version=konflikt||d;
+    try{await api('delete',s.key,{version:version.version,previous:version.tag})}
+    catch(e){if(e.status!==404)throw e}
+    if(gleichesProfil(d))trennen();
+  }
+  function alleTrennen(){
+    gestoppt=true;
+    clearTimeout(timer);
+    if(einladung)abbrechen().catch(()=>{});
+    for(const id of Schueler.lesen().namen.keys())localStorage.removeItem(ziel(id)+bindung);
+  }
+
+  ui=DanielGeraete({
+    einladen:()=>exklusiv(einladen),abbrechen,verbinden:code=>exklusiv(()=>verbinden(code)),
+    jetzt:()=>exklusiv(()=>sync(false,true)),waehlen:w=>exklusiv(()=>waehlen(w)),
+    trennen:()=>exklusiv(trennen),loeschen:()=>exklusiv(loeschen)
+  });
+  window.DanielAbgleich=Object.freeze({merken,alleTrennen});
+  try{
+    aktiv=!!lesen();
+    if(aktiv){
+      status('pruefen');
+      if(!location.search&&(!location.hash||location.hash==='#daniel'))window.FokusUnterricht?.fortfahren();
+    }
+  }catch{status('fehler',platz)}
+  const q=new URLSearchParams(location.search);
+  if(verbindenCode||q.get('daniel')==='geraete')ui.oeffnen(verbindenCode);
+  function beimStart(){
+    if(!document.hidden&&aktiv&&!gestoppt&&!neuLaden)automatisch();
+  }
+  function verlassen(){
+    if(!aktiv||gestoppt||neuLaden||konflikt)return;
+    clearTimeout(timer);
+    try{
+      const d=lesen(),paket=bereitZumSenden;
+      if(d&&navigator.onLine&&passt(paket,d,stand(d))){
+        abschicken(paket).then(neu=>{if(gleichesProfil(d))speichern(neu)}).catch(()=>planenLesen());
+        return;
+      }
+    }catch{}
+    automatisch(true);
+  }
+  window.addEventListener('online',beimStart);
+  window.addEventListener('focus',beimStart);
+  window.addEventListener('pageshow',beimStart);
+  window.addEventListener('pagehide',verlassen);
+  window.addEventListener('offline',()=>{if(aktiv&&!konflikt)status('offen',offline)});
+  document.addEventListener('visibilitychange',()=>document.hidden?verlassen():beimStart());
+  document.addEventListener('close',e=>{
+    if(aktiv&&e.target.id==='dgDialog')beimStart();
+  },true);
+  window.addEventListener('storage',e=>{
+    if(e.key===ort||!e.key){
+      try{
+        aktiv=!!lesen();
+        if(!aktiv){konflikt=null;status('getrennt')}
+        else if(bereit()&&!document.querySelector('dialog[open]'))wechseln(false);
+      }catch{status('fehler',platz)}
+    }
+  });
+  setInterval(beimStart,30000);
+  beimStart();
+})();

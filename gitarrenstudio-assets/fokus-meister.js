@@ -22,7 +22,7 @@ window.FokusMeister=(()=>{
  }
  function verbuchen(k,bpm){
    if(bpm<=bestwert(k))return;
-   try{localStorage.setItem(schluessel(k),String(bpm))}catch{}
+   try{localStorage.setItem(schluessel(k),String(bpm));window.DanielAbgleich?.merken()}catch{}
  }
  // Nur die zuletzt offene Stelle merken. Es bleiben weder Ton noch Messreihe zurück.
  function merkname(){
@@ -47,12 +47,13 @@ window.FokusMeister=(()=>{
      if(wert.ok){
        const alt=wiederaufnahme();
        if(!alt||alt.kurs.et!==k.et||alt.kurs.kapo!==k.kapo||alt.kurs.chords.join()!==k.chords.join())return;
-       if(alt.serie===1){localStorage.removeItem(merkname());return}
+       if(alt.serie===1){localStorage.removeItem(merkname());window.DanielAbgleich?.merken();return}
        serie=1;feld=alt.feld;
      }
-     if(Number.isInteger(feld))localStorage.setItem(merkname(),JSON.stringify({
-       et:k.et,chords:k.chords,kapo:k.kapo,bpm,feld,serie
-     }));
+     if(Number.isInteger(feld)){
+       localStorage.setItem(merkname(),JSON.stringify({et:k.et,chords:k.chords,kapo:k.kapo,bpm,feld,serie}));
+       window.DanielAbgleich?.merken();
+     }
    }catch{}
  }
  function zaehlzeit(feld){

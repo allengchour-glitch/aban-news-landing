@@ -1,0 +1,45 @@
+/* Abgleich im Profil. Der Dialog ist auch direkt über eine Einladung erreichbar. */
+#lernprofil #profilGeraete{width:100%;padding:11px 12px;gap:11px;text-align:left;white-space:normal;margin-bottom:7px}
+#profilGeraete span{flex:1;min-width:0}
+#lernprofil #profilGeraete svg:first-child{width:26px;height:25px;color:#a5f1da}
+#profilGeraete small{display:block;font-weight:600;color:#ade8d7;font-size:12.5px;margin-top:2px}
+#dgDialog,#dgDialog *{box-sizing:border-box}
+#dgDialog{width:min(428px,94vw);max-width:none;max-height:92dvh;padding:0 18px 18px;background:#10201c;color:#f3fffa;border-radius:22px;border:1px solid #4e675f;margin:auto;font:550 14px/1.45 Manrope,system-ui,sans-serif;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+#dgDialog::backdrop{background:#051310bb;backdrop-filter:blur(6px)}
+#dgDialog [hidden],#dgDialog p:empty{display:none!important}
+#dgDialog .dgKopf{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;background:#10201c}
+#dgDialog h2{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.04em;margin:0}
+#dgDialog h3{font-size:17px;line-height:1.3;font-weight:800;margin:3px 0 9px}
+#dgDialog p{margin:0;color:#c4ddd4}
+#dgDialog :is(button,input){display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-width:0;min-height:46px;font:750 14px/1.35 Manrope,system-ui,sans-serif;color:#e2fff4;background:#213932;border:1px solid #bcecdc1a;border-radius:13px;padding:10px;white-space:normal;touch-action:manipulation;margin:10px 0 0}
+#dgDialog button:not(:disabled):hover{filter:brightness(1.12)}
+#dgDialog :focus-visible{outline:2px solid #8cebd7;outline-offset:2px}
+#dgDialog button.dgGruen{background:#d2fa86;color:#132c1a;font-weight:800;font-size:15px}
+#dgDialog button.dgRot{background:#39251f;color:#ffbca4}
+#dgDialog #dgZu{width:44px;height:44px;min-height:44px;margin:0;padding:0;border-radius:50%}
+#dgZu svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+#dgDialog .dgStand{border:1px solid #80eec22b;border-radius:16px;background:linear-gradient(122deg,#204338,#172f28);padding:11px 13px;margin-bottom:13px}
+#dgName{font-weight:800;font-size:16px}
+#dgDialog #dgStand{margin:2px 0 0;font-size:13px;color:#b5f0dc}
+#dgForm,#dgVerwaltung{border-top:1px solid #baf8e52e;padding:13px 0 0;margin:15px 0 0}
+#dgForm label{color:#adebd9;font-weight:750}
+#dgForm #dgEingabe{display:block;background:#0b1713;border-color:#668073;font:650 16px/1.3 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;text-align:center;margin:7px 0 0}
+#dgForm #dgEingabe::placeholder{color:#94b3a9}
+#dgForm #dgEingabe[aria-invalid=true]{border-color:#ffbcaa}
+#dgDialog #dgHinweis{font-size:13px;margin:8px 0 0}
+#dgDialog #dgSchutz,#dgDialog #dgGeheim{margin-top:13px;color:#afcbc1;font-size:13px}
+#dgDialog #dgVerwaltung{padding-top:3px}
+#dgDialog #dgLoeschen{background:none;border-color:transparent;margin-top:4px}
+#dgDialog #dgMeldung,#dgDialog #dgFehler{font-weight:700;color:#a4e8d4;margin:12px 0 0}
+#dgDialog #dgMeldung{margin:0 0 12px}
+#lernprofil .dgAchtung small,#dgDialog #dgStand.dgAchtung,#dgDialog #dgFehler{color:#ffbda1}
+#dgEinladung{text-align:center}
+#dgQR{display:block;margin:12px auto;width:min(215px,100%);height:auto;image-rendering:pixelated;border-radius:10px}
+#dgCode{font:800 clamp(16px,5vw,21px)/1.45 ui-monospace,monospace;color:#effff9;display:flex;justify-content:center;gap:.54em;user-select:all;-webkit-user-select:all}
+#dgDialog #dgZeit{margin:7px 0 0;font-size:13px;color:#a5edda;font-weight:750;font-variant-numeric:tabular-nums}
+@media(max-width:370px),(max-height:600px){
+ #dgDialog{padding:0 12px 12px;max-height:94dvh}
+ #dgDialog .dgKopf{padding:6px 0}
+ #dgQR{width:min(175px,100%);margin:8px auto}
+ #dgDialog #dgGeheim{margin-top:8px}
+}

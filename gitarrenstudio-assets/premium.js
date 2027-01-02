@@ -477,6 +477,7 @@ if (typeof document !== 'undefined') {
       };
       $('profilLoeschen').onclick = () => {
         if (!window.confirm('Wirklich alle Profile und Übungsdaten in diesem Browser löschen? Das kann nicht rückgängig gemacht werden.')) return;
+        window.DanielAbgleich?.alleTrennen();
         for (const k of eigeneSchluessel(speicher)) speicher.removeItem(k);
         $('profilDatenStatus').textContent = 'Alle Daten gelöscht. Die Seite lädt neu …';
         setTimeout(() => location.reload(), 600);

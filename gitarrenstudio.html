@@ -47,7 +47,8 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/erklaerung.css?v=f4fc04ce43">
 <link rel="stylesheet" href="gitarrenstudio-assets/studien.css?v=c77338d4b9">
 <link rel="stylesheet" href="gitarrenstudio-assets/fokus.css?v=288c2896ea">
-<script src="gitarrenstudio-assets/fokus-start.js?v=8e01c230eb"></script>
+<link rel="stylesheet" href="gitarrenstudio-assets/fokus-geraete.css?v=1f1014375f">
+<script src="gitarrenstudio-assets/fokus-start.js?v=67c459c92b"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -448,6 +449,7 @@
         <div id="profilWoche"></div>
       </div>
     </div>
+    <div id="profilAbgleich" hidden></div>
     <details id="profilVerlauf" hidden>
       <summary>Letzte Übungen</summary>
       <div id="profilStuecke"></div>
@@ -456,7 +458,7 @@
     <div id="profilListe"></div>
     <button type="button" id="profilNeu"><span aria-hidden="true">+</span> Weitere Person hinzufügen</button>
     <button type="button" id="profilSicherung" hidden><svg aria-hidden="true"><use href="#ablage"/></svg>Lernstand sichern oder laden</button>
-    <p id="profilLokal">Profile und Fortschritt bleiben in diesem Browser. Alle hier können das Profil wechseln und die Musikdateien nutzen.</p>
+    <p id="profilLokal">Ohne Geräteverbindung bleibt dein Fortschritt hier. Alle in diesem Browser können das Profil wechseln und die Musikdateien nutzen.</p>
     <details id="profilStudio" hidden><summary>Studiokurse und Gerätedaten</summary></details>
   </div>
   <form id="profilForm" hidden>
@@ -682,7 +684,7 @@
     <div id="fInhalt"></div>
   </dialog>
 </section>
-<script src="gitarrenstudio-assets/schueler.js?v=6a0eef0d90"></script>
+<script src="gitarrenstudio-assets/schueler.js?v=be4f717f8b"></script>
 <script src="gitarrenstudio-assets/reise.js?v=2"></script>
 <script src="gitarrenstudio-assets/notenband.js?v=1"></script>
 <script src="gitarrenstudio-kurs/sprachbefehl.js?v=d8ff768e9a"></script>
@@ -752,7 +754,7 @@
 <script src="gitarrenstudio-assets/live-gespraech.js?v=1"></script>
 <script src="gitarrenstudio-assets/stufen.js?v=1"></script>
 <script src="gitarrenstudio-assets/meisterklasse.js?v=1"></script>
-<script src="gitarrenstudio-assets/premium.js?v=0fefb23fa8"></script>
+<script src="gitarrenstudio-assets/premium.js?v=f8174ccc90"></script>
 <script src="gitarrenstudio-assets/erklaerung.js?v=9fc24d7676"></script>
 <script src="gitarrenstudio-assets/fortgeschrittene.js?v=45b549d9b6"></script>
 <script src="gitarrenstudio-assets/live-agent.js?v=25df427c0f"></script>
@@ -814,7 +816,10 @@
 <script src="gitarrenstudio-assets/fokus-etueden.js?v=5d3affb5db" defer></script>
 <script src="gitarrenstudio-assets/fokus-feedback.js?v=b301762f05" defer></script>
 <script src="gitarrenstudio-assets/fokus-englisch.js?v=21aa3fe63d" defer></script>
-<script data-kursstimme="gitarrenstudio-assets/fokus-kursstimme.js?v=7f0c983775" src="gitarrenstudio-assets/fokus-meister.js?v=e703610160" defer></script>
-<script src="gitarrenstudio-assets/fokus.js?v=50e5fade36" defer></script>
+<script data-kursstimme="gitarrenstudio-assets/fokus-kursstimme.js?v=7f0c983775" src="gitarrenstudio-assets/fokus-meister.js?v=6f77ba99b9" defer></script>
+<script src="gitarrenstudio-assets/fokus.js?v=5f92731976" defer></script>
+<script src="/js/vendor/qrcode-generator.js?v=18ae399f81" defer></script>
+<script src="gitarrenstudio-assets/fokus-geraete.js?v=21e410403b" defer></script>
+<script src="gitarrenstudio-assets/fokus-abgleich.js?v=3e4b1ffee4" defer></script>
 </body>
 </html>
