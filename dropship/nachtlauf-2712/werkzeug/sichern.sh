@@ -287,5 +287,16 @@ for f in kz3e_m kz3e_s kz3f_m kz3f_s; do [ -f $f.txt ] && gzip -9 -n -c $f.txt >
 for f in kz3em_on kz3em_alle kz3es_on kz3es_alle kz3fm_on kz3fm_alle kz3fs_on kz3fs_alle kz3e_kf kz3e_kf2 kz3f_kf bs1_on bs1_sa bs1_mo bs1_kf bs2_on bs2_sa bs2_mo bs3_f bs5_on bs5_sa; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 for f in kz4_um_plan2 kz3e_um_plan2 kz3f_um_plan2; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 15:30 Zuerich: Wortschatz der Auswahl, Werbetexte, letzte Titelfotos
+cp hl/en_an.py hl/lob1_bau.py hl/te2_blatt.py hl/txt_holen.mjs $Z/werkzeug/auswahl/
+for f in en_neu od_neu; do gzip -9 -n -c hl/$f.txt > $Z/listen/$f.txt.gz; done
+for f in en1_on en2_on lob1_sa lob1_mo te2n_on te2n_sa te2n_mo te2n_ep te2_wechsel et1_fl et1_ti cu_sa cu_on um35_p2 tp36 k35; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 16:00 Zuerich: unbekannte Woerter in Namen und Beschreibungen
+cp hl/bulktext.mjs lobputz.mjs hl/lobzahl.mjs hl/lobneu.mjs hl/titwort.py hl/titgram.py hl/textwort.py hl/textscan.py hl/fehlstellen.py hl/volltext.py hl/regelfix.mjs hl/vzoom.py hl/et_teil.py hl/em_liste.py $Z/werkzeug/auswahl/
+[ -f hl/em_plan.py ] && cp hl/em_plan.py $Z/werkzeug/auswahl/
+for f in gn_sa gn_mo wg_sa wg_mo; do gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+for f in wf_regeln gn_umplan2 gn_tag3 gn_kat; do gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
