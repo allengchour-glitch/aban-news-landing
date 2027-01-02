@@ -1,7 +1,7 @@
 // Daniel verschlüsselt im Browser. Hier liegen nur Chiffretext und Versionsdaten.
 const PROFILE = "daniel:profil:v1:", INVITES = "daniel:einladung:v1:";
 const DAYS = 180 * 86400, TEN_MINUTES = 600;
-const MAX_DATA = 49152, MAX_INVITE = 512, MAX_BODY = MAX_DATA + 1024;
+const MAX_DATA = 49152, MAX_INVITE = 512, MAX_GOOGLE = 196608;
 
 function response(status, body, headers = {}) {
   return new Response(JSON.stringify(body), { status, headers: {
@@ -35,15 +35,15 @@ async function budget(request) {
   return ++entry.requests <= 120 ? entry : null;
 }
 
-async function readBody(request) {
+async function readBody(request, limit) {
   if (!request.body) return null;
-  const reader = request.body.getReader(), bytes = new Uint8Array(MAX_BODY);
+  const reader = request.body.getReader(), bytes = new Uint8Array(limit);
   let offset = 0;
   try {
     for (;;) {
       const { value, done } = await reader.read();
       if (done) break;
-      if (value.byteLength > MAX_BODY - offset) {
+      if (value.byteLength > limit - offset) {
         reader.cancel().catch(() => {});
         return undefined;
       }
@@ -68,7 +68,7 @@ function ciphertext(data, max) {
 }
 const tagOk = tag => typeof tag === "string" && /^[0-9a-f]{32}$/.test(tag);
 const versionOk = n => Number.isSafeInteger(n) && n > 0;
-function valid(body) {
+function valid(body, max) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return false;
   const { key, action, data, version, previous, tag } = body;
   if (typeof key !== "string" || !/^[0-9a-f]{64}(?:[0-9a-f]{64})?$/.test(key)) return false;
@@ -79,10 +79,10 @@ function valid(body) {
     case "cancel":
     case "read":   return count === 2;
     case "invite": return count === 3 && ciphertext(data, MAX_INVITE);
-    case "create": return count === 4 && tagOk(tag) && ciphertext(data, MAX_DATA);
+    case "create": return count === 4 && tagOk(tag) && ciphertext(data, max);
     case "delete": return count === 4 && versionOk(version) && tagOk(previous);
     case "save":   return count === 6 && versionOk(version) && tagOk(previous) &&
-      tagOk(tag) && previous !== tag && ciphertext(data, MAX_DATA);
+      tagOk(tag) && previous !== tag && ciphertext(data, max);
     default: return false;
   }
 }
@@ -122,7 +122,7 @@ async function store(kv, body) {
       current = JSON.parse(raw);
     }
     if (current !== undefined) {
-      if (!Number.isSafeInteger(current?.until) || !ciphertext(current?.data, invite ? MAX_INVITE : MAX_DATA))
+      if (!Number.isSafeInteger(current?.until) || !ciphertext(current?.data, invite ? MAX_INVITE : google ? MAX_GOOGLE : MAX_DATA))
         return fail(503, "storage");
       if (current.until <= Date.now()) return missing();
       if (invite) return success({ data: current.data });
@@ -168,16 +168,20 @@ export async function onRequest({ request, env }) {
     return fail(403, "origin");
   if (!/^application\/json(?:\s*;\s*charset\s*=\s*(?:utf-8|"utf-8"))?$/i.test(headers.get("Content-Type") || "") ||
       !/^identity$/i.test(headers.get("Content-Encoding") || "identity")) return fail(415, "content_type");
+  // Grosse Anfragen für umfangreiche Google-Lernstände annehmen. Das
+  // Kennzeichen ändert weder den Kontonachweis noch die Grenze für Codes.
+  const gross = headers.get("X-Daniel-Profil") === "gross";
+  const limit = (gross ? MAX_GOOGLE : MAX_DATA) + 1024;
   const length = headers.get("Content-Length");
-  if (length !== null && (!/^\d+$/.test(length) || Number(length) > MAX_BODY)) return fail(413, "too_large");
+  if (length !== null && (!/^\d+$/.test(length) || Number(length) > limit)) return fail(413, "too_large");
   try {
     const client = await budget(request);
     const wait = 60 - Math.floor(Date.now() / 1000) % 60;
     if (!client) return limited(wait);
-    const body = await readBody(request);
-    const max = body?.action === "invite" ? MAX_INVITE : MAX_DATA;
+    const body = await readBody(request, limit);
+    const max = body?.action === "invite" ? MAX_INVITE : gross && body?.key?.length === 128 ? MAX_GOOGLE : MAX_DATA;
     if (body === undefined || (typeof body?.data === "string" && body.data.length > max)) return fail(413, "too_large");
-    if (!valid(body)) return fail(400, "invalid");
+    if (!valid(body, max)) return fail(400, "invalid");
     if (body.action === "join" && ++client.joins > 24) return limited(wait);
     if (["create", "invite"].includes(body.action) && ++client.creates > 12) return limited(wait);
     if (!["read", "join"].includes(body.action) && ++client.writes > 60) return limited(wait);

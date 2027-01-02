@@ -56,16 +56,47 @@ window.FokusKatalog=(()=>{
    if(a==='einsteiger'||a==='einstieg'||a==='aufbau'||a==='profikurse')return {stufe:a==='aufbau'?a:a==='profikurse'?'profi':'einstieg'};
  }
  const schluessel=()=>window.Schueler?.key('aban.daniel.uebungen.v1')||'aban.daniel.uebungen.v1';
+ // In der Cloud liegen nur Kennungen, Zahlen und die Antworten einer
+ // unterbrochenen Runde. Aufgaben und Tonmaterial entstehen auf dem Gerät.
+ const ids=new Set(liste.map(e=>e.id)),aufgaben=liste.filter(e=>e.erstellen);
+ const zeit=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+ function auslesen(roh){
+   const d=roh?JSON.parse(roh):null;
+   const sterne=Array.isArray(d?.sterne)?[...new Set(d.sterne.filter(id=>ids.has(id)))]:[];
+   const stufe=['einstieg','aufbau','profi'].includes(d?.stufe)?d.stufe:'einstieg';
+   const punkte={},offen={};
+   for(const {id} of aufgaben){
+     const p=d?.punkte?.[id],o=d?.offen?.[id];
+     if(Number.isInteger(p?.richtig)&&Number.isInteger(p.gesamt)&&p.richtig>=0&&p.gesamt>=1&&p.richtig<=p.gesamt&&p.gesamt<=32){
+       punkte[id]={richtig:p.richtig,gesamt:p.gesamt,zeit:zeit(p.zeit)};
+     }
+     if(Number.isInteger(o?.start)&&o.start>0&&o.start<=4294967295&&typeof o.antworten==='string'&&/^[01]{1,24}$/.test(o.antworten)){
+       offen[id]={start:o.start,antworten:o.antworten,zeit:zeit(o.zeit)};
+     }
+   }
+   return {sterne,stufe,stufenzeit:zeit(d?.stufenzeit),punkte,offen};
+ }
+ function mischen(basis,hier,dort){
+   const [a,h,d]=[basis,hier,dort].map(auslesen);
+   // Ein entfernter Stern bleibt auch dann entfernt, wenn am zweiten Gerät
+   // in der Zwischenzeit eine andere Übung dazukam.
+   const sterne=[...new Set([...h.sterne,...d.sterne])].filter(id=>
+     !a.sterne.includes(id)||h.sterne.includes(id)&&d.sterne.includes(id));
+   const stufe=h.stufe===a.stufe?d:d.stufe===a.stufe||h.stufenzeit>=d.stufenzeit?h:d;
+   const punkte={},offen={};
+   for(const {id} of aufgaben){
+     const p=(h.punkte[id]?.zeit??-1)>=(d.punkte[id]?.zeit??-1)?h.punkte[id]:d.punkte[id];
+     if(p)punkte[id]=p;
+     const o=(h.offen[id]?.zeit??-1)>=(d.offen[id]?.zeit??-1)?h.offen[id]:d.offen[id];
+     if(o&&o.zeit>(p?.zeit??-1))offen[id]=o;
+   }
+   return JSON.stringify({sterne,stufe:stufe.stufe,stufenzeit:stufe.stufenzeit,punkte,offen});
+ }
  function lesen(){
-   let daten;
-   try{daten=JSON.parse(localStorage.getItem(schluessel()))}catch{}
-   const ids=new Set(liste.map(e=>e.id));
-   return {sterne:Array.isArray(daten?.sterne)?daten.sterne.filter(id=>ids.has(id)):[],
-     stufe:['einstieg','aufbau','profi'].includes(daten?.stufe)?daten.stufe:'einstieg',
-     punkte:daten?.punkte&&typeof daten.punkte==='object'?daten.punkte:{}};
+   try{return auslesen(localStorage.getItem(schluessel()))}catch{return auslesen()}
  }
  function schreiben(d){
-   try{localStorage.setItem(schluessel(),JSON.stringify(d));return true}catch{return false}
+   try{localStorage.setItem(schluessel(),JSON.stringify(d));window.DanielAbgleich?.merken();return true}catch{return false}
  }
  // Eine motorische Aufgabe, eine Hör- oder Leseaufgabe und ein musikalischer Einsatz.
  // Lokales Kalenderdatum, damit der Plan beim erneuten Öffnen gleich bleibt.
@@ -116,11 +147,18 @@ window.FokusKatalog=(()=>{
    neu.onclick=()=>anpassen(wieder());
    function ergebnis(id,richtig,gesamt){
      const d=lesen();
-     d.punkte[id]={richtig,gesamt};schreiben(d);
+     delete d.offen[id];
+     if(gesamt)d.punkte[id]={richtig,gesamt,zeit:Date.now()};
+     schreiben(d);
+   }
+   function stand(id,start,antworten){
+     const d=lesen();
+     d.offen[id]={start,antworten,zeit:Date.now()};
+     schreiben(d);
    }
    function starten(e,bpm){
      const rueckweg=wieder();
-     if(e.erstellen)FokusAufgabe.oeffnen(e,{...a,zurueck:rueckweg,ergebnis});
+     if(e.erstellen)FokusAufgabe.oeffnen(e,{...a,zurueck:rueckweg,ergebnis,stand,fortsetzung:lesen().offen[e.id]});
      else if(e.oeffnen)extern(e,rueckweg);
      else start(e.k,bpm,ort());
    }
@@ -129,7 +167,7 @@ window.FokusKatalog=(()=>{
      for(const b of reihe.children)b.setAttribute('aria-pressed',String(b.dataset.auswahl===modus));
      suchfeld.hidden=technik.hidden=heute;stufe.options[0].hidden=heute;
      kopf.classList.toggle('tag',heute);
-     if(heute&&daten.stufe!==stufe.value){daten.stufe=stufe.value;schreiben(daten)}
+     if(heute&&daten.stufe!==stufe.value){daten.stufe=stufe.value;daten.stufenzeit=Date.now();schreiben(daten)}
      const q=suchfeld.value.split(/\s+/).map(P.normal).filter(Boolean);
      const treffer=heute?tagesplan(stufe.value):liste.filter(e=>(!favoriten||daten.sterne.includes(e.id))&&
        (stufe.value==='alle'||e.stufe===stufe.value)&&(technik.value==='alle'||e.gruppe===technik.value)&&
@@ -149,7 +187,8 @@ window.FokusKatalog=(()=>{
        element('small',heute?(index+1)+' · '+['Einspielen','Hören & lesen','Musik spielen'][index]:arten[e.gruppe]+' · '+stufen[e.stufe],name);
        element('strong',e.titel,name);
        const beschreibung=e.ziel||(P.istBeat(e.k.pattern)?({beat:'Ballen und Fingerspitzen',holz:'Kick mit leisen Taps',backbeat:'Snare auf Zwei und Vier',antwort:'Zwei Motive mit Kick und Tap'})[e.k.pattern]:e.k.chords.join(' → '));
-       element('span',beschreibung,name);
+       const rest=daten.offen[e.id];
+       element('span',rest?'Weiter bei '+(e.gruppe==='skala'?'Ton ':'Aufgabe ')+(rest.antworten.length+1):beschreibung,name);
        const tempo=e.k?.et?etuedenTempo(e.k):e.k?.bpm||e.bpm;
        const wert=daten.punkte[e.id];
        const zahl=element('span',tempo||(wert?wert.richtig+'/'+wert.gesamt:''),b);
@@ -169,6 +208,12 @@ window.FokusKatalog=(()=>{
        };
      }
    }
+   box.addEventListener('lernstand',()=>{
+     const vorher=box.scrollTop;
+     Object.assign(daten,lesen());
+     if(modus==='heute')stufe.value=daten.stufe;
+     zeigen();box.scrollTop=vorher;
+   });
    suchfeld.oninput=zeigen;zeigen();
    if(filter.innen)box.scrollTop=filter.innen;
    if(filter.scroll)dialog.scrollTop=filter.scroll;
@@ -176,5 +221,5 @@ window.FokusKatalog=(()=>{
  function etuedenTempo(k){
    return Math.min(k.bpm,Math.max(M.finde(k.et).start,M.bestwert(k)+4));
  }
- return {oeffnen,wunsch,anzahl:liste.length};
+ return {oeffnen,wunsch,anzahl:liste.length,auslesen,mischen};
 })();

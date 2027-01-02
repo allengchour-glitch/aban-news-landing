@@ -2,7 +2,7 @@
 // Im Gegensatz zum Desktop-Client für YouTube gilt sie für https://abannews.com.
 import { pruefeGoogle } from "../_gitarre_google.mjs";
 
-const WEB_ID = "";
+const WEB_ID = "392921573891-miiie3lev8v07ftvra5fq37u401kvd4f.apps.googleusercontent.com";
 const COOKIE = "__Host-daniel-login";
 const PREFIX = "daniel:google:v1:";
 const bytes = new TextEncoder();
@@ -85,7 +85,7 @@ export async function onRequest({ request, env }) {
     const ip = await hash(m + "/" + (h.get("CF-Connecting-IP") || "lokal"));
     if (zugriffe.size >= 4096 || zugriffe.set(ip, (zugriffe.get(ip) || 0) + 1).get(ip) > 40) return antwort(429);
     const body = await lesen(request);
-    const clientId = (env.GOOGLE_WEB_CLIENT_ID || WEB_ID).trim();
+    const clientId = (env.GOOGLE_WEB_CLIENT_ID || (lokal ? "" : WEB_ID)).trim();
     const bereit = /^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/.test(clientId);
     if (body?.action === "status" && Object.keys(body).length === 1) return antwort(200, { bereit });
     if (!bereit) return antwort(503, { grund: "einrichtung" });

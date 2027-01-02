@@ -72,7 +72,51 @@ async function bisTon(n,bis){
    if(performance.now()-fortschritt>750||kontext.state==='closed')throw Error('Audiouhr steht');
  }
 }
-function blick(modus){bild?.kamera(kamera==='auto'?modus:kamera)}
+// Dieselbe Audiouhr steuert Hände, Tabulatur und Anzeige der Saiten.
+let saitenAn=false,saitenPlan=null,saitenBeginn,einzelRahmen;
+function blick(modus){
+ const hand=saitenAn&&modus!=='rechts'?(P.istBeat(kurs.pattern)?'rechts':'ich'):modus;
+ bild?.kamera(kamera==='auto'?hand:kamera);
+}
+function saitenBild(){
+ if(!saitenAn||!window.DanielSaiten||root.hidden)return;
+ const ton=schritte?.folge[schritte.i]?.ton;
+ const g=ton?(ton.schlag?'M':ton.chord):P.istBeat(kurs.pattern)?'M':kurs.chords[takt];
+ let plan=saitenPlan;
+ if(!plan&&ton){
+   plan={einzeln:true,hits:[{...ton,zeit:0,bis:2.3,enden:null}],bars:[g],step:.65};
+ }else if(!plan&&!laeuft){
+   plan=kurs.et?meisterPlan():uebeplan();
+ }
+ DanielSaiten.zeigen({plan,griff:g,kapo:schritte?.kapo??kurs.kapo,emZeige});
+ if(saitenPlan)DanielSaiten.zeit(Sound.audible()-saitenBeginn);
+}
+function saitenWahl(an,sichern=true){
+ saitenAn=!!an&&!!window.DanielSaiten;
+ el('Saiten').hidden=!saitenAn;
+ root.classList.toggle('saitenAn',saitenAn);
+ el('TabWahl').setAttribute('aria-pressed',String(saitenAn));
+ el('TabWahl').querySelector('span').textContent=saitenAn?'Zurück zu Daniel':'Griffbrett & Tabs';
+ if(sichern)speichernOptionen();
+ if(schritte?.folge[schritte.i])blick(schritte.folge[schritte.i].ton.schlag?'rechts':'links');
+ else if(!laeuft)blick('lehrer');
+ saitenBild();
+}
+function saitenStop(){
+ cancelAnimationFrame(einzelRahmen);saitenPlan=null;
+}
+function saitenStart(plan,start){
+ saitenPlan=plan;saitenBeginn=start;saitenBild();
+ if(plan.einzeln){
+   function einzelbild(){
+     if(saitenPlan!==plan)return;
+     const zeit=Sound.audible()-start;
+     if(saitenAn)DanielSaiten.zeit(zeit);
+     if(zeit<plan.dauer)einzelRahmen=requestAnimationFrame(einzelbild);
+   }
+   einzelbild();
+ }
+}
 function stelle(){
  return (kurs.kapo?'Kapo '+kurs.kapo+' · ':'')+kurs.title+(!kurs.et&&!kurs.wechsel&&kurs.chords.length>1?' · Takt '+(takt+1)+'/'+kurs.chords.length:'')+' · '+bpm+' BPM';
 }
@@ -98,6 +142,7 @@ function knopf(label,extras=false){
  el('Nochmal').querySelector('span').textContent=endlos?'Schleife an':'Hören & nachspielen';
  root.classList.toggle('laeuft',laeuft);
  if(laeuft)wunschfeld(false);
+ saitenBild();
 }
 function wunschfeld(offen,fokus=false){
  el('Form').hidden=!offen;
@@ -246,6 +291,7 @@ function spracheAus(){
  try{alt?.abort()}catch{}
 }
 function ende(){
+ saitenStop();
  el('Bilanz').hidden=true;el('Ueben').onclick=null;
  if(rueckkehr){
    ({kurs,takt,bpm,lektionNr}=rueckkehr);rueckkehr=null;
@@ -302,6 +348,7 @@ function griffzeigen(griff,bleibt=[]){
  const box=el('Griff');
  box.hidden=!griff;
  if(!griff)return;
+ if(saitenAn&&!saitenPlan)DanielSaiten.zeigen({griff,kapo:kurs.kapo,emZeige});
  const finger=P.fingerbild(griff,emZeige);
  const kuppe=['','Zeige','Mittel','Ring','Klein'];
  box.replaceChildren(...[...P.tab[griff]].map((bund,i)=>{
@@ -318,6 +365,7 @@ function griffzeigen(griff,bleibt=[]){
  }));
 }
 function raster(plan,start,einzaehlen=false){
+ saitenStart(plan,start);
  cancelAnimationFrame(rahmen);
  root.classList.add('spielzeit');
  const box=el('Takt');box.hidden=false;
@@ -362,6 +410,7 @@ function raster(plan,start,einzaehlen=false){
  let vorher=-10,bar=-1;
  function bildwechsel(){
    const zeit=Sound.audible()-start;
+   if(saitenAn)DanielSaiten.zeit(zeit);
    const pos=Math.floor(zeit/plan.step);
    if(pos!==vorher){
      vorher=pos;
@@ -391,6 +440,7 @@ function raster(plan,start,einzaehlen=false){
  bildwechsel();
 }
 function rasterAus(){
+ saitenStop();
  cancelAnimationFrame(rahmen);el('Takt').hidden=el('ZupfHinweis').hidden=true;root.classList.remove('spielzeit');
  bild.spielen(null);bild.zuhoeren(false);blick('lehrer');
 }
@@ -535,6 +585,7 @@ function schrittbild(ton){
  feld.setAttribute('aria-label',Array.from(tab,(b,i)=>namen[i]+(b==='x'?' ausgelassen':b==='0'?' offen':' Bund '+b)+(aktiv.includes(i)?', jetzt spielen':'')).join('. '));
 }
 function einzelnStop(){
+ saitenStop();
  nummer++;wartend?.();wartend=null;stimme?.stopp();Sound.stop();bild.spielen(null);
  if(!schritte)return;
  if(schritte.abgehoben){bild.griff(schritte.abgehoben);schritte.abgehoben=null}
@@ -600,10 +651,10 @@ async function schrittZeigen(i,still=false,nurTon=false){
  if(wiederholen){
    s.abgehoben=hand;bild.griff(folge[i-1].ton.chord);
  }else bild.griff(hand);
- bild.kamera(kamera);
+ if(saitenAn)blick(ton.schlag?'rechts':'links');else bild.kamera(kamera);
  kopf(still?'In deinem Tempo':'Ich zeige es dir',titel,(s.kapo?'Kapo '+s.kapo+' · ':'')+(s.taktweise?'Takt '+(takt+1)+' · ':'')+'Schritt '+(i+1)+' von '+folge.length,s.kapo?satz.replace(' Bund.',' Bund nach dem Kapo.'):satz);
  el('Fortschritt').style.width=(i+1)/folge.length*100+'%';
- schrittbild(ton);
+ schrittbild(ton);saitenBild();
  el('Zurueck').disabled=i===0&&!(s.taktweise&&takt>0);
  text('Vor',i<folge.length-1?'Weiter':s.taktweise&&takt+1<kurs.chords.length?'Takt '+(takt+2):'Fertig');
  text('Zeigen',still?'Zeig es mir':'Stopp');
@@ -627,6 +678,7 @@ async function schrittZeigen(i,still=false,nurTon=false){
      tempo:ton.plektrum ? .3 : 1};
    const start=await Sound.vorspiel([hit],[],null,{etude:true});pruefen(n);
    if(start===null)throw Error('Ton fehlt');
+   saitenStart({einzeln:true,bars:[hand],step:.65,hits:[{...hit,griff:ton.griff}],dauer},start);
    bild.spielen({einzeln:true,bars:[hand],step:.65,hits:[hit],typ:ton.finger?'zupfen':ton.schlag?'beat':'einmal'},start);
    await bisTon(n,start+dauer);pruefen(n);
  }catch(e){
@@ -1448,11 +1500,11 @@ function zeigeProfil(neu=false){
  });
 }
 function speichernOptionen(){
- const daten={wiederholungen,emZeige,stimmId,befehlssprache,kamera,automatik,startTempo,startart};
+ const daten={wiederholungen,emZeige,stimmId,befehlssprache,kamera,automatik,startTempo,startart,saitenAn};
  if(!merken(speicher+'.unterricht',JSON.stringify(daten)))hinweis('Diese Einstellungen gelten bis zum Schliessen.');
 }
 function fingersatz(mitZeige){
- emZeige=mitZeige;bild?.emZeige?.(emZeige);speichernOptionen();
+ emZeige=mitZeige;bild?.emZeige?.(emZeige);speichernOptionen();saitenBild();
 }
 function spracheWaehlen(lang,sichern=true){
  befehlssprache=lang;
@@ -1599,6 +1651,7 @@ function tempoOptionen(){
 }
 function kameraOptionen(){
  optionen('Ansicht & Kamera',()=>menue());
+ if(window.DanielSaiten)schalter('SaitenModus','Griffbrett & laufende Tabs',()=>saitenAn,()=>saitenWahl(!saitenAn));
  auswahlreihe('Blick auf die Gitarre',Object.entries(blickwinkel),kamera,k=>{
    kamera=k;speichernOptionen();blick('lehrer');
  });
@@ -1701,6 +1754,9 @@ function wunsch(s){
  if(u){link(u,false,true);return}
  if(Z.lied(t)){zupfen(/ple[ck]tr|pick\b/i.test(t),true,songWahl);return}
  if(/^(?:alle )?(übungen|uebungen|auswahl|übungsbibliothek|übungen zeigen|übungen anzeigen)$/i.test(t)){bibliothek();return}
+ if(/^(?:ghostfret|griffbrettansicht|griffbrettundtabs|saitenansicht|tabsanzeigen|zeigmirdiegriffe)$/.test(P.normal(t))){
+   fenster.close();eingabe.value='';eingabe.blur();fuellung();saitenWahl(true);return;
+ }
  const gebiet=FokusKatalog.wunsch(t);
  if(gebiet){bibliothek(null,gebiet);return}
  if(/^(kurzlektion|kurze übung|mini[- ]?lektion)$/i.test(t)){kurzWahl();return}
@@ -1900,11 +1956,17 @@ try{
  if(typeof optionen?.startart==='string'&&Object.hasOwn(startarten,optionen.startart))startart=optionen.startart;
  if([1,2,3,5].includes(optionen?.wiederholungen))wiederholungen=optionen.wiederholungen;
  emZeige=optionen?.emZeige===true;
+ saitenAn=optionen?.saitenAn===true;
  if(typeof optionen?.stimmId==='string'&&optionen.stimmId.length<=512)stimmId=optionen.stimmId;
  automatik=optionen?.automatik!==false;
  if(typeof optionen?.kamera==='string'&&Object.hasOwn(blickwinkel,optionen.kamera))kamera=optionen.kamera;
  if(optionen?.befehlssprache==='en-US')spracheWaehlen('en-US',false);
 }catch{}
+if(window.DanielSaiten){
+ el('TabWahl').hidden=false;el('TabWahl').onclick=()=>saitenWahl(!saitenAn);
+ const wunsch=new URLSearchParams(location.search).get('daniel');
+ saitenWahl(saitenAn||['saiten','ghostfret'].includes(wunsch),false);
+}
 stimmschalter();
 el('Mikro').onclick=()=>{
  mikro=!(mikro||ohr?.aktiv);
@@ -1931,6 +1993,7 @@ el('Bibliothek').querySelector('span').textContent='Übungen';
 el('Bibliothek').setAttribute('aria-label',FokusKatalog.anzahl+' Übungen');
 el('Bibliothek').dataset.anzahl=FokusKatalog.anzahl;
 el('Bibliothek').onclick=()=>bibliothek(null,letzteUebung?.kurs===kurs?letzteUebung.ort:null);
+el('TabKurs').onclick=el('Bibliothek').onclick;
 el('Heute').onclick=()=>bibliothek(null,{modus:'heute'});
 el('Stimmen').onclick=stimmgeraet;
 el('Profi').onclick=()=>meister();

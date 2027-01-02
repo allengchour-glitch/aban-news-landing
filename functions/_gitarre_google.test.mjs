@@ -150,10 +150,10 @@ async function dienste(t) {
     async delete(k) { daten.delete(k); }
   } };
   const origin = "https://abannews.com";
-  async function senden(aktion, status = 200, cookie = "") {
+  async function senden(aktion, status = 200, cookie = "", gross = false) {
     const konto = ["start", "login", "status"].includes(aktion.action);
     const request = new Request(origin + "/api/gitarre-" + (konto ? "google" : "profil"), {
-      method: "POST", headers: { Origin: origin, "Content-Type": "application/json", Cookie: cookie },
+      method: "POST", headers: { Origin: origin, "Content-Type": "application/json", Cookie: cookie, ...(gross ? { "X-Daniel-Profil": "gross" } : {}) },
       body: JSON.stringify(aktion)
     });
     const antwort = await (konto ? google : profil)({ request, env });
@@ -241,4 +241,19 @@ test("Ohne Anmeldedaten, gültiges Cookie und passende Nonce kein Profilzugriff"
   env.GOOGLE_WEB_CLIENT_ID = " ";
   assert.deepEqual((await senden({ action: "status" })).body, { ok: true, bereit: false });
   await senden({ action: "start" }, 503);
+});
+
+test("Web-ID auf der Hauptseite und grosse Lernstände nur mit Kontonachweis", async t => {
+  const { senden, anmelden, env } = await dienste(t);
+  const { key } = await anmelden("345678901234567890123");
+  const paket = { action: "create", key, data: btoa("p".repeat(140000)), tag: "d".repeat(32) };
+  await senden(paket, 413);
+  await senden({ ...paket, key: key.slice(0, 64) }, 413, "", true);
+  await senden({ ...paket, key: "f".repeat(128) }, 404, "", true);
+  await senden({ ...paket, data: "a".repeat(196612) }, 413, "", true);
+  await senden(paket, 200, "", true);
+  assert.equal((await senden({ action: "read", key })).body.data, paket.data);
+  delete env.GOOGLE_WEB_CLIENT_ID;
+  assert.equal((await senden({ action: "status" })).body.bereit, true);
+  assert.match((await senden({ action: "start" })).body.clientId, /^\d+-[a-z0-9_-]+\.apps\.googleusercontent\.com$/i);
 });
