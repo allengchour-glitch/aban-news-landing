@@ -1,0 +1,7 @@
+// Vorschau eines unveröffentlichten Designs am Handy: node hl/vorschau.cjs designnummer ziel.png höhe [pfad] [breite]
+const {chromium}=require('playwright');(async()=>{const [T,Z,H,P='/',B='390']=process.argv.slice(2);const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:+B,height:+H},locale:'de-CH',userAgent:+B<700?'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1':undefined});
+const p=await c.newPage();const F=[];p.on('pageerror',e=>F.push(e.message.slice(0,120)));
+const r=await p.goto('https://luxestyle.ch'+P+(P.includes('?')?'&':'?')+'preview_theme_id='+T,{waitUntil:'domcontentloaded',timeout:60000});await p.waitForTimeout(6000);
+const info=await p.evaluate(()=>({thema:window.Shopify&&Shopify.theme&&Shopify.theme.id,links:[...document.querySelectorAll('.lxh-paths a')].map(a=>a.textContent.trim()+' → '+a.getAttribute('href')),reihe:(e=>e?{kopf:e.querySelector('h2')?.textContent.trim(),auge:e.querySelector('.lx-eyebrow')?.textContent.trim(),text:e.querySelector('.lx-edit-product-intro')?.textContent.trim(),karten:[...e.querySelectorAll('h3')].map(h=>h.textContent.trim()),oben:Math.round(e.getBoundingClientRect().top+scrollY)}:null)(document.querySelector('#lx-edit-fasnacht')),fehler:/Liquid error|translation missing/i.test(document.documentElement.innerHTML)}));
+console.log(r.status(),JSON.stringify(info,null,1),F.slice(0,3));await p.screenshot({path:Z});await b.close()})();
