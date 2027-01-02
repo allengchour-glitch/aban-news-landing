@@ -20,6 +20,13 @@ window.DanielGeraete=api=>{
     <div id="dgStart">
       <div class="dgStand"><bdi id="dgName"></bdi><p id="dgStand" role="status"></p></div>
       <div id="dgNormal">
+        <section id="dgGoogle" aria-label="Mit Google anmelden" hidden>
+          <p id="dgGoogleText"></p>
+          <div id="dgGoogleKnopf"></div>
+          <p id="dgGoogleHinweis" role="status"></p>
+          <p id="dgGoogleFehler" role="alert"></p>
+          <span class="dgOder">Oder per Code</span>
+        </section>
         <p id="dgText"></p>
         <button type="button" id="dgErstellen" class="dgGruen"></button>
         <form id="dgForm">
@@ -72,21 +79,27 @@ window.DanielGeraete=api=>{
   let stand={},einladung=null,uhr=null,aktion='',beschaeftigt=false;
   function anzeigen(state){
     stand=state;
-    const {aktiv,phase,zeit,info}=state;
+    const {aktiv,phase,zeit,info,google}=state;
     const konflikt=phase==='konflikt';
     const stamp=phase==='sicher'&&zeit?new Date(zeit).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
     const kurz=(phasen[phase]||phasen.lokal)+(stamp?' · '+stamp:'');
     const warnung=konflikt||phase==='fehler';
     knopf.classList.toggle('dgAchtung',warnung);
     el('Stand').classList.toggle('dgAchtung',warnung);
-    text('Knopf',aktiv?'Handy & PC':'Handy & PC verbinden');
+    text('Knopf',google?'Mit Google verbunden':aktiv?'Handy & PC':'Handy & PC verbinden');
     text('Kurz',kurz);
     text('Stand',info&&info!==kurz?info+(stamp?' · '+stamp:''):kurz);
     text('Name',window.Schueler.name);
-    text('Text',aktiv?'Daniel speichert automatisch. Auf deinen verbundenen Geräten geht es an derselben Stelle weiter.':
+    text('GoogleText',aktiv?
+      'Bei der ersten Anmeldung erstellt Daniel eine eigene Kopie für Google. Sonst öffnet er dein Google-Profil. Per Code verbundene Geräte behalten das bisherige Profil.':
+      'Mit demselben Google-Konto übst du auf Handy und PC weiter. Beim ersten Mal übernimmt Daniel dein Profil. Jedes weitere Konto bleibt getrennt.');
+    if(google)zeige('Google',false);
+    text('Text',google?'Mit Google verbunden':aktiv?'Daniel speichert automatisch. Auf deinen verbundenen Geräten geht es an derselben Stelle weiter.':
       'Einmal verbinden, dann speichert Daniel automatisch auf Handy und PC.');
+    text('Trennen',google?'Auf diesem Gerät abmelden':'Dieses Gerät trennen');
     text('Erstellen',aktiv?'Weiteres Gerät verbinden':'Dieses Profil verbinden');
-    zeige('Form',!aktiv);
+    codeOptionen();
+    zeige('Form',!aktiv&&!google);
     zeige('Jetzt',aktiv);
     zeige('Normal',!konflikt);
     zeige('Konflikt',konflikt);
@@ -97,29 +110,37 @@ window.DanielGeraete=api=>{
     for(const s of ['Start','Einladung','Frage'])zeige(s,s===id);
     text('Fehler','');text('Meldung','');dialog.scrollTop=0;
   }
-  function eingabe(){
+  function codeOptionen(){
     const tippt=!!el('Eingabe').value.trim();
     zeige('Hinweis',tippt);
-    zeige('Erstellen',!tippt||stand.aktiv);
+    zeige('Erstellen',!stand.google&&(!tippt||stand.aktiv));
     zeige('Text',!tippt||stand.aktiv);
     el('Verbinden').classList.toggle('dgGruen',tippt);
+  }
+  function eingabe(){
+    codeOptionen();
     el('Eingabe').removeAttribute('aria-invalid');
     text('Fehler','');
   }
-  function oeffnen(code=''){
+  function oeffnen(code='',google=false){
     if(dialog.open||beschaeftigt)return;
     el('Eingabe').value=stand.aktiv?'':code;
     anzeigen(stand);
-    seite('Start');eingabe();
+    seite('Start');el('Eingabe').removeAttribute('aria-invalid');
     if(code&&stand.aktiv)text('Meldung','Dieses Profil ist schon verbunden. Wähle «Weitere Person hinzufügen» und gib den Code im neuen Profil unter «Handy & PC verbinden» ein.');
+    const direkt=google&&!stand.google&&!code;
+    dialog.classList.toggle('dgAnmeldung',direkt);
+    text('Titel',direkt?'Mit Google anmelden':'Handy & PC');
     dialog.showModal();
+    if(!code&&!stand.google)api.google?.(google);
     if(code&&!stand.aktiv)el('Verbinden').focus({preventScroll:true});
   }
   async function ausfuehren(fn,hinweis=''){
     if(beschaeftigt)return;
     beschaeftigt=true;
     text('Fehler','');text('Meldung',hinweis);
-    const felder=dialog.querySelectorAll('button:not(#dgZu),input');
+    const felder=dialog.querySelectorAll('button:not(#dgZu,#dgGoogle *),#dgEingabe');
+    el('GoogleKnopf').inert=true;
     for(const b of felder)b.disabled=true;
     try{await fn()}
     catch(e){
@@ -128,6 +149,7 @@ window.DanielGeraete=api=>{
     }finally{
       if(el('Meldung').textContent===hinweis)text('Meldung','');
       for(const b of felder)b.disabled=false;
+      el('GoogleKnopf').inert=false;
       beschaeftigt=false;
     }
   }
@@ -183,10 +205,11 @@ window.DanielGeraete=api=>{
     if(beschaeftigt)return;
     aktion=art;
     const lokal=art==='trennen';
-    text('FrageTitel',lokal?'Nur dieses Gerät trennen?':'Cloud-Kopie für alle löschen?');
+    const trennen=stand.google?'Auf diesem Gerät abmelden?':'Nur dieses Gerät trennen?';
+    text('FrageTitel',lokal?trennen:'Cloud-Kopie für alle löschen?');
     text('Folge',lokal?'Dein Profil bleibt hier gespeichert. Änderungen werden auf diesem Gerät nicht mehr abgeglichen. Die anderen Geräte bleiben verbunden.':
       'Damit trennst du alle Geräte und löschst den verschlüsselten Lernstand aus der Cloud. Auf jedem Gerät bleibt der dort gespeicherte Stand erhalten. Das Löschen lässt sich nicht rückgängig machen.');
-    text('Bestaetigen',lokal?'Gerät trennen':'Cloud-Kopie endgültig löschen');
+    text('Bestaetigen',lokal?(stand.google?'Abmelden':'Gerät trennen'):'Cloud-Kopie endgültig löschen');
     seite('Frage');el('Zurueck').focus();
   }
   el('Erstellen').onclick=()=>ausfuehren(async()=>{
@@ -222,15 +245,19 @@ window.DanielGeraete=api=>{
   el('Loeschen').onclick=()=>bestaetigung('loeschen');
   el('Zurueck').onclick=()=>seite('Start');
   el('Bestaetigen').onclick=()=>ausfuehren(async()=>{
+    const abmelden=stand.google;
     if(aktion==='trennen')await api.trennen();
     else await api.loeschen();
     seite('Start');
+    if(abmelden&&dialog.open)api.google?.(false);
   });
   el('Hier').onclick=()=>ausfuehren(()=>api.waehlen('hier'));
   el('Dort').onclick=()=>ausfuehren(()=>api.waehlen('dort'));
   el('Zu').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     el('Eingabe').value='';
+    zeige('Google',false);
+    api.googleZu?.();
     if(!einladung)return;
     entfernen();
     Promise.resolve().then(()=>api.abbrechen()).catch(()=>text('Kurz','Verbindung prüfen'));

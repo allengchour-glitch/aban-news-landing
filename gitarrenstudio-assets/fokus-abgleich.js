@@ -1,5 +1,6 @@
 // Freiwillige Verbindung eines einzigen Profils. Der Kurzcode öffnet nur
-// die befristete Einladung, der dauerhafte Schlüssel bleibt auf den Geräten.
+// die befristete Einladung. Bei Google stellt der Server den Geräteschlüssel
+// nach Überprüfung des Kontos bei jeder Anmeldung erneut bereit.
 (()=>{
   'use strict';
   if(!window.Schueler||!window.DanielGeraete||window.FokusPortabel)return;
@@ -20,7 +21,7 @@
   const offline='Lokal gespeichert. Daniel versucht den Abgleich später erneut.';
   const platz='Dein Browser konnte die Verbindung nicht speichern. Prüfe den freien Speicher und die Website-Einstellungen.';
   const fehler=text=>{throw Error(text)};
-  const istId=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+  const istId=s=>typeof s==='string'&&/^[a-f0-9]{64}(?:[a-f0-9]{64})?$/.test(s);
   const gueltig=d=>Number.isSafeInteger(d?.version)&&d.version>0&&/^[a-f0-9]{32}$/.test(d.tag);
   function lesen(k=ort){
     const roh=localStorage.getItem(k);
@@ -72,6 +73,7 @@
       if(vorher[k]!==daten[k])aenderungen.set(von+k,daten[k]);
     }
     aenderungen.set(von+bindung,JSON.stringify(d));
+    aenderungen.set(von+bindung+'.abgemeldet',undefined);
     aenderungen.set(personen,JSON.stringify({id:wechsel?id:alt.id,personen:personenliste}));
     const backup=[];
     try{
@@ -95,7 +97,7 @@
     const ableiten=zweck=>crypto.subtle.digest('SHA-256',encoder.encode('Daniel-v1/'+art+'/'+zweck+'/'+seed));
     const key=hex(new Uint8Array(await ableiten('adresse')));
     const aes=await crypto.subtle.importKey('raw',await ableiten('inhalt'),'AES-GCM',false,['encrypt','decrypt']);
-    return {key,aes};
+    return {key:art==='profil'&&seed.length===128?seed.slice(0,64)+key:key,aes};
   }
   async function verpacken(s,inhalt,kennung){
     const iv=zufall(12),bytes=encoder.encode(JSON.stringify(inhalt));
@@ -138,12 +140,14 @@
     try{basis=pruefen(paket.stand)}catch{fehler('Dieser Lernstand ist unvollständig. Die lokalen Daten bleiben erhalten.')}
     return {seed,version:d.version,tag:d.tag,basis,zeit:paket.zeit};
   }
-  async function vorbereiten(d,basis){
-    const seed=d?.seed||hex(zufall(32)),s=await schluessel(seed,'profil');
+  async function vorbereiten(d,basis,seed=d?.seed||hex(zufall(32))){
+    const s=await schluessel(seed,'profil');
     const version=(d?.version||0)+1,tag=hex(zufall(16)),zeit=Date.now();
     const data=await verpacken(s,{stand:basis,zeit},version+':'+tag);
     const parameter=d?{version:d.version,previous:d.tag,tag,data}:{tag,data};
-    return {key:s.key,parameter,neu:{seed,version,tag,basis,zeit,alias:d?.alias}};
+    // Ein lokaler Namenszusatz gehört nur zum ursprünglich importierten Namen.
+    const alias=d?.basis.name===basis.name?d.alias:undefined;
+    return {key:s.key,parameter,neu:{seed,version,tag,basis,zeit,alias}};
   }
   function abschicken(paket){
     if(paket.lauf)return paket.lauf;
@@ -177,7 +181,14 @@
   let ui,aktiv=false,gestoppt=false,konflikt=null,einladung=null;
   let timer,erster=0,zuletzt=0,beschaeftigt=false,folge=Promise.resolve(),neuLaden=false;
   function status(phase,info='',d=null){
-    ui.anzeigen({aktiv,phase,info,zeit:d?.zeit||null});
+    let mitGoogle=false;
+    try{mitGoogle=aktiv&&lesen()?.seed.length===128}catch{}
+    ui.anzeigen({aktiv,phase,info,zeit:d?.zeit||null,google:mitGoogle});
+    const login=document.getElementById('profilGoogle');
+    if(login){
+      login.hidden=mitGoogle||!googleBereit;
+      login.onclick=()=>ui.oeffnen('',true);
+    }
   }
   // Alle Schreiber dieses Browsers arbeiten der Reihe nach. Direkt vor
   // einer lokalen Übernahme werden Profil und Versionsmarke erneut geprüft.
@@ -191,7 +202,7 @@
     return !gestoppt&&jetzt?.seed===d.seed&&jetzt.tag===d.tag&&Schueler.lesen().namen.has(profil);
   }
   function speichern(d){
-    try{localStorage.setItem(ort,JSON.stringify(d))}catch{fehler(platz)}
+    try{localStorage.setItem(ort,JSON.stringify(d));localStorage.removeItem(ort+'.abgemeldet')}catch{fehler(platz)}
     aktiv=true;
     zuletzt=Date.now();
     status('sicher','',d);
@@ -323,6 +334,7 @@
     return api('cancel',alt.key);
   }
   async function einladen(){
+    if(lesen()?.seed.length===128)fehler('Melde dich auf deinem anderen Gerät ebenfalls mit Google an.');
     if(!navigator.onLine)fehler('Für die erste Verbindung brauchst du Internet.');
     try{localStorage.setItem(ort+'.probe','1');localStorage.removeItem(ort+'.probe')}catch{fehler(platz)}
     const d=lesen();
@@ -360,8 +372,23 @@
     if(!/^[A-HJ-NP-Z2-9]{16}$/.test(code)||aktiv)fehler('Bitte prüfe den Code und dein Profil.');
     const s=await schluessel(code,'einladung'),antwort=await api('join',s.key);
     const {seed,bis}=await auspacken(s,antwort.data,'einladung');
-    if(!istId(seed)||!Number.isSafeInteger(bis)||bis<Date.now())fehler('Dieser Code ist abgelaufen.');
+    if(!istId(seed)||seed.length!==64||!Number.isSafeInteger(bis)||bis<Date.now())fehler('Dieser Code ist abgelaufen.');
     const daten=await holen(seed);
+    await oeffneStand(daten);
+    await api('cancel',s.key).catch(()=>{});
+    wechseln();
+  }
+  // Nach einer Abmeldung bleibt kein Zugang zurück. Ein Fingerabdruck des
+  // letzten synchronisierten Stands schützt anschliessende lokale Änderungen.
+  function abgemeldet(id){
+    try{return JSON.parse(localStorage.getItem(ziel(id)+bindung+'.abgemeldet'))}catch{return null}
+  }
+  async function abdruck(name,daten){
+    const bytes=encoder.encode(JSON.stringify([name,daten]));
+    return hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)));
+  }
+  async function oeffneStand(daten,neu=false){
+    const {seed}=daten;
     const ids=[...Schueler.lesen().namen.keys()];
     // Beim erneuten Scannen den vorhandenen Stand zuerst normal abgleichen.
     const bekannt=ids.find(id=>lesen(ziel(id)+bindung)?.seed===seed);
@@ -369,11 +396,49 @@
       const p=Schueler.lesen();
       localStorage.setItem(personen,JSON.stringify({id:bekannt,personen:[...p.namen].map(([id,name])=>({id,name}))}));
     }else{
-      const leer=profil==='ich'&&Schueler.erstes&&!Object.keys(werte('')).length&&!lesen();
+      if(seed.length===128&&!neu){
+        for(const id of ids){
+          const merk=abgemeldet(id),von=ziel(id);
+          if(merk?.konto!==seed.slice(0,64)||!merk.stand||lesen(von+bindung))continue;
+          const name=Schueler.lesen().namen.get(id),hier=werte(von);
+          if(await abdruck(name,hier)===merk.stand&&!lesen(von+bindung)&&
+             Schueler.lesen().namen.get(id)===name&&gleich(werte(von),hier)){
+            uebernehmen(id,daten,true);gestoppt=true;return;
+          }
+        }
+      }
+      const leer=!neu&&!abgemeldet(profil)&&profil==='ich'&&Schueler.erstes&&!Object.keys(werte('')).length&&!lesen();
       uebernehmen(leer?'ich':hex(zufall(12)),daten,true);
     }
     gestoppt=true;
-    await api('cancel',s.key).catch(()=>{});
+  }
+  async function anmelden({seed,neu}){
+    if(!istId(seed)||seed.length!==128||typeof neu!=='boolean')fehler('Google-Anmeldung konnte nicht bestätigt werden.');
+    const alt=lesen();
+    if(alt?.seed.length===128)fehler('Du bist schon mit Google angemeldet.');
+    if(alt){
+      await sync(false,true);
+      if(neuLaden||konflikt)fehler('Bitte prüfe den aktuellen Stand.');
+    }
+    if(Schueler.lesen().id!==profil)fehler('Das aktive Profil hat sich inzwischen geändert.');
+    if(neu){
+      // Der erste Anmeldevorgang übernimmt nur die aktive Person. Bestehende
+      // Codeverbindungen behalten ihren bisherigen Schlüssel auf anderen Geräten.
+      const merk=abgemeldet(profil);
+      const anderesKonto=merk&&merk.konto!==seed.slice(0,64);
+      const hier=anderesKonto?{name:'Mein Profil',werte:{}}:stand(alt);
+      const paket=await vorbereiten(null,hier,seed);
+      try{
+        const konto=await abschicken(paket);
+        if(lesen()?.seed!==alt?.seed||Schueler.lesen().id!==profil)fehler('Das aktive Profil hat sich inzwischen geändert.');
+        if(anderesKonto)await oeffneStand(konto,true);else speichern(konto);
+        wechseln();return;
+      }catch(e){if(e.status!==409)throw e}
+    }
+    // Ein schon vorhandenes Konto hat Vorrang. Andere lokale Lernstände
+    // bleiben als eigene Profile erhalten, auch wenn der Name gleich ist.
+    const daten=await holen(seed);
+    await oeffneStand(daten);
     wechseln();
   }
   async function waehlen(wahl){
@@ -396,9 +461,22 @@
       }
     }
   }
-  function trennen(){
+  async function trennen(){
     clearTimeout(timer);
-    localStorage.removeItem(ort);
+    const d=lesen();
+    if(d?.seed.length===128){
+      const merk={konto:d.seed.slice(0,64)};
+      try{
+        if(gleich(stand(d),d.basis)){
+          merk.stand=await abdruck(Schueler.lesen().namen.get(profil),d.basis.werte);
+        }
+      }catch{}
+      if(!gleichesProfil(d))return;
+      localStorage.removeItem(ort);
+      try{localStorage.setItem(ort+'.abgemeldet',JSON.stringify(merk))}catch{}
+      googleBereit=true;
+    }else localStorage.removeItem(ort);
+    bereitZumSenden=null;aenderung++;
     aktiv=false;konflikt=null;status('getrennt','Dein Stand bleibt auf diesem Gerät.');
   }
   async function loeschen(){
@@ -407,16 +485,22 @@
     const version=konflikt||d;
     try{await api('delete',s.key,{version:version.version,previous:version.tag})}
     catch(e){if(e.status!==404)throw e}
-    if(gleichesProfil(d))trennen();
+    if(gleichesProfil(d))await trennen();
   }
   function alleTrennen(){
     gestoppt=true;
     clearTimeout(timer);
     if(einladung)abbrechen().catch(()=>{});
-    for(const id of Schueler.lesen().namen.keys())localStorage.removeItem(ziel(id)+bindung);
+    for(const id of Schueler.lesen().namen.keys()){
+      localStorage.removeItem(ziel(id)+bindung);
+      localStorage.removeItem(ziel(id)+bindung+'.abgemeldet');
+    }
   }
 
+  let googleBereit=false;
+  const anmeldung=window.DanielGoogle?.(daten=>exklusiv(()=>anmelden(daten)));
   ui=DanielGeraete({
+    google:anmeldung?.zeigen,googleZu:anmeldung?.zu,
     einladen:()=>exklusiv(einladen),abbrechen,verbinden:code=>exklusiv(()=>verbinden(code)),
     jetzt:()=>exklusiv(()=>sync(false,true)),waehlen:w=>exklusiv(()=>waehlen(w)),
     trennen:()=>exklusiv(trennen),loeschen:()=>exklusiv(loeschen)
@@ -430,7 +514,22 @@
     }
   }catch{status('fehler',platz)}
   const q=new URLSearchParams(location.search);
-  if(verbindenCode||q.get('daniel')==='geraete')ui.oeffnen(verbindenCode);
+  const googleLink=q.get('daniel')==='google';
+  if(googleLink&&aktiv&&lesen()?.seed.length===128)wechseln();
+  else if(verbindenCode||googleLink||q.get('daniel')==='geraete')ui.oeffnen(verbindenCode,googleLink);
+  const profilKarte=document.getElementById('lernprofil');
+  async function googleAnbieten(){
+    const taste=document.getElementById('profilGoogle');
+    if(!taste||!anmeldung)return;
+    try{
+      if(lesen()?.seed.length===128){taste.hidden=true;return}
+      if(!googleBereit)googleBereit=await anmeldung.verfuegbar();
+      taste.hidden=!googleBereit;
+      taste.onclick=()=>ui.oeffnen('',true);
+    }catch{taste.hidden=true}
+  }
+  if(profilKarte.open)googleAnbieten();
+  new MutationObserver(()=>{if(profilKarte.open)googleAnbieten()}).observe(profilKarte,{attributes:true,attributeFilter:['open']});
   function beimStart(){
     if(!document.hidden&&aktiv&&!gestoppt&&!neuLaden)automatisch();
   }

@@ -53,6 +53,17 @@ def unterricht(browser, soll, revision):
             seite.locator("html.fokusAn #fokus #fStart").wait_for()
             pruefe(seite.locator("#fBilanz").count() == 1, "Auswertung fehlt")
         dateien_pruefen(context.request, soll)
+        if DOMAIN == "https://abannews.com":
+            # Nur den Schalter abfragen. Kein Google-Aufruf oder Profilzugriff.
+            status = seite.evaluate("""async () => {
+              const r = await fetch('/api/gitarre-google', {
+                method:'POST', headers:{'Content-Type':'application/json'}, body:'{"action":"status"}'
+              });
+              const d = await r.json();
+              return r.ok && d.ok ? d.bereit : null;
+            }""")
+            pruefe(isinstance(status, bool), "Anmeldestatus nicht erreichbar")
+            print("::notice::Google-Anmeldung · Web-Client-ID " + ("eingerichtet" if status else "fehlt"))
         seite.tap("#fMenu")
         seite.locator("#fBlatt[open] #fMeister").wait_for()
         seite.tap("#fZu")

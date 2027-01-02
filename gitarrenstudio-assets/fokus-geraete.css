@@ -21,6 +21,19 @@
 #dgDialog .dgStand{border:1px solid #80eec22b;border-radius:16px;background:linear-gradient(122deg,#204338,#172f28);padding:11px 13px;margin-bottom:13px}
 #dgName{font-weight:800;font-size:16px}
 #dgDialog #dgStand{margin:2px 0 0;font-size:13px;color:#b5f0dc}
+#dgGoogle{font-size:13px}
+#dgGoogle:has(#dgGoogleKnopf:empty) #dgGoogleText{display:none}
+#dgGoogleKnopf{display:flex;justify-content:center;min-width:0;margin-top:10px}
+#dgGoogleKnopf:empty{margin-top:0}
+#dgDialog #dgGoogleKnopf>button{background:#d2fa86;color:#132c1a;font-weight:800;font-size:15px;margin:0}
+#dgGoogleKnopf>div{max-width:100%}
+#dgDialog #dgGoogleHinweis,#dgDialog #dgGoogleFehler{margin-top:6px;font-size:13px}
+#dgDialog #dgGoogleFehler{font-weight:700;color:#ffbda1}
+#dgGoogle .dgOder{display:flex;align-items:center;gap:10px;color:#adebd9;font-size:13px;font-weight:750;margin:14px 0 0}
+#dgGoogle .dgOder::before,#dgGoogle .dgOder::after{content:"";height:1px;background:#baf8e52e;flex:1}
+#dgGoogle:not([hidden])~#dgText{display:none}
+#dgGoogle:not([hidden])~#dgErstellen{background:#213932;color:#e2fff4;font-size:14px}
+#dgGoogle:not([hidden])~#dgForm{margin-top:12px;border:0;padding:0}
 #dgForm,#dgVerwaltung{border-top:1px solid #baf8e52e;padding:13px 0 0;margin:15px 0 0}
 #dgForm label{color:#adebd9;font-weight:750}
 #dgForm #dgEingabe{display:block;background:#0b1713;border-color:#668073;font:650 16px/1.3 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;text-align:center;margin:7px 0 0}
@@ -40,6 +53,13 @@
 @media(max-width:370px),(max-height:600px){
  #dgDialog{padding:0 12px 12px;max-height:94dvh}
  #dgDialog .dgKopf{padding:6px 0}
+ #dgDialog .dgStand{padding:7px 10px;margin-bottom:8px}
+ #dgGoogle .dgOder,#dgGoogle:not([hidden])~#dgForm,#dgDialog #dgSchutz{margin-top:8px}
+ #dgGoogleKnopf,#dgDialog #dgErstellen,#dgDialog #dgVerbinden{margin-top:6px}
+ #dgDialog #dgSchutz{line-height:1.35}
  #dgQR{width:min(175px,100%);margin:8px auto}
  #dgDialog #dgGeheim{margin-top:8px}
 }
+#lernprofil #profilGoogle{width:100%;margin-bottom:8px}
+#dgDialog.dgAnmeldung :is(.dgOder,#dgForm,#dgErstellen,#dgText,#dgVerwaltung,#dgJetzt){display:none}
+#dgDialog.dgAnmeldung #dgGoogleKnopf{margin-top:16px}
