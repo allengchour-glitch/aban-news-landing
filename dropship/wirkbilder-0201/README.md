@@ -697,4 +697,14 @@ Creme ein zulässiger Pflegeanspruch und erst dann ein Problem, wenn daneben ein
 steht.
 
 **Nichts geändert, nichts gesperrt.** Ein Null-Befund, der 59 Produkte vor einem unnötigen
-Eingriff bewahrt und eine offene Zeile schliesst.
+Eingriff bewahrt.
+
+## ⚠️ Das schliesst die offene Zeile dieser Akte NICHT
+Weiter oben steht unter «Offen»: «Die **68 Treffer mit weichem Wort** sind nie angesehen
+worden.» Diese 68 sind **Funde in BILDERN**, aus der Texterkennung. Geprüft wurden hier
+**Titel und Beschreibung** — andere Fundstellen, andere Menge. Die 68 Bildtreffer bleiben
+offen, und sie zu prüfen ist schwerer als gedacht: die Texterkennung liest auf schräg
+liegenden Verpackungen kaum etwas (`dropship/ocr-grenze-0201/`).
+
+→ **Eine Zahl, die gleich klingt, ist nicht dieselbe Menge.** Beinahe hätte ich eine offene
+Zeile als erledigt gemeldet, weil «59 weiche Treffer» wie «68 weiche Treffer» aussah.
