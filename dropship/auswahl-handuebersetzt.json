@@ -2106,14 +2106,14 @@
    "Style": "Seite"
   },
   "werte": {
+   "1": "1 Stück",
+   "2": "2 Stück",
    "Black": "Schwarz",
    "Balck": "Schwarz",
    "Beige": "Beige",
    "Beign": "Beige",
    "Grey": "Grau",
    "Brown": "Braun",
-   "1": "1 Stück",
-   "2": "2 Stück",
    "Main driving copilot": "Fahrer und Beifahrer",
    "Main driving": "Fahrerseite",
    "Copilot": "Beifahrerseite"
@@ -2450,7 +2450,6 @@
    "Size": "Ringgrösse"
   },
   "werte": {
-   "Pure Steel Color 02405": "Breit, silberfarben",
    "5": "49 (US 5)",
    "6": "52 (US 6)",
    "7": "54 (US 7)",
@@ -2460,6 +2459,7 @@
    "11": "65 (US 11)",
    "12": "67 (US 12)",
    "13": "70 (US 13)",
+   "Pure Steel Color 02405": "Breit, silberfarben",
    "Pure Gold 02406": "Breit, goldfarben",
    "Steel Color 1": "Schmal, silberfarben",
    "Gold 1 Style": "Schmal, goldfarben",
@@ -2545,8 +2545,6 @@
    "Size": "Ringgrösse"
   },
   "werte": {
-   "Silver": "Silberfarben",
-   "1 birthstone": "1 Stein",
    "5": "49 (US 5)",
    "6": "52 (US 6)",
    "7": "54 (US 7)",
@@ -2554,6 +2552,8 @@
    "9": "60 (US 9)",
    "10": "62 (US 10)",
    "11": "65 (US 11)",
+   "Silver": "Silberfarben",
+   "1 birthstone": "1 Stein",
    "2 birthstone": "2 Steine",
    "3 birthstone": "3 Steine",
    "4 birthstone": "4 Steine",
@@ -2810,9 +2810,6 @@
   },
   "werte": {
    "1": "Motiv 1",
-   "95x73cm": "95 × 73 cm",
-   "150x130cm": "150 × 130 cm",
-   "200x150cm": "200 × 150 cm",
    "2": "Motiv 2",
    "3": "Motiv 3",
    "4": "Motiv 4",
@@ -2833,7 +2830,10 @@
    "19": "Motiv 19",
    "20": "Motiv 20",
    "21": "Motiv 21",
-   "22": "Motiv 22"
+   "22": "Motiv 22",
+   "95x73cm": "95 × 73 cm",
+   "150x130cm": "150 × 130 cm",
+   "200x150cm": "200 × 150 cm"
   }
  },
  "japanisches-dekokissen-fur-sofa-und-bett-197632": {
@@ -4038,7 +4038,6 @@
    "size": "Grösse"
   },
   "werte": {
-   "Blue": "Blau",
    "10": "Nr. 10",
    "12": "Nr. 12",
    "14": "Nr. 14",
@@ -4048,6 +4047,7 @@
    "22": "Nr. 22",
    "24": "Nr. 24",
    "26": "Nr. 26",
+   "Blue": "Blau",
    "Pink": "Rosa",
    "Yellow": "Gelb",
    "Coffee": "Kaffeebraun",
@@ -4081,7 +4081,6 @@
    "size": "Grösse"
   },
   "werte": {
-   "White": "Weiss",
    "2": "32 (US 2)",
    "4": "34 (US 4)",
    "6": "36 (US 6)",
@@ -4090,6 +4089,7 @@
    "12": "42 (US 12)",
    "14": "44 (US 14)",
    "16": "46 (US 16)",
+   "White": "Weiss",
    "Gold": "Goldfarben",
    "Navy Blue": "Marineblau",
    "Pink": "Rosa",
@@ -4266,12 +4266,15 @@
    "Color": "Motiv"
   },
   "werte": {
+   "11": "Motiv 11",
+   "24": "Motiv 24",
+   "38": "Motiv 38",
+   "45": "Motiv 45",
    "Style 6": "Motiv 6",
    "Style 7": "Motiv 7",
    "Model 8": "Motiv 8",
    "Style 9": "Motiv 9",
    "Style 10": "Motiv 10",
-   "11": "Motiv 11",
    "Style 12": "Motiv 12",
    "Style 13": "Motiv 13",
    "Model 14": "Motiv 14",
@@ -4284,7 +4287,6 @@
    "Style 21": "Motiv 21",
    "Style 22": "Motiv 22",
    "Style 23": "Motiv 23",
-   "24": "Motiv 24",
    "Style 25": "Motiv 25",
    "Style 26": "Motiv 26",
    "Style 27": "Motiv 27",
@@ -4298,14 +4300,12 @@
    "Style 35": "Motiv 35",
    "Style 36": "Motiv 36",
    "Style 37": "Motiv 37",
-   "38": "Motiv 38",
    "Style 39": "Motiv 39",
    "Style 40": "Motiv 40",
    "Style 41": "Motiv 41",
    "Style 42": "Motiv 42",
    "Style 43": "Motiv 43",
    "Style 44": "Motiv 44",
-   "45": "Motiv 45",
    "Style 46": "Motiv 46",
    "Style 47": "Motiv 47",
    "Style 48": "Motiv 48",
@@ -4455,6 +4455,14 @@
   },
   "werte": {
    "5": "49 (US 5)",
+   "6": "52 (US 6)",
+   "7": "54 (US 7)",
+   "8": "57 (US 8)",
+   "9": "60 (US 9)",
+   "10": "62 (US 10)",
+   "11": "65 (US 11)",
+   "12": "67 (US 12)",
+   "13": "70 (US 13)",
    "1 Birthstone": "Granatrot",
    "2 Birthstone": "Violett",
    "3 Birthstone": "Hellblau",
@@ -4464,15 +4472,7 @@
    "7 Birthstone": "Rubinrot",
    "8 Birthstone": "Hellgrün",
    "9 Birthstone": "Blau",
-   "10 Birthstone": "Rosa",
-   "6": "52 (US 6)",
-   "7": "54 (US 7)",
-   "8": "57 (US 8)",
-   "9": "60 (US 9)",
-   "10": "62 (US 10)",
-   "11": "65 (US 11)",
-   "12": "67 (US 12)",
-   "13": "70 (US 13)"
+   "10 Birthstone": "Rosa"
   }
  },
  "abstrakte-kissen-fur-sofa-und-bett-609700": {
@@ -5434,6 +5434,22 @@
    "Gold": "Schwarz mit gelbem Ring",
    "Orange": "Schwarz mit orangem Ring",
    "Blau": "Schwarz mit türkisem Ring"
+  }
+ },
+ "kabellose-kopfhorer-flowpods-bluetooth-tws-637500": {
+  "werte": {
+   "Blue": "Grau mit blauem Leuchtring",
+   "Blau": "Grau mit blauem Leuchtring"
+  }
+ },
+ "e-sports-in-ear-bluetooth-headset-kabellos-618900": {
+  "werte": {
+   "Silver": "Schwarz mit silbernem Oberteil",
+   "Silber": "Schwarz mit silbernem Oberteil",
+   "Red": "Schwarz mit rotem Oberteil",
+   "Rot": "Schwarz mit rotem Oberteil",
+   "Yellow": "Schwarz mit gelbem Oberteil",
+   "Gelb": "Schwarz mit gelbem Oberteil"
   }
  }
 }

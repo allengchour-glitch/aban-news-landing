@@ -182,3 +182,31 @@ Genau die 7. Die Messung und die Korrektur passen zusammen.
 ergaben nicht genau die Objektzahl). Im Shop importiert eine andere Sitzung laufend; während
 eines Bulk-Laufs ändert sich der Katalog. Für eine Differenz von 7 ist das ohne Belang, für
 eine Vollzählung nicht: dort auf `vollstaendig: ja` bestehen.
+
+## Runde 2 (2.1.2027): 34 weitere Geräte angesehen, 2 Treffer
+Chargen `holen 10 14` und `holen 24 20`, zusammen **34 Produkte mit 80 Variantenbildern**,
+alle als Kontaktbogen selbst angesehen.
+
+| Produkt | vorher | nachher | warum |
+|---|---|---|---|
+| `kabellose-kopfhorer-flowpods-bluetooth-tws-637500` | Blau | Grau mit blauem Leuchtring | Gerät ist grau, blau ist nur der Leuchtring |
+| `e-sports-in-ear-bluetooth-headset-kabellos-618900` | Silber / Rot / Gelb | Schwarz mit silbernem / rotem / gelbem Oberteil | Ladebox ist schwarz, nur der Deckel trägt die Farbe |
+
+Beide live, zurückgelesen, und in `dropship/auswahl-handuebersetzt.json` eingetragen, damit
+der tägliche Lauf sie nicht zurückdreht.
+
+**Trefferquote: 2 von 34.** Die meisten Farbnamen stimmen — auch dort, wo man es nicht
+erwartet (die Nagellampe «Pink» ist wirklich rosa, die Smartwatch «Grün» wirklich grün).
+→ **Darum bleibt der Arbeitsgang beim Bild und wird nicht zur Massenänderung.** Eine
+Wortregel hätte hier 34 Produkte angefasst und 32 davon verschlechtert.
+
+### Nebenbefunde, NICHT in diesem Arbeitsgang behoben
+- **Englische Werbeschrift im Variantenbild**: RGB-Gamepad («Black», «White», «Pink»),
+  Sportarmband 833216 («Black», «Blue», «Pink»), Smartwatch 612800 (ganzes Werbeplakat
+  «AS9 BIG 2.3 SMART SPORTS WATCH»). Das ist die Familie der Google-Bildsperren, nicht
+  der Farbnamen.
+- **Gruppenbild statt Farbfoto**: `smart-armband-mit-hd-farbdisplay-368960` zeigt bei «Blau»
+  drei Uhren nebeneinander; `smartwatch-multi-armband-kit-621600` zeigt bei «Schwarz» und
+  «Silber» dasselbe Kartonfoto.
+- **Bei Uhren meint die Farbe meist das Armband** (Gehäuse silbern, Band orange). Das ist im
+  Handel üblich und wurde bewusst **nicht** umbenannt — sonst hiesse jede Uhr doppelt.
