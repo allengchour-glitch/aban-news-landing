@@ -2,10 +2,9 @@
 from backen import *
 from PIL import Image
 schnell = 'schnell' in was; T0 = time.time()
-KARTE = ('huelle', 'container', 'steg', 'treppe', 'saeule', 'traeger', 'torfluegel', 'rahmen', 'generator', 'jet', 'pult', 'schraenke', 'spinde', 'rippe', 'schott', 'bruestung', 'wehe', 'felswand', 'fahrbahn', 'linien', 'lagewand', 'lore', 'matratze', 'tafel')
+KARTE = ('huelle', 'container', 'steg', 'treppe', 'saeule', 'traeger', 'torfluegel', 'rahmen', 'generator', 'jet', 'pult', 'schraenke', 'spinde', 'rippe', 'schott', 'bruestung', 'wehe', 'felswand', 'fahrbahn', 'linien', 'lagewand', 'lore', 'matratze', 'tafel', 'ding_concrete_road_barrier')
 alle = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render]
-KN = {k['ob'] for k in KOLL if k['art'] == 'netz'}; KN = {n: [[list(o.matrix_world @ v.co) for v in o.data.vertices], [list(p.vertices) for p in o.data.polygons]] for n in KN for o in [bpy.data.objects[n]]}
-huelle = [[list(v.co) for v in H.data.vertices], [list(p.vertices) for p in H.data.polygons], [H.data.materials[p.material_index].name for p in H.data.polygons]]
+FEST = fest_sammeln()
 A = [o for o in alle if o.name.startswith('schild')]; W = [o for o in alle if o.name.startswith(KARTE)]; D = [o for o in alle if o not in A and o not in W]
 print('Karte', len(W), dreiecke(W), '| Ecken', len(D), dreiecke(D), '| Schilder', len(A), dreiecke(A), flush=True)
 W = verbinden(W, 'waende'); D = verbinden(D, 'dinge'); A = verbinden(A, 'schilder')
@@ -78,25 +77,6 @@ for i, (n, ka, ort, funk) in enumerate(ZONEN):
     gross_ = n.startswith(('halle', 'kraft_s', 'kraft_n', 'vorplatz', 'tor')); g0 = 128 if gross_ else 64; E = spiegel(ort, (64 if schnell else 160) if gross_ else 64, 24 if schnell else 112, n); C = wuerfel(E, g0); S_ = [C]; M0 = C if g0 == 64 else None
     for r in (.2, .4, .6, .8, 1.0): S_.append(rau(C if len(S_) == 1 else C.reshape(6, g0 // 2, 2, g0 // 2, 2, 3).mean((2, 4)) if len(S_) == 2 else S_[-1], r))
     lo, hi = sp(KAST[n][:3], KAST[n][3:]); zl, zh = sp(ka[:3], ka[3:]); k['zonen'].append(dict(name=n, funk=funk, lo=zl, hi=zh, klo=lo, khi=hi, ort=[ort[0], ort[2], -ort[1]], gr=g0, mittel=float((C.mean((0, 1, 2)) * [.2126, .7152, .0722]).sum()), stufen=[P.feld(e5(x)) for x in S_]))
-# ---------------------------------------------------------------- feste Körper als Dreiecke
-SORTE = ['beton', 'metall', 'holz', 'schnee', 'sand', 'fels', 'gitter', 'grenze']; KP, KI, KS = [], [], []; HS = 0
-def kd(P_, F_, st):
-    v = len(KP); KP.extend([(p[0], p[2], -p[1]) for p in P_])
-    for f in F_:
-        for j in range(1, len(f) - 1): KI.append((v + f[0], v + f[j], v + f[j + 1])); KS.append(SORTE.index(st))
-def quader(a, b, m, st): a, b = Vector(a), Vector(b); E = [m @ Vector((x, y, z)) for z in (a.z, b.z) for y in (a.y, b.y) for x in (a.x, b.x)]; kd(E, [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)], st)
-SM = {'schnee': 'schnee', 'fels': 'fels'}
-for p, n in zip(huelle[1], huelle[2]): pass
-hv = [Vector(v) for v in huelle[0]]
-for art in set(huelle[2]): kd(hv, [f for f, n in zip(huelle[1], huelle[2]) if n == art], SM.get(art, 'beton'))
-HS = len(KS)   # so viele Dreiecke gehören zur Hülle
-for q in KOLL:
-    st = q.get('st', 'metall'); st = st if st in SORTE else 'metall'; m = Matrix(q['m']) if 'm' in q else Matrix()
-    if q['art'] == 'kasten': quader(q['a'], q['b'], m, st)
-    elif q['art'] == 'grenze': quader(q['a'], q['b'], Matrix(), 'grenze')
-    elif q['art'] == 'rampe': b, l, h, t = q['b'] / 2, q['l'], q['h'], q['dick']; E = [m @ Vector(p) for p in ((-b, -.12, 0), (b, -.12, 0), (b, l, h), (-b, l, h), (-b, .3, -.02), (b, .3, -.02), (b, l, h - t), (-b, l, h - t))]; kd(E, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 3, 7, 4), (1, 5, 6, 2), (3, 2, 6, 7), (0, 4, 5, 1)], st)
-    elif q['art'] == 'schraeg': l, d, h = q['l'], q['dz'], q['h']; E = [m @ Vector(p) for p in ((0, -.03, 0), (l, -.03, d), (l, -.03, d + h), (0, -.03, h), (0, .03, 0), (l, .03, d), (l, .03, d + h), (0, .03, h))]; kd(E, [(0, 1, 2, 3), (5, 4, 7, 6), (3, 2, 6, 7), (0, 4, 5, 1), (0, 3, 7, 4), (1, 5, 6, 2)], 'gitter')
-    elif q['art'] == 'netz': kd([Vector(v) for v in KN[q['ob']][0]], KN[q['ob']][1], st)
-KP = np.array(KP, np.float32); used, inv = np.unique(np.array(KI).ravel(), return_inverse=True); KP = KP[used]; k['fest'] = dict(ort=P.feld(KP), i=P.feld(inv.astype(np.uint32)), sorte=P.feld(np.array(KS, np.uint8)), sorten=SORTE); print('fest', len(KS), 'Dreiecke')
-k['himmel'] = json.load(open(AUS + '/himmel.json')); SPIEL['huelle'] = HS; k['spiel'] = SPIEL; P.schreiben(f'{AUS}/{NAME}.bin'); json.dump(dict(stoffe={s['name']: STOFFE[s['name']] for s in ST}, saetze=TS), open(AUS + '/stoffe.json', 'w'), indent=1); print('Zeit', round((time.time() - T0) / 60, 1), 'min', 'Ecken', sum(e['n'] for x in ('waende', 'dinge', 'schilder') for e in k[x]), 'Netze', sum(len(k[x]) for x in ('waende', 'dinge', 'schilder')), 'Dreiecke', sum(e['i']['n'] // 3 for x in ('waende', 'dinge', 'schilder') for e in k[x]), flush=True)
+k['fest'] = dict(ort=P.feld(FEST['ort']), i=P.feld(FEST['i']), sorte=P.feld(FEST['sorte']), sorten=SORTE)
+k['himmel'] = json.load(open(AUS + '/himmel.json')); SPIEL['huelle'] = FEST['huelle']; k['spiel'] = SPIEL; P.schreiben(f'{AUS}/{NAME}.bin'); json.dump(dict(stoffe={s['name']: STOFFE[s['name']] for s in ST}, saetze=TS), open(AUS + '/stoffe.json', 'w'), indent=1); print('Zeit', round((time.time() - T0) / 60, 1), 'min', 'Ecken', sum(e['n'] for x in ('waende', 'dinge', 'schilder') for e in k[x]), 'Netze', sum(len(k[x]) for x in ('waende', 'dinge', 'schilder')), 'Dreiecke', sum(e['i']['n'] // 3 for x in ('waende', 'dinge', 'schilder') for e in k[x]), flush=True)
 bpy.ops.wm.save_as_mainfile(filepath=AUS + '/karte_gebacken.blend')

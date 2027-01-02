@@ -5,7 +5,7 @@
 // Bildprobe: bild([x,y,z],[x,y,z]) zeichnet die Karte von einem Ort aus (Achsen des Spiels)
 import {Bild, T} from '/js/kaltfront/bild.js'; import {packung} from '/js/kaltfront/laden.js';
 const q = new URLSearchParams(location.search), b = window.b = new Bild(document.getElementById('c'), {stufe: +(q.get('stufe') ?? 2)}), karte = q.get('karte') || 'kaverne'; window.T = T;
-const t0 = performance.now(), k = window.k = await packung(`/assets/kaltfront/${karte}/${karte}.bin`); const w = await packung(`/assets/kaltfront/${karte}/wege.bin`).catch(() => null); if (w) k.sicht = w.sicht;
+const t0 = performance.now(), k = window.k = await packung(`/assets/kaltfront/${karte}/${karte}.bin`); const w = await packung(`/assets/kaltfront/${karte}/wege.bin`).catch(() => null); if (w) { k.sicht = w.sicht; k.zelle = w.zelle; k.zellen = w.zelle && w.feld(w.felder.zellen); }
 b.groesse(innerWidth, innerHeight, +(q.get('dpr') || 1)); await b.welt(k, (a, n) => { window.fort = [a, n]; }); window.ladezeit = Math.round(performance.now() - t0); window.bildbytes = b.bilder.bytes; if (q.get('bel')) b.belMal = +q.get('bel');
 window.bild = (o, z, l = []) => { b.kam.position.set(...o); b.kam.lookAt(...z); b.lichtsetzen(l); b.zeichnen(5); b.zeichnen(.016); return b.r.info.render; };
 window.fertig = true;

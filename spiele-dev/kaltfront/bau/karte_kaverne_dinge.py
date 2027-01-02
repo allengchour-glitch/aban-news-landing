@@ -2,7 +2,7 @@
 # ================================================================ Licht von draussen
 # Panorama aus himmel.py (Berge, Himmel); die Sonne steht wie dort tief im Süden und scheint durch das Tor bis zum Flugzeug
 w = bpy.data.worlds.new('Himmel'); S.world = w; w.use_nodes = True; nt = w.node_tree; e = nt.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(os.path.join(AUS, 'himmel.exr')); e.image.colorspace_settings.name = 'Linear Rec.709'; bg = next(n for n in nt.nodes if n.type == 'BACKGROUND'); nt.links.new(e.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.0
-SONNE = Vector((.30, .92, -.245)).normalized(); l = bpy.data.lights.new('sonne', 'SUN'); l.energy = 10.5; l.color = (1, .78, .52); l.angle = math.radians(1.2); q = bpy.data.objects.new('sonne', l); bpy.context.collection.objects.link(q); q.rotation_euler = SONNE.to_track_quat('-Z', 'Y').to_euler()
+SONNE = Vector((.30, .92, -.245)).normalized(); l = bpy.data.lights.new('sonne', 'SUN'); l.energy = 9.5; l.color = (1, .87, .70); l.angle = math.radians(1.2); q = bpy.data.objects.new('sonne', l); bpy.context.collection.objects.link(q); q.rotation_euler = SONNE.to_track_quat('-Z', 'Y').to_euler()
 def pforte(ort, gx, gy): o = licht_flaeche(ort, (0, 1, 0), gx, gy, 1); o.data.cycles.is_portal = True
 pforte((0, -18.6, 3.0), 8.6, 6.2); [pforte((x, -18.6, 1.7), 4.6, 3.5) for x in (-19.2, 19.2)]
 licht_flaeche((0, -17.4, 4.4), (0, 1, -.3), 7.6, 3.0, 420, (.62, .80, 1))      # kühles Streulicht am Tor
@@ -39,20 +39,40 @@ notaus(0, 17.95, 3.45, 0)
 
 # ================================================================ Tor und Vorplatz
 torfluegel(-5.6, -2.5, -16.55, 5.75, .40, 1); torfluegel(2.9, 5.6, -16.55, 5.75, .40, -1); N = Netz('bruestung'); N.kasten((-2.6, -20.0, 6.75), (2.6, -19.84, 8.25), 'grau'); [N.kasten((x - .06, -19.9, 7.0), (x + .06, -18.0, 7.14), 'stahl') for x in (-2.1, 2.1)]; N.fertig(fase=.01).name = 'rahmen'; schild('tor1', (0, -20.01, 7.5), 4.2, 1.31, 0); wandleuchte(-1.5, -20.1, 8.45, 0, 60, WARM); wandleuchte(1.5, -20.1, 8.45, 0, 60, WARM); schild('hoch', (-3.35, -18.03, 2.6), 1.1, .22, 0)
-def felswand(x0, x1, z0, z1, y, tief=.9, fein=.55, saat=1, st='fels'):
-    """Felsrelief vor der Bergwand, Blick nach -Y; an den Rändern glatt."""
-    nx, nz = max(2, round((x1 - x0) / fein)), max(2, round((z1 - z0) / fein)); P = []
-    for j in range(nz + 1):
+def bergwand(y=-18, fein=.62, tief=1.25):
+    """Eine durchgehende Felswand vor dem Berg mit Öffnungen für Tor und Seitentore; an den Öffnungen glatt."""
+    teil = lambda G: [v for a, b in zip(G, G[1:]) for v in [a + (b - a) * i / max(1, round((b - a) / fein)) for i in range(max(1, round((b - a) / fein)))]] + [G[-1]]
+    X = teil([-24, -21.45, -16.95, -4.4, 4.4, 16.95, 21.45, 24]); Z = teil([0, 3.5, 6.3, 13]); LOCH = [(-4.4, 4.4, 6.3), (-21.45, -16.95, 3.5), (16.95, 21.45, 3.5)]; P = []
+    for z in Z:
         R = []
-        for i in range(nx + 1):
-            x, z = x0 + (x1 - x0) * i / nx, z0 + (z1 - z0) * j / nz; r = min(1, min(i, nx - i) / 2.5) * (1 if z0 < .1 and j < nz * .7 else min(1, min(j, nz - j) / 2.5)); q = Vector((x * .32, z * .32, saat)); d = (noise.multi_fractal(q, .85, 2.1, 6) * .5 + abs(noise.noise(q * 1.9)) * .9) * tief * r; R.append(Vector((x + noise.noise(q * 3) * .12 * r, y - .02 - d, z)))
+        for x in X:
+            r = min(1, (x + 24) / 1.2, (24 - x) / 1.2, max(0, 13 - z) / .8)
+            for a, b, h in LOCH: r = min(r, math.hypot(max(a - x, 0, x - b), max(0, z - h)) / 1.5)
+            r = r * r * (3 - 2 * r); q = Vector((x * .30, z * .34, 3.7)); grat = 1 - abs(noise.noise(Vector((x * .22 + z * .10, z * .16, 9.1)))) * 2; d = (noise.multi_fractal(q, .85, 2.1, 6) * .42 + abs(noise.noise(q * 1.9)) * .75 + max(0, grat) * .55) * (tief * (.62 + .07 * z)) * r
+            R.append(Vector((x + noise.noise(q * 3) * .14 * r, y - .02 - d, z + noise.noise(q * 2.7 + Vector((5, 0, 0))) * .12 * r * (z > 0))))
         P.append(R)
     N = Netz('felswand')
+    for j in range(len(Z) - 1):
+        for i in range(len(X) - 1):
+            mx, mz = (X[i] + X[i + 1]) / 2, (Z[j] + Z[j + 1]) / 2
+            if any(a < mx < b and mz < h for a, b, h in LOCH): continue
+            F = (P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]); N.flaeche(F, 'fels', [(p.x, p.z - p.y * .5) for p in F], True)
+    o = N.fertig(winkel=180); o.name = 'felswand'
+    # Schnee auf den Absätzen: eine zweite Haut, die nur dort aus dem Fels tritt, wo er flach genug ist
+    nz, nx = len(Z), len(X); S_ = []
     for j in range(nz):
-        for i in range(nx): N.flaeche([P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]], st, [(p.x, p.z) for p in (P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i])], True)
-    o = N.fertig(winkel=180); o.name = 'felswand'; return o
-for a in ((-24, -21.6, 0, 6.3), (-16.8, -4.4, 0, 6.3), (4.4, 16.8, 0, 6.3), (21.6, 24, 0, 6.3)): felswand(*a, -18, .8, saat=a[0])
-felswand(-24, 24, 6.3, 13, -18, 1.5, .7, saat=4); felswand(-21.6, -16.8, 3.5, 6.3, -18, .5, saat=7); felswand(16.8, 21.6, 3.5, 6.3, -18, .5, saat=9)
+        R = []
+        for i in range(nx):
+            a = P[j][min(i + 1, nx - 1)] - P[j][max(i - 1, 0)]; b = P[min(j + 1, nz - 1)][i] - P[max(j - 1, 0)][i]; n = a.cross(b).normalized(); s = n.z + .22 * noise.noise(P[j][i] * 1.1) + .10 * noise.noise(P[j][i] * 3.1) - .30; h = max(-.10, min(.16, s * .7)); R.append((P[j][i] + Vector((0, -.35, .94)) * h, h))
+        S_.append(R)
+    N = Netz('felswand')
+    for j in range(nz - 1):
+        for i in range(nx - 1):
+            q = (S_[j][i], S_[j][i + 1], S_[j + 1][i + 1], S_[j + 1][i])
+            if max(h for _, h in q) <= 0 or any(a < (X[i] + X[i + 1]) / 2 < b and (Z[j] + Z[j + 1]) / 2 < h + .4 for a, b, h in LOCH): continue
+            F = [p for p, _ in q]; N.flaeche(F, 'schnee', [(p.x, p.z - p.y) for p in F], True)
+    o = N.fertig(winkel=180); o.name = 'felswand_schnee'; return o
+bergwand(fein=.46)
 for s in (-1, 1): N = Netz('portal'); N.strang([(-.34, -.3), (.02, -.3), (.02, .3), (-.34, .3)], [(s * 19.2 + x, -18.15, z) for x, z in [(-2.2, 0), (-2.2, 1.0)] + bogen() + [(2.2, 1.0), (2.2, 0)]], ['beton', None, 'beton', 'beton'], zu=True, oben=(0, 1, 0), glatt=False); N.fertig(fase=.02).name = 'rippe'
 rippe(-18.1, [(-4.2, 0), (-4.2, 1.7)] + bogen(4.2, 3.4, 2.6, 18) + [(4.2, 1.7), (4.2, 0)], .7, .42, fase=.03).name = 'rippe'
 N = Netz('bruestung'); N.kasten((-24, -33.3, -.6), (24, -33, 1.02), 'beton', 'z'); N.kasten((-24, -33.36, 1.02), (24, -32.94, 1.12), 'beton'); [N.kasten((x - .2, -33.42, -.6), (x + .2, -32.88, 1.16), 'beton', 'z') for x in range(-24, 25, 6)]; N.fertig(fase=.02).name = 'bruestung'; koll((-24, -33.4, 0), (24, -32.9, 1.14), st='beton')

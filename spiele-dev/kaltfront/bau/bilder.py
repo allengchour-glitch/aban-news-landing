@@ -66,6 +66,12 @@ def riffel(g=1024):
     w1, w2, w3, w4 = rausch(g, 3, 21), rausch(g, 12, 22), rausch(g, 48, 23, 4), rausch(g, 5, 24); nor = normal(h * 3.4 + (w3 - .5) * .5, 1.5); dreck = np.clip((w1 * .6 + w2 * .4 - .38) * 2.4, 0, 1) * (1 - h * .75); blank = h * np.clip(w4 * 1.5 - .25, 0, 1); rost = np.clip((w2 * .55 + w4 * .45 - .60) * 7, 0, 1) * (1 - h * .5)
     ton = .50 + (w3 - .5) * .08 + blank * .26 - dreck * .20; col = np.dstack([ton * .97, ton, ton * 1.03]); col = col * (1 - rost[..., None] * .55) + np.array([.40, .23, .12]) * rost[..., None] * .55; sichern('riffel', col * 255, nor, np.dstack([(1 - dreck * .35 - (1 - h) * .08) * 255, (.52 + dreck * .30 - blank * .20 + rost * .2) * 255, np.clip(.72 - rost * .7 - dreck * .35, 0, 1) * 255]))
 
+def schnee(g=1024):
+    """Windgepresster Schnee, 4 x 4 m: weiche Wellen, feine Riffel quer zum Wind, Körnung, wenige Glitzerpunkte."""
+    w1, w2, w3, w4, w5 = rausch(g, 3, 41), rausch(g, 9, 42), rausch(g, 32, 43, 4), rausch(g, 128, 44, 3), rausch(g, 256, 45, 2); y, x = np.mgrid[0:g, 0:g] / g * 2 * math.pi
+    ri = np.sin(y * 11 + x * 2 + (w1 - .5) * 16 + (w2 - .5) * 5) * .5 + .5; ri = ri ** 1.6 * np.clip((w1 - .25) * 2.2, 0, 1); h = (w1 - .5) * 30 + (w2 - .5) * 9 + ri * 3.2 + (w3 - .5) * 1.5 + (w4 - .5) * .5 + (w5 - .5) * .35; nor = normal(h, .55)
+    tief = np.clip(.5 - (w2 * .5 + ri * .5), 0, 1); ton = .90 + (w3 - .5) * .035 + ri * .03 - tief * .07; col = np.dstack([ton * .972, ton * .99, np.minimum(1, ton * 1.018)]); ao = 1 - tief * .22; sichern('schnee', col * 255, nor, np.dstack([ao * 255, (.62 + (w4 - .5) * .25 - (w5 > .93) * .25) * 255, np.zeros_like(ton)]))
+
 def hoehen(w, h, saat=3):
     g = 512; A = rausch(g, 3, saat, 6); return np.asarray(Image.fromarray((A * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)) / 255.
 
@@ -159,5 +165,5 @@ def schilder(w=2048, h=1024):
     Image.fromarray(np.clip(A, 0, 255).astype(np.uint8), 'RGBA').save(p + '/diff.png'); Image.fromarray(np.full((8, 8, 3), (128, 128, 255), np.uint8)).save(p + '/nor.png'); Image.fromarray(np.full((8, 8, 3), (255, 150, 0), np.uint8)).save(p + '/arm.png'); import json; json.dump(SCHILD, open(p + '/felder.json', 'w')); print('schilder fertig')
 
 if __name__ == '__main__':
-    import sys; W = sys.argv[1:] or ['blech', 'riffel', 'anzeigen', 'schilder']
+    import sys; W = sys.argv[1:] or ['blech', 'riffel', 'schnee', 'anzeigen', 'schilder']
     for n in W: globals()[n]()

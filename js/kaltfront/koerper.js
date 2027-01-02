@@ -18,7 +18,7 @@ export class Fest {
       const l = bau(a, i), r = bau(i, e); L[k * 2] = l; L[k * 2 + 1] = r; return k; };
     if (n) bau(0, n);
     for (let i = 0; i < n; i++) { const t = ord[i], o = i * 12; S[i] = sorte[t]; for (let e = 0; e < 3; e++) for (let k = 0; k < 3; k++) T[o + e * 3 + k] = ort[index[t * 3 + e] * 3 + k]; const ax = T[o + 3] - T[o], ay = T[o + 4] - T[o + 1], az = T[o + 5] - T[o + 2], bx = T[o + 6] - T[o], by = T[o + 7] - T[o + 1], bz = T[o + 8] - T[o + 2]; let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx; const l = Math.hypot(nx, ny, nz) || 1; T[o + 9] = nx / l; T[o + 10] = ny / l; T[o + 11] = nz / l; }
-    this.stapel = new Int32Array(128); this.tr = {t: 0, nx: 0, ny: 0, nz: 0, s: 0, i: -1}; this.ko = {tief: 0, nx: 0, ny: 0, nz: 0, s: 0};
+    this.stapel = new Int32Array(128); this.tr = {t: 0, nx: 0, ny: 0, nz: 0, s: 0, i: -1, hinten: false}; this.ko = {tief: 0, nx: 0, ny: 0, nz: 0, s: 0};
   }
 
   // Nächster Treffer oder null. gitter: Schüsse gehen durch Geländer und Grenzen (durch = true)
@@ -27,7 +27,7 @@ export class Fest {
     while (p) { const k = stapel[--p], o = k * 6; let a = (K[o] - ox) * ix, b = (K[o + 3] - ox) * ix, c = (K[o + 1] - oy) * iy, d = (K[o + 4] - oy) * iy, e = (K[o + 2] - oz) * iz, f = (K[o + 5] - oz) * iz; const t0 = Math.max(Math.min(a, b), Math.min(c, d), Math.min(e, f), 0), t1 = Math.min(Math.max(a, b), Math.max(c, d), Math.max(e, f), best); if (t0 > t1) continue;
       const l = L[k * 2]; if (l >= 0) { stapel[p++] = l; stapel[p++] = L[k * 2 + 1]; continue; }
       for (let i = -l - 1, z = i + L[k * 2 + 1]; i < z; i++) { const s = S[i]; if (s === this.GRENZE || durch && s === this.GITTER) continue; const q = i * 12, e1x = T[q + 3] - T[q], e1y = T[q + 4] - T[q + 1], e1z = T[q + 5] - T[q + 2], e2x = T[q + 6] - T[q], e2y = T[q + 7] - T[q + 1], e2z = T[q + 8] - T[q + 2], px = dy * e2z - dz * e2y, py = dz * e2x - dx * e2z, pz = dx * e2y - dy * e2x, det = e1x * px + e1y * py + e1z * pz; if (det > -1e-9 && det < 1e-9) continue; const inv = 1 / det, tx = ox - T[q], ty = oy - T[q + 1], tz = oz - T[q + 2], u = (tx * px + ty * py + tz * pz) * inv; if (u < -1e-6 || u > 1.000001) continue; const qx = ty * e1z - tz * e1y, qy = tz * e1x - tx * e1z, qz = tx * e1y - ty * e1x, v = (dx * qx + dy * qy + dz * qz) * inv; if (v < -1e-6 || u + v > 1.000001) continue; const t = (e2x * qx + e2y * qy + e2z * qz) * inv; if (t > 1e-5 && t < best) { best = t; bi = i; } } }
-    if (bi < 0) return null; const q = bi * 12, r = this.tr; let nx = T[q + 9], ny = T[q + 10], nz = T[q + 11]; if (nx * dx + ny * dy + nz * dz > 0) { nx = -nx; ny = -ny; nz = -nz; } r.t = best; r.nx = nx; r.ny = ny; r.nz = nz; r.s = S[bi]; r.i = bi; return r;
+    if (bi < 0) return null; const q = bi * 12, r = this.tr; let nx = T[q + 9], ny = T[q + 10], nz = T[q + 11]; r.hinten = nx * dx + ny * dy + nz * dz > 0; if (r.hinten) { nx = -nx; ny = -ny; nz = -nz; } r.t = best; r.nx = nx; r.ny = ny; r.nz = nz; r.s = S[bi]; r.i = bi; return r;
   }
   frei(ax, ay, az, bx, by, bz, durch = true) { const dx = bx - ax, dy = by - ay, dz = bz - az, l = Math.hypot(dx, dy, dz); return l < 1e-6 || !this.strahl(ax, ay, az, dx / l, dy / l, dz / l, l - 1e-3, durch); }
 

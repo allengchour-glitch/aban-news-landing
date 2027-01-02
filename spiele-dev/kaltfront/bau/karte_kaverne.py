@@ -95,4 +95,6 @@ if 'foto' in was:
     W = [int(x) for x in was if x.isdigit()] or range(len(FOTOS))
     for i in W: a, z, b = FOTOS[i]; foto(kamera(a, z, b), f'{AUS}/bild{i}.png', 960, 540, int(os.environ.get('KF_PROBEN', 24)))
 if 'speichern' in was: bpy.ops.wm.save_as_mainfile(filepath=AUS + '/karte.blend')
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karte_fest.py')).read())
+if 'fest' in was: fest_tauschen(f'{AUS}/{NAME}.bin')
 if 'backen' in was: exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karte_backen.py')).read())

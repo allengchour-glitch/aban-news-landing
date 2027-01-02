@@ -149,7 +149,7 @@ export const VOLL = `${KOPF} in vec3 position; out vec2 v; void main() { v = pos
 export const NEBEL = `${KOPF} layout(location = 0) out vec4 aus; in vec2 v; uniform sampler2D tT; uniform mat4 uInv; uniform vec3 uK; uniform float uDichte, uBild, uZeit; uniform sampler2D tR; uniform vec4 uLO[4], uLF[4], uLR[4]; uniform int uLZ; ${LICHT}
 float rausch(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 void main() {
-  vec4 h = uInv * vec4(v * 2. - 1., 1., 1.); vec3 D = normalize(h.xyz / h.w - uK); float l = min(texture(tT, v).a, 60.); const int N = 12; float j = rausch(gl_FragCoord.xy + uBild * 5.588238), tr = 1., vor = 0.; vec3 a = vec3(0.);
+  vec4 h = uInv * vec4(v * 2. - 1., 1., 1.); vec3 D = normalize(h.xyz / h.w - uK); float l = min(texelFetch(tT, min(ivec2(gl_FragCoord.xy) * 4 + 1, textureSize(tT, 0) - 1), 0).a, 60.); const int N = 12; float j = rausch(gl_FragCoord.xy + uBild * 5.588238), tr = 1., vor = 0.; vec3 a = vec3(0.);
   for (int i = 0; i < N; i++) { float x = (float(i) + 1.) / float(N), bis = l * x * x, s = bis - vor; vec3 p = uK + D * (vor + s * j), e = raummittel(p); vor = bis;
     for (int k = 0; k < uLZ; k++) { vec3 w = uLO[k].xyz - p; float r2 = dot(w, w), f = 1. / (r2 * 12. + .3); if (uLR[k].w > -1.5) f *= smoothstep(uLR[k].w, 1., dot(-normalize(w), uLR[k].xyz)); e += uLF[k].rgb * uLF[k].w * f * .25; }
     float o = uDichte * (1. - .35 * smoothstep(0., 6., p.y)) * (.6 + .8 * texture(tR, p.xz * .05 + vec2(uZeit * .006, p.y * .07)).r); float t = exp(-o * s); a += e * tr * (1. - t); tr *= t; }
@@ -174,7 +174,8 @@ void main() { vec2 q = v - .5; float r2 = dot(q, q);
 #endif
   c = strecken(c);
 #ifdef NEBELBILD
-  vec4 n = (texture(tNe, v + uNp * vec2(.5, .5)) + texture(tNe, v + uNp * vec2(-.5, .5)) + texture(tNe, v + uNp * vec2(.5, -.5)) + texture(tNe, v + uNp * vec2(-.5, -.5))) * .25; c = c * n.a + n.rgb;
+  ivec2 ng = textureSize(tNe, 0), bg = textureSize(tB, 0) - 1; vec2 np = v * vec2(ng) - .5; ivec2 n0 = ivec2(floor(np)); vec2 nf = fract(np); float weg = texelFetch(tB, min(ivec2(v * vec2(bg + 1)), bg), 0).a, ws = 0.; vec4 n = vec4(0.);
+  for (int y = -1; y <= 2; y++) for (int x = -1; x <= 2; x++) { ivec2 i = clamp(n0 + ivec2(x, y), ivec2(0), ng - 1); vec2 q = abs(vec2(x, y) - nf); float e = texelFetch(tB, min(i * 4 + 1, bg), 0).a, w = max(2. - q.x, 0.) * max(2. - q.y, 0.) * exp(-abs(e - weg) / (.03 * weg + .02)) + 1e-5; n += texelFetch(tNe, i, 0) * w; ws += w; } n /= ws; c = c * n.a + n.rgb;
 #endif
   c = mix(c, texture(tG, v).rgb, uGluehen); c *= uBel * (1. - uRand * smoothstep(.12, .62, r2)); c = film(c * uTon);
   float g = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(g), c, 1.08 * (1. - uGrau)); c = mix(c, c * vec3(.93, 1.0, 1.06), (1. - smoothstep(0., .45, c.g)) * .5); c = mix(c, c * vec3(1.03, 1., .96), smoothstep(.5, 1., c.g) * .6); c.gb *= 1. - uTreffer * smoothstep(.05, .5, r2); c = mix(c, vec3(1.), uBlitz);
