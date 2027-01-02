@@ -81,10 +81,16 @@ def unterricht(browser, soll, revision):
         for ziel, auswahl in (("queen", "#fSchritte #fZeigen"), ("song", "#fSongSuche"),
                               ("anpassen", "#fzStil"), ("zupfen", "[data-zupf=zupfen]"),
                               ("kurz", "#fKurzwechselbass"), ("stimmen", "#ftStart"),
+                              ("heute", "#fkModus [data-auswahl=heute][aria-pressed=true]"),
                               ("uebungen", "#fkListe [data-kurs=wechselbass]")):
             r = seite.goto(DOMAIN + PFAD + "?daniel=" + ziel, wait_until="domcontentloaded")
             pruefe(r and r.status == 200 and versionen(r.text()) == soll, "Direktlink fehlt oder veraltet " + ziel)
             seite.locator(auswahl).wait_for()
+            if ziel == "heute":
+                for stufe in ("einstieg", "aufbau", "profi"):
+                    seite.select_option("#fkStufe", stufe)
+                    pruefe(seite.locator(f"#fkListe button[data-stufe={stufe}]").count() == 3,
+                           "Unvollständiger Tagesplan " + stufe)
             if ziel == "stimmen":
                 pruefe(seite.locator("#ftSaiten button").count() == 6, "Unvollständiges Stimmgerät")
                 seite.select_option("#ftPreset", "dropd")
@@ -93,13 +99,28 @@ def unterricht(browser, soll, revision):
             pruefe(seite.evaluate("!Sound.kontext()"), "Tonstart beim Öffnen von " + ziel)
         alle = seite.locator("#fkListe [data-kurs]")
         anzahl = alle.count()
-        pruefe(anzahl >= 64, "Übungen fehlen")
+        pruefe(anzahl >= 294, "Übungen fehlen")
+        pruefe(len(set(alle.evaluate_all("liste => liste.map(b => b.dataset.kurs)"))) == anzahl,
+               "Mehrfach vergebene Übungsnummern")
+        seite.select_option("#fkTechnik", "gehoer")
+        pruefe(alle.count() >= 10, "Höraufgaben fehlen")
+        seite.locator("#fkListe [data-kurs=lernen-richtung] + .fkStern").click()
+        seite.click("#fkModus [data-auswahl=favoriten]")
+        pruefe(alle.count() == 1, "Merkliste fehlerhaft")
+        seite.click("#fkModus [data-auswahl=alle]")
+        seite.select_option("#fkTechnik", "skala")
+        seite.click("#fkListe [data-kurs=lernen-em]")
+        pruefe(seite.locator("#fuSpur i").count() == 6, "Unvollständige E-Moll-Pentatonik")
+        seite.click("#fuWeiter")
+        pruefe("Bund 3" in seite.inner_text("#fuFrage"), "Zweiter Ton der Pentatonik fehlt")
+        seite.click("#fMenueZurueck")
+        pruefe(seite.input_value("#fkTechnik") == "skala", "Filter beim Zurückgehen verloren")
         seite.select_option("#fkTechnik", "plektrum")
         pruefe(0 < alle.count() < anzahl, "Technikfilter fehlerhaft")
         seite.select_option("#fkTechnik", "alle")
         seite.fill("#fkSuche", "Wechselbass")
         seite.locator("#fkListe [data-kurs=wechselbass]").wait_for()
-        print(f"::notice::Direktlinks, {anzahl} Übungen, Technikfilter und Suche auf dem Handy geprüft")
+        print(f"::notice::Direktlinks, {anzahl} Übungen, Tagespläne, Merkliste, Filter und Suche auf dem Handy geprüft")
     finally:
         context.close()
 

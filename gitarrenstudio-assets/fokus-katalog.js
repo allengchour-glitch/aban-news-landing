@@ -3,8 +3,8 @@ window.FokusKatalog=(()=>{
  'use strict';
  const P=FokusPlan,Z=FokusZupfen,M=FokusMeister;
  const stufen={alle:'Alle Stufen',einstieg:'Einstieg',aufbau:'Aufbau',profi:'Profi'};
- const arten={alle:'Alle Techniken',finger:'Zupfen',plektrum:'Plektrum',schlag:'Schlagmuster',beat:'Percussion',wechsel:'Griffwechsel',timing:'Timing',lied:'Lieder'};
- const suche={finger:'fingerstyle fingerpicking',plektrum:'pick plektron',schlag:'strumming',beat:'kick tap perkussion',wechsel:'akkordwechsel',timing:'rhythmus',lied:'songs'};
+ const arten={alle:'Alle Techniken',finger:'Zupfen',plektrum:'Plektrum',schlag:'Schlagmuster',beat:'Percussion',wechsel:'Griffwechsel',timing:'Timing',lied:'Lieder & Stücke',solo:'Solo & Tabs',brett:'Griffbrett',skala:'Tonleitern',gehoer:'Gehör',noten:'Noten lesen'};
+ const suche={finger:'fingerstyle fingerpicking',plektrum:'pick plektron',schlag:'strumming',beat:'kick tap perkussion',wechsel:'akkordwechsel',timing:'rhythmus',lied:'songs lieder stücke',solo:'melodie riffs tabs',brett:'fretboard griffbrett',skala:'scales tonleitern',gehoer:'ear training gehörbildung',noten:'notenlesen blattspiel'};
  const art=k=>P.istBeat(k)?'beat':P.istPlektrum(k)?'plektrum':P.istZupfen(k)?'finger':'schlag';
  const liste=[];
  function aufnehmen(id,k,stufe,gruppe=art(k.pattern),titel=k.title,ziel=''){
@@ -34,57 +34,147 @@ window.FokusKatalog=(()=>{
  ])aufnehmen(id,{title,pattern,chords:griffe.split(' '),bpm},stufe,['kadenz','auflosen'].includes(id)?'wechsel':undefined,title,ziel);
  P.lieder.forEach((k,i)=>aufnehmen('lied'+i,k,k.bpm>=88?'aufbau':'einstieg','lied',k.title,k.chords.length+' Takte · Begleitung'));
  for(const e of FokusEtueden.liste){
-   aufnehmen(e.id,M.lehrgang(e,e.chords,0,false),'profi',e.gruppe==='technik'?'wechsel':e.gruppe,e.titel,e.ziel);
+   aufnehmen(e.id,M.lehrgang(e,e.chords,0,false),'profi',e.gruppe==='technik'?'wechsel':e.gruppe,e.id==='timing1'?'Aufschläge zwischen den Zählzeiten':e.titel,e.ziel);
  }
- function oeffnen({optionen,element,start,anpassen,zurueck}){
+ for(const [id,z] of Object.entries(window.FokusTechnik||{})){
+   aufnehmen('technik-'+id,{title:z.titel,chords:z.griffe.slice(),pattern:id,bpm:z.bpm,aliases:z.woerter},z.stufe,z.gruppe,z.titel,z.ziel);
+ }
+ for(const quelle of [window.FokusTraining,window.FokusStudien,window.FokusKurse]){
+   for(const e of quelle?.liste||[]){
+     const w=[e.titel,e.ziel,stufen[e.stufe],arten[e.gruppe],suche[e.gruppe],...(e.woerter||[])];
+     liste.push({...e,woerter:w.filter(Boolean).map(P.normal)});
+   }
+ }
+ const gruppen={gehor:'gehoer',gehoer:'gehoer',gehortraining:'gehoer',gehoertraining:'gehoer',gehorbildung:'gehoer',eartraining:'gehoer',
+   griffbrett:'brett',fretboard:'brett',tonleiter:'skala',tonleitern:'skala',skalen:'skala',scales:'skala',pentatonik:'skala',
+   notenlesen:'noten',blattspiel:'noten',noten:'noten',solo:'solo',soli:'solo',tabs:'solo',schlagmuster:'schlag',perkussion:'beat',percussion:'beat'};
+ function wunsch(t){
+   const a=P.normal(t).replace(/^(?:zeigmir|ichmochte|ichwill|alle)/,'').replace(/(lernen|uben|zeigen|ubungen)$/,'');
+   if(['heute','tagesplan','meintagesplan','wasubichheute','wasubeichheute','wassollichheute'].includes(a))return {modus:'heute'};
+   if(['gemerkt','favoriten','meinefavoriten'].includes(a))return {modus:'favoriten'};
+   if(Object.hasOwn(gruppen,a))return {technik:gruppen[a]};
+   if(a==='einsteiger'||a==='einstieg'||a==='aufbau'||a==='profikurse')return {stufe:a==='aufbau'?a:a==='profikurse'?'profi':'einstieg'};
+ }
+ const schluessel=()=>window.Schueler?.key('aban.daniel.uebungen.v1')||'aban.daniel.uebungen.v1';
+ function lesen(){
+   let daten;
+   try{daten=JSON.parse(localStorage.getItem(schluessel()))}catch{}
+   const ids=new Set(liste.map(e=>e.id));
+   return {sterne:Array.isArray(daten?.sterne)?daten.sterne.filter(id=>ids.has(id)):[],
+     stufe:['einstieg','aufbau','profi'].includes(daten?.stufe)?daten.stufe:'einstieg',
+     punkte:daten?.punkte&&typeof daten.punkte==='object'?daten.punkte:{}};
+ }
+ function schreiben(d){
+   try{localStorage.setItem(schluessel(),JSON.stringify(d));return true}catch{return false}
+ }
+ // Eine motorische Aufgabe, eine Hör- oder Leseaufgabe und ein musikalischer Einsatz.
+ // Lokales Kalenderdatum, damit der Plan beim erneuten Öffnen gleich bleibt.
+ function tagesplan(stufe){
+   const d=new Date(),tag=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+   const auswahl=liste.filter(e=>e.stufe===stufe);
+   return [['finger','plektrum','schlag','timing','wechsel','beat'],['gehoer','brett','skala','noten'],['lied','solo']].map((gruppen,i)=>{
+     const teil=auswahl.filter(e=>gruppen.includes(e.gruppe));
+     return teil.length?teil[(tag+i*7)%teil.length]:auswahl[i];
+   }).filter(Boolean);
+ }
+ function oeffnen(a){
+   const {optionen,element,start,anpassen,zurueck,extern}=a;
+   const daten=lesen(),dialog=document.getElementById('fBlatt');
+   const filter=a.filter||{};
+   let modus=filter.modus||'alle';
    optionen('Übungen',zurueck);
    const kopf=element('div','');kopf.id='fkFilter';
+   const reihe=element('div','',kopf);reihe.id='fkModus';
+   const tabs={alle:'Alle',heute:'Heute',favoriten:'Gemerkt'};
+   for(const [k,t] of Object.entries(tabs)){
+     const b=element('button',t,reihe);b.dataset.auswahl=k;
+     b.onclick=()=>{
+       if(modus===k)return;
+       modus=k;suchfeld.value='';technik.value='alle';stufe.value=k==='heute'?daten.stufe:'alle';
+       zeigen();
+     };
+   }
    const suchfeld=element('input','',kopf);suchfeld.id='fkSuche';suchfeld.type='search';
    suchfeld.placeholder='Übung, Song oder Akkord';suchfeld.setAttribute('aria-label',suchfeld.placeholder);
-   suchfeld.autocomplete='off';suchfeld.maxLength=100;
+   suchfeld.autocomplete='off';suchfeld.maxLength=100;suchfeld.value=filter.suche||'';
    function feld(id,label,optionen){
      const select=element('select','',kopf);select.id=id;select.setAttribute('aria-label',label);
      for(const [v,t] of Object.entries(optionen))select.add(new Option(t,v));
      select.onchange=zeigen;return select;
    }
    const technik=feld('fkTechnik','Spieltechnik',arten),stufe=feld('fkStufe','Stufe',stufen);
+   technik.value=filter.technik||'alle';stufe.value=filter.stufe||(modus==='heute'?daten.stufe:'alle');
    const zeile=element('div','');zeile.id='fkKopf';
    const anzahl=element('span','',zeile);anzahl.setAttribute('role','status');
-   const neu=element('button','Eigene Übung',zeile);neu.onclick=anpassen;
+   const neu=element('button','Eigene Übung',zeile);
    const box=element('div','');box.id='fkListe';
+   const ort=()=>({modus,technik:technik.value,stufe:stufe.value,suche:suchfeld.value,innen:box.scrollTop,scroll:dialog.scrollTop});
+   const wieder=()=>{
+     const filter=ort();
+     return ()=>oeffnen({...a,filter});
+   };
+   neu.onclick=()=>anpassen(wieder());
+   function ergebnis(id,richtig,gesamt){
+     const d=lesen();
+     d.punkte[id]={richtig,gesamt};schreiben(d);
+   }
+   function starten(e,bpm){
+     const rueckweg=wieder();
+     if(e.erstellen)FokusAufgabe.oeffnen(e,{...a,zurueck:rueckweg,ergebnis});
+     else if(e.oeffnen)extern(e,rueckweg);
+     else start(e.k,bpm,ort());
+   }
    function zeigen(){
+     const heute=modus==='heute',favoriten=modus==='favoriten';
+     for(const b of reihe.children)b.setAttribute('aria-pressed',String(b.dataset.auswahl===modus));
+     suchfeld.hidden=technik.hidden=heute;stufe.options[0].hidden=heute;
+     kopf.classList.toggle('tag',heute);
+     if(heute&&daten.stufe!==stufe.value){daten.stufe=stufe.value;schreiben(daten)}
      const q=suchfeld.value.split(/\s+/).map(P.normal).filter(Boolean);
-     const treffer=liste.filter(e=>(stufe.value==='alle'||e.stufe===stufe.value)&&
-       (technik.value==='alle'||e.gruppe===technik.value)&&q.every(t=>e.woerter.some(w=>w.includes(t))));
-     anzahl.textContent=treffer.length===liste.length?liste.length+' Übungen':treffer.length+' von '+liste.length;
-     box.replaceChildren();
+     const treffer=heute?tagesplan(stufe.value):liste.filter(e=>(!favoriten||daten.sterne.includes(e.id))&&
+       (stufe.value==='alle'||e.stufe===stufe.value)&&(technik.value==='alle'||e.gruppe===technik.value)&&
+       q.every(t=>e.woerter.some(w=>w.includes(t))));
+     anzahl.textContent=heute?'Deine 3 für heute':treffer.length===liste.length?liste.length+' Übungen':treffer.length+' von '+liste.length;
+     box.scrollTop=0;box.replaceChildren();
      if(!treffer.length){
-       element('p','Keine passende Übung gefunden.',box);
-       if(stufe.value!=='alle'&&technik.value!=='alle'){
-         element('button',arten[technik.value]+' in allen Stufen',box).onclick=()=>{
-           stufe.value='alle';suchfeld.value='';zeigen();
-         };
-       }
+       element('p',favoriten&&!daten.sterne.length?'Tippe bei einer Übung auf den Stern, um sie hier zu speichern.':'Keine passende Übung gefunden.',box);
        element('button','Alle Übungen anzeigen',box).onclick=()=>{
-         stufe.value=technik.value='alle';suchfeld.value='';zeigen();
+         modus='alle';stufe.value=technik.value='alle';suchfeld.value='';zeigen();
        };
      }
-     for(const e of treffer){
-       const b=element('button','',box);b.dataset.kurs=e.id;b.dataset.stufe=e.stufe;
+     for(const [index,e] of treffer.entries()){
+       const zeile=element('div','',box);zeile.className='fkZeile';zeile.dataset.art=e.gruppe;
+       const b=element('button','',zeile);b.dataset.kurs=e.id;b.dataset.stufe=e.stufe;
        const name=element('span','',b);
-       element('small',arten[e.gruppe]+' · '+stufen[e.stufe],name);
+       element('small',heute?(index+1)+' · '+['Einspielen','Hören & lesen','Musik spielen'][index]:arten[e.gruppe]+' · '+stufen[e.stufe],name);
        element('strong',e.titel,name);
        const beschreibung=e.ziel||(P.istBeat(e.k.pattern)?({beat:'Ballen und Fingerspitzen',holz:'Kick mit leisen Taps',backbeat:'Snare auf Zwei und Vier',antwort:'Zwei Motive mit Kick und Tap'})[e.k.pattern]:e.k.chords.join(' → '));
        element('span',beschreibung,name);
-       const tempo=e.k.et?etuedenTempo(e.k):e.k.bpm;
-       const zahl=element('span',tempo,b);element('small','BPM',zahl);
-       b.onclick=()=>start(e.k,tempo);
+       const tempo=e.k?.et?etuedenTempo(e.k):e.k?.bpm||e.bpm;
+       const wert=daten.punkte[e.id];
+       const zahl=element('span',tempo||(wert?wert.richtig+'/'+wert.gesamt:''),b);
+       if(tempo||wert)element('small',tempo?'BPM':'zuletzt',zahl);
+       else zahl.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>';
+       b.onclick=()=>starten(e,tempo);
+       const stern=element('button','',zeile);stern.className='fkStern';
+       stern.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5 1-4.7 4.5 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.5 6.5-1Z"/></svg>';
+       stern.setAttribute('aria-pressed',String(daten.sterne.includes(e.id)));stern.setAttribute('aria-label',e.titel+' merken');
+       stern.onclick=()=>{
+         const ist=daten.sterne.includes(e.id);
+         daten.sterne=ist?daten.sterne.filter(id=>id!==e.id):[...daten.sterne,e.id];
+         const ok=schreiben(daten);
+         stern.setAttribute('aria-pressed',String(!ist));
+         if(favoriten)zeigen();
+         if(!ok)anzahl.textContent='Speichern gesperrt';
+       };
      }
    }
    suchfeld.oninput=zeigen;zeigen();
+   if(filter.innen)box.scrollTop=filter.innen;
+   if(filter.scroll)dialog.scrollTop=filter.scroll;
  }
  function etuedenTempo(k){
    return Math.min(k.bpm,Math.max(M.finde(k.et).start,M.bestwert(k)+4));
  }
- return {oeffnen,anzahl:liste.length};
+ return {oeffnen,wunsch,anzahl:liste.length};
 })();

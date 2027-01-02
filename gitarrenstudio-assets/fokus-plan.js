@@ -183,6 +183,7 @@ function wechselPaar(chords,takt){
 const saitenwechsel={griffe:['Em'],bpm:50,saiten:[3,3,2,2,1,1,2,2],pegel:[.93,.83,.92,.84,.96,.87,.89,.82]};
 const bogen={griffe:['C','G','Am','Em'],bpm:58,saiten:[0,3,2,1,2,3,2,3],pegel:[.83,.77,.86,1.04,.85,.72,.86,.68]};
 const spielarten={
+ ...(window.FokusTechnik||{}),
  zupfen:{titel:'Fingerstyle',griffe:['Em'],bpm:56,muster:'p.i.m.a.'},
  wechselbass:{titel:'Wechselbass',griffe:['Em','Am'],bpm:52,muster:'pipmpipa',
    saiten:[0,3,4,2,0,3,4,1],pegel:[.94,.80,.72,.89,.90,.79,.73,1]},
@@ -227,19 +228,20 @@ const lektion=(n=0)=>{
  return {title,chords:s.split(' '),pattern,bpm,n};
 };
 const song=s=>LIEDER.find(a=>[a.title,...a.aliases].some(t=>normal(t)===normal(s)));
-const istBeat=k=>k==='beat'||k==='holz'||k==='backbeat'||k==='antwort';
+const istBeat=k=>k==='beat'||k==='holz'||k==='backbeat'||k==='antwort'||spielarten[k]?.gruppe==='beat';
 function lesen(s){
  const t=s.trim().replace(/[.!?]+$/,'');
  const lied=song(t)||song(t.replace(/^(?:ich (?:möchte|will)|spiel(?:e)?(?: mir)?|zeig mir|lerne?)\s+/i,'').replace(/\s+(?:spielen|lernen|üben|spielen lernen)$/i,''));
  if(lied)return {...lied};
  const w=t.toLowerCase();
+ const gewuenscht=Object.entries(window.FokusTechnik||{}).find(([id,z])=>[normal(z.titel),id,...(z.woerter||[]).map(normal)].includes(normal(t.replace(/\d+\s*bpm/i,''))))?.[0];
  const griffe=t.replace(/\ba (?=(?:ballad|pick|plectrum|fingerstyle|pedal|folk)\b)/g,'')
    .replace(/\b([ae])[- ]?moll\b/ig,'$1m').replace(/\b([acdegf])[- ]?dur\b/ig,'$1')
    .replace(/\b(\d+)\s*bpm\b/i,'').split(/[\s,;→|–-]+/).map(x=>Object.keys(tab).find(k=>k.toLowerCase()===x.toLowerCase())).filter(Boolean).slice(0,32);
  const ohnePick=/\b(?:ohne|without|kein) (?:a |ein )?(?:ple[ck]tr|pick)/.test(w);
  const pick=!ohnePick&&/ple[ck]tr(?:on|um|en)|alternat(?:e|ing)[- ]?pick|\bpick\b/.test(w);
  const ballade=/ballad(?:e|en)?\b/.test(w);
- let pattern=/pedal[- ]?(?:ton|point|note)|hohes? e als pedal/.test(w)?'pedalton':
+ let pattern=gewuenscht?gewuenscht:/pedal[- ]?(?:ton|point|note)|hohes? e als pedal/.test(w)?'pedalton':
   /r(?:ü|ue|u)ck[- ]?(?:lauf|w(?:ä|ae|a)rts ?zupf)|abwärts zupf|descending arpeggio/.test(w)?'ruecklauf':
   /saiten[- ]?spr(?:u|ü|ue)ng|string[- ]?skip/.test(w)?'saitensprung':
   /bass(?:[- ]?(?:und|and|&)?)?[- ]?melod/.test(w)?'bassmelodie':
@@ -331,5 +333,12 @@ function hoerprobe(zeiten,griff){
   tip:k?'Mein Griffvorschlag ist '+AkkordOhr.name(k)+'. Ich habe die Einsätze auf Achtel gerundet.':
         'Der Griff klingt für mich unklar. Wir üben den geschätzten Rhythmus mit E-Moll.'};
 }
-return {lesen,normal,fingerbild,wechsel,wechselPaar,tab,formen,muster,istBeat,istZupfen,istPlektrum,lektion,plan,clip,hoerprobe,lieder:LIEDER,anzahl:folge.length};
+function stilwahl(select){
+ const arten=['schlag','finger','plektrum','beat'];
+ for(const [id,z] of Object.entries(window.FokusTechnik||{})){
+   const index=arten.indexOf(z.gruppe);
+   if(index>=0)select.querySelectorAll('optgroup')[index]?.append(new Option(z.titel,id));
+ }
+}
+return {stilwahl,lesen,normal,fingerbild,wechsel,wechselPaar,tab,formen,muster,istBeat,istZupfen,istPlektrum,lektion,plan,clip,hoerprobe,lieder:LIEDER,anzahl:folge.length};
 })();

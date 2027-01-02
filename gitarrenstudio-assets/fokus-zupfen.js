@@ -19,6 +19,7 @@ window.FokusZupfen=(()=>{
  const passt=typ=>P.istZupfen(typ)||P.istPlektrum(typ);
  const rhythmus=h=>h.finger?finger[h.finger]:h.auf?'Aufschlag':'Abschlag';
  function ansage(typ,griff){
+   if(window.FokusTechnik?.[typ])return FokusTechnik[typ].tipp;
    switch(typ){
      case 'wechselschlag':return 'Zeigefinger und Mittelfinger wechseln sich ab. Zweimal G, zweimal H, zweimal die hohe E-Saite und zurück auf H.';
      case 'wechselbass':{
@@ -54,6 +55,10 @@ window.FokusZupfen=(()=>{
    'Schlagmuster':{einmal:'Ein Abschlag',easy:'Grundpuls',pop:'Pop',folk:'Folk',off:'Offbeat',funk:'Synkopen',spanisch:'Spanisch'},
    'Percussion':{beat:'Drei Kicks, eine Snare',holz:'Leise Zwischenschläge',backbeat:'Backbeat',antwort:'Frage und Antwort'}
  };
+ for(const [id,z] of Object.entries(window.FokusTechnik||{})){
+   const gruppe={finger:'Finger',plektrum:'Plektrum',schlag:'Schlagmuster',beat:'Percussion'}[z.gruppe];
+   stile[gruppe][id]=z.titel;
+ }
  function anpassen({optionen,element,taste,zurueck,start},k,bpm){
    optionen('Spielweise anpassen',zurueck);
    const box=element('form','');box.id='fzEinstellen';
