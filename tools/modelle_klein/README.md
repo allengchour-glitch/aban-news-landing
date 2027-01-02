@@ -43,8 +43,10 @@ Neue Modelle laufen von selbst mit. Zahlen und Gründe stehen im Protokoll des S
 
 * **Formen vor dem Verändern klonen.** Gleiche Teile eines Modells teilen sich in der kleinen Fassung eine Form
   (`geometry`). Alle Kopien eines Modells teilen sie ohnehin, die Regel galt also schon (Dellen am Auto klonen zuerst).
-* Die Reihenfolge der Geschwister in `g.scene.children` hängt beim Lader vom Ladezeitpunkt ab. Teile nach Namen suchen,
-  nie nach Nummer.
+* Der Umweg stellt die Teile nach dem Laden in die Reihenfolge der Datei, wie beim Original. Ohne das rutschen gleiche Teile
+  vor (bei 290 Modellen gemessen). Wer ein gepacktes Modell an diesem Lader vorbei lädt, hat die falsche Reihenfolge.
+* Seiten mit eigenem Ladeweg (Lebenspfad, Neon Survivor, Neon Racer) fragen `THREE.GLTFLoader.klein(url)` nach der Adresse.
+  Ohne den Seitenbau gibt es die Funktion nicht, darum steht dort `THREE.GLTFLoader.klein ? … : url`.
 * Neun Häuser und Buden zeigen im Bildvergleich bis zu 2,6 % andere Punkte. Dort liegen schon im Original zwei Flächen genau
   aufeinander und flimmern (`th47_villa_giebel`, `th47_villa_walm`, `th3_kiosk`, `th37_schiessbude`, `th44_kasse`,
   `th43_feuerwache`, `th34_beispielhaus`, `th42_schule`, `th43_wachhof`).

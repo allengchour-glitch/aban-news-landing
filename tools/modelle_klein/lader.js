@@ -15,9 +15,20 @@
   };
   G.kleineModelle = L;
 
-  G.prototype.parse = function () {
+  // Gleiche Teile sind früher fertig als andere. Ohne das Ordnen stünden Geschwister in der kleinen
+  // Fassung anders als im Original, und Spielcode, der der Reihe nach vorgeht, käme auf anderes.
+  function ordnen(g) {
+    var j = g.parser.json, von = g.parser.associations, platz = {};
+    if ((j.extensionsUsed || []).indexOf("EXT_meshopt_compression") < 0) return;
+    function merken(d) { (d.children || []).forEach(function (n, i) { platz[n] = i; }); }
+    j.scenes.forEach(function (s) { merken({children: s.nodes}); }); j.nodes.forEach(merken);
+    function nr(o) { var a = von.get(o); return a && a.type === "nodes" ? platz[a.index] : -1; }
+    g.scenes.forEach(function (s) { s.traverse(function (o) { o.children.sort(function (a, b) { return nr(a) - nr(b); }); }); });
+  }
+
+  G.prototype.parse = function (daten, pfad, ok, fehl) {
     if (!this.meshoptDecoder) this.setMeshoptDecoder(MeshoptDecoder);
-    return lesen.apply(this, arguments);
+    return lesen.call(this, daten, pfad, function (g) { ordnen(g); if (ok) ok(g); }, fehl);
   };
 
   G.prototype.load = function (url, ok, fort, fehl) {

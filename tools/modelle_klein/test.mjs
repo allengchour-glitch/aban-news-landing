@@ -87,11 +87,12 @@ test('Durchsichtigkeit steht nach dem Packen wieder wie im Original', async () =
 });
 
 // Ein Lader zum Nachstellen: merkt sich die Adressen und antwortet nach Plan.
+const fund = wert => wert && wert.parser ? wert : {wert, scenes: [], parser: {json: {}, associations: new Map()}};
 function seite(plan, suche = '') {
   const rufe = [];
   class GLTFLoader { constructor() { this.path = ''; this.meshoptDecoder = null; } setMeshoptDecoder(d) { this.meshoptDecoder = d; return this; }
     load(url, ok, fort, fehl) { rufe.push(url); const a = plan(url, this); if (a instanceof Error) { if (fehl) fehl(a); } else this.parse(a, '', ok, fehl); }
-    parse(a, pfad, ok, fehl) { try { if (ok) ok(a); } catch (e) { if (fehl) fehl(e); } } }
+    parse(a, pfad, ok, fehl) { try { if (ok) ok(fund(a)); } catch (e) { if (fehl) fehl(e); } } }
   const w = {THREE: {GLTFLoader}, location: {search: suche}}; w.window = w;
   vm.runInNewContext(laderText('/* Lader */', {kiosk: 'abc1234', 'th-baum_2': 'fff0000'}), w);
   return {w, rufe, lade: (u, vor) => { const l = new w.THREE.GLTFLoader(); if (vor) vor(l); const r = {ok: 0, fehl: 0, l}; l.load(u, g => { r.ok++; r.g = g; }, null, () => r.fehl++); return r; }};
@@ -107,7 +108,7 @@ test('Der Umweg holt die kleine Fassung und fällt genau einmal auf das Original
   s = seite(u => /klein/.test(u) ? new Error('404') : 'original');
   r = s.lade('/models/kiosk.glb');
   assert.deepEqual(s.rufe, ['/models/klein/kiosk.glb?v=abc1234', '/models/kiosk.glb']);
-  assert.ok(r.ok === 1 && r.g === 'original' && r.fehl === 0);
+  assert.ok(r.ok === 1 && r.g.wert === 'original' && r.fehl === 0);
   s = seite(() => new Error('Netz weg'));
   r = s.lade('/models/kiosk.glb');
   assert.ok(s.rufe.length === 2 && r.ok === 0 && r.fehl === 1);
@@ -126,12 +127,25 @@ test('Seiten mit eigenem Ladeweg bekommen die kleine Adresse und den Entpacker',
   const {w} = seite(u => u), l = new w.THREE.GLTFLoader(); let g;
   assert.equal(w.THREE.GLTFLoader.klein('/models/kiosk.glb'), '/models/klein/kiosk.glb?v=abc1234');
   l.parse('Daten', '/models/klein/', x => { g = x; });
-  assert.ok(g === 'Daten' && typeof l.meshoptDecoder.decodeGltfBuffer === 'function');
+  assert.ok(g.wert === 'Daten' && typeof l.meshoptDecoder.decodeGltfBuffer === 'function');
   const eigener = {}; l.meshoptDecoder = eigener; l.parse('x', ''); assert.equal(l.meshoptDecoder, eigener, 'ein gesetzter Entpacker bleibt');
   for (const s of ['lebenspfad', 'neon-racer', 'neon-survivor']) {
     const t = fs.readFileSync(new URL(`../../${s}.html`, import.meta.url), 'utf8');
     assert.match(t, /fetch\(THREE\.GLTFLoader\.klein\?THREE\.GLTFLoader\.klein\(url\):url,/, s);
   }
+});
+
+test('Geschwister stehen wie in der Datei, egal welches Teil zuerst fertig war', () => {
+  const ding = (name, ...children) => ({name, children, traverse(f) { f(this); this.children.forEach(c => c.traverse(f)); }});
+  const welt = gepackt => {
+    // Knoten 1 (Haus) hat zwei Körper ohne Nummer und danach die Knoten 4, 0, 3. Auf oberster Ebene steht 2 vor 1.
+    const json = {scenes: [{nodes: [2, 1]}], nodes: [{}, {children: [4, 0, 3]}, {}, {}, {}], ...(gepackt ? {extensionsUsed: ['EXT_meshopt_compression']} : {})};
+    const k = [0, 1, 2, 3, 4].map(i => ding('k' + i)); k[1].children = [ding('a'), ding('b'), k[3], k[4], k[0]];
+    return {scenes: [ding('szene', k[1], k[2])], parser: {json, associations: new Map(k.map((o, index) => [o, {type: 'nodes', index}]))}};
+  };
+  const folge = gepackt => { const r = seite(() => welt(gepackt)).lade('/models/kiosk.glb'), n = []; assert.equal(r.ok, 1); r.g.scenes[0].traverse(o => n.push(o.name)); return n.join(' '); };
+  assert.equal(folge(true), 'szene k2 k1 a b k4 k0 k3');
+  assert.equal(folge(false), 'szene k1 a b k3 k4 k0 k2', 'Originale bleiben, wie sie sind');
 });
 
 test('Ein Fehler im Spielcode löst kein zweites Laden aus', () => {
