@@ -1,0 +1,3 @@
+// Titel, SEO und Text aller Menü-Kategorien: node hl/kattext.mjs aus.json
+import {g} from '../../tk/g.mjs';import fs from 'fs';const M=Object.keys(JSON.parse(fs.readFileSync('hl/menu.json')));const A={};let i=0;
+await Promise.all([0,1,2,3].map(async()=>{while(i<M.length){const h=M[i++];const {c}=await g('query($h:String!){c:collectionByHandle(handle:$h){id title seo{title description} descriptionHtml productsCount{count}}}',{h});if(c)A[h]={id:c.id,t:c.title,st:c.seo.title,sd:c.seo.description,d:c.descriptionHtml,n:c.productsCount.count}}}));fs.writeFileSync(process.argv[2],JSON.stringify(A));console.log(Object.keys(A).length)

@@ -1,0 +1,1 @@
+import {g} from '../../tk/g.mjs';for(const h of process.argv.slice(2)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title descriptionHtml}}',{h});console.log('##',p.title,'\n',p.descriptionHtml)}

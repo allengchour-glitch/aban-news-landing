@@ -1,0 +1,2 @@
+import {g} from '../../tk/g.mjs';import fs from 'fs';const L=JSON.parse(fs.readFileSync('hl/leerkat.json'));let i=0;const O=[];
+await Promise.all([0,1,2].map(async()=>{while(i<L.length){const x=L[i++];const {c}=await g('query($h:String!){c:collectionByHandle(handle:$h){a:publishedOnPublication(publicationId:"gid://shopify/Publication/301970915713") products(first:100){nodes{status}}}}',{h:x.h});if(c?.a)O.push([x.h,x.t,x.n,c.products.nodes.filter(p=>p.status==='ACTIVE').length])}}));console.log(O.length);O.forEach(x=>console.log(x.join(' | ')))

@@ -25,6 +25,7 @@ let n=0;await Promise.all([0,1,2].map(async()=>{while(n<J.length){const j=J[n++]
  const m=j.mat==='-'?[]:j.mat?[j.mat]:(/schuhe/i.test(p.productType)?MS:MAT).filter(([r])=>r.test(txt)).map(x=>x[1]).slice(0,3);const len=txt.match(/(\d{2,3}\s?[–-]\s?\d{2,3}) ?cm/);
  let a=j.t+(teile.length?', erhältlich '+teile.join(' und '):'')+'.';if(j.zus)a+=' '+j.zus.replace(/[.\s]*$/,'.');if(m.length)a+=` Material laut Hersteller: ${und(m)}.`;if(len&&/länge/i.test(txt))a+=` Länge ${len[1].replace(/\s?[–-]\s?/,' bis ')} cm.`;if(sw.length>1&&j.gr!==false)a+=' Fällt kleiner aus als Schweizer Grössen: Im Zweifel eine Grösse grösser nehmen.';
  d=`<p>${esc(a)}</p>`+putz(rest,j.t).replace(/<p>[^<]*(?:asiatische Grössen|kleiner ausfallen)[^<]*<\/p>/gi,'');
+ d=d.replace(/<div class="ls-(?:produktdetails|feed-details)">\s*(?:<!--[^>]*-->\s*)*<h4>Produktdetails<\/h4>\s*(?:<ul>\s*<\/ul>\s*)?<\/div>\s*/g,'').replace(/<h[34]>[^<]{3,40}<\/h[34]>\s*<ul>\s*<\/ul>\s*/g,'');
  const i={id:p.id,title:j.t,descriptionHtml:d,seo:{title:j.t+' | LuxeStyle CH',description:kz(a.replace(/ Länge .*$/,'')+' 30 Tage Rückgabe, ab CHF 50 ohne Versandkosten.',158)}};if(j.typ)i.productType=j.typ;if(j.tplus||j.tminus)i.tags=[...new Set([...p.tags.filter(x=>!(j.tminus||[]).includes(x)),...(j.tplus||[])])];
  if(st.ok+st.gleich<ZEIG)console.log('---',p.title,'\n',a,'\n',[...d.matchAll(/<li>(.*?)<\/li>/g)].map(x=>x[1]).join(' | '));
  if(!LIVE){st.ok++;continue}

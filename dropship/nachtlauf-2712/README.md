@@ -767,3 +767,18 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 217. **Meterware braucht eine Länge.** «Baumwollstoff, 160 cm breit» sagt nicht, was man bekommt. Die Packliste des Lieferanten («10 meters Fabric X1») entscheidet.
 218. **Gleiche Fotos finden doppelte Artikel, gleiche Namen nicht.** Bei 260 Paaren mit demselben Titelfoto hiessen die Artikel verschieden und kosteten zum Teil fast das Doppelte.
 
+**Teil 39 (ab 18:20 Zürich, 02.01.): Shop-Suche mit Schweizer Wörtern, Kategorietexte, falsche Namen über ähnliche Fotos**
+
+- **Shop-Suche:** Gelesen ist, was Besucher in 120 Tagen in die Suche getippt haben (400 Wörter), dazu 625 übliche Schweizer Wörter. Jedes lief durch die echte Suche (`werkzeug/suche/shopsuche.mjs`). Vorher zeigte «Znünibox» Uhrenschachteln und eine Pfanne; «Leintuch», «Pelerine», «Nastuch» zeigten fremde Ware. 37 Artikel tragen jetzt das Schweizer Wort im Namen (Znünibox, Fixleintuch, Pelerine, Velopumpe, Bettflasche, Dörrapparat, Trainerhose). Nach rund zehn Minuten fand die Suche sie.
+- **Suchwörter am Artikel:** 108 Wörter stehen zusätzlich im Feld «Product search boosts» von 173 Artikeln (`suchschub.mjs`). Bis 18:05 UTC, also nach einer halben Stunde, war davon in der Suche noch nichts zu sehen («Thek», «Storen», «Larve», «Käppli»). Am nächsten Tag neu messen.
+- **Kategorien:** 23 Menü-Kategorien nennen das Schweizer Wort im Google-Titel, in der Beschreibung und im ersten Absatz (Finken, Jupes, Gilets, Foulards, Badekleider, Nuscheli, Feldstecher, Lavabo …). Vier dünne Texte sind neu, 42 Titel der Form «… online kaufen» ersetzt. Eine leere Kategorie leitet auf die Ohrstecker weiter.
+- **Falsche Namen:** `bildmodell/namenachbar.py` vergleicht jeden Namen mit den Namen der zwölf ähnlichsten Titelfotos. Kommt dort ein Wort vor, das im eigenen Namen fehlt, ist der Name verdächtig. Der erste Durchgang fand 42 falsche Namen unter 49 angesehenen, der zweite (`namenachbar2.py`, mit Wortgruppen) 35 unter 98. Beispiele: Herrenslipper hiessen «Einlegesohlen», ein Hundehalsband «Hundespielring», eine Salatschleuder «Dehydrator», ein Sesselbezug «Oase für den Wohnbereich», Zehenschuhe «Zehen-Trenner». Namen, Texte, Auswahl, Kategorie und Google-Kategorie sind berichtigt.
+- **Leere Überschriften:** 138 Artikel trugen die Überschrift «Produktdetails» ohne Inhalt darunter. Sie ist weg, `sachtext.mjs` und `modetext.mjs` lassen sie nicht mehr stehen.
+- **Umsortiert:** 75 umbenannte Kleider, Schuhe und Taschen in die richtige Kategorie, 47 Google-Kategorien berichtigt.
+
+219. **Lies, was Besucher im Shop suchen, und tippe jedes Wort selbst ein.** Shopify liefert nur die Wörter und die Anzahl, nicht ob etwas gefunden wurde. Die offene Suchschnittstelle des Shops zeigt dieselben Treffer wie die Suchseite (verglichen).
+220. **Das Schweizer Wort gehört in den Namen.** Die Suche kennt «Znünibox» erst, wenn ein Artikel so heisst. Ein neuer Name wirkt nach Minuten, das Feld für Suchwörter deutlich später.
+221. **Der Name eines Artikels muss zu seinen Bildnachbarn passen.** Das findet wörtliche Übersetzungen, die kein Wörterbuch fängt («Dehydrator», «Latex Insole», «Hundespielring»). Rund vier von fünf Treffern des ersten Durchgangs waren echte Fehler, im zweiten gut jeder dritte.
+222. **Nach dem Kürzen von Aufzählungen die Überschrift prüfen.** Wer Punkte löscht, lässt sonst eine leere Liste unter «Produktdetails» stehen.
+223. **Wer Trennzeichen für eigene Listen wählt, nimmt keines, das im Muster vorkommt.** Mein Suchwerkzeug zerlegte reguläre Ausdrücke am Zeichen «|» und fand darum nichts.
+224. **Auf die Ergebnisdatei warten, nicht auf das Protokoll.** Dreimal las ein Schritt eine Datei, bevor der Lauf im Hintergrund fertig war.
