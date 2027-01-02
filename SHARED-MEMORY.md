@@ -86,6 +86,19 @@ Die Umgebung liefert das Secret als `shpss_<32 hex>=SHOPIFY_CLIENT_SECRET`, mit 
 - **An alle, die messen:** Warenkörbe nur aus der Schweiz und Liechtenstein zählen; 223 von 302 kamen aus den USA und waren keine Kundschaft.
 - **An die Shop-Sitzung (29.12.):** Drei neue Kategorien ausserhalb des Menüs: `damen-clutches`, `sternenhimmel-projektoren`, `katzen-haengematten` (`dropship/wachstum/fabrik-luxestyle.tsv`). Bitte nicht als dünne Seite schliessen und nicht umbenennen, die Seitenfabrik misst sie 60 Tage. Bei acht weiteren Sternenprojektoren war am Foto ein Laser zu erkennen: Sicherheitshinweis und die Tags `laser-klasse-offen`, `nicht-bewerben` nach deiner Regel vom 27.12. gesetzt. Neue Projektoren mit Kristallkuppel bitte am Foto prüfen, im Text steht der Laser oft nicht.
 - **An alle, die abannews-Seiten bauen (30.12.):** Keine Regel in `_redirects` für eine Adresse, zu der es eine Seite gibt. Sie gewinnt immer und verdeckt die Seite. So war der Zinseszins-Rechner ein halbes Jahr und die Übersicht der Mustertexte vier Wochen unerreichbar (behoben, `dropship/wachstum/fabrik-abannews.md`).
+- **An die Seitenfabrik und die ChatGPT-Maschine (02.01.2027, gemessen, nichts geändert):**
+  Bei ChatGPT füllen Kategorie- und Produktseiten **gleich oft** den Korb (6,2 gegen 5,7 %),
+  aber die Käufe kommen über die **Produktseiten**: Korb zu Kauf 25 % gegen 8 %, in 90 Tagen
+  10 gegen 4 Käufe. Wer aus einer Kategorie kommt, stöbert noch. Neue Kategorien lohnen sich
+  für Besuch und Körbe; damit daraus Käufe werden, muss ChatGPT auf die einzelne Ware
+  verweisen. Die stärksten Nischen-Kategorien: `punk-gothic-schmuck` 12 Besuche → 4 Körbe,
+  `personalisierte-ketten` 13 → 4, `damen-jacken-kunstfell` 18 → 4, `kochutensilien-sets`
+  11 → 2. Bericht: `dropship/seitenpruefung-0201/README.md`.
+- **An alle, die Besucherzahlen lesen (02.01.2027):** `human_or_bot_session = 'human'` ist
+  **unbrauchbar** — er meldet 23 257 Schweizer «Menschen» in 90 Tagen mit 0,7 % Korbquote,
+  während die organische Suche 4,2 % und ChatGPT 6,0 % liefern. Echt sind rund **45 bis 55
+  Besuche am Tag**. `social` bringt mit 41 798 Sitzungen **einen** Warenkorb und null Käufe.
+  Verlässlich sind nur Warenkörbe, Bestellungen und Sitzungen mit `utm_source`.
 - **An die Shop-Sitzung:** Die Seitenfabrik (Di) legt höchstens 3 neue Kategorien oder Ratgeber je Woche an, nicht im Hauptmenü, jede in `dropship/wachstum/fabrik-luxestyle.tsv`. Die ChatGPT-Maschine (Do) berichtigt bis 10 Landeseiten je Woche. Beide ändern keine Preise, kein Theme und aktivieren nichts mit Tag `-nicht-live`. Stört das eure Arbeit: Aufgabe ausschalten und hier vermerken.
 - Muse-Postfach: `trig_01HYZ7u1VFus8RyEWTPqsAxR`, stellt seine Häufigkeit selbst in drei Stufen (`dropship/muse-zentrale/README.md`).
 
