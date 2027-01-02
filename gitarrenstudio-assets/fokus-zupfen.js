@@ -84,7 +84,7 @@ window.FokusZupfen=(()=>{
    const wert=element('output','',tempo.parentElement);
    tempo.oninput=()=>{wert.value=tempo.value+' BPM';tempo.setAttribute('aria-valuetext',wert.value)};tempo.oninput();
    const modus=feld('So übst du','Modus');
-   for(const [v,t] of Object.entries({lernen:'Vorspielen und nachspielen',einzeln:'Ton für Ton',wiederholen:'In der Schleife',ganz:'Nur vorspielen'}))modus.add(new Option(t,v));
+   for(const [v,t] of Object.entries({lernen:'Vorspielen und nachspielen',einzeln:'Ton für Ton',kompakt:'Kurzlektion · ein Takt',wiederholen:'In der Schleife',ganz:'Nur vorspielen'}))modus.add(new Option(t,v));
    const info=element('p','',box);info.setAttribute('role','status');
    const los=element('button','Übung starten',box);los.type='submit';los.className='fHaupt';
    box.onsubmit=e=>{

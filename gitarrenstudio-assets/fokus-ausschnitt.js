@@ -5,7 +5,7 @@ window.FokusAusschnitt=(()=>{
  const S=FokusSong;
  const zeit=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const begrenze=(n,min,max)=>Math.min(max,Math.max(min,n));
- function create({blatt,wahl,meister,datei,fenster,zurueck}){
+ function create({blatt,wahl,kurz,meister,datei,fenster,zurueck}){
    let song,stoppen,aufnahme,pausieren;
    const stopp=()=>{stoppen?.();stoppen=pausieren=null};
    function weg(){
@@ -67,6 +67,7 @@ window.FokusAusschnitt=(()=>{
          </select>
        </label>
        <button id="fsUeben" class="fHaupt"></button>
+       <button id="fsKurz">Erster Takt als Kurzlektion</button>
        <details id="fsAnpassen">
        <summary>Anpassen</summary>
        <div class="fsRaster">
@@ -118,11 +119,11 @@ window.FokusAusschnitt=(()=>{
        });
        ctx.fillStyle='#d2fa86';ctx.fillRect(von/ende*750,0,4,84);
      }
-     function starten(griffe,kapo,einzeln,von=0){
+     function starten(griffe,kapo,einzeln,von=0,aktion=wahl){
        if(griffe.includes('?')||!griffe.length)return;
        anhalten();zurueck.hidden=false;
        const name=(einzeln?griffe[0]+' · ':zeit(s.ab+von*dauer())+' · ')+s.titel;
-       wahl({title:name.slice(0,61),chords:griffe,kapo,pattern:einzeln?'einmal':s.art,
+       aktion({title:name.slice(0,61),chords:griffe,kapo,pattern:einzeln?'einmal':s.art,
          bpm:begrenze(Math.round(s.tempo*s.rate),40,156)});
      }
      function vorschlag(){
@@ -160,6 +161,9 @@ window.FokusAusschnitt=(()=>{
          if(kein){$('Anpassen').open=true;$('Liste').querySelector('select')?.focus();return}
          starten(griffe,kapo,false,von);
        };
+       $('Kurz').hidden=!kurz||kein&&!rhythmus;
+       $('Kurz').textContent='Takt '+(rhythmus?1:von+1)+' als Kurzlektion';
+       $('Kurz').onclick=()=>rhythmus?starten(['Em'],0,false,0,kurz):starten(griffe,kapo,false,von,kurz);
        $('Wechsel').hidden=teil||new Set(griffe).size<2;
        $('Wechsel').onclick=()=>{
          anhalten();zurueck.hidden=false;

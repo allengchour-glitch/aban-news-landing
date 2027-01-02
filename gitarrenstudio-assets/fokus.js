@@ -7,7 +7,7 @@ const Z=FokusZupfen;
 const P=FokusPlan, schluessel='aban.daniel.einzel.v1';
 const speicher=window.Schueler?.key(schluessel)||schluessel;
 const fenster=el('Blatt'),eingabe=el('Wunsch');
-const ausschnitt=FokusAusschnitt.create({blatt,wahl,meister,datei,fenster,zurueck:document.getElementById('fsZurueck')});
+const ausschnitt=FokusAusschnitt.create({blatt,wahl,kurz:k=>spielweiseStart(k,false,'kompakt'),meister,datei,fenster,zurueck:document.getElementById('fsZurueck')});
 const zahl=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
 const text=(id,v)=>el(id).textContent=v;
 const meldung=(id,v='')=>{text(id,v);el(id).hidden=!v};
@@ -1042,6 +1042,23 @@ async function wechselUeben(n,bericht){
  }
  return fazit;
 }
+// Eine kurze Vorführung unabhängig von Mikrofon und automatischer Bewertung.
+async function kompakt(n){
+ const g=kurs.chords[takt],perkussion=P.istBeat(kurs.pattern);
+ const teil=tempo(Math.round(bpm*.68));
+ const langsam=P.plan(kurs,takt,teil),normal=P.plan(kurs,takt,bpm);
+ const ziel=perkussion?kurs.title:g;
+ bild.griff(perkussion?'M':g);
+ kopf('1 / 3 · Hinhören',ziel,stelle(),erklaerung());
+ await spielen(n,normal,'lehrer');
+ kopf('2 / 3 · Bewegung',ziel,teil+' BPM',erklaerung());
+ if(ansage)await sag(n,erklaerung(),'langsam');
+ await spielen(n,langsam,'rechts');
+ rundeninfo='3 / 3 · Jetzt du';
+ if(ansage)await sag(n,kurz('einsatz','Nach zwei Klicks bist du dran.'));
+ await schueler(n,normal,'rhythmus');
+ return 'Noch einmal im Wechsel mit Daniel? Wähle «Hören & nachspielen».';
+}
 function fortsetzen(){
  return starten(endlos?'wiederholen':'lernen');
 }
@@ -1107,6 +1124,8 @@ async function starten(modus='lernen',daten){
    else if(modus==='antwort'){
      kopf('Daniel antwortet','Deine Frage',kurs.title);
      await sag(n,daten);fazit=daten;
+   }else if(modus==='kompakt'){
+     fazit=await kompakt(n);
    }else if(modus==='ganz'){
      await sag(n,kurs.chords.length>1?'ganz':'vormachen');
      text('Text',kurs.et?FokusMeister.finde(kurs.et).ziel:erklaerung());
@@ -1227,6 +1246,16 @@ async function ladeLink(url,suno=false,start=0){
 function link(s,fehler=false,direkt=false){
  let q;
  try{q=Songlink.lesen(s)}catch{hinweis('Dieser Link ist unvollständig. Ein Songtitel geht auch.');return}
+ if(q.dienst==='facebook.com'){
+   blatt('Mit Facebook üben');
+   const a=element('a','Original auf Facebook öffnen ↗');
+   a.href=q.url;a.target='_blank';a.rel='noopener noreferrer';a.id='fFacebook';
+   element('p','Für Tempo und Akkorde braucht Daniel den Ton. Wähle einen kurzen Clip mit Ton oder spiele ihn auf einem zweiten Gerät ab.');
+   aufnahmeWahl();
+   element('h3','Ohne Aufnahme');
+   taste('Daniels eigene Kurzlektion',()=>kurzWahl(()=>link(q.url)),'fSekundaer');
+   return;
+ }
  if(q.dienst==='tiktok.com'){
    blatt('Mit TikTok üben');
    tikZu=FokusTikTok.zeigen(q,{
@@ -1303,12 +1332,20 @@ function spielweiseStart(k,einzeln,modus='lernen'){
  menueEnde();auswahl(k);fortgesetzt=true;
  if(einzeln){speichern('einzeln',0);schrittStart(false,false,0)}
  else{
-   if(modus==='ganz')speichern('takt');
+   if(modus==='ganz'||modus==='kompakt')speichern('takt');
    starten(modus);
  }
 }
 function zupfen(pick=false,queen=false,zurueck){
  Z.auswahl({optionen,element,taste,zurueck,aufräumen:fn=>menueAufraeumen=fn,start:spielweiseStart},pick,queen);
+}
+function kurzWahl(zurueck){
+ optionen('Kurzlektion',zurueck);
+ element('p','Ein Takt in drei Schritten. Daniel spielt vor, zeigt die Schlaghand langsam und zählt für dich ein. Ohne Mikrofon.');
+ for(const [name,art] of [['Zupfen','wechselbass'],['Plektrum','saitensprung'],['Folk','folk'],['Percussion','backbeat']]){
+   const k=P.lesen(art);
+   zeile('Kurz'+art,name,k.title+' · '+k.bpm+' BPM','note',()=>spielweiseStart(k,false,'kompakt'));
+ }
 }
 function bibliothek(zurueck){
  FokusKatalog.oeffnen({optionen,element,zurueck,
@@ -1562,9 +1599,17 @@ function kameraOptionen(){
  },'fSekundaer');
  zeile('Koppeln','Eigene Kamera',window.FokusPortabel?'Als Spiegel nutzen':'Als Spiegel nutzen oder Handy koppeln','person',()=>paar());
 }
+function stimmgeraet(){
+ FokusStimmen.zeigen({element,optionen,
+   bereit:async()=>{await bereit();return ohr},
+   aufraeumen:fn=>menueAufraeumen=fn,
+   ansage:()=>{menueEnde();starten('stimmen')}
+ });
+}
 function werkzeuge(){
  optionen('Übungen',()=>menue());
  zeile('Katalog','Alle '+FokusKatalog.anzahl+' Übungen','Nach Technik und Stufe auswählen','note',()=>bibliothek(werkzeuge));
+ zeile('Kurz','Kurzlektion','Vorspielen, Zeitlupe und dein Einsatz','play',()=>kurzWahl(werkzeuge));
  zeile('VonVorn','Mein erster Griff','E-Moll in vier Schritten','neck',()=>schrittStart(true));
  zeile('Zupfen','Zupfen & Plektrum','Einzeltöne, Wechselbass und Ballade','note',()=>zupfen(false,false,werkzeuge));
  zeile('AlleLieder','Lieder & Übungen','Übungen, eigene Datei oder Link','note',()=>auswahlBlatt());
@@ -1576,7 +1621,7 @@ function werkzeuge(){
    taste('Ganz vorspielen',()=>starten('ganz')),taste('Von vorne',()=>{takt=0;starten()}),taste('Weiterüben',fortsetzen));
  element('h3','Mit Mikrofon');
  const mikrofon=element('div','');mikrofon.className='fGruppe';
- mikrofon.append(taste('Gitarre stimmen',()=>starten('stimmen')),taste('Hör mir zu',()=>starten('idee')));
+ mikrofon.append(taste('Gitarre stimmen',stimmgeraet),taste('Hör mir zu',()=>starten('idee')));
  if(!window.FokusPortabel)taste('Alle Kurse im Studio',verlassen,'fSekundaer');
 }
 function menue(){
@@ -1617,7 +1662,7 @@ function songWahl(){
    const tik=tikLink(e.clipboardData?.getData('text/plain')||'');
    if(tik){e.preventDefault();wunsch(tik)}
  };
- element('p','TikTok, YouTube, Suno oder eigene Aufnahme');
+ element('p','YouTube, TikTok, Facebook, Suno oder eigene Aufnahme');
  taste('Audio oder Video wählen',()=>datei());
  taste('Bohemian Rhapsody · 4 Takte',()=>zupfen(false,true,songWahl),'fLied');
  taste('Lieder entdecken',()=>auswahlBlatt());
@@ -1644,6 +1689,7 @@ function wunsch(s){
  if(u){link(u,false,true);return}
  if(Z.lied(t)){zupfen(/ple[ck]tr|pick\b/i.test(t),true,songWahl);return}
  if(/^(?:alle )?(übungen|uebungen|auswahl|übungsbibliothek|übungen zeigen|übungen anzeigen)$/i.test(t)){bibliothek();return}
+ if(/^(kurzlektion|kurze übung|mini[- ]?lektion)$/i.test(t)){kurzWahl();return}
  if(/^back[- ]?beat$/i.test(t)){wahl(P.lesen(t));return}
  const w=FokusEnglisch.lesen(t);
  if(w.fehlt){hinweis('Für diesen Akkord habe ich noch kein passendes Griffbild.');return}
@@ -1711,7 +1757,7 @@ function wunsch(s){
  }
  if(/^(pause|stopp?|aufhoren)$/.test(a)){pause();return}
  if(/^(hormirzu|horemirzu|horzu|ichspielediretwasvor|meinrhythmus|nachspielen)$/.test(a)){starten('idee');return}
- if(/^(stimmen|stimmer|gitarrestimmen|toncheck|stimme?meinegitarre)$/.test(a)){starten('stimmen');return}
+ if(/^(stimmen|stimmer|stimmgerat|stimmgeraet|guitartuner|tuner|gitarrestimmen|toncheck|stimme?meinegitarre)$/.test(a)){stimmgeraet();return}
  if(ausschnitt.vorhanden()&&/^(songstelle|zuruckzumsong|ausschnitt)$/.test(a)){ausschnitt.oeffnen();return}
  if(/^(lied|lieder|songs|musik)$/.test(a)){auswahlBlatt();return}
  if(/^(eigenedatei|aufnahme|datei|hochladen)$/.test(a)){datei();return}
@@ -1869,6 +1915,7 @@ document.getElementById('lernprofil')?.addEventListener('close',profilknopf);
 el('Menu').onclick=()=>menue();
 el('Bibliothek').querySelector('span').textContent=FokusKatalog.anzahl+' Übungen';
 el('Bibliothek').onclick=()=>bibliothek();
+el('Stimmen').onclick=stimmgeraet;
 el('Profi').onclick=()=>meister();
 el('SongLernen').onclick=songWahl;
 el('ZupfWahl').onclick=()=>zupfen(P.istPlektrum(kurs.pattern));
@@ -1924,6 +1971,8 @@ if(document.documentElement.classList.contains('fokusAn')){
  if(!geteilt&&q.get('daniel')==='weiter'&&(startwahl()==='einzeln'||passendeStelle()?.art==='einzeln'))inRuhe(true);
  if(!geteilt&&q.get('daniel')==='song')songWahl();
  if(!geteilt&&q.get('daniel')==='uebungen')bibliothek();
+ if(!geteilt&&q.get('daniel')==='kurz')kurzWahl();
+ if(!geteilt&&['stimmen','tuner'].includes(q.get('daniel')))stimmgeraet();
  if(!geteilt&&q.get('daniel')==='anpassen')anpassen();
  if(!geteilt&&q.get('daniel')==='queen'){auswahl(Z.queen(false,3));fortgesetzt=true;schrittStart(false,true,passendeStelle()?.index||0)}
  if(!geteilt&&['zupfen','plektrum','bohemian'].includes(q.get('daniel')))zupfen(q.get('daniel')==='plektrum',q.get('daniel')==='bohemian');

@@ -7,6 +7,27 @@ window.FokusOhr=(()=>{
   const leer=()=>({abbruch:false,anzahl:0,akkord:'?',saite:'',cents:null,hz:null,treffer:0,quote:0,zeiten:[],hinweis:''});
   const abbruch=()=>({...leer(),abbruch:true,hinweis:'Das Zuhören wurde unterbrochen.'});
 
+  const normal=[40,45,50,55,59,64];
+  const noten=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];
+  // Gehörter Ton und gewählte Zielsaite sind getrennt. Das Mikrofon
+  // allein kann zwei gleich hohe Töne auf verschiedenen Saiten nicht unterscheiden.
+  function stimmton(hz,{stimmung,kammerton,saite}={}){
+    if(!Number.isFinite(hz)||hz<65||hz>510)return null;
+    const a=Number.isFinite(kammerton)&&kammerton>=430&&kammerton<=450?kammerton:440;
+    const werte=Array.isArray(stimmung)&&stimmung.length===6&&
+      normal.every((_,i)=>Number.isInteger(stimmung[i])&&stimmung[i]>=0&&stimmung[i]<=127)?stimmung:normal;
+    const ton=69+12*Math.log2(hz/a),midi=Math.round(ton);
+    let index=0;
+    if(Number.isInteger(saite)&&saite>=1&&saite<=6)index=6-saite;
+    else for(let i=1;i<6;i++){
+      if(Math.abs(ton-werte[i])<Math.abs(ton-werte[index]))index=i;
+    }
+    const zielMidi=werte[index],nr=6-index,name=noten[zielMidi%12];
+    const beschreibung=nr===6?'tiefe '+name:nr===1?'hohe '+name.toLowerCase():name;
+    return {hz,midi,note:noten[midi%12],oktave:Math.floor(midi/12)-1,nr,saite:beschreibung+'-Saite',
+      zielHz:a*2**((zielMidi-69)/12),zielMidi,cents:Math.round((ton-zielMidi)*100)||0};
+  }
+
   // Nicht überlappende Fenster. Ein zusätzlicher Anschlag in einer Pause
   // vermindert die Quote ebenso wie ein fehlender Anschlag.
   function timing(antwort,soll){
@@ -223,8 +244,15 @@ window.FokusOhr=(()=>{
         // bestätigt einen Ton erst nach zwei unabhängigen Messzeitpunkten.
         if(r.pitch&&zeit>.10&&zeit<=r.dauer){
           const messung=r.pitch(r.puffer);
-          if(messung&&Math.abs(messung.cents)<=(r.typ==='frei'?35:100)){
-            r.ton={saite:saiten[messung.note],cents:Math.round(messung.cents),hz:messung.hz};
+          // Die Live-Anzeige erhält auch stark verstimmte Töne und Stille.
+          // Für Unterricht und Sprachkorrektur bleibt das enge Fenster bestehen.
+          const ziel=r.stimmer?stimmton(messung?.hz,r.stimmer):null;
+          if(r.stimmer){
+            try{r.stimmer.onMessung?.(ziel)}catch{}
+            if(runde!==r)return;
+          }
+          if(messung&&Math.abs(ziel?.cents??messung.cents)<=(r.typ==='frei'?35:100)){
+            r.ton={saite:ziel?.saite??saiten[messung.note],cents:ziel?.cents??Math.round(messung.cents),hz:messung.hz};
             melden(r,zeit,r.ton);
           }
         }
@@ -244,7 +272,7 @@ window.FokusOhr=(()=>{
       }
       if(fertig)beenden(auswerten(r));
     }
-    function hoere({dauer,akkord,zeiten=[],typ='frei',onTon,ab,mitGriffen=false}){
+    function hoere({dauer,akkord,zeiten=[],typ='frei',onTon,ab,mitGriffen=false,onMessung,saite,stimmung,kammerton}){
       beenden(abbruch());
       if(!aktiv()||!(dauer>0&&Number.isFinite(dauer)))return Promise.resolve(abbruch());
       const soll=zeiten.filter(t=>Number.isFinite(t)&&t>=0&&t<dauer).sort((a,b)=>a-b);
@@ -252,7 +280,9 @@ window.FokusOhr=(()=>{
         // Web Audio terminiert die Eins. Langsame UI-Bilder dürfen den Anfang
         // weder hinter die Eins verschieben noch den Einzähler mitbewerten.
         const start=Number.isFinite(ab)?ab:ctx.currentTime;
-        const r=runde={resolve,soll,typ,onTon,mitGriffen,dauer,start,ziel:akkord,
+        const stimmer=typ==='stimmen'&&(onMessung||saite||stimmung||kammerton)?
+          {onMessung,saite,stimmung,kammerton}:null;
+        const r=runde={resolve,soll,typ,onTon,mitGriffen,dauer,start,ziel:akkord,stimmer,
           zeiten:[],griffe:[],bis:0,puffer:new Float32Array(sitzung.analyse.fftSize),
           pitch:['stimmen','frei'].includes(typ)?window.Tuner.detector(rate,sitzung.analyse.fftSize):null};
         if((typ==='akkord'||typ==='frei'||mitGriffen)&&r.puffer.length<rate*.52){
@@ -264,5 +294,5 @@ window.FokusOhr=(()=>{
     }
     return {start,stop,hoere,get aktiv(){return aktiv()}};
   }
-  return Object.freeze({create});
+  return Object.freeze({create,stimmton});
 })();

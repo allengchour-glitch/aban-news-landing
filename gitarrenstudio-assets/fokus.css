@@ -694,3 +694,47 @@ html.fokusAn #fZurStunde{display:none!important}
  #fokus:not(.fSofort) #fWege #fZupfWahl{display:none}
  #fkFilter select{padding-inline:4px}
 }
+
+/* Stimmgerät. Die Zahl bleibt auch ohne Farberkennung lesbar. */
+#fokus #fStimmen{background:none;border:none;min-height:42px;font-size:13px;padding:0 4px;color:var(--mint);margin-top:-5px;gap:3px}
+#fStimmen svg{width:19px;height:19px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+#fokus.laeuft #fStimmen,#fokus:has(#fsZurueck:not([hidden])) #fStimmen{display:none}
+#ftTuner{display:grid;gap:10px}
+#ftTuner :is(select,button){font-size:16px;justify-content:center;padding:7px 10px;min-height:44px}
+#ftTuner select{color:#edfff4;border-radius:13px;background:#19352d;border:1px solid #426156}
+#ftOben,#ftTasten{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+#ftTasten{grid-template-columns:1fr 1.15fr}
+#ftTuner #ftAuto[aria-pressed=true]{color:var(--mint);background:#1b3c31;border-color:#54dbb8}
+#ftAnzeige{background:radial-gradient(85% 140% at 50% -55%,#286b51,transparent),#081613;border:1px solid #28463e;border-radius:20px;text-align:center;padding:16px 12px;--nadel:#ffbf82}
+#ftAnzeige[data-art=wartet]{--nadel:#90aba4}
+#ftAnzeige[data-art=passt],#ftAnzeige[data-art=halten]{--nadel:var(--lim)}
+#ftSkala{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 0;color:#9fbfb3;font-size:12px;position:relative;margin:0 6px}
+#ftSkala span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%);color:var(--lim)}
+#ftSkala div{width:100%;height:22px;position:relative;border-bottom:1px solid #739386;background:linear-gradient(90deg,transparent 45%,#cbff7c55 45% 55%,transparent 55%),repeating-linear-gradient(90deg,#77a69480 0 1px,transparent 1px 5%) left bottom/100% 65% no-repeat,repeating-linear-gradient(90deg,#8cbbb3 0 1px,transparent 1px 25%)}
+#ftSkala i{position:absolute;bottom:-4px;height:29px;width:4px;border-radius:4px;left:var(--ft);transform:translateX(-50%);background:var(--nadel);box-shadow:0 0 12px var(--nadel);transition:left .09s linear}
+#ftZahl{margin:14px 0 6px;display:flex;justify-content:center;align-items:center;gap:12px}
+#ftNote{font-size:54px;line-height:1;letter-spacing:-.045em}
+#ftCent,#ftFrequenz{font-variant-numeric:tabular-nums;color:#b5cfc7}
+#ftHinweis,#ftFrequenz{display:block;line-height:1.36}
+#ftHinweis{color:var(--nadel);font-size:17px}
+#ftFrequenz{margin-top:4px;font-size:13px}
+#ftSaiten{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#ftSaiten button[data-saite]{display:grid;padding:6px 0;gap:2px;text-align:center;position:relative;min-height:60px;border-radius:13px}
+#ftSaiten strong{font-size:19px}
+#ftSaiten button.ftRichtig:after{content:'✓';color:#152c23;background:#bff489;border-radius:15px;position:absolute;top:-6px;right:-2px;font-size:12px;width:17px;line-height:17px}
+#ftStand{font-size:14px;color:var(--mint);text-align:center}
+#fBlatt.fOptionen #ftTuner p{font-size:13px;padding:0;color:#b4cec6}
+#ftTuner summary{font-weight:700;color:var(--mint);cursor:pointer;padding:10px 0;font-size:14px}
+#fBlatt.fOptionen #ftTuner label{display:flex;justify-content:space-between;align-items:center;padding:0 0 10px}
+#ftSprechen{width:100%;margin-top:12px}
+@media(max-width:370px),(max-height:680px){
+ #ftTuner{gap:7px}
+ #ftAnzeige{padding:10px}
+ #ftNote{font-size:42px}
+ #ftZahl{margin:10px 0 4px}
+ #ftSaiten{gap:4px}
+ #fokus #fFuss #fMikro{padding:0 2px;font-size:11px;gap:3px;line-height:1.2}
+}
+
+#fsSong #fsKurz,#fInhalt #fFacebook{justify-content:center;text-align:center;width:100%;color:var(--mint);background:#1b352d;margin-bottom:6px;font-size:15px;font-weight:720}
+#fInhalt #fFacebook{margin-bottom:0}
