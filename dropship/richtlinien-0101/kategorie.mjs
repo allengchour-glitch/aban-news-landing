@@ -62,7 +62,7 @@ if (process.env.SICHERUNG_START && existsSync(process.env.SICHERUNG_START)) {
   sicher = JSON.parse(readFileSync(process.env.SICHERUNG_START, 'utf8'));
 }
 
-const SCHREIBEN = `mutation($in:ProductInput!){ productUpdate(product:$in){
+const SCHREIBEN = `mutation($in:ProductUpdateInput!){ productUpdate(product:$in){
   product{ id productType tags category{ id fullName } }
   userErrors{ field message } } }`;
 const MF = `mutation($mf:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$mf){
