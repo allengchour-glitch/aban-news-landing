@@ -15630,7 +15630,7 @@ function spielerWeg(k){
   if(DUELL.wer===k&&(DUELL.an||DUELL.wartet)){DUELL.weg=true;if(DUELL.ghost)DUELL.ghost.mesh.visible=false;duellPruefen();}
   if(typeof kmSpielerWeg==="function")kmSpielerWeg(k);}
 function onNetMsg(m){
-  if(m&&(m.t==="viertel"||m.t==="vauftrag"||m.t==="vinfo")){quartier.post(m);return;}
+  if(m&&(m.t==="vstand"||m.t==="vok"||m.t==="viertel"||m.t==="vauftrag"||m.t==="vinfo")){quartier.post(m);return;}
   /* ⚠️ DER HOST IST DIE REIHENFOLGE. Gemessen im Zwei-Seiten-Test: greifen beide
      im selben Moment dieselbe Zelle an, wendet jede Seite erst ihre eigene und
      dann die fremde Bauaktion an — und endet mit dem Wert des ANDEREN. Aus
@@ -22138,7 +22138,12 @@ var quartier=(function(){
    b.setAttribute('aria-label',(x-BAUX0+1)+' / '+(y-BAUY0+1)+' '+(a?teile[a]:'frei'));
    b.onclick=()=>{
     const m={t:'vauftrag',art:'plan',n:[x,y,stock,werk?werk*4+richtung:0,v]};
-    if(MPs&&!mpHost)netSend(m);else handeln(m,meinSi());
+    if(raum&&!MPs){melden('Bitte zuerst das Viertel neu verbinden.');return}
+    if(MPs&&!mpHost){
+     if(ausstehend.size>=64){melden('Warte auf Bestätigung der Bauarbeiten …');return}
+     m.nr=bauSitzung+'-'+(++bauNummer);
+     ausstehend.set(m.nr,m);netSend(m);melden('Bau wird bestätigt …');
+    }else handeln(m,meinSi());
    };
    g.append(b);
   }
@@ -22285,13 +22290,31 @@ var quartier=(function(){
    if(u.ra){u.ra.rotation.x=winken?-2.35:s;u.ra.rotation.z=winken?.35*Math.sin(winkel):0;u.la.rotation.x=feier?-2.3:-s;u.ll.rotation.x=s;u.rl.rotation.x=-s}
   }
  }
+ // Der zuverlässige Kanal kann beim App-Wechsel mitsamt seinen letzten Nachrichten abbrechen.
+ // Jeder Bauauftrag hat deshalb eine Quittung, Wiederholungen kosten kein zweites Mal Geld.
+ const bauSitzung=Math.random().toString(36).slice(2),ausstehend=new Map(),erledigt=new Set();
+ let bauNummer=0;
+ function abgleich(){
+  if(!running||document.hidden||!MPs||mpHost||MPs.status!=='connected')return;
+  netSend({t:'vstand',version:welt.revision||0});
+  for(const m of ausstehend.values())netSend(m);
+ }
+ setInterval(abgleich,6000);
+ document.addEventListener('visibilitychange',abgleich);
  function sync(text){
+  welt.revision=(welt.revision||0)+1;
   netSend({t:'viertel',v:welt,info:text});updHUD();if(text)hint(text);saveGame();
  }
  function laden(v){
   if(!v||!Array.isArray(v.haus)||v.haus.length!==4||!v.haus.every(n=>Number.isInteger(n)&&n>=0&&n<=4))return;
   if(!v.farbe||!v.besuche||!Number.isSafeInteger(v.ruf)||v.ruf<0)return;
   let alt=welt;welt=v;
+  // Auch ein Gastgeber ohne Quittungsnachrichten bestätigt über den erreichten Zustand.
+  for(const [nr,m] of ausstehend){
+   const [x,y,l,ziel]=m.n;
+   if((v.plan?.[pos(x,y,l)]||0)===ziel)ausstehend.delete(nr);
+  }
+  if(!ausstehend.size&&notiz==='Bau wird bestätigt …')melden('Mit dem Gastgeber abgeglichen.');
   if(JSON.stringify(alt.plan)!==JSON.stringify(v.plan))planLesen();
   for(let i=0;i<4;i++)if(alt.haus[i]!==v.haus[i]){
    let g=bauten[i];if(g){scene.remove(g);g.children.forEach(o=>{o.geometry.dispose();o.material.dispose()});bauten[i]=null}
@@ -22323,8 +22346,24 @@ var quartier=(function(){
  }
  function meldung(i,x){if(i&&MPs)MPs.sendAn(i,{t:'vinfo',info:x});else hint(x)}
  function post(m){
+  if(m.t==='vstand'&&mpHost&&MPs&&m._von>=1&&m._von<4&&m.version!==(welt.revision||0)){
+   MPs.sendAn(m._von,{t:'viertel',v:welt});return;
+  }
+  if(m.t==='vok'&&!mpHost&&ausstehend.delete(m.nr)){
+   if(!ausstehend.size&&notiz==='Bau wird bestätigt …')melden('Mit dem Gastgeber abgeglichen.');
+   return;
+  }
+  if(m.t==='vauftrag'&&m.art==='plan'&&mpHost&&MPs&&m._von>=1&&m._von<4&&typeof m.nr==='string'&&m.nr.length<=40){
+   const k=m._von+'-'+m.nr;
+   if(!erledigt.has(k)){
+    if(!sims[m._von]||sims[m._von].weg)return;
+    handeln(m,m._von);erledigt.add(k);
+    if(erledigt.size>1024)erledigt.delete(erledigt.values().next().value);
+   }
+   MPs.sendAn(m._von,{t:'vok',nr:m.nr});return;
+  }
   if(m.t==='viertel'&&!mpHost){laden(m.v);if(m.info)hint(String(m.info).slice(0,110))}
-  if(m.t==='vinfo'&&!mpHost)hint(String(m.info).slice(0,110));
+  if(m.t==='vinfo'&&!mpHost){hint(String(m.info).slice(0,110));if(dlg.open)melden(String(m.info).slice(0,110))}
   if(m.t==='vauftrag'&&mpHost&&m._von>=1&&m._von<4)handeln(m,m._von);
  }
  const dlg=id('quartier'),inhalt=id('qInhalt'),status=id('qStatus');
@@ -22404,6 +22443,7 @@ var quartier=(function(){
     setInterval(()=>{if(running&&navigator.onLine&&!document.hidden)sichern()},24000);
    }
    try{localStorage.setItem('th_heim',schluessel)}catch{}
+   if(!mpHost)melden('Mit dem Viertel verbunden.');
    if(dlg.open)dlg.close();
    hint('Viertel geöffnet. Tippe oben auf das Haus für Einladungen.');
   }catch(e){
@@ -22888,6 +22928,11 @@ function loop(now){
      steht, wird wieder jedes Bild gezeichnet. */
   // Kein Stadtbild hinter der undurchsichtigen Startkarte im Hochformat.
   if(!running&&_mobil&&W<H)return;
+  // Hinter dem Planer nur das Stadtbild drosseln. Eingaben, Simulation und Netz laufen weiter.
+  if(running&&document.getElementById('quartier').open){
+    if(now-_planBild<125)return;
+    _planBild=now;
+  }
   if(running||(++_menuTakt%5===0)){
     gruppenSicht();himmelFolgen();
     /* Nur das Hauptbild ohne Schattenkarte: ausserhalb liegende Schattenwerfer bleiben im Vollprofil erhalten. */
@@ -22895,7 +22940,7 @@ function loop(now){
     finally{if(stadtSicht)stadtSicht.end();}
     if(_fpsEl){_fpsAufr=renderer.info.render.calls;_fpsDr=renderer.info.render.triangles;}}
 }
-var _menuTakt=0;
+var _menuTakt=0,_planBild=0;
 /* 📱 Aufloesung nachregeln. Gemessen wird die ECHTE Bildzeit (`now-last`), nicht `dt` —
    das ist auf 0,05 gedeckelt und koennte ein 900-ms-Bild gar nicht anzeigen. Genau
    dieser Deckel hat in diesem Projekt schon mehrfach Messungen verdorben.
