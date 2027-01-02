@@ -1431,7 +1431,8 @@ function cardRustle(){ // Seiten-Rascheln beim Karten-Flip (WebAudio-Rauschen, s
     src.connect(bp);bp.connect(ga);ga.connect(sfxDest()||actx.destination);src.start();
   }catch(e){}
 }
-function emote(i,kind){var pw=pawns[i];if(!pw)return;
+function lpTot(i){return !!(G&&G.players&&G.players[i]&&G.players[i].dead);}
+function emote(i,kind){var pw=pawns[i];if(!pw||lpTot(i))return;
   if(pw.userData.emote)lpEmoteReset(pw,i); // Geste wird abgelöst: Haltung und Mimik zuerst neutral
   if(!pw.userData.limbs&&pw.userData.gacts){var u=pw.userData,ac=u.geste&&u.geste(kind),nr=u.emoteNr=(u.emoteNr||0)+1,ok=false; /* 🎬 Anime: echte Bewegung, sonst Sieger-Pose per attack-Clip */
     if(ac){u.gacts.geste=ac;ok=meshyAnimOnce(pw,"geste");}else if(kind==="jubel")ok=meshyAnimOnce(pw,"attack");
@@ -1464,7 +1465,7 @@ function meetDoChosen(kind){var m=window._lpMeet,el=document.getElementById("mee
    Rein optisch: liest den Spielstand nur, schreibt nie in G und zieht keinen Spiel-Zufall (eigener Math.random wie Konfetti). ===== */
 function lpSm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
 function lpEmoteReset(pw,i){var u=pw.userData,L=u.limbs;u.eyeMood=1;u.mouthX=1;u.mouthY=1;u.headNod=0;u.headTilt=0;u.headYaw=undefined;u.upLean=0;u.upTwist=0;
-  if(G&&G.players&&G.players[i]&&G.players[i].dead)return;pw.rotation.x=0;pw.rotation.z=0;
+  if(lpTot(i))return;pw.rotation.x=0;pw.rotation.z=0;
   if(L&&L.la){L.la.rotation.x=0;L.ra.rotation.x=0;L.la.rotation.z=0;L.ra.rotation.z=0;}if(L&&L.le){L.le.rotation.z=0;L.re.rotation.z=0;}}
 var lpPuffTex=null;
 function lpPuff(x,y,z,hex,size,life,vx,vz){if(!OPT.motion||confs.length>240)return; // weiches Staubwölkchen
@@ -1508,6 +1509,7 @@ function updIdleActs(dt){if(!OPT.motion||!G||!G.players)return;if(!_lpCardEl)_lp
     emote(i,pool[(Math.random()*pool.length)|0]);}}
 function updEmotes(dt){ /* Limb-sicher: Gruppen-Bewegung fuer ALLE Figuren, Arm-Posen nur wenn Limbs da (Toon) */
   for(var i=0;i<pawns.length;i++){var pw=pawns[i],e=pw.userData.emote;if(!e)continue;
+    if(lpTot(i)){pw.userData.emote=null;continue;} // ⚰️ wer gestorben ist, bleibt liegen: das Ende einer Geste stellte ihn sonst wieder auf
     if(e.hold!==undefined)e.t=e.hold;else e.t+=dt;var L=pw.userData.limbs,baseY=pawnStand(i),E=(L&&L.le)?L:null,u=pw.userData,fin=(function(pw,i,baseY){return function(){lpEmoteReset(pw,i);pw.position.y=baseY;pw.userData.emote=null;};})(pw,i,baseY);
     var elb=function(a,b,z){if(E){E.le.rotation.x=a;E.re.rotation.x=b===undefined?a:b;E.le.rotation.z=0;E.re.rotation.z=z||0;}}; // Ellbogen der eigenen Figuren
     if(e.k==="jubel"){ // Arme hoch + Hüpfer
@@ -1647,6 +1649,7 @@ function meshyAnimOnce(pw,name){ /* Clip einmal spielen (z.B. attack als Jubel),
   pw.userData.gcur=a;
   var onF=function(e){if(e.action!==a)return;mx.removeEventListener("finished",onF);
     if(pw.userData.gcur===a)meshyAnim(pw,"idle");};
+  if(pw.userData.onF)mx.removeEventListener("finished",pw.userData.onF);pw.userData.onF=onF; // abgelöste Geste: ihr Zuhörer geht mit
   mx.addEventListener("finished",onF);
   return true;}
 // 🚶 Menschlicher Bewegungsablauf der eigenen Figuren (rein optisch, kein Spielzustand):

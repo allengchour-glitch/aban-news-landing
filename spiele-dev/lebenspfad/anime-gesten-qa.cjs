@@ -1,5 +1,5 @@
 /* Gesten der wählbaren Anime-Figuren im echten Spiel: Hände über dem Kopf beim Jubeln, Hände zusammen beim Klatschen,
-   ruhiger Stand mit den Füssen am Boden, Rückkehr in die Ruhe, Vorrang fürs Laufen, Boy 2 ohne neue Bewegungen. Dazu ein Bilderbogen.
+   ruhiger Stand mit den Füssen am Boden, Rückkehr in die Ruhe, Vorrang fürs Laufen, Tote bleiben liegen, Boy 2 ohne neue Bewegungen. Dazu ein Bilderbogen.
    PORT=8150 node spiele-dev/neon-flug/server.cjs &   LP_BASE=http://localhost:8150 node spiele-dev/lebenspfad/anime-gesten-qa.cjs [Paar 0-4] */
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -31,6 +31,16 @@ function messen(i) {
   stand(u.gacts.idle); u.gcur = u.gacts.idle; return aus;
 }
 
+// Wer stirbt, bleibt liegen: mitten in der Trauer und auch, wenn gerade ein Tanz endet. Und wer tot ist, beginnt keine neue Geste.
+async function liegen(i) {
+  const pw = __lp.world().pawns[i], s = __lp.state().players[i], z = Math.PI / 2, aus = [];
+  for (const [art, t] of [['trauer', 0], ['tanz', 3.55]]) {
+    __lp.emote(i, art); pw.userData.emote.t = t; s.dead = true; pw.rotation.z = z; await new Promise(k => setTimeout(k, 900));
+    const liegt = Math.abs(pw.rotation.z - z) < .01; __lp.emote(i, 'jubel'); aus.push(liegt && !pw.userData.emote); s.dead = false; pw.rotation.z = 0;
+  }
+  return aus;
+}
+
 function bild(arten) {
   const W = __lp.world(), B = 300, cv = document.createElement('canvas'), x = cv.getContext('2d'), g = new THREE.Vector2(), R = W.renderer; cv.width = B * arten.length; cv.height = B * 2; R.getSize(g);
   const cam = new THREE.PerspectiveCamera(30, g.x / g.y, .1, 400);
@@ -60,7 +70,7 @@ function bild(arten) {
     await p.waitForFunction(() => window.__lp && __lp.state() && __lp.world().pawns.length > 1 && __lp.world().pawns.slice(0, 2).every(w => w.userData.gmix), null, {timeout: 25000});
     for (const [i, id] of paar.entries()) {
       try {
-        if (id === 'boy2') { await p.waitForTimeout(500); assert.equal(await p.evaluate(i => typeof __lp.world().pawns[i].userData.geste, i), 'undefined', 'Boy 2 bekommt keine neuen Bewegungen'); assert.equal(await p.evaluate(i => { __lp.emote(i, 'jubel'); const u = __lp.world().pawns[i].userData; return !u.gacts.geste && !!u.emote; }, i), true); console.log(`ok  ${id}: bleibt bei der alten Bewegung`); continue; }
+        if (id === 'boy2') { assert.deepEqual(await p.evaluate(liegen, i), [true, true], id + ': tote Figur bleibt liegen'); await p.waitForTimeout(500); assert.equal(await p.evaluate(i => typeof __lp.world().pawns[i].userData.geste, i), 'undefined', 'Boy 2 bekommt keine neuen Bewegungen'); assert.equal(await p.evaluate(i => { __lp.emote(i, 'jubel'); const u = __lp.world().pawns[i].userData; return !u.gacts.geste && !!u.emote; }, i), true); console.log(`ok  ${id}: bleibt bei der alten Bewegung`); continue; }
         await p.waitForFunction(i => !!__lp.world().pawns[i].userData.geste, i, {timeout: 15000});
         const {stand, ...m} = await p.evaluate(messen, i), q = (t, w) => assert(w, `${id}: ${t} ${JSON.stringify(stand)} ${JSON.stringify(m)}`);
         q('Ruhe: ruhiger Stand statt Kampfstellung, Arme hängen, Füsse am Boden', stand.ruhig && stand.auseinander < .75 && Math.abs(stand.haut) < .04);
@@ -70,6 +80,8 @@ function bild(arten) {
         // Echter Ablauf: Geste läuft, blendet zurück in die Ruhe; wer loslaufen muss, läuft.
         const lauf = await p.evaluate(i => { const u = __lp.world().pawns[i].userData; __lp.emote(i, 'klatschen'); return u.gcur === u.gacts.geste && u.emoteOnce === true; }, i); q('Geste startet', lauf);
         await p.waitForFunction(i => { const u = __lp.world().pawns[i].userData; return u.gcur === u.gacts.idle && !u.emoteOnce; }, i, {timeout: 12000});
+        assert.deepEqual(await p.evaluate(liegen, i), [true, true], id + ': tote Figur bleibt liegen');
+        q('Mischer bleibt aufgeräumt', await p.evaluate(i => (__lp.world().pawns[i].userData.gmix._listeners.finished || []).length, i) <= 1);
         console.log(`ok  ${id}: elf Gesten, Stand ${stand.haut}, Jubel ${m.jubel.ueberKopf}/25 Bilder über dem Kopf, Klatschen bis ${m.klatschen.zusammen} der Körperhöhe, Sprung ${m.faust.hoch}`);
       } catch (e) { rot++; console.log('ROT ' + id + ': ' + e.message.slice(0, 1200)); }
     }

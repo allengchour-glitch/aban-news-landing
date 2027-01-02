@@ -46,6 +46,8 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Worker-Verzeichnis. **Nicht jagen, nicht neu starten, nicht als Blocker behandeln.** Die echten Checks
   sind `check`, `Brand-Voice check on changed .md files` und `Deploy to Cloudflare Pages`;
   `Pre-deploy validation` endet regelmässig als `cancelled`.
+  **Auch `Cloudflare Pages: foerder-radar` nie abwarten** (GEMESSEN 02.01.2027: auf acht von acht Ständen «in_progress»,
+  beim ältesten seit über 32 Stunden): gehört nicht zur Hauptseite.
   **🔧 SEIT 18.10. GIBT ES DEN SCHALTER DAZU (vorher hiess es nur „nicht jagen"):** Ursache gemessen —
   im Repo existiert für keinen der drei Namen eine `wrangler.toml` (nur `workers/*`: aban-inserate-brain,
   aban-site-brain, ki-werkzeug-ai, shop-brain, pinterest-cron), und die Hauptseite geht als Cloudflare
