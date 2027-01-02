@@ -304,5 +304,10 @@ mkdir -p $Z/werkzeug/bildmodell; cp ../bildmodell/skripte/titelsicht.py ../bildm
 for f in mk_sa mk_mo gt_sa gt_mo kf_sa kf_mo hh_sa cx_sa cx_mo ts1_ti ts1_eb ts1_fl ts2_eb ts3_ti em_eins ma_sa ma_mo; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 for f in genus_regeln mk_regeln mg_umplan2 mg_kat hl_tag; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 17:30 Zuerich: besuchte Kategorien von Hand, Agenden 2027, Schmuck richtig einsortiert, restliche Titelfotos
+mkdir -p $Z/werkzeug/kategorie; cp hl/katkopf.mjs hl/katkopf2.mjs hl/kataktiv.mjs hl/katentw.mjs hl/katganz.mjs hl/vorn.mjs hl/katseo.mjs hl/katinfo.mjs hl/runde.py hl/schmuckklasse.py hl/titelfang.py hl/umziel.mjs $Z/werkzeug/kategorie/
+cp hl/em_plan.py hl/tw_blatt.py hl/tw_ja.py $Z/werkzeug/auswahl/; cp ../bildmodell/skripte/titelwahl.py $Z/werkzeug/bildmodell/
+for f in twt1_ti twu1_ti tws1_ti twk1_ti twk2_ti twr1_ti tw1_ti tw2_ti tw3_ti tw4_ti tw5_ti tw6_ti twn1_ti twr_eb tx1_eb tx2_eb em_zwei em12_ja em12_ti db_sa db_mo ma_fl cx_eb lpn_sa lpn_mo tf_kl ks_sa ks_mo ks_opt sk_tags sk_opt sk_sa sk_mo sk_kl sk_eb x3_mo x4_sa x4_eb x7_fl x7_op x9_sa x9_op x10_eb x12_mo x12_eb k6_eb k6_tg k7_eb k8_eb k8_tg k8_kl k9_eb k9_tg ka_eb ka_tg kb_eb ag_sa ag2_sa tp_op kp_seo kp_tg fz_sa; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
