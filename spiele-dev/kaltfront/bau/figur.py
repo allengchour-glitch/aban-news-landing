@@ -75,7 +75,7 @@ class Figur:
         if riemen: w.kasten((-9, t - 2, -h * .10), (9, t + 6.5, h / 2 - 2), 'gurthell', fase=1.2, M=M); s.teil(12, knochen); w.kasten((-12, t, -h * .16), (12, t + 8, -h * .05), 'kunst', fase=2, M=M); s.teil(20, knochen)
 
     def bauen(s):
-        w = s.w; k = s.kopf; b = bmesh.new(); b.from_mesh(s.stoffnetz); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < .238 or (v.co.z > 1.488 and math.hypot(v.co.x, v.co.y + .01) < .112 + .25 * max(0, v.co.z - 1.52))], context='VERTS'); b.to_mesh(s.stoffnetz); b.free(); s.dazu(s.stoffnetz, 'winter', 'anzug', 4300)
+        w = s.w; k = s.kopf; b = bmesh.new(); b.from_mesh(s.stoffnetz); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < .259 or (v.co.z > 1.488 and math.hypot(v.co.x, v.co.y + .01) < .112 + .25 * max(0, v.co.z - 1.52))], context='VERTS'); b.to_mesh(s.stoffnetz); b.free(); s.dazu(s.stoffnetz, 'winter', 'anzug', 4300)
         # ---- Weste ----
         um = lambda b0, b1, h: lambda u, v: ((b0 + (b1 - b0) * max(0, (v - .25) / .75)) * u * (1 - .10 * max(0, -v - .6)), h * v)
         P, D = s.feld((0, 0, 1.325), (1, 0, 0), (0, 0, 1), (0, -1, 0), um(.155, .100, .170), glatt=40); vorn, NV = s.polster(P, D, .006, .024, 6, 'gurt', 'weste_v', 330, 'spine_03'); R_, D2 = s.feld((0, 0, 1.335), (-1, 0, 0), (0, 0, 1), (0, 1, 0), um(.155, .105, .180), glatt=40); hint, NH = s.polster(R_, D2, .006, .024, 6, 'gurt', 'weste_h', 260, 'spine_03')
@@ -133,8 +133,33 @@ class Figur:
         for j in range(n): a = 2 * math.pi * j / n; d = np.array([math.cos(a), math.sin(a)]); i_ = np.argmax(e @ d); U.append(e[i_] * .5 + e[np.argmax(e @ np.array([math.cos(a + .14), math.sin(a + .14)]))] * .25 + e[np.argmax(e @ np.array([math.cos(a - .14), math.sin(a - .14)]))] * .25)
         M = Matrix.Translation((f.x * 1000, f.y * 1000, 0)) @ Matrix((xe, ye, Vector((0, 0, 1)))).transposed().to_4x4(); s.w.platte([(float(a) * 1000, float(b) * 1000) for a, b in U], 20, 'sohle', x=11, fase=4, seg=3, achse='z', M=M); s.teil(150, None)
         for y in (-62, -40, -18, 4, 26, 48, 70, 92, 114): s.w.kasten((-34, y, .0), (34, y + 12, 3.4), 'sohle', fase=1, seg=1, M=M); s.teil(0, None)
-        for h, sc in ((.105, 1), (.146, 1), (.186, 1)): mi = f + beinachse * ((h - f.z) / beinachse.z); s.ring(mi, beinachse, [(-.010, .001), (-.009, .0055), (.009, .0055), (.010, .001)], 'gurt', 'riemen', 50, None, n=24, weit=.14, glatt=3, baum=baum); q = baum.ray_cast(mi, Vector((sx, -.15, 0)).normalized()); (s.w.kasten((-13, 0, -12), (13, 8.5, 12), 'kunst', fase=2.5, M=s.rahmen(q[0], Vector((sx, -.15, 0)))), s.teil(16, None)) if q[0] is not None else None
-        for h in np.linspace(.095, .215, 7): q = baum.ray_cast(f + beinachse * ((h - f.z) / beinachse.z), Vector(ye)); s.w.rohr([tuple(q[0] * 1000 + xe * 24 - Vector(ye) * 6), tuple(q[0] * 1000 + Vector(ye) * 3), tuple(q[0] * 1000 - xe * 24 - Vector(ye) * 6)], 2.4, 'gurthell', n=6) if q[0] is not None else None; s.teil(0, None) if q[0] is not None else None
+        s.gamasche(z, baum)
+        for h, sc in ((.105, 1),): mi = f + beinachse * ((h - f.z) / beinachse.z); s.ring(mi, beinachse, [(-.010, .001), (-.009, .0055), (.009, .0055), (.010, .001)], 'gurt', 'riemen', 50, None, n=24, weit=.14, glatt=3, baum=baum); q = baum.ray_cast(mi, Vector((sx, -.15, 0)).normalized()); (s.w.kasten((-13, 0, -12), (13, 8.5, 12), 'kunst', fase=2.5, M=s.rahmen(q[0], Vector((sx, -.15, 0)))), s.teil(16, None)) if q[0] is not None else None
+        for h in np.linspace(.092, .128, 3): q = baum.ray_cast(f + beinachse * ((h - f.z) / beinachse.z), Vector(ye)); s.w.rohr([tuple(q[0] * 1000 + xe * 24 - Vector(ye) * 6), tuple(q[0] * 1000 + Vector(ye) * 3), tuple(q[0] * 1000 - xe * 24 - Vector(ye) * 6)], 2.4, 'gurthell', n=6) if q[0] is not None else None; s.teil(0, None) if q[0] is not None else None
+
+    def gamasche(s, z, stiefel):
+        """Stoffgamasche über Stiefelschaft und Hosenende: deckt den Saum ab. Halbmesser von aussen gemessen."""
+        f = s.kopf('foot_' + z); ax = (s.kopf('calf_' + z) - f).normalized(); r1 = Vector((1, 0, 0)); r1 = (r1 - ax * r1.dot(ax)).normalized(); r2 = ax.cross(r1); n = 32; W = [2 * math.pi * j / n for j in range(n)]; R = []; H_ = [(.138, .003), (.139, .0095), (.160, .011), (.185, .012), (.210, .014), (.236, .0155), (.262, .014), (.284, .012), (.285, .004)]
+        for h, e in H_:
+            c = f + ax * ((h - f.z) / ax.z); r = []
+            for a in W:
+                d = r1 * math.cos(a) + r2 * math.sin(a); x = [.16 - q[3] for q in (b.ray_cast(c + d * .16, -d, .15) for b in ((stiefel, s.baum) if h > .25 else (stiefel,))) if q[0] is not None]; r.append(max(x) if x else np.nan)
+            r = np.array(r); r = np.where(np.isnan(r), np.nanmedian(r), r); r = np.minimum(r, np.median(r) * 1.5)
+            for _ in range(5): r = np.maximum(r, (np.roll(r, 1) + np.roll(r, -1)) / 2) * .5 + (np.roll(r, 1) + np.roll(r, -1)) / 4
+            R.append(r + e)
+        R = np.array(R)
+        for i in range(2, len(R) - 2): R[i] = np.maximum(R[i], (R[i - 1] + R[i + 1]) / 2 - .002)   # gespannt, keine Einschnürung
+        falten = lambda h, a: .0016 * math.sin(a * 5 + h * 90) + .0012 * math.sin(a * 9 - h * 140); V_ = []; F = []
+        for (h, e), r in zip(H_, R): c = f + ax * ((h - f.z) / ax.z); V_ += [tuple(c + (r1 * math.cos(a) + r2 * math.sin(a)) * (x + (falten(h, a) if .15 < h < .27 else 0))) for a, x in zip(W, r)]
+        for i in range(len(H_) - 1):
+            for j in range(n): k = (j + 1) % n; F.append((i * n + j, i * n + k, (i + 1) * n + k, (i + 1) * n + j))
+        me = bpy.data.meshes.new('gamasche'); me.from_pydata(V_, [], F); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); s.dazu(me, 'nacht', 'gamasche', 260, 'calf_' + z)
+        for h, i in ((.272, 6), (.150, 1)):   # Säume oben und unten
+            V_ = []; F = []
+            for o, e in ((-.008, -.001), (-.007, .0035), (.007, .0035), (.008, -.001)): c = f + ax * ((h + o - f.z) / ax.z); V_ += [tuple(c + (r1 * math.cos(a) + r2 * math.sin(a)) * (x + e)) for a, x in zip(W, (R[i] + R[i + 1]) / 2)]
+            for a_ in range(3):
+                for j in range(n): k = (j + 1) % n; F.append((a_ * n + j, a_ * n + k, (a_ + 1) * n + k, (a_ + 1) * n + j))
+            me = bpy.data.meshes.new('saum'); me.from_pydata(V_, [], F); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); s.dazu(me, 'gurt', 'saum', 90, 'calf_' + z)
 
     def helm(s):
         V = s.V; i = [a for a in range(13380) if s.ge[a, KN.index('head')] > .7 and V[a, 2] > 1.70]; P = V[i]; lo, hi = P.min(0), P.max(0); ob = P[P[:, 2] > 1.80]; c = Vector((0, (ob[:, 1].min() + ob[:, 1].max()) / 2, hi[2] - .118)); s.hc = c; rx, ry, rz = (ob[:, 0].max() - ob[:, 0].min()) / 2 + .020, (ob[:, 1].max() - ob[:, 1].min()) / 2 + .019, .118 + .012; w = s.w

@@ -1,0 +1,14 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Kaltfront, Figurenprobe</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Figurenprobe: stellt Figuren in verschiedenen Haltungen auf. bild(ort, ziel, Z) mit Z = [{x, y, z, dreh, team, waffe, ...Zustand}]
+import {Bild, T} from '/js/kaltfront/bild.js'; import {packung} from '/js/kaltfront/laden.js'; import {Figuren} from '/js/kaltfront/figuren.js'; import {Wirkung} from '/js/kaltfront/wirkung.js'; import {WAFFEN} from '/js/kaltfront/waffen.js'; import {neuerGang} from '/js/kaltfront/gang.js'; import {Fest} from '/js/kaltfront/koerper.js';
+const q = new URLSearchParams(location.search), b = window.b = new Bild(document.getElementById('c'), {stufe: +(q.get('stufe') ?? 2)}), karte = 'kaverne', t0 = performance.now(), k = await packung(`/assets/kaltfront/${karte}/${karte}.bin`), w = await packung(`/assets/kaltfront/${karte}/wege.bin`); k.sicht = w.sicht; k.zelle = w.zelle; k.zellen = w.zelle && w.feld(w.felder.zellen);
+b.groesse(innerWidth, innerHeight, 1); await b.welt(k); const wi = new Wirkung(b); await wi.laden('/assets/kaltfront/wirkung.webp'); const fig = window.fg = new Figuren(b, wi, {zahl: 10}); await fig.laden(); const F = new Fest(k.feld(k.fest.ort), k.feld(k.fest.i), k.feld(k.fest.sorte), k.fest.sorten);
+window.ladezeit = Math.round(performance.now() - t0);
+window.bild = async (o, z, _, Z = []) => { for (const s of Z) await fig.waffe(s.waffe || 'grat').catch(() => 0); b.kam.fov = Z.fov || 50; b.kam.updateProjectionMatrix(); b.kam.position.set(...o); b.kam.lookAt(...z); b.kam.updateMatrixWorld(); b.zeichnen(5); fig.L.forEach(f => f.neu());
+  const R = {F, t: 0, figuren: Z.map((s, i) => { const k = s.waffe || 'grat', g = Object.assign(neuerGang(s.x, s.y || 0, s.z), s.g || {}), dr = s.dreh || 0; if (s.vor || s.quer) { const c = Math.cos(dr), q = Math.sin(dr); g.vx = (s.quer || 0) * c - (s.vor || 0) * q; g.vz = -(s.quer || 0) * q - (s.vor || 0) * c; } return {i, team: s.team || 0, name: 'x', lebt: true, hp: 100, dreh: dr, neig: 0, zieh: 0, laden: 0, ladenGanz: 1, zielen: 0, salveT: 9, wurfT: 0, messerT: 0, tut: 0, schutz: 0, rp: 0, ry: 0, waffen: [{k, w: WAFFEN[k], mag: 9, res: 9}], nr: 0, ...s, g}; })};
+  for (const s of Z) if (s.tot) { const i = Z.indexOf(s); fig.bild(.01, R, -1, 0); R.figuren[i].lebt = false; fig.ereignis({a: 'tot', i, x: 0, z: 1, art: 'grat', ...s.tot}, R); } for (let i = 0; i < (Z[0] && Z[0].bilder || 70); i++) fig.bild(1 / 60, R, -1, 0); wi.zeit(.001); b.zeichnen(.016); return b.r.info.render; };
+window.fertig = true;
+</script></html>
