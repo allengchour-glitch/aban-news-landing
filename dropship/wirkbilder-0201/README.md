@@ -285,3 +285,69 @@ bei einem sauberen und einem Werbebild) — aber auch sie hat blinde Flecken.
 ## Offen
 Rund 500 Artikel dürften betroffen sein. Jeder Treffer braucht einen Blick: ein Bild zu lösen
 ist nur richtig, wenn danach noch echte Produktfotos übrig bleiben.
+
+---
+
+## Runde 9: die dritte Messcharge (2.1.2027, nachmittags)
+
+1 000 weitere Beauty-Artikel gelesen (Auswahl `slice(1400,2400)` derselben festen Mischung).
+**92 Treffer = 9,2 %** — die Quote der ersten beiden Chargen (8,3 % und 8,8 %) hält also über
+2 400 gemessene Artikel. 50 davon mit hartem Wort, **alle 69 Bilder einzeln angesehen**.
+
+**LIVE: 26 Bilder in 22 Produkten gelöst**, 22 von 22 zurückgelesen.
+Aufruf: `PLAN=plan-runde9.json node loesen.mjs pruefen|schreiben|zurueck`.
+
+### Die schärfsten Fälle dieser Runde
+| Produkt | Text im Bild |
+|---|---|
+| Mitesser-Messgerät | **«Cure All Skin Problems»** — Heilung *aller* Hautprobleme |
+| Hals-Massagegerät | «Purple light therapy — **clear lymphedema**» (eine Krankheit) |
+| **Hunde**-Kniebandage | «Mild to moderate **hip dysplasia Arthritis**», «Low back pain» |
+| Massagepistole | **«Professional physiotherapy»** — ein geschützter Heilberuf |
+| Schlafmaske | **«Improve insomnia»** |
+| Gesichtsgel | «**516.79 %** Skin Hydration», «72.21 % Skin Surface Elasticity» |
+| Schröpfgerät | «Expel Cold and Moisture», «**Unclogging meridian**», «Slimming» |
+| Gesichtsreinigungsbürste | «**Medical grade** silicone», «Effectively remove acne» |
+| Haarpflege-Set | Vorher-Nachher-Foto, «**Treatment for thinning hair**» |
+| Vibrationsmassageball | «Trigger Point Therapy», «**Chronic Pain Relief**» |
+
+### Neu gelernt
+- **Tierprodukte fallen in dieselbe Falle.** Die Hundebandage nennt Arthritis und
+  Hüftdysplasie als Anwendungsgebiet. Bisher war nur Kosmetik im Blick; Heilversprechen
+  für Tiere unterstehen derselben Logik.
+- **«Physiotherapie» ist schärfer als «Therapie».** Letzteres steht oft neben einer echten
+  physikalischen Angabe (45 °C, 660 nm) und beschreibt dann das Gerät. Ein **geschützter
+  Heilberuf** im Bild ist dagegen immer ein Treffer.
+- **Ein Altersvergleich ist ein Wirkbeleg.** Ein Gerät zeigte dasselbe Gesicht mit
+  «30 years old» und «20 years old» — ohne ein einziges Wirkwort. Dieselbe Form wie die
+  Vorher-Nachher-Tafel aus Runde 2.
+
+### 🚨 Eine frühere Entscheidung korrigiert
+Das Rizinusöl-Roll-on war zunächst **stehen geblieben**: «ROLL-ON TREATMENT» ist sein
+Produktname auf der Verpackung, und Rizinusöl ist die einzige rankende Nische des Shops.
+Ein Bild trägt aber **«PREVENT HAIR-LOSS AND BREAKAGE»**. In derselben Runde wurde ein
+Haarpflege-Set wegen «Treatment for thinning hair» gelöst — **dieselbe Aussage**.
+Das Bild ist deshalb nachträglich auch gelöst worden; das Produkt behält vier.
+→ **Eine Ausnahme für ein wichtiges Produkt ist keine Trennlinie.** Wer beim Urteilen
+merkt, dass zwei Fälle gleich liegen, muss zurückgehen.
+
+### Stehen geblieben, mit Grund
+Wärmegürtel und Handgelenkbandage («Heat Therapy» mit Temperaturstufen — Gerätefunktion) ·
+Halsstütze («Relieve cervical spine pressure» — tut sie mechanisch) · Concealer und
+Cushion-Foundation («COVER ACNE SCARS» — Abdecken ist nicht Heilen) · Dr.-Rashel-Cremes und
+Kurkuma-Maske (**Verpackung und Zutatenliste**) · LED-Masken mit blosser Farbübersicht ·
+Nagelpflege-Stift («All-in-one treatment» an der Nagelhaut).
+
+### Dritter Artikel mit «Anti Acne» auf der Packung
+`MeiYanQiong HERBAL CLEANSING ANTI-ACNE GEL` trägt den Anspruch **im Produktnamen auf der
+Tube**. Das ist dieselbe Produktfrage wie bei den zwei Artikeln, die seit dem Vormittag
+beim Besitzer liegen — **nicht angefasst**, nur dazugelegt.
+
+### Eine Massagepistole wurde übersprungen
+Ihre zwei Bilder hängen an **Farbausführungen** («shiny silver», «Technology Silver»). Das
+Werkzeug bricht dort von selbst ab. Wer sie lösen will, muss zuerst die Ausführung auf ein
+anderes Foto umhängen.
+
+### Stand der Gesamtfläche
+2 400 von 5 993 Beauty-Artikeln gemessen, **88 Bilder in 56 Produkten** gelöst.
+Rund 3 600 Artikel sind weiter ungemessen; bei 9 % wären das noch rund 320 Fälle.
