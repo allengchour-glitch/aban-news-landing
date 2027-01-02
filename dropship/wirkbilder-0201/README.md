@@ -70,6 +70,63 @@ darüber — dieselbe Unterscheidung wie bei den Google-Bildsperren. Ob solche P
 stehen dürfen, ist eine Produktfrage, keine Bildfrage, und liegt beim Besitzer.
 Ebenfalls gelassen: ein Lieferumfang-Bild, in dem «Eye Cup Therapy» der Name eines Zubehörs ist.
 
+## ✅ Runde 3: die harten Fälle aus beiden Messungen, neun Bilder in fünf Produkten
+
+Statt neu zu messen sind hier die **bereits gemessenen** Treffer abgearbeitet worden
+(53 Produkte offen). Die ersten neun angesehen, fünf behoben:
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Feuchtigkeits-Essenz (KOEC) | 1 | **Vorher-Nachher-Foto** einer Aknehaut, «targeted treatment to help fade … dark spots» |
+| Mitesser-Sauger | 1 | Querschnittsgrafik der Pore, «suck out blackhead, acne and excess grease» |
+| Gesichtsroller | 1 | «face slimming device», «Shape a V-shaped face» |
+| Bauch-Massager | 2 | «Lazy fat burning done with one machine», «Whole body can slim down»; dazu «Helps burn calories for a good figure» |
+| Gesichtspflegegerät | 2 | **erfundene Studienzahlen** «+15.94% Increased elasticity», «−24.50% Wrinkle reduction»; dazu «30 seconds Activates collagen» |
+
+Es bleiben 5, 4, 8, 5 und 8 Bilder. Zurückgelesen: 5 von 5.
+Plan `plan-runde3.json` (`PLAN=plan-runde3.json node loesen.mjs …`).
+
+### 🚨 Zwei der neun Bilder fand nur der Galerieblick
+Die Wortsuche meldete je Produkt **ein** Bild. Beim Durchsehen der ganzen Galerie kamen beim
+Bauch-Massager und beim Gesichtspflegegerät je ein **zweites** dazu, mit demselben Versprechen
+in anderen Worten («burn calories», «Activates collagen»). Die Lehre aus Runde 2 hat sich
+damit zum zweiten Mal bestätigt: **die Trefferliste zeigt den Einstieg, nicht den Umfang.**
+
+### 🚨 `loesen.mjs zurueck` ist die Rücknahme, nicht die Gegenprobe
+Nach dem Schreiblauf `zurueck` aufzurufen macht die Arbeit rückgängig — es meldete brav
+«↩ 1 Bilder zurueck», und die Bilder hingen wieder dran. Die Gegenprobe ist **`pruefen`**:
+sie liest frisch und meldet «schon erledigt». Nach dem erneuten Schreiben so bestätigt.
+
+## ✅ Runde 4: acht Bilder in vier Produkten, darunter eine fremde Arzneimittelzulassung
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Gesichtsmassagegerät Mikrostrom | 2 | «Face Slimming Artifact» mit Sinnbildern Thin Chin, **Fat burning**, Reduce edema — zweimal in der Galerie |
+| Retinol-Feuchtigkeitscreme | 1 | «Retinol is the **#1 dermatologist-recommended** skin care ingredient today» |
+| Beauty-Kissen | 1 | Vergleichstafel «Our home VS **Other people's**» mit «Reduce facial compression» und «Cervical pain» |
+| Repair Lotion | 4 | «Thicken the barrier and **relieve allergies**», ein **Vorher-Nachher-Bild**, «Various skin injuries», und eine **chinesische Arzneimittelzulassung** als Gütesiegel |
+
+Es bleiben 14, 4, 7 und 2 Bilder. Zurückgelesen: 4 von 4. Plan `plan-runde4.json`.
+
+### Drei neue Arten von Versprechen
+1. **Unbelegte Arztempfehlung.** «#1 dermatologist-recommended» ist keine Kosmetikwerbung mehr,
+   sondern eine Bestenbehauptung mit angeblichem Fachurteil dahinter.
+2. **Fremde Arzneimittelzulassung als Gütesiegel.** Die Repair Lotion zeigt eine
+   Registriernummer der chinesischen Arzneimittelbehörde unter «Safe to Use». Für eine
+   Schweizer Käuferin sieht das nach geprüfter Sicherheit aus und ist hier ohne Bedeutung.
+3. **Direkter Konkurrenzvergleich.** «Our home VS Other people's» stellt fremde Ware als
+   schlecht dar (herabsetzender Vergleich, UWG Art. 3 Abs. 1 Bst. e).
+
+### Ein Produkt behält nur noch zwei Bilder
+Bei der Repair Lotion trugen vier von sechs Bildern ein Versprechen. Das ist vertretbar: zwei
+ehrliche Produktfotos sind besser als sechs, von denen vier etwas versprechen, das die Lotion
+nicht halten kann. Wer hier nacharbeitet, holt bessere Fotos beim Lieferanten.
+
+### Nicht angefasst
+Ein Serum, dessen **Verpackung** «ACNE REPAIR SOLUTION» trägt (wie in Runde 2), ein
+Lieferumfang-Bild mit «3 x treatment» (gemeint sind Aufsätze) und ein Schröpfgerät, dessen
+Merkmalsliste «one key pressure relief» nennt — das ist der Druckablass, kein Heilversprechen.
+
 ## Bewusst stehen gelassen
 «Relieve dry skin», «minimize wrinkles», «brightening» auf Kosmetik sind im Handel übliche
 kosmetische Aussagen. Entfernt wurde, was eine **Krankheit oder einen Zustand zu beheben

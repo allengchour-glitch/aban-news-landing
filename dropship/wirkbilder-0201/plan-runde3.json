@@ -1,0 +1,54 @@
+[
+ {
+  "handle": "hautstrahlung-und-feuchtigkeit-620700",
+  "titel": "Feuchtigkeits-Essenz fürs Gesicht",
+  "produktId": "gid://shopify/Product/15500460097921",
+  "loesen": [
+   "gid://shopify/MediaImage/70543123546497"
+  ],
+  "bleiben": 5,
+  "grund": "Vorher-Nachher-Bild («Before/After») einer Aknehaut mit «targeted treatment to help fade … dark spots»"
+ },
+ {
+  "handle": "heisskompressen-gerat-zur-mitesser-entfernung-811840",
+  "titel": "Mitesser-Sauger mit Wärmefunktion und Display",
+  "produktId": "gid://shopify/Product/16770752872839",
+  "loesen": [
+   "gid://shopify/MediaImage/78413416006023"
+  ],
+  "bleiben": 4,
+  "grund": "Querschnittsgrafik der Pore mit «suck out blackhead, acne and excess grease»"
+ },
+ {
+  "handle": "gesichtsroller-zur-straffung-konturierung-635100",
+  "titel": "Elektrischer Gesichtsroller mit Mikrostrom",
+  "produktId": "gid://shopify/Product/15496528986497",
+  "loesen": [
+   "gid://shopify/MediaImage/70511994274177"
+  ],
+  "bleiben": 8,
+  "grund": "«face slimming device», «Shape a V-shaped face» — Koerperformversprechen"
+ },
+ {
+  "handle": "bauch-massager-631600",
+  "titel": "Bauch-Massager",
+  "produktId": "gid://shopify/Product/15461847892353",
+  "loesen": [
+   "gid://shopify/MediaImage/70041610551681",
+   "gid://shopify/MediaImage/70041610617217"
+  ],
+  "bleiben": 5,
+  "grund": "«Lazy fat burning done with one machine», «Whole body can slim down» — Fettverbrennungsversprechen · zusaetzlich Bild 5: «Scientific abdominal rhythm — Helps burn calories for a good figure», «Effect After Use»"
+ },
+ {
+  "handle": "photonen-hautverjungungsgerat-mit-mikrostrom-604400",
+  "titel": "Gesichtspflegegerät mit Farblicht und Mikrostrom",
+  "produktId": "gid://shopify/Product/15522129215873",
+  "loesen": [
+   "gid://shopify/MediaImage/70743931519361",
+   "gid://shopify/MediaImage/70743931388289"
+  ],
+  "bleiben": 8,
+  "grund": "erfundene Studienzahlen: «+15.94% Increased elasticity», «-24.50% Wrinkle reduction», «3 minutes to reduce swelling» · zusaetzlich Bild 2: «30 seconds Activates collagen», «2 minutes Intensive anti-aging»"
+ }
+]
