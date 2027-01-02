@@ -471,3 +471,17 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 99. **Set heisst nicht immer Set.** Stehen in der Auswahl «Pullover» und «Hose», kommt nur ein Teil.
 100. **Farbe der Auswahl am Foto prüfen:** «Grau» stand neben rosa Fotos, «Gold» war Roségold, «Rosenrot» ein kräftiges Rot.
 101. **Ein Artikel kann beim Lieferanten stehen und trotzdem Lücken haben.** Nummern der Ausführungen vergleichen, nicht nur den Artikel.
+
+**Teil 21 (ab 02:10 Zürich, 02.01.): 24 weitere Kategorien, Kostümnamen für die Fasnacht, herausgefallene Artikel**
+
+- **Kategorien:** Sportkameras, Lautsprecher, Augenbrauen, Beamer, Blumen- und Stahlschmuck, Kampfsport, Pantoletten, Weihnachtspullover, Geschenkverpackung, weite Herrenjeans, Laptop-Rucksäcke, Kleinmöbel, Nagelfräser, Plüschtiere, Reiskocher, Teint, Teller, Hundejacken, Türbeschläge, Wasserfilter, Wecker: 194 Namen, 17 Texte, 74 umbenannte Auswahlfelder, 11 Artikel auf Entwurf, 7 Artikel mit abgeschalteten Ausführungen.
+- **Falsch benannt:** «Flüssiges Rouge, 5-farbiges Set» war eine einzelne Flasche, ein «Digitalwecker» hatte Zeiger, die «Kamera 4K» nimmt echt in 720p auf, das «Plüsch-Schaf für Babys» ist laut Hersteller ab 14 Jahren, «Modell A bis D» waren Hase, Schwein, Dinosaurier und Drache.
+- **Kostüme ab Schweizer Lager:** Zu 1 071 Artikeln gab es am Foto geprüfte Suchtitel, der sichtbare Name hiess aber noch «Kostüm Löwe» oder «Perücke Lou Lou rot». 854 Namen neu: Figur, für wen, Farbe, Grösse («Löwenkostüm für Kinder, 3 bis 6 Jahre»). Prüfung mit `kopruef.py` (Länge, doppelt, Kind oder Erwachsene gegen die Schlagwörter, Grössen gegen die Auswahl) und 336 Fotos.
+- **Aus Kategorien gefallen:** 179 Kategorien füllen sich auch nach dem Titel. `titelregel.mjs`, `titelstand.mjs` und `herausgefallen.py` rechnen nach, welche umbenannten Artikel eine Regel nicht mehr erfüllen: 1 481 Zuordnungen, die meisten zu Recht weg (Sneaker mit «Air Cushion» lagen unter Make-up). Nur 8 Artikel standen danach in keiner Menü-Kategorie. 38 Artikel wieder eingeordnet, `waerme-komfort` hat neu die Regel «Schlagwort `kat-waerme-komfort`» (`regelplus.mjs`, Rückweg `ZURUECK=1`).
+- **Fortura-Bestand:** Die Zahlen im Shop sind frisch (eine andere Sitzung schreibt sie). Der tägliche Lauf auf GitHub scheitert am Passwort (Fehlercode 400): Dort liegt noch das alte aus der Zeit vor dem 8. Dezember.
+
+102. **Nach dem Umbenennen auch die Titel-Regeln prüfen.** `umzug.mjs` sieht nur Schlagwörter; eine Kategorie mit der Regel «Titel enthält Heizschal» verliert den «beheizbaren Schal».
+103. **Auf Fotos steht oft ein Markenwitz:** Hundepullover mit «adidog» und drei Streifen, ein Pullover mit dem Schild einer Fernsehserie. Solche Ausführungen abschalten und ihre Fotos entfernen.
+104. **Widersprechen sich Foto und Bestellnummer, keine Wahl anbieten.** Beim Glockenwecker zeigte die Nummer «RM» (römisch) arabische Ziffern: eine Ausführung, und im Text steht, dass beides kommen kann.
+105. **Umbenennen löscht die französische Übersetzung.** So ist `kleinfix.mjs` gebaut, weil ein neuer Name meist einen falschen alten ersetzt. Bleibt der Sinn gleich (Kostüme), `FR_BEHALTEN=1` setzen: Die Texte werden mit dem neuen Fingerabdruck wieder eingetragen. 67 geprüfte Texte fehlten nach der ersten Hälfte, sie stehen wieder (`fr_wieder.mjs`).
+106. **Alte Vorlagen tragen alte Angaben.** Die französischen Kostümtexte im Repo nannten noch «2 à 3 jours», live galten längst 5 bis 20 Werktage. Vor dem Wiedereinspielen mit dem Live-Text vergleichen; die Vorlage ist berichtigt.

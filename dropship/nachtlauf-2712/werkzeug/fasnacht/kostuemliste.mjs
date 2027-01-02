@@ -1,0 +1,6 @@
+// Alle aktiven Kostüm-Artikel ab Schweizer Lager mit Name, Suchtitel, Grössen, erstem Satz
+import {g} from '../tk/g.mjs';import fs from 'fs';const Z=[];
+for(const h of ['kostueme-fasnacht','kostueme-ch-lager','ft-maske','ft-kostuem-hut','ft-kostuem-accessoire','ft-peruecke','ft-kinderkostuem','ft-damenkostuem','ft-herrenkostuem','ft-unisexkostuem']){let c=null,n=0;do{const {k}=await g('query($h:String!,$c:String){k:collectionByHandle(handle:$h){products(first:60,after:$c){pageInfo{hasNextPage endCursor} nodes{handle title vendor status totalInventory tags descriptionHtml seo{title} options{name values} variants(first:1){nodes{sku price}}}}}}',{h,c});
+for(const p of k.products.nodes){n++;if(Z.some(x=>x.h===p.handle))continue;const s=p.descriptionHtml.replace(/<(h[1-6]|ul|table)[\s\S]*$/,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();Z.push({h:p.handle,t:p.title,st:p.status,inv:p.totalInventory,seo:p.seo.title,o:p.options.filter(o=>o.name!=='Title').map(o=>[o.name,o.values]),e:s.slice(0,260),sku:p.variants.nodes[0]?.sku,preis:p.variants.nodes[0]?.price,tags:p.tags,k:h})}
+c=k.products.pageInfo.hasNextPage?k.products.pageInfo.endCursor:null}while(c);console.log(h,n,Z.length)}
+fs.writeFileSync('kostuem.json',JSON.stringify(Z));
