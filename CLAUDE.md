@@ -11,9 +11,9 @@
 
 Dieses Repo ist `aban-news-landing`, enthält aber mehrere Projekte.
 
-> 🏙️ **Traumhaus ist seit 22.12.2026 archiviert** (Besitzer: «traumhaus in archiv, simulation wird
-> besser aber noch ned fertig») — Stand, offene Punkte und Fallen: `spiele-dev/TRAUMHAUS-ARCHIV.md`.
-> Keine neue Runde ohne Rückfrage. Vorschläge für jedes Spiel: `spiele-dev/WERT-VORSCHLAEGE-2212.md`.
+> 🏙️ **Traumhaus:** am 22.12.2026 archiviert (Besitzer: «traumhaus in archiv, simulation wird besser aber noch
+> ned fertig»), seit dem 02.01.2027 baut Codex wieder daran (PRs #3930 bis #3999, «Traumhaus 2.0»). Claude beginnt dort
+> keine eigene Runde ohne Rückfrage. Fallen: `spiele-dev/TRAUMHAUS-ARCHIV.md`. Vorschläge je Spiel: `spiele-dev/WERT-VORSCHLAEGE-2212.md`.
 > **Neon Wildnis und Neon-Park sind ebenfalls archiviert** (Besitzer 22.12.: «neon wildnis löschen odrr
 > archivueren», «neon park archivieren»): `spiele-dev/WILDNIS-PARK-ARCHIV.md`. Neon Dungeon seit 23.12. ebenso.
 
@@ -118,6 +118,14 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
 - **Verbrauch:** kurze Antworten, keine grossen Agenten-Flotten ohne Auftrag (11.11.: «sparmode»).
 
 ## Stand
+**📌 2027-01-02 nachmittags (Besitzer schickt das Kurzvideo «Diese kostenlosen Tools stecken sogar in AAA-Spielen»: «lerne und weitere updates von andere session»; Auslegung meine, nicht bestätigt: übernehmen, was unseren Spielen hilft; PR #3998, Zweig `claude/modelle-klein`):**
+- **3D-Modelle gepackt ausgeliefert** (meshoptimizer, MIT; Anleitung `tools/modelle_klein/README.md`): Der Seitenbau legt zu 706 von 911 Modellen eine kleine Fassung nach `/models/klein/`, der Lader nimmt sie zuerst und sonst das Original. GEMESSEN am Traumhaus: ganze Seite 188 → 62 MB, bei 40 Mbit/s steht die Stadt nach rund 28 statt 48 Sekunden. Auch Lebenspfad, Tempel-Kampagne, Neon Survivor und Neon Racer laden kleiner. Alle 706 Modelle in Aufbau, Reihenfolge und Bild gegen das Original geprüft. Neue Modelle laufen von selbst mit. Ausschalten: `?grosseModelle` an der Adresse oder die Zeile in `build-pages.sh`.
+- **Regel daraus:** Form (`geometry`) vor dem Verändern klonen, gleiche Teile teilen sich eine.
+- **Lebenspfad:** Acht der neun wählbaren Anime-Figuren stehen ruhig statt in Kampfhaltung und haben zehn echte Gesten (am Rad drehen, jubeln, klatschen, winken, tanzen, überlegen …; Mesh2Motion, CC0, 250 weitere vorhanden). Nachbarn grüssen sich einmal statt alle zwei Sekunden. Handy quer: Der Spielchat lag über dem Emoji-Knopf, jetzt unten rechts. Weg für weitere Figuren und Spiele: `spiele-dev/bewegungen/README.md`. Bei Max und Mia im Traumhaus sind die Hände mit der Kleidung verwachsen: dafür braucht es zuerst neue Figuren.
+- **Übrige Werkzeuge aus dem Video:** Codex nahm am selben Tag die Relief-Formel von Material Maker ins Traumhaus (#3999). Recast, Jolt und FastNoiseLite liefen im Browser, heute ohne Bedarf; Effekseer braucht einen eigenen WebGL-Bau; Terrain3D, Voxel Tools und Wicked Engine sind nicht für den Browser.
+- **Fällig, braucht das ausdrückliche Ja des Besitzers:** PR #3596, Werte 2027 für Säule 3a und deutschen Verzugszins. Die Rechner zeigen noch 2026.
+- **Ungemessen:** echtes Handy (Ladezeit, Bildrate), die neuen Gesten online mit zwei Geräten.
+- **Lehren:** (1) Gleich aussehen reicht nicht: In der ersten Fassung standen die Teile bei 290 Modellen in anderer Reihenfolge, das Bild war gleich. (2) Ein Werkzeug aus einem Video zuerst an den eigenen Zahlen messen: hier halfen zwei von zehn sofort. (3) Ist eine alte Prüfung rot, sie zuerst auf unverändertem `main` laufen lassen: zwei waren veraltet, die dritte zeigte den verdeckten Knopf am Handy. (4) Die Vorlage «Claude Code Game Studios» aus demselben Video hat im eigenen Vergleich gemessen, dass 30 Planungsdokumente schlechter abschneiden als eine Seite; «Spiel starten und ansehen» zählt.
 **📌 2027-01-01 abends (LuxeStyle, Shop-Sitzung; Grundlage unverändert: «mach weiter bis keine token»; Zweig `claude/shop-ordnung-0101`; Doku `dropship/nachtlauf-2712/README.md` Teil 9 und 10, Übergabe `dropship/UEBERGABE-2712.md`):**
 - **LIVE, zurückgelesen:** 878 Artikel am Foto neu benannt (124, 95 und 659), rund 380 Texte neu, rund 1 400 Artikel in die richtige Kategorie, 46 Auswahllisten ohne Codes, Grösse und Farbe bei 41 Artikeln getrennt, 25 doppelte Artikel zusammengelegt, 9 Ratgeber berichtigt.
 - **Uhren:** 8 435 Fotos auf fremde Figuren geprüft und bereinigt; 17 Texte ohne das Versprechen «kontaktlos bezahlen»; 9 Telefonuhren ohne Angabe zu 4G aus dem Verkauf.
@@ -203,7 +211,7 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
 - **Lehren:** (1) Ein Vergleich «sind das dieselben Fragen?» muss streng sein, wenn ein Ja für beide gilt: zuerst die Gegenprobe mit fast gleichen Fragen. (2) Ein Shopify-Metafeld fasst höchstens 131 072 Byte. (3) Gibt es einen zweiten Helfer, vor einer Frage an den Besitzer seine neueste Datei lesen: Fünf meiner Fragen waren schon erledigt.
 - **Der Zugriff aus dem Konto des Besitzers ist GEMESSEN:** Um 19:09 kamen drei Antworten von seiner Seite im Ordner an. Ja: zwei abgelaufene Facebook-Beiträge ins Archiv, Ja: Regeln Version 3, **Nein: keine Sprechstimme in Marketing-Videos** (`dropship/VIDEO-PRAEFERENZEN.md`).
 **📌 2026-12-26 abends («andere session soll weiter machen speichere»; nur Gedächtnis; Zweig `claude/uebergabe-2612`): Übergabe der Sitzung, die bis 23.12. an Koop, Tempel-Klassiker und Archiv gearbeitet hat. Sie macht hier nicht weiter, jeder darf übernehmen:**
-- **Umleitungsserver für Koop (TURN):** gebaut, wartet auf `TURN_KEY_ID` und `TURN_KEY_API_TOKEN` im Pages-Projekt (Besitzer: «cloudflare später», nicht drängen). Sagt er «Schlüssel ist drin»: nach dem nächsten Deploy `/api/umleitung` messen, Anleitung im Block vom 23.12. mittags.
+- **Umleitungsserver für Koop (TURN):** ERLEDIGT am 30.12.2026, Schlüssel gesetzt und zwischen zwei Cloud-Rechnern in verschiedenen Netzen gemessen (`spiele-dev/koop-team/TURN-STATUS.md`). Offen: zwei echte Handys (WLAN und Mobilnetz).
 - **Bot für das Aufbauspiel in BlueStacks (PR #3446, Entwurf):** wartet darauf, dass der Besitzer in BlueStacks ADB einschaltet; danach nach `bot-last-asylum/README.md` weiter. Die Zeile in `build-pages.sh`, die den Ordner vom Hochladen ausnimmt, muss bleiben.
 - **Index-Liste vom 19.12. (PR #3447, Entwurf):** nicht zusammenführen. Der Zweig trägt auch die Bot-Dateien, der Google-Stand der zehn Seiten war nie gemessen, und seit 26.12. gibt es den neuen Weg (Block darunter).
 - **ElevenLabs:** legt der Besitzer einen neuen Schlüssel als Secret `ELEVENLABS_API_KEY` ab («Schlüssel neu»), kommt er nur mit einem Handstart von `cf-deploy-mainsite.yml` (`einrichten=true`) auf die Seite; danach `/api/gitarre-frage` auf `stimme` prüfen. PR #3562 (Klänge aufnehmen) ist nach «mach keine musik mehr» geschlossen, nicht neu öffnen: Musik und Geräusche macht der Besitzer mit ChatGPT.

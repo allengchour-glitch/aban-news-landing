@@ -41,7 +41,7 @@ new THREE.AnimationMixer(figur).clipAction(clip).play();
 * Die Dateien sind gepackt. Der Lader braucht dafür `setMeshoptDecoder(MeshoptDecoder)`; auf der fertigen Seite ist das schon
   so (`tools/modelle_klein`), lokal den Entpacker von dort laden.
 * Die Bewegung verschiebt auch die Hüfte (`Hips.position`), sonst sässe die Figur in der Luft. Die Höhe der Sitzfläche gehört
-  darum zum Modell: am Bild prüfen. Ihr Mass ist die Beinlänge, nicht die Höhe der Hüfte in der Datei: Bei gebeugten Beinen
+  darum zum Modell: am Bild prüfen. Das Mass dafür ist die Beinlänge, nicht die Höhe der Hüfte in der Datei: Bei gebeugten Beinen
   stand die Figur sonst bis 20 cm im Boden.
 * Für ein Spiel, das nur wenige Bewegungen braucht, die fertigen Daten einbauen (`gesten-bauen.cjs`) statt zehn Dateien zu laden.
 * Zum Überblenden mit dem eigenen Gehen den vorhandenen Weg im Traumhaus nehmen (`animBibAn`, `traumhaus.html`).
