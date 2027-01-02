@@ -121,6 +121,11 @@ export async function zugang(key, holen = fetch) {
     if (Number.isFinite(frei)) kontingent = frei >= 1500 ? 'Kontingent für kurze Unterrichtsansagen verfügbar' :
       frei >= 9 ? 'Kontingent knapp' : 'Kontingent erschöpft';
   }
+  if (abo.status === 401) {
+    const art = (await abo.json().catch(() => null))?.detail?.status;
+    if (['invalid_api_key','missing_permissions','quota_exceeded','detected_unusual_activity','account_disabled'].includes(art))
+      kontingent += ' · ' + art;
+  }
   const stimme = await lese('voices/' + DANIEL);
   return kontingent + ' · ' + (stimme.ok ? 'Daniel verfügbar' : 'Stimmenabfrage HTTP ' + stimme.status);
 }
