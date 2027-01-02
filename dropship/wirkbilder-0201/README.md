@@ -583,3 +583,63 @@ Therapy Belt» (Produktname neben echten physikalischen Angaben) · ein koreanis
 ### Falschtreffer: wieder das Zeitungspapier
 Eine Lidschattenpalette lag auf einer englischen Zeitung. Dieselbe Falle wie der Damenrasierer
 in Runde 11 — das ist damit kein Einzelfall, sondern eine wiederkehrende Bildvorlage.
+
+## ✅ ABGESCHLOSSEN — Runde 13: siebte und letzte Charge, 16 Bilder in 13 Produkten
+`slice(5400,5993)`, die letzten 593 Artikel: **45 Treffer = 7,6 %**, 23 davon mit hartem
+Wort, **alle 33 Bilder einzeln angesehen**, 16 als Treffer beurteilt und gelöst.
+Zurückgelesen: 13 von 13 Produkte «schon erledigt».
+
+**Damit ist der ganze Bereich gemessen: 5 993 von 5 993 Artikeln.**
+
+| Charge | Artikel | Treffer | Quote |
+|---|---:|---:|---:|
+| 1 | 400 | 33 | 8,3 % |
+| 2 | 1 000 | 88 | 8,8 % |
+| 3 | 1 000 | 92 | 9,2 % |
+| 4 | 1 000 | 107 | 10,7 % |
+| 5 | 1 000 | 59 | 5,9 % |
+| 6 | 1 000 | 87 | 8,7 % |
+| 7 | 593 | 45 | 7,6 % |
+| **gesamt** | **5 993** | **511** | **8,5 %** |
+
+Die Hochrechnung «rund 500 Artikel» aus der ersten Stichprobe von 400 trifft es: gezählt
+sind es 511. Gelöst oder beschnitten sind über alle Runden **174 Bilder in 126 Produkten** —
+das sind die Fälle mit hartem Wort, die ich einzeln angesehen und als Treffer beurteilt habe.
+
+### Der schärfste Fall der Charge: Lähmung als Anwendungsgebiet
+Ein Nackenstützkissen (`nackenstutzkissen-mit-massagefunktion-621300`) zeigt eine Tafel
+«Press acupoints» mit vier benannten Akupunkturpunkten, und neben zwei davon steht als
+Anwendungsgebiet **«Paralysis»**, dazu «Relieve cervical soreness» und «Dizziness, pain».
+Ein Kissen, das gegen Lähmung helfen soll. Dieselbe Indikationsliste wie in Runde 10, aber
+mit einer Krankheit, die kein Kosmetikprodukt auch nur erwähnen darf.
+
+### Weitere Treffer
+Reinigungsschwamm mit «Suitable for all skin types, including: Acne, **Dermatitis**,
+**Eczema**» (Hautkrankheiten als Eignung getarnt) · Augenmaske mit «relieve dry eyes, eye
+fatigue, **eye pain** … and other eye problems» · Hals-Gerät mit «**Swollen capillaries**»,
+«accelerate growth and **healing** of skin cells», «Promote **lymphatic drainage**» ·
+Hochfrequenz-Gerät mit Anleitung «Point the electrode to Acne … and start **treatment**»
+samt Vorher-Nachher-Gesicht · Teebaum-Gel mit «**Anti-allergy** and Anti-inflammation» ·
+ein Brauen- und Wimpernserum («REVIVE THERAPY … DEEP NOURISH LONG AND THICK») mit
+Vorher-Nachher-Augen, das auf einer **Mascara**-Seite lag.
+
+### Null-Befund: die Massagegeräte waren sauberer als die Wortsuche meinte
+Fünf der Treffer kamen von einem Schröpfgerät, dessen Bilder «ONE KEY PRESSURE RELIEF» und
+«No pain during use» tragen. Beides beschreibt das **Gerät** (Unterdruck lösen, Anwendung
+tut nicht weh), nicht eine Heilwirkung. Ebenso «Pain index ★★★★★» auf einer Faszienrolle
+(Härtegrad) und «medical alcohol cotton» im Lieferumfang eines Nagelsets.
+→ Fast jedes zweite harte Wort dieser Charge war ein Falschtreffer. Das Verhältnis
+verschlechtert sich, je weiter man von Kosmetik weg ist — ein Vorfilter allein hätte hier
+mehr Schaden angerichtet als Nutzen gestiftet.
+
+### Zwei weitere Artikel für die Packungs-Liste beim Besitzer
+`breylee-teebaum-gel-30g-620800` (Tube trägt «TEA TREE ACNE MARKS GEL») und
+`ingwer-anti-schuppen-shampoo-619300` (Flasche trägt «ANTI-HAIR LOSS SHAMPOO · Promotes
+Hair Growth»). Beides steht auf der **Verpackung**, nicht in einem Overlay — dieselbe
+Produktfrage wie die übrigen Packungs-Artikel, nicht angefasst.
+
+### Stehen geblieben, mit Grund
+Nagellampe mit «Manicurist recommends nail light **therapy** machine» (Aushärten von
+Gellack, keine Gesundheitsaussage; die Fachempfehlung ist unbelegt, aber harmlos) ·
+Hundetragetuch mit «Beauty/**Medical** Assistance» (Tragehilfe zum Tierarzt) ·
+Gesichtsgerät mit «5 COLORS LED **PHOTON THERAPY**» auf der Verpackung.
