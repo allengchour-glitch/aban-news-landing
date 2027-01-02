@@ -1,0 +1,16 @@
+{
+ "stand": "2.1.2027, sechste Charge",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/16809509683591",
+   "handle": "elektrischer-porenreiniger-mit-funf-stufen-205056",
+   "was": "Drei Farbbilder ohne «No more oily acne» und ohne den Werbeaufkleber «buy now get free delivery»",
+   "neu": [
+    {"datei": "bilder/porenreiniger-weiss.jpg", "alt": "Elektrischer Porenreiniger in Weiss", "variante": "gid://shopify/ProductVariant/68583040156039", "ersetzt": "gid://shopify/MediaImage/78671492546951"},
+    {"datei": "bilder/porenreiniger-rosa.jpg", "alt": "Elektrischer Porenreiniger in Rosa", "variante": "gid://shopify/ProductVariant/68583040123271", "ersetzt": "gid://shopify/MediaImage/78671493628295"},
+    {"datei": "bilder/porenreiniger-saphirblau.jpg", "alt": "Elektrischer Porenreiniger in Saphirblau", "variante": "gid://shopify/ProductVariant/68581835243911", "ersetzt": "gid://shopify/MediaImage/78671493693831"}
+   ],
+   "loesen": []
+  }
+ ]
+}
