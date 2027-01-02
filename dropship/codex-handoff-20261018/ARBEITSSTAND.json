@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 567,
-  "updatedAt": "2027-01-02T13:16:59Z",
+  "revision": 568,
+  "updatedAt": "2027-01-02T15:55:51Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -135777,5 +135777,484 @@
     "at": "2027-01-02T13:16:59Z",
     "logCommit": "6dded0aec046c6c3b7aaff7d2e648e3f02fa00f2",
     "notesCommit": "b7166795d878b72cd0aae4e317d43440ef11a73f"
+  },
+  "addendum568": {
+    "run": "R568_20270102",
+    "manual": true,
+    "at": "2027-01-02T15:55:51Z",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "name": "LuxeStyle",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "scope": "Chat nach R567. Enger Nachtrag zur Smartwatch, Verkaufsfrage, Muse, Sieben-Tage-Plan und Musik. Kein zusätzlicher regulärer Lauf und keine Änderung der Befugnisse.",
+    "source": "Chat 02.01.2027 «ja mach die 4 seo felder der smartwatch pro auf deutsch und französisch und mach mit muse weiter, bei woopsocial immer 7 tage voraus jeden tag», «warum keine verkäufe mehr?», «neue musik im momry nebnbei».",
+    "postbox": {
+      "report": {
+        "id": "1j7kPbMj1FDymQHuQDcDfFiPQ_OTwVpUG",
+        "title": "CHATGPT_2027-01-02_1654_an-inhaber_verkaufsfrage-smartwatch-und-musik-r568.md",
+        "url": "https://drive.google.com/file/d/1j7kPbMj1FDymQHuQDcDfFiPQ_OTwVpUG/view",
+        "sha256": "1a8b185acc19882d328009ddf7d1b8f1f0530a592527b1a054788393abddd159",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9"
+      },
+      "muse": {
+        "id": "1S0vgdinUvXmtZPSFi5kEQs6HmdhvZys1",
+        "title": "CHATGPT_2027-01-02_1652_an-muse_mobile-produkte-vor-dem-warenkorb-r568.md",
+        "url": "https://drive.google.com/file/d/1S0vgdinUvXmtZPSFi5kEQs6HmdhvZys1/view",
+        "sha256": "5a43fdfb772d3da3ed6ae9cc0108bbb210e127c067068f3c61777082b5f636ef",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9"
+      },
+      "music": {
+        "id": "1PfkaurW3XhLoCSiL68dFwJ-FrBARSZUj",
+        "title": "CHATGPT_2027-01-02_1652_an-inhaber_morgenlicht-musikentwurf-r568.mp3",
+        "url": "https://drive.google.com/file/d/1PfkaurW3XhLoCSiL68dFwJ-FrBARSZUj/view",
+        "sha256": "6cff9dbab088f0dfa0a405a29a72645596126fe8072f9587fef5a5234827a59b",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9"
+      },
+      "references": [
+        "- CHATGPT_2027-01-02_1412_an-inhaber_smartwatch-pro-vier-suchfelder-r567.md (1c10t8BX1CBGb9oRet2KDtK8GBXp0F0s_)",
+        "- CHATGPT_2027-01-02_1414_an-inhaber_kalender-kaufwege-und-cascade-r567.md (1qUrWDZA3gMGEQkqYtFvg28J9EdOZgQwZ)",
+        "- CHATGPT_2027-01-02_0816_an-inhaber_cargohose-fr-und-hundepullover-r565.md (1Hiu3HQKiztx66m4BGYU4Rbn3BCqXbbrC)",
+        "- MUSE_2027-01-02_0447_antwort-newsletter-fenster-unlesbar.md (1YnIc1W71sQx2yb2ZPMeCTJ-J63f8hdBu)"
+      ],
+      "check": "V3, Inhalt und Elternordner aller drei neuen Dateien zurückgelesen. Eingang bei Muse offen."
+    },
+    "SEO-KAUFWEG": {
+      "watch": {
+        "id": "15411555533185",
+        "variant": "55743294800257",
+        "media": "69547720081793",
+        "sku": "CJ-CJZN169265501AZ",
+        "proof": {
+          "id": "1c10t8BX1CBGb9oRet2KDtK8GBXp0F0s_",
+          "title": "CHATGPT_2027-01-02_1412_an-inhaber_smartwatch-pro-vier-suchfelder-r567.md",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9",
+          "url": "https://drive.google.com/file/d/1c10t8BX1CBGb9oRet2KDtK8GBXp0F0s_/view",
+          "sha256": "830ffc51827318f88d93c26a96c0940b5ef3a9f1c65401a7412a01f25b282a7d"
+        },
+        "base": "2027-01-02T08:52:07Z",
+        "updatedAt": "2027-01-02T15:46:08Z",
+        "urls": {
+          "de": "https://luxestyle.ch/products/smartwatch-pro-1-78-amoled-herzfrequenz-fitness-tracker-bluetooth",
+          "fr": "https://luxestyle.ch/fr/products/smartwatch-pro-1-78-amoled-herzfrequenz-fitness-tracker-bluetooth"
+        },
+        "diff": [
+          {
+            "lang": "de",
+            "field": "meta_title",
+            "old": "Smartwatch Pro 1.78″ AMOLED – Fitness & Herzfrequenz | LuxeStyle",
+            "newval": "Smartwatch Pro mit 1,78-Zoll-Display in Schwarz | LuxeStyle"
+          },
+          {
+            "lang": "de",
+            "field": "meta_description",
+            "old": "Smartwatch Pro mit 1.78″ AMOLED-Display: Herzfrequenz, SpO2, 100+ Sportmodi, Bluetooth-Calling & tagelanger Akku. Gratis-Versand ab CHF 50.",
+            "newval": "Die schwarze Smartwatch Pro hat einen 1,78-Zoll-Touchscreen mit 390 × 450 Pixeln. Mit Gummiarmband, magnetischer Ladestation und Anleitung."
+          },
+          {
+            "lang": "fr",
+            "field": "meta_title",
+            "old": "Smartwatch Pro 1,78″ AMOLED – Fitness & fréquence cardiaque | LuxeStyle",
+            "newval": "Smartwatch Pro noire à écran de 1,78 pouce | LuxeStyle"
+          },
+          {
+            "lang": "fr",
+            "field": "meta_description",
+            "old": "Smartwatch Pro avec écran AMOLED de 1.78″ : fréquence cardiaque, SpO2, plus de 100 modes sport, appels Bluetooth et batterie d’une journée entière. livraison gratuite à partir de CHF 50.",
+            "newval": "Smartwatch Pro noire avec écran tactile de 1,78 pouce (390 × 450 pixels) et bracelet en caoutchouc. Socle de charge magnétique et notice inclus."
+          }
+        ],
+        "status": "Erledigt. Vier beauftragte Felder live, keine Wiederholung.",
+        "before": "Shop und Sprachen, Artikelstand, Varianten, Fotos, Preis, Sperren und vier alte Werte frisch gegen R567 identisch. ACTIVE, CHF 69.90, CONTINUE, untracked.",
+        "shopify": "productUpdate DE. Frischer Quellenabgleich, translationsRegister FR. Beide ohne userErrors. Rücklesung bestätigt beide Sprachpaare, FR SEO aktuell. Übrige abgefragte Werte unverändert.",
+        "storefront": {
+          "withVariant": [
+            {
+              "lang": "de",
+              "fields": [
+                true,
+                true
+              ],
+              "unchanged": true
+            },
+            {
+              "lang": "fr",
+              "fields": [
+                true,
+                true
+              ],
+              "unchanged": true
+            }
+          ],
+          "canonical": [
+            {
+              "lang": "de",
+              "fields": [
+                true,
+                true
+              ],
+              "unchanged": true
+            },
+            {
+              "lang": "fr",
+              "fields": [
+                true,
+                true
+              ],
+              "unchanged": true
+            }
+          ],
+          "evidence": "DE und FR Titel und Meta-Beschreibung stimmen je mit und ohne Variantenparameter. H1, Foto, Preis, ID und aktive Taste unverändert. Google-Übernahme unbekannt. Separater FR-Produkttitel outdated bleibt geschützt."
+        }
+      },
+      "live": "Ausschliesslich vier Suchfelder der Smartwatch Pro."
+    },
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "Nur R567 übernommen. Lückenlos ab Stichtag bis 2027-01-02T13:00:09Z einschliesslich kein neuer qualifizierter Kauf. Kein manueller Bestellabruf.",
+      "queried": false,
+      "filter": "created_at:>'2027-01-02T07:00:18Z' created_at:<='2027-01-02T13:00:09Z'",
+      "checkedThrough": "2027-01-02T13:00:09Z",
+      "nextCreatedAtStrictlyAfter": "2027-01-02T13:00:09Z",
+      "next": "Nur im nächsten regulären Lauf, sofern weiter offen, strikt nach 2027-01-02T13:00:09Z fortsetzen. Frühere Wachen beendet."
+    },
+    "dailyRead": {
+      "localDate": "2027-01-02",
+      "baseline": "R565 bleibt Tagesabruf. Keine Wiederholung von Werbe-, Such-, Flow-, Bestell- oder Kanalstatistik. Neue gezielte ShopifyQL-Sitzungsanalyse auf direkte Inhaberfrage. Heute nicht erneut abfragen.",
+      "source": "ShopifyQL, Schweiz, human, Europe/Zurich",
+      "queries": {
+        "funnel": "FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout, conversion_rate WHERE human_or_bot_session = 'human' AND session_country = 'Switzerland' GROUP BY referrer_source WITH TOTALS, PERCENT_CHANGE SINCE 2026-12-30 UNTIL 2027-01-01 COMPARE TO previous_period ORDER BY sessions DESC LIMIT 15",
+        "browser": "FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout, conversion_rate WHERE human_or_bot_session = 'human' AND session_country = 'Switzerland' AND session_browser_activity = 'detected' GROUP BY referrer_source WITH TOTALS, PERCENT_CHANGE SINCE 2026-12-30 UNTIL 2027-01-01 COMPARE TO previous_period ORDER BY sessions DESC LIMIT 15",
+        "direct": "FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout, conversion_rate WHERE human_or_bot_session = 'human' AND session_country = 'Switzerland' AND referrer_source = 'direct' GROUP BY landing_page_type WITH TOTALS, PERCENT_CHANGE SINCE 2026-12-30 UNTIL 2027-01-01 COMPARE TO previous_period ORDER BY sessions DESC LIMIT 15",
+        "dev": "FROM sessions SHOW sessions, sessions_with_cart_additions, bounce_rate, pageviews_per_session, average_session_duration WHERE human_or_bot_session = 'human' AND session_country = 'Switzerland' AND referrer_source = 'direct' AND landing_page_type = 'Product' GROUP BY session_device_type WITH TOTALS, PERCENT_CHANGE SINCE 2026-12-30 UNTIL 2027-01-01 COMPARE TO previous_period ORDER BY sessions DESC LIMIT 15",
+        "agent": "FROM sessions SHOW sessions, sessions_with_cart_additions, bounce_rate, pageviews_per_session, average_session_duration WHERE human_or_bot_session = 'human' AND session_country = 'Switzerland' AND referrer_source = 'direct' AND landing_page_type = 'Product' AND session_device_type = 'mobile' GROUP BY session_device_browser WITH TOTALS, PERCENT_CHANGE SINCE 2026-12-30 UNTIL 2027-01-01 COMPARE TO previous_period ORDER BY sessions DESC LIMIT 15",
+        "paths": "FROM sessions SHOW sessions, sessions_with_cart_additions, bounce_rate, pageviews_per_session, average_session_duration WHERE human_or_bot_session = 'human' AND session_country = 'Switzerland' AND referrer_source = 'direct' AND landing_page_type = 'Product' AND session_device_type = 'mobile' GROUP BY landing_page_path WITH TOTALS SINCE 2026-12-30 UNTIL 2027-01-01 ORDER BY sessions DESC LIMIT 5"
+      },
+      "counts": [
+        "sessions",
+        "sessions_with_cart_additions",
+        "sessions_that_reached_checkout",
+        "sessions_that_completed_checkout"
+      ],
+      "current": {
+        "range": "2026-12-30/2027-01-01",
+        "values": [
+          2272,
+          3,
+          1,
+          0
+        ]
+      },
+      "previous": {
+        "range": "2026-12-27/2026-12-29",
+        "values": [
+          1761,
+          5,
+          3,
+          1
+        ]
+      },
+      "referrers": [
+        [
+          "direct",
+          "1959",
+          "2",
+          "0",
+          "0",
+          "1453",
+          "4",
+          "2",
+          "1"
+        ],
+        [
+          "social",
+          "298",
+          "0",
+          "0",
+          "0",
+          "274",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "search",
+          "14",
+          "1",
+          "1",
+          "0",
+          "32",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "agentic",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "unknown",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ]
+      ],
+      "directMobileProduct": {
+        "session_device_type": "mobile",
+        "sessions": "1915",
+        "sessions_with_cart_additions": "0",
+        "bounce_rate": "0.9932114882506528",
+        "pageviews_per_session": "1.0078328981723237",
+        "average_session_duration": "3.5028720626631853",
+        "comparison_sessions__previous_period": "1409",
+        "comparison_sessions_with_cart_additions__previous_period": "1",
+        "comparison_bounce_rate__previous_period": "0.9801277501774308",
+        "comparison_pageviews_per_session__previous_period": "1.0376153300212918",
+        "comparison_average_session_duration__previous_period": "11.547196593328602"
+      },
+      "browserActivityComparisonMatches": true,
+      "browsers": [
+        [
+          "Chrome Mobile WebView",
+          "726"
+        ],
+        [
+          "Mobile Safari",
+          "684"
+        ],
+        [
+          "Snapchat",
+          "312"
+        ],
+        [
+          "WeChat Browser",
+          "162"
+        ],
+        [
+          "Chrome Mobile",
+          "29"
+        ],
+        [
+          "Samsung Internet",
+          "1"
+        ],
+        [
+          "Facebook",
+          "1"
+        ]
+      ],
+      "topPathMax": 4,
+      "finding": "506 der 511 zusätzlichen Sitzungen rechnerisch bei mobilen Direkteinstiegen auf Produkte. Dort 0 Warenkorbzugaben, 99,32 % Absprünge, 3,50 s. Stärkster Hinweis vor Warenkorb, Ursache offen. Sehr wenige Abschlussereignisse über Neujahr. Keine Bestell- oder Anzeigenzuordnung.",
+      "prior": "R565 Meta Cargohose 9 Linkklicks und 4 erfasste Zielseitenaufrufe, separater Zeitraum.",
+      "mobileHTML": [
+        {
+          "path": "/products/herren-buttonhemd-casual-outdoor-607400",
+          "final": "https://luxestyle.ch/products/herren-buttonhemd-casual-outdoor-607400",
+          "code": 200,
+          "title": [
+            "Kurzarmhemd für Herren mit goldfarbenem Linienmuster"
+          ],
+          "price": [
+            "18.90"
+          ],
+          "currency": [
+            "CHF"
+          ],
+          "form": [
+            "68437914386823"
+          ],
+          "button": [
+            "In den Warenkorb legen"
+          ],
+          "media": [
+            "78409076769159"
+          ]
+        },
+        {
+          "path": "/fr/products/helle-sandalen-mit-zehenkappe-und-lochmuster-616900",
+          "final": "https://luxestyle.ch/fr/products/helle-sandalen-mit-zehenkappe-und-lochmuster-616900",
+          "code": 200,
+          "title": [
+            "Helle Sandalen mit Zehenkappe und Lochmuster"
+          ],
+          "price": [
+            "31.90"
+          ],
+          "currency": [
+            "CHF"
+          ],
+          "form": [
+            "56138539729281"
+          ],
+          "button": [
+            "Ajouter au panier"
+          ],
+          "media": [
+            "70597830246785"
+          ]
+        },
+        {
+          "path": "/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471154049",
+          "final": "https://luxestyle.ch/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471154049",
+          "code": 200,
+          "title": [
+            "Herren-Cargohose mit Beintaschen und Bündchen, Schwarz"
+          ],
+          "price": [
+            "44.90"
+          ],
+          "currency": [
+            "CHF"
+          ],
+          "form": [
+            "55802471154049"
+          ],
+          "button": [
+            "In den Warenkorb legen"
+          ],
+          "media": [
+            "69684583039361"
+          ]
+        }
+      ],
+      "next": "Muse Runde 1 gemäss Postfach. Browser bei 0/5/12 s, keine echte Warenkorbaktion. FR-Sandalen mit deutschem Titel. Keine weitere Änderung."
+    },
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "connected": [
+        [
+          "FACEBOOK",
+          "210009373085270016",
+          "LuxeStyle CH",
+          "1049840534888592"
+        ],
+        [
+          "INSTAGRAM",
+          "210008673651523584",
+          "luxestyle.ch",
+          "29462330360075408"
+        ],
+        [
+          "PINTEREST",
+          "210009039914926080",
+          "luxestyleCH",
+          "1111333782956748766"
+        ],
+        [
+          "THREADS",
+          "210009771783225344",
+          "luxestyle.ch",
+          "29590745807218689"
+        ],
+        [
+          "TIKTOK",
+          "210008200345288704",
+          "luxestyle.ch",
+          "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon"
+        ]
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt, keine Prüfung einer Auslieferung möglich.",
+      "horizon": "Bis 09.01.2027 einschliesslich Zürich",
+      "compared": "39 Kanalbeiträge gegen R567 anhand Projekt, Konto, Kanal, IDs, Zustellstatus und Termin identisch. 4 PUBLISHED, 27 DRAFT, 8 künftige Termine am 04. und 08.01. je 11 Uhr auf IG, FB, PIN und Threads.",
+      "uncoveredByWoop": "IG, FB, PIN 03./05./06./07./09. Threads zusätzlich 02.01., TikTok alle 02.–09.01. YouTube fehlt. Keine Aussage über freie externe Fenster.",
+      "external": "Metricool lux fordert erneut Anmeldung. R564 für fünf R563-Texte, Sperre durch fehlende historische Gegenprobe. Runde 2 an Muse 1SDnsSSbXpolDrZrC4-gn2fqyN3EqW8fG offen, kein dritter Auftrag. Kein Ersatz und kein erneuter Versand.",
+      "sourcesComparedTo567": [
+        [
+          "dropship/METRICOOL-HALTEN.txt",
+          "caef8e7ef294621a772284e800d4bb79061ebbaf",
+          true
+        ],
+        [
+          "dropship/_vorlauf_plan.json",
+          "ab7b4206520374fe76bb0c5dfc43126196be283e",
+          false
+        ],
+        [
+          "automation/data/vorlauf_regeln.json",
+          "7ea43db17a30a0fb9e18d6d288a5bc449b3d56dd",
+          true
+        ],
+        [
+          "dropship/_vorlauf_log.tsv",
+          "252b6319416ce34630cbec99f8c5dbacc16e5667",
+          false
+        ]
+      ],
+      "altplan": "02.01. 15:30:32Z. Die 88 bisherigen Schlüssel, Zeiten und ID-Listen unverändert. 09.01. Pinterest 14.40 Zürich reserviert ohne ID und YouTube 16.05 ID 499645725, PID 16775652770183 neu im alten Plan. Steppjacke ohne direkten Treffer in WoopSocial. Keine externe Bestätigung oder Freigabe.",
+      "externalNew": {
+        "basis_utc": "2027-01-09T15:05:00Z",
+        "format": "youtube",
+        "grund": "",
+        "handle": "kurze-steppjacke-mit-webpelzkragen-625100",
+        "handles": [
+          "kurze-steppjacke-mit-webpelzkragen",
+          "kurze-steppjacke-mit-webpelzkragen-625100",
+          "pid:16775652770183"
+        ],
+        "letzter_versuch": "2027-01-02T15:30:13Z",
+        "mc_ids": [
+          499645725
+        ],
+        "reserviert_um": "2027-01-02T15:30:13Z",
+        "status": "geplant",
+        "termin_utc": "2027-01-09T15:05:00Z",
+        "versuche": 1
+      },
+      "automation": "6ad336cc3a388191bc05642ef858af99 aktiv 08/14/19 Zürich. Unverändert."
+    },
+    "music": {
+      "name": "Morgenlicht",
+      "status": "Eigenständiger interner Hörentwurf auf Chatbitte, keine Einsatz- oder Hörfreigabe, keine Ausspielung.",
+      "bpm": 90,
+      "durationDecodedSeconds": 18,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "LUFS": -16,
+      "dbTPmp3": -6.56,
+      "mp3kbps": 256,
+      "proof": {
+        "id": "1PfkaurW3XhLoCSiL68dFwJ-FrBARSZUj",
+        "title": "CHATGPT_2027-01-02_1652_an-inhaber_morgenlicht-musikentwurf-r568.mp3",
+        "url": "https://drive.google.com/file/d/1PfkaurW3XhLoCSiL68dFwJ-FrBARSZUj/view",
+        "sha256": "6cff9dbab088f0dfa0a405a29a72645596126fe8072f9587fef5a5234827a59b",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9"
+      },
+      "WAV24sha256": "874e4f8329ffb7f96caf38e32515b6520d21c3dddb6e6d1bb8539551f3a7ecd2",
+      "cues": "Lokal synthetisiert. E-Piano, vier Glastöne, Beat ab 2,67 s, Motiv mit Oktave ab 8 s, Schlussakkord ab 16 s. Keine Stimme, keine Fremdsamples und keine Credits.",
+      "calendar": "R509, 12 Stücke für 2027, 36 MP3-Fassungen. Januar «Kiesel», Glitch-Pop 90 BPM für Gadgets, unverändert.",
+      "packSha256": "d9980ffe223261dcd2affd2f81943f3de2a4d6fa8a8ea2199868783fb77338a4",
+      "guard": "R500 interne Werbung unverändert. Cascade luxe_cascade_creolen_20261122 bleibt gesperrt. Nur R498 Suno A «Licht auf Gold», 18 s, erneut geprüft def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b. Keine Zuweisung von Morgenlicht."
+    },
+    "KATALOG_66486_20261230": "Unverändert R567. Nächster regulärer Lauf Paket 42, neue Eingänge ab 110 zuerst prüfen.",
+    "newSchedules": 0,
+    "newPublications": 0,
+    "adsChanges": 0,
+    "workflowChanges": 0,
+    "serverChanges": 0,
+    "next": "19 Uhr regulär. R567 offene Fälle weiterführen. Vier Suchfelder erledigt. Keine doppelte Abfrage, kein zusätzlicher Auftrag an Claude, Rückgabe erst im letzten regulären Lauf der Vertretung.",
+    "logCommit": "4218a670463be8d6d93dedb610f2a9253ac3c11d",
+    "notesCommit": "d8e9b34fbaf2885c0c98448e3204c1f13c99fef0"
   }
 }
