@@ -76,10 +76,11 @@ function kopf(zustand,titel,detail=runde(),satz=''){
  text('Zustand',zustand);text('Lektion',detail);text('Titel',titel);text('Text',satz);
 }
 function knopf(label,extras=false){
- const neu=!fortgesetzt&&ansicht==='start';
- root.classList.toggle('anfang',neu);
- el('Einfach').hidden=laeuft||endlos;
- text('Einfach',neu&&startschritt()?'Weiter bei Schritt '+(startschritt()+1):'Schritt für Schritt');
+ const start=ansicht==='start',aktuell=passendeStelle();
+ const index=einzelEm()?startschritt():aktuell?.art==='einzeln'?aktuell.index:null;
+ root.classList.toggle('anfang',start&&!endlos&&startwahl()==='einzeln');
+ el('Einfach').hidden=laeuft||endlos&&!start;
+ text('Einfach',index!=null&&(index>0||aktuell?.art==='einzeln')?'Weiter bei Schritt '+(index+1):'Schritt für Schritt');
  el('Langsam').hidden=!laeuft||!['lernen','wiederholen','wechsel','vertiefen','ganz'].includes(ansicht);
  el('Start').querySelector('span').textContent=label;
  el('Start').querySelector('use').setAttribute('href',laeuft?'#stop':'#play');
@@ -104,11 +105,13 @@ function mikroText(){
    !mikro?'Ohne Mikrofon · einschalten':laeuft?'Ohne Auswertung · Mikrofon wählen':'Mit Mikrofon · dein Ton bleibt hier';
 }
 function position(){return {kurs,takt,bpm,lektionNr}}
+function kursdaten({kurs,takt,bpm,lektionNr}){
+ const {title,chords,pattern,eigen,n,kapo,et,pruefung,bpm:ziel}=kurs;
+ return {kurs:{title,chords,pattern,eigen,n,kapo,et,pruefung,bpm:ziel},takt,bpm,lektionNr};
+}
 function packen(){
  // Die kurze Nachübung verändert den Lernstand, aber nie das Lesezeichen.
- const {kurs,takt,bpm,lektionNr}=rueckkehr||position();
- const {title,chords,pattern,eigen,n,kapo,et,pruefung,bpm:ziel}=kurs;
- return {...stand,kurs:{title,chords,pattern,eigen,n,kapo,et,pruefung,bpm:ziel},takt,bpm,lektionNr};
+ return {...stand,...kursdaten(rueckkehr||position())};
 }
 function merken(key,wert){
  let ok=false;
@@ -118,27 +121,97 @@ function merken(key,wert){
  }
  return ok;
 }
-function speichern(){
+function speichern(art,index){
  fortgesetzt=true;
+ stelleMerken(art,index);
  if(!merken(speicher,JSON.stringify(packen())))hinweis('Dein Browser speichert diese Stunde nur bis zum Schliessen.')
 }
-function laden(d){
+function lesePosition(d){
  const k=d?.kurs;
  if(!k||typeof k.title!=='string'||k.title.length>84||!k.title.trim()||!Object.hasOwn(P.muster,k.pattern)||
    !Array.isArray(k.chords)||!zahl(k.chords.length,1,32)||!k.chords.every(a=>typeof a==='string'&&Object.hasOwn(P.tab,a))||
    (k.eigen!==undefined&&(typeof k.eigen!=='string'||!/^(?=.*[DU])[.DU]{8}$/.test(k.eigen)))||
    (k.kapo!==undefined&&!zahl(k.kapo,0,11))||!zahl(k.bpm,40,156)||!zahl(d.bpm,40,156)||!zahl(d.takt,0,k.chords.length-1)||
-   !zahl(d.runden,0,1e7)||!zahl(d.sauber,0,d.runden)||!zahl(d.lektionNr,0,P.anzahl-1)||
-   !Array.isArray(d.tage)||d.tage.length>366||!d.tage.every(v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)))return false;
+   !zahl(d.lektionNr,0,P.anzahl-1))return false;
  const et=FokusMeister.finde(k.et);
  if(k.et!==undefined&&(!et||k.chords.length!==2||d.takt!==0))return false;
  const neu=et?FokusMeister.lehrgang(et,k.chords,k.kapo,k.pruefung===true):zahl(k.n,0,P.anzahl-1)?P.lektion(k.n):P.lieder.find(l=>l.title===k.title)||
    {title:k.title,chords:k.chords.slice(),kapo:k.kapo,bpm:k.bpm,pattern:k.pattern,eigen:k.eigen};
  if(d.takt>=neu.chords.length)return false;
- kurs=neu;
+ return {kurs:neu,takt:d.takt,bpm:d.bpm,lektionNr:d.lektionNr};
+}
+function laden(d){
+ const pos=lesePosition(d);
+ if(!pos||!zahl(d.runden,0,1e7)||!zahl(d.sauber,0,d.runden)||
+   !Array.isArray(d.tage)||d.tage.length>366||!d.tage.every(v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)))return false;
+ ({kurs,takt,bpm,lektionNr}=pos);
  stand={tage:[...new Set(d.tage)],runden:d.runden,sauber:d.sauber};
- takt=d.takt;bpm=d.bpm;lektionNr=d.lektionNr;fortgesetzt=true;
+ fortgesetzt=true;
  return true;
+}
+// Das Lesezeichen kennt die letzte Übeart und den genauen Anschlag.
+// Ein früheres Stück bringt nie alte Messwerte ins aktive Profil zurück.
+const verlaufKey=speicher+'.stellen';
+const startarten={zuletzt:'Wie zuletzt',einzeln:'Schritt für Schritt',takt:'Im Takt',echo:'Hören & nachspielen'};
+let stellen=[],startart='zuletzt';
+function stueckId(k){
+ return JSON.stringify([k.n,k.et,k.title,k.pattern,k.chords,k.kapo||0,k.eigen,!!k.pruefung]);
+}
+function einzelEm(k=kurs){
+ return !k.kapo&&!k.wechsel&&k.pattern==='einmal'&&k.chords.length===1&&k.chords[0]==='Em';
+}
+function passendeStelle(){
+ return stellen.find(s=>s.takt===takt&&stueckId(s.kurs)===stueckId(kurs));
+}
+function startwahl(){
+ if(startart!=='zuletzt')return startart;
+ return fortgesetzt?passendeStelle()?.art||'takt':'einzeln';
+}
+function gueltigeStelle(d){
+ const p=lesePosition(d);
+ if(!p)return null;
+ const {kurs:k,takt:t,bpm:tempo}=p;
+ if(d.art==='einzeln'){
+   const anzahl=einzelEm(k)?4:k.et?FokusEtueden.plan(FokusMeister.finde(k.et),k.chords,tempo).hits.length:P.plan(k,t,tempo).hits.length;
+   if(zahl(d.index,0,anzahl-1))return {...p,art:d.art,index:d.index};
+ }
+ return {...p,art:d.art==='echo'&&!k.pruefung?'echo':'takt'};
+}
+function stellenLaden(){
+ try{
+   const liste=JSON.parse(localStorage.getItem(verlaufKey));
+   if(Array.isArray(liste))stellen=liste.slice(0,4).map(gueltigeStelle).filter(Boolean);
+ }catch{}
+}
+function stelleMerken(art,index){
+ if(rueckkehr||kurs.wechsel)return;
+ const vorher=passendeStelle();
+ const eintrag={...position(),art:art||vorher?.art||'takt',index:art?index:vorher?.index};
+ const id=stueckId(kurs);
+ stellen=[eintrag,...stellen.filter(s=>stueckId(s.kurs)!==id)].slice(0,4);
+ const daten=stellen.map(s=>({...kursdaten(s),art:s.art,index:s.index}));
+ if(!merken(verlaufKey,JSON.stringify(daten)))hinweis('Das Lesezeichen bleibt nur für diese Sitzung.');
+}
+function positionText(s){
+ const teile=[];
+ if(!s.kurs.et&&s.kurs.chords.length>1)teile.push('Takt '+(s.takt+1)+' von '+s.kurs.chords.length);
+ if(s.art==='einzeln')teile.push('Schritt '+(s.index+1));
+ if(s.art==='echo')teile.push('Hören & nachspielen');
+ return teile.join(' · ');
+}
+function fruehereStellen(){
+ return stellen.filter(s=>stueckId(s.kurs)!==stueckId(kurs)).slice(0,3).map(s=>({
+   titel:s.kurs.title,
+   info:[positionText(s),s.bpm+' BPM'].filter(Boolean).join(' · '),
+   waehlen:()=>{
+     if(schritte)schrittEnde();
+     ende();filmZu();fenster.close();wunschfeld(false);
+     ({kurs,takt,bpm,lektionNr}=s);
+     speichern(s.art,s.index);
+     startseite();
+     if(s.art==='einzeln')schrittStart(einzelEm(),true,s.index);
+   }
+ }));
 }
 function messen(ok){
  const jetzt=new Date(),tag=new Date(jetzt-jetzt.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -188,11 +261,12 @@ function pause(){
  knopf('Weiterüben',true);
 }
 function startseite(){
- ende();ansicht='start';endlos=false;
+ ende();ansicht='start';endlos=startwahl()==='echo'&&!kurs.pruefung;
  bild.griff(P.istBeat(kurs.pattern)?'M':kurs.chords[takt]);
  if(fortgesetzt)kopf('Gitarrenlehrer',kurs.title,kurs.kapo||kurs.et?kurzstand():'Weiter bei Takt '+(takt+1)+' · '+bpm+' BPM');
  else kopf('Gitarrenlehrer','Dein erster Griff','E-Moll · 4 kleine Schritte','Ich zeige dir jede Bewegung und warte auf dich.');
- knopf(fortgesetzt?'Weiterüben':'Im Takt üben');
+ if(endlos)text('Text','Daniel spielt vor. Nach zwei Klicks bist du dran. Diese Stelle wiederholt sich bis zur Pause.');
+ knopf(endlos?'Hören & nachspielen':fortgesetzt&&startwahl()!=='einzeln'?'Weiterüben':'Im Takt üben');
 }
 function bereit(){
  const p=Sound.unlock();
@@ -438,32 +512,47 @@ function einzelnStop(){
 }
 function schrittEnde(fertig=false){
  if(!schritte)return;
- const {start,anfang}=schritte;
+ const {start,anfang,merken}=schritte;
  einzelnStop();schritte=null;bild.markiere(null);
  root.classList.remove('einzeln','bereit');
  el('Beenden').hidden=el('Schritte').hidden=true;
  bild.griff(P.istBeat(kurs.pattern)?'M':kurs.chords[takt]);
  if(fertig&&anfang)try{localStorage.removeItem(lernort)}catch{}
+ if(fertig&&merken)stelleMerken('takt');
  if(start)startseite();else pause();
  if(fertig)text('Text',anfang?'Dein erster Griff ist E-Moll. Du kannst ihn noch einmal langsam oder im Takt üben.':'Jetzt kannst du die Stelle wieder im Takt üben.');
  el('Start').focus({preventScroll:true});
 }
-function schrittStart(anfang=false,still=false){
+function schrittStart(anfang=false,still=false,index){
  const start=ansicht==='start';
  const wechsel=kurs.wechsel;
+ const merken=fortgesetzt&&!rueckkehr&&!wechsel&&(!anfang||einzelEm());
+ const alt=merken?passendeStelle():null;
+ const taktweise=merken&&!anfang&&!kurs.et&&kurs.chords.length>1;
  const plan=anfang?null:kurs.et?meisterPlan():wechsel?P.plan(kurs,0,bpm,2):uebeplan();
  if(plan&&!plan.hits.length){hinweis('In diesem Takt gibt es keinen Anschlag.');return}
  const kapo=anfang?0:kurs.kapo||0;
  const folge=anfang?anfangsfolge():plan.hits.map(einzelschlag);
  ende();filmZu();fenster.close();wunschfeld(false);
- schritte={anfang,start,folge,kapo,spielt:false};
+ endlos=false;
+ schritte={anfang,start,folge,kapo,spielt:false,merken,taktweise};
  ansicht='einzeln';root.classList.add('einzeln');
  el('Beenden').hidden=el('Schritte').hidden=false;
- schrittZeigen(anfang?startschritt():0,still);
+ const von=index??(anfang?startschritt():alt?.art==='einzeln'?alt.index:0);
+ schrittZeigen(zahl(von,0,folge.length-1)?von:0,still);
 }
 async function schrittZeigen(i,still=false,nurTon=false){
  if(!schritte)return;
  const s=schritte,{folge,anfang}=s;
+ if(s.taktweise&&((i===folge.length&&takt+1<kurs.chords.length)||(i===-1&&takt>0))){
+   const richtung=i<0?-1:1;
+   takt+=richtung;
+   const naechste=uebeplan().hits.map(einzelschlag);
+   if(!naechste.length){takt-=richtung;hinweis('In diesem Takt gibt es keinen Anschlag.');return}
+   s.folge=naechste;
+   const j=richtung===1?0:naechste.length-1;
+   speichern('einzeln',j);return schrittZeigen(j,still);
+ }
  if(i===folge.length){schrittEnde(true);return}
  if(!folge[i])return;
  einzelnStop();
@@ -471,6 +560,7 @@ async function schrittZeigen(i,still=false,nurTon=false){
  const wiederholen=anfang&&(i===1||i===2)&&i===s.i&&!nurTon;
  s.i=i;
  if(anfang&&!still)try{localStorage.setItem(lernort,String(i))}catch{}
+ if(s.merken&&!still)stelleMerken('einzeln',i);
  root.classList.toggle('bereit',still);
  const kamera=ton.chord==='A2'||anfang&&i===2?'links':'rechts';
  const hand=ton.schlag?'M':ton.chord;
@@ -479,11 +569,11 @@ async function schrittZeigen(i,still=false,nurTon=false){
    s.abgehoben=hand;bild.griff(folge[i-1].ton.chord);
  }else bild.griff(hand);
  bild.kamera(kamera);
- kopf(still?'In deinem Tempo':'Ich zeige es dir',titel,(s.kapo?'Kapo '+s.kapo+' · ':'')+'Schritt '+(i+1)+' von '+folge.length,satz);
+ kopf(still?'In deinem Tempo':'Ich zeige es dir',titel,(s.kapo?'Kapo '+s.kapo+' · ':'')+(s.taktweise?'Takt '+(takt+1)+' · ':'')+'Schritt '+(i+1)+' von '+folge.length,satz);
  el('Fortschritt').style.width=(i+1)/folge.length*100+'%';
  schrittbild(ton);
- el('Zurueck').disabled=i===0;
- text('Vor',i===folge.length-1?'Fertig':'Weiter');
+ el('Zurueck').disabled=i===0&&!(s.taktweise&&takt>0);
+ text('Vor',i<folge.length-1?'Weiter':s.taktweise&&takt+1<kurs.chords.length?'Takt '+(takt+2):'Fertig');
  text('Zeigen',still?'Zeig es mir':'Stopp');
  el('Tonprobe').hidden=!ton.griff;
  el('Tonprobe').disabled=!still;
@@ -935,6 +1025,8 @@ async function starten(modus='lernen',daten){
    bpm=automatik?tempo(ziel.bpm-6):ziel.bpm;
  }
  endlos=modus==='wiederholen';
+ // Auch beim sofortigen Wechsel zu „Zu schnell?“ die richtige Übung kennen.
+ if(!rueckkehr&&['lernen','wiederholen','vertiefen'].includes(modus))speichern(endlos?'echo':'takt');
  ansicht=modus;laeuft=true;knopf('Pause',true);
  kopf('Deine Stunde',kurs.title);
  try{
@@ -954,14 +1046,14 @@ async function starten(modus='lernen',daten){
    let fazit='';
    if(modus==='wechsel')fazit=await wechselUeben(n,bericht);
    else if(modus==='vertiefen'){
-     speichern();fazit=await erklaeren(n);
+     fazit=await erklaeren(n);
    }else if(modus==='begriff'){
      kopf('Guitar English',daten[0],'Englisch hören');
      await sag(n,daten[0],'englisch');
      kopf('Daniel erklärt',daten[0],'Auf Deutsch');
      await sag(n,daten[1]);fazit=daten.join(' · ');
    }else if(endlos){
-     speichern();await hoerenSpielen(n);
+     await hoerenSpielen(n);
    }else if(modus==='idee'){
      if(ohr.aktiv){
        kopf('Deine Idee','Spiel mir einen Takt vor','Ein Griff · sechs Sekunden');
@@ -986,7 +1078,6 @@ async function starten(modus='lernen',daten){
      text('Text',kurs.et?FokusMeister.finde(kurs.et).ziel:erklaerung());
      await spielen(n,kurs.et?meisterPlan():P.plan(kurs,0,bpm,kurs.chords.length),'lehrer');
    }else{
-     speichern();
      if(daten?.ziel)await einstieg(n,daten.ziel);
      const sofort=!!(daten?.sofort||daten?.ziel);
      fazit=kurs.et?await meistern(n,bericht,sofort):await stunde(n,bericht,sofort);
@@ -1185,7 +1276,11 @@ function paar(nurStand=false){
  fenster.close();
  // Der Einstieg hat noch kein Takt-Lesezeichen. Ein importierter Schritt
  // lässt den schon vorhandenen Song und seine Messungen unangetastet.
- const exportieren=()=>fortgesetzt?packen():{ersterGriff:startschritt()};
+ const exportieren=()=>{
+   if(!fortgesetzt)return {ersterGriff:startschritt()};
+   const aktuell=passendeStelle();
+   return aktuell&&aktuell.art!=='takt'?{...packen(),art:aktuell.art,index:aktuell.index}:packen();
+ };
  FokusPaar.open({video:el('Spiegel'),nurStand,exportieren,importieren:d=>{
     if(zahl(d?.ersterGriff,0,3)&&!d.kurs){
       localStorage.setItem(lernort,String(d.ersterGriff));
@@ -1194,7 +1289,9 @@ function paar(nurStand=false){
     }
     if(!laden(d))return false;
     if(schritte)schrittEnde();
-    speichern();startseite();return true;
+    const punkt=gueltigeStelle(d);
+    if(einzelEm()&&punkt.art==='einzeln')merken(lernort,String(punkt.index));
+    speichern(punkt.art,punkt.index);startseite();return true;
  }});
  if(window.FokusPortabel)document.getElementById('fpZwei').hidden=true;
 }
@@ -1213,20 +1310,22 @@ function zeigeProfil(neu=false){
  if(laeuft||aufnahme)pause();
  filmZu();FokusPaar.close();fenster.close();
  const einsteiger=schritte?.anfang||!fortgesetzt;
- const schritt=schritte?.anfang?schritte.i:startschritt();
+ const aktuell=passendeStelle();
+ const schritt=schritte?.i??(einsteiger?startschritt():aktuell?.index);
  const stelle=einsteiger?'Erster Griff · Schritt '+(schritt+1)+' von 4':
-   kurs.title+(kurs.chords.length>1&&!kurs.et?' · Takt '+(takt+1)+' von '+kurs.chords.length:'');
+   [kurs.title,positionText(aktuell||position())].filter(Boolean).join('\n');
  const tage=stand.tage.length;
- const messung=stand.runden?((tage?tage+(tage===1?' Übungstag':' Übungstage')+' · ':'')+
-   stand.sauber+' von '+stand.runden+' Runden im Ziel'):(einsteiger?'E-Moll in deinem Tempo':'Dein Übetempo liegt bei '+bpm+' Schlägen pro Minute.');
- const fortfahren=einsteiger&&!schritte;
+ const messung=stand.runden?((tage?tage+(tage===1?' Übungstag':' Übungstage')+' mit Messung · ':'')+
+   stand.sauber+' von '+stand.runden+' Runden im Ziel'):(einsteiger?'E-Moll in deinem Tempo':'Dein Tempo · '+bpm+' BPM');
+ const fortfahren=!schritte&&(einsteiger||aktuell?.art==='einzeln');
  window.Schueler?.oeffnen(neu,{
-   stelle,messung,aktion:fortfahren?(schritt?'Weiter bei Schritt '+(schritt+1):'Ersten Griff lernen'):'Zurück zu Daniel',
-   weiter:fortfahren?()=>schrittStart(true,true):null,sichern:()=>paar(true)
+   stelle,messung,tage:stand.tage,verlauf:fruehereStellen(),
+   aktion:fortfahren?(einsteiger&&!schritt?'Ersten Griff lernen':'Weiter bei Schritt '+(schritt+1)):'Zurück zu Daniel',
+   weiter:fortfahren?()=>schrittStart(einsteiger||einzelEm(),true,schritt):null,sichern:()=>paar(true)
  });
 }
 function speichernOptionen(){
- const daten={wiederholungen,emZeige,stimmId,befehlssprache,kamera,automatik,startTempo};
+ const daten={wiederholungen,emZeige,stimmId,befehlssprache,kamera,automatik,startTempo,startart};
  if(!merken(speicher+'.unterricht',JSON.stringify(daten)))hinweis('Diese Einstellungen gelten bis zum Schliessen.');
 }
 function fingersatz(mitZeige){
@@ -1356,7 +1455,7 @@ function tempoOptionen(){
    if(!fortgesetzt&&kurs.n===0){
      startTempo=bpm;speichernOptionen();
    }else speichern();
-   if(ansicht==='pause'||fortgesetzt)text('Lektion',kurzstand());
+   if(!schritte&&(ansicht==='pause'||fortgesetzt))text('Lektion',kurzstand());
  }
  regler.oninput=()=>setzen(regler.valueAsNumber);
  anzeigen();
@@ -1366,6 +1465,14 @@ function tempoOptionen(){
     wiederholungen=v;speichernOptionen();
  });
  griffwahl();
+ const label=element('label','So möchte ich starten');label.htmlFor='fStartart';
+ const art=element('select','');art.id='fStartart';
+ for(const [k,t] of Object.entries(startarten))art.add(new Option(t,k));
+ art.value=startart;
+ art.onchange=()=>{
+   startart=art.value;speichernOptionen();
+   if(ansicht==='start')startseite();
+ };
 }
 function kameraOptionen(){
  optionen('Ansicht & Kamera',()=>menue());
@@ -1604,8 +1711,8 @@ function unterbrechen(){
  // Der Dateiwähler kann die Seite auf Android vorübergehend ausblenden.
  if(!document.querySelector('#fpDateien[open]')||!el('Spiegel').hidden)FokusPaar.close();
 }
-function inRuhe(){
- schrittStart(!kurs.kapo&&kurs.pattern==='einmal'&&kurs.chords[takt]==='Em'&&!kurs.wechsel);
+function inRuhe(still=false){
+ schrittStart(einzelEm(),still===true);
 }
 el('Einfach').onclick=el('Langsam').onclick=inRuhe;
 el('Beenden').onclick=()=>schrittEnde();
@@ -1625,7 +1732,7 @@ el('Weiter').onclick=()=>{if(rueckkehr)pause();else weiter();starten()};
 el('Nochmal').onclick=()=>{
  if(!endlos)starten('wiederholen');
  else if(laeuft)starten('lernen',{sofort:true});
- else{endlos=false;pause()}
+ else{endlos=false;stelleMerken('takt');pause()}
 };
 function stimmschalter(){
  el('Stimme').setAttribute('aria-pressed',String(ansage));
@@ -1642,6 +1749,7 @@ try{
  mikro=localStorage.getItem(speicher+'.mikro')!=='false';
  const optionen=JSON.parse(localStorage.getItem(speicher+'.unterricht'));
  if(zahl(optionen?.startTempo,40,156))bpm=startTempo=optionen.startTempo;
+ if(typeof optionen?.startart==='string'&&Object.hasOwn(startarten,optionen.startart))startart=optionen.startart;
  if([1,2,3,5].includes(optionen?.wiederholungen))wiederholungen=optionen.wiederholungen;
  emZeige=optionen?.emZeige===true;
  if(typeof optionen?.stimmId==='string'&&optionen.stimmId.length<=512)stimmId=optionen.stimmId;
@@ -1705,6 +1813,7 @@ window.addEventListener('keydown',e=>{
  if(e.target.closest('#fokus')||e.target===document.body)e.stopPropagation();
 },true);
 try{laden(JSON.parse(localStorage.getItem(speicher)))}catch{}
+stellenLaden();
 const nav=document.querySelector('.studioNav');
 if(nav){
  const b=document.createElement('button');b.id='fZurStunde';b.innerHTML='<svg aria-hidden="true"><use href="#wave"/></svg>Mit Daniel';
@@ -1721,6 +1830,7 @@ if(document.documentElement.classList.contains('fokusAn')){
  const q=new URLSearchParams(location.search);
  const geteilt=q.get('songurl')||q.get('geteilt')||q.get('titel');
  if(!geteilt&&q.get('daniel')==='einfach')schrittStart(true,true);
+ if(!geteilt&&q.get('daniel')==='weiter'&&startwahl()==='einzeln')inRuhe(true);
  if(!geteilt&&q.get('daniel')==='profil')zeigeProfil();
  if(!geteilt&&q.get('daniel')==='einstellungen')menue();
  if(!geteilt&&/^nachspielen(?:-[a-f0-9]+)?$/.test(q.get('daniel'))){

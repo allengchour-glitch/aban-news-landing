@@ -170,7 +170,8 @@ html.fokusAn #fZurStunde{display:none!important}
 #profilBild,#profilListe span,#fokus #fKonto .fSymbol{background:#b6efdc;color:#10392f;font-weight:850;font-size:20px;width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:50%}
 #lernprofil #profilUmbenennen{background:#091f1d66;color:#cefff3;border:1px solid #b1ecd62b;font-size:13px;min-height:41px;padding:6px 10px;max-width:43%}
 #profilStand{border-top:1px solid #a6e2ce29;padding-top:14px;margin-top:14px}
-#profilStelle{font-size:16px}
+#profilStelle{font-size:16px;white-space:pre-line;text-wrap:balance}
+#profilMessung{text-wrap:balance}
 #lernprofil .prime{background:#d2fa86;color:#122719;border-color:transparent}
 #lernprofil #profilWeiter{width:100%;margin-top:14px;font-size:15px}
 #lernprofil #profilWechsel{font-size:14px;font-weight:750;margin:18px 0 8px;color:#8ee8d1}
@@ -518,3 +519,39 @@ html.fokusAn #fZurStunde{display:none!important}
  #fTreffer::after{content:'';position:absolute;inset:-2px;border:2px solid var(--lim);border-radius:inherit;animation:fSignal 2s ease-out 3}
  @keyframes fSignal{0%,18%{opacity:0;transform:scale(1)}23%{opacity:.88}70%,100%{opacity:0;transform:scale(1.8)}}
 }
+
+/* Lokale Übungswoche im aktiven Profil */
+#profilWoche{border-top:1px solid #a6e2ce29;margin-top:14px;padding-top:7px}
+#profilWoche .pwZeile{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#profilWoche strong{font-size:15px;font-weight:800}
+#profilWoche #profilZiel,#lernprofil #profilHeute{background:#0b2621aa;color:#c3ffea;border:1px solid #a9e8dc38;border-radius:12px;font:700 13px/1.3 Manrope,system-ui,sans-serif;padding:6px 9px;min-width:0;min-height:42px;width:auto;cursor:pointer}
+#profilWoche #profilZiel{color-scheme:dark}
+#profilWoche #profilZiel option{color:#f4fffb;background:#143129}
+#profilTage{display:grid;gap:0;grid-template-columns:repeat(7,minmax(0,1fr));margin:8px 0 10px;padding:0;list-style:none}
+#profilTage li{display:grid;padding:0;line-height:1.35;justify-items:center;gap:4px;font-size:12px;color:#b6cec6;font-weight:600}
+#profilTage span{display:grid;place-items:center;width:28px;height:28px;background:#102e28;border-radius:50%;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
+#profilTage li[aria-current]{color:#f1fff9;font-weight:800}
+#profilTage li[aria-current] span{outline:2px solid #9de9d4;outline-offset:1px}
+#profilTage .pwMessung span{color:#173520;background:#d2fa86;font-size:17px}
+#profilTage .pwSelbst span,#lernprofil #profilHeute[aria-pressed=true]{color:#10392f;background:#a4efd7}
+#profilSumme,#profilGemessen{font-size:13px;font-weight:700}
+#profilGemessen,#profilWoche small{color:#adebd9}
+#profilWoche small{display:block;font-size:12px}
+#profilWoche #profilLegende{white-space:pre-wrap;padding-top:5px;font-weight:550}
+#profilWoche #profilLegende:empty{display:none}
+#profilWoche #profilSpeicher{color:#ffc6ad;margin-top:6px}
+#lernprofil #profilHeute{gap:6px}
+#lernprofil #profilHeute::before{content:'';width:14px;height:14px;display:grid;place-items:center;border-radius:4px;border:1.5px solid currentColor;line-height:1}
+#lernprofil #profilHeute[aria-pressed=true]::before{content:'✓'}
+@media(max-width:370px){
+ #profilWoche{margin-top:11px}
+ #profilTage{margin:6px 0 8px}
+ #profilWoche #profilZiel,#lernprofil #profilHeute{padding-inline:7px}
+}
+
+#lernprofil #profilVerlauf{padding:0;margin:0 0 10px;border:0;background:none}
+#profilVerlauf summary{color:#b1f4dc;font-size:15px;font-weight:750;padding:12px 5px;cursor:pointer;line-height:1.4}
+#profilStuecke{display:grid;gap:6px}
+#lernprofil #profilStuecke button{display:grid;grid-template-columns:1fr auto;gap:3px 9px;text-align:left;overflow-wrap:anywhere}
+#profilStuecke small{grid-column:1;font-size:13px;color:#b2d8cc;font-weight:600}
+#profilStuecke button::after{content:"";grid-column:2;grid-row:1/3;width:8px;height:8px;border:solid #b1f4dc;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
