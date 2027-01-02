@@ -749,3 +749,21 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 210. **«-CH» am Ende einer Ausführung beim Lieferanten meint vermutlich den chinesischen Stecker**, nicht den Schweizer. Abgeleitet aus einem Artikel, der nur «-CH» und «-US» kennt; ein Foto des Steckers gibt es nicht. Vor einem Urteil nachfragen.
 211. **Das Titelfoto kann einen anderen Artikel zeigen als die Ausführungen.** Ein Leinenhemd auf dem Titelbild, geliefert wird ein T-Shirt. Darum bei Titelfotos immer das Foto der ersten Ausführung daneben ansehen (`paarblatt.py`).
 212. **Nie ein Live-Skript ohne Zielliste in einen Sammelbefehl schreiben** und nie seine Ausgabe wegwerfen. Mir ist das einmal passiert; die Freigabe-Prüfung hat den ganzen Befehl gestoppt.
+
+**Teil 38 (ab 17:30 Zürich, 02.01.): alle besuchten Kategorien fertig, 595 Grössentabellen, Stoffe mit Länge, doppelte Artikel gezählt**
+
+- **Besuchte Kategorien:** Die letzten 54 sind durchgesehen, damit sind alle 254 fertig. Dabei rund 45 Titelfotos gewechselt und acht Artikel umsortiert (Schachspiel, Ofenhandschuh, Fleecepullover, Kunstfelljacke, Spiegellampe). Ein «Skate-Schuh» war ein Inlineskate.
+- **Stoffe:** 62 Stoffe nennen jetzt im Namen und im Text, wie gross das Stück ist (zum Beispiel «10 m × 160 cm»). Die Länge stand nur in der Packliste des Lieferanten (`hl/stoff_bau.py`). Bei vier Stoffen fehlt sie dort auch; das steht so im Text.
+- **Grössentabellen:** 595 neu gesetzt, zusammen rund 2 230. Vorher 56 zufällige am Originalbild verglichen: alle richtig. 62 Tabellen tragen zusätzlich eine Spalte mit der europäischen Grösse (`hl/eugr.py`, `hl/eubau.py`).
+- **Titelfoto gegen das Foto der ersten Ausführung:** 720 Paare angesehen, sortiert nach Abstand der Bildzahlen (`bildmodell/ungleich.py`). Rund 35 Titelfotos und 30 Namen berichtigt.
+- **Wörtliche Übersetzungen:** rund 160 Namen samt Text und Auswahl neu («Hohl…», «Niche», «INS», «Maillard», «Keile», «Briquet»).
+- **Doppelte Artikel:** 260 Paare teilen sich dasselbe Titelfoto (`bildmodell/doppelt.py`), bei 135 stimmen auch die übrigen Fotos überein. Zusammengelegt ist davon nichts. Das Zusammenlegen ist ein Entscheid des Inhabers.
+- **Nicht ausgeführt:** Zwei Artikel (Reisekocher mit vermutlich chinesischem Stecker, Schmuckbox mit Namensgravur ohne Eingabefeld) sind weiter im Verkauf. Auch das braucht ein Ja des Inhabers.
+
+213. **`satz` in `kleinfix.mjs` ersetzt den ersten Absatz,** es hängt keinen an. Wer einen Satz ergänzen will, nimmt `ers` mit `[["/<\\/p>/","</p><p>Neuer Satz.</p>"]]`.
+214. **Die Auswahl braucht immer den Namen des Feldes:** `w:{"Farbe":{"alt":"neu"}}`. Eine flache Liste `w:{"alt":"neu"}` überging `modetext.mjs` still; 45 Werte in 12 Artikeln blieben alt. Die Werkzeuge brechen jetzt mit einer Meldung ab, und `hl/wpruef.mjs` prüft nach jedem Lauf, ob die gewünschten Werte wirklich im Shop stehen.
+215. **Shopify schneidet Fotos selbst zu:** `…jpg?width=800&height=540&crop=bottom` liefert den unteren Teil. So bleibt eine fremde Markenschachtel im Bild weg, ohne das Foto zu bearbeiten (`fotozu.mjs` lädt die Adresse als neues Foto).
+216. **Vor dem Wechsel des Titelfotos prüfen, ob es die gezeigte Ausführung zu kaufen gibt.** Ich hatte einen grauen Lockenstab zuoberst, den man nicht bestellen kann.
+217. **Meterware braucht eine Länge.** «Baumwollstoff, 160 cm breit» sagt nicht, was man bekommt. Die Packliste des Lieferanten («10 meters Fabric X1») entscheidet.
+218. **Gleiche Fotos finden doppelte Artikel, gleiche Namen nicht.** Bei 260 Paaren mit demselben Titelfoto hiessen die Artikel verschieden und kosteten zum Teil fast das Doppelte.
+
