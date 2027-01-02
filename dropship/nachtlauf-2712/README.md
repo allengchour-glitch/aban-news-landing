@@ -794,3 +794,18 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 226. **Wohin zeigt der erste Knopf der Startseite?** Eine Saison lässt sich oft ohne Änderung am Design nach vorn holen: Man sortiert die Kategorie um, auf die der Knopf schon zeigt.
 227. **Artikel mit einem einzigen Stück gehören nicht in die erste Reihe.** Nach dem ersten Kauf steht dort «Ausverkauft».
 228. **Beim Neuschreiben eines Textes die Aufzählung darunter lesen.** Bei 23 von 94 Artikeln widersprach ein alter Punkt dem neuen Text («Verdunkelt vollständig» bei einem Vorhang mit ausgestanzten Sternen).
+
+**Teil 41 (ab 19:35 Zürich, 02.01.): Uhren beim richtigen Namen, falsche Mengen**
+
+- **Uhren und Reste:** 41 Artikel. Zehn Smartwatches hiessen «Smart Sportuhr» oder «Telefonuhr» und heissen jetzt «Smartwatch …». Eine «Uhr mit Spiralkrone» ist ein Geschenkset mit Gürtel und Portemonnaie, eine «Solar-Smartwatch» eine einfache Digitaluhr. «Wedges» heissen Keilsandalen, «Peach Yoga Pants» Yogahose.
+- **Falsche Mengen:** `werkzeug/wahrheit/mengenpruef.py` vergleicht, was Name und Text versprechen, mit der Packliste des Lieferanten (15 600 Packlisten, 131 Verdachtsfälle, alle gelesen). 24 Artikel berichtigt:
+  - Eine Paaruhr versprach «zwei Uhren», geliefert wird eine.
+  - Ein Hoodie versprach eine Hose dazu, ein Trägerkleid «Teil eines dreiteiligen Sets mit Kapuze».
+  - «13 Pflanzkästen» sind 10 Schalen, dazu Etiketten und zwei Werkzeuge; «9 Boxen» sind fünf Schalen mit Handschuhen. Der Lieferant zählt jedes Zubehörteil mit.
+  - Umgekehrt: Ein «Kurzarmhemd» ist ein Set aus Hemd und Shorts, ein «Baby-Overall» ein Set aus Sweatshirt und Hose, eine «Pfeffermühle» ein Paar für Salz und Pfeffer.
+  - Ein «Zweiteiler» für Herren ist ein Overall.
+
+229. **«13-piece set» zählt oft das Zubehör mit.** Die Zahl nie als Anzahl der Hauptsache übersetzen, sondern am Foto nachzählen.
+230. **«Number of pieces: three-piece» steht bei Lieferanten auch bei einzelnen Kleidern.** Daraus wurde im Text ein «dreiteiliges Set mit Kapuze». Die Packliste («Dress *1») entscheidet.
+231. **Auch zu wenig versprochen kostet Käufe.** Wer nicht liest, dass die Shorts dabei sind, kauft das Hemd nicht. `mengenpruef2.py` sucht diese Richtung.
+232. **«1 Stück» und «2 Stück» bei Dosen, Beuteln und Packungen ausschreiben** («1 Dose mit 3 Bällen»), sonst glaubt die Käuferin an einen einzelnen Ball.
