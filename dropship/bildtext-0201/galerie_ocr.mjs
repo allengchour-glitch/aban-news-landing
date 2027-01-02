@@ -10,12 +10,38 @@ const T=(await(await fetch(`https://${SHOP}/admin/oauth/access_token`,{method:'P
 const gql=async(q,v)=>{for(let i=0;i<10;i++){const r=await fetch(`https://${SHOP}/admin/api/2025-01/graphql.json`,{method:'POST',headers:{'X-Shopify-Access-Token':T,'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v})});const j=await r.json();if(j.errors&&JSON.stringify(j.errors).includes('hrottl')){await new Promise(z=>setTimeout(z,4000));continue}if(j.errors)throw new Error(JSON.stringify(j.errors).slice(0,300));return j.data}throw new Error('throttled')};
 const WORT=new Set(fs.readFileSync('/usr/share/dict/words','utf8').toLowerCase().split('\n'));
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'bildtext-'));
+// Liest ein Bild per Texterkennung.
+// Zwei Fallen, beide am 2.1.2027 gemessen und hier behoben:
+// 1. Eine CDN-Adresse traegt meist schon ein «?», manche nicht. Das Trennzeichen
+//    muss danach gewaehlt werden, sonst kommt eine HTML-Fehlerseite statt des Bildes.
+// 2. Lange Lieferanten-Infografiken (489 x 8000 px sind normal) brauchen mit
+//    --psm 11 ueber 400 Sekunden am Stueck und blockieren den Lauf. In Kacheln
+//    geschnitten: 4,3 s statt ueber 400, und 2196 Zeichen statt 0 bei demselben
+//    Bild. Genau diese Bilder tragen die staerksten Werbeaussagen.
+function lesen(bild){
+  let h=0;
+  try{h=+execFileSync('identify',['-format','%h',bild]).toString();}catch{return ''}
+  const raus=path.join(tmp,'b');
+  const einmal=(datei,grenze)=>{
+    fs.rmSync(raus+'.txt',{force:true});
+    try{execFileSync('timeout',[String(grenze),'tesseract',datei,raus,'--psm','11','-l','eng'],{stdio:'ignore'});}catch{return ''}
+    return fs.existsSync(raus+'.txt')?fs.readFileSync(raus+'.txt','utf8'):'';
+  };
+  if(h<=2400) return einmal(bild,180);
+  const kdir=path.join(tmp,'kacheln');
+  fs.rmSync(kdir,{recursive:true,force:true});fs.mkdirSync(kdir,{recursive:true});
+  try{execFileSync('convert',[bild,'-crop','900x1200','+repage',path.join(kdir,'k-%02d.png')]);}catch{return ''}
+  let t='';
+  for(const k of fs.readdirSync(kdir).sort()) t+=' '+einmal(path.join(kdir,k),90);
+  fs.rmSync(kdir,{recursive:true,force:true});
+  return t;
+}
 async function text(url){
   const f=path.join(tmp,'b.jpg');
-  try{execFileSync('curl',['-s','-A','Mozilla/5.0','-L',url+'&width=800','-o',f,'--max-time','25']);}catch{return null}
+  const sep=url.includes('?')?'&':'?';
+  try{execFileSync('curl',['-s','-A','Mozilla/5.0','-L',url+sep+'width=800','-o',f,'--max-time','25']);}catch{return null}
   if(!fs.existsSync(f)||fs.statSync(f).size<500)return null;
-  try{execFileSync('tesseract',[f,path.join(tmp,'b'),'--psm','11','-l','eng'],{stdio:'ignore'});}catch{return null}
-  const t=fs.existsSync(path.join(tmp,'b.txt'))?fs.readFileSync(path.join(tmp,'b.txt'),'utf8'):'';
+  const t=lesen(f);
   fs.rmSync(f,{force:true});fs.rmSync(path.join(tmp,'b.txt'),{force:true});
   const w=(t.match(/[A-Za-z]{4,}/g)||[]).map(x=>x.toLowerCase());
   return {woerter:[...new Set(w.filter(x=>WORT.has(x)))]};
