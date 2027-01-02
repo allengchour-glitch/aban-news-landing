@@ -589,3 +589,17 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 144. **Masse und Grössen stehen auf Bildern:** auf dem Variantenfoto (Glasschale, Handtuchhalter) oder als Tabelle in der Lieferantenbeschreibung (`cjbesch.mjs`).
 145. **Die Ausführungen eines Artikels können heimlich Zubehör sein:** Sets mit Babykissen, Motive mit Filmfiguren und Taschen mit Anime-Schriftzug standen hinter «Typ A» und «Modell 5». Beim Benennen jede Ausführung ansehen.
 146. **Alte Texte behaupten Dinge, die das Foto widerlegt:** «aus Silber», «Tourbillon», «Chakras ausbalancieren», «Weltzeit». Wer den Namen ändert, schreibt auch den ersten Absatz neu.
+
+**Teil 28 (ab 08:00 Zürich, 02.01.): alle Artikel mit bis zu sechs Ausführungen**
+
+- **Stand:** 1 265 Artikel mit 5 098 Ausführungen tragen jetzt Namen nach dem Foto statt «Modell 1» oder «Typ A» (Listen `kz0` bis `kz1g`, je `_n.txt` = was ich am Foto abgelesen habe, `_on.json` = was geschrieben wurde). 310 Artikel bekamen dazu einen neuen Namen und einen neuen ersten Absatz. Alles nach dem Schreiben zurückgelesen, 0 Fehler, vier Seiten im Browser geöffnet.
+- **Offen:** 225 Felder, bei denen das Foto nicht reicht (Liste: `python3 kzrest.py`). Sie brauchen den Wortlaut des Lieferanten (`cjkeys2.mjs`, 10 Punkte je Artikel, dann `kzkeys.py` stellt Shop-Auswahl und Lieferantenwort nebeneinander). Danach 740 Artikel mit 7 bis 12 Ausführungen, rund 350 grössere und Schminkfarben.
+- **Falsche Namen, die dabei aufflogen:** Eine Bürstenrolle für Akkusauger hiess «Farbroller», ein Kragen für den Christbaumständer «Weihnachtsdecke», ein Rohrschneider «Pfeilschneider», ein Blumenstrauss aus Pfeifenputzern «Rosenstrauss aus Metall», Hemden standen unter T-Shirts. 47 Kleidungsstücke sind deshalb umsortiert.
+- **Auf Entwurf:** 14 Artikel (fremdes Design, Fremdstecker, Schutzschalter und Ventile ohne Prüfangaben, Hautpflege ohne Inhaltsliste). Abgeschaltet sind einzelne Ausführungen bei gut 30 Artikeln: ohne Foto oder mit etwas anderem als dem Artikel auf dem Foto.
+
+147. **«Ohne Daten» kann heissen, dass die Punkte leer sind.** `cjkeys2.mjs` meldet beides gleich. Vor einem Urteil «gibt es nicht mehr» den Kontostand lesen.
+148. **Mit «Modell 5» verschwindet, was wirklich drin ist.** Hinter Kürzeln standen Filmfiguren, fremde Logos, ein US-Stecker und eine Laufrolle bei einer Erdungszwinge. Erst beim Benennen fällt es auf.
+149. **Preisstufen sind keine Ausführungen.** «A: 500 bis 999 Stück» ist eine Mengenstaffel des Lieferanten.
+150. **Eine Ausführung ohne Foto nicht erfinden,** sondern abschalten, wenn auch der Lieferant nichts dazu sagt.
+151. **Masse vom Foto nehmen, wenn sie dort stehen** (Fräser 57 bis 76 mm, Regal 16 × 11 cm, Magnet 7 bis 23 mm): Das ist genauer als «klein, mittel, gross».
+152. **Nach neuen Kleidernamen die Kategorie nachziehen.** Ein «Hemd», das als «Shirt» importiert wurde, steht bei den T-Shirts, bis `umzug.mjs` und `um_plan.py` laufen.
