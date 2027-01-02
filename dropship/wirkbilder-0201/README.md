@@ -127,6 +127,58 @@ Ein Serum, dessen **Verpackung** «ACNE REPAIR SOLUTION» trägt (wie in Runde 2
 Lieferumfang-Bild mit «3 x treatment» (gemeint sind Aufsätze) und ein Schröpfgerät, dessen
 Merkmalsliste «one key pressure relief» nennt — das ist der Druckablass, kein Heilversprechen.
 
+## ✅ Runde 5: acht Bilder in fünf Produkten — und ein Befund über die Abgrenzung
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Heiss-Kalt-Gesichtsreiniger | 2 | Sinnbildtafel «Acne Removal», «Degrease»; dazu ein **Vorher-Nachher-Gesicht** «CLEAN YOUR SKIN AND IMPROVE ITS CONDITION» mit Blackhead, Acne skin, Couperose |
+| Hyaluronsäure-Gesichtspflege-Set | 1 | **Vorher-Nachher mit Prozentzahlen**: «Delicate skin +56.79%», «Moisturize +68.33%» |
+| LED-Farblicht-Pflaster | 1 | Querschnittsgrafik «Physical light replacement / Chemical stimulation», «Precise acne targeting» |
+| Gesichtsmassagegerät warm/kalt | 2 | «The more you use it, the younger it will be»; dazu «**Machine solves 7 skin problems**: shrink pores, remove fine lines, skin rejuvenation and whitening, Fade the dark circles» |
+| Gesichtsreinigungsgerät LED | 2 | «Skin Firming and Facial Reshaping», «Increase cell activity»; dazu ein Hautschicht-Querschnitt mit «VS»-Vergleich |
+
+Es bleiben 5, 5, 8, 5 und 4 Bilder. Zurückgelesen: 5 von 5. Plan `plan-runde5.json`.
+
+### 🚨 Die Prozentzahl ist das wiederkehrende Muster
+Zum dritten Mal in drei Runden: «+56.79%», «+15.94%», «−24.50%». Zwei Nachkommastellen geben
+einer erfundenen Zahl das Aussehen einer Messung. Das Kleingedruckte unter dem Bild sagt
+sogar «The data are derived from experiments and the effects vary from person to person» —
+ohne Studie, ohne Zahl der Teilnehmenden, ohne Quelle.
+→ **Jede Prozentzahl auf einem Kosmetikbild ist ein Treffer, bis eine Quelle danebensteht.**
+
+### Befund über die Abgrenzung: zwei der neun waren gar keine Kosmetik
+Unter den Treffern dieser Runde: ein **Nagelknipser** («no more dull pain in the feet») und
+ein **Hundespielzeug** («relieve stress and relieve boredom»). Beide sind über Produktart
+oder Tag in die Beauty-Menge geraten. Sie sind harmlos und wurden nicht angefasst, aber sie
+verdünnen die Trefferquote: von neun angesehenen waren nur sieben überhaupt Kosmetik.
+→ Die gemessenen 8,3 % und 8,8 % sind deshalb eher zu niedrig für echte Kosmetik.
+
+## ✅ Runde 6: zehn Bilder in sechs Produkten
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| EMS-Ultraschallgerät | 2 | «Red Infrared Light **Therapy**», «Repair damaged skin»; dazu «Cordless **Body Sculpting** Machine» mit Massband um die Taille, «Reduce Cellulite» |
+| Kopfmassagegerät | 1 | «Comfortable head **microcirculation**, relieves head pressure» |
+| Grüntee-Pflegeset | 1 | «**Soothe Acne Skin**», «Balance Oil Secretion» |
+| Augencreme | 3 | «Lift eye **muscles**»; eine **Vorher-Nachher-Zeitreihe** (1 Tag / 7–21 / 21–28 Tage); «**+95 %** agree that the eyes do not grow fat granules», «+96,7 %» |
+| LED-Gesichtsmaske | 1 | «+13,6 % Glossiness», «+21,3 % Smoothness», «+14,2 % **Refreshing feeling**» |
+| Ultraschall-Gesichtsspatel | 2 | «One Machine Solve Multiple **Skin Problems**»: Active acne, Large pores, Whitening; dazu **Vorher-Nachher-Hautbilder** |
+
+Es bleiben 4, 3, 4, 3, 5 und 4 Bilder. Zurückgelesen: 6 von 6. Plan `plan-runde6.json`.
+
+### Ein Hinweis «kein Medizinprodukt» rettet die Prozentzahl nicht
+Die LED-Maske trägt klein «This product is not a medical device, and the effects mentioned on
+the page may vary from person to person» — und darüber gross vier Prozentzahlen, eine davon
+für ein **Gefühl** («Refreshing feeling +14,2 %»). Ein Gefühl lässt sich nicht auf eine
+Nachkommastelle messen. Der Hinweis macht die Zahl nicht wahr, er gibt ihr nur einen
+rechtlichen Anstrich.
+
+### Die drei Formen, in denen eine erfundene Zahl auftritt
+1. **Prozent mit zwei Nachkommastellen** («+56,79 %») — sieht nach Messung aus.
+2. **Zustimmungsquote** («+95 % agree that …») — sieht nach Umfrage aus, nennt keine.
+3. **Zeitreihe in Tagen** («1 Tag / 7–21 / 21–28») — sieht nach Studienverlauf aus.
+Alle drei fanden sich in einer einzigen Augencreme.
+
 ## Bewusst stehen gelassen
 «Relieve dry skin», «minimize wrinkles», «brightening» auf Kosmetik sind im Handel übliche
 kosmetische Aussagen. Entfernt wurde, was eine **Krankheit oder einen Zustand zu beheben
