@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T12:42:52Z",
+ "stand": "2027-01-02T11:24:13Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,35 +18,59 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Mobilität: Bahn will mit KI das Durchsagechaos an Bahnhöfen beenden",
-   "u": "https://www.golem.de/news/mobilitaet-bahn-will-mit-ki-das-durchsagechaos-an-bahnhoefen-beenden-2701-216862.html",
+   "t": "Anthropic: Claude gibt Infos jahrelang an Sift weiter",
+   "u": "https://www.golem.de/news/anthropic-claude-gibt-infos-jahrelang-an-sift-weiter-2701-216865.html",
    "q": "Golem",
-   "d": "2027-01-01T12:37:02Z",
-   "s": "Bei Störungen prasseln oft zahlreiche Ansagen auf Bahnreisende ein. Bahn-Chefin Palla will das mit individuellen Informationen per KI ändern. (Deutsche Bahn, KI)",
+   "d": "2027-01-02T10:59:01Z",
+   "s": "2,5 Jahre lang sind Chat-Titel aus Claude-Chats an den Betrugspräventionsanbieter Sift geflossen. Anthropic bestätigt die Übermittlung und lässt nachprüfen. (Anthropic, KI)",
    "sprache": "de"
   },
   {
-   "t": "Neue Hinweise deuten darauf hin, dass KI-Modelle zu echter Theoriebildung fähig sind",
-   "u": "https://t3n.de/news/neue-hinweise-deuten-darauf-hin-dass-ki-modelle-zu-echter-theoriebildung-faehig-sind-1780295/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2027-01-01T10:50:05Z",
-   "s": "Noch vor wenigen Monaten bezweifelten viele, dass KI neue Ideen hervorbringen kann. Inzwischen haben selbst Skeptiker:innen ihre Meinung geändert. Ein Grund dafür ist die sogenannte Tensorgeometrie. w…",
-   "sprache": "de"
-  },
-  {
-   "t": "Theoretische Physik: OpenAI findet Hinweise auf unendlich viele mögliche Zukünfte",
-   "u": "https://www.golem.de/news/theoretische-physik-openai-findet-hinweise-auf-unendlich-viele-moegliche-zukuenfte-2701-216860.html",
+   "t": "Google Gemini: Diebstahl von KI-Code lässt das FBI einschreiten",
+   "u": "https://www.golem.de/news/google-gemini-diebstahl-von-ki-code-laesst-das-fbi-einschreiten-2701-216866.html",
    "q": "Golem",
-   "d": "2027-01-01T10:50:02Z",
-   "s": "Eine KI von OpenAI liefert potenziell bahnbrechende Erkenntnisse zu Einsteins Relativitätstheorie und weiteren großen Rätseln der Wissenschaft. (OpenAI, KI)",
+   "d": "2027-01-02T09:16:02Z",
+   "s": "Google meldet einen schweren Cyberangriff, bei dem Code aus zwei Gemini-Modellen kopiert wurde. Nun ermittelt das FBI. (Gemini, Google)",
    "sprache": "de"
   },
   {
-   "t": "Staubsaugen mit VR-Brille und KI: Wird aus Pflicht Vergnügen?",
-   "u": "https://www.heise.de/tests/Staubsaugen-mit-VR-Brille-und-KI-Wird-aus-Pflicht-Vergnuegen-11571695.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "heise+ | Speed Racer im 4K-Heimkinotest: Wie eine neue KI den Farbenrausch aufbrezelte",
+   "u": "https://www.heise.de/tests/Speed-Racer-im-4K-Heimkinotest-Wie-eine-neue-KI-den-Farbenrausch-aufbrezelte-11551437.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
    "q": "heise",
-   "d": "2027-01-01T07:08:00Z",
-   "s": "Mit einer VR-Brille soll Staubsaugen Spaß machen und obendrein gründlicher gelingen. Das verspricht die Mixed-Reality-App Dusty. Wir haben sie ausprobiert.",
+   "d": "2027-01-02T05:02:00Z",
+   "s": "Digital gedrehte Filme aus den 2000er-Jahren sind nur schwer zu restaurieren. Wie gut schlägt sich die KI SamurAI bei diesem trashigen Manga-Spektakel?",
+   "sprache": "de"
+  },
+  {
+   "t": "How to regain control of your feed if you’re sticking with social media",
+   "u": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+   "q": "TechCrunch AI",
+   "d": "2027-01-01T18:00:00Z",
+   "s": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you…",
+   "sprache": "en"
+  },
+  {
+   "t": "Anthropic gab Claude-Chattitel weiter – was sie über private Gespräche verraten",
+   "u": "https://t3n.de/news/anthropic-claude-chattitel-weitergabe-sift-1780306/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2027-01-01T16:39:52Z",
+   "s": "Im App-Zwischenspeicher auf seinem Mac fand David Bellamy ein Bild, das gerade einmal einen Pixel groß war. Die Internetadresse dieses Bildes verriet, worüber sich Bellamy zuvor mit dem KI-Chatbot Cla…",
+   "sprache": "de"
+  },
+  {
+   "t": "Mit der KI in den Tag starten: Wie ein Autor sich einen persönlichen Assistenten gebaut hat",
+   "u": "https://t3n.de/news/mit-der-ki-in-den-tag-starten-1772873/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2027-01-01T16:00:00Z",
+   "s": "Dass nur der Chef einen persönlichen Assistenten hat, gilt heute nicht mehr: Unser Autor hat ausprobiert, ob er sich mit KI einen Sparringspartner und Coach bauweiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "Claude: Anthropic schickte Chattitel jahrelang an Betrugsschutzdienst Sift",
+   "u": "https://www.heise.de/news/Claude-Anthropic-schickte-Chattitel-jahrelang-an-Betrugsschutzdienst-Sift-11574149.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2027-01-01T13:25:00Z",
+   "s": "Seit Juni 2024 gingen Titel von Claude-Chats, Projekten und Artefakten an einen Dienstleister. Wie viele Nutzer betroffen sind, sagt Anthropic nicht.",
    "sprache": "de"
   },
   {
@@ -58,44 +82,12 @@
    "sprache": "en"
   },
   {
-   "t": "The AI graveyard: a running list of projects and startups that didn’t make it",
-   "u": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-31T18:30:00Z",
-   "s": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+   "t": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "u": "https://huggingface.co/blog/agentic-resource-discovery",
+   "q": "Hugging Face",
+   "d": "2026-12-31T00:00:00Z",
+   "s": "",
    "sprache": "en"
-  },
-  {
-   "t": "KI-Agenten handeln Autopreise herunter – jetzt rüsten die Händler mit eigener KI auf",
-   "u": "https://t3n.de/news/ki-agenten-autokauf-preisverhandlung-1780287/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-31T14:39:09Z",
-   "s": "Wer mit fünf Autohäusern über den Preis für ein bestimmtes Auto verhandeln will, braucht Zeit und Geduld. Beides schien Marcus Kelley reichlich mitzubringen, als er sich bei den Kia-Händler:innen rund…",
-   "sprache": "de"
-  },
-  {
-   "t": "„Grief-Tech“ auf dem 40C3: Geschäft mit der Trauer und seine Risiken",
-   "u": "https://www.heise.de/news/Grief-Tech-auf-dem-40C3-Geschaeft-mit-der-Trauer-und-seine-Risiken-11511344.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-31T12:27:00Z",
-   "s": "KI-Avatare Verstorbener versprechen Trost, doch bei Abschaltungen droht ein „Second Loss“. Wir sprachen im Podcast mit Manuel Hofmann über „Grief-Tech“.",
-   "sprache": "de"
-  },
-  {
-   "t": "Job titles of the future: Neural implant trainer",
-   "u": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-30T10:00:00Z",
-   "s": "One morning in the summer of 2023, Nicholas Card sat down for the first of 84 training sessions with Casey Harrell, a climate activist whose speech was greatly impaired by amyotrophic lateral sclerosi…",
-   "sprache": "en"
-  },
-  {
-   "t": "Betriebsräte: Wie Angestellte KI-Bullshit am Arbeitsplatz stoppen können",
-   "u": "https://netzpolitik.org/2026/betriebsraete-wie-angestellte-ki-bullshit-am-arbeitsplatz-stoppen-koennen/",
-   "q": "netzpolitik.org",
-   "d": "2026-12-30T07:00:33Z",
-   "s": "Betriebsrätin tiamat auf der Bühne des 40C3. – CC-BY 4.0: 40C3Ausbeuterische Chef*innen hassen diese Tricks: Wenn sogenannte KI-Tools Angestellte überwachen, triezen oder ersetzen sollen, dann können …",
-   "sprache": "de"
   }
  ]
 }
