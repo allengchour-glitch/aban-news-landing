@@ -84,6 +84,33 @@ export function pruefeProdukt(p = {}) {
  * Baut den `<item>`-Block. Erwartet ein flaches Produkt-Objekt (siehe merchant_feed.mjs).
  * Gibt `null` zurück, wenn `pruefeProdukt` ablehnt — der Aufrufer protokolliert den Grund.
  */
+/**
+ * Ist das eine echte GTIN? Laenge UND Pruefziffer muessen stimmen.
+ *
+ * 🚨 GEMESSEN 2.1.2027, warum die Pruefziffer noetig ist: CJ liefert zu JEDER Variante ein
+ * Feld `barcode` mit 13 Ziffern, das wie eine EAN aussieht — es ist aber ein fortlaufender
+ * Zaehler des Lieferanten (…175, …176, …177), alle mit dem Praefix 160. Von 409 gelesenen
+ * CJ-Codes hatten nur 38 eine gueltige Pruefziffer, also 9,3 % — die reine Zufallsquote.
+ * Zur Gegenprobe: alle 751 Barcodes echter Markenware im Shop (Fortura) sind gueltig, 100 %.
+ * Die alte Pruefung war nur `/^\d{8}$|^\d{12,14}$/` und haette jeden dieser Codes als GTIN
+ * an Google geschickt. Eine erfundene Kennung ist ein Verstoss gegen Googles Regeln und
+ * gegen die Hausregel «nichts erfinden».
+ *
+ * Nicht nach GS1-Praefix filtern: echte Shop-Artikel tragen 192 und 194, die Bereiche sind
+ * nicht so klar verteilt, wie sie aussehen.
+ */
+export function gtinGueltig(code) {
+  const c = String(code ?? '').replace(/\s/g, '');
+  // Streng genommen redundant (Number() gibt bei allem anderen NaN, der Vergleich wird false),
+  // aber die Absicht gehoert in den Code. Die Mutationsprobe kann diese Zeile nicht erkennen.
+  if (!/^\d+$/.test(c)) return false;
+  if (![8, 12, 13, 14].includes(c.length)) return false;
+  const d = c.padStart(14, '0');
+  let s = 0;
+  for (let i = 0; i < 13; i += 1) s += Number(d[i]) * (i % 2 === 0 ? 3 : 1);
+  return (10 - (s % 10)) % 10 === Number(d[13]);
+}
+
 export function feedItem(p = {}, opt = {}) {
   if (!pruefeProdukt(p).ok) return null;
   const waehrung = p.waehrung || 'CHF';
@@ -107,7 +134,7 @@ export function feedItem(p = {}, opt = {}) {
 
   // GTIN wenn vorhanden; sonst Marke + MPN; erst wenn beides fehlt, ehrlich identifier_exists=no.
   const gtin = String(p.gtin || '').replace(/\s/g, '');
-  if (/^\d{8}$|^\d{12,14}$/.test(gtin)) feld('gtin', gtin);
+  if (gtinGueltig(gtin)) feld('gtin', gtin);
   else if (p.sku) feld('mpn', p.sku);
   else feld('identifier_exists', 'no');
 

@@ -1,7 +1,7 @@
 /** Test für den Google-Merchant-Feed-Eintrag.
  *  Die Tag-Sätze und Barcodes unten sind ECHT, am 2026-10-17 aus dem Live-Katalog gelesen.
  *  Lauf: /opt/node22/bin/node automation/lib/gmc_feed_item_test.mjs   */
-import { feedItem, pruefeProdukt, kuerzeTitel, escXml, RISIKO, LIZENZ } from './gmc_feed_item.mjs';
+import { feedItem, pruefeProdukt, kuerzeTitel, escXml, gtinGueltig, RISIKO, LIZENZ } from './gmc_feed_item.mjs';
 
 let fehler = 0;
 const pruef = (name, ist, soll) => {
@@ -40,8 +40,8 @@ pruef('„bild-ok"/„neu"/„sommer-2026" sperren nicht',
   pruefeProdukt({ ...BASIS, tags: ['bild-ok', 'neu', 'sommer-2026', 'beauty'] }).ok, true);
 
 // ── 2. GTIN statt pauschalem identifier_exists:no (der alte Fehler) ──
-const mitGtin = feedItem({ ...BASIS, gtin: '4005249012345' });          // echter Widmann-EAN-Aufbau
-pruef('GTIN wird gesendet', hat(mitGtin, '<g:gtin>4005249012345</g:gtin>'), true);
+const mitGtin = feedItem({ ...BASIS, gtin: '4015101313382' });          // ECHT aus dem Fortura-Ledger, Pruefziffer gemessen
+pruef('GTIN wird gesendet', hat(mitGtin, '<g:gtin>4015101313382</g:gtin>'), true);
 pruef('mit GTIN kein identifier_exists', hat(mitGtin, 'identifier_exists'), false);
 const mitSku = feedItem({ ...BASIS, sku: 'CJYD291530101AZ' });
 pruef('ohne GTIN, mit SKU → mpn', hat(mitSku, '<g:mpn>CJYD291530101AZ</g:mpn>'), true);
@@ -135,6 +135,42 @@ pruef('google_product_category', hat(feedItem(BASIS),
   '<g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Dresses</g:google_product_category>'), true);
 pruef('fehlende Kategorie lässt das Feld weg',
   hat(feedItem({ ...BASIS, googleKategorie: '' }), 'google_product_category'), false);
+
+
+// ── 9. GTIN: Pruefziffer, nicht nur Laenge (2.1.2027) ──
+// Echte Barcodes aus dem Shop (Fortura-Markenware, dropship/fortura_galaxus_ledger.jsonl):
+// alle 751 dort haben eine gueltige Pruefziffer. Diese fuenf stehen stellvertretend.
+for (const echt of ['8003558065424', '8003558071722', '5014568558748', '194099032087', '013051800017']) {
+  pruef(`echte GTIN ${echt} gilt`, gtinGueltig(echt), true);
+}
+// CJs `barcode`-Feld: 13 Ziffern, Praefix 160, fortlaufend gezaehlt. GEMESSEN 2.1.2027 an
+// 409 Codes: nur 9,3 % haben eine gueltige Pruefziffer. Diese vier Nachbarn koennen nicht
+// alle echt sein — genau das faengt die Pruefziffer.
+for (const falsch of ['1600018992175', '1600018992177', '1600018992178', '1600005385805']) {
+  pruef(`CJ-Zaehler ${falsch} gilt nicht`, gtinGueltig(falsch), false);
+}
+pruef('leer gilt nicht', gtinGueltig(''), false);
+pruef('null gilt nicht', gtinGueltig(null), false);
+pruef('Buchstaben gelten nicht', gtinGueltig('80035580654A4'), false);
+pruef('falsche Laenge gilt nicht', gtinGueltig('800355806542'.slice(0, 9)), false);
+// 10 Stellen, und die Pruefziffer passt sogar — trotzdem keine GTIN: GTIN hat 8, 12, 13 oder 14.
+// Ohne die Laengenpruefung kaeme dieser Code durch (Mutationsprobe 2.1.2027).
+pruef('10 Stellen mit passender Pruefziffer gilt nicht', gtinGueltig('1234567895'), false);
+// Fremde Ziffernzeichen (hier arabisch-indisch) sind keine GTIN. GEMESSEN: JS' Number()
+// liest sie als NaN, die Ziffernpruefung ist dafuer also gar nicht noetig — sie steht
+// trotzdem da, damit die Absicht im Code steht. Die Mutationsprobe vom 2.1.2027 kann sie
+// darum nicht erkennen; das ist bekannt und kein Testloch.
+pruef('fremde Ziffernzeichen gelten nicht', gtinGueltig('\u0668\u0660\u0660\u0663\u0665\u0665\u0668\u0660\u0666\u0665\u0664\u0662\u0664'), false);
+pruef('UPC-12 mit richtiger Pruefziffer gilt', gtinGueltig('012345678905'), true);
+pruef('EAN-8 mit richtiger Pruefziffer gilt', gtinGueltig('96385074'), true);
+pruef('EAN-8 mit falscher Pruefziffer gilt nicht', gtinGueltig('96385075'), false);
+
+// Wirkung im Feed: ein CJ-Zaehler darf NICHT als gtin rausgehen, sondern als mpn.
+const mitZaehler = feedItem({ ...BASIS, gtin: '1600018992175', sku: 'CJ-CJLX295260701AZ' });
+pruef('CJ-Zaehler erscheint nicht als gtin', hat(mitZaehler, '<g:gtin>'), false);
+pruef('stattdessen mpn', hat(mitZaehler, '<g:mpn>CJ-CJLX295260701AZ</g:mpn>'), true);
+const mitEchter = feedItem({ ...BASIS, gtin: '8003558065424' });
+pruef('echte GTIN geht raus', hat(mitEchter, '<g:gtin>8003558065424</g:gtin>'), true);
 
 console.log(fehler ? `\n${fehler} FEHLER` : '\nalle Tests gruen');
 process.exit(fehler ? 1 : 0);
