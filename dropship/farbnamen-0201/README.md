@@ -78,3 +78,68 @@ haben. Wer weitermacht: Elektronik nehmen, Variantenbilder ansehen, in kleinen C
 
 Siehe auch `dropship/gtin-pruefung-0201/README.md` (dort steht, warum der Direktzugang zu
 Shopify wieder funktioniert — die Messungen hier liefen ohne Workflow).
+
+---
+
+# Zweiter Fund: zwei Farben, ein Bild (2.1.2027)
+
+Beim Durchsehen der dritten Charge fiel auf, dass bei `pedometer-sport-armbanduhr-911360`
+die Ausführung **«Grün» genau dieselbe Bild-URL trug wie «Schwarz»**. Wer Grün wählte, sah
+eine schwarze Uhr. Das ist dieselbe Klasse wie Erstattung #1046 («das Bild zeigt nicht, was
+geliefert wird»), aber **ohne Bildurteil auffindbar**: Bild-URLs sind Daten, kein Eindruck.
+
+## Messgerät `doppelbild.mjs` (nur lesend, Bulk über den ganzen Katalog)
+
+| | |
+|---|---:|
+| aktive Produkte | 65 962 |
+| Varianten | 762 506 |
+| vollständig gelesen | ja |
+| Produkte mit mindestens zwei reinen Farben | 7 335 |
+| davon gar kein Variantenbild | 14 |
+| davon nur ein einziges Bild | 82 |
+| **mehrere Bilder, aber zwei Farben teilen eines** | **33** |
+| mehrere Bilder, einzelne Farbe ganz ohne Bild | 23 |
+
+### 🚨 Die erste Fassung mass das Falsche
+Sie zählte **764** Treffer — und der grösste war ein Herrenschuh mit «100 Farben»:
+dort steckt die **Grösse im Farbfeld** («6-Khaki», «7-Khaki»), und alle Grössen einer Farbe
+teilen ihr Bild völlig zu Recht. Ebenso «102 · 2 Stück» gegen «102 · 3 Stück» beim Concealer.
+Erst die Einschränkung auf **restlos reine Farbwörter** (und auf Produkte, bei denen *jede*
+Ausführung eine trägt) liess 33 echte Fälle übrig.
+**Lehre: ein Zähler, der 764 meldet, hat meistens die Menge falsch abgegrenzt, nicht 764
+Fehler gefunden.** Die ersten zwanzig Treffer einzeln lesen, bevor man der Zahl glaubt.
+
+## Alle 33 angesehen — 7 korrigiert, LIVE
+
+Zu jedem der 33 Produkte die ganze Galerie als Kontaktbogen geprüft (227 Bilder), beschriftet
+mit der Ausführung, die jedes Bild trägt. Korrigiert wurde nur, wo in der Galerie **ein Foto
+der fehlenden Farbe schon lag**:
+
+| Produkt | Ausführung | vorher | jetzt |
+|---|---|---|---|
+| `hundesnackteller-311680` | Violett | türkiser Napf | violetter Napf |
+| `kabelloser-lautsprecher-c377e4` | Grau | hellsilbern | dunkelgrau |
+| `pedometer-sport-armbanduhr-911360` | Grün | schwarze Uhr | dunkelgrüne Uhr |
+| `frischhaltebox-…-554176` | Rosa | blaue Box | rosa Box |
+| `faltbare-trinkflasche-…-1d3fa4` | Blau | alle Farben nebeneinander | blaue Flasche |
+| `sternenmond-quarzuhr-fa2eaa` | Gold | silbernes Mesh-Band | roségoldene Uhr |
+| `xiaomi-sanzhu-metall-armband-d0385f` | Gold | silbernes Strassband | roségoldenes |
+
+Trockenlauf 7 von 7, Schreiblauf 7 von 7 (je Variante sofort zurückgelesen), Gegenprobe
+«steht schon richtig» 7 von 7. Sicherung in `sicherung-bilder.json`, **Rücknahme:**
+`node dropship/farbnamen-0201/zuordnen.mjs zurueck`.
+
+## Die übrigen 26: kein Bild da, das man hinhängen könnte
+Bei ihnen liegt in der Galerie **kein Foto der zweiten Farbe** — der Lieferant hat nur ein
+Gruppenbild (Reiseadapter, Brust-Expander, USB-Joystick, X6-Armband) oder gar nichts
+(Ventilkappe, Druckerpatrone, deren Farbe die Tinte meint). Ein falsches Bild durch ein
+anderes falsches zu ersetzen hilft niemandem; das ist eine Frage an den Lieferanten.
+Bei zwei Rucksäcken («Rot» gegen «Dunkelrot», «Dunkelgrau» gegen «Schwarz») wäre ein Bild da,
+aber **ich kann die beiden Töne am Foto nicht sicher auseinanderhalten** — darum nicht
+angefasst.
+
+## Ungemessen
+Wirkung auf Käufe und Erstattungen. Ob die 23 Produkte mit einer Farbe ganz ohne Bild
+dasselbe Problem in milderer Form sind (dort zeigt die Seite das Titelbild, nicht ein
+falsches Farbfoto) — das wäre der nächste Schritt.
