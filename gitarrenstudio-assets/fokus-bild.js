@@ -29,7 +29,7 @@ function start(){
    ring.textContent=ton?.plektrum?(ton.auf?'↑':'↓'):'';
    if(!ton?.griff)return;
    const nr=ton.griff[0][0];
-   if(ton.plektrum)position=16;
+   if(ton.plektrum)position=Rechts.plektrumOrt(nr);
    else if(greifhand){
      const digit=(emForm==='EmZeige'?0:1)+(nr===4?1:0);
      position=Links.druckpunkt(haltung('Em',emForm),digit);
@@ -40,8 +40,17 @@ function start(){
    const [u,v]=projekt(x,(nr-3.5)*(1.10-.40*x/64.8),1.14);
    ring.style.left=(u*100)+'%';ring.style.top=(v*100)+'%';ring.hidden=false;
  }
- function licht(klang){
-   if(!ziel?.griff)return;
+ function licht(klang,plan,vor,seit){
+   // Der aktuelle Anschlag sitzt im Tiefenraum der Saite, auch wenn
+   // gleich davor ein Finger auf derselben Saite war.
+   if(!ziel?.griff){
+     if(!plan||vor?.griff?.length!==1||seit>=.55)return;
+     const [nr,bund]=vor.griff[0];
+     const spur={saiten:Array(6).fill(0),bund:Array(6).fill(0)};
+     spur.saiten[nr-1]=Math.max(0,1-(seit/.55)**2);
+     spur.bund[nr-1]=bund;
+     return spur;
+   }
    const spur={saiten:Array(6).fill(0),bund:Array(6).fill(0)};
    for(const [nr,bund] of ziel.griff){
      const ton=klang.find(k=>k.nr===nr);
@@ -86,7 +95,7 @@ function start(){
         h.griff?.forEach(([nr,bund],j)=>{
           const ab=j*.015/(h.tempo||1);
           if(alter>=ab&&zeit<h.enden[nr])klang.push({nr,bund,alter:alter-ab,kraft:h.pegel,
-            kontakt:h.finger?Rechts.kontakt(h.finger,nr):h.plektrum?13.6:undefined,
+            kontakt:h.finger?Rechts.kontakt(h.finger,nr):h.plektrum?Rechts.plektrumOrt(nr):undefined,
             richtung:h.finger&&h.finger!=='p'||h.auf?1:-1});
         });
       }
@@ -101,18 +110,40 @@ function start(){
     if(aufsetzen)arm=Links.pose(aufsetzen.von,von,(ms-aufsetzen.ab)/340);
     else arm=!perc&&nach&&von&&nach!==von&&rest<.22?
       Links.pose(von,nach,1-rest/.22):haltung(zielgriff,von);
-    if(!p||perc||vor?.schlag&&seit<.20||danach?.schlag&&rest<.18)hand=Rechts.pose(vor?.schlag,danach?.schlag,seit,rest,speed);
+    // Beim Erklären bleibt die Anschlaghand in Bereitschaft. In der
+    // Einzelschleife kehrt sie auf demselben Weg zur nächsten Saite zurück.
+    const einzelnZiel=modus==='rechts'&&ziel?.griff?.length===1;
+    if(!p&&einzelnZiel&&ziel.finger)hand=Rechts.etude([{finger:ziel.finger,nr:ziel.griff[0][0],alter:-.105}]);
+    else if(!p&&einzelnZiel&&ziel.plektrum)hand=Rechts.plektrum(null,ziel.strich,10,.085);
+    else if(!p||perc||vor?.schlag&&seit<.20||danach?.schlag&&rest<.18)hand=Rechts.pose(vor?.schlag,danach?.schlag,seit,rest,speed);
     else if(p.typ==='zupfen'){
-      hand=Rechts.etude(p.hits.filter(h=>Math.abs(zeit-h.zeit)<.5).map(h=>({finger:h.finger,nr:h.griff[0][0],alter:zeit-h.zeit})),einzeln);
+      hand=Rechts.etude(p.hits.filter(h=>Math.abs(zeit-h.zeit)<.5).map(h=>({finger:h.finger,nr:h.griff[0][0],kraft:h.pegel,alter:zeit-h.zeit})),einzelnZiel?undefined:einzeln);
+      if(einzelnZiel&&einzeln!=null&&(einzeln<-.105||einzeln>.19)){
+        const ton=ziel;
+        const anlegen=einzeln<0?1:Math.min(1,(einzeln-.19)/.28);
+        const weg=-.31+.205*anlegen*anlegen*(3-2*anlegen);
+        const bereit=Rechts.etude([{finger:ton.finger,nr:ton.griff[0][0],alter:weg}]);
+        if(einzeln<0||einzeln>=.47)hand=bereit;
+        else{
+          const t=anlegen*anlegen*(3-2*anlegen);
+          for(let i=0;i<hand.length;i++)hand[i]+=(bereit[i]-hand[i])*t;
+        }
+      }
+    }else if(einzelnZiel&&p.einzeln&&p.hits[0].plektrum){
+      const strich=p.hits[0].strich;
+      hand=Rechts.plektrum(vor?.strich,strich,seit*.3,vor?Math.max(.085,.68-seit*.3):rest*.3);
     }else hand=Rechts.plektrum(vor?.strich,danach?.strich,seit*(vor?.tempo||1),rest*(danach?.tempo||1),einzeln);
     const f=Math.max(0,1-(t-freude)/2),accent=seit<.36?Math.sin(Math.min(1,seit/.18)*Math.PI):0;
     szene.stunde(modus,hand,arm,{time:t,motionTime:t,einzelstunde:true,beat:zeit*speed,speed,listen:hoert,
-      tonspur:licht(klang),griffProjektion:position!=null?zielpunkt:null,
+      tonspur:licht(klang,p,vor,seit),griffProjektion:position!=null?zielpunkt:null,
       idle:!p&&!talk,playing:!!p,reduce:still,continuous:true,talk,accent,stress:jaw,jaw,round:jaw*(.35+.25*Math.sin(11*t)),
       fv:0,tongue:0,closed:0,wide:jaw*(.25+.17*Math.cos(19*t)),...mund?.lippen?.(),reaction:f,klang,
       reaktion:f?{lachen:f,nick:Math.sin(f*Math.PI*4)*f*.66,seite:1,ermutigen:0}:null,
       anweisung:talk?{lift:jaw*.4,nick:jaw*.53,focus:0}:null,
-      handblick:modus==='rechts'&&!perc&&p?.typ!=='spanisch'?{yaw:-.59,pitch:-.20,mitte:[12,.3,2],breite:24,hoehe:18}:null,
+      handblick:modus==='rechts'&&!perc&&p?.typ!=='spanisch'?
+        (p?.typ==='zupfen'||einzelnZiel||p?.hits?.[0]?.griff?.length===1?
+          {yaw:-.64,pitch:-.105,mitte:[11.7,-2.25,2.25],breite:25,hoehe:19}:
+          {yaw:-.59,pitch:-.20,mitte:[12,.3,2],breite:24,hoehe:18}):null,
       makro:modus!=='lehrer',impact:vor?.schlag||null,since:seit});
     status.hidden=true;
    }catch(err){console.warn('Daniel – Darstellung',err);aus();ersatz()}

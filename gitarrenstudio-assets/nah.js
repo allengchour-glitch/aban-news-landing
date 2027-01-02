@@ -782,6 +782,17 @@ void main(){
     vec3 weich=color*(indirekt+vec3(.813,.76,.704)*form*lit);
     result+=.71*(weich-color*(key+fill))*(1.-.58*vignette);
     result=haut(result*vec3(.921,1.016,1.081),diff,lit);
+    // Weiches, vom Holz zurückgeworfenes Licht löst dunkle Fingerkuppen
+    // vom Schallloch. Ein breiter Reflex zeichnet die Rundung der Sehnen.
+    float holz=max(0.,dot(N,normalize(vec3(.31,-.88,.28))));
+    float ruecklicht=smoothstep(.26,.86,holz)*(.94-.54*form*lit);
+    result+=color*vec3(.208,.168,.129)*ruecklicht;
+    if(part==1){
+      vec3 weichlicht=normalize(V+normalize(vec3(.74,.61,.64)));
+      float seide=pow(max(0.,dot(N,weichlicht)),14.);
+      result+=vec3(.054,.052,.046)*seide*(.44+.56*lit);
+      result+=vec3(.040,.019,.014)*(1.-lit)*smoothstep(.6,2.8,hautUV.y);
+    }
   }
   if(part==0 && glanz>0.){
     // Saitenreflex bleibt unter der Fingerkuppe und folgt der Note.
