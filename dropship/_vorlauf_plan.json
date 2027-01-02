@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2027-01-02T12:15:31Z",
+ "pruefer_stand": "2027-01-02T17:41:13Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -4137,6 +4137,26 @@
    "termin_utc": "2027-01-09T11:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20270109T1715": {
+   "basis_utc": "2027-01-09T17:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "weisses-mini-kleid-mit-schwarzem-halter-a-lini-616600",
+   "handles": [
+    "pid:16770327282055",
+    "weisses-mini-kleid-mit-schwarzem-halter-a-lini",
+    "weisses-mini-kleid-mit-schwarzem-halter-a-lini-616600"
+   ],
+   "letzter_versuch": "2027-01-02T17:40:08Z",
+   "mc_ids": [
+    499860153,
+    499860190
+   ],
+   "reserviert_um": "2027-01-02T17:40:08Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-09T17:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -7250,6 +7270,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-02T16:26:02Z",
+ "stand": "2027-01-02T17:41:13Z",
  "version": 1
 }
