@@ -603,3 +603,19 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 150. **Eine Ausführung ohne Foto nicht erfinden,** sondern abschalten, wenn auch der Lieferant nichts dazu sagt.
 151. **Masse vom Foto nehmen, wenn sie dort stehen** (Fräser 57 bis 76 mm, Regal 16 × 11 cm, Magnet 7 bis 23 mm): Das ist genauer als «klein, mittel, gross».
 152. **Nach neuen Kleidernamen die Kategorie nachziehen.** Ein «Hemd», das als «Shirt» importiert wurde, steht bei den T-Shirts, bis `umzug.mjs` und `um_plan.py` laufen.
+
+**Teil 29 (ab 08:45 Zürich, 02.01.): Namen, die dem Titelfoto widersprechen**
+
+- **Messung:** Das Bildmodell hat alle rund 65 500 Titelfotos mit ihrem Namen verglichen. Rund 130 Regeln der Art «Im Namen steht Hoodie, auf dem Foto fehlt die Kapuze» (`werkzeug/widerspruch/regeln_wi.txt`) gaben 2 951 Verdachtsfälle. Alle selbst angesehen: **bei 1 418 war der Name falsch**, fast jeder zweite.
+- **Typische Fehler:** «Overall» war eine Cargohose, «Ärmelloses Shirt» hatte Ärmel, «Herren-Sneaker» waren Halbschuhe, «Hundegeschirr» war eine Leine, «Tiger-Stuhlbezug» ein Bezug für Ohrensessel, «Badminton-Trainingsanzug» eine Dose Federbälle. Alle 1 418 haben einen neuen Namen, einen sachlichen ersten Absatz und neue Suchdaten. Falsche Punkte («ohne Ärmel», «mit Kapuze») sind aus dem Text genommen.
+- **133 Titelfotos getauscht:** Vorn standen Stoffproben, Schnallen, Verpackungen oder Werbetafeln, jetzt das ganze Produkt.
+- **32 Auswahllisten** bei Halsbändern, Geschirren und Sets lesbar («Halsband mit Schleife und Leine» statt «3Er Set», «Rucksack S/M + 2 Flaschen 500 ml» statt «Tasche S M 2 Stk. 500ml Fl.»).
+- **Google-Kategorie gegen das Produktwort** (`katsoll.py`, neu, prüft den ganzen Shop in einer Minute): 1 143 Artikel berichtigt, davon 511 aus den neuen Namen und 632 eindeutige Altfehler (307 Hundehalsbänder unter «Leinen», 39 Geldbörsen unter «Handtaschen», Blazer unter «Gürtel»). Rund 2 100 weitere Abweichungen ändern für Google nichts (zum Beispiel Sneaker gegen Halbschuh, beides «Schuhe»).
+- **Shop-Kategorien:** 832 Kleider, Schuhe und Taschen nach dem neuen Namen umsortiert (`um_gruppe.py`: ein Hemd verliert das Schlagwort der Poloshirts), 553 Halsbänder, Geschirre und Leinen nach fester Regel (`tier_tags.py`).
+- **14 Artikel auf Entwurf:** nachgemachte Bausteinsets und Minifiguren, Kleidung mit fremden Zeichen oder Waffenaufdruck, ein Armband mit Stromstössen, ätherisches Öl und ein Schminkset ohne Inhaltsliste, eine Lampe mit fremden Namen ohne Eingabefeld.
+
+153. **Den Namen gegen das Foto rechnen lassen, nicht nur lesen.** Ein Name kann tadellos klingen und trotzdem falsch sein. Zufallsproben fanden 5 von 100, die Regeln fanden sie gezielt.
+154. **Jede Regel zuerst an zehn Treffern prüfen.** «Tote» traf «Totenkopf», «leine» traf «kleine», «leder» traf «Fledermaus», «Ring» traf Uhren. Das kleine Wort im grossen ist die häufigste Falle, auch beim zweiten Mal.
+155. **Vor dem Schreiben die ganze Galerie ansehen, nicht nur das Titelfoto.** Bei 34 von 95 nachgeprüften Artikeln zeigte das erste Foto nur einen Teil der Auswahl: Das «Halsband» war ein Set, die «Leine» gehörte zu einem Geschirr.
+156. **Was im Schlagwort steht, kann eine Hauptseite tragen.** `sort-tier-leinen` klingt nach Leinen, trägt aber die Sammelseite «Leinen, Halsbänder & Geschirre». Vor dem Entfernen nachsehen, welche Kategorien das Schlagwort benutzen (`regel.mjs`, `baum.json`).
+157. **Zuerst die Auswahl umbenennen, dann den Text schreiben.** Der erste Absatz nennt Farben und Ausführungen; in der falschen Reihenfolge steht dort noch der alte Wert.

@@ -1,0 +1,140 @@
+# name | Titel muss | Titel darf nicht | Kategorie | Behauptung ; … | Gegenteil ; …
+slip | Slip-?[oO]n|Slipper|Loafer|Mokassin|ohne Schnür | Schnür | Shoes | slip-on shoes without laces;loafers without laces | lace-up shoes with shoelaces;sneakers with shoelaces
+schnuer | Schnürschuh|Derby|Oxford-?[Ss]chuh|Schnürhalb | Stiefel|Boot | Shoes | lace-up shoes with shoelaces | slip-on shoes without laces;loafers without laces;sandals
+finger | Finger|Zehenschuh|Zehen-Schuh | trenner | Shoes | five finger toe shoes with separate toes | normal shoes with a closed round toe;sneakers
+stiefel | Stiefel|Boots|Stiefelette | Bootsschuh|Socken|überzieh | Shoes | boots covering the ankle;tall boots | low-cut shoes below the ankle;low top sneakers;sandals
+sandale | Sandal|Pantolette|Zehentrenner|Flip | geschlossen | Shoes | open sandals;slide sandals | closed shoes;boots;sneakers
+absatz | Absatz|Pumps|High.?Heel|Stiletto | flach|niedrig|Keil | Shoes | high heel shoes;shoes with a heel | completely flat shoes;sneakers
+ballerina | Ballerina |  | Shoes | ballet flats | high heel shoes;sneakers;boots
+sneaker | Sneaker|Turnschuh|Laufschuh | Halbschuh|Socken | Shoes | sneakers;athletic running shoes | sandals;leather dress shoes;boots;house slippers
+haus | Hausschuh|Pantoffel |  | Shoes | indoor house slippers | sneakers with laces;leather dress shoes;boots
+weste1 | Jacke|jacke|Mantel|mantel|Parka|Blouson | [Ww]este|ärmellos|Ärmellos|Strickjacke|Regen|Bade|Haus | Clothing | a jacket with long sleeves;a coat with long sleeves | a sleeveless vest;a puffer vest without sleeves
+weste2 | [Ww]este\b | Schwimm|Set|Anzug | Clothing | a sleeveless vest;a waistcoat | a jacket with long sleeves;a coat with long sleeves
+langarm | Langarm|[Ll]angärm|lange[n]? Ärmel | Kurzarm | Clothing | a garment with long sleeves | a garment with short sleeves;a sleeveless garment
+kurzarm | Kurzarm|[Kk]urzärm|T-Shirt|kurze[n]? Ärmel | [Ll]ang|Set | Clothing | a garment with short sleeves | a garment with long sleeves
+aermellos | [Ää]rmellos|Tanktop|Tank-Top|Trägertop|Spaghetti|Camisole | Jacke|Bolero|Set | Clothing | a sleeveless garment;a top with straps | a garment with long sleeves;a garment with short sleeves
+kapuze | Kapuze|Hoodie | ohne Kapuze|abnehmbar | Clothing | a garment with a hood;a hoodie | a garment without a hood;a crew neck sweater;a jacket with a collar and no hood
+kleid | [Kk]leid\b | Set|und Anzug|Cardigan|Unter|Schürze|Puppe|Zweiteil|zweiteil | Clothing | a dress | a jumpsuit with trousers;a top and trousers;a blouse;a skirt with a separate top
+rock | Rock\b|[a-z]rock\b | [Kk]leid|Set|Gehrock|Unter|Familie|Hosenrock|[Uu]mhang | Clothing | a skirt | a dress;trousers;shorts;a top
+jumpsuit | Jumpsuit|Overall|Einteiler|Romper|Latzhose | Baby|Bade | Clothing | a one-piece jumpsuit | a dress;a top and separate trousers;a sweater
+hose | Hose\b|[a-z]hose\b|Jeans\b|Leggings|Jogger|Chino | Innenhose|Rock\b|rock\b|Body|Baby|Kinder|Pullover|Shirt|Kimono|[Kk]urz|Shorts|Bermuda|Set|Anzug|Strumpf|Unterhose|Jacke|Bade|Capri|Jeans-?[A-Z] | Clothing | long trousers;long pants | shorts;a skirt;a shirt;a jacket
+shorts | Shorts|Bermuda|[Kk]urze Hose | Rock|rock|[Kk]leid|Familie|Hemd|Shirt|Top|Set|Boxer|Jump|2-teil|Anzug | Clothing | shorts | long trousers;a skirt;a shirt
+hemd | Hemd\b|[a-z]hemd\b|Bluse\b|[a-z]bluse\b | Nacht|Unter|[Kk]leid|Jacke | Clothing | a button-up shirt;a blouse | a knitted sweater;a t-shirt without buttons;a jacket;a hoodie
+pullover | Pullover|Sweater|pullover\b|Sweatshirt | Kleid|Set|Jacke|jacke|Weste|Pullunder | Clothing | a pullover sweater;a sweatshirt | an open cardigan;a button-up shirt;a jacket with a zipper;a dress;a short sleeve t-shirt
+cardigan | Cardigan|Strickjacke |  | Clothing | an open front cardigan;a cardigan with buttons | a closed pullover sweater;a dress;a coat
+badeanzug | Badeanzug |  | Clothing | a one-piece swimsuit | a two-piece bikini;swim shorts
+bikini | Bikini | Einteil | Clothing | a two-piece bikini | a one-piece swimsuit;a dress
+damen | Damen|für Frauen | Herren|Männer|Unisex|Kinder|Paar|Partner | Clothing | women's clothing;a woman wearing clothes | men's clothing;a man wearing clothes
+herren | Herren|für Männer | Damen|Frauen|Unisex|Partner|Paar|Kinder | Clothing | men's clothing;a man wearing clothes | women's clothing;a woman wearing clothes
+kinder | Kinder|Baby|Mädchen|Jungen | Mutter|Familie|Puppe|Eltern|Kinderwagen | Clothing|Shoes | children's clothing;a child;baby clothing | an adult woman;an adult man
+set | Set\b|Zweiteil|zweiteil|Trainingsanzug|Hausanzug|2-teil | Socken|BH|Strumpf|Unterhosen|Boxer|Baby|Slip | Clothing | a two-piece outfit with top and bottom | a single top;a single jacket;a single pair of trousers;a dress
+streif | [Gg]estreift|Streifen |  | Clothing|Linens|Pillow | a striped pattern | a plain solid color without pattern;a floral pattern;a plaid pattern
+karo | [Kk]ariert|Karomuster | Uhr | Clothing|Linens|Pillow|Shoes|Bags | a plaid checkered pattern | a plain solid color without pattern;a floral pattern;a striped pattern
+blumen | [Bb]lumenmuster|[Bb]lumenprint|[Bb]lumendruck|geblümt|mit Blumen|Blüten |  | Clothing|Linens|Pillow | a floral pattern with flowers | a plain solid color without pattern;a striped pattern;a plaid pattern
+leo | Leopard|Leomuster|Leo- |  | Clothing|Bags|Shoes | a leopard print | a plain solid color without pattern;a floral pattern;a plaid pattern
+punkte | Punkte|Polka|Tupfen|gepunktet |  | Clothing|Linens | a polka dot pattern | a plain solid color without pattern;a floral pattern;a striped pattern
+uni | [Ee]infarbig |  | Clothing|Linens | a plain solid color without pattern | a colorful printed pattern;a floral pattern;a graphic print
+spitze | Spitze\b|Spitzen | spitz zu|Zehen | Clothing | lace fabric | plain smooth fabric;knitted fabric;denim
+strick | [Ss]trick|Häkel | Set|Woll | Clothing | knitted fabric;crochet fabric | smooth woven fabric;denim;leather;satin
+leder | Leder|leder | Wildleder|Patch|Etikett|Knopf|Leder- | Clothing | leather clothing | cotton fabric;knitted fabric;denim
+rucksack | Rucksack|rucksack | 2-in-1|Tasche und|Sling|[Ee]inarm|Totenkopf | Bags | a backpack with two shoulder straps | a handbag;a messenger bag;a chest sling bag;a suitcase
+umhaenge | Umhängetasche|Crossbody|Schultertasche | Rucksack | Bags | a shoulder bag with a long strap;a crossbody bag | a backpack with two straps;a wallet;a waist belt bag;a suitcase
+hand | Handtasche|Henkeltasche | Rucksack|Einsatz|Organizer | Bags | a handbag with handles | a backpack;a wallet;a waist belt bag;a pencil case
+geld | Geldbörse|Portemonnaie|Kartenetui|Brieftasche|Geldbeutel | Tasche mit | Bags | a wallet;a card holder | a handbag;a backpack;a shoulder bag
+guertel_t | Gürteltasche|Bauchtasche|Hüfttasche |  | Bags | a waist belt bag | a backpack;a handbag;a shoulder bag with long strap
+reise | Reisetasche|Sporttasche|Weekender | Rucksack|Organizer | Bags | a duffel bag;a travel bag | a backpack;a small handbag;a wallet
+shopper | Shopper|Tote\b|Einkaufstasche |  | Bags | a large tote bag | a small crossbody bag;a backpack;a wallet
+clutch | Clutch|Abendtasche |  | Bags | a small evening clutch bag | a backpack;a large tote bag;a wallet
+kette | Halskette|Collier|[Kk]ette\b | Brosche|Charm|Uhr|uhr|nadel|Armreif|Formkette|Armkette|Armband|armband|Kristallarm|Ohr|Set|Hosen|Körper|Brille|Handy|Fuss|Taille|Bauch|Schlüssel|Ring | Jewelry | a necklace | a bracelet on a wrist;earrings;a finger ring;a brooch
+armband | Armband|Armreif|Armkette | Uhr|uhr|Halskette|Aufbewahr|oder|Fuss|Watch|Set|Smart|Ring | Jewelry | a bracelet;a bangle | a necklace;earrings;a finger ring;a wristwatch
+ohr | Ohrring|Ohrstecker|Creole|Ohrhänger|Ohrclip|Ohrschmuck | Halskette|Armband|[Ss]chmuckset|Set|Kette|Ständer|Halter | Jewelry | earrings | a necklace;a bracelet;a finger ring;a brooch
+ring | Ring\b|[a-z]ring\b|Ringe\b | Uhr|uhr|Smart|Monitor|Halskette|Hals|Armreif|Ring-Anh|Ohr|Schlüssel|Set|Kette|Nasen|Nabel|Bauch|Armband|Spring|Halter|Box|Lip|Septum|Piercing | Jewelry | a finger ring | earrings;a necklace;a bracelet
+creole | Creole |  | Jewelry | hoop earrings | small stud earrings;long dangling drop earrings
+stecker | Ohrstecker | Creole|Hänger | Jewelry | small stud earrings | long dangling drop earrings;large hoop earrings
+haenger | Ohrhänger|Hängeohr|[Ll]ange Ohrringe |  | Jewelry | dangling drop earrings | small stud earrings;small hoop earrings
+brosche | Brosche|Anstecknadel|Anstecker |  | Jewelry|Accessories | a brooch pin | a necklace;earrings;a finger ring;a bracelet
+fuss | Fusskett|Fusskette |  | Jewelry | an anklet on a foot | a necklace on a neck;a finger ring;earrings
+digital | Digitaluhr|[Dd]igital | analog|Analog|Zeiger|Smart | Watches | a digital watch with LCD numbers | an analog watch with hands
+analog | Quarzuhr|Automatik|[Mm]echanisch | [Dd]igital|Taschenuhr|Doppel|Stahlband|Gehäuse | Watches | an analog watch with hands | a digital watch with LCD numbers;a smartwatch with a touch screen
+lederband | Lederband|Lederoptik|Lederarmband | oder|Stahl|Silikon | Watches | a watch with a leather strap | a watch with a metal bracelet;a watch with a rubber strap
+metallband | Stahlband|Edelstahlband|Metallband|Gliederband|Milanaise|Mesh | oder|Leder|Silikon | Watches | a watch with a metal bracelet | a watch with a leather strap;a watch with a rubber strap
+silikonband | Silikonband|Gummiband|Kautschuk | Leder|Stahl | Watches | a watch with a rubber strap | a watch with a metal bracelet;a watch with a leather strap
+taschenuhr | Taschenuhr | Ständer|Halter | Watches | a pocket watch on a chain | a wristwatch;a necklace
+kissen | Kissen|kissen | Still|Nadel|Uhr|Bett|Hund|Katze|Stuhl|Sitz|Set|Füll|Hals|Nacken|Decke | Home & Garden | a pillow cushion;a cushion cover | a blanket;a chair;a carpet;a lamp
+decke | Kuscheldecke|Wolldecke|Tagesdecke|Wohndecke|Fleecedecke|Plüschdecke | Kissen | Home & Garden | a blanket | a pillow;a carpet rug;a curtain;a garment
+teppich | Teppich|Badematte|Fussmatte | Wand|Halter|Reiniger|Bürste|Kleb | Home & Garden | a carpet rug on the floor;a door mat | a blanket;a wall picture;a pillow
+vorhang | Vorhang|Gardine | Dusch|Ring|Halter|Stange|Schiene|Motor | Home & Garden | curtains | a blanket;a carpet;a roller blind;a lamp
+wandl | Wandleuchte|Wandlampe |  | Home & Garden | a wall lamp mounted on a wall | a table lamp;a pendant ceiling lamp;a floor lamp
+tischl | Tischlampe|Nachttischlampe|Schreibtischlampe|Tischleuchte |  | Home & Garden | a table lamp | a wall lamp;a pendant ceiling lamp;a floor lamp
+deckl | Deckenleuchte|Deckenlampe|Pendelleuchte|Hängelampe|Hängeleuchte|Kronleuchter |  | Home & Garden | a ceiling lamp;a pendant lamp | a table lamp;a wall lamp;a floor lamp
+stehl | Stehlampe|Stehleuchte |  | Home & Garden | a floor lamp | a table lamp;a pendant lamp;a wall lamp
+tasse | Tasse\b|[a-z]tasse\b|Becher|becher | oder|Teekanne|Aschen|Zahn|Flasche|Halter|Mess|Würfel|Set|Untersetzer|Mixer | Home & Garden | a mug;a cup;a tumbler | a bottle;a plate;a bowl;a teapot
+flasche | Trinkflasche|Thermosflasche|Wasserflasche|Thermoflasche | Halter|Tasche|Beutel|Bürste | Home & Garden|Sporting | a drinking bottle | a mug with handle;a bowl;a bag
+teller | Teller\b|[a-z]teller\b | Dreh|Platten|Halter|Set|Schüssel|Schale | Home & Garden | a plate | a bowl;a cup;a tray
+schuessel | Schüssel|Schale\b|[a-z]schale\b | Seifen|Dusch|Set|Waschb|Spül|Teller|Schmuck|Obst|Schalen- | Home & Garden | a bowl | a plate;a cup;a bottle;a vase
+vase | Vase\b|[a-z]vase\b | Set mit | Home & Garden | a vase | a bowl;a cup;a lamp;a sculpture
+wanduhr | Wanduhr |  | Home & Garden | a wall clock hanging on a wall | an alarm clock on a table;a wristwatch;a mirror
+wecker | Wecker|Tischuhr |  | Home & Garden|Electronics | an alarm clock on a table | a wall clock;a wristwatch;a speaker
+pfanne | [Pp]fanne\b | Halter|Deckel|Set|Wender | Home & Garden | a frying pan | a cooking pot;a knife;a bowl
+topf | Kochtopf|Suppentopf|Schmortopf | Lappen|Halter|Set | Home & Garden | a cooking pot | a frying pan;a flower pot;a bowl
+btopf | Blumentopf|Pflanztopf|Übertopf|Pflanzgefäss | Halter|Ständer|Untersetzer | Home & Garden | a flower pot planter | a cooking pot;a cup;a basket;a statue
+stuhlbez | Stuhlbezug|Stuhlhusse|Sesselbezug | Sofa | Home & Garden | a dining chair cover | a sofa cover;a wing armchair cover;a cushion
+sofabez | Sofabezug|Sofaüberwurf|Sofahusse |  | Home & Garden | a sofa cover | a chair cover;a pillow;a carpet
+stuhl | Stuhl\b|[a-z]stuhl\b|Hocker\b | [Bb]ezug|[Kk]issen|Bein|Rollen|Husse|Schutz | Furniture|Home | a chair;a stool | a table;a sofa;a shelf;a lamp
+regal | Regal\b|[a-z]regal\b | Halter für | Furniture|Home | a shelf;a storage rack | a table;a chair;a hook;a box
+korb | [Kk]orb\b |  | Home | a basket | a bag;a box;a shelf;a bowl
+spiegel | [Ss]piegel\b | Make-up|Lip|Palette|Koffer|Box|Auto|Rück|Kamera|Leuchte|Lampe|Film | Home|Health | a mirror | a picture frame;a lamp;a box
+bild | Poster|Wandbild|Leinwandbild|Kunstdruck|Gemälde | Halter|Rahmen ohne | Home | a picture on a wall;a poster | a wall clock;a carpet;a lamp;a pillow
+messer | [Mm]esser\b|Messer-?Set | Halter|Block|Mess|Schärf|[Bb]esteck|messgerät|Durch | Home | a knife | a spoon;a pair of scissors;a pan;a measuring device
+figur | Figur\b|Skulptur|Statue | Anhänger|Kette | Home|Arts | a figurine;a sculpture;a statue | a vase;a lamp;a pillow;a picture
+# hund | Hund|hund | Katze|Hunderasse|Handschuh | Animals | a dog | a cat
+katze | Katze|katze | Hund | Animals | a cat | a dog
+geschirr | Geschirr|geschirr | Ess|Porzellan|Halsband|Leine | Animals | a dog harness vest | a pet collar;a leash;a pet bed
+halsband | Halsband|halsband | Geschirr|Leine|Set|GPS|Licht|LED | Animals | a pet collar | a dog harness vest;a leash;a pet bed
+leine | Leine\b|(?<![Kk])leine\b | Halsband|Geschirr|Set|Halter | Animals | a dog leash | a pet collar;a dog harness vest;a pet toy
+tierkl | Pullover|Mantel|Jacke|Weste|Kleid|Hoodie|Kostüm | Halsband|Tasche | Animals | clothes for a dog or cat | a pet bed;a pet toy;a collar;a blanket
+tierbett | Bett\b|[a-z]bett\b|Höhle|Körbchen|Hundesofa | Bettwäsche|Auto | Animals | a pet bed;a pet cave | a pet toy;pet clothes;a pet bowl;a cage
+napf | (?<!aug)[Nn]apf | Unterlage|Matte | Animals | a pet feeding bowl | a pet toy;a pet bed;a water fountain
+plueschT | Plüschtier|Kuscheltier|Stofftier | Rucksack|Anhänger|Kissen|Hülle | Toys|Baby|Arts | a plush stuffed animal toy | a plastic toy;a wooden toy;clothing;a blanket
+holzT | Holz | Optik|Halter | Toys | a wooden toy | a plastic toy;a plush toy;a metal toy
+baust | Baustein|Klemmbaustein|Bauklötz | Tisch|Box|Aufbewahr|Lampe|Platte | Toys | building bricks toy | a plush toy;a doll;a board game;a balloon
+puzzle | Puzzle | Matte|3D-Druck|Cube|Würfel | Toys|Baby | a jigsaw puzzle | building bricks;a doll;a plush toy;a toy car
+puppe | Puppe\b|Puppen\b | Haus|Kleid|Wagen|Bett|Theater|Möbel | Toys | a doll | a plush animal;building bricks;a toy vehicle
+autoT | Auto\b|Rennwagen|Lastwagen|Bagger|Traktor|Geländewagen | Bahn|Parkhaus|Sitz|Tasche|Matte|Magnet|Transporter mit | Toys | a toy car;a toy truck | an airplane;a doll;a robot;a boat;a plush toy
+flug | Flugzeug|Helikopter|Hubschrauber | Kissen|Spielmatte | Toys | a toy airplane;a toy helicopter | a toy car;a robot;a doll;a boat
+kopfh | Kopfhörer | Ladestation|Charger|Ladeger|Reinig|Geschenkbox|Set|für Handy|In-Ear|Ohrhörer|Halter|Ständer|Case|Hülle|Tasche|Adapter|Kabel|Verstärker|Ohrpolster|kabellose Ohr | Electronics | over-ear headphones with a headband | small wireless earbuds;a speaker;a cable
+ohrh | In-Ear|Ohrhörer|Earbud | Hülle|Case|Reinig|Halter|Ohrstöpsel | Electronics | small earbuds;neckband earphones | over-ear headphones with a headband;a speaker;a lamp
+lautspr | Lautsprecher|Musikbox|Boombox | Kabel|Halter|Ständer|Mikrofon|Lampe|Leuchte|Uhr|Wecker|Beamer|Projektor|Brille|Mütze | Electronics | a speaker | headphones;a microphone;a lamp;a clock
+mikro | Mikrofon | Headset|Selfie|Sprach|Ständer|Halter|Spinne|Pop|Schutz|Kopfhörer|Kabel|Arm|Lautsprecher | Electronics | a microphone | a speaker;headphones;a tripod;a camera
+tastatur | Tastatur | Maus|Abdeck|Hülle|Kappe|Schutz|Reinig|Set | Electronics | a keyboard | a computer mouse;a mouse pad;a game controller
+maus | Maus\b | pad|Pad|Tastatur|Set|Katze|Plüsch|Fach | Electronics | a computer mouse | a keyboard;a mouse pad;a game controller
+huelle | Handyhülle|[Hh]ülle für iPhone|[Hh]ülle für Samsung|iPhone-Hülle |  | Electronics | a phone case | a phone holder stand;a charger;an earbuds case;a tablet case
+halter | Handyhalter|Handyhalterung|Handyständer|Smartphone-Halter |  | Electronics|Vehicles | a phone holder mount;a phone stand | a phone case;a charging cable;a tripod with a camera
+ladeger | Ladegerät|Netzteil | Kabel | Electronics | a wall charger power adapter;a charging station | a cable only;a phone case;a phone stand
+kabel | Ladekabel|Datenkabel|USB-Kabel|HDMI-Kabel | Halter|Organizer|Box|Schutz | Electronics | a cable | a wall charger;a phone holder;a power bank
+beamer | Beamer|Projektor | Sternen|Leinwand|Halter|Ständer|Nacht|Galaxie|Licht|Mal|Laser|Polar | Electronics | a video projector | a lamp;a speaker;a camera;a keyboard
+taschenl | Taschenlampe | Halter|Ladeger|Akku | Hardware|Home|Sporting | a flashlight | a headlamp;a lantern;a desk lamp;a knife
+stirnl | Stirnlampe |  | Hardware|Home|Sporting | a headlamp with a head strap | a handheld flashlight;a lantern;a cap
+brille | Sonnenbrille | Etui|Halter|Kette|Band | Accessories | sunglasses | clear eyeglasses;a glasses case;ski goggles
+guertel | Gürtel\b|gürtel\b | Tasche|Werkzeug|Rücken|Stütz|Kleid|Mantel|Trimm|Gewicht|Massage | Belts | a belt | a bag;a necklace;a dress;a wallet
+muetze | Mütze|Beanie|Strickmütze | Schal|Set|Bade|Dusch|Schlaf | Accessories|Clothing | a beanie hat;a winter hat | a baseball cap;a scarf;a wide brim hat
+cap | Cap\b|Baseballmütze|Schirmmütze |  | Accessories|Clothing | a baseball cap | a beanie hat;a wide brim hat;a scarf
+schal | Schal\b|[a-z]schal\b|Halstuch|Tuch\b | Mütze|Set|Hand|Dusch|Geschirr|Bade|Strand|Stillschal|Taschen|Mikro | Accessories|Clothing | a scarf;a shawl | a hat;a sweater;a dress;gloves
+handschuh | Handschuh | Schal|Mütze|Set|Ofen|Grill|Garten|Hund|Wasch|Backofen|Fach | Accessories|Clothing|Sporting | gloves;mittens | a hat;a scarf;socks;a sleeve
+socken | Socken|Strümpfe|Kniestr |  | Clothing | socks;stockings | shoes;gloves;trousers;slippers
+vaus | V-Ausschnitt|V-Neck | Set | Clothing | a garment with a V-neck | a garment with a round crew neck;a garment with a high turtleneck;a garment with a collar
+rund | Rundhals|Rundkragen | Set|Jacke | Clothing | a garment with a round crew neck | a garment with a deep V-neck;a garment with a high turtleneck;a shirt with a pointed collar;a garment with a hood
+roll | Rollkragen|Stehkragen|Turtleneck | Set | Clothing | a garment with a high turtleneck;a garment with a stand-up collar | a garment with a deep V-neck;a garment with a round crew neck;a hooded garment
+maxi | Maxi|[Bb]odenlang | Set | Clothing | a long maxi dress down to the ankles;a long skirt | a short mini dress above the knee;a knee length dress;a short top
+mini | Mini|[Kk]urzes | Set|Mini-T | Clothing | a short mini dress above the knee;a short skirt | a long maxi dress down to the ankles;a midi dress below the knee;long trousers
+denim | Jeans|Denim | -Optik|oder|Set | Clothing | denim jeans fabric | knitted fabric;leather;satin;cotton jersey fabric;corduroy fabric
+pyjama | Pyjama|Schlafanzug|Hausanzug | Kinder|Baby | Clothing | pajamas set with top and trousers;a sleepwear set | a dress;a single t-shirt;a bathrobe;a jacket
+nachth | Nachthemd|Negligé|Nachtkleid |  | Clothing | a nightgown;a slip dress | pajamas with trousers;a bathrobe;a bra
+mantel | [Mm]antel\b | Bade|Morgen|Haus|Regen|Baby|Kinder | Clothing | a long coat down to the knees | a short jacket;a cardigan;a shirt;a vest;a cape
+polo | Polo | Set | Clothing | a polo shirt with a collar and buttons | a t-shirt without a collar;a hoodie;a button-up shirt;a knitted sweater without collar
+strumpf | Leggings |  | Clothing | leggings tight pants | loose wide trousers;shorts;a skirt;jeans
+skinny | Skinny|Slim-Fit-Jeans|Röhren | Shirt|Hemd | Clothing | skinny tight jeans;slim trousers | wide leg loose trousers;flared trousers;shorts
+weithose | [Ww]eite (Hose|Jeans|Damenhose|Herrenhose)|Wide-Leg|[Ww]eitem Bein|Baggy | Shirt | Clothing | wide leg loose trousers | skinny tight trousers;shorts;a skirt
+kniehoch | [Kk]niehoh|Overknee|[Kk]niehoch |  | Shoes | tall knee-high boots | ankle boots;low shoes;sneakers
+keil | Keilabsatz|Plateau|Wedge |  | Shoes | wedge heel shoes;platform shoes with a thick sole | flat shoes with a thin sole;stiletto high heels
+offen | [Oo]ffene[rn]? (Zeh|Spitze)|Peep |  | Shoes | open toe shoes | closed toe shoes

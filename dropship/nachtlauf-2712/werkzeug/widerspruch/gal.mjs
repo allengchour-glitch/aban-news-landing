@@ -1,0 +1,1 @@
+import {g} from '../../tk/g.mjs';const O=[];for(const h of process.argv.slice(2)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title media(first:60){nodes{id preview{image{url}}}}}}',{h});if(p)O.push({h,t:p.title,m:p.media.nodes.filter(m=>m.preview?.image).map(m=>({i:m.id.split('/').pop(),u:m.preview.image.url}))})}console.log(JSON.stringify(O));

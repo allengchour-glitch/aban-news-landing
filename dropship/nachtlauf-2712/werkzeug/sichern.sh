@@ -247,5 +247,12 @@ for f in kz1b_n kz1c_n kz1d_n kz1e_n kz1f_n kz1g_n; do [ -f hl/$f.txt ] && gzip 
 for f in kz1b_on.json kz1b_st.json kz1c_on.json kz1c_st.json kz1d_on.json kz1d_st.json kz1e_on.json kz1e_st.json kz1f_on.json kz1f_st.json kz1g_on.json kz1g_st.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 [ -f hl/um_kz_plan.json ] && gzip -9 -n -c hl/um_kz_plan.json > $Z/listen/um_kz_plan.json.gz
 for f in va65 va66 va67; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
+# Ergaenzung 02.01. gegen 09:45 Zuerich: Namen gegen das Titelfoto, Google-Kategorie gegen das Produktwort
+mkdir -p $Z/werkzeug/widerspruch
+cp ../bildmodell/skripte/regeln_wi.txt ../bildmodell/skripte/widerspruch.py ../bildmodell/skripte/wiblatt.py ../bildmodell/skripte/wiliste.py ../bildmodell/skripte/wlblatt.py ../bildmodell/skripte/wl_an.py ../bildmodell/skripte/wl_zus.py $Z/werkzeug/widerspruch/
+cp hl/galn.py hl/gal.mjs hl/altkopf.mjs hl/zufall.mjs hl/zufblatt.py hl/kurztext.mjs hl/zaehl.mjs hl/opts.mjs hl/varbild.mjs hl/varblatt.py hl/wl_foto.py hl/wl_opt.py hl/katsoll.py hl/katplan.py hl/katfest.py hl/taxid.mjs hl/gmeta.mjs hl/um_plan.py hl/um_gruppe.py hl/tier_tags.py hl/regel.mjs hl/kolda.mjs umzug.mjs katsetzen.mjs modetext.mjs sachtext.mjs $Z/werkzeug/widerspruch/
+for f in wl1_mt.json wl1_st.json wl1d_st.json wl1_opt.json wl1_bild.json wl1_kat.json wl1_kat2.json kf_plan.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in wl_um_plan2 tt_plan; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

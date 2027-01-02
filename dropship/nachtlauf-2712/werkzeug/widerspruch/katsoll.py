@@ -1,0 +1,45 @@
+# Passt die Google-Kategorie zum Produktwort im Namen? python3 katsoll.py namen.json(handle→Titel) kategorien.json(handle→fullName) aus.json
+import json,re,sys,collections
+A='Apparel & Accessories > ';C=A+'Clothing > ';K=C+"Baby & Children's Clothing > Baby & Children's ";SH=A+'Shoes > ';KS=SH+"Baby & Children's Shoes > Baby & Children's ";P='Animals & Pet Supplies > Pet Supplies > ';PH=P+'Pet Collars & Harnesses > ';L='Luggage & Bags > ';H=A+'Handbags, Wallets & Cases > '
+R=lambda s:re.compile(s,re.I)
+KIND=R(r'kinder|baby|mädchen|jungen\b|neugeboren|kleinkind|schüler');TIER=R(r'hunde?-?(halsband|geschirr|leine|mantel|pullover|kleid|kostüm|jacke)|katzen-?(halsband|geschirr|leine|pullover|weste)|für (kleine |grosse |mittlere )*(hunde|katzen)')
+# (Muster, Ziel, erlaubte Endungen)
+KR=[(r'klemmbaustein|mini-?baustein|technik-klemm','Toys & Games > Toys > Building Toys > Interlocking Blocks','Building Toys|Interlocking|Construction'),
+(r'(stiefel|boots)',KS+'Boots','Boots'),(r'sandale',KS+'Sandals','Sandals'),(r'sneaker',KS+'Sneakers','Sneakers|Athletic'),(r'(?<!hand)schuhe?\b|slipper|ballerina|clogs|mary[- ]jane|high-tops|pantolette|loafer',SH+"Baby & Children's Shoes",'Shoes|Crawlers|Slippers|Sneakers|Flats|Sandals'),
+(r'pyjama|schlafanzug|nachthemd|morgenmantel',K+'Sleepwear','Sleepwear|Outfits'),(r'bade(anzug|hose|set)|bikini',K+'Swimwear','Swimwear'),
+(r'\bset\b|-set|zweiteiler|dreiteiler|anzug|\bund (hose|shorts|rock|leggings)',K+'Outfits','Outfits'),(r'strampler|body\b|overall|einteiler|jumpsuit|latzhose|latzkleid',K+'One-Pieces',"One-Pieces|Outfits|Dresses"),
+(r'kleid\b',K+'Dresses','Dresses'),(r'jacke|mantel|weste|parka',K+'Outerwear','Outerwear|Coats'),(r'rucksack',L+'Backpacks','Backpacks'),(r'(shirt|hemd|pullover|hoodie|bluse|top)\b',K+'Tops','Tops'),(r'(hose|shorts|leggings|jeans|rock)\b',K+'Bottoms','Bottoms|Skirts')]
+TR=[(r'geschirr|brustgurt|trageweste',PH+'Harnesses','Harnesses'),(r'halsband|halskette|kragen',PH+'Standard Collars','Collars|Apparel|Bandanas'),(r'(?<!k)leine\b|doppelleine',P+'Pet Leashes > Standard Leashes','Leashes'),
+(r'pullover',P+'Pet Apparel > Pet Sweaters','Sweaters|Hoodies|Apparel'),(r'weste|mantel|jacke',P+'Pet Apparel > Pet Coats','Coats|Jackets|Vests|Apparel'),(r'kleid|kostüm',P+'Pet Apparel','Apparel|Costumes|Pet ')]
+ER=[(r'klemmbaustein|mini-?baustein','Toys & Games > Toys > Building Toys > Interlocking Blocks','Building Toys|Interlocking|Construction'),
+(r'(band|bänder|armband|rahmen|gehäuse|hülle|ladekabel|ladestation|schutz\w*).*(apple watch|iwatch|redmi watch|galaxy watch|fitbit|smartwatch|garmin|uhr\b)|uhrenarmb|uhrenband',A+'Jewelry > Watch Accessories > Watch Bands','Watch|Cable|Charg|Smart'),(r'smartwatch|smart watch|fitness-?(armband|tracker|band)|smart-?(band|armband|uhr)',A+'Jewelry > Smart Watches','Smart Watches|Activity|Watch'),(r'QQQ',A+'Jewelry > Watch Accessories > Watch Bands','Watch'),(r'(?<!wand)(?<!tisch)(?<!stand)(?<!kuckucks)(?<!sand)(?<!kinder)uhr\b',A+'Jewelry > Watches','Watches'),
+(r'rucksack.*laptop|laptoprucksack',L+'Backpacks > Laptop Backpacks','Backpacks'),(r'sling-rucksack|sling-tasche|^([\w-]+ )?brusttasche\b|umhängetasche',H+'Handbags > Cross Body Bags','Cross Body|Messenger|Shoulder|Sling|Fanny|Backpacks'),(r'rucksack',L+'Backpacks','Backpack'),(r'bauchtasche|hüfttasche|gürteltasche|taschengurt',L+'Fanny Packs','Fanny|Cross Body'),
+(r'geldbörse|portemonnaie',H+'Wallets & Money Clips > Wallets','Wallet|Card Cases|Coin'),(r'sporttasche|reisetasche',L+'Duffel Bags','Duffel'),(r'handgelenktasche|clutch',H+'Handbags > Clutch Bags','Clutch|Wristlet|Wallet'),(r'handtasche|henkeltasche|shopper',H+'Handbags','Handbag|Tote|Cross Body|Shoulder'),
+(r'ohr(stecker|hänger|ring)|creole|huggies',A+'Jewelry > Earrings','Earrings'),(r'handkette|armband|armreif|armkette',A+'Jewelry > Bracelets','Bracelets'),(r'halskette|gliederkette|mala-kette|cuban-kette|(?<!lichter)(?<!schnee)(?<!deko)kette\b',A+'Jewelry > Necklaces','Necklaces|Chains'),
+(r'(stiefel|stiefelette|boots)\b|stiefel',SH+'Boots','Boots|Booties'),(r'hausschuh',SH+'Slippers','Slippers'),(r'sandale|pantolette|zehentrenner|flip-?flop|slides|mules',SH+'Sandals','Sandals|Slippers|Clogs'),(r'pumps|high heels|absatzschuh|stiletto',SH+'Heels','Heels'),(r'laufschuh|sportschuh|wanderschuh|trekkingschuh|basketballschuh|tanzschuh|wasserschuh',SH+'Athletic Shoes','Athletic|Sneakers|Boots'),(r'sneaker',SH+'Sneakers','Sneakers|Athletic'),(r'mary[- ]jane.*(blockabsatz|hoh|mittler|erhöh|plateau)',SH+'Heels','Heels|Flats'),(r'mary[- ]jane|ballerina|loafer|mokassin|halbschuh|derby|oxford(?!-?\s?(stoff|hemd|gewebe|baumwoll|material|bluse|nylon))|mary-jane|slipper|schnürschuh|espadrille|slip-on|freizeitschuh|clogs',SH+'Flats','Flats|Slippers|Clogs|Heels'),(r'(?<!hand)schuhe?\b',SH[:-3],'Shoes|Flats|Sneakers|Heels|Boots|Sandals'),
+(r'kostüm',A+'Costumes & Accessories > Costumes','Costume'),(r'bikini|badeanzug|badehose|badekleid|tankini|badeshorts',C+'Swimwear','Swim'),(r'pyjama|schlafanzug|nachthemd',C+'Sleepwear & Loungewear > Pajamas','Sleepwear|Pajama|Nightgown|Loungewear'),(r'bademantel|morgenmantel|hausmantel',C+'Sleepwear & Loungewear > Robes','Robes|Sleepwear|Loungewear'),
+(r'jumpsuit|overall|einteiler|latzhose|playsuit|catsuit',C+'One-Pieces','One-Pieces|Jumpsuits|Overalls|Rompers'),(r'\bbody\b|bodysuit',C+'Clothing Tops > Bodysuits','Bodysuits'),(r'\bset\b|-set|zweiteiler(?!-look)|dreiteiler|trainingsanzug|jogginganzug|\bund (hose|shorts|rock|leggings)\b|(jacke|shirt|top|pullover|hemd|bluse|blazer) mit (hose|shorts|rock)\b',C+'Outfit Sets','Outfit Sets|Activewear|Loungewear|Suits'),
+(r'kleid\b',C+'Dresses','Dresses'),(r'strickjacke|cardigan|strickmantel',C+'Clothing Tops > Cardigans','Cardigans|Sweaters'),(r'blazer|sakko',C+'Outerwear > Coats & Jackets > Blazers','Blazers|Suit'),(r'trenchcoat',C+'Outerwear > Coats & Jackets > Trench Coats','Trench|Overcoats|Coats & Jackets'),(r'mantel\b',C+'Outerwear > Coats & Jackets > Overcoats','Overcoats|Coats|Trench'),(r'(hemdjacke|jacke|parka|blouson|windbreaker|anorak)\b',C+'Outerwear > Coats & Jackets','Coats & Jackets|Jackets|Parkas|Overcoats|Windbreakers|Raincoats'),(r'weste\b',C+'Outerwear > Vests','Vests'),(r'poncho|cape\b|umhang',C+'Outerwear > Coats & Jackets > Capes','Capes|Poncho|Scarves'),
+(r'hoodie|kapuzenpull|kapuzen-sweat|kapuzenshirt|kapuzensweat',C+'Clothing Tops > Hoodies','Hoodies|Sweatshirts'),(r'sweatshirt|sweater\b',C+'Clothing Tops > Sweatshirts','Sweatshirts|Hoodies'),(r'pullover|troyer|strickoberteil',C+'Clothing Tops > Sweaters','Sweaters|Cardigans'),(r'polo',C+'Clothing Tops > Polos','Polos'),(r't-shirt',C+'Clothing Tops > T-Shirts','T-Shirts'),(r'tanktop|trägertop|trägershirt|achselshirt|muskelshirt|ärmelloses (shirt|top)|neckholder|bandeau|crop-?top|korsage|corsage',C+'Clothing Tops > Tank Tops','Tank Tops|Clothing Tops|Camis|Crop'),(r'bluse',C+'Clothing Tops > Blouses','Blouses|Shirts'),(r'hemd\b|overshirt',C+'Clothing Tops > Shirts','Shirts|Blouses'),(r'langarmshirt|longsleeve|shirt\b',C+'Clothing Tops > Shirts','Shirts|Clothing Tops'),(r'\btop\b|oberteil|tunika',C+'Clothing Tops','Clothing Tops|Blouses|Tank|Shirts'),
+(r'jeansrock|rock\b|minirock|maxirock|midirock',C+'Skirts','Skirts|Skorts'),(r'jeansshorts|shorts\b|bermuda',C+'Shorts','Shorts'),(r'jeans\b|jeanshose|jeans ',C+'Pants > Jeans','Jeans'),(r'cargohose',C+'Pants > Cargo Pants','Cargo'),(r'leggings|strumpfhose',C+'Pants > Leggings','Leggings|Activewear Pants|Tights|Hosiery'),(r'sporthose|trainingshose|jogginghose|sweathose|yogahose',C+'Activewear > Activewear Pants','Activewear|Joggers|Pants'),(r'hose\b|culotte|palazzo|chino',C+'Pants > Trousers','Trousers|Pants|Chinos|Joggers'),
+(r'schal\b|tuch\b|stola',A+'Clothing Accessories > Scarves & Shawls','Scarves')]
+KR,TR,ER=[[(R(a),b,R(c)) for a,b,c in X] for X in (KR,TR,ER)]
+def soll(t,k):
+    if re.search('^kamera',t,re.I) or not re.match(r'Apparel|Animals|Luggage|Toys|-$',k):return None,None
+    if TIER.search(t) or k.startswith('Animals'):X=TR
+    elif KIND.search(t):X=KR
+    else:X=ER
+    for a,b,c in X:
+        if k.startswith('Toys') and 'Toys &' not in b or k.startswith('Luggage') and not re.match('Luggage|Apparel & Accessories > Handbags',b):continue
+        if k.startswith('Apparel & Accessories > ') and not re.match(r'Apparel|Luggage',b):continue
+        if a.search(t):return b,bool(c.search(k.split(' > ')[-1]))
+    return None,None
+if __name__=='__main__':
+    T=json.load(open(sys.argv[1]));Kz=json.load(open(sys.argv[2]));O=[];F=collections.Counter();u=[]
+    for h,t in T.items():
+        k=Kz.get(h,'-');b,ok=soll(t,k)
+        if b is None:u.append((t,k));continue
+        if not ok:O.append({'h':h,'t':t,'ist':k,'soll':b});F[(k.split(' > ')[-1],b.split(' > ')[-1])]+=1
+    json.dump(O,open(sys.argv[3],'w'),ensure_ascii=False);print(len(T),'geprüft',len(O),'abweichend',len(u),'ohne Regel')
+    for (a,b),n in F.most_common(70):print(n,a,'→',b,'|',[o['t'] for o in O if o['ist'].split(' > ')[-1]==a and o['soll'].split(' > ')[-1]==b][:2])
+    print('OHNE REGEL');[print('  ',t,'|',k.split(' > ')[-1]) for t,k in u[:70]]

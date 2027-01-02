@@ -11,7 +11,7 @@ function saetze(t,alt){const S=t.replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[A-Z
 let n=0;await Promise.all([0,1,2].map(async()=>{while(n<J.length){const j=J[n++];try{
  const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id handle title status productType tags descriptionHtml seo{title description} options{id name optionValues{id name}} translations(locale:"fr"){key value}}}',{h:j.h});if(!p){st.fehlt++;console.log('FEHLT',j.h);continue}
  const t=j.t||p.title;let d=p.descriptionHtml;let [kopf,hinweis,rest]=kopfteil(d,j.ohne?new RegExp(j.ohne,'i'):null);if(!j.zus)hinweis='';
- const roh=kopf.replace(/<\/p>/g,' ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();let B=j.zus?[]:saetze(roh,p.title);
+ const roh=kopf.replace(/<\/p>/g,' ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();const PW=j.pw?new RegExp(j.pw,'i'):null;let B=j.zus?[]:saetze(roh,p.title);if(PW){B=B.filter(x=>!PW.test(x));rest=rest.replace(/<li>([\s\S]*?)<\/li>\s*/g,(m,x)=>{if(!PW.test(x.replace(/<[^>]+>/g,' ')))return m;st.punkteWeg++;return ''})}
  const f=p.options.find(o=>/^(farbe|motiv|muster|modell|ausführung|variante)$/i.test(o.name)),fw=f?f.optionValues.map(v=>j.w?.[f.name]?.[v.name]||v.name):[];
  let a=t+(j.zus?'. '+j.zus.replace(/\.$/,''):'')+'.';const ganz=fw.length>1&&fw.length<=6&&fw.every(v=>!v.includes(',')&&v.length<30&&!/^(modell|muster|stil|typ|[a-z0-9]{1,3}$)/i.test(v));if(ganz&&!B.some(x=>fw.every(v=>x.includes(v))))B.push(`${f.name==='Farbe'?'Farben':'Zur Wahl'}: ${fw.join(', ')}.`);
  a+=B.length?' '+B.join(' '):'';
