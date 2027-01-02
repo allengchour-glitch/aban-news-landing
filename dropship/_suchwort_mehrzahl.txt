@@ -6783,3 +6783,34 @@ gid://shopify/Product/16854276211079	taschen	Werkzeugtasche für Friseure und Ba
 gid://shopify/Product/16856374116743	kleider	Kurzes Paillettenkleid mit offenem Rücken
 gid://shopify/Product/16861528916359	taschen	Handtasche in Lackoptik mit geflochtenen Henkeln
 gid://shopify/Product/16861598450055	taschen	Kleine Korbtasche mit Klappe und Schulterriemen
+gid://shopify/Product/15427282436481	taschen	Stofftasche «Alphorn» als Zeichnung
+gid://shopify/Product/15427282469249	taschen	Stofftasche «1. August» mit Bergen und Feuerwerk
+gid://shopify/Product/15427282534785	taschen	Stofftasche «Alpaufzug» mit geschmückter Kuh
+gid://shopify/Product/15427282567553	taschen	Stofftasche «Apéro Time» mit Weinglas
+gid://shopify/Product/15427282665857	taschen	Stofftasche «Bähnli» mit Gondel und Bergen
+gid://shopify/Product/15427282764161	taschen	Stofftasche «Bärn» mit Bär im Ä
+gid://shopify/Product/15427282928001	taschen	Stofftasche «Basel» mit Basilisk
+gid://shopify/Product/15427282960769	taschen	Stofftasche «Berner Sennenhund» mit Hundekopf
+gid://shopify/Product/15427283059073	taschen	Stofftasche «Bernhardiner» mit Fässchen
+gid://shopify/Product/15427283190145	taschen	Stofftasche «Braunvieh» mit Kuhglocke
+gid://shopify/Product/15427283288449	taschen	Stofftasche «Bünzli» Swiss Humor
+gid://shopify/Product/15427283386753	taschen	Stofftasche «Cervelat» über dem Feuer
+gid://shopify/Product/15427283485057	taschen	Stofftasche «Chalet» vor Bergen
+gid://shopify/Product/15427283583361	taschen	Stofftasche «Chuchichäschtli» Mundart-Spruch
+gid://shopify/Product/15427283681665	taschen	Stofftasche «Edelweiss» mit gezeichneter Blüte
+gid://shopify/Product/15427283779969	taschen	Stofftasche «Eidgenoss» mit Schweizerkreuz
+gid://shopify/Product/15427283878273	taschen	Stofftasche «Enzian» mit blauer Blüte
+gid://shopify/Product/15427283976577	taschen	Stofftasche «Es git nu eis Züri» mit Skyline
+gid://shopify/Product/15427284042113	taschen	Stofftasche «Fasnachtsmaske» mit Narrenkappe
+gid://shopify/Product/15427284140417	taschen	Stofftasche «Feierabig» in Pinselschrift
+gid://shopify/Product/15427284238721	taschen	Stofftasche «Fondue» mit Caquelon und Gabeln
+gid://shopify/Product/15427284337025	taschen	Stofftasche «Gäll» Mundart-Spruch
+gid://shopify/Product/15427284435329	taschen	Stofftasche «Göpfertami» Mundart-Spruch
+gid://shopify/Product/15427284500865	taschen	Stofftasche «Grüezi mitenand» mit Schweizerkreuz
+gid://shopify/Product/15427284599169	taschen	Stofftasche «Hä?» Mundart-Spruch
+gid://shopify/Product/15427284697473	taschen	Stofftasche «Härzlech willkomm» in Handschrift
+gid://shopify/Product/15427284795777	taschen	Stofftasche «Heidi» mit Zöpfen
+gid://shopify/Product/15427284992385	taschen	Stofftasche «Matterhorn» im runden Emblem
+gid://shopify/Product/15447960682881	kleider	Familien-Partnerlook: Shirtkleid und T-Shirt mit Farbstreifen
+gid://shopify/Product/15448654217601	hosen	Weite Damenhose mit hohem Bund und Kordelzug
+gid://shopify/Product/15497430827393	taschen	Lederrucksack für Herren mit grosser Fronttasche

@@ -12,7 +12,11 @@
   "erledigt": "2026-12-30T09:26Z"
  },
  "lucid-nummer": {
-  "gemessen": "2027-01-01T21:43Z"
+  "gemessen": "2027-01-02T04:13Z"
+ },
+ "silvester-reihe-raus": {
+  "beleg": "gemessen: Ziel erreicht, kein Befehl nötig",
+  "erledigt": "2027-01-02T04:13Z"
  },
  "tastatur-layout-lesen": {
   "beleg": "gemessen: Ziel erreicht, kein Befehl nötig",
@@ -23,6 +27,6 @@
   "versuche": 1
  },
  "valentinstag-paket": {
-  "gemessen": "2027-01-01T21:43Z"
+  "gemessen": "2027-01-02T04:13Z"
  }
 }
