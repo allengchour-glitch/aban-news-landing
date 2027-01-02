@@ -13,7 +13,7 @@
     "/js/vendor/peerjs.min.js",
     "/js/mp.js?v=duo5",
     "/js/minispiele-mix/catalog.js?v=10ac4388224f",
-    "/js/koop-wechsel.js?v=9544667deac6",
+    "/js/koop-wechsel.js?v=a19ae9c0b816",
   ];
   const SPIELE = [
     [/^\/rift-rush(\.html)?$/, "rift"],
