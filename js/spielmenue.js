@@ -79,7 +79,7 @@
       rand.style.setProperty("--position","44%");
       return;
     }
-    if(document.querySelector(".edition[data-game]:not(.hide),body[data-blatt=titel]")?.getClientRects().length || window.KoopRaum?.spiel==='kritzelblitz'){
+    if(seite==="/kritzelblitz" || document.querySelector(".edition[data-game]:not(.hide),body[data-blatt=titel]")?.getClientRects().length || window.KoopRaum?.spiel==='kritzelblitz'){
       rand.style.setProperty("--position","max(10px,env(safe-area-inset-top))");
       return;
     }

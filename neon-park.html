@@ -965,7 +965,8 @@ if(wechselBeendet)return;
   // Kein Kopf direkt vor der Kamera, auch bei der Fahrt auf der Achterbahn.
   for(var gast of GAESTE){
     var abstand=gast.g.position.distanceToSquared(camera.position);
-    gast.g.visible=abstand>(gast.g.visible?6.9:8.4);
+    // Im Hochformat nehmen nahe Gäste fast die ganze Wegbreite ein.
+    gast.g.visible=abstand>(camera.aspect<1?(gast.g.visible?15:19):(gast.g.visible?6.9:8.4));
   }
   if(ONLINE&&partner.da){pFig.visible=true;pFig.position.set(partner.x,0,partner.z);pFig.rotation.y=partner.yaw;}
   if(ONLINE){sendT-=dt;if(sendT<=0){sendT=0.07;

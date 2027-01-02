@@ -205,6 +205,9 @@ canvas{display:block;touch-action:none}
 <link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 <script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<style>
+@media(orientation:portrait){body #announce{top:auto!important;bottom:calc(26% + env(safe-area-inset-bottom));font:700 14px/1.32 system-ui;max-width:65%;background:#102b2bee;border:1px solid #7cd9b7b3;border-radius:13px}}
+</style>
 </head>
 <body>
 <div id="hud" class="hide">
@@ -5252,7 +5255,7 @@ function startGame(fresh){
   announce("🌅 Willkommen in der Wildnis!");
   /* 📖 W7: Einmalige Anfänger-Tipps beim allerersten Start (frisch, solo) — beantwortet „Regeln erklären für Anfänger" */
   if(!sv&&!NET.on&&!lsGet("nw_intro")){lsSet("nw_intro","1");
-    var _tips=["🕹️ Ziehe links den Joystick zum Laufen","🪓 Rechts = Bäume fällen & Kämpfen · 🔨 = Bauen","💨 = Rolle zum Ausweichen · 💥-Skill kommt ab Level 2","🌲 Sammle 10 Holz für das erste Ziel!"];
+    var _tips=["🕹️ Ziehe links den Joystick zum Laufen","🪓 Rechts = Bäume fällen & Kämpfen · 🔨 = Bauen","💨 = Rolle zum Ausweichen · 💥-Skill kommt ab Level 2"];
     _tips.forEach(function(tp,ti){setTimeout(function(){if(running&&!dead&&!(ti===0&&window.__moved))announce(tp,"#bfe9ff");},2000+ti*2600);});
     var cb=document.createElement("div"); /* 🕹️ dezente Steuerungs-Leiste, verschwindet nach 12s */
     cb.style.cssText="position:absolute;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:4;background:rgba(10,20,40,.55);border:1px solid rgba(125,227,255,.35);border-radius:14px;padding:4px 12px;font-size:12px;font-weight:800;color:#bfe9ff;pointer-events:none;transition:opacity 1s;white-space:nowrap";
