@@ -179,6 +179,34 @@ rechtlichen Anstrich.
 3. **Zeitreihe in Tagen** («1 Tag / 7–21 / 21–28») — sieht nach Studienverlauf aus.
 Alle drei fanden sich in einer einzigen Augencreme.
 
+## ✅ Runde 7: zehn Bilder in sechs Produkten — und ein Fall für den Besitzer
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Vitamin-C-Pflegeset | 2 | «SKIN PROBLEMS RECUR?», «**Inhibit melanin production from the root**», «unable to excrete toxins»; dazu «+50 % Moisture», «−52 % Dryness» |
+| Augenpflege | 2 | «reduces **melanin production**»; dazu «Solve various problems around the eyes»: Black eyes, Crow's feet, **Fat granule**, **Pouch edema** |
+| Wimpernserum | 2 | «HEALTHY AND EFFECTIVE **TREATMENT TO GROW** AND MAXIMIZE YOUR LASHES»; dazu «Transform Your Lashes» mit Vorher-Nachher-Augen |
+| Lip Balm | 2 | «**100 % saw** more plump lips»; dazu Vorher-Nachher-Lippen «DRY AND CRACKED» / «MOIST AND FULL» |
+| Mikro-Strom-Massagegerät | 1 | «Fade canthus lines», «**Eliminating dark circles**» |
+| Lichtpeeling-Apparat | 1 | «Blu-ray helps balance the skin … to **improve acne**» |
+
+Es bleiben 4, 3, 9, 9, 8 und 4 Bilder. Zurückgelesen: 6 von 6. Plan `plan-runde7.json`.
+
+### 🚨 Offen beim Besitzer: das Wimpernwachstumsserum
+Beim Wimpernserum ist das Bild nur die Spitze. Ein Mittel, das **Wimpernwachstum** verspricht,
+wirkt in aller Regel über Prostaglandin-Analoga (Bimatoprost und Verwandte) — das sind
+verschreibungspflichtige Arzneistoffe, und bekannte Nebenwirkungen sind dauerhafte
+Verfärbung der Iris und Fetteinlagerungsschwund um das Auge. In der Schweiz ist ein solches
+Mittel als Kosmetikum nicht verkehrsfähig, sobald es so wirkt. Was die Flasche enthält,
+steht nirgends im Datenblatt.
+→ **Das Bild ist entfernt, der Artikel steht weiter im Verkauf.** Ob er bleibt, ist eine
+Produktentscheidung, keine Bildkorrektur, und gehört dem Besitzer.
+
+### Eine neue Art Versprechen: die biologische Mechanik
+«Inhibit melanin production from the root», «reduces melanin production», «unable to excrete
+toxins». Das beschreibt keinen Pflegeeffekt mehr, sondern einen **Eingriff in den
+Stoffwechsel der Haut** — genau die Grenze, an der Kosmetik zum Heilmittel wird.
+
 ## Bewusst stehen gelassen
 «Relieve dry skin», «minimize wrinkles», «brightening» auf Kosmetik sind im Handel übliche
 kosmetische Aussagen. Entfernt wurde, was eine **Krankheit oder einen Zustand zu beheben
