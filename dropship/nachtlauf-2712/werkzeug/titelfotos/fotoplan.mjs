@@ -1,0 +1,8 @@
+// Fehlende Ausführungsfotos aus dem Lieferantenkatalog: node fotoplan.mjs handle … → fp_<handle>.json für bildzu.mjs   (nur lesend)
+import {cjToken} from '../cjw/lib/cj_token.mjs';import {g} from '../tk/g.mjs';import fs from 'fs';import {strategien} from '../wtsg/automation/lib/fakten_block.mjs';
+const T=await cjToken(),s=ms=>new Promise(r=>setTimeout(r,ms));const nn=x=>String(x||'').replace(/^CJ-/,'').trim();
+for(const h of process.argv.slice(2)){let c=null,V=[],p;for(;;){const d=await g('query($h:String!,$c:String){p:productByHandle(handle:$h){title variants(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{sku title media(first:1){nodes{id}}}}}}',{h,c});p=(d.data||d).p;V.push(...p.variants.nodes);if(!p.variants.pageInfo.hasNextPage)break;c=p.variants.pageInfo.endCursor}
+ let d=null;for(const [art,w] of strategien(V[0].sku)){for(let i=0;i<8;i++){const r=await(await fetch('https://developers.cjdropshipping.com/api2.0/v1/product/query?'+art+'='+encodeURIComponent(w),{headers:{'CJ-Access-Token':T}})).json().catch(()=>({}));await s(1100);if(r.code===1600200)continue;d=r.data;break}if(d)break}
+ const M=new Map();for(const v of d?.variants||[])for(const k of [v.variantSku,v.vid])if(k)M.set(nn(k),v);const plan={handle:h,v:{}};let ohne=0,fehlt=0;
+ for(const v of V){if(v.media.nodes.length)continue;ohne++;const t=M.get(nn(v.sku));if(t?.variantImage)plan.v[v.sku]=[t.variantKey,t.variantImage];else fehlt++}
+ const f='fp_'+h.slice(0,30)+'.json';fs.writeFileSync(f,JSON.stringify(plan));console.log(h,V.length,'ohne Foto',ohne,'gefunden',Object.keys(plan.v).length,'nicht',fehlt,new Set(Object.values(plan.v).map(x=>x[1])).size,'Fotos',f,V[0].sku,(d?.variants||[])[0]?.variantSku)}

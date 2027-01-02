@@ -1,0 +1,4 @@
+// Plan nur behalten, wenn das alte Titelfoto noch vorne steht und das neue in der Galerie ist: node erstpruef.mjs plan.json aus.json
+import fs from 'node:fs';import {g} from '../tk/g.mjs';const P=JSON.parse(fs.readFileSync(process.argv[2])),O=[],n={};const z=k=>n[k]=(n[k]||0)+1;
+for(let i=0;i<P.length;i+=30){const t=P.slice(i,i+30);const d=await g('{'+t.map((x,j)=>`a${j}:productByHandle(handle:"${x.h}"){status media(first:60){nodes{id ... on MediaImage{status}}}}`).join(' ')+'}');const D=d.data||d;t.forEach((x,j)=>{const p=D['a'+j];if(!p)return z('fehlt');if(p.status!=='ACTIVE')return z('entwurf');const M=p.media.nodes.map(m=>m.id.split('/').pop());if(M[0]!==x.alt)return z('schon anders');if(!M.includes(x.id))return z('foto weg');z('ok');O.push({h:x.h,id:x.id})})}
+fs.writeFileSync(process.argv[3],JSON.stringify(O));console.log(JSON.stringify(n));

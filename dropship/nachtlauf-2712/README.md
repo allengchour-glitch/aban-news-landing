@@ -506,3 +506,20 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 113. **Paar oder Stück, Set oder Einzelteil:** «Anti-Rutsch-Keile» war ein einzelner Keil, «Strampler» ein Dreierpack. Zahl und Gewicht im Datenblatt entscheiden.
 114. **Ein Gerät als «Set» enthält oft Kosmetik ohne Zutatenliste.** Die Auswahl «Set» oder «Suit» bei Schönheitsgeräten ansehen und abschalten.
 115. **Fotos von Motiven, die es nicht gibt, entfernen.** Die Pinguin-Socken zeigten Kuh, Panda und Schwein; bestellbar ist nur der Pinguin.
+
+**Teil 23 (ab 04:00 Zürich, 02.01.): Geschenk-Kategorien, Menü, bedruckte Kleider, Titelfotos voller Werbeschrift**
+
+- **Geschenk-Kategorien:** 307 falsche Zuordnungen entfernt (Damenmäntel in «Geschenke für Kinder»), 254 passende ergänzt, die ersten 31 bis 59 Plätze in sechs Kategorien von Hand gelegt (`listen/gw_tag.json.gz`, `gw2_tag.json.gz`, `gw_reihe.json.gz`). «Premium ab CHF 80» ist jetzt von Hand sortiert, mit 24 Geschenken vorn.
+- **Schaufenster:** `dropship/kategorie-schaufenster-pins.json` trägt seit 02.01. Valentinsgeschenke (sechs Kategorien mit je vier Artikeln). Der tägliche Lager-Wächter hält sie vorn. **Nach dem 14. Februar austauschen.**
+- **Menü:** «Geschenke & Weihnachten» heisst «Geschenke & Valentinstag», «Kostüme & Party» heisst «Fasnacht & Kostüme», die Weihnachtspunkte stehen hinten. Werkzeug `werkzeug/menue/menureihe.mjs`: sichert die Übersetzungen und trägt sie nach dem Verschieben wieder ein.
+- **Bedruckte Kleider:** 22 Artikel mit «Muster 1» bis «Muster 19» haben lesbare Motive, 76 fehlende Fotos sind gesetzt. Die Texte sagen jetzt, dass Strick, Stickerei und Pelz nur aufgedruckt sind.
+- **Titelfotos voller Werbeschrift:** Auf rund 27 800 Galeriefotos ist die Schrift gezählt. 1 267 Artikel hatten vorn ein Foto mit viel englischem Werbetext und ein sauberes in der Galerie. Alle Paare von Hand angesehen, 1 014 getauscht (`listen/txt_eb.json.gz`). Werkzeuge: `bildmodell/txtwahl.py`, `txtblatt.py`, `titelfotos/erstpruef.mjs`.
+- **Fremde Fotos:** `bildmodell/fremdfoto.py` findet Galeriefotos, die nicht zum Artikel gehören: ein Kleid beim Bartpflege-Set, eine Handyhülle bei den Sandalen, eine andere Jacke unter den Farben einer Hemdjacke. Sechs Fotos gelöst, zwei Farben abgeschaltet.
+- **Newsletter-Fenster:** Am Handy wird es auf 39 Prozent verkleinert, die Schrift ist rund 6 Pixel hoch und trägt ein fremdes Platzhalter-Logo. Es gehört Muse, ein genauer Vorschlag liegt im gemeinsamen Postfach. Hier nichts geändert.
+
+116. **Nach einem Saisonwechsel stecken die Reste an vier Stellen:** Schaufenster-Liste, Menütitel, Linktexte in den Kategorien, erste Plätze von Hand sortierter Kategorien. Alle vier prüfen.
+117. **Automatisch gefüllte Geschenk-Kategorien ganz ansehen.** Das Wort «Teddy» brachte Damenmäntel zu den Kindergeschenken. Die Automatik nimmt nur weg, sie legt nichts nach.
+118. **Bestseller-Reihenfolge taugt nicht für Preis-Kategorien.** «Ab CHF 80» begann mit einer Lampe für CHF 19, weil eine ihrer Ausführungen teurer ist.
+119. **Fotos aus dem Computer entlarven.** Zeigen alle Bilder einer bedruckten Jacke Pelz und Stickerei, liegt das echte Foto oft in der Beschreibung des Lieferanten (`titelfotos/cjbilder.mjs` lädt auch diese). Das echte Foto kommt nach vorn, der Text sagt «nur aufgedruckt».
+120. **Viel Schrift auf dem Foto heisst nicht schlecht.** Masse, Farbnamen und der Lieferumfang helfen. Nur tauschen, wenn das neue Foto denselben Artikel ganz zeigt: rund ein Fünftel der Vorschläge war schlechter (Rückseite, Schachtel, nur ein Detail).
+121. **Ein Anmeldefenster immer in Handybreite messen,** nicht nur ansehen: Ein verkleinertes Fenster sieht auf dem Bildschirmfoto scharf aus und ist in der Hand unlesbar.

@@ -202,5 +202,15 @@ for f in widerspruch.py faktn.py pinfo.mjs nbtext.mjs artereig.mjs optliste.mjs 
 for f in tierpruefung.py tpblatt.py; do [ -f ../bildmodell/skripte/$f ] && cp ../bildmodell/skripte/$f $Z/werkzeug/wahrheit/; done
 for f in umleitneu.json umleit7.json umleit20.json lpq_tit.json lpq_on.json lpq_eb.json bw46.json lpr_tit.json fr1.json fr2.json fr_recht.json naq_tit.json naq_on.json naq_eb.json bw47.json na_tag.json na_tag2.json ef5_eb.json efpq_tit.json efpq_eb.json tpq_tit.json tpq_on.json tpq_eb.json bw48.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in va48 va49 va50; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
+# Ergaenzung 02.01. gegen 04:45 Zuerich: Geschenk-Kategorien, Menue, bedruckte Kleider, Titelfotos mit Werbeschrift
+mkdir -p $Z/werkzeug/menue $Z/werkzeug/titelfotos $Z/werkzeug/auswahl
+for f in menureihe.mjs menue.mjs sortsetz.mjs koltext.mjs; do [ -f $f ] && cp $f $Z/werkzeug/menue/; done
+for f in erstpruef.mjs fotozu.mjs cjbilder.mjs fotoplan.mjs bildzu.mjs fotoblatt.py; do [ -f $f ] && cp $f $Z/werkzeug/titelfotos/; done
+for f in mischeinzel.mjs muster.mjs; do [ -f $f ] && cp $f $Z/werkzeug/auswahl/; done
+for f in startbild.cjs enlinks.cjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+for f in txtwahl.py txtblatt.py galocr.py fremdfoto.py fremdblatt.py; do [ -f ../bildmodell/skripte/$f ] && cp ../bildmodell/skripte/$f $Z/werkzeug/titelfotos/; done
+for f in m3q_tit.json m3q_on.json umz10_tag.json gw2_tag.json kt2.json mr1.json pr_reihe.json me1.json txt_eb.json soq_tit.json soq_on.json soq_eb.json mu_tit.json mu_on.json mu_foto.json bw50.json bw51.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in va51 va52 va53; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
+for f in koltausch-vorher.jsonl sortsetz-vorher.jsonl reihe-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
