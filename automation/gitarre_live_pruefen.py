@@ -81,11 +81,20 @@ def unterricht(browser, soll, revision):
         for ziel, auswahl in (("queen", "#fSchritte #fZeigen"), ("song", "#fSongSuche"),
                               ("anpassen", "#fzStil"), ("zupfen", "[data-zupf=zupfen]"),
                               ("kurz", "#fKurzwechselbass"), ("stimmen", "#ftStart"),
-                              ("heute", "#fkModus [data-auswahl=heute][aria-pressed=true]"),
+                              ("saiten", "#fSaiten .dsTab"), ("heute", "#fkModus [data-auswahl=heute][aria-pressed=true]"),
                               ("uebungen", "#fkListe [data-kurs=wechselbass]")):
             r = seite.goto(DOMAIN + PFAD + "?daniel=" + ziel, wait_until="domcontentloaded")
             pruefe(r and r.status == 200 and versionen(r.text()) == soll, "Direktlink fehlt oder veraltet " + ziel)
             seite.locator(auswahl).wait_for()
+            if ziel == "saiten":
+                pruefe(seite.locator("#fSaiten .dsBild").is_visible(), "Griffbrett fehlt")
+                seite.tap("#fTabWahl")
+                seite.goto(DOMAIN + PFAD + "?daniel=einfach", wait_until="domcontentloaded")
+                seite.tap("#fTabWahl")
+                seite.locator("#fSaiten .dsGriff:text-is('Offen')").wait_for()
+                seite.tap("#fTabWahl")
+                pruefe(seite.locator("#fSaiten").is_hidden(), "Zurück zur Handkamera fehlgeschlagen")
+                print("::notice::Griffbrett, Tabulatur und Einzelschritt erreichbar")
             if ziel == "heute":
                 for stufe in ("einstieg", "aufbau", "profi"):
                     seite.select_option("#fkStufe", stufe)
@@ -125,6 +134,35 @@ def unterricht(browser, soll, revision):
         context.close()
 
 
+def google_knopf(browser):
+    """Nur die öffentliche Anmeldung anzeigen. Kein Konto wählen und keine Daten eingeben."""
+    context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True,
+                                  is_mobile=True, service_workers="block", locale="de-CH")
+    try:
+        p = context.new_page()
+        p.set_default_timeout(20000)
+        pfad = "https://accounts.google.com/gsi/"
+        p.route("https://**/*", lambda r: r.continue_() if r.request.url.startswith((DOMAIN + "/", pfad)) else r.abort())
+        fehler = []
+        def pruefe_meldung(m):
+            if "origin is not allowed" in m.text.lower() or "client id was not found" in m.text.lower():
+                fehler.append(True)
+        p.on("console", pruefe_meldung)
+        p.goto(DOMAIN + PFAD + "?daniel=profil", wait_until="domcontentloaded")
+        with p.expect_response(lambda r: r.url.startswith(pfad + "button?")) as antwort:
+            p.tap("#profilGoogle")
+        p.locator("#dgGoogleKnopf iframe").first.wait_for(state="visible")
+        antwort.value.finished()
+        if not antwort.value.ok or fehler:
+            print("::warning::Google-Knopf · Herkunft oder Einrichtung bei Google prüfen")
+        else:
+            print("::notice::Google-Knopf · Antwort von Google HTTP 200 und Anmeldefenster sichtbar · kein Konto ausgewählt")
+    except Exception:
+        print("::warning::Google-Knopf konnte im frischen Browser nicht bestätigt werden")
+    finally:
+        context.close()
+
+
 def geraetewechsel(browser):
     """Nur zwei frische Testprofile. Kein bestehender Lernstand, kein Mikrofon."""
     def geraet(breite, hoehe):
@@ -150,6 +188,8 @@ def geraetewechsel(browser):
     pc, handy = geraet(1280, 800), geraet(390, 844)
     quelle = None
     try:
+        oeffnen(pc, "uebungen")
+        pc.tap("[data-kurs=wechselbass] + .fkStern")
         oeffnen(pc, "weiter")
         schritt(pc, 1)
         pc.tap("#fVor")
@@ -163,6 +203,8 @@ def geraetewechsel(browser):
         handy.tap("#dgVerbinden")
         schritt(handy, 2)
         quelle = handy
+        pruefe(handy.evaluate("""() => JSON.parse(localStorage.getItem(
+            Schueler.key('aban.daniel.uebungen.v1')))?.sterne?.includes('wechselbass')"""), "Stern nicht angekommen")
         with handy.expect_response(lambda r: r.url == DOMAIN + "/api/gitarre-profil" and r.ok
                                   and r.request.post_data_json.get("action") == "save"):
             handy.tap("#fVor")
@@ -209,12 +251,13 @@ def main():
                     raise
                 print("Veröffentlichung noch nicht bestätigt. Erneuter Abruf mit frischem Profil.", flush=True)
         if profiltest_gewuenscht():
+            google_knopf(browser)
             # Keine Playwright-Aufrufdetails mit temporären Codes ins Protokoll.
             try:
                 geraetewechsel(browser)
             except Exception:
                 raise RuntimeError("Gerätewechsel oder Entfernen der Testkopie fehlgeschlagen") from None
-            print("::notice::Profilabgleich · PC → Handy Schritt 2 · Handy → PC Schritt 3 · Testkopie gelöscht")
+            print("::notice::Profilabgleich · PC → Handy Stern und Schritt 2 · Handy → PC Schritt 3 · Testkopie gelöscht")
         browser.close()
     print(f"::notice::abannews.com/gitarrenstudio · HTTP 200 mit und ohne Versionslink · {revision} · "
           f"{len(soll)} Dateiprüfsummen · Menü, Vorspiel, Nachspielen und Pause bestanden")

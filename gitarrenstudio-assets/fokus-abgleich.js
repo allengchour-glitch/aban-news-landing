@@ -10,7 +10,11 @@
   const kurs='aban.daniel.einzel.v1';
   const felder=new Set([kurs,...['stellen','ersterGriff','stimme','unterricht','woche'].map(n=>kurs+'.'+n),'aban.daniel.uebepunkt.v1']);
   const bestwert=/^aban\.daniel\.meister\.v1\.(?:technik|timing|finger)\d+\.(?:[A-G][m7]?\.){2}\d+\.(?:lernen|test)$/;
-  const erlaubt=k=>felder.has(k)||bestwert.test(k);
+  const katalog='aban.daniel.uebungen.v1',kurse=window.DanielKursdaten;
+  const erlaubt=k=>felder.has(k)||bestwert.test(k)||k===katalog||kurse?.erlaubt(k);
+  function katalogwert(s){
+    return JSON.stringify(FokusKatalog.auslesen(s));
+  }
   const verbindenCode=window.danielEinladung||'';
   delete window.danielEinladung;
   const encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
@@ -34,7 +38,12 @@
   function werte(von){
     const daten={};
     for(const k of Object.keys(localStorage).sort()){
-      if(k.startsWith(von)&&erlaubt(k.slice(von.length)))daten[k.slice(von.length)]=localStorage.getItem(k);
+      if(!k.startsWith(von))continue;
+      const id=k.slice(von.length);
+      if(!erlaubt(id))continue;
+      const roh=localStorage.getItem(k);
+      const wert=kurse?.erlaubt(id)?kurse.lesen(id,roh):id===katalog?katalogwert(roh):roh;
+      if(wert!==undefined)daten[id]=wert;
     }
     return daten;
   }
@@ -52,7 +61,8 @@
       const wert=JSON.parse(v);
       if(bestwert.test(k)&&(!Number.isInteger(wert)||wert<40||wert>156))throw Error();
       if(k===kurs+'.stellen'&&(!Array.isArray(wert)||wert.length>4))throw Error();
-      daten[k]=v;
+      if(kurse?.erlaubt(k)&&!kurse.pruefen(k,wert))throw Error();
+      daten[k]=k===katalog?katalogwert(v):v;
     }
     return {name:s.name,werte:daten};
   }
@@ -70,7 +80,9 @@
     const personenliste=[...alt.namen].map(([id,name])=>({id,name}));
     const aenderungen=new Map();
     for(const k of new Set([...Object.keys(vorher),...Object.keys(daten)])){
-      if(vorher[k]!==daten[k])aenderungen.set(von+k,daten[k]);
+      if(vorher[k]===daten[k])continue;
+      const wert=kurse?.erlaubt(k)?kurse.schreiben(k,daten[k],localStorage.getItem(von+k)):daten[k];
+      aenderungen.set(von+k,wert);
     }
     aenderungen.set(von+bindung,JSON.stringify(d));
     aenderungen.set(von+bindung+'.abgemeldet',undefined);
@@ -99,25 +111,58 @@
     const aes=await crypto.subtle.importKey('raw',await ableiten('inhalt'),'AES-GCM',false,['encrypt','decrypt']);
     return {key:art==='profil'&&seed.length===128?seed.slice(0,64)+key:key,aes};
   }
+  // Grosse Sammlungen vor der Verschlüsselung verdichten. Kleine und bisher
+  // gespeicherte Profile behalten ihr JSON-Format. Der Server sieht nur das
+  // bestehende Datenpaket, auch bei mehr als hundert geübten Stücken.
+  const grenze=1024*1024;
+  async function wandeln(bytes,stream){
+    const leser=new Blob([bytes]).stream().pipeThrough(stream).getReader();
+    const teile=[];
+    let n=0;
+    for(;;){
+      const {done,value}=await leser.read();
+      if(done)break;
+      n+=value.length;
+      if(n>grenze){await leser.cancel();throw Error('Lernstand zu gross')}
+      teile.push(value);
+    }
+    const ausgabe=new Uint8Array(n);let offset=0;
+    for(const teil of teile){ausgabe.set(teil,offset);offset+=teil.length}
+    return ausgabe;
+  }
   async function verpacken(s,inhalt,kennung){
-    const iv=zufall(12),bytes=encoder.encode(JSON.stringify(inhalt));
-    if(bytes.length>36836)fehler('Der Lernstand ist zu gross für den Abgleich. Er bleibt hier gespeichert.');
+    const iv=zufall(12);
+    let bytes=encoder.encode(JSON.stringify(inhalt));
+    if(bytes.length>18000&&bytes.length<=grenze&&window.CompressionStream&&window.DecompressionStream){
+      const kurz=await wandeln(bytes,new CompressionStream('gzip'));
+      if(kurz.length<bytes.length)bytes=kurz;
+    }
+    const max=s.key.length===128?147428:36836;
+    if(bytes.length>max)throw Object.assign(Error('Der Lernstand ist zu gross für den Abgleich. Er bleibt hier gespeichert.'),{status:413});
     const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(kennung)},s.aes,bytes);
-    return btoa(String.fromCharCode(...iv,...new Uint8Array(data)));
+    const block=new Uint8Array(data);
+    let bin=String.fromCharCode(...iv);
+    for(let i=0;i<block.length;i+=16384)bin+=String.fromCharCode(...block.subarray(i,i+16384));
+    return btoa(bin);
   }
   async function auspacken(s,data,kennung){
     try{
       const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
       const klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:encoder.encode(kennung)},s.aes,bytes.slice(12));
-      return JSON.parse(decoder.decode(klar));
+      let roh=new Uint8Array(klar);
+      if(roh[0]===31&&roh[1]===139)roh=await wandeln(roh,new DecompressionStream('gzip'));
+      return JSON.parse(decoder.decode(roh));
     }catch{fehler('Der verschlüsselte Stand ist nicht lesbar. Deine lokalen Daten bleiben erhalten.')}
   }
   async function api(action,key,parameter={},nochmal=true){
     let r;
     try{
-      r=await fetch('/api/gitarre-profil',{method:'POST',headers:{'Content-Type':'application/json'},
+      const headers={'Content-Type':'application/json'},gross=key.length===128&&parameter.data?.length>49152;
+      if(gross)headers['X-Daniel-Profil']='gross';
+      // keepalive ist im Browser auf 64 KiB für alle ausstehenden Anfragen begrenzt.
+      r=await fetch('/api/gitarre-profil',{method:'POST',headers,
         body:JSON.stringify({action,key,...parameter}),cache:'no-store',credentials:'omit',redirect:'error',
-        referrerPolicy:'no-referrer',keepalive:['save','cancel'].includes(action),signal:AbortSignal.timeout(9500)});
+        referrerPolicy:'no-referrer',keepalive:!gross&&['save','cancel'].includes(action),signal:AbortSignal.timeout(9500)});
     }catch{fehler('Keine Verbindung zum Speicher. Bitte prüfe das Internet.')}
     if(r.status===429&&nochmal&&r.headers.get('Retry-After')==='1'){
       await pause(wartezeit);return api(action,key,parameter,false);
@@ -254,6 +299,15 @@
     let vonHier=false,vonDort=false;
     for(const k of namen){
       const a=alt.werte[k],h=hier.werte[k],d=dort.werte[k];
+      if(k===katalog||kurse?.erlaubt(k)){
+        let wert=h===a?d:h;
+        if(h!==d&&h!==a&&d!==a){
+          wert=k===katalog?FokusKatalog.mischen(a,h,d):kurse.mischen(k,a,h,d);
+          if(wert===null)return null;
+        }
+        if(wert!==undefined)werte[k]=wert;
+        continue;
+      }
       if(bestwert.test(k)){
         if(h||d)werte[k]=String(Math.max(Number(h)||0,Number(d)||0));
         continue;
@@ -297,7 +351,11 @@
     if(gleich(hier,dort.basis)){speichern(dort);return}
     const zusammen=dort.version===d.version?null:kombinieren(d.basis,hier,dort.basis);
     if(!zusammen){auswahl(hier,dort);return}
-    if(!gleich(zusammen,hier)&&!erzwungen&&!bereit()){
+    // Bei reinen Änderungen der Bibliothek bleiben Suchwort, Ton und Ansicht erhalten.
+    const nurListe=hier.name===zusammen.name&&[...new Set([...Object.keys(hier.werte),...Object.keys(zusammen.werte)])]
+      .every(k=>k===katalog||hier.werte[k]===zusammen.werte[k]);
+    const listeOffen=()=>!document.hidden&&Schueler.lesen().id===profil&&document.querySelector('#fBlatt[open] #fkListe');
+    if(!gleich(zusammen,hier)&&!erzwungen&&!bereit()&&!(nurListe&&listeOffen())){
       status('offen','Neuer Stand verfügbar. Daniel wartet auf eine Pause.');
       planenLesen();return;
     }
@@ -305,8 +363,13 @@
     if(!gleich(zusammen,dort.basis))neu=await senden(dort,zusammen);
     if(!gleichesProfil(d)||!gleich(stand(d),hier)){planenLesen();return}
     if(gleich(zusammen,hier)){speichern(neu);return}
+    // Während der Übertragung kann der Schüler schon die nächste Aufgabe geöffnet haben.
+    if(!erzwungen&&!bereit()&&!(nurListe&&listeOffen())){planenLesen();return}
     uebernehmen(profil,neu);
-    wechseln(false);
+    if(nurListe){
+      status('sicher','',neu);
+      listeOffen()?.dispatchEvent?.(new Event('lernstand'));
+    }else wechseln(false);
   }
   function planenLesen(){
     clearTimeout(timer);
@@ -563,6 +626,29 @@
       }catch{status('fehler',platz)}
     }
   });
-  setInterval(beimStart,30000);
+  // Die älteren Studio-Spieler schreiben direkt in den lokalen Speicher.
+  // Nur bei aktiver Verbindung ihre eigenen Lernfelder beobachten. Keine
+  // laufenden Aufnahmen, Eingaben oder fremden Profile auslesen.
+  function kursspur(){
+    const spur=[];
+    for(const k of Object.keys(localStorage).sort()){
+      if(k.startsWith(prefix)&&kurse?.erlaubt(k.slice(prefix.length)))spur.push(k,localStorage.getItem(k));
+    }
+    return spur;
+  }
+  let spur;
+  function kurswechsel(){
+    if(!aktiv||gestoppt||neuLaden||konflikt||document.hidden||!kurse)return;
+    try{
+      const aktuell=kursspur(),alt=spur;
+      spur=aktuell;
+      if(!alt||alt.length!==aktuell.length||alt.some((v,i)=>v!==aktuell[i])){
+        const d=lesen();
+        if(d&&!gleich(d.basis,stand(d)))merken();
+      }
+    }catch{status('fehler',platz)}
+  }
+  setInterval(kurswechsel,1500);
+  setInterval(beimStart,20000);
   beimStart();
 })();

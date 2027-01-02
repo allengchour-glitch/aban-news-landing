@@ -1,0 +1,26 @@
+/* Die Bühne gibt den Platz vor. Bünde und Tabulatur teilen sich die Zeilenbreite. */
+#fSaiten .dsSpiel{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.25fr) minmax(0,1fr);
+  width:100%;height:100%;gap:5px;container-type:size;isolation:isolate;
+  font-family:Manrope,system-ui,sans-serif;color:#fcf7e9;letter-spacing:-.012em;
+}
+#fSaiten .dsKopf{
+  display:flex;align-items:center;gap:clamp(6px,2cqw,14px);padding-inline:2px;
+  line-height:1.12;font-size:clamp(12px,3.7cqw,17px);text-shadow:0 1px 6px #000a;
+}
+#fSaiten .dsGriff{font-size:clamp(19px,5.85cqw,25px);font-weight:820;color:#9de9ce}
+#fSaiten .dsKapo{font-size:.9em;font-weight:680;color:#e2d3c4;white-space:nowrap}
+#fSaiten .dsKapo:empty{display:none}
+#fSaiten .dsHinweis{margin-left:auto;text-align:right;color:#ffe1a1;font-weight:680;text-wrap:balance}
+#fSaiten .dsBild,#fSaiten .dsTab{display:block;min-height:0;min-width:0;width:100%;height:100%}
+#fSaiten .dsTab{background:#faf6e9;border-radius:12px}
+@container (height < 258px){
+  #fSaiten .dsGriff{font-size:18px}
+  #fSaiten .dsKopf{font-size:13px}
+}
+@container (width < 342px){
+  #fSaiten .dsKopf{font-size:12px}
+  #fSaiten .dsGriff{font-size:17px}
+}
+#fSaiten .dsSpur{position:relative;min-height:0;overflow:hidden;border-radius:12px}
+#fSaiten .dsStrich{position:absolute;bottom:0;right:10px;height:3px;background:#c26d20;transform-origin:left}

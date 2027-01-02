@@ -144,3 +144,100 @@
 #fBlatt.fOptionen #fInhalt #fuHilfe{color:#b2c6bd;font-size:13px;padding:0}
 #fuSpiel #fuWeiter{background:var(--papier);color:var(--tinte);font-size:16px}
 #fuSpiel #fuWeiter:hover{background:var(--mint)}
+
+/* Im Saitenmodus teilen sich Handkamera und Tabulatur den Platz. */
+#fokus #fTabWahl{
+ position:absolute;top:calc(80px + env(safe-area-inset-top));left:max(12px,3vw,env(safe-area-inset-left));z-index:3;
+ padding:0 14px;min-height:42px;gap:7px;background:#0b1b18eb;color:#f8fbf6;font-size:14px;font-weight:730;border:1px solid #b9e4d14f;
+}
+#fokus #fTabWahl svg{stroke-width:1.45;color:var(--mint);width:21px;height:21px}
+#fokus #fTabWahl circle{fill:currentColor}
+#fokus #fTabWahl:hover{border-color:var(--mint)}
+#fokus #fTabWahl[aria-pressed=true]{background:#203c33;color:var(--mint)}
+#fokus:not(.saitenAn):has(#fVideo:not([hidden]),#fSpiegel:not([hidden])) #fTabWahl{display:none}
+#fokus:not(.saitenAn) #fBild #fModell{bottom:8px;top:auto}
+#fokus.saitenAn{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,39%);grid-template-rows:auto minmax(0,1fr) clamp(278px,45dvh,420px);
+ gap:10px 2vw;padding:calc(10px + env(safe-area-inset-top)) max(12px,2vw,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,2vw,env(safe-area-inset-left));
+ background:#0c1916
+}
+#fokus.saitenAn .fKopf{position:relative;inset:auto;grid-area:1/1/2/-1;min-width:0}
+#fokus.saitenAn:not([hidden]) #fBild{
+ position:relative;inset:auto;grid-area:2/1/3/2;min-height:0;z-index:0;border-radius:18px;background-position:50% 58%;background-size:cover
+}
+#fokus.saitenAn .fSchirm{display:none}
+#fokus.saitenAn #fBild #fModell{bottom:4px;left:8px;top:auto;font-size:10px}
+#fokus.saitenAn #fTabWahl{position:relative;inset:auto;grid-area:1/1/2/2;justify-self:end;align-self:center}
+#fokus.saitenAn #fSaiten{grid-area:3/1/4/2;min-width:0;min-height:0}
+#fokus.saitenAn:not([hidden]) #fPult{
+ position:relative;inset:auto;transform:none;grid-area:2/2/4/3;align-self:center;width:100%;max-height:100%;min-height:0;
+ overflow:auto;overscroll-behavior:contain;scrollbar-width:thin
+}
+#fokus.saitenAn #fPult :is(#fGriff,#fTakt,#fLage){display:none}
+#fokus.saitenAn #fPult #fSchritte{grid-template-columns:1fr auto;align-items:center}
+#fokus.saitenAn #fPult .fSchritttasten{grid-column:1/-1}
+#fokus.saitenAn #fPult #fTonprobe{position:static;min-height:34px;transform:none;padding:0 10px;background:#1c372e}
+#fokus.saitenAn :is(#fVideo,.fEigen){z-index:2}
+@media(max-height:530px){
+ #fokus:not(.saitenAn) #fTabWahl{top:62px;min-height:36px;font-size:12px}
+ #fokus.saitenAn{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) 41%;padding-block:5px;gap:6px 10px}
+ #fokus.saitenAn #fSaiten{grid-area:2/1/3/2}
+ #fokus.saitenAn:not([hidden]) #fBild{display:none}
+ #fokus.saitenAn:not([hidden]) #fPult{grid-area:2/2/3/3;max-height:100%}
+ #fokus.saitenAn #fTabWahl{font-size:12px;min-height:36px}
+}
+@media(max-width:929px) and (min-height:531px),(max-width:620px){
+ #fokus.saitenAn{
+   grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(60px,1fr) clamp(246px,38dvh,360px) auto;
+   padding:calc(8px + env(safe-area-inset-top)) 10px calc(7px + env(safe-area-inset-bottom));gap:8px;overflow-y:auto
+ }
+ #fokus.saitenAn #fSaiten{grid-area:3/1/4/2}
+ #fokus.saitenAn #fTabWahl{grid-area:1/1/2/2;justify-self:start;padding-inline:10px;min-height:43px;font-size:13px}
+ #fokus.saitenAn .fKopf{justify-content:end;gap:6px}
+ #fokus.saitenAn .fKopf .fMarke{display:none}
+ #fokus.saitenAn:not([hidden]) #fPult{
+   grid-area:4/1/5/2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:7px;align-items:stretch;
+   padding:8px;border-radius:17px;max-height:clamp(155px,32dvh,255px);background:#122721;box-shadow:none;color:white
+ }
+ #fokus.saitenAn #fPult>:not(#fEinfach,.fTasten),#fokus.saitenAn:not(.fSofort) #fPult .fTasten{grid-column:1/-1}
+ #fokus.saitenAn #fPult :is(#fForm,#fZupfHinweis,#fWege){display:none}
+ #fokus.saitenAn #fPult #fAktion{min-height:0;text-align:left;margin:0;text-shadow:none}
+ #fokus.saitenAn #fPult #fAktion #fLektion{font-size:12px;color:var(--mint);margin:0 0 3px}
+ #fokus.saitenAn #fPult #fAktion #fTitel{color:var(--papier);font:780 20px/1.16 Manrope,system-ui,sans-serif;letter-spacing:-.035em}
+ #fokus.saitenAn #fPult #fAktion #fText:not(:empty){display:block;font-size:14px;color:#dfede7;min-height:0;line-height:1.33;margin:4px 0}
+ #fokus.saitenAn.fSofort #fPult #fAktion #fText:not(:empty){display:none}
+ #fokus.saitenAn #fPult #fFuss{border:none;padding:0;margin:0}
+ #fokus.saitenAn #fPult #fFuss :is(#fMikro,#fStimmen){color:#d3eae1;margin:0;min-height:32px}
+ #fokus.saitenAn #fPult :is(#fEinfach,#fStart,.fSchritttasten button,.fTasten button){min-height:45px;font-size:14px;line-height:1.24;padding-inline:6px}
+ #fokus.saitenAn.fEinstieg #fPult #fEinfach{background:var(--mint);color:#092217;border:none}
+ #fokus.saitenAn.fEinstieg #fPult #fStart{background:var(--papier);color:var(--tinte)}
+ #fokus.saitenAn #fPult #fSchritte{gap:3px}
+ #fokus.saitenAn #fPult #fKorrektur{font-size:13px;padding:4px;margin:0}
+
+ #fokus.saitenAn #fPult:has(#fEinfach[hidden]) .fTasten{grid-column:1/-1}
+}
+@media(max-width:389px){
+ #fokus.saitenAn #fTabWahl svg{display:none}
+ #fokus.saitenAn #fTabWahl{padding-inline:6px;font-size:12px}
+ #fokus.saitenAn .fKopf button{min-width:40px;min-height:42px}
+ #fokus.saitenAn #fBeenden{min-width:65px;padding:0 7px;font-size:12px}
+ #fokus.saitenAn #fPult #fAktion #fTitel{font-size:18px}
+ #fokus.saitenAn #fPult :is(#fEinfach,#fStart,.fSchritttasten button){font-size:13px}
+}
+
+#fokus #fTabKurs{display:none}
+@media(max-width:929px) and (min-height:531px),(max-width:620px){
+ #fokus.saitenAn:not(.laeuft) #fFuss #fTabKurs{display:flex;font-size:13px;min-height:38px;border-radius:10px;background:#2a4941;color:#d8fff2;padding:0 11px}
+ #fokus.saitenAn:not(.laeuft) #fPult #fFuss #fStimmen{display:none}
+ #fokus.saitenAn:not(.laeuft) #fPult #fFuss{justify-content:space-between}
+ #fokus.saitenAn:not(.fSofort) #fPult #fEinfach{grid-column:1/-1;min-height:38px}
+ #fokus.saitenAn #fPult .fTasten #fStart{min-width:98px;gap:4px}
+ #fokus.saitenAn #fPult .fTasten #fNochmal{flex-shrink:1}
+ #fokus.saitenAn #fPult .fTasten #fNochmal span{font-size:13px}
+}
+@media(max-width:369px){
+ #fokus.saitenAn #fPult .fTasten #fStart svg{display:none}
+ #fokus.saitenAn #fPult .fTasten #fNochmal svg{display:none}
+ #fokus.saitenAn #fPult .fTasten #fNochmal{max-width:100px}
+ #fokus.saitenAn #fPult #fFuss #fMikro{font-size:11px}
+}

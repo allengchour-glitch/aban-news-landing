@@ -20,7 +20,7 @@ window.FokusAufgabe=(()=>{
      Array.from({length:6},(_,i)=>'<path d="M'+(45+i*47)+' 20v84" stroke="#87a89b" stroke-width="'+(!i&&ab===1?4:1.5)+'"/>'+(i<5?'<text x="'+(68+i*47)+'" y="13">'+(ab+i)+'</text>':'')).join('')+
      '<circle fill="#ffd190" cx="'+x+'" cy="'+(9+nr*15)+'" r="7.3"/></svg>';
  }
- function oeffnen(e,{element,optionen,zurueck,aufraeumen,bereit,ergebnis}){
+ function oeffnen(e,{element,optionen,zurueck,aufraeumen,bereit,ergebnis,stand:merken,fortsetzung}){
    optionen(e.titel,zurueck);
    const box=element('section','');box.id='fuSpiel';
    const skala=e.gruppe==='skala';
@@ -35,10 +35,28 @@ window.FokusAufgabe=(()=>{
    const weiter=knopf('Weiter','Weiter');weiter.className='fHaupt';
    const nochmal=knopf('Nochmal','Wiederholen');
    const hilfe=text('p','Hilfe');
-   const aufgaben=e.erstellen(),laenge=aufgaben.length;
+   const startwert=fortsetzung?.start||1+Math.floor(Math.random()*4294967295);
+   const aufgaben=T.fortsetzen(e,startwert),laenge=aufgaben.length;
    let i=0,punkt=0,aktiv=true,gesperrt=false,gehört=0,treffer=0,bisher=0;
    let ohr,mikroAn=false,kennung=0,ab=0,letzt=0,von=0,anlauf,fehler=false;
-   let sequenz=0,frame;
+   let sequenz=0,frame,antworten='';
+   function zaehlen(richtig){
+     if(i<laenge){
+       if(richtig)punkt++;
+       else if(!skala)aufgaben.push(aufgaben[i]);
+     }else if(richtig)bisher++;
+     if(skala&&richtig)treffer++;
+     antworten+=richtig?'1':'0';
+   }
+   for(const z of fortsetzung?.antworten||''){
+     if(i>=aufgaben.length)break;
+     zaehlen(z==='1');i++;
+   }
+   function sichern(){
+     if(antworten.length===aufgaben.length){
+       ergebnis(e.id,skala?treffer:punkt,skala&&!treffer?0:laenge);
+     }else merken(e.id,startwert,antworten);
+   }
    const stand=()=>{punkte.textContent=skala?treffer+' gespielt':punkt+' richtig'};
    function zeigeTon(j){
      if(!skala||!aufgaben[j])return;
@@ -82,7 +100,7 @@ window.FokusAufgabe=(()=>{
        'Hör dir die Aufgabe so oft an, wie du möchtest.';
      weiter.hidden=!skala;weiter.textContent=skala?'Ohne Wertung weiter':'Weiter';
      nochmal.hidden=true;
-     weiter.onclick=()=>{i++;anzeigen()};
+     weiter.onclick=()=>{if(skala&&!gesperrt){zaehlen(false);sichern()}i++;anzeigen()};
      ab=performance.now()+240;
      if(e.gruppe==='gehoer')vorspiel();
    }
@@ -119,11 +137,7 @@ window.FokusAufgabe=(()=>{
    function loesen(ok,gespielt,j){
      if(!aktiv||gesperrt)return;
      const q=aufgaben[i];gesperrt=true;
-     if(gespielt)treffer++;
-     if(i<laenge){
-       if(ok&&!fehler)punkt++;
-       else if(!skala)aufgaben.push(q);
-     }else if(ok)bisher++;
+     zaehlen(skala?gespielt:ok&&(!fehler||i>=laenge));sichern();
      if(!skala){
        for(const [index,b] of Array.from(antwort.children).entries()){
          b.disabled=true;
@@ -177,10 +191,10 @@ window.FokusAufgabe=(()=>{
      detail.hidden=false;detail.textContent=skala?'Die Zählung umfasst nur Töne, die das Mikrofon erkannt hat.':
        extra?bisher+' von '+extra+' in der Wiederholung richtig.':'Alle Aufgaben beim ersten Versuch gelöst.';
      rat.textContent='';
-     if(!skala||treffer)ergebnis(e.id,skala?treffer:punkt,laenge);
+
      weiter.hidden=nochmal.hidden=false;
      weiter.textContent='Zur Übungsauswahl';weiter.onclick=zurueck;
-     nochmal.textContent='Neue Runde';nochmal.onclick=()=>oeffnen(e,{element,optionen,zurueck,aufraeumen,bereit,ergebnis});
+     nochmal.textContent='Neue Runde';nochmal.onclick=()=>oeffnen(e,{element,optionen,zurueck,aufraeumen,bereit,ergebnis,stand:merken});
    }
    anzeigen();
  }

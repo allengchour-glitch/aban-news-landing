@@ -37,7 +37,7 @@ window.DanielGeraete=api=>{
           <button type="submit" id="dgVerbinden">Mit Code verbinden</button>
         </form>
         <button type="button" id="dgJetzt">Jetzt abgleichen</button>
-        <p id="dgSchutz">Name, Übung, Lernstand, Wochenziel und Einstellungen liegen verschlüsselt bei Cloudflare bis 180 Tage nach dem letzten Speichern. Musik, Ton und Kamerabilder bleiben auf deinem Gerät.</p>
+        <p id="dgSchutz">Profilname, Favoriten, Übungsstände, Ergebnisse, Wochenziel und Einstellungen werden verschlüsselt bei Cloudflare gespeichert. Nach 180 Tagen ohne Speichern läuft die Kopie ab. Musik, Ton und Kamerabilder bleiben auf deinem Gerät.</p>
       </div>
       <div id="dgKonflikt" hidden>
         <h3>Wo möchtest du weitermachen?</h3>
@@ -94,7 +94,7 @@ window.DanielGeraete=api=>{
       'Bei der ersten Anmeldung erstellt Daniel eine eigene Kopie für Google. Sonst öffnet er dein Google-Profil. Per Code verbundene Geräte behalten das bisherige Profil.':
       'Mit demselben Google-Konto übst du auf Handy und PC weiter. Beim ersten Mal übernimmt Daniel dein Profil. Jedes weitere Konto bleibt getrennt.');
     if(google)zeige('Google',false);
-    text('Text',google?'Mit Google verbunden':aktiv?'Daniel speichert automatisch. Auf deinen verbundenen Geräten geht es an derselben Stelle weiter.':
+    text('Text',google?'Daniel gleicht deine Favoriten, Übungen und Ergebnisse automatisch ab.':aktiv?'Daniel speichert automatisch. Auf deinen verbundenen Geräten geht es an derselben Stelle weiter.':
       'Einmal verbinden, dann speichert Daniel automatisch auf Handy und PC.');
     text('Trennen',google?'Auf diesem Gerät abmelden':'Dieses Gerät trennen');
     text('Erstellen',aktiv?'Weiteres Gerät verbinden':'Dieses Profil verbinden');
