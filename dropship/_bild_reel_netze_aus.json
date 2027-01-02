@@ -1,5 +1,5 @@
 {
- "zeit": "2027-01-02T06:43:54Z",
+ "zeit": "2027-01-02T08:13:41Z",
  "lernen_gelesen": true,
  "kanaele": [
   "tiktok",
@@ -13,7 +13,7 @@
  ],
  "gruende": {
   "youtube": "Bild-Median 59 < 0.7 × Video-Median 222.5 (n 15/86)",
-  "instagram": "Bild-Median 30 < 0.7 × Video-Median 126 (n 13/83)"
+  "instagram": "Bild-Median 30 < 0.7 × Video-Median 124.9 (n 13/82)"
  },
  "regel": "Bild-Median < 0.7 × Video-Median je Kanal, je ≥ 10 Posts (social/_lernen.json quelle_je_kanal)",
  "ersatz": [],

@@ -1977,3 +1977,6 @@ slug:4-in-1-kuchenrollenhalter-mit-folienabroller
 slug:mini-projektor-1080p-yg300-kompakt-leicht-e96804
 pid:16825926746503
 slug:wassertrainingssack-mit-griffen-fur-krafttrain-cf5d80
+name:2in1badebürstefürhaustier
+pid:15449430065537
+slug:2-in-1-badeburste-fur-haustier

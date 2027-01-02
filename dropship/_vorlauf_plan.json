@@ -6016,6 +6016,25 @@
    "termin_utc": "2027-01-08T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270109T0705": {
+   "basis_utc": "2027-01-09T07:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "2-in-1-badeburste-fur-haustier-609728",
+   "handles": [
+    "2-in-1-badeburste-fur-haustier",
+    "2-in-1-badeburste-fur-haustier-609728",
+    "pid:15449430065537"
+   ],
+   "letzter_versuch": "2027-01-02T08:14:11Z",
+   "mc_ids": [
+    499072401
+   ],
+   "reserviert_um": "2027-01-02T08:14:11Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-09T07:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -7125,6 +7144,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-02T06:46:24Z",
+ "stand": "2027-01-02T08:14:34Z",
  "version": 1
 }
