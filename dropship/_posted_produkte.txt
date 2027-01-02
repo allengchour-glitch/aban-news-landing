@@ -1980,3 +1980,6 @@ slug:wassertrainingssack-mit-griffen-fur-krafttrain-cf5d80
 name:2in1badebürstefürhaustier
 pid:15449430065537
 slug:2-in-1-badeburste-fur-haustier
+slug:cjreel-cjly169757301az
+pid:16786597642631
+slug:elegantes-wickelkleid-mit-halterneck-armellos
