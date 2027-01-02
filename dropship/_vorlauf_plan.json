@@ -2939,6 +2939,24 @@
    "termin_utc": "2027-01-09T13:40:00Z",
    "versuche": 1
   },
+  "pin-20270109T1610": {
+   "basis_utc": "2027-01-09T16:10:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16853767520647",
+    "stoffjacke-mit-fellkragen-russian-stitching"
+   ],
+   "letzter_versuch": "2027-01-02T16:12:58Z",
+   "mc_ids": [
+    499715424
+   ],
+   "reserviert_um": "2027-01-02T16:12:58Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-09T16:10:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -7232,6 +7250,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-02T15:43:12Z",
+ "stand": "2027-01-02T16:13:41Z",
  "version": 1
 }
