@@ -523,3 +523,21 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 119. **Fotos aus dem Computer entlarven.** Zeigen alle Bilder einer bedruckten Jacke Pelz und Stickerei, liegt das echte Foto oft in der Beschreibung des Lieferanten (`titelfotos/cjbilder.mjs` lädt auch diese). Das echte Foto kommt nach vorn, der Text sagt «nur aufgedruckt».
 120. **Viel Schrift auf dem Foto heisst nicht schlecht.** Masse, Farbnamen und der Lieferumfang helfen. Nur tauschen, wenn das neue Foto denselben Artikel ganz zeigt: rund ein Fünftel der Vorschläge war schlechter (Rückseite, Schachtel, nur ein Detail).
 121. **Ein Anmeldefenster immer in Handybreite messen,** nicht nur ansehen: Ein verkleinertes Fenster sieht auf dem Bildschirmfoto scharf aus und ist in der Hand unlesbar.
+
+**Teil 24 (ab 05:00 Zürich, 02.01.): Basteln, Artikel ohne Unterkategorie, Uhren, Damenmode nach Foto**
+
+- **Basteln:** 132 Artikel nach Motiv benannt (28 Stanznadel-Bilder, 42 Fadenbilder, 20 Kissen), 53 Auswahlfelder umbenannt, Unterkategorien für 133 Artikel.
+- **Ohne Unterkategorie:** 1 444 von 65 924 aktiven Artikeln standen in keiner Kategorie unterhalb der obersten Ebene. 1 000 sind einsortiert (`listen/ohneplatz_tag1.json.gz`), 64 Raucherartikel bleiben absichtlich draussen. So gemessen: alle Artikel auf einmal ausgeben lassen (`ohneplatz/bulk.mjs`), die Regeln aller Menü-Kategorien auf dem Rechner nachrechnen (`heimatlos2.py`), ähnliche Artikel mit dem Bildmodell suchen (`heimat_knn.py`), von Hand zuordnen (`zuordnung.txt`, `zuordnen.py`).
+- **Menü:** neue Gruppe «Musikinstrumente» unter «Sport & Party». Die doppelte Kategorie `angeln` leitet auf `angeln-angelzubehoer`.
+- **Uhren:** 277 Uhren hiessen «Armbanduhr» oder «Quartz-Uhr». Die Kategorien Herrenuhren und Damenuhren füllen sich nach dem Wort im Namen; ohne «Herren» oder «Damen» waren diese Uhren unsichtbar. Namen nach Foto und Datenblatt (`uhren/uhr_namen.txt`, Gegenprobe `uhr_pruef.py`).
+- **Damenmode:** 904 Artikel hiessen «Elegantes Kleid», «Vielseitige Bluse» oder «Trendiger Hoodie». Jetzt steht im Namen, was das Foto zeigt: Art, Ausschnitt, Ärmel, Länge, Muster. Der Werbeabsatz («Must-have für jede Garderobe») ist weg; dort stehen Farben, Grössen, Material laut Hersteller und der Grössenhinweis. Werkzeug `mode/modetext.mjs` (setzt Name, ersten Absatz, Aufzählung, Auswahl und Schlagwörter in einem Gang und sichert vorher).
+- **Danach umsortiert:** Weil die Namen jetzt «Maxikleid», «kurz», «Satin» oder «Spitze» sagen, gehören 579 Artikel in 796 weitere Unterkategorien.
+- **Auf Entwurf oder abgeschaltet:** Aufdrucke mit Patronengurt, ein Foto-Geschenk ohne Eingabefeld, drei Strandtücher mit fremder Marke oder nachgemachtem Muster, ein Fussball-Trikot unter Blumenshirts, ein «weisses T-Shirt» in der Auswahl eines Jumpsuits.
+
+122. **Den Namen am Foto schreiben, nicht am alten Namen.** «Leopard-Bausteinmodell» war eine orange Limousine, «Boho-Kleidung» ein Wandtuch, «Schleifscheibe» eine Lochzange, zwei «Kleider» waren Röcke, zwei «Jumpsuits» Bodys, eine «Bluse» ein Kapuzenpullover.
+123. **«In keiner Unterkategorie» lässt sich nicht im Shop ablesen.** Auffangkategorien mit Regeln, die das Werkzeug nicht kennt, dürfen nicht als Treffer zählen: Die erste Messung ergab deshalb 0 statt 1 444.
+124. **Kategorien nach Titelwort verstecken alles ohne dieses Wort.** Vor dem Umbenennen die Regel lesen, danach nachrechnen.
+125. **Lobwörter verstecken Artikel.** Wer «Maxikleid mit Karree-Ausschnitt» sucht, findet kein «Elegantes Damenkleid». 60 Artikel je Bildtafel, zwei Fotos je Artikel, Name in einer Zeile: rund 900 Namen in einer Stunde.
+126. **Nach dem Umbenennen `umzug.mjs` laufen lassen, aber nur sinnvolle Abgänge übernehmen.** «Abendkleid» fehlt im neuen Namen und stimmt trotzdem noch. Weg nur bei Widerspruch («kurzes» Kleid in «Maxi»). «Trägerlos» ist kein Trägerkleid.
+127. **Auswahl mit vielen Mustern ganz ansehen.** Unter 99 Strandtüchern lagen drei, die niemand verkaufen sollte.
+128. **Wimpernsets enthalten fast immer Kleber,** Stoff vom Meter braucht die Masse des Stücks.

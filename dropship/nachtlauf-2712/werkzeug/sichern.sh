@@ -212,5 +212,14 @@ for f in txtwahl.py txtblatt.py galocr.py fremdfoto.py fremdblatt.py; do [ -f ..
 for f in m3q_tit.json m3q_on.json umz10_tag.json gw2_tag.json kt2.json mr1.json pr_reihe.json me1.json txt_eb.json soq_tit.json soq_on.json soq_eb.json mu_tit.json mu_on.json mu_foto.json bw50.json bw51.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in va51 va52 va53; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
 for f in koltausch-vorher.jsonl sortsetz-vorher.jsonl reihe-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# Ergaenzung 02.01. gegen 05:50 Zuerich: Basteln, Artikel ohne Unterkategorie, Uhren, Damenmode nach Foto
+mkdir -p $Z/werkzeug/ohneplatz $Z/werkzeug/mode $Z/werkzeug/uhren
+for f in titelsuche.mjs dopkat.mjs landeweg.mjs kolregeln.mjs kolkanal.mjs wohin.cjs kolwegliste.mjs; do [ -f $f ] && cp $f $Z/werkzeug/landeseiten/; done
+cp menureihe.mjs $Z/werkzeug/menue/; cp modetext.mjs hl/dm_bau.py hl/dmblatt.sh hl/dmmat.mjs hl/dmtext.mjs $Z/werkzeug/mode/
+cp hl/bulk.mjs hl/menu.mjs hl/heimatlos2.py hl/zuordnen.py hl/zuordnung.txt ../bildmodell/skripte/heimat_knn.py $Z/werkzeug/ohneplatz/; cp hl/uhr_bau.py hl/uhr_pruef.py hl/uhr_namen.txt $Z/werkzeug/uhren/
+for f in dyq_tit.json dyq_on.json dyq_eb.json dy_tag.json bw52.json kw3.json kw4.json n1q_tit.json n1q_on.json mr2.json uhrq_tit.json dm0_mt.json dm1_mt.json dm2_mt.json dm3_mt.json dm4_mt.json dm5_mt.json dm_on.json bw54.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in tag1 uhr_tag uhr_tag2 dm_tag; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/ohneplatz_$f.json.gz; done
+for f in va54 va55 va56 va57 va58; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
+[ -f kollweg-vorher.json ] && cp kollweg-vorher.json $Z/sicherung/; for f in menu-vorher-*.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
