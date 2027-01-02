@@ -27463,3 +27463,4 @@ gid://shopify/Product/15525144068481	Farbe	gid://shopify/ProductOptionValue/1254
 gid://shopify/Product/16615275528583	Modell	gid://shopify/ProductOptionValue/58415424307591	Apricot	Aprikose	2027-01-02T08:16Z
 gid://shopify/Product/16638442307975	Motiv	gid://shopify/ProductOptionValue/58429745299847	Blüte, violett	Blüte, Violett	2027-01-02T08:43Z
 gid://shopify/Product/16638442307975	Motiv	gid://shopify/ProductOptionValue/58429745725831	Kirschblüten, hellblau	Kirschblüten, Hellblau	2027-01-02T08:43Z
+gid://shopify/Product/16741622219143	Farbe	gid://shopify/ProductOptionValue/60416363037063	Apricot	Aprikose	2027-01-02T09:46Z

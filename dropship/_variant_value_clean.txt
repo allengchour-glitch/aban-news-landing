@@ -5322,3 +5322,4 @@ gid://shopify/Product/15518619042177	Grösse	1
 gid://shopify/Product/15525144068481	Farbe	1
 gid://shopify/Product/16615275528583	Modell	1
 gid://shopify/Product/16638442307975	Motiv	2
+gid://shopify/Product/16741622219143	Farbe	1
