@@ -1,0 +1,13 @@
+uhr_rueck|the back side of a smartwatch with heart rate sensor and charging pins|Uhr|Smartwatch|Fitness
+sohle|the outsole of a shoe seen from below, rubber tread pattern|Schuhe
+ferse|the back of a shoe, heel seen from behind|Schuhe
+stoff|a close-up of fabric texture, folded cloth detail|mode|Mode|Baby|Heimtextilien|Accessoires
+anleitung|an instruction sheet with numbered steps and pictures|
+masse|a size chart table with numbers and measurements|
+pfeile|a diagram with measurement arrows and dimensions in centimeters|
+karton|a plain brown cardboard shipping box|
+innen|the inside of an open bag with empty compartments and lining|Taschen
+reissverschluss|a close-up of a zipper or button detail on clothing|mode|Mode|Taschen
+etikett|a close-up of a clothing label or hang tag|
+collage|a collage of many small product photos with text labels|
+app|a smartphone screenshot of an app interface|

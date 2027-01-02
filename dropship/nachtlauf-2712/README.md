@@ -719,3 +719,16 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 199. **Hängt ein Skript ohne Meldung, zuerst die eigenen Schleifen prüfen.** `while (a[i] === b[i]) i++` läuft endlos, wenn beide Listen gleich sind.
 200. **Fremde Markentaschen im Foto** gehören nicht in den Shop, auch wenn der Artikel selbst keine Marke trägt: Foto lösen, und zeigt nur dieses Foto die Ausführung, die Ausführung abschalten.
 
+**Teil 36 (ab 16:00 Zürich, 02.01.): falsche Artikel, Markenwörter, Titelfotos von hinten**
+
+- **Artikel und Endungen:** 159 Beschreibungen mit falschem Geschlecht («Das Rucksack») und 46 Namen mit falscher Endung («Kabelloser Ladepad») berichtigt. Das Geschlecht jedes Wortes lernt `hl/genus.py` aus allen Texten zusammen, die Regeln baut `hl/genus_regeln.py`.
+- **Fremde Markenwörter in Namen und Texten:** 86 Artikel, meist Schuhe («Gommino», «Velcro»), am Foto neu benannt.
+- **Meldungen der Katalogprüfung von ChatGPT:** 1 241 Hinweise aus 4 651 geprüften Artikeln gelesen. Die meisten fragen, welches Modell auf welchem Foto zu sehen ist, und sind seither gelöst. Echte Fehler waren rund 30: ein «Handyhalter», der ein Seifenspender ist; Duschvorhänge mit 1,5 × 1,8 cm; ein Armband aus Kupfer mit Silberstempel; eine Uhr mit überklebtem Markennamen. Zwei gemeldete Schreibfehler auf eigenen Motiven gab es nicht.
+- **Titelfotos, die den Artikel von hinten oder innen zeigen:** Automatisch gewählte Fotos ohne Werbeschrift zeigen oft die Rückseite. 54 Uhren, 29 Taschen und 44 andere Artikel tragen wieder ein Foto von vorn. Davor standen dort eine Kartonschachtel, eine Aufbauanleitung oder ein Stoffzipfel.
+- **Erstes Foto der Artikelseite:** 225 Artikel beginnen jetzt mit einer gleich teuren Ausführung, deren Foto keine Werbeschrift trägt (`hl/em_plan.py`, jedes Paar vorher angesehen; rund ein Viertel der Vorschläge verworfen, weil die andere Ausführung nur Zubehör war).
+
+201. **«Foto ohne Schrift» ist nicht «gutes Foto».** Wer Titelfotos nach Schrift austauscht, muss danach prüfen, ob der Artikel von vorn und ganz zu sehen ist. `bildmodell/titelsicht.py` sucht Rückseiten, Sohlen, Innenansichten, Anleitungen und Kartons mit gespeicherten Bildzahlen in einer Minute über den ganzen Katalog; `titelwahl.py` vergleicht das Titelfoto mit dem Foto der ersten Ausführung.
+202. **Meter, die als Zentimeter gespeichert sind,** findet man an zu kleinen Massen: «1,5 × 1,8 cm» bei einem Duschvorhang heisst 150 × 180 cm.
+203. **Hinweise anderer Prüfer am heutigen Stand und am Foto gegenprüfen.** Viele sind schon erledigt, und gelesene Handschrift kann falsch sein.
+204. **«Mobile Phone» kann ein Handwaschgerät sein** (wörtliche Übersetzung). Die Packliste des Lieferanten entscheidet: «1 Hand Washing Machine».
+205. **Gelesene Fototexte noch einmal nach Markennamen durchsuchen.** In 38 000 gelesenen Fotos der Ausführungen standen 64-mal Markennamen; zwei Schminkartikel waren Nachahmungen, bei den anderen lag nur eine Schachtel oder Tasche im Bild.
