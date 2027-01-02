@@ -14,7 +14,7 @@ jobs:
   validate:
     name: Pre-deploy validation
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12 # gemessen 02.01.2027: 6,9 bis 7,5 Minuten, davon 3 fürs Auschecken; mit 8 brach ein langsamer Lauf ab
     steps:
       - name: Checkout
         uses: actions/checkout@v4
