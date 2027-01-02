@@ -86,6 +86,7 @@ window.Schueler=(()=>{
     function speichern(){
       try{
         localStorage.setItem(ort,JSON.stringify({ziel,manuell:[...manuell].sort().slice(-366)}));
+        window.DanielAbgleich?.merken();
         warnung.hidden=true;
       }catch{warnung.hidden=false}
       anzeigen();
@@ -162,6 +163,7 @@ window.Schueler=(()=>{
     }
     namen.clear();aktuell.forEach((wert,nr)=>namen.set(nr,wert));
     zurueck();
+    window.DanielAbgleich?.merken();
     status.textContent='Name gespeichert. Dein Lernstand bleibt erhalten.';
   }
   function eingabe(neu){
@@ -211,6 +213,6 @@ window.Schueler=(()=>{
     const nr=neu?Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join(''):id;
     speichern(nr,name);
   };
-  return Object.freeze({key,oeffnen,get name(){return namen.get(id)},
+  return Object.freeze({key,oeffnen,id,lesen,get name(){return namen.get(id)},
     get erstes(){return namen.size===1&&ohneName()},get unbenannt(){return ohneName()}});
 })();
