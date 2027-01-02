@@ -1,0 +1,36 @@
+{
+ "stand": "2.1.2027",
+ "grund": "Werbetext und Masslinien aus Produktbildern geschnitten. Die Originale hingen teils an Ausfuehrungen; ohne Ersatzbild haette ein Loesen die Farbwahl blind gemacht.",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15448949522817",
+   "handle": "futter-und-wasserspender-fur-haustiere-959297",
+   "was": "Titelbild ohne Masslinien und ohne die Labels «Mint green» und «Plastic bowl»",
+   "neu": [{"datei": "bilder/spender-ohne-text.jpg", "alt": "Futter- und Wasserspender fuer Haustiere in Mintgruen", "anPlatz": 1}],
+   "loesen": []
+  },
+  {
+   "id": "gid://shopify/Product/16820132118919",
+   "handle": "kompaktes-massagegerat-fur-nacken-und-schulter-612900",
+   "was": "Fuenf Farbbilder ohne «Slimming belly magic tool, sweating and fat burning» bzw. «Rapid fat burning»",
+   "neu": [
+    {"datei": "bilder/massagegeraet-1.jpg", "alt": "Massagegeraet in Schwarz mit Lieferumfang", "variante": "gid://shopify/ProductVariant/68633629262215", "ersetzt": "gid://shopify/MediaImage/78721155367303"},
+    {"datei": "bilder/massagegeraet-2.jpg", "alt": "Massagegeraet in Violett mit Guertel", "variante": "gid://shopify/ProductVariant/68633629294983", "ersetzt": "gid://shopify/MediaImage/78721155400071"},
+    {"datei": "bilder/massagegeraet-3.jpg", "alt": "Massagegeraet in Rosa mit Lieferumfang", "variante": "gid://shopify/ProductVariant/68633629163911", "ersetzt": "gid://shopify/MediaImage/78721155432839"},
+    {"datei": "bilder/massagegeraet-6.jpg", "alt": "Massagegeraet in Gedaempftem Lila mit Lieferumfang", "variante": "gid://shopify/ProductVariant/68633629229447", "ersetzt": "gid://shopify/MediaImage/78721155531143"},
+    {"datei": "bilder/massagegeraet-8.jpg", "alt": "Massagegeraet in Gletscherblau mit Lieferumfang", "variante": "gid://shopify/ProductVariant/68633629196679", "ersetzt": "gid://shopify/MediaImage/78721155596679"}
+   ],
+   "loesen": ["gid://shopify/MediaImage/78721155498375", "gid://shopify/MediaImage/78721155563911"]
+  },
+  {
+   "id": "gid://shopify/Product/15448647106945",
+   "handle": "microcurrent-massage-hose-fur-straffe-kurven-635600",
+   "was": "Zwei Ausfuehrungsbilder ohne «Narrow the lower abdomen · Flatten belly fat · Lift the hips»; Masse und Steuergeraet bleiben, weil sie die Ausfuehrungen unterscheiden",
+   "neu": [
+    {"datei": "bilder/emshose-3.jpg", "alt": "EMS-Hose mit Steuergeraet und vier Heizzonen, 35 cm Breite", "variante": "gid://shopify/ProductVariant/55876611408257", "ersetzt": "gid://shopify/MediaImage/69859314172289"},
+    {"datei": "bilder/emshose-4.jpg", "alt": "EMS-Hose mit Steuergeraet, 35 cm Breite", "variante": "gid://shopify/ProductVariant/55876611375489", "ersetzt": "gid://shopify/MediaImage/69859314205057"}
+   ],
+   "loesen": ["gid://shopify/MediaImage/69859314139521", "gid://shopify/MediaImage/69859314106753"]
+  }
+ ]
+}
