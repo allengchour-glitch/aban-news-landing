@@ -18,13 +18,14 @@ def griffstueck(w, stoff='kunst', schale='griff', unten=-92, dx=0, neig=0):
     for x in (-13.2, 13.2): w.platte(Q, 5.6, schale, x=x, fase=2.2, seg=3, bogen=5)
 
 
-def greifhuelle(w, schutz=None, schacht=(66, 134, -44, 16), kasten=((-50, 176, 33, 84, 15.5), (-54, 138, 0, 34, 12)), buegel=(9, 66, -29, -22)):
+def greifhuelle(w, schutz=None, mag=None, schacht=(66, 134, -44, 16), kasten=((-50, 176, 33, 84, 15.5), (-54, 138, 0, 34, 12)), buegel=(9, 66, -29, -22)):
     """Einfache geschlossene Körper, an denen sich die Finger schliessen. Nicht sichtbar, wird nicht ausgegeben."""
     w.gruppe = '_huelle'; griffstueck(w)
     for a, b, c, d, x in kasten: w.kasten((-x, a, c), (x, b, d), 'kunst', fase=1)
     if buegel: a, b, c, d = buegel; w.kasten((-11, a, c), (11, b, d), 'kunst', fase=2)
     if schacht: a, b, c, x = schacht; w.kasten((-x, a, c), (x, b, 34), 'kunst', fase=2)
     if schutz: y0, y1, z, b, h = schutz; k = b * .58 + 1; w.platte([(-b - 1.6, z - h * .5), (-k, z - h - 1), (k, z - h - 1), (b + 1.6, z - h * .5), (b + 1.6, z + h * .5), (k, z + h + 12), (-k, z + h + 12), (-b - 1.6, z + h * .5)], y1 - y0, 'kunst', x=(y0 + y1) / 2, fase=1, achse='y')
+    if mag: y, z, l, bi, di, ti = mag; w.gruppe = '_mag'; w.platte([(y + bi * t * t, z - l * t) for t in (1, .75, .5, .25, 0)] + [(y + ti + bi * t * t * 1.02, z - l * t - 7 * t) for t in (0, .25, .5, .75, 1)], di + 3, 'kunst', fase=2)
     w.gruppe = 'fest'
 
 
@@ -88,6 +89,9 @@ def bogenmagazin(w, y=74, z=-8, l=172, biegung=22, dicke=22, tiefe=58, stoff='ku
     w.gruppe = 'fest'
 
 
+MAGGRIFF = dict(art='vorne', an='_mag', ort=(0, .146, -.098), F_=(-.95, -.05, -.22), N_=(.05, -1, .05), ab={'thumb_01': (4, 8), 'thumb_02': (22, 0), 'thumb_03': (26, 0)}, fest=('thumb',))
+
+
 def grat(w):
     """Sturmgewehr GRAT: Fachwerkschaft, heller Handschutz mit schrägen Schlitzen."""
     L = LAUF
@@ -120,11 +124,12 @@ def grat(w):
     leuchtpunkt(w, 74, 91, 'eloxiert'); klappvisier(w, 428, 91); klappvisier(w, -18, 91, False)
     # Lampe links vorn
     w.dreh([(0, 9), (2, 11), (58, 11), (66, 14), (84, 14), (85, 13), (85, 10.8), (82, 10.4), (82, 0)], 'eloxiert', (-36, 356, 52), n=24); w.platte([(372, 44, 2), (404, 44, 2), (404, 60, 2), (372, 60, 2)], 14, 'eloxiert', x=-28, fase=1.4); w.dreh([(81.6, 10.2), (83, 10.2), (83, 0)], 'glas', (-36, 356, 52), n=24, fase=0); [w.kasten((-1.2, 418, 12.9), (1.2, 436, 14.9), 'eloxiert', fase=.5, seg=1, M=Matrix.Translation((-36, 0, 52)) @ Matrix.Rotation(a * math.pi / 5, 4, 'Y')) for a in range(10)]; w.dreh([(-5, 8), (0, 8.4)], 'gummi', (-36, 356, 52), n=20)
-    bogenmagazin(w); greifhuelle(w, (177, 440, 46, 23, 26))
-    return dict(muendung=[0, 572, L], auswurf=[16, 82, 56], visier=[0, 74, 91 + 14 + 17], hoch=.02)
+    bogenmagazin(w); greifhuelle(w, (177, 440, 46, 23, 26), (74, -8, 172, 22, 22, 58))
+    return dict(muendung=[0, 572, L], auswurf=[16, 82, 56], visier=[0, 74, 91 + 14 + 17], griffe=dict(rechts=dict(art='griff'), links=dict(art='vorne'), magazin=MAGGRIFF))
 
 
 WAFFEN = dict(grat=grat)
+
 
 
 def schau(name, aus, proben=40):
@@ -133,13 +138,15 @@ def schau(name, aus, proben=40):
     def flaeche(ort, ziel, g, watt, f): l = bpy.data.lights.new('l', 'AREA'); l.size = g; l.energy = watt; l.color = f; o = bpy.data.objects.new('l', l); bpy.context.collection.objects.link(o); o.location = ort; o.rotation_euler = (Vector(ziel) - Vector(ort)).to_track_quat('-Z', 'Y').to_euler()
     m = (0, .15, .02); flaeche((1.2, .5, 1.3), m, .8, 26, (1, .93, .84)); flaeche((-1.4, -.2, .8), m, 1.0, 14, (.75, .87, 1)); flaeche((.3, 1.6, .5), m, .5, 10, (1, 1, 1)); flaeche((.6, -.6, -.9), m, 1, 4, (1, .9, .8))
     s.render.film_transparent = False; s.cycles.samples = proben; s.cycles.use_denoising = True; s.render.image_settings.file_format = 'PNG'
-    for n, (o, z, b, W, H) in {'rechts': ((1.05, .16, .10), (0, .155, .0), 42, 1500, 640), 'links': ((-.62, .74, .34), (0, .12, .02), 44, 1300, 760), 'auge': ((-.07, -.34, .20), (0, .55, .03), 30, 1280, 720)}.items():
+    for n, (o, z, b, W, H) in {'rechts': ((1.05, .16, .10), (0, .155, .0), 42, 1500, 640), 'links': ((-.62, .74, .34), (0, .12, .02), 44, 1300, 760), 'auge': ((-.07, -.34, .20), (0, .55, .03), 30, 1280, 720), 'nah': ((.42, .02, .02), (0, .02, -.02), 50, 1000, 800), 'nahl': ((-.40, .10, .0), (0, .02, -.02), 46, 1000, 800)}.items():
+        if n not in os.environ.get('KF_BLICK', 'rechts,links,auge').split(','): continue
         c = bpy.data.cameras.new('c'); c.lens = b; c.clip_start = .01; k = bpy.data.objects.new('c', c); bpy.context.collection.objects.link(k); k.location = o; k.rotation_euler = (Vector(z) - Vector(o)).to_track_quat('-Z', 'Y').to_euler(); s.camera = k; s.render.resolution_x = W; s.render.resolution_y = H; s.render.filepath = f'{aus}_{n}.png'; bpy.ops.render.render(write_still=True)
 
 
 if __name__ == '__main__':
-    N = sys.argv[1]; was = sys.argv[2] if len(sys.argv) > 2 else 'schau'; aus = os.environ.get('KF_WAFFEN', '/tmp/waffen'); os.makedirs(aus, exist_ok=True); S.leer(); w = Werk(N); punkte = WAFFEN[N](w); G = {g: o for g, o in w.fertig().items() if not g.startswith('_') or bpy.data.objects.remove(o, do_unlink=True)}; print(N, 'Dreiecke', {g: S.zahl([o]) for g, o in G.items()}, 'ganz', S.zahl(G.values()), flush=True)
+    N = sys.argv[1]; was = sys.argv[2] if len(sys.argv) > 2 else 'schau'; aus = os.environ.get('KF_WAFFEN', '/tmp/waffen'); os.makedirs(aus, exist_ok=True); S.leer(); w = Werk(N); punkte = WAFFEN[N](w); G = w.fertig(); griffe = punkte.pop('griffe')
+    import haende as H; A = H.griffe(H.laden(), G, griffe) if was == 'backen' else None; [bpy.data.objects.remove(G.pop(g), do_unlink=True) for g in [g for g in G if g.startswith('_')]]; print(N, 'Dreiecke', {g: S.zahl([o]) for g, o in G.items()}, 'ganz', S.zahl(G.values()), flush=True)
     if was == 'backen':
         from packer import Packung
-        O = list(G.values()); S.auslegen(O); S.malen(O, os.path.join(aus, N), int(os.environ.get('KF_GROSS', 2048)), int(os.environ.get('KF_PROBEN', 8))); P = Packung(); P.kopf.update(name=N, punkte={k: [round(x * .001, 5) for x in (v[0], v[2], -v[1])] if isinstance(v, list) else v for k, v in punkte.items()}, teile=S.ausgeben(P, G)); P.schreiben(os.path.join(aus, N + '.bin')); print('Ecken', {g: e['n'] for g, e in P.kopf['teile'].items()})
+        O = list(G.values()); S.auslegen(O); S.malen(O, os.path.join(aus, N), int(os.environ.get('KF_GROSS', 2048)), int(os.environ.get('KF_PROBEN', 8))); P = Packung(); P.kopf.update(name=N, punkte={k: [round(x * .001, 5) for x in (v[0], v[2], -v[1])] if isinstance(v, list) else v for k, v in punkte.items()}, griffe=H.griffe_kopf(A), teile=S.ausgeben(P, G)); P.schreiben(os.path.join(aus, N + '.bin')); print('Ecken', {g: e['n'] for g, e in P.kopf['teile'].items()})
     if was == 'schau': S.schalten('echt'); schau(N, os.path.join(aus, N), int(os.environ.get('KF_PROBEN', 40)))

@@ -70,14 +70,14 @@ GRENZEN = dict(index=(88, 100, 70), middle=(90, 104, 72), ring=(92, 104, 72), pi
 SPIEGEL = Matrix.Scale(-1, 4, (1, 0, 0))
 
 
-def haltung_griff(h, baum, ort=(.0115, -.0330, -.041), N_=(-.84, .54), S_=(0, .30, .954), ab=None):
+def haltung_griff(h, baum, ort=(.0115, -.0335, -.0300), N_=(-.84, .54), S_=(0, .30, .954), ab=None):
     """Rechte Hand am Pistolengriff, Zeigefinger am Abzug. N_: wohin die Handfläche quer zum Griff schaut, S_: Achse des Griffs nach oben."""
-    S_ = Vector(S_).normalized(); q = S_.cross(Vector((1, 0, 0))).normalized() * -1; q = q if q.y > 0 else -q; N_ = (Vector((1, 0, 0)) * N_[0] + q * N_[1]).normalized(); F_ = N_.cross(S_); L = lage(h, ort, F_, N_); W0 = {'index_01': (16, 9), 'index_02': (40, 0), 'index_03': (22, 0), 'middle_01': (20, 0), 'ring_01': (22, 2), 'pinky_01': (24, 5), 'thumb_01': (-6, 8)}; W0.update(ab or {}); return L, h.greifen(baum, L, W0, GRENZEN, RADIUS, fest=('index',))
+    S_ = Vector(S_).normalized(); q = S_.cross(Vector((1, 0, 0))).normalized() * -1; q = q if q.y > 0 else -q; N_ = (Vector((1, 0, 0)) * N_[0] + q * N_[1]).normalized(); F_ = N_.cross(S_); L = lage(h, ort, F_, N_); W0 = {'index_01': (20, -21), 'index_02': (54, 0), 'index_03': (34, 0), 'middle_01': (20, 0), 'ring_01': (22, 2), 'pinky_01': (24, 5), 'thumb_01': (-6, 8)}; W0.update(ab or {}); return L, h.greifen(baum, L, W0, GRENZEN, RADIUS, fest=('index',))
 
 
-def haltung_vorne(h, baum, ort=(.004, .262, .0195), F_=(-.66, .70, .10), N_=(.06, -.10, 1)):
+def haltung_vorne(h, baum, ort=(.004, .262, .0195), F_=(-.66, .70, .10), N_=(.06, -.10, 1), ab=None, fest=()):
     """Linke Hand unter dem Handschutz; gerechnet mit der rechten Hand im Spiegelraum."""
-    L = lage(h, (-ort[0], ort[1], ort[2]), F_, N_); W0 = {'index_01': (8, -5), 'middle_01': (6, 0), 'ring_01': (8, 3), 'pinky_01': (10, 7), 'thumb_01': (-14, 16)}; return L, h.greifen(baum, L, W0, GRENZEN, RADIUS)
+    L = lage(h, (-ort[0], ort[1], ort[2]), F_, N_); W0 = {'index_01': (8, -5), 'middle_01': (6, 0), 'ring_01': (8, 3), 'pinky_01': (10, 7), 'thumb_01': (-14, 16)}; W0.update(ab or {}); return L, h.greifen(baum, L, W0, GRENZEN, RADIUS, fest)
 
 
 def handnetz(h, V=None):
@@ -194,19 +194,41 @@ def backen(aus, aermel, g=2048, proben=8):
     fe = np.empty(len(a.data.vertices), np.int32); a.data.attributes['fest'].data.foreach_get('value', fe); I, W_ = gewichte(h, [v.co for v in a.data.vertices], fe); P = Packung(); d = lambda v: [round(x, 6) for x in (v[0], v[2], -v[1])]; P.kopf.update(name='arm', knochen=KNOCHEN, kopf={n: d(p) for n, p in h.kopf.items()}, ende={n: d(p) for n, p in h.ende.items()}, achse={f: d(x) for f, x in h.achse.items()}, spreiz=d(h.spreiz), finger=list(FINGER), teile=S.ausgeben(P, dict(rechts=a, links=l), dict(rechts=(I, W_), links=(I, W_)))); P.schreiben(os.path.join(aus, 'arm.bin')); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(aus, 'arm.blend'))
 
 
+ACHSEN = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
+def spielmatrix(L): return [round(x, 6) for r in (ACHSEN @ L @ ACHSEN.inverted()).transposed() for x in r]   # spaltenweise, Achsen des Spiels
+
+
+def griffe(h, G, angaben):
+    """Rechnet die Haltungen an den einfachen Körpern aus (_huelle, _mag) und nimmt diese aus der Waffe heraus.
+    angaben: {Name: dict(art='griff'|'vorne'|'fest', an='_huelle', ...)}. Rückgabe {Name: (Lage, Winkel, links?)}"""
+    B = {}
+    for g in [g for g in G if g.startswith('_')]:
+        for s in (0, 1):
+            bm = bmesh.new(); me = G[g].data.copy()
+            if s: me.transform(SPIEGEL); me.flip_normals()
+            bm.from_mesh(me); B[g, s] = BVHTree.FromBMesh(bm)
+        bpy.data.objects.remove(G.pop(g), do_unlink=True)
+    aus = {}
+    for n, a in angaben.items():
+        a = dict(a); art = a.pop('art'); an = a.pop('an', '_huelle'); links = art != 'griff' and not a.pop('rechts', False)
+        if art == 'griff': L, W_ = haltung_griff(h, B[an, 0], **a)
+        elif art == 'vorne': L, W_ = haltung_vorne(h, B[an, 1], **a)
+        else: L = lage(h, (-a['ort'][0] if links else a['ort'][0], *a['ort'][1:]), a['F_'], a['N_']); W_ = {k: list(a.get('W', {}).get(k, (18, 0))) for k in GLIED}
+        aus[n] = (L, W_, links)
+    return aus
+
+
+def griffe_kopf(A): return {n: dict(links=l, lage=spielmatrix(L), w=[[round(x, 2) for x in W_[g]] for g in GLIED]) for n, (L, W_, l) in A.items()}
+
+
 if __name__ == '__main__':
     import schmiede as S, waffen_bau as B
     if sys.argv[1] == 'backen': backen(os.environ.get('KF_WAFFEN', '/tmp/waffen'), sys.argv[2], int(os.environ.get('KF_GROSS', 2048)), int(os.environ.get('KF_PROBEN', 8))); sys.exit()
-    was = sys.argv[1]; N = sys.argv[2] if len(sys.argv) > 2 else 'grat'; aus = os.environ.get('KF_WAFFEN', '/tmp/waffen'); S.leer(); h = laden(); w = S.Werk(N); punkte = B.WAFFEN[N](w); G = w.fertig(); bm = bmesh.new()
-    for g, o in G.items():
-        if g.startswith('_'): bm.from_mesh(o.data)
-    baum = BVHTree.FromBMesh(bm); bs = bmesh.new()
-    for g, o in G.items():
-        if g.startswith('_'): me = o.data.copy(); me.transform(SPIEGEL); me.flip_normals(); bs.from_mesh(me)
-    for g in [g for g in G if g.startswith('_')]: bpy.data.objects.remove(G.pop(g), do_unlink=True)
-    spiegel = BVHTree.FromBMesh(bs); LR, WR = haltung_griff(h, baum); LL, WL = haltung_vorne(h, spiegel); print('rechts', {n: tuple(round(x) for x in a) for n, a in WR.items()}); print('links', {n: tuple(round(x) for x in a) for n, a in WL.items()}, flush=True)
+    was = sys.argv[1]; N = sys.argv[2] if len(sys.argv) > 2 else 'grat'; aus = os.environ.get('KF_WAFFEN', '/tmp/waffen'); S.leer(); h = laden(); w = S.Werk(N); punkte = B.WAFFEN[N](w); G = w.fertig(); A = griffe(h, G, punkte['griffe'])
+    for n, (L, W_, l) in A.items(): print(n, {g: tuple(round(x) for x in a) for g, a in W_.items()}, flush=True)
     me = bauen_netz(h, 'handschuh'); print('Ecken', len(me.vertices), 'Dreiecke', sum(len(p.vertices) - 2 for p in me.polygons))
     if was == 'schau':
         S.stoffe('kunst'); m = bpy.data.materials.new('haut'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (.20, .21, .225, 1); b.inputs['Roughness'].default_value = .75
-        for n, x in (('r', biegen(h, me, WR, LR)), ('l', biegen(h, me, WL, LL, True))): x.materials.clear(); x.materials.append(m); o = bpy.data.objects.new(n, x); bpy.context.collection.objects.link(o)
+        zeig = os.environ.get('KF_ZEIG', 'rechts,links').split(',')
+        for n, x in ((n, biegen(h, me, A[n][1], A[n][0], A[n][2])) for n in zeig): x.materials.clear(); x.materials.append(m); o = bpy.data.objects.new(n, x); bpy.context.collection.objects.link(o)
         S.schalten('echt'); B.schau(N, os.path.join(aus, N + '_hand'), int(os.environ.get('KF_PROBEN', 12)))

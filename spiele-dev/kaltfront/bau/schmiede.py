@@ -144,6 +144,7 @@ ART = dict(   # Farbe, Rauheit, Metall, Abrieb (Stärke, Farbe, Rauheit, Metall)
     kupfer=((.72, .32, .18), .30, 1.0, (.3, (.9, .5, .36), .2, 1), (.05, 1500), .5),
     innen=((.010, .010, .011), .6, .3, (.0, (.1, .1, .1), .4, 0), (.1, 1500), .2),
     glas=((.02, .03, .045), .04, .0, (0, (0, 0, 0), .1, 0), (0, 1000), 0))
+KEINMETALL = False   # Figuren: der Metallkanal trägt dort das Leuchten
 KANTE = 1.1   # Breite des Abriebs in mm
 TUCH = dict(   # Stoffe: Farben des Musters, Rauheit, Gewebe (Bild, Kachel in m, Stärke), Grösse der Flecken in 1/m, Abnutzung
     winter=(((.60, .625, .65), (.33, .36, .40), (.79, .80, .815)), .86, ('rough_linen', .11, .45), 9, .6),
@@ -183,17 +184,17 @@ def tuch(name):
     a1, a2 = rausch(gr, 2, .45), rausch(gr * 1.4, 2, .45, (3, 7, 1)); f1 = re('MULTIPLY_ADD', a1, 26, -14.2, fest=True); f2 = re('MULTIPLY_ADD', a2, 26, -14.8, fest=True); c = mi(mi(c0, c1, f1), c2, f2)
     mp = kn('Mapping'); L.new(ort, mp.inputs[0]); mp.inputs['Scale'].default_value = (1 / kachel,) * 3; i = kn('TexImage', projection='BOX', projection_blend=.25); i.image = bpy.data.images.load(next(os.path.join(BILDER, bild, 'diff' + e) for e in ('.jpg', '.png') if os.path.exists(os.path.join(BILDER, bild, 'diff' + e))), check_existing=True); L.new(mp.outputs[0], i.inputs[0]); gw = kn('RGBToBW'); L.new(i.outputs[0], gw.inputs[0]); mittel = {'rough_linen': .62, 'wool_boucle': .5, 'hessian_230': .45}.get(bild, .5)
     faden = re('MULTIPLY_ADD', re('SUBTRACT', gw.outputs[0], mittel), .9, 1.0, fest=False); ck = kn('CombineColor'); [L.new(faden, ck.inputs[q]) for q in range(3)]; c = mi(c, ck.outputs[0], .75, 'MULTIPLY')
-    ec = kn('AmbientOcclusion'); ec.samples = 20; ec.inputs['Distance'].default_value = .02; ka = kn('AmbientOcclusion'); ka.inside = True; ka.samples = 20; ka.inputs['Distance'].default_value = .004; gross, fein = rausch(14, 5, .6), rausch(160, 4, .6); staub = re('MULTIPLY', re('MULTIPLY_ADD', re('SUBTRACT', 1, ec.outputs['AO']), 1.5, -.2, fest=True), .55); hellk = re('MULTIPLY', re('MULTIPLY_ADD', re('ADD', re('SUBTRACT', 1, ka.outputs['AO']), re('MULTIPLY', fein, .5)), 2.4, -1.5, fest=True), .35 * ab, fest=True)
+    ec = kn('AmbientOcclusion'); ec.samples = 12; ec.inputs['Distance'].default_value = .02; ka = kn('AmbientOcclusion'); ka.inside = True; ka.samples = 12; ka.inputs['Distance'].default_value = .004; gross, fein = rausch(14, 5, .6), rausch(160, 4, .6); staub = re('MULTIPLY', re('MULTIPLY_ADD', re('SUBTRACT', 1, ec.outputs['AO']), 1.5, -.2, fest=True), .55); hellk = re('MULTIPLY', re('MULTIPLY_ADD', re('ADD', re('SUBTRACT', 1, ka.outputs['AO']), re('MULTIPLY', fein, .5)), 2.4, -1.5, fest=True), .35 * ab, fest=True)
     c = mi(c, tuple(x * .45 for x in c0), staub); c = mi(c, tuple(min(.9, x * 1.35 + .05) for x in c2), hellk); fl = re('MULTIPLY_ADD', gross, .42, .79); cf = kn('CombineColor'); [L.new(fl, cf.inputs[q]) for q in range(3)]; c = mi(c, cf.outputs[0], 1.0, 'MULTIPLY'); r = re('MULTIPLY_ADD', fein, .16, rau - .08, fest=True)
     bu = kn('Bump'); bu.inputs['Strength'].default_value = stark; bu.inputs['Distance'].default_value = .0011; L.new(re('ADD', gw.outputs[0], re('MULTIPLY', fein, .35)), bu.inputs['Height'])
-    L.new(c, b.inputs['Base Color']); L.new(r, b.inputs['Roughness']); b.inputs['Metallic'].default_value = 0; L.new(bu.outputs[0], b.inputs['Normal']); ao = kn('AmbientOcclusion'); ao.samples = 20; ao.inputs['Distance'].default_value = .05; arm = kn('CombineColor'); L.new(ao.outputs['AO'], arm.inputs[0]); L.new(r, arm.inputs[1]); arm.inputs[2].default_value = 0
+    L.new(c, b.inputs['Base Color']); L.new(r, b.inputs['Roughness']); b.inputs['Metallic'].default_value = 0; L.new(bu.outputs[0], b.inputs['Normal']); ao = kn('AmbientOcclusion'); ao.samples = 12; ao.inputs['Distance'].default_value = .05; arm = kn('CombineColor'); L.new(ao.outputs['AO'], arm.inputs[0]); L.new(r, arm.inputs[1]); arm.inputs[2].default_value = 0
     e1, e2 = kn('Emission'), kn('Emission'); L.new(c, e1.inputs[0]); L.new(arm.outputs[0], e2.inputs[0]); m['aus'] = [n.name for n in N if n.type == 'OUTPUT_MATERIAL'][0]; m['echt'] = b.name; m['farbe'] = e1.name; m['maske'] = e2.name; _stoffe[name] = m; return m
 
 
 def stoffe(name):
     if name in _stoffe: return _stoffe[name]
     if name in TUCH: return tuch(name)
-    f, rau, met, (ab, af, ar, am), (korn, kg), fleck = ART[name]; m = bpy.data.materials.new('w_' + name); m.use_nodes = True; nt = m.node_tree; L = nt.links; N = nt.nodes; b = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    f, rau, met, (ab, af, ar, am), (korn, kg), fleck = ART[name]; met, am = (met, am) if not KEINMETALL or name == 'licht' else (0, 0); m = bpy.data.materials.new('w_' + name); m.use_nodes = True; nt = m.node_tree; L = nt.links; N = nt.nodes; b = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
     def kn(t, **k):
         n = N.new('ShaderNode' + t)
         for a, v in k.items(): setattr(n, a, v)
@@ -215,8 +216,8 @@ def stoffe(name):
     ort = kn('TexCoord').outputs['Object']
     def rau_(g, d=4, w=.6): n = kn('TexNoise'); L.new(ort, n.inputs['Vector']); n.inputs['Scale'].default_value = g; n.inputs['Detail'].default_value = d; n.inputs['Roughness'].default_value = w; return n.outputs['Fac']
     gross, mittel, fein = rau_(28), rau_(120, 5, .65), rau_(620, 3)
-    ka = kn('AmbientOcclusion'); ka.inside = True; ka.samples = 24; ka.inputs['Distance'].default_value = KANTE * MM * 1.25; ka.only_local = False
-    ec = kn('AmbientOcclusion'); ec.samples = 24; ec.inputs['Distance'].default_value = .012
+    ka = kn('AmbientOcclusion'); ka.inside = True; ka.samples = 12; ka.inputs['Distance'].default_value = KANTE * MM * 1.25; ka.only_local = False
+    ec = kn('AmbientOcclusion'); ec.samples = 12; ec.inputs['Distance'].default_value = .012
     kante = re('SUBTRACT', 1, ka.outputs['AO']); muster = re('ADD', re('MULTIPLY', gross, .75), re('ADD', re('MULTIPLY', mittel, .75), re('MULTIPLY', fein, .25)))
     w = re('MULTIPLY', re('MULTIPLY_ADD', re('ADD', re('MULTIPLY', kante, 1.0), re('MULTIPLY', muster, .95)), 5.0, -5.05, fest=True), ab, fest=True)
     kratz = kn('TexNoise'); mp = kn('Mapping'); L.new(ort, mp.inputs[0]); mp.inputs['Rotation'].default_value = (.5, .3, .9); mp.inputs['Scale'].default_value = (900, 26, 900); L.new(mp.outputs[0], kratz.inputs['Vector']); kratz.inputs['Detail'].default_value = 2; kr = re('MULTIPLY', re('MULTIPLY_ADD', re('ADD', kratz.outputs['Fac'], re('MULTIPLY', gross, .35)), 14, -12.1, fest=True), .35 * ab, fest=True); w = re('MAXIMUM', w, kr)
@@ -228,7 +229,7 @@ def stoffe(name):
     if name == 'griff':   # gestippte Griffschalen
         v = kn('TexVoronoi'); L.new(ort, v.inputs['Vector']); v.inputs['Scale'].default_value = 620; h2 = re('MULTIPLY_ADD', v.outputs['Distance'], -1.6, 1.0, fest=True); L.new(re('ADD', re('MULTIPLY', h2, 1.9), hub), bu.inputs['Height']); bu.inputs['Distance'].default_value = .00045
     L.new(c, b.inputs['Base Color']); L.new(r, b.inputs['Roughness']); L.new(me, b.inputs['Metallic']); L.new(bu.outputs[0], b.inputs['Normal'])
-    ao = kn('AmbientOcclusion'); ao.samples = 24; ao.inputs['Distance'].default_value = .035; arm = kn('CombineColor'); L.new(re('POWER', ao.outputs['AO'], .9), arm.inputs[0]); L.new(r, arm.inputs[1]); L.new(me, arm.inputs[2])
+    ao = kn('AmbientOcclusion'); ao.samples = 12; ao.inputs['Distance'].default_value = .035; arm = kn('CombineColor'); L.new(re('POWER', ao.outputs['AO'], .9), arm.inputs[0]); L.new(r, arm.inputs[1]); L.new(me, arm.inputs[2])
     e1, e2 = kn('Emission'), kn('Emission'); L.new(c, e1.inputs[0]); L.new(arm.outputs[0], e2.inputs[0]); m['aus'] = [n.name for n in N if n.type == 'OUTPUT_MATERIAL'][0]; m['echt'] = b.name; m['farbe'] = e1.name; m['maske'] = e2.name; _stoffe[name] = m; return m
 
 
@@ -236,16 +237,16 @@ def schalten(was):
     for m in _stoffe.values(): nt = m.node_tree; nt.links.new(nt.nodes[m[was]].outputs[0], nt.nodes[m['aus']].inputs['Surface'])
 
 
-def auslegen(O, rand=.004):
+def auslegen(O, rand=.004, form='CONCAVE'):
     """Gemeinsames Blatt für alle Gruppen."""
     for o in bpy.data.objects: o.select_set(False)
     for o in O:
         o.select_set(True)
         if not o.data.uv_layers: o.data.uv_layers.new(name='UV')
-    bpy.context.view_layer.objects.active = O[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=0, area_weight=0, correct_aspect=True, scale_to_bounds=False); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin_method='FRACTION', margin=rand, shape_method='CONCAVE'); bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.context.view_layer.objects.active = O[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=0, area_weight=0, correct_aspect=True, scale_to_bounds=False); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin_method='FRACTION', margin=rand, shape_method=form); bpy.ops.object.mode_set(mode='OBJECT')
 
 
-def malen(O, ordner, g=2048, proben=10, hoch=None, weite=.008):
+def malen(O, ordner, g=2048, proben=10, hoch=None, weite=.008, nur=('farbe', 'maske', 'echt')):
     """Rechnet Farbe, Maske (Schatten, Rauheit, Metall) und Normalen aus."""
     s = bpy.context.scene; s.cycles.samples = proben; s.cycles.use_denoising = False; s.render.bake.margin = 12; s.render.bake.use_selected_to_active = False; os.makedirs(ordner, exist_ok=True)
     for o in bpy.data.objects: o.select_set(False)
@@ -257,6 +258,7 @@ def malen(O, ordner, g=2048, proben=10, hoch=None, weite=.008):
             if o.type == 'MESH' and o not in hoch: o.visible_diffuse = o.visible_glossy = o.visible_shadow = o.visible_transmission = False
     bpy.context.view_layer.objects.active = O[0]
     for was, art in (('farbe', 'EMIT'), ('maske', 'EMIT'), ('echt', 'NORMAL')):
+        if was not in nur: continue
         t = time.time(); n = {'farbe': 'diff', 'maske': 'arm', 'echt': 'nor'}[was]; i = bpy.data.images.new(n, g, g, alpha=False, float_buffer=False); i.colorspace_settings.name = 'sRGB' if was == 'farbe' else 'Non-Color'; i.generated_color = (.5, .5, 1, 1) if was == 'echt' else (0, 0, 0, 1); schalten(was)
         for m in ([lm] if hoch else _stoffe.values()):
             nt = m.node_tree; k = nt.nodes.get('ziel') or nt.nodes.new('ShaderNodeTexImage'); k.name = 'ziel'; k.image = i
