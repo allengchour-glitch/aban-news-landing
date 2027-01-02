@@ -1,5 +1,26 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Leseposition nach einem internen Shoplink
+
+GEMESSEN am 02.01.2027 in Chromium mit Kopien beider öffentlichen Shops.
+Ohne Sprungmarke starten, im deutschen Shop den Budget-Plan wählen,
+zum Pensions-Check scrollen und erst dann den Katalog mit einem
+zusätzlichen Zeichen in der ersten Beschreibung liefern. Die Seite
+sprang zurück zum Budget-Plan. Der Shop merkte sich nur Sprünge beim
+Seitenaufbau. Nun prüft er vor dem Austausch, ob das aktuelle Ziel
+bereits vorhanden und sein Knopf sichtbar war.
+
+GEMESSEN bei 320, 390, 768 und 1280 Pixeln Breite. In 48 lokalen
+Proben vor der Korrektur 16 Rücksprünge, danach keiner. Darunter
+alle drei deutschen Einstiegslinks und ein simulierter englischer
+Ankerwechsel. Direktaufruf, Umsortierung und Tastaturfokus bestanden
+die Gegenproben. Keine Zahlung und kein belegter Kundenfall.
+
+Bei einer Regression mit `node functions/_kit_preis.test.mjs` beide
+Sprachen prüfen. Ein erst später geliefertes Ziel muss erreichbar
+bleiben. Einen vorher sichtbaren Knopf bei Umsortierung nur nachführen,
+wenn er aus dem Bild gerät. Der Tastaturfokus hat Vorrang.
+
 ## Kaufziele nach einer Sperre abgleichen
 
 GEMESSEN am 02.01.2027. Bei den 390 deutschen Ratgeberkästen stimmten

@@ -395,12 +395,17 @@ pruefe((await karten(einzeln({ buy: '' }), false)).includes('href="' + beispiel.
 const gemischt = await karten([beispiel, { ...beispiel, slug: 'x', buy: '', desc: '<a href="/falsch">Falsch</a>' }], true);
 pruefe(gemischt.includes('href="' + beispiel.buy + '"') && !gemischt.includes('<a href="/falsch"'), 'Intakte Karten bleiben nutzbar, Beschreibungen sind Text');
 
-// Englischer Shop: den tatsächlichen Seitenclient erst mit dem Ersatz und dann
+// Beide Shopseiten erst mit dem Ersatz und dann
 // mit einer frischen Antwort ausführen. Kein Kaufziel wird aufgerufen.
 const englisch = [...seite('en/shop').matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .find(m => m[1].includes('/data/shop-products-en.json'))[1];
-async function enKarten(ersatz, frisch, fehler, positionen) {
+function enKarten(ersatz, frisch, fehler) {
+  return katalogWechsel(ersatz, frisch, { fehler });
+}
+async function katalogWechsel(ersatz, frisch, { fehler, deutsch, positionen, nachStart }) {
   const aufrufe = [], staende = [], spruenge = [];
+  const idZiel = deutsch ? 'kit-demo' : 'kit-en-demo';
+  const location = { hash: positionen && !nachStart ? '#' + idZiel : '' };
   const karte = {
     style: {},
     querySelector: () => ({ getBoundingClientRect() {
@@ -410,10 +415,10 @@ async function enKarten(ersatz, frisch, fehler, positionen) {
     scrollIntoView: () => spruenge.push(staende.length),
   };
   const grid = { contains: el => el === karte, set innerHTML(text) { staende.push(text); } };
-  vm.runInNewContext(englisch, {
-    window: { ABAN_SHOP_EN: ersatz, innerHeight: 800 }, location: { hash: positionen ? '#kit-en-demo' : '' },
+  vm.runInNewContext(deutsch ? shopQuelle : englisch, {
+    window: { [deutsch ? 'ABAN_SHOP' : 'ABAN_SHOP_EN']: ersatz, innerHeight: 800 }, location,
     document: { ...bedienung(), getElementById: id => id === 'shop' ? grid :
-      id === 'kit-en-demo' && staende.at(-1)?.includes('id="kit-en-demo"') ? karte : null },
+      id === idZiel && staende.at(-1)?.includes('id="' + idZiel + '"') ? karte : null },
     fetch: async (url, optionen) => {
       aufrufe.push([url, optionen.cache]);
       if (fehler === 'Netz') throw new Error('Offline');
@@ -421,9 +426,12 @@ async function enKarten(ersatz, frisch, fehler, positionen) {
     },
   });
   const start = staende[0];
+  // Der Browser folgt dem internen Link, während die Antwort noch aussteht.
+  if (nachStart) location.hash = '#' + idZiel;
   await weiter();
-  pruefe(aufrufe.length === 1 && aufrufe[0][0] === '/data/shop-products-en.json' &&
-    aufrufe[0][1] === 'no-store', 'EN ruft nur den eigenen Katalog einmal ab');
+  const pfad = deutsch ? '/data/shop-products.json' : '/data/shop-products-en.json';
+  pruefe(aufrufe.length === 1 && aufrufe[0][0] === pfad &&
+    aufrufe[0][1] === 'no-store', pfad + ' nur einmal abrufen');
   return { start, ende: staende.at(-1), renders: staende.length, spruenge };
 }
 const enA = { ...beispiel, slug: 'en-demo', price: '€12' };
@@ -546,9 +554,22 @@ for (const ersatz of [undefined, [], [zwei], [beispiel, beispiel]]) {
   pruefe(k.knopf.href === beispiel.buy && k.knopf.textContent.endsWith('CHF 14.95'),
     'Unterschiedliche Stripe-Kennungen bleiben getrennt, eine Preisaktualisierung bleibt möglich');
 }
-for (const [positionen, erwartet] of [[[100, 920], '1,2'], [[100, 400], '1'], [[-220, 920], '1']]) {
-  const h = await enKarten([enA, enB], [enB, enA], null, positionen);
-  pruefe(h.spruenge.join() === erwartet, 'EN nur einen zuvor sichtbaren Kaufknopf nachführen');
+for (const [sprache, a, b] of [['DE', beispiel, zwei], ['EN', enA, enB]]) {
+  for (const nachStart of [false, true]) {
+    // 1 steht für die Erstanzeige, 2 für den Katalogwechsel.
+    for (const [fall, vorher, nachher, positionen, direkt, intern] of [
+      ['weitergelesen', [a, b], [b, a], [-220, 920], [1], []],
+      ['weiter sichtbar', [a, b], [b, a], [100, 400], [1], []],
+      ['aus dem Bild verschoben', [a, b], [b, a], [100, 920], [1, 2], [2]],
+      ['Ziel erst in der Antwort', [b], [b, a], [null, 920], [2], [2]],
+      ['Ziel entfernt', [a, b], [b], [100, null], [1], []],
+    ]) {
+      const h = await katalogWechsel(vorher, nachher, { deutsch: sprache === 'DE', positionen, nachStart });
+      const erwartet = nachStart ? intern : direkt;
+      pruefe(h.renders === 2 && h.spruenge.join() === erwartet.join(),
+        sprache + (nachStart ? ' interner Link' : ' Direktaufruf') + ' · ' + fall);
+    }
+  }
 }
 {
   const tausch = [{ ...enA, buy: enB.buy }, { ...enB, buy: enA.buy }, intakt];
