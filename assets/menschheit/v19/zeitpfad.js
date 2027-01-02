@@ -195,6 +195,21 @@ function oeffnen(start=0){
  }
  canvas.onlostpointercapture=()=>{zug=null;zeichne(dreh)}
  el.onkeydown=e=>{e.stopPropagation();if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();drehen(e.key==='ArrowLeft'?-1:1)}}
+ // Nach einer Wischgeste unterdrücken manche Browser den nächsten synthetischen Klick.
+ // Nur kurze, ruhige Berührungen auslösen. Tastatur und Screenreader behalten click.
+ for(const taste of el.querySelectorAll('button')){
+  let beginn,letzter=-1000
+  taste.onpointerdown=e=>{beginn=e.pointerType==='touch'&&e.isPrimary?e:null}
+  taste.onpointercancel=()=>{beginn=null}
+  taste.onpointerup=e=>{
+   const b=beginn;beginn=null
+   if(!b||b.pointerId!==e.pointerId||Math.hypot(e.clientX-b.clientX,e.clientY-b.clientY)>10||e.timeStamp-b.timeStamp>600)return
+   letzter=performance.now();taste.click()
+  }
+  taste.addEventListener('click',e=>{
+   if(e.detail&&performance.now()-letzter<500){e.preventDefault();e.stopImmediatePropagation()}
+  },true)
+ }
  zu.onclick=()=>el.close()
  el.onclose=()=>{cancelAnimationFrame(animation);el.remove()}
  laden(start);el.showModal()

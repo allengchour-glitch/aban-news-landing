@@ -1,4 +1,4 @@
-import './zeitpfad.js?v=74243acc08d3'
+import './zeitpfad.js?v=86775651cb83'
 import {servergast,serverkarte,serverliste} from './serverstadt.js?v=10c9952ddf1a'
 import {freunde} from '../v18/duo.js?v=17e7248ec6e3'
 import {kompass} from './kompass.js?v=643117dac758'
