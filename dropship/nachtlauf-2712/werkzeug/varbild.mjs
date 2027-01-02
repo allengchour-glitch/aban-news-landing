@@ -1,9 +1,2 @@
-// Auswahl, SKU und Bildindex je Ausfuehrung: node varbild.mjs handle …
-import {g} from '../tk/g.mjs';
-for(const h of process.argv.slice(2)){
- const {p}=await g(`query($h:String!){p:productByHandle(handle:$h){id status title options{name} variants(first:60){nodes{id title sku price image{url} inventoryQuantity}} media(first:40){nodes{id ... on MediaImage{image{url}}}}}}`,{h});
- if(!p){console.log('FEHLT',h);continue}
- const M=p.media.nodes.map(m=>(m.image?.url||'').split('?')[0]);
- console.log(`${h} | ${p.title} | ${p.status} | Bilder ${M.length} | ${p.options.map(o=>o.name).join('/')}`);
- console.log('  '+p.variants.nodes.map(v=>`${v.title} [${(v.sku||'').slice(-16)}] ${v.image?M.indexOf(v.image.url.split('?')[0]):'-'}`).join(' ; '));
-}
+// Welche Fotos gehören zu welcher Ausführung? node varbild.mjs handle   (nur lesend)
+import {g} from '../tk/g.mjs';const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title status media(first:60){nodes{id alt}} variants(first:60){nodes{title media(first:2){nodes{id}}}}}}',{h:process.argv[2]});const M=p.media.nodes.map(x=>x.id.split('/').pop());console.log(p.title,p.status,M.length,'Fotos');M.forEach((m,i)=>console.log(i,m,p.media.nodes[i].alt?.slice(0,50)));for(const v of p.variants.nodes)console.log(v.title,'|',v.media.nodes.map(m=>M.indexOf(m.id.split('/').pop())).join(','));
