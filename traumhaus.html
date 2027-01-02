@@ -526,7 +526,14 @@ body.spielt:has(#modeBtn.building) #netBadge{display:none!important}
  #quartier h2{font-size:22px}
  #qInhalt{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-</style></head>
+</style><style>
+@media(orientation:portrait) and (max-width:600px){
+ :root:has(body.spielt #modeBtn:not(.building)){--haus-x:117px;--haus-y:calc(107px + env(safe-area-inset-top))}
+ body.spielt:has(#modeBtn:not(.building)) #achBtn{left:222px!important}
+ body.spielt #modeBtn:not(.building){left:117px!important;top:calc(161px + env(safe-area-inset-top))!important;bottom:auto!important;min-height:44px;border-radius:14px;box-shadow:0 3px 0 #81450788}
+}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-2.5 2.5-6-6zM11.5 6.5l-8 8L6 17l8-8"/></symbol>

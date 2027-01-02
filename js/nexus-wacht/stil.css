@@ -140,3 +140,17 @@ body.ruhig .w-karte,body.ruhig .w-pfeile i{animation:none}@media(prefers-reduced
   .r-raumwahl .r-strecken small{font-size:12px}
   .r-raumwahl .r-strecken button.zu{opacity:.79}
 }
+
+/* Die Ziele bleiben im Pausenmenü verfügbar. Zwischen Anleitung und Figur bleibt der Weg frei. */
+@media (orientation:portrait){
+ .w-hud .w-links .r-miss{display:none}
+ .w-hud .w-leute:empty{display:none}
+ .w-hud .w-mitte{top:calc(var(--ro) + 72px);width:min(54vw,254px);left:calc(var(--rl) + 4px);transform:none;gap:4px}
+ .w-hud.netz .w-mitte{top:calc(var(--ro) + 118px)}
+ .w-hud .w-auftrag b{font-size:clamp(17px,5vw,23px);-webkit-text-stroke-width:5px}
+ .w-hud .w-kern{height:21px}
+ .w-hud .w-ruf{font-size:14px;padding:5px 10px;line-height:1.2}
+ .w-hud .w-uebersicht{width:min(28vw,112px)}
+ .w-hud .h-hinweis{top:auto;bottom:calc(var(--u) + 29%);width:max-content;max-width:68%;font:700 15px/1.3 system-ui;padding:8px 12px;background:#201537ef;border:1px solid #9376c0;box-shadow:0 3px 0 #11092288}
+ .w-hud:has(.w-bau:not([hidden])) .h-hinweis{visibility:hidden}
+}

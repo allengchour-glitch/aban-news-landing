@@ -173,3 +173,9 @@ body.im-menue #arcadeChat{top:calc(var(--s) + 8px);right:max(12px,env(safe-area-
  #start .paar{margin-top:7px}
 }
 @media(hover:hover){#start button:hover,#online button:hover{filter:brightness(1.13)}}
+
+@media (orientation:portrait) and (min-height:620px){
+ .blase{transform:translateX(-50%)!important;left:50%!important;top:auto!important;bottom:calc(158px + var(--u,0px));width:max-content;max-width:82vw;font-size:14px;line-height:1.3;padding:8px 14px;text-align:center}
+ .blase::after{display:none}
+ #blase0:not([hidden]):has(+ #blase1:not([hidden])){bottom:calc(248px + var(--u,0px))}
+}

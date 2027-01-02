@@ -1124,8 +1124,10 @@ class Fight{
     if(!live.length)return;
     const xs=live.map(f=>f.x),ys=live.map(f=>f.y);
     const x1=Math.min(...xs),x2=Math.max(...xs),y1=Math.min(...ys),y2=Math.max(...ys);
-    const peak=this.phase==="end"?1.32:this.dark>.4?1.26:1.14;
-    const zoom=clamp(Math.min(1280/(x2-x1+330),720/(y2-y1+440)),1,peak);
+    // Enger Bildausschnitt nur im Hochformat. Alle lebenden Figuren im Bild halten.
+    const hoch=typeof window!=="undefined" && window.innerHeight>window.innerWidth;
+    const peak=hoch?1.48:this.phase==="end"?1.32:this.dark>.4?1.26:1.14;
+    const zoom=clamp(Math.min(1280/(x2-x1+(hoch?260:330)),720/(y2-y1+(hoch?420:440))),1,peak);
     const folge=1-Math.exp(-6.32*dt);
     this.zoom+=(zoom-this.zoom)*folge;
     const w=640/this.zoom,h=360/this.zoom;

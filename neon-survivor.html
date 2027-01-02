@@ -142,6 +142,10 @@ a.btn{text-decoration:none}
 <script defer src="/js/meisterspur.js?v=02e754cb1ceb"></script>
 <script defer src="/js/sternpass.js?v=de09b0ae787e"></script>
 <link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
+<style>
+#abBtn,#buildBtn{background:radial-gradient(circle at 40% 20%,#364e66,#0c192e 79%);border:2px solid #ffc769;color:#ffe490;text-shadow:0 2px 3px #050813;outline:2px solid #081320}
+#abBtn[style*="opacity: 1"],#buildBtn[style*="opacity: 1"]{background:radial-gradient(circle at 40% 15%,#ffed9d,#ffb235 66%,#d46319);color:#29193d;text-shadow:none}
+</style>
 </head>
 <body>
 <div id="wrap"></div>
@@ -1374,7 +1378,7 @@ function endBuildPhase(){if(!running||coopMode==='client'||S.buildPhase!=="build
   updateScrapHUD();updateBuildBtn();spawnRing(player.position.x,player.position.z,0x5ef2ff,1,26,0.75);spawnRing(player.position.x,player.position.z,0xff7ad9,0.6,14,0.5,0.2);screenFlash("rgba(94,242,255,.2)",0.4,300);
   if(!S.finalBoss&&S.wave%5===0)spawnBossWave();else{announce("⚔ WELLE "+S.wave);beep(300,.25,"sawtooth",.07);}}
 function updateBuildBtn(){var bb=document.getElementById("buildBtn");if(!bb)return;if(!running||coopMode==='client'){bb.style.display="none";return;}
-  bb.style.display="flex";var can=(S.buildPhase==="build");bb.style.opacity=can?"1":"0.4";bb.style.boxShadow=can?"0 0 16px #ffb347":"none";bb.title=can?"Bauen (B)":"Bauen nur zwischen den Wellen";}
+  bb.style.display="flex";var can=(S.buildPhase==="build");bb.style.opacity=can?"1":"0.82";bb.style.boxShadow=can?"0 0 16px #ffb347":"none";bb.title=can?"Bauen (B)":"Bauen nur zwischen den Wellen";}
 // Gegner-Interaktion mit Strukturen
 function enemySlowFactor(x,z){for(var i=0;i<structures.length;i++){var st=structures[i];if(st.type!=="slow"||st.hp<=0)continue;var dx=st.x-x,dz=st.z-z;if(dx*dx+dz*dz<st.R*st.R)return pylonBoost(st.x,st.z)>1?0.36:0.5;}return 1;}
 // Blocker (Mauer + Stachel-Barrikade) schieben Gegner weg; Stachel fügt Dornen-Schaden + Funken zu.
@@ -2052,7 +2056,7 @@ function lootPop(ri,picks){var r=RARITY[ri],col="#"+("000000"+r.c.toString(16)).
 function applyLoot(ri){var r=RARITY[ri],picks=[],pool=AFFIXES.slice();for(var k=0;k<r.cnt&&pool.length;k++){var af=pool.splice(Math.floor(rnd()*pool.length),1)[0];af.f(r.pow);picks.push(af.l);}
   lootPop(ri,picks);beep(ri>=3?1046:660,.2,"triangle",.08);shake=Math.max(shake,ri>=3?0.4:0.2);burst(player.position.x,player.position.z,r.c);}
 function updHUD(){document.getElementById("lvl").textContent="Lv "+S.lvl;document.getElementById("waveN").textContent="Welle "+S.wave;document.getElementById("time").textContent=mmss(S.t);document.getElementById("kills").textContent="☠ "+S.kills;document.getElementById("hpFill").style.width=(100*S.hp/S.maxhp)+"%";document.getElementById("xpFill").style.width=(100*S.xp/S.xpNeed)+"%";
-  var abb=document.getElementById("abBtn");if(abb){var rdy=(S.abilityCD||0)<=0;abb.style.opacity=rdy?"1":"0.45";abb.style.boxShadow=rdy?"0 0 16px #ffd166":"none";}
+  var abb=document.getElementById("abBtn");if(abb){var rdy=(S.abilityCD||0)<=0;abb.style.opacity=rdy?"1":"0.82";abb.style.boxShadow=rdy?"0 0 16px #ffd166":"none";}
   reactorHUD();coopHUD();updSkillUI();}
 /* Fähigkeiten: der Knopf erscheint erst, wenn er etwas kann. Der dunkle Kreisausschnitt zeigt die Wartezeit. */
 function updSkillUI(){var cds=S.skCD||{};if(coopMode==='client'||!running)return;
