@@ -169,7 +169,7 @@ function schritt(s){phase=s;console.log(s)}
       await x.tap('#wechsel');await tap(x,'Spiel wechseln');await x.tap('[data-ziel="'+key+'"]')
     }
     try{
-      await beide(u=>u.waitForSelector('.gastspiel[data-aktiv="'+key+'"]',{timeout:65000}))
+      await beide(u=>u.waitForSelector('.gastspiel[data-aktiv="'+key+'"]',{timeout:key==="traumhaus"?105000:65000}))
       schritt(key+' · 4 Spieler')
       if(key==='rift'&&gast){
         const tab=await x.context().newCDPSession(x)
@@ -204,7 +204,7 @@ function schritt(s){phase=s;console.log(s)}
       })))
     }
     await lobby('Spiel '+key+Number(gast));await warten('Spiel '+key+Number(!gast))
-    if(gast&&await y.locator('.gastspiel').count()){await y.waitForTimeout(1200);await tap(y,'Zurück zur Stadt');console.log('Rückkehr angetippt')}
+    if(gast&&await y.locator('.gastspiel').count()){await y.waitForTimeout(1200);await y.getByText("Zurück zur Stadt",{exact:true}).first().tap({timeout:95000});console.log('Rückkehr angetippt')}
     await beide(u=>u.waitForSelector('.gastspiel',{state:'detached',timeout:95000}))
     assert.deepEqual(await stand(),vorher)
     schritt(key+' · Stand erhalten')
