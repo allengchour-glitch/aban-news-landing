@@ -1,4 +1,4 @@
-import {spielrunde} from '../v19/spielrunde.js?v=9e884ae82baf'
+import {spielrunde} from '../v19/spielrunde.js?v=d7f3fcce7e86'
 import {dauerwelt} from '../v19/dauerwelt.js?v=3c88d674e32e'
 import {gemeinschaft} from '../v19/gilde.js?v=7b6042dd1617'
 import {stimmenraum} from '../v19/stimmenraum.js?v=6a46d960e56f'
@@ -256,7 +256,8 @@ export function freunde(kompass,serverkarte){
    clearTimeout(p?.timer);liste.delete(c)
    if(p){
     if(p.besuch)plaetze.set(p.besuch,{nr:p.nr,darf:p.darf,bis:Date.now()+1200000})
-    runde.ende();orte?.abmelden(p.nr);ton.entfernt(p)
+    if(p.besuch)runde.pause(p.nr);else runde.ende()
+    orte?.abmelden(p.nr);ton.entfernt(p)
    }
    if(gast){
     if(!begruesst)server=1-server
@@ -267,9 +268,15 @@ export function freunde(kompass,serverkarte){
   function abbrechen(){beenden();c.close()}
   verbindungen.set(c,beenden)
   let text='',nr=0,begruesst=false,frist=setTimeout(abbrechen,18000),zuletzt=Date.now(),ab=0
+  // Nach einer blockierten Renderphase zuerst wieder senden und der
+  // Gegenstelle Zeit für eine Antwort geben, bevor wir den Kanal schließen.
+  let puls=Date.now(),ausstehend=0
   const ping=setInterval(()=>{
    if(!c.open||!begruesst)return
-   if(Date.now()-zuletzt>30000&&!document.hidden){abbrechen();return}
+   const jetzt=Date.now()
+   if(jetzt-puls>10000||document.hidden)ausstehend=0
+   else if(jetzt-zuletzt>30000&&++ausstehend>=4){abbrechen();return}
+   puls=jetzt
    if(gast)sende(c,{t:'ping'})
    else{
     const {world,speed}=spiel.state()
@@ -277,17 +284,18 @@ export function freunde(kompass,serverkarte){
    }
   },4500)
   c.on('open',()=>{
-   if(gast)sende(c,{t:'hello',token:raum.slice(32),name:rufname(),hof})
+   if(gast)sende(c,{t:'hello',token:raum.slice(32),name:rufname(),hof,runde:runde.id})
   })
   c.on('error',abbrechen)
   c.on('data',d=>{
    if(!verbindungen.has(c)||!d||typeof d!=='object')return
-   zuletzt=Date.now()
+   zuletzt=Date.now();ausstehend=0
    if(!begruesst){
     if(d.t!=='hello'||typeof d.name!=='string'||(!gast&&d.token!==raum.slice(32))){c.close();return}
     clearTimeout(frist);begruesst=true
     if(gast){
      if(!Number.isInteger(d.nr)||d.nr<1||d.nr>MAX)return abbrechen()
+     runde.zurueck(d.nr,d.runde)
      heimId=null;sitz=d.nr;orte?.anmelden(d.nr);team=d.team===true
      frist=setTimeout(abbrechen,22000)
      host=d.name.slice(0,24)||'Gastgeber';rechte=false;kanal=c;empfangen=0;versuch=0;clearTimeout(wieder)
@@ -300,7 +308,8 @@ export function freunde(kompass,serverkarte){
      const belegt=new Set(Array.from(liste.values(),p=>p.nr))
      const id=vorher&&!belegt.has(vorher.nr)?vorher.nr:[1,2,3,4].find(n=>!belegt.has(n))
      liste.set(c,{name:d.name.trim().slice(0,24)||'Gast',nr:id,spur:++vergabe,besuch,darf:!!vorher?.darf,i:0})
-     sende(c,{t:'hello',name:rufname(),nr:id,team:!!orte})
+     runde.zurueck(id,vorher?.nr===id?d.runde:null)
+     sende(c,{t:'hello',name:rufname(),nr:id,team:!!orte,runde:runde.id})
      if(vorher?.darf)sende(c,{t:'recht',darf:true})
      orte?.begruesse(c)
      if(gueltig(d.hof)&&crypto.subtle){
@@ -421,7 +430,7 @@ export function freunde(kompass,serverkarte){
   c.on('close',beenden)
  }
  function getrennt(){
-  runde.ende(false)
+  if(gast&&!weg)runde.pause(sitz);else runde.ende(false)
   const warDa=empfangen>0
   ton.ende()
   kanal=null;host=null;rechte=false;team=false;empfangen=0;ladeprozent=null

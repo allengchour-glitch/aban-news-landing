@@ -14,6 +14,7 @@ export function spielrunde({gast,liste,feld,sende,kanal,name,el,hinweis}){
   const r=aktiv
   if(!r)return
   aktiv=null
+  for(const timer of r.pausen.values())clearTimeout(timer)
   clearTimeout(r.frist);clearInterval(r.test)
   r.dialog.close();r.dialog.remove()
   delete document.documentElement.dataset.stadtspiel
@@ -29,7 +30,7 @@ export function spielrunde({gast,liste,feld,sende,kanal,name,el,hinweis}){
   const [titel,pfad,global]=spiele[key]
   feld.close()
   const dialog=el('dialog'),frame=el('iframe'),leiste=el('div'),info=el('span',titel+' lädt …')
-  const r=aktiv={id,dialog,sitze,post:[],puffer:[]}
+  const r=aktiv={id,dialog,sitze,post:[],puffer:[],pausen:new Map(),key,namen}
   const heim=el('button','Zurück zur Stadt',()=>ende())
   dialog.id='stadtspiel'
   dialog.style.cssText='position:fixed;inset:0;padding:0;margin:auto;width:100%;height:100dvh;max-width:100%;max-height:100%;border:0;border-radius:0;background:#0b2528;color:white;display:flex;flex-direction:column'
@@ -82,11 +83,14 @@ export function spielrunde({gast,liste,feld,sende,kanal,name,el,hinweis}){
   document.documentElement.dataset.stadtspiel=key
   frame.src='/'+pfad+'?duo=1'
   document.body.append(dialog);dialog.showModal()
-  r.frist=setTimeout(fehler,90000)
+  r.frist=setTimeout(fehler,135000)
   r.test=setInterval(()=>{try{laden()}catch{fehler()}},180)
  }
  function eingang(d,nr){
-  if(gast&&d.t==='stadtStart'){start(d,nr);return}
+  if(gast&&d.t==='stadtStart'){
+   if(aktiv&&aktiv.id!==d.id)ende(false)
+   start(d,nr);return
+  }
   if(!aktiv||aktiv.id!==d.id)return
   const von=aktiv.sitze.indexOf(nr)
   if(von<1)return
@@ -107,5 +111,16 @@ export function spielrunde({gast,liste,feld,sende,kanal,name,el,hinweis}){
   }))
   feld.append(box)
  }
- return {eingang,auswahl,ende}
+ // Bei einer Netzpause bleibt die laufende Runde erhalten. Nur auf demselben
+ // privaten Platz fortsetzen. Neu geladene Fenster haben keinen Spielzustand.
+ function pause(nr){
+  if(!aktiv||!aktiv.sitze.includes(nr)||aktiv.pausen.has(nr))return
+  aktiv.pausen.set(nr,setTimeout(()=>ende(),45000))
+ }
+ function zurueck(nr,id){
+  if(!aktiv)return
+  if(aktiv.id!==id||!aktiv.sitze.includes(nr)){ende(!gast);return}
+  clearTimeout(aktiv.pausen.get(nr));aktiv.pausen.delete(nr)
+ }
+ return {eingang,auswahl,ende,pause,zurueck,get id(){return aktiv?.id}}
 }
