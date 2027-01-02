@@ -70,6 +70,33 @@ darüber — dieselbe Unterscheidung wie bei den Google-Bildsperren. Ob solche P
 stehen dürfen, ist eine Produktfrage, keine Bildfrage, und liegt beim Besitzer.
 Ebenfalls gelassen: ein Lieferumfang-Bild, in dem «Eye Cup Therapy» der Name eines Zubehörs ist.
 
+## ✅ Runde 3: die harten Fälle aus beiden Messungen, neun Bilder in fünf Produkten
+
+Statt neu zu messen sind hier die **bereits gemessenen** Treffer abgearbeitet worden
+(53 Produkte offen). Die ersten neun angesehen, fünf behoben:
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Feuchtigkeits-Essenz (KOEC) | 1 | **Vorher-Nachher-Foto** einer Aknehaut, «targeted treatment to help fade … dark spots» |
+| Mitesser-Sauger | 1 | Querschnittsgrafik der Pore, «suck out blackhead, acne and excess grease» |
+| Gesichtsroller | 1 | «face slimming device», «Shape a V-shaped face» |
+| Bauch-Massager | 2 | «Lazy fat burning done with one machine», «Whole body can slim down»; dazu «Helps burn calories for a good figure» |
+| Gesichtspflegegerät | 2 | **erfundene Studienzahlen** «+15.94% Increased elasticity», «−24.50% Wrinkle reduction»; dazu «30 seconds Activates collagen» |
+
+Es bleiben 5, 4, 8, 5 und 8 Bilder. Zurückgelesen: 5 von 5.
+Plan `plan-runde3.json` (`PLAN=plan-runde3.json node loesen.mjs …`).
+
+### 🚨 Zwei der neun Bilder fand nur der Galerieblick
+Die Wortsuche meldete je Produkt **ein** Bild. Beim Durchsehen der ganzen Galerie kamen beim
+Bauch-Massager und beim Gesichtspflegegerät je ein **zweites** dazu, mit demselben Versprechen
+in anderen Worten («burn calories», «Activates collagen»). Die Lehre aus Runde 2 hat sich
+damit zum zweiten Mal bestätigt: **die Trefferliste zeigt den Einstieg, nicht den Umfang.**
+
+### 🚨 `loesen.mjs zurueck` ist die Rücknahme, nicht die Gegenprobe
+Nach dem Schreiblauf `zurueck` aufzurufen macht die Arbeit rückgängig — es meldete brav
+«↩ 1 Bilder zurueck», und die Bilder hingen wieder dran. Die Gegenprobe ist **`pruefen`**:
+sie liest frisch und meldet «schon erledigt». Nach dem erneuten Schreiben so bestätigt.
+
 ## Bewusst stehen gelassen
 «Relieve dry skin», «minimize wrinkles», «brightening» auf Kosmetik sind im Handel übliche
 kosmetische Aussagen. Entfernt wurde, was eine **Krankheit oder einen Zustand zu beheben
