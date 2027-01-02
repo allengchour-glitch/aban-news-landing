@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/premium.css?v=efe6a7419d">
 <link rel="stylesheet" href="gitarrenstudio-assets/erklaerung.css?v=f4fc04ce43">
 <link rel="stylesheet" href="gitarrenstudio-assets/studien.css?v=c77338d4b9">
-<link rel="stylesheet" href="gitarrenstudio-assets/fokus.css?v=477b3743e2">
+<link rel="stylesheet" href="gitarrenstudio-assets/fokus.css?v=bd292af103">
 <script src="gitarrenstudio-assets/fokus-start.js?v=8e01c230eb"></script>
 </head>
 <body>
@@ -430,14 +430,38 @@
 </main>
 <footer class="wrap"><a href="/">Abannews</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><button id="info">Quellen &amp; Datenschutz</button></footer>
 <dialog id="lernprofil" aria-labelledby="profilTitel">
-  <div class="row"><h2 id="profilTitel">Wer übt heute?</h2><button id="profilZu" class="dismiss" aria-label="Profile schliessen"><svg><use href="#close"/></svg></button></div>
-  <p>Lernstand und Übungen bleiben pro Profil in diesem Browser gespeichert. Alle am Gerät können die Profile wechseln. Die Musikdateien sind gemeinsam verfügbar.</p>
-  <div id="profilListe"></div>
-  <div class="row"><button type="button" id="profilNeu">+ Neues Profil</button><button type="button" id="profilUmbenennen">Umbenennen</button></div>
+  <div class="profilKopf">
+    <h2 id="profilTitel">Dein Profil</h2>
+    <button id="profilZu" type="button" aria-label="Profil schliessen"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div id="profilUebersicht">
+    <div class="profilKarte">
+      <div id="profilPerson">
+        <span id="profilBild" aria-hidden="true"></span>
+        <div><small>Aktiv</small><strong id="profilAktiv" dir="auto"></strong></div>
+        <button type="button" id="profilUmbenennen">Name ändern</button>
+      </div>
+      <div id="profilStand" hidden>
+        <strong id="profilStelle"></strong>
+        <p id="profilMessung"></p>
+        <button id="profilWeiter" type="button" class="prime">Zurück zu Daniel</button>
+      </div>
+    </div>
+    <h3 id="profilWechsel">Profil wechseln</h3>
+    <div id="profilListe"></div>
+    <button type="button" id="profilNeu"><span aria-hidden="true">+</span> Weitere Person hinzufügen</button>
+    <button type="button" id="profilSicherung" hidden><svg aria-hidden="true"><use href="#ablage"/></svg>Lernstand sichern oder laden</button>
+    <p id="profilLokal">Profile und Fortschritt bleiben in diesem Browser. Alle hier können das Profil wechseln und die Musikdateien nutzen.</p>
+    <details id="profilStudio" hidden><summary>Studiokurse und Gerätedaten</summary></details>
+  </div>
   <form id="profilForm" hidden>
-    <label for="profilName" id="profilLabel">Name</label>
-    <input id="profilName" maxlength="25" autocomplete="off" required>
-    <button class="prime" type="submit">Speichern</button>
+    <label for="profilName" id="profilLabel">Dein Name</label>
+    <input id="profilName" maxlength="25" autocomplete="off" autocapitalize="words" dir="auto" aria-describedby="profilHilfe profilStatus" placeholder="Vorname oder Spitzname" required>
+    <p id="profilHilfe"></p>
+    <div class="profilTasten">
+      <button id="profilAbbruch" type="button">Abbrechen</button>
+      <button class="prime" type="submit">Speichern</button>
+    </div>
   </form>
   <p role="status" id="profilStatus"></p>
 </dialog>
@@ -649,11 +673,11 @@
   </div>
   <input id="fDatei" type="file" accept="video/*,audio/*" hidden>
   <dialog id="fBlatt" aria-labelledby="fFensterTitel">
-    <div class="fZeile"><h2 id="fFensterTitel">Deine Stunde</h2><button id="fZu" aria-label="Schliessen"><svg><use href="#close"/></svg></button></div>
+    <div class="fZeile"><button type="button" id="fMenueZurueck" aria-label="Zurück zu den Einstellungen" hidden><svg aria-hidden="true"><use href="#next"/></svg></button><div class="fKopftext"><h2 id="fFensterTitel" tabindex="-1">Deine Stunde</h2><small id="fGespeichert" role="status"></small></div><button id="fZu" aria-label="Schliessen"><svg><use href="#close"/></svg></button></div>
     <div id="fInhalt"></div>
   </dialog>
 </section>
-<script src="gitarrenstudio-assets/schueler.js?v=7c32b84b33"></script>
+<script src="gitarrenstudio-assets/schueler.js?v=cf8a13f049"></script>
 <script src="gitarrenstudio-assets/reise.js?v=2"></script>
 <script src="gitarrenstudio-assets/notenband.js?v=1"></script>
 <script src="gitarrenstudio-kurs/sprachbefehl.js?v=d8ff768e9a"></script>
@@ -723,7 +747,7 @@
 <script src="gitarrenstudio-assets/live-gespraech.js?v=1"></script>
 <script src="gitarrenstudio-assets/stufen.js?v=1"></script>
 <script src="gitarrenstudio-assets/meisterklasse.js?v=1"></script>
-<script src="gitarrenstudio-assets/premium.js?v=c6d59f6b99"></script>
+<script src="gitarrenstudio-assets/premium.js?v=f98f7cebb2"></script>
 <script src="gitarrenstudio-assets/erklaerung.js?v=9fc24d7676"></script>
 <script src="gitarrenstudio-assets/fortgeschrittene.js?v=45b549d9b6"></script>
 <script src="gitarrenstudio-assets/live-agent.js?v=25df427c0f"></script>
@@ -753,7 +777,7 @@
 <script src="gitarrenstudio-assets/eigenklang.js?v=75a4d75a47" defer></script>
 <script src="gitarrenstudio-assets/danielansagen.js?v=a3f4dba740" defer></script>
 <script src="gitarrenstudio-assets/danielsteuerung.js?v=1e20d3893c" defer></script>
-<script src="gitarrenstudio-assets/danielcoach.js?v=33f3bf9d25" defer></script>
+<script src="gitarrenstudio-assets/danielcoach.js?v=8af5b69249" defer></script>
 <script src="gitarrenstudio-assets/studien-finger.js?v=3ae483ca4d" defer></script>
 <script src="gitarrenstudio-assets/studien-solo.js?v=bc4f1c14dd" defer></script>
 <script src="gitarrenstudio-assets/studien-harmonie.js?v=bd00f53fb9" defer></script>
@@ -780,12 +804,12 @@
 <script src="gitarrenstudio-assets/fokus-ausschnitt.js?v=3b707cbe4d" defer></script>
 <script src="gitarrenstudio-assets/fokus-stimme.js?v=abef13edde" defer></script>
 <script src="gitarrenstudio-assets/fokus-ohr.js?v=71163fa93f" defer></script>
-<script src="gitarrenstudio-assets/fokus-paar.js?v=74a6e49c10" defer></script>
+<script src="gitarrenstudio-assets/fokus-paar.js?v=12f8cf6057" defer></script>
 <script src="gitarrenstudio-assets/fokus-bild.js?v=8a4be2bde8" defer></script>
 <script src="gitarrenstudio-assets/fokus-etueden.js?v=5d3affb5db" defer></script>
 <script src="gitarrenstudio-assets/fokus-feedback.js?v=b301762f05" defer></script>
 <script src="gitarrenstudio-assets/fokus-englisch.js?v=21aa3fe63d" defer></script>
 <script data-kursstimme="gitarrenstudio-assets/fokus-kursstimme.js?v=7f0c983775" src="gitarrenstudio-assets/fokus-meister.js?v=e703610160" defer></script>
-<script src="gitarrenstudio-assets/fokus.js?v=db2ff9486f" defer></script>
+<script src="gitarrenstudio-assets/fokus.js?v=83c28c6476" defer></script>
 </body>
 </html>

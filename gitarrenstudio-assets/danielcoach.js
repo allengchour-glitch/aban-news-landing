@@ -285,7 +285,7 @@ window.DanielCoach=(()=>{
   let wechselStatus='';
   function aktualisieren(){
     const song=stueck(),kurs=stand(),griff=auf('griffStudio'),wahl=auf('stuecke');
-    const dialog=['fragDaniel','lernprofil','pop','griffStudio','library','stuecke','downloads']
+    const dialog=['fragDaniel','pop','griffStudio','library','stuecke','downloads']
       .map($).find(d=>d?.open&&d.matches(':modal'));
     const gross=$('photo').classList.contains('grossBild');
     const platz=dialog||(gross?$('photo'):home);

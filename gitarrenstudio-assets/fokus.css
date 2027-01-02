@@ -149,22 +149,61 @@ html.fokusAn #fZurStunde{display:none!important}
 #fZustand{max-width:min(25vw,180px)}
 #fokus #fProfil svg{width:17px;height:17px}
 #fokus .fMarke{min-width:0}
-html.fokusAn #lernprofil{box-sizing:border-box;width:min(424px,94vw);max-height:90dvh;padding:21px;border-radius:24px;border:1px solid #476056;background:#12211f;color:#f9fcf9;overflow:auto;margin:auto;box-shadow:0 24px 95px #0008}
-html.fokusAn #lernprofil::backdrop{background:#061510a6;backdrop-filter:blur(5px)}
-html.fokusAn #lernprofil .row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-html.fokusAn #lernprofil h2{font:800 23px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.04em}
-html.fokusAn #lernprofil p{font-size:14px;line-height:1.45;color:#d2e4dc;margin:12px 0}
-html.fokusAn #lernprofil button{font-weight:700;font-size:14px;min-height:45px;padding-inline:11px;background:#233a34;color:#ecf7f2}
-html.fokusAn #lernprofil #profilZu{border-radius:50%}
-html.fokusAn #profilListe{display:grid;gap:6px;margin-block:14px;max-height:23dvh;overflow:auto}
-html.fokusAn #profilListe button{justify-content:space-between;text-align:left}
-html.fokusAn #profilListe button[aria-pressed=true]:after{content:'✓'}
-html.fokusAn #profilListe button[aria-pressed=true],html.fokusAn #lernprofil .prime{background:#d2fa86;color:#14251a}
-html.fokusAn #profilForm{margin-top:14px}
-html.fokusAn #lernprofil input,#fInhalt select{box-sizing:border-box;display:block;font:600 16px Manrope,system-ui,sans-serif;border:1px solid #7c9a90;color:#fff;border-radius:13px;background:#0c1714;min-height:48px;width:100%;padding-inline:11px;margin:6px 0 10px}
-html.fokusAn #profilForm .prime{width:100%}
-html.fokusAn #lernprofil #profilStatus:empty{display:none}
-html.fokusAn #lernprofil #profilStatus{color:#ffc291}
+/* Profile in der Einzelstunde und im Kursstudio */
+#lernprofil[open]{box-sizing:border-box;width:min(438px,94vw);max-width:none;max-height:91dvh;padding:0 18px 18px;margin:auto;border-radius:24px;border:1px solid #425851;background:#10201c;color:#f7fbf8;overflow:auto;overscroll-behavior:contain;box-shadow:0 25px 95px #0009;font:600 15px/1.4 Manrope,system-ui,sans-serif;letter-spacing:-.02em}
+#lernprofil *{box-sizing:border-box}
+#lernprofil::backdrop{background:#03110ea8;backdrop-filter:blur(7px)}
+#lernprofil [hidden],html.fokusAn #profilStudio,#lernprofil #danielCoach{display:none!important}
+#lernprofil .profilKopf{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;padding:14px 0 12px;background:#10201c}
+#lernprofil .profilKopf h2{font:800 23px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.04em;margin:0;color:inherit}
+#lernprofil svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#lernprofil button{font:750 14px/1.32 Manrope,system-ui,sans-serif;min-width:0;min-height:46px;padding:9px 12px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff14;border-radius:14px;background:#233a34;color:#f1fbf5;cursor:pointer;white-space:normal}
+#lernprofil button:hover{background:#325448}
+#lernprofil :focus-visible{outline:2px solid #8bead6;outline-offset:1px}
+#lernprofil #profilZu{padding:0;border-radius:50%;width:44px;min-width:44px;min-height:44px}
+#lernprofil p{font:550 14px/1.45 Manrope,system-ui,sans-serif;color:#cae0d9;margin:5px 0}
+#lernprofil .profilKarte{border-radius:18px;background:linear-gradient(122deg,#214439,#19302a 85%);border:1px solid #70cda02b;padding:14px;margin-bottom:12px}
+#profilPerson{display:flex;gap:11px;align-items:center}
+#profilPerson>div{min-width:0;flex:1}
+#profilPerson small{display:block;font-size:12px;color:#95ebce;font-weight:700}
+#profilAktiv,#profilStelle{display:block;font-size:18px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+#profilBild,#profilListe span,#fokus #fKonto .fSymbol{background:#b6efdc;color:#10392f;font-weight:850;font-size:20px;width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:50%}
+#lernprofil #profilUmbenennen{background:#091f1d66;color:#cefff3;border:1px solid #b1ecd62b;font-size:13px;min-height:41px;padding:6px 10px;max-width:43%}
+#profilStand{border-top:1px solid #a6e2ce29;padding-top:14px;margin-top:14px}
+#profilStelle{font-size:16px}
+#lernprofil .prime{background:#d2fa86;color:#122719;border-color:transparent}
+#lernprofil #profilWeiter{width:100%;margin-top:14px;font-size:15px}
+#lernprofil #profilWechsel{font-size:14px;font-weight:750;margin:18px 0 8px;color:#8ee8d1}
+#profilListe{display:grid;gap:6px;margin:0 0 8px}
+#lernprofil #profilListe button{justify-content:flex-start;text-align:left;padding:8px 12px;overflow-wrap:anywhere}
+#profilListe span{width:33px;height:33px;font-size:16px;background:#39574d;color:#c8f7eb}
+#profilListe button::after{content:'';height:7px;width:7px;border-top:2px solid #92b7ac;border-right:2px solid #92b7ac;transform:rotate(45deg);margin-left:auto;flex:none}
+#lernprofil #profilNeu,#lernprofil #profilSicherung{width:100%;min-height:46px}
+#lernprofil #profilNeu span{font-size:20px;line-height:1}
+#lernprofil #profilSicherung{background:none;color:#a7f2dc;border:none;margin-top:4px}
+#lernprofil #profilLokal,#lernprofil #profilHilfe{font-size:13px;color:#b6cdc5;margin:8px 0 0;line-height:1.45}
+#lernprofil #profilLabel{font-weight:700;font-size:15px;display:block;margin:5px 0 7px}
+#lernprofil #profilName,#fInhalt select{box-sizing:border-box;display:block;font:600 16px Manrope,system-ui,sans-serif;border:1px solid #7c9a90;color:#fff;border-radius:13px;background:#0c1714;min-height:48px;width:100%;padding:0 12px;margin:0;min-width:0}
+#lernprofil #profilName::placeholder{color:#9db5ad}
+#lernprofil #profilName[aria-invalid=true]{border-color:#ffb098}
+#lernprofil .profilTasten{display:grid;gap:8px;grid-template-columns:1fr 1.42fr;margin-top:19px}
+#lernprofil #profilStatus:empty{display:none}
+#lernprofil #profilStatus{color:#9af0d4;margin:10px 0 0}
+#lernprofil:has(#profilForm:not([hidden])) #profilStatus{color:#ffbcaa}
+#profilStudio summary{cursor:pointer;padding:12px 0;color:#b7f4df}
+#lernprofil #profilLoeschen{color:#ffbcaa;background:#39251f}
+#fokus .fKopf #fProfil:not([data-kuerzel=""]) svg{display:none}
+#fokus .fKopf #fProfil:not([data-kuerzel=""])::before{content:attr(data-kuerzel);display:grid;place-items:center;border-radius:50%;width:29px;height:29px;background:#b6efdc;color:#10392f;font-weight:850;flex:none}
+@media(max-width:370px),(max-height:550px){
+ #lernprofil[open]{max-height:94dvh;padding:0 12px 12px}
+ #lernprofil .profilKopf{padding:8px 0}
+ #lernprofil .profilKarte{padding:11px;margin-bottom:8px}
+ #profilStand{padding-top:10px;margin-top:10px}
+ #profilPerson{gap:7px}
+ #profilBild{height:36px;width:36px;font-size:17px}
+ #profilAktiv{font-size:16px}
+ #lernprofil #profilUmbenennen{font-size:12px;padding:5px 7px}
+}
 #fInhalt .fGruppe{display:flex;gap:5px;flex-wrap:wrap;flex-basis:100%}
 #fInhalt .fGruppe button{flex:1;padding-inline:10px;justify-content:center}
 #fInhalt .fGruppe #fEm23,#fInhalt .fGruppe #fEm12{white-space:normal;text-align:center;line-height:1.26}
@@ -181,8 +220,6 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
   #fokus .fKopf{gap:5px}
   #fokus .fMarke span{display:none}
   #fZustand{font-size:11px;max-width:calc(100vw - 230px)}
-  html.fokusAn #lernprofil{padding:15px}
-  html.fokusAn #lernprofil button{font-size:13px;padding-inline:10px}
 }
 
 /* Die Songstelle liegt in derselben Ansicht wie die übrigen Wünsche. */
@@ -296,39 +333,66 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
 #fokus.laeuft #fWege,#fokus:has(#fPuls:not([hidden])) #fWege,#fokus:has(#fsZurueck:not([hidden])) #fWege{display:none}
 #fSongSuche input{flex:1;min-width:0;background:#0a1915;color:#fff;border:1px solid #639686;border-radius:12px;padding:0 10px;font-size:16px}
 #fSongSuche input::placeholder{color:#b1ccc2}
-#fInhalt #fWechselTrainer{margin-bottom:8px;width:100%;justify-content:space-between}
-#fWechselTrainer small{font-size:14px;font-weight:800;color:var(--mint)}
-#fWechselTrainer:hover small{color:inherit}
 #fHauptmenue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
 #fHauptmenue button{padding:9px 5px;justify-content:center;text-align:center;font-size:14px}
-#fInhalt:has(.fFach){gap:0}
-#fInhalt:has(.fFach)>h3{margin:18px 0 8px}
-#fInhalt .fFach{width:100%;margin:0;border-bottom:1px solid #314740;padding:0}
-#fInhalt .fFach summary{display:flex;align-items:center;gap:10px;cursor:pointer;color:#edf4f1;font-size:15px;font-weight:700;min-height:57px}
-#fInhalt .fFach summary:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
-#fInhalt .fFach summary::-webkit-details-marker{display:none}
-#fInhalt .fFach summary small{color:#a9c4b9;font-size:13px;font-weight:550;margin-left:auto;font-variant-numeric:tabular-nums}
-#fInhalt .fFach summary:after{content:'';border:solid #abc7bc;border-width:0 2px 2px 0;transform:rotate(45deg);width:7px;height:7px;margin:-3px 4px 0;flex-shrink:0}
-#fInhalt .fFach[open] summary{color:var(--mint)}
-#fInhalt .fFach[open] summary:after{transform:rotate(225deg);margin-top:3px}
-#fInhalt .fFach>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 0 16px}
-#fInhalt .fFach>div>:not(button),#fInhalt .fFach button:only-child,#fInhalt .fFach button#fAutomatik,#fInhalt .fFach #fAutomatik+button,#fInhalt .fFach #fAblauf+div>button:first-of-type{grid-column:1/-1}
-#fInhalt .fFach button{font-size:13px;padding:8px;text-align:center}
-#fInhalt .fFach h3:first-child{margin-top:0}
-#fInhalt #fAutomatik{background:transparent;color:#eef7f2;justify-content:space-between;border:0;padding-inline:0;text-align:left}
-#fInhalt #fAutomatik:after{content:'';width:42px;height:24px;flex-shrink:0;border-radius:18px;background:radial-gradient(circle at 12px,#fff 8px,transparent 9px) #48615a}
-#fInhalt #fAutomatik[aria-pressed=true]:after{background:radial-gradient(circle at 30px,#11261b 8px,transparent 9px) var(--lim)}
+/* Einstellungen. Pro Blatt ein Thema und eine feste Kopfzeile. */
+#fokus #fBlatt.fOptionen{width:min(438px,94vw);max-height:90dvh;padding:0 18px 20px;background:#10201c;border-color:#425851}
+#fBlatt.fOptionen .fZeile{position:sticky;top:0;gap:9px;z-index:1;background:#10201c;margin:0;padding:14px 0 12px}
+#fBlatt.fOptionen .fKopftext{flex:1;min-width:0}
+#fBlatt.fOptionen h2{font-size:22px;outline:none}
+#fGespeichert{display:block;font-size:12px;font-weight:650;color:#a1e9d0}
+#fGespeichert:empty{display:none}
+#fBlatt.fOptionen .fZeile button{min-height:44px;min-width:44px;flex:none;padding:0}
+#fMenueZurueck svg{transform:rotate(180deg)}
+#fBlatt.fOptionen #fInhalt{display:flex;flex-direction:column;gap:8px}
+#fBlatt.fOptionen #fInhalt>*{flex-basis:auto;min-width:0;margin:0;width:100%}
+#fBlatt.fOptionen #fInhalt h3,#fBlatt.fOptionen #fInhalt label{font-size:14px;font-weight:700;padding:8px 0 0;color:#9de7d1}
+#fBlatt.fOptionen #fInhalt h3:first-child{padding-top:0}
+#fBlatt.fOptionen #fInhalt p{font-size:14px;line-height:1.45;padding:0 0 5px}
+#fBlatt.fOptionen #fInhalt .fEintrag{display:flex;align-items:center;gap:13px;padding:12px 8px 12px 4px;background:none;border:0;min-height:62px;justify-content:flex-start}
+#fBlatt.fOptionen #fInhalt .fEintrag+.fEintrag{border-top:1px solid #365049;border-radius:0}
+#fBlatt.fOptionen #fInhalt .fEintrag:hover{color:white;background:#ffffff08}
+#fBlatt.fOptionen #fInhalt .fEintrag:after{content:'';width:8px;height:8px;transform:rotate(45deg);border:solid #a0c6b9;border-width:2px 2px 0 0;flex:none;margin-left:auto}
+#fInhalt .fEintrag span:nth-child(2){flex:1;min-width:0}
+#fInhalt .fEintrag strong{display:block;font-size:16px;font-weight:750;line-height:1.28;overflow-wrap:anywhere}
+#fInhalt .fEintrag small{display:block;font-size:13px;font-weight:550;margin-top:3px;color:#c0d7cf;line-height:1.35}
+#fInhalt .fSymbol{display:grid;place-items:center;flex:none;width:41px;height:41px;border-radius:14px;color:#94eed4;background:#203e35}
+#fInhalt .fSymbol svg{stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#fBlatt.fOptionen #fInhalt #fKonto{background:linear-gradient(120deg,#214439,#19302a);border:1px solid #70cda02b;border-radius:18px;padding:15px 13px}
+#fBlatt.fOptionen #fInhalt #fKonto+.fEintrag{border:0}
+#fInhalt #fKonto strong{font-size:18px;color:#f7fcfa}
+#fBlatt.fOptionen #fInhalt .fSekundaer{justify-content:center;color:#a7f2dc;background:#132c25;border:1px solid #305248}
+#fBlatt.fOptionen #fInhalt .fSchalter{display:flex;align-items:center;justify-content:space-between;min-height:53px;text-align:left;background:none;border-width:0 0 1px;border-color:#314840;border-radius:0;padding:4px 0 8px;font-size:15px;color:#f3fcf9}
+#fInhalt .fSchalter:after{content:'';width:44px;height:26px;flex-shrink:0;border-radius:18px;background:radial-gradient(circle at 13px,#fff 9px,transparent 10px) #48615a}
+#fInhalt .fSchalter[aria-pressed=true]:after{background:radial-gradient(circle at 31px,#11261b 9px,transparent 10px) var(--lim)}
+#fBlatt.fOptionen #fInhalt #fTempoKopf{display:flex;align-items:center;justify-content:space-between;color:var(--fg);font-size:16px}
+#fTempoKopf output{color:var(--lim);font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+#fBlatt.fOptionen #fInhalt .fHaupt{justify-content:center;min-height:50px}
+#fBlatt.fOptionen #fInhalt .fGruppe button{padding-inline:8px;line-height:1.25;white-space:normal;text-align:center;min-height:47px}
+#fBlatt.fOptionen .fGruppe[aria-label="Blick auf die Gitarre"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#fBlatt.fOptionen .fGruppe[aria-label="Blick auf die Gitarre"] button:first-child{grid-column:1/-1}
 #fTempoLeiste{display:flex;align-items:center;gap:12px}
 #fTempoLeiste button{font-size:20px;font-variant-numeric:tabular-nums}
 #fTempoLeiste button:disabled{opacity:.5}
 #fTempoLeiste #fTempo{height:44px;min-width:0;flex:1;accent-color:var(--lim);cursor:pointer}
+@media(max-width:370px),(max-height:550px){
+ #fokus #fBlatt.fOptionen{padding:0 13px 13px;max-height:94dvh}
+ #fBlatt.fOptionen .fZeile{padding:8px 0}
+ #fBlatt.fOptionen h2{font-size:20px}
+ #fBlatt.fOptionen #fInhalt .fEintrag{gap:10px;padding:8px 4px}
+ #fBlatt.fOptionen #fInhalt #fKonto{padding:10px}
+ #fBlatt.fOptionen #fInhalt .fGruppe button{font-size:13px;padding-inline:6px}
+ #fInhalt .fEintrag small{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #fBlatt.fOptionen[open],#lernprofil[open]{animation:fDialog .18s ease-out}
+ @keyframes fDialog{from{opacity:.3;translate:0 8px}to{opacity:1;translate:none}}
+}
 #fsSong #fsWechsel{width:100%;margin-top:7px;border-color:#477e70;color:var(--mint);background:transparent}
 @media(max-width:370px),(orientation:landscape) and (max-width:790px){
  #fokus #fWege button{padding:4px;font-size:13px;gap:4px}
  #fokus #fWege svg{width:16px}
  #fHauptmenue button{font-size:13px}
- #fInhalt .fFach summary{gap:6px;font-size:14px}
- #fInhalt .fFach summary small{font-size:12px}
 }
 @media(orientation:landscape) and (max-width:680px){
  #fokus #fWege svg{display:none}
@@ -387,7 +451,7 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
 #fokus.anfang #fStart svg{width:18px;height:18px}
 #fokus.anfang #fAktion{margin-bottom:3px}
 #fokus:has(#fForm:not([hidden])) #fEinfach,#fokus:has(#fPuls:not([hidden])) #fEinfach,#fokus:has(#fsZurueck:not([hidden])) #fEinfach,#fokus:has(#fBilanz:not([hidden])) #fEinfach{display:none}
-#fokus.einzeln .fKopf :is(#fProfil,#fSprache,#fMenu),#fokus.einzeln #fPult>:not(#fSchritte,#fAktion,#fHinweis){display:none}
+#fokus.einzeln .fKopf :is(#fProfil,#fSprache),#fokus.einzeln #fPult>:not(#fSchritte,#fAktion,#fHinweis){display:none}
 #fokus.einzeln #fZustand{max-width:none}
 #fokus.einzeln #fBeenden{padding:0 16px;font-size:14px}
 #fokus.einzeln .fSchirm{background:linear-gradient(#010b09a8 0%,transparent 17%,transparent 39%,#06151088 58%,#081611ef 75%,#081611)}
@@ -427,7 +491,7 @@ html.fokusAn #lernprofil #profilStatus{color:#ffc291}
 }
 @media(max-width:365px){
  #fokus .fSchritttasten button{font-size:14px}
- #fokus #fBeenden{font-size:13px;padding:0 10px}
+ #fokus.einzeln #fBeenden{font-size:13px;padding:0 10px}
  #fokus #fLangsam{padding:0 10px;font-size:13px}
 }
 @media(orientation:landscape) and (max-height:530px){

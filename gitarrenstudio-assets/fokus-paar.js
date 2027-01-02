@@ -7,7 +7,7 @@ window.FokusPaar=(()=>{
   const size=s=>new Blob([s]).size;
   const release=stream=>stream?.getTracks().forEach(track=>track.stop());
   const close=()=>current?.();
-  function open({video,exportieren,importieren,beendet}){
+  function open({video,exportieren,importieren,beendet,nurStand=false}){
     close();
     const dialog=document.createElement('dialog');
     dialog.id='fokusPaar';
@@ -244,6 +244,14 @@ window.FokusPaar=(()=>{
     el('Erstellen').onclick=()=>pair(true);
     el('Join').onclick=()=>pair(false);
     el('Code').onkeydown=e=>{if(e.key==='Enter')pair(false)};
+    if(nurStand){
+      el('Titel').textContent='Lernstand';
+      el('Lokal').hidden=el('Zwei').hidden=true;
+      el('Dateien').open=true;
+      const info=document.createElement('p');
+      info.textContent='Du sicherst den aktuellen Schritt oder die Übung mit Takt und gemessenen Runden. Name und Einstellungen bleiben hier.';
+      el('Dateien').before(info);
+    }
     document.body.append(dialog);dialog.showModal();
   }
   return Object.freeze({open,close});

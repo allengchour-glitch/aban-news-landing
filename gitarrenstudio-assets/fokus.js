@@ -42,7 +42,7 @@ let bild,ohr,stimme,aufnahme,kontext,ansage=true,mikro=true,kamera='auto',laeuft
 let rueckkehr=null;
 let endlos=false,befehlssprache='de-DE',automatik=true;
 const blickwinkel={auto:'Automatisch',lehrer:'Daniel',links:'Greifhand',rechts:'Schlaghand',ich:'Mein Blick'};
-let wiederholungen=3,emZeige=false,stimmId='',rundeninfo='';
+let startTempo=kurs.bpm,wiederholungen=3,emZeige=false,stimmId='',rundeninfo='';
 function runde(){
  return rundeninfo?rundeninfo+' · '+stelle():stelle();
 }
@@ -99,7 +99,7 @@ function wunschfeld(offen,fokus=false){
 function mikroText(){
  const an=ohr?.aktiv;
  el('Mikro').classList.toggle('aktiv',!!an);
- el('Mikro').setAttribute('aria-pressed',String(mikro));
+ el('Mikro').setAttribute('aria-pressed',String(!!an||mikro));
  el('Mikro').querySelector('span').textContent=an?'Mikrofon an · ausschalten':
    !mikro?'Ohne Mikrofon · einschalten':laeuft?'Ohne Auswertung · Mikrofon wählen':'Mit Mikrofon · dein Ton bleibt hier';
 }
@@ -110,9 +110,17 @@ function packen(){
  const {title,chords,pattern,eigen,n,kapo,et,pruefung,bpm:ziel}=kurs;
  return {...stand,kurs:{title,chords,pattern,eigen,n,kapo,et,pruefung,bpm:ziel},takt,bpm,lektionNr};
 }
+function merken(key,wert){
+ let ok=false;
+ try{localStorage.setItem(key,wert);ok=true}catch{}
+ if(fenster.open&&fenster.classList.contains('fOptionen')){
+   text('Gespeichert',ok?'Gespeichert':'Nur für diese Sitzung');
+ }
+ return ok;
+}
 function speichern(){
  fortgesetzt=true;
- try{localStorage.setItem(speicher,JSON.stringify(packen()))}catch{hinweis('Dein Browser speichert diese Stunde nur bis zum Schliessen.')}
+ if(!merken(speicher,JSON.stringify(packen())))hinweis('Dein Browser speichert diese Stunde nur bis zum Schliessen.')
 }
 function laden(d){
  const k=d?.kurs;
@@ -191,7 +199,7 @@ function bereit(){
  if(kontext!==Sound.kontext()){
   kontext=Sound.kontext();ohr=FokusOhr.create(kontext);
   stimme=FokusStimme.create(kontext,(t,modus)=>{
-    if(schritte)return;
+    if(schritte||fenster.open)return;
     text('Text',t);
     if(modus==='Untertitel')text('Zustand','Zum Mitlesen');
   },stimmId);
@@ -1030,8 +1038,20 @@ function taste(t,fn,klasse=''){
 let tikZu;
 function tikEnde(){tikZu?.();tikZu=null}
 fenster.addEventListener('close',()=>{if(!fenster.open)tikEnde()});
+let menueZurueck,menueAufraeumen;
+function menueEnde(){
+ menueAufraeumen?.();menueAufraeumen=null;menueZurueck=null;
+ fenster.classList.remove('fOptionen');
+ el('MenueZurueck').hidden=true;text('Gespeichert','');
+}
+el('MenueZurueck').onclick=()=>menueZurueck?.();
+fenster.addEventListener('cancel',e=>{
+ if(menueZurueck){e.preventDefault();menueZurueck()}
+});
 function blatt(t){
- tikEnde();
+ if(schritte?.spielt)einzelnStop();
+ if(menueAufraeumen)stimme?.stopp();
+ menueEnde();tikEnde();
  if(laeuft||aufnahme)pause();
  filmZu();text('FensterTitel',t);el('Inhalt').replaceChildren();
  if(!fenster.open)fenster.showModal();
@@ -1161,10 +1181,19 @@ function auswahlBlatt(gesucht=''){
    const k=P.lektion(i);taste((i+1)+' · '+k.title,()=>wahl(k),'fLied');
  }
 }
-function paar(){
+function paar(nurStand=false){
  fenster.close();
- FokusPaar.open({video:el('Spiegel'),exportieren:packen,importieren:d=>{
+ // Der Einstieg hat noch kein Takt-Lesezeichen. Ein importierter Schritt
+ // lässt den schon vorhandenen Song und seine Messungen unangetastet.
+ const exportieren=()=>fortgesetzt?packen():{ersterGriff:startschritt()};
+ FokusPaar.open({video:el('Spiegel'),nurStand,exportieren,importieren:d=>{
+    if(zahl(d?.ersterGriff,0,3)&&!d.kurs){
+      localStorage.setItem(lernort,String(d.ersterGriff));
+      if(schritte)schrittEnde();
+      schrittStart(true,true);return true;
+    }
     if(!laden(d))return false;
+    if(schritte)schrittEnde();
     speichern();startseite();return true;
  }});
  if(window.FokusPortabel)document.getElementById('fpZwei').hidden=true;
@@ -1174,61 +1203,99 @@ function profilknopf(){
  const b=el('Profil');
  b.hidden=!profil;
  if(!profil)return;
- b.querySelector('span').textContent=profil.erstes?'+ Profil':profil.name;
- b.title=profil.erstes?'Profil erstellen':'Profil wechseln · '+profil.name;
+ b.querySelector('span').textContent=profil.unbenannt?'Profil':profil.name;
+ b.dataset.kuerzel=profil.unbenannt?'':Array.from(profil.name)[0].toLocaleUpperCase('de');
+ b.title='Profil und Lernstand · '+profil.name;
  b.setAttribute('aria-label',b.title);
 }
-function zeigeProfil(neu){
+function zeigeProfil(neu=false){
+ if(schritte?.spielt)einzelnStop();
  if(laeuft||aufnahme)pause();
  filmZu();FokusPaar.close();fenster.close();
- window.Schueler?.oeffnen(neu);
+ const einsteiger=schritte?.anfang||!fortgesetzt;
+ const schritt=schritte?.anfang?schritte.i:startschritt();
+ const stelle=einsteiger?'Erster Griff · Schritt '+(schritt+1)+' von 4':
+   kurs.title+(kurs.chords.length>1&&!kurs.et?' · Takt '+(takt+1)+' von '+kurs.chords.length:'');
+ const tage=stand.tage.length;
+ const messung=stand.runden?((tage?tage+(tage===1?' Übungstag':' Übungstage')+' · ':'')+
+   stand.sauber+' von '+stand.runden+' Runden im Ziel'):(einsteiger?'E-Moll in deinem Tempo':'Dein Übetempo liegt bei '+bpm+' Schlägen pro Minute.');
+ const fortfahren=einsteiger&&!schritte;
+ window.Schueler?.oeffnen(neu,{
+   stelle,messung,aktion:fortfahren?(schritt?'Weiter bei Schritt '+(schritt+1):'Ersten Griff lernen'):'Zurück zu Daniel',
+   weiter:fortfahren?()=>schrittStart(true,true):null,sichern:()=>paar(true)
+ });
 }
 function speichernOptionen(){
- try{
-   localStorage.setItem(speicher+'.unterricht',JSON.stringify({wiederholungen,emZeige,stimmId,befehlssprache,kamera,automatik}));
- }catch{hinweis('Diese Einstellungen gelten bis zum Schliessen.')}
+ const daten={wiederholungen,emZeige,stimmId,befehlssprache,kamera,automatik,startTempo};
+ if(!merken(speicher+'.unterricht',JSON.stringify(daten)))hinweis('Diese Einstellungen gelten bis zum Schliessen.');
 }
 function fingersatz(mitZeige){
  emZeige=mitZeige;bild?.emZeige?.(emZeige);speichernOptionen();
 }
-function spracheWaehlen(lang){
+function spracheWaehlen(lang,sichern=true){
  befehlssprache=lang;
  const b=el('Sprache'),en=lang==='en-US';
  b.title=en?'Speak to Daniel · English':'Mit Daniel sprechen · Deutsch';
  b.setAttribute('aria-label',b.title);
  b.dataset.lang=en?'EN':'DE';
- speichernOptionen();
+ if(sichern)speichernOptionen();
 }
-function begriffe(){
- blatt('Guitar English');
+function begriffe(vonTon=false){
+ if(vonTon===true)optionen('Guitar English',tonOptionen);else blatt('Guitar English');
  element('p','Tippe einen Begriff an. Daniel spricht ihn auf Englisch und erklärt die Technik auf Deutsch. Ohne passende Gerätestimme liest du mit.');
  for(const wort of FokusEnglisch.begriffe)taste(wort[0],()=>starten('begriff',wort));
 }
-function unterricht(fach,aktualisieren){
- function gruppe(titel,werte,wert,waehlen){
-   element('h3',titel,fach);
-   const gruppe=element('div','',fach);
-   gruppe.className='fGruppe';gruppe.role='group';gruppe.setAttribute('aria-label',titel);
-   for(const [wertNeu,t,id] of werte){
-     const b=taste(t,()=>{
-       waehlen(wertNeu);aktualisieren();
-       for(const f of gruppe.children)f.setAttribute('aria-pressed',String(f===b));
-     });
-     if(id)b.id=id;
-     b.setAttribute('aria-pressed',String(wert===wertNeu));gruppe.append(b);
-   }
+// Ein Blatt pro Thema. Zurück und Escape kommen ohne neues Vorspiel zurück.
+function optionen(titel,zurueck){
+ blatt(titel);
+ fenster.classList.add('fOptionen');
+ menueZurueck=zurueck;
+ el('MenueZurueck').hidden=!zurueck;
+ el('FensterTitel').focus({preventScroll:true});
+}
+function zeile(id,titel,info,symbol,aktion){
+ const b=taste('',aktion,'fEintrag');b.id='f'+id;
+ const icon=element('span','',b);icon.className='fSymbol';icon.setAttribute('aria-hidden','true');
+ if(symbol)icon.innerHTML='<svg><use href="#'+symbol+'"/></svg>';
+ const label=element('span','',b);
+ element('strong',titel,label);
+ if(info)element('small',info,label);
+ return b;
+}
+function auswahlreihe(titel,werte,wert,waehlen){
+ element('h3',titel);
+ const reihe=element('div','');reihe.className='fGruppe';
+ reihe.setAttribute('role','group');reihe.setAttribute('aria-label',titel);
+ for(const [neu,t,id] of werte){
+   const b=taste(t,()=>{
+     waehlen(neu);
+     for(const f of reihe.children)f.setAttribute('aria-pressed',String(f===b));
+   });
+   if(id)b.id=id;
+   b.setAttribute('aria-pressed',String(wert===neu));reihe.append(b);
  }
- gruppe('Durchgänge pro neuer Stelle',[[1,'1×'],[2,'2×'],[3,'3×'],[5,'5×']],wiederholungen,v=>{
-    wiederholungen=v;speichernOptionen();
+}
+function schalter(id,titel,lesen,umschalten){
+ const b=taste(titel,()=>{umschalten();anzeigen()},'fSchalter');
+ b.id='f'+id;
+ function anzeigen(){b.setAttribute('aria-pressed',String(lesen()))}
+ anzeigen();
+}
+function griffwahl(){
+ auswahlreihe('Finger für E-Moll',[[false,'Mittel + Ring','fEm23'],[true,'Zeige + Mittel','fEm12']],emZeige,v=>{
+   fingersatz(v);text('SatzText',grifftipp('Em'));
+   if(schritte?.anfang){
+     schritte.folge=anfangsfolge();
+     schrittZeigen(schritte.i,true);
+   }
  });
- gruppe('E-Moll · A und D im zweiten Bund',[[false,'Mittel + Ring','fEm23'],[true,'Zeige + Mittel','fEm12']],emZeige,v=>{
-    fingersatz(v);text('SatzText',grifftipp('Em'));
- });
- element('p',grifftipp('Em'),fach).id='fSatzText';
- gruppe('Sprache für deine Wünsche',[['de-DE','Deutsch','fLangDE'],['en-US','English','fLangEN']],befehlssprache,spracheWaehlen);
- fach.append(taste('Englische Begriffe anhören',begriffe));
- const label=element('label','Stimme',fach);label.htmlFor='fStimmwahl';
- const wahl=element('select','',fach);wahl.id='fStimmwahl';
+ element('p',grifftipp('Em')).id='fSatzText';
+}
+function tonOptionen(){
+ optionen('Stimme & Ton',()=>menue());
+ schalter('Ansage','Daniel spricht',()=>ansage,()=>el('Stimme').click());
+ const label=element('label','Stimme');label.htmlFor='fStimmwahl';
+ const wahl=element('select','');wahl.id='fStimmwahl';
  function stimmliste(){
    if(!wahl.isConnected)return;
    wahl.replaceChildren(new Option('Daniel · automatisch',''));
@@ -1238,7 +1305,7 @@ function unterricht(fach,aktualisieren){
  }
  stimmliste();
  window.speechSynthesis?.addEventListener?.('voiceschanged',stimmliste);
- fenster.addEventListener('close',()=>window.speechSynthesis?.removeEventListener?.('voiceschanged',stimmliste),{once:true});
+ menueAufraeumen=()=>window.speechSynthesis?.removeEventListener?.('voiceschanged',stimmliste);
  wahl.onchange=()=>{
    stimme?.stopp();stimmId=wahl.value;stimme?.waehlen?.(stimmId);speichernOptionen();
  };
@@ -1249,11 +1316,30 @@ function unterricht(fach,aktualisieren){
      await bereit();
      if(n===nummer&&fenster.open&&probe.isConnected)await stimme.sag(kurz('jetztDu','Jetzt du.'));
    }catch{if(probe.isConnected)probe.textContent='Ton nicht verfügbar'}
- });
- fach.append(probe,taste('E-Moll üben',()=>{auswahl(P.lesen('Em'));starten()}));
+ },'fSekundaer');
+ probe.id='fProbe';
+ if(schritte){
+   element('p','Beim langsamen Vormachen bleibt dein Mikrofon aus.');return;
+ }
+ schalter('Auswertung','Mein Spiel auswerten',()=>mikro,()=>el('Mikro').click());
+ element('p','Das Mikrofon hört erst beim Üben zu. Dein Gitarrenton bleibt auf diesem Gerät.');
+ auswahlreihe('Sprache für deine Wünsche',[['de-DE','Deutsch','fLangDE'],['en-US','English','fLangEN']],befehlssprache,spracheWaehlen);
+ element('p','Daniel erklärt die Übungen auf Deutsch.');
+ taste('Englische Begriffe anhören',()=>begriffe(true),'fSekundaer');
 }
-function tempoOptionen(fach,wert){
- const leiste=element('div','',fach);leiste.id='fTempoLeiste';
+function tempoOptionen(){
+ optionen('Tempo & Griffe',()=>menue());
+ if(kurs.pruefung&&kurs.et){
+   element('p','In der Prüfung gelten drei Runden bei '+FokusMeister.finde(kurs.et).bpm+' BPM. Du kannst die gleiche Stelle auch frei üben.');
+   taste('Zum freien Üben',()=>{
+     kurs={...kurs,pruefung:false};speichern();tempoOptionen();
+   },'fHaupt');
+   griffwahl();return;
+ }
+ const kopf=element('h3','Schläge pro Minute');kopf.id='fTempoKopf';
+ const wert=element('output','',kopf);
+ wert.setAttribute('for','fTempo');
+ const leiste=element('div','');leiste.id='fTempoLeiste';
  const regler=element('input','',leiste);
  regler.type='range';regler.id='fTempo';regler.min='40';regler.max='156';regler.step='1';
  regler.setAttribute('aria-label','Tempo in Schlägen pro Minute');
@@ -1262,64 +1348,76 @@ function tempoOptionen(fach,wert){
  leiste.prepend(minus);leiste.append(plus);
  function anzeigen(){
    wert.textContent=bpm+' BPM';
-   regler.value=bpm;regler.setAttribute('aria-valuetext',wert.textContent);
+   regler.value=bpm;regler.setAttribute('aria-valuetext',bpm+' Schläge pro Minute');
    minus.disabled=bpm<=40;plus.disabled=bpm>=156;
  }
  function setzen(v){
    bpm=tempo(v);anzeigen();
-   text('Lektion',kurzstand());speichern();
+   if(!fortgesetzt&&kurs.n===0){
+     startTempo=bpm;speichernOptionen();
+   }else speichern();
+   if(ansicht==='pause'||fortgesetzt)text('Lektion',kurzstand());
  }
  regler.oninput=()=>setzen(regler.valueAsNumber);
  anzeigen();
- const anpassen=taste('Tempo automatisch anpassen',()=>{
-   automatik=!automatik;anpassen.setAttribute('aria-pressed',String(automatik));speichernOptionen();
+ taste('Zurück auf '+kurs.bpm+' BPM',()=>setzen(kurs.bpm),'fSekundaer');
+ schalter('Automatik','Tempo automatisch anpassen',()=>automatik,()=>{automatik=!automatik;speichernOptionen()});
+ auswahlreihe('Durchgänge pro Übung',[[1,'1×'],[2,'2×'],[3,'3×'],[5,'5×']],wiederholungen,v=>{
+    wiederholungen=v;speichernOptionen();
  });
- anpassen.id='fAutomatik';anpassen.setAttribute('aria-pressed',String(automatik));
- fach.append(anpassen,taste('Zurück auf '+kurs.bpm+' BPM',()=>setzen(kurs.bpm)));
- element('h3','Aktuelle Übung',fach);
- fach.append(taste('Hören & nachspielen',()=>starten('wiederholen')),
-   taste('Ganz vorspielen',()=>starten('ganz')),taste('Von vorne',()=>{takt=0;starten()}),taste('Weiterüben',fortsetzen));
+ griffwahl();
 }
-function menue(offen=''){
- blatt('Einstellungen');
- function gruppe(key,titel,info=''){
-   const d=element('details','');d.className='fFach';d.name='danielOptionen';d.open=offen===key;
-   const zeile=element('summary',titel,d);
-   const wert=element('small',info,zeile);
-   const fach=element('div','',d);
-   return {fach,zeile,wert};
- }
- const tempoGruppe=gruppe('tempo','Tempo & Vorspiel');
- tempoOptionen(tempoGruppe.fach,tempoGruppe.wert);
- const stunde=gruppe('lernen','Unterricht & Stimme');
- stunde.zeile.id='fAblauf';
- function kurzinfo(){stunde.wert.textContent=wiederholungen+'× · '+(befehlssprache==='en-US'?'EN':'DE')}
- kurzinfo();unterricht(stunde.fach,kurzinfo);
- const ansicht=gruppe('bild','Ansicht & Kamera',blickwinkel[kamera]).fach;
- for(const [k,t] of Object.entries(blickwinkel)){
-   const b=taste(t,()=>{kamera=k;speichernOptionen();blick('lehrer');fenster.close()});
-   b.setAttribute('aria-pressed',String(kamera===k));ansicht.append(b);
- }
- if(document.fullscreenEnabled)ansicht.append(taste(document.fullscreenElement?'Vollbild beenden':'Vollbild',async()=>{
+function kameraOptionen(){
+ optionen('Ansicht & Kamera',()=>menue());
+ auswahlreihe('Blick auf die Gitarre',Object.entries(blickwinkel),kamera,k=>{
+   kamera=k;speichernOptionen();blick('lehrer');
+ });
+ element('p','Bei „Automatisch“ zeigt Daniel die passende Hand zur Übung.');
+ if(document.fullscreenEnabled)taste(document.fullscreenElement?'Vollbild beenden':'Vollbild',async()=>{
    try{
      if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();
      fenster.close();
-   }catch{element('p','Vollbild ist hier nicht verfügbar.',ansicht)}
- }));
- const profil=gruppe('stand','Profil & Fortschritt',stand.tage.length===1?'1 Tag':stand.tage.length+' Tage').fach;
- if(stand.runden)element('p',stand.sauber+' von '+stand.runden+' gemessenen Runden im Ziel.',profil);
- if(window.Schueler)profil.append(taste('Profil erstellen',()=>zeigeProfil(true)),taste('Profil wechseln',()=>zeigeProfil(false)));
- profil.append(taste('Kamera & Lernstand',paar));
- if(!window.FokusPortabel)profil.append(taste('Alle Kurse im Studio',verlassen));
- element('h3','Direkt üben');
- const leicht=taste('Mein erster Griff · Schritt für Schritt',()=>schrittStart(true));leicht.id='fVonVorn';
+   }catch{element('p','Vollbild ist hier nicht verfügbar.')}
+ },'fSekundaer');
+ zeile('Koppeln','Eigene Kamera',window.FokusPortabel?'Als Spiegel nutzen':'Als Spiegel nutzen oder Handy koppeln','person',()=>paar());
+}
+function werkzeuge(){
+ optionen('Übungen',()=>menue());
+ zeile('VonVorn','Mein erster Griff','E-Moll in vier Schritten','neck',()=>schrittStart(true));
+ zeile('AlleLieder','Lieder & Übungen','Übungen, eigene Datei oder Link','note',()=>auswahlBlatt());
  const griffe=P.wechselPaar(kurs.chords,takt);
- const wechsel=taste('Griffwechsel üben',()=>wechselStart(griffe));wechsel.id='fWechselTrainer';
- element('small',griffe.join(' → '),wechsel);
- const wahl=element('div','');wahl.id='fHauptmenue';
+ zeile('WechselTrainer','Griffwechsel üben',griffe.join(' → '),'loop',()=>wechselStart(griffe));
+ element('h3','Aktuelle Übung');
+ const leiste=element('div','');leiste.id='fHauptmenue';
+ leiste.append(taste('Hören & nachspielen',()=>starten('wiederholen')),
+   taste('Ganz vorspielen',()=>starten('ganz')),taste('Von vorne',()=>{takt=0;starten()}),taste('Weiterüben',fortsetzen));
+ element('h3','Mit Mikrofon');
+ const mikrofon=element('div','');mikrofon.className='fGruppe';
+ mikrofon.append(taste('Gitarre stimmen',()=>starten('stimmen')),taste('Hör mir zu',()=>starten('idee')));
+ if(!window.FokusPortabel)taste('Alle Kurse im Studio',verlassen,'fSekundaer');
+}
+function menue(){
+ optionen('Einstellungen');
+ const profil=window.Schueler;
+ if(profil){
+   const info=profil.unbenannt?'Name und Lernstand':'Lernstand und Profilwechsel';
+   const konto=zeile('Konto',profil.name,info,profil.unbenannt?'person':'',()=>zeigeProfil());
+   if(!profil.unbenannt)konto.firstChild.textContent=el('Profil').dataset.kuerzel;
+ }
+ if(schritte){
+   if(schritte.anfang)griffwahl();
+   element('p','Du bestimmst das Tempo mit „Weiter“. Das Mikrofon bleibt aus.');
+ }else{
+   zeile('Ablauf','Tempo & Griffe',kurs.pruefung?'Prüfung · 3 Durchgänge':bpm+' BPM · '+wiederholungen+(wiederholungen===1?' Durchgang':' Durchgänge'),'metro',tempoOptionen);
+ }
+ zeile('Ton','Stimme & Ton',(ansage?'Daniel spricht':'Nur Gitarrenton')+(schritte?'':mikro?' · Mit Auswertung':' · Ohne Auswertung'),'speaker',tonOptionen);
+ if(schritte){taste('Zurück zur Übung',()=>fenster.close(),'fHaupt');return}
+ zeile('Blick','Ansicht & Kamera',blickwinkel[kamera],'three',kameraOptionen);
+ element('h3','Unterricht');
+ const auswahl=element('div','');auswahl.className='fGruppe';
  const profi=taste('Fortgeschritten',()=>meister());profi.id='fMeister';
- wahl.append(taste('Lieder & Übungen',()=>auswahlBlatt()),profi,
-   taste('Gitarre stimmen',()=>{mikro=true;starten('stimmen')}),taste('Hör mir zu',()=>{mikro=true;starten('idee')}));
+ const alles=taste('Übungen',werkzeuge);alles.id='fWerkzeuge';
+ auswahl.append(alles,profi);
 }
 function songWahl(){
  blatt('Song lernen');
@@ -1405,7 +1503,9 @@ function wunsch(s){
  if(/^(profil|profilwechseln|profilerstellen|neuesprofil)$/.test(a)){
    zeigeProfil(/erstellen|neues/.test(a));return;
  }
- if(/^(stimmewahlen|stimmeandern|fingersatz|wiederholungen|einstellungen)$/.test(a)){menue('lernen');return}
+ if(/^(stimmewahlen|stimmeandern|stimmeundton)$/.test(a)){tonOptionen();return}
+ if(/^(fingersatz|wiederholungen|tempo)$/.test(a)){tempoOptionen();return}
+ if(/^(einstellungen|menu|menue)$/.test(a)){menue();return}
  const wieoft=a.match(/^(?:bitte|wiederhole|spiel|mach)*(1|2|3|5|ein|zwei|drei|funf)(?:mal|x)(?:wiederholen|vorspielen|uben)?$/);
  if(wieoft){
    wiederholungen=({ein:1,zwei:2,drei:3,funf:5})[wieoft[1]]||Number(wieoft[1]);
@@ -1415,8 +1515,8 @@ function wunsch(s){
    fingersatz(/zeig/.test(a));wahl(P.lesen('Em'));return;
  }
  if(/^(pause|stopp?|aufhoren)$/.test(a)){pause();return}
- if(/^(hormirzu|horemirzu|horzu|ichspielediretwasvor|meinrhythmus|nachspielen)$/.test(a)){mikro=true;starten('idee');return}
- if(/^(stimmen|stimmer|gitarrestimmen|toncheck|stimme?meinegitarre)$/.test(a)){mikro=true;starten('stimmen');return}
+ if(/^(hormirzu|horemirzu|horzu|ichspielediretwasvor|meinrhythmus|nachspielen)$/.test(a)){starten('idee');return}
+ if(/^(stimmen|stimmer|gitarrestimmen|toncheck|stimme?meinegitarre)$/.test(a)){starten('stimmen');return}
  if(ausschnitt.vorhanden()&&/^(songstelle|zuruckzumsong|ausschnitt)$/.test(a)){ausschnitt.oeffnen();return}
  if(/^(lied|lieder|songs|ubungen|auswahl|musik)$/.test(a)){auswahlBlatt();return}
  if(/^(eigenedatei|aufnahme|datei|hochladen)$/.test(a)){datei();return}
@@ -1535,23 +1635,24 @@ function stimmschalter(){
 };
 el('Stimme').onclick=()=>{
  ansage=!ansage;stimmschalter();
- try{localStorage.setItem(speicher+'.stimme',String(ansage))}catch{}
+ merken(speicher+'.stimme',String(ansage));
 };
 try{
  ansage=localStorage.getItem(speicher+'.stimme')!=='false';
  mikro=localStorage.getItem(speicher+'.mikro')!=='false';
  const optionen=JSON.parse(localStorage.getItem(speicher+'.unterricht'));
+ if(zahl(optionen?.startTempo,40,156))bpm=startTempo=optionen.startTempo;
  if([1,2,3,5].includes(optionen?.wiederholungen))wiederholungen=optionen.wiederholungen;
  emZeige=optionen?.emZeige===true;
  if(typeof optionen?.stimmId==='string'&&optionen.stimmId.length<=512)stimmId=optionen.stimmId;
  automatik=optionen?.automatik!==false;
  if(typeof optionen?.kamera==='string'&&Object.hasOwn(blickwinkel,optionen.kamera))kamera=optionen.kamera;
- if(optionen?.befehlssprache==='en-US')spracheWaehlen('en-US');
+ if(optionen?.befehlssprache==='en-US')spracheWaehlen('en-US',false);
 }catch{}
 stimmschalter();
 el('Mikro').onclick=()=>{
- mikro=!mikro;
- try{localStorage.setItem(speicher+'.mikro',String(mikro))}catch{}
+ mikro=!(mikro||ohr?.aktiv);
+ merken(speicher+'.mikro',String(mikro));
  if(!mikro){ohr?.stop();if(ansicht==='stimmen'||ansicht==='idee')pause()}
  else if(laeuft&&kurs.wechsel)wechselStart(kurs.chords,bpm,kurs.kapo);
  else if(laeuft&&(ansicht==='lernen'||endlos))fortsetzen();
@@ -1567,13 +1668,14 @@ eingabe.addEventListener('paste',e=>{
 });
 eingabe.onfocus=()=>{if(laeuft)pause()};
 profilknopf();
-el('Profil').onclick=()=>zeigeProfil(window.Schueler?.erstes);
+el('Profil').onclick=()=>zeigeProfil();
 document.getElementById('lernprofil')?.addEventListener('close',profilknopf);
 el('Menu').onclick=()=>menue();
 el('Profi').onclick=()=>meister();
 el('SongLernen').onclick=songWahl;
 el('Zu').onclick=()=>fenster.close();
 fenster.addEventListener('close',()=>{
+ if(!fenster.open)menueEnde();
  if(!laeuft&&!fenster.open)stimme?.stopp();
  if(!root.hidden&&!laeuft&&ansicht==='pause')text('Lektion',kurzstand());
 });
@@ -1619,6 +1721,8 @@ if(document.documentElement.classList.contains('fokusAn')){
  const q=new URLSearchParams(location.search);
  const geteilt=q.get('songurl')||q.get('geteilt')||q.get('titel');
  if(!geteilt&&q.get('daniel')==='einfach')schrittStart(true,true);
+ if(!geteilt&&q.get('daniel')==='profil')zeigeProfil();
+ if(!geteilt&&q.get('daniel')==='einstellungen')menue();
  if(!geteilt&&/^nachspielen(?:-[a-f0-9]+)?$/.test(q.get('daniel'))){
    endlos=true;knopf('Hören & nachspielen');
    text('Text','Daniel spielt vor. Nach zwei Klicktönen bist du dran. Die Stelle wiederholt sich bis zur Pause.');
