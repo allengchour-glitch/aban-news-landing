@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 565,
-  "updatedAt": "2027-01-02T07:21:05Z",
+  "revision": 566,
+  "updatedAt": "2027-01-02T09:15:50Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -131143,5 +131143,34 @@
     "logCommit": "e3906591d448a2b84b0c07e6ba7bd01d54f5b6d4",
     "notesCommit": "20120fa4f834e953845efea004eba11d63746aed",
     "at": "2027-01-02T07:21:05Z"
+  },
+  "addendum566": {
+    "run": "HETZNER_20270102_R566",
+    "at": "2027-01-02T09:15:50Z",
+    "scope": "Manueller Nachtrag. R565 bleibt letzter regulärer Tagesstand. Keine operativen Abfragen, keine Änderung der Frequenz oder Freigaben.",
+    "LUXE_KI_20270101": {
+      "source": "R562/R564",
+      "role": "Serverprüfung",
+      "otherRoles": "unverändert"
+    },
+    "hetzner": {
+      "draft": "CHATGPT_2027-01-02_1014_an-inhaber_hetzner-lokale-pruefung-v4.zip",
+      "sha256": "bd825599592973e95ecdc00cb72dcecad1ca51f7fd5b753d89c94b7510b7fe32",
+      "replacesDraft": "R564 v3",
+      "evidence": "Archiv aus Drive identisch. 48 lokale Tests bestanden. Zwei unveränderte Units und sechs Termine an beiden Zeitumstellungen geprüft.",
+      "status": "Lokaler Entwurf. Keine bestätigte Hetzner-Sitzung. In der Cloud kein aktives systemd. Kein Nachweis eines produktiven Laufs.",
+      "next": "Muse prüft Konsolenzugang in bestehender Runde 2. Nur auf bestätigtem Zielhost vorprüfen. Altaufträge unangetastet lassen. Nach echtem Termin --verify-run für zeitliche Gegenprobe.",
+      "muse": "https://drive.google.com/file/d/1GukO1P5I-5IAhJ9GprlG3K3uojntbCha/view",
+      "package": "https://drive.google.com/file/d/1lX0GiBOQ1dHNCuooCvJqmgVEEb9iDnY6/view",
+      "museRound": 2,
+      "localTests": 48,
+      "installed": false
+    },
+    "serverChanges": 0,
+    "shopChanges": 0,
+    "newSchedules": 0,
+    "newPublications": 0,
+    "logCommit": "954648393d271a4e7d325c0e107503ad83b7973d",
+    "notesCommit": "8c03281832a7bb9dcd2948e6c903dae7e6f8018e"
   }
 }
