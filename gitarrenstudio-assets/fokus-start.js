@@ -8,7 +8,8 @@
   }
   const q=new URLSearchParams(location.search);
   const geteilt=q.has('geteilt')||q.has('songurl')||q.has('titel');
-  const normal=(!location.hash||location.hash==='#daniel')&&[...q.keys()].every(k=>/^(utm_|gclid|fbclid|daniel$)/.test(k));
+  const normal=(!location.hash||location.hash==='#daniel')&&[...q.keys()].every(k=>
+    /^(utm_|gclid|fbclid|daniel$)/.test(k)||k==='lied'&&q.get('daniel')==='konzert');
   if(geteilt||normal)document.documentElement.classList.add('fokusAn');
   window.addEventListener('load',()=>{
     if(!window.FokusUnterricht)document.documentElement.classList.remove('fokusAn');

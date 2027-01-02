@@ -1,21 +1,11 @@
 // Alle Saiteinsätze und das Plektrum folgen der hörbaren Web-Audio-Uhr.
 window.FokusBild=(()=>{
 'use strict';
-const {formen,tab,istBeat}=FokusPlan;
-const spezial={G7:[1,5,6,0],D7:[2,3,1,0],F:[1.5,3,4,0]};
+const {formen,istBeat,fingerbild}=FokusPlan;
 const posen=new Map();
-function links(key,form){
- if(form)return Links.pose(form,form,1);
- const ziele=spezial[key].map((nr,i)=>{
-  if(!nr)return {x:55.2,y:-1,z:2,breite:0};
-  const bund=Number(tab[key][6-Math.floor(nr)]),x=64.8*2**(-bund/12)+.75;
-  return {x,y:(nr-3.5)*(1.10-.40*x/64.8),z:1.14,breite:nr%1?1:0};
- });
- return Links.etude({dx:0,dy:key==='G7' ? .5 : 0,ziele});
-}
 function haltung(k,form){
  const key=form||k;
- if(!posen.has(key))posen.set(key,links(k,form));
+ if(!posen.has(key))posen.set(key,Links.pose(key,key,1));
  return posen.get(key);
 }
 // Der dritte Bund der H-Saite wird mit dem Ringfinger gezogen. Die beiden
@@ -40,7 +30,7 @@ function start(){
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const ring=document.getElementById('fTreffer');
  let technik;
- let emForm='EmFrei',aufsetzen=null,ziel=null,position=null;
+ let emForm='EmFrei',aufsetzen=null,ziel=null,position=null,gespielt=null;
  function markiere(ton,greifhand=false){
    ziel=ton;position=null;ring.hidden=true;neu();
    ring.textContent=ton?.plektrum?(ton.auf?'↑':'↓'):'';
@@ -77,12 +67,13 @@ function start(){
    }
    return spur;
  }
- const form=k=>k==='Em'?emForm:k==='frei'||k==='A2'?k+emForm:k==='M'?'M':formen[k];
+ const form=k=>k==='Em'?emForm:k==='frei'||k==='A2'?k+emForm:formen[k]||k;
  function greifen(k,art){
    technik=art;
    if(k===griff&&aufsetzen)return;
-   const einzeln=griff==='A2'&&(k==='frei'||k==='Em')||k==='A2'&&(griff==='frei'||griff==='Em');
-   aufsetzen=einzeln&&!still&&!flug?{von:form(griff),ab:performance.now()}:null;
+   const von=griff;
+   const wechsel=von!==k&&von!=='M'&&k!=='M'&&!['tap','bend','vibrato'].includes(art);
+   aufsetzen=wechsel&&!still&&!flug?{von,ab:performance.now()}:null;
    griff=k;neu();
  }
  function aus(){
@@ -91,7 +82,7 @@ function start(){
  function frame(ms){
    if(!szene)return;
    raf=requestAnimationFrame(frame);
-   if(document.hidden||ms-letztes<(flug?15:mund?.spricht?30:still?Infinity:62)&&letztes!==-Infinity)return;
+   if(document.hidden||ms-letztes<(flug||aufsetzen?15:mund?.spricht?30:still?Infinity:62)&&letztes!==-Infinity)return;
    letztes=ms;
    try{
     const t=ms/1000,p=flug?.plan,zeit=flug?Sound.audible()-flug.start:0;
@@ -128,15 +119,22 @@ function start(){
     const einzeln=p?.einzeln?zeit-p.hits[0].zeit:undefined;
     if(perc)zielgriff='M';
     const von=form(zielgriff),nach=form(danach?.chord);
-    // Beim ersten Ton muss die Greifhand schon sitzen. Den Vorlauf der
-    // Einzelübung für die Bewegung nutzen, bei kurzer Vorlaufzeit abkürzen.
-    if(aufsetzen&&(zielgriff!==griff||vor||rest<.025||ms-aufsetzen.ab>=340))aufsetzen=null;
+    // Den vorigen Anschlag ausspielen lassen, auch bei kurzen Achteln.
+    // Sobald die nächste Saite erklingt, steht der Griff vollständig.
+    const dauer=vor&&danach?Math.min(.22,.72*(danach.zeit-vor.zeit)):.22;
+    const wechsel=!perc&&nach&&von&&nach!==von&&rest<dauer;
+    // Ein kurzer Vorlauf beschleunigt die noch fehlende Bewegung.
+    // Bild und Markierungen benutzen dabei immer dieselbe Phase.
+    if(aufsetzen&&(zielgriff!==griff||vor||wechsel||ms-aufsetzen.ab>=340))aufsetzen=null;
+    const seitStart=aufsetzen?Math.max(0,ms-aufsetzen.ab):0;
+    const aufZeit=Math.max(1,Math.min(340,seitStart+1000*rest));
+    const anteil=aufsetzen?Math.min(1,seitStart/aufZeit):wechsel?1-rest/dauer:0;
+    gespielt=p?zielgriff:null;
     const zug=ziehenAn&&!still?ziehen(vor,seit):0;
     if(ziehenAn)arm=stützen(zug);
     else if(tap)arm=haltung('frei',form('frei'));
-    else if(aufsetzen)arm=Links.pose(aufsetzen.von,von,(ms-aufsetzen.ab)/340);
-    else arm=!perc&&nach&&von&&nach!==von&&rest<.22?
-      Links.pose(von,nach,1-rest/.22):haltung(zielgriff,von);
+    else if(aufsetzen)arm=Links.pose(form(aufsetzen.von),von,anteil);
+    else arm=wechsel?Links.pose(von,nach,anteil):haltung(zielgriff,von);
     // Beim Erklären bleibt die Anschlaghand in Bereitschaft. In der
     // Einzelschleife kehrt sie auf demselben Weg zur nächsten Saite zurück.
     const einzelnZiel=modus==='rechts'&&ziel?.griff?.length===1;
@@ -168,7 +166,16 @@ function start(){
       const y=-.5*.40*versatz/64.8;
       for(let i=0;i<hand.length;i+=3){hand[i]+=versatz;hand[i+1]+=y}
     }
-    szene.stunde(sicht,hand,arm,{saitenzug:zug,time:t,motionTime:t,einzelstunde:true,beat:zeit*speed,speed,listen:hoert,
+    const zeige=emForm==='EmZeige';
+    const griffInfo=tap||ziehenAn||perc||zielgriff==='M'?null:{
+      name:aufsetzen?.von||zielgriff,naechster:aufsetzen?zielgriff:wechsel?danach.chord:null,anteil,zeige
+    };
+    const einzel=ziel?.griff||vor?.griff;
+    if(griffInfo&&einzel?.length===1){
+      const [nr,bund]=einzel[0],bild=fingerbild(zielgriff==='A2'?'Em':zielgriff,zeige);
+      Object.assign(griffInfo,{string:nr,fret:bund,finger:bund&&Number(bild?.[6-nr])||0});
+    }
+    szene.stunde(sicht,hand,arm,{griffInfo,saitenzug:zug,time:t,motionTime:t,einzelstunde:true,beat:zeit*speed,speed,listen:hoert,
       tonspur:licht(klang,p,vor,seit),griffProjektion:position!=null?zielpunkt:null,
       idle:!p&&!talk,playing:!!p,reduce:still,continuous:true,talk,accent,stress:jaw,jaw,round:jaw*(.35+.25*Math.sin(11*t)),
       fv:0,tongue:0,closed:0,wide:jaw*(.25+.17*Math.cos(19*t)),...mund?.lippen?.(),reaction:f,klang,
@@ -191,7 +198,13 @@ function start(){
     if(!still&&ziel&&modus!==k)el.querySelector('#nah')?.animate([{opacity:.44},{opacity:1}],{duration:245,easing:'ease-out'});
     modus=k;neu();
   },
-  zuhoeren:b=>{hoert=b}, spielen:(plan,start)=>{flug=plan?{plan,start}:null;neu()},
+  zuhoeren:b=>{hoert=b}, spielen:(plan,start)=>{
+    // Nach dem letzten Takt den Ausgangsgriff wieder vorbereiten.
+    if(!plan&&gespielt&&gespielt!==griff&&!still&&gespielt!=='M'&&griff!=='M'){
+      aufsetzen={von:gespielt,ab:performance.now()};
+    }
+    gespielt=null;flug=plan?{plan,start}:null;neu();
+  },
   freuen:()=>{freude=performance.now()/1000}};
 }
 return {start};

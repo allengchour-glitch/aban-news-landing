@@ -50,9 +50,9 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/fokus-saiten.css?v=7d6795998c">
 <link rel="stylesheet" href="gitarrenstudio-assets/fokus-buehne.css?v=265b8aa802">
 <link rel="stylesheet" href="gitarrenstudio-assets/fokus-lauf.css?v=e819836437">
-<link rel="stylesheet" href="gitarrenstudio-assets/fokus-stunde.css?v=5464a1688e">
+<link rel="stylesheet" href="gitarrenstudio-assets/fokus-stunde.css?v=9c5d0ac7a6">
 <link rel="stylesheet" href="gitarrenstudio-assets/fokus-geraete.css?v=c3f7c54196">
-<script src="gitarrenstudio-assets/fokus-start.js?v=67c459c92b"></script>
+<script src="gitarrenstudio-assets/fokus-start.js?v=0eb9158829"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -624,7 +624,7 @@
 <div id="body"></div>
 </dialog>
 <section id="fokus" aria-label="Gitarrenstunde mit Daniel" hidden>
-  <div id="fBild"><span id="fTreffer" aria-hidden="true" hidden></span><span id="fModell" role="status">Daniel nimmt die Gitarre …</span></div>
+  <div id="fBild"><button type="button" id="fHandWahl" hidden>Greifhand</button><svg id="fFinger" aria-hidden="true"></svg><span id="fTreffer" aria-hidden="true" hidden></span><span id="fModell" role="status">Daniel nimmt die Gitarre …</span></div>
   <section id="fSaiten" aria-label="Griffbrett und Tabulatur" hidden></section>
   <div class="fSchirm"></div>
   <div id="fOhrschutz" hidden><svg aria-hidden="true"><use href="#wave"/></svg><strong>Dur oder Moll?</strong><span>Hör auf den ersten Akkord.</span></div>
@@ -658,6 +658,19 @@
       <div id="fTakt" hidden aria-label="Dein Takt"></div>
       <div id="fKorrektur" hidden></div>
     </div>
+    <section id="fKonzert" aria-label="Ganzes Lied" hidden>
+      <div class="fkOben"><small id="fSongTeil"></small><button id="fSongListe" type="button">Alle Songs</button></div>
+      <h2 id="fSongTitel"></h2>
+      <div class="fkStand"><span id="fSongTakt"></span><span id="fSongZeit"></span></div>
+      <input type="range" min="1" step="1" id="fSongPosition" aria-label="Zum Takt springen">
+      <div class="fkPlayer">
+        <button type="button" id="fSongLos"><svg aria-hidden="true"><use href="#play"/></svg><span>Vorspielen</span></button>
+        <button type="button" id="fSongUeben">Hier üben</button>
+        <select id="fSongTempo" aria-label="Songtempo"><option value="1">100 %</option><option value=".85">85 %</option><option value=".7">70 %</option></select>
+      </div>
+      <a id="fSongMp3" href="/gitarrenstudio-assets/lichter-am-see.mp3" download="Daniel-Lichter-am-See.mp3" hidden>MP3 laden</a>
+      <button type="button" id="fMelodie" aria-pressed="true">Melodie dazu</button>
+    </section>
     <div id="fStundentasten" hidden>
       <button id="fPersLos" type="button"><svg aria-hidden="true"><use href="#play"/></svg><span>Stunde starten</span></button>
       <button id="fPersLangsam" type="button" title="Sechs Schläge pro Minute langsamer">Langsamer</button>
@@ -811,9 +824,9 @@
 <script src="gitarrenstudio-assets/notenstimme.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
-<script src="gitarrenstudio-assets/links.js?v=d32d9f4370" defer></script>
+<script src="gitarrenstudio-assets/links.js?v=78835bd5ab" defer></script>
 <script src="gitarrenstudio-assets/rechts.js?v=74630a17f0" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=5943eb00cb" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=169ff10dec" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=fef02f7c27" defer></script>
 <script src="gitarrenstudio-assets/vollbild.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/eigenklang.js?v=75a4d75a47" defer></script>
@@ -845,10 +858,11 @@
 <script src="gitarrenstudio-assets/fokus-song.js?v=e196b7da28" defer></script>
 <script src="gitarrenstudio-assets/fokus-tiktok.js?v=0a6ee220aa" defer></script>
 <script src="gitarrenstudio-assets/fokus-ausschnitt.js?v=8ee6f84bc5" defer></script>
-<script src="gitarrenstudio-assets/fokus-stimme.js?v=abef13edde" defer></script>
+<script type="module" src="gitarrenstudio-assets/fokus-wortlaut.js?v=0022f4a510"></script>
+<script src="gitarrenstudio-assets/fokus-stimme.js?v=be766edca9" defer></script>
 <script src="gitarrenstudio-assets/fokus-ohr.js?v=10f7b9a1c2" defer></script>
 <script src="gitarrenstudio-assets/fokus-paar.js?v=12f8cf6057" defer></script>
-<script src="gitarrenstudio-assets/fokus-bild.js?v=fe1902a03b" defer></script>
+<script src="gitarrenstudio-assets/fokus-bild.js?v=d95ed2723a" defer></script>
 <script src="gitarrenstudio-assets/fokus-etueden.js?v=5d3affb5db" defer></script>
 <script src="gitarrenstudio-assets/fokus-feedback.js?v=b301762f05" defer></script>
 <script src="gitarrenstudio-assets/fokus-englisch.js?v=21aa3fe63d" defer></script>
@@ -864,8 +878,9 @@
 <script src="gitarrenstudio-assets/fokus-saiten.js?v=9fed317aee" defer></script>
 <script src="gitarrenstudio-assets/fokus-lauf.js?v=b1a8a8a2ec" defer></script>
 <script src="gitarrenstudio-assets/fokus-band.js?v=b262ae4a02" defer></script>
+<script src="gitarrenstudio-assets/fokus-lieder.js?v=2940e7e54a" defer></script>
 <script src="gitarrenstudio-assets/fokus-stunde.js?v=85bf176722" defer></script>
-<script src="gitarrenstudio-assets/fokus.js?v=d759d42ec0" defer></script>
+<script src="gitarrenstudio-assets/fokus.js?v=f697f1fd3a" defer></script>
 <script src="/js/vendor/qrcode-generator.js?v=18ae399f81" defer></script>
 <script src="gitarrenstudio-assets/fokus-geraete.js?v=561c566c84" defer></script>
 <script src="gitarrenstudio-assets/fokus-google.js?v=3d6482bbb7" defer></script>

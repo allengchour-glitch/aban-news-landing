@@ -64,6 +64,13 @@ def unterricht(browser, soll, revision):
             }""")
             pruefe(isinstance(status, bool), "Anmeldestatus nicht erreichbar")
             print("::notice::Google-Anmeldung · Web-Client-ID " + ("eingerichtet" if status else "fehlt"))
+            sprache = seite.evaluate("""async () => {
+              const r = await fetch('/api/gitarre-ansage');
+              return r.ok ? (await r.json()).bereit : null;
+            }""")
+            pruefe(isinstance(sprache, bool), "Sprachstatus nicht erreichbar")
+            print("::notice::ElevenLabs für den Unterricht · Schlüssel und Speicher " +
+                  ("eingerichtet" if sprache else "unvollständig"))
         seite.tap("#fMenu")
         seite.locator("#fBlatt[open] #fMeister").wait_for()
         seite.tap("#fZu")
@@ -78,7 +85,8 @@ def unterricht(browser, soll, revision):
         seite.tap("#fStart")
         seite.locator('#fZustand:text-is("Pause")').wait_for()
         pruefe(seite.locator("#fBilanz").is_hidden(), "Wertung ohne Messung")
-        for ziel, auswahl in (("queen", "#fSchritte #fZeigen"), ("song", "#fSongSuche"),
+        for ziel, auswahl in (("konzert", "#fLieder [data-lied=see]"), ("stimme", "#fProbe"),
+                              ("queen", "#fSchritte #fZeigen"), ("song", "#fSongSuche"),
                               ("anpassen", "#fzStil"), ("zupfen", "[data-zupf=zupfen]"),
                               ("kurz", "#fKurzwechselbass"), ("stimmen", "#ftStart"),
                               ("saiten", "#fSaiten .dsTab"), ("stunde", "#fPersLos"),
@@ -87,6 +95,10 @@ def unterricht(browser, soll, revision):
             r = seite.goto(DOMAIN + PFAD + "?daniel=" + ziel, wait_until="domcontentloaded")
             pruefe(r and r.status == 200 and versionen(r.text()) == soll, "Direktlink fehlt oder veraltet " + ziel)
             seite.locator(auswahl).wait_for()
+            if ziel == "konzert":
+                pruefe(seite.locator("#fLieder [data-lied]").count() >= 9, "Songauswahl unvollständig")
+                pruefe(seite.evaluate("DanielLieder.liste.every(l => DanielLieder.plan(l).melodie.length > 0)"),
+                       "Melodiestimme fehlt")
             if ziel == "saiten":
                 pruefe(seite.locator("#fSaiten .dsBild").is_visible(), "Griffbrett fehlt")
                 seite.tap("#fTabWahl")
@@ -150,6 +162,24 @@ def unterricht(browser, soll, revision):
         seite.fill("#fkSuche", "Wechselbass")
         seite.locator("#fkListe [data-kurs=wechselbass]").wait_for()
         print(f"::notice::Direktlinks, {anzahl} Übungen, Tagespläne, Merkliste, Filter und Suche auf dem Handy geprüft")
+        seite.goto(DOMAIN + PFAD + "?daniel=konzert&lied=see", wait_until="domcontentloaded")
+        seite.locator("#fSongLos").wait_for()
+        pruefe(seite.evaluate("!Sound.kontext()"), "Automatische Wiedergabe beim Öffnen")
+        seite.tap("#fSongLos")
+        seite.locator("#fSongLos span:text-is('Pause')").wait_for()
+        seite.wait_for_function("() => Sound.audible() > .45")
+        seite.tap("#fSongLos")
+        seite.fill("#fSongPosition", "11")
+        pruefe("Refrain" in seite.inner_text("#fSongTeil"), "Taktwechsel fehlgeschlagen")
+        seite.select_option("#fSongTempo", ".7")
+        seite.tap("#fSongUeben")
+        seite.wait_for_function("() => document.getElementById('fLektion').innerText.includes('11/32')")
+        seite.tap("#fStart")
+        print("::notice::9 Songs · Lichter am See mit Melodie, Pause und Einstieg in Takt 11 geprüft")
+        seite.goto(DOMAIN + PFAD + "?daniel=stimme", wait_until="domcontentloaded")
+        seite.tap("#fProbe")
+        seite.locator("#fSprachquelle:text-is('Daniel · ElevenLabs')").wait_for()
+        print("::notice::Originale ElevenLabs-Stimmprobe mit dem Browser abgespielt")
     finally:
         context.close()
 
@@ -242,13 +272,35 @@ def geraetewechsel(browser):
             handy.context.close()
 
 
-def profiltest_gewuenscht():
+def markiert(merkmal):
     # Eine Testkopie nur bei ausdrücklich markierten Veröffentlichungen anlegen.
     pfad = os.environ.get("GITHUB_EVENT_PATH")
     if not pfad or os.environ.get("GITHUB_EVENT_NAME") != "push":
         return False
     ereignis = json.loads(Path(pfad).read_text(encoding="utf-8"))
-    return "[Profiltest]" in (ereignis.get("head_commit") or {}).get("message", "")
+    return merkmal in (ereignis.get("head_commit") or {}).get("message", "")
+
+
+def stimmprobe(browser):
+    # Einmalig die echte, im Unterricht wiederverwendbare Kurzansage vorbereiten.
+    # Neun Zeichen im normalen Kontingent. Keine beliebigen Testtexte oder Wiederholungen.
+    seite = browser.new_page(service_workers="block")
+    try:
+        seite.goto(DOMAIN + PFAD + "?daniel=stimme", wait_until="domcontentloaded")
+        ergebnis = seite.evaluate("""async () => {
+          const r = await fetch('/api/gitarre-ansage', {method:'POST', credentials:'omit',
+            headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:'jetzt'})});
+          if(!r.ok)return 'HTTP '+r.status;
+          const {stimme:s}=await r.json();
+          if(!s?.lip || !s.audio)return 'Ton oder Lippenkurve fehlt';
+          const ctx=new OfflineAudioContext(1,44100,44100);
+          const ton=await ctx.decodeAudioData(Uint8Array.from(atob(s.audio),c=>c.charCodeAt(0)).buffer);
+          return ton.duration>.18 && ton.getChannelData(0).some(x=>Math.abs(x)>.005)
+            ? 'Ton und Lippenkurve geprüft' : 'Stille';
+        }""")
+        print("::notice::ElevenLabs · «Jetzt du.» · " + ergebnis)
+    finally:
+        seite.close()
 
 
 def main():
@@ -270,7 +322,9 @@ def main():
                 if pause == 30:
                     raise
                 print("Veröffentlichung noch nicht bestätigt. Erneuter Abruf mit frischem Profil.", flush=True)
-        if profiltest_gewuenscht():
+        if markiert("[Stimmprobe]"):
+            stimmprobe(browser)
+        if markiert("[Profiltest]"):
             google_knopf(browser)
             # Keine Playwright-Aufrufdetails mit temporären Codes ins Protokoll.
             try:
