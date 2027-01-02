@@ -655,3 +655,17 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 170. **Nach einem Fund in der Stichprobe nicht nur die Stichprobe flicken.** Dieselbe Ursache steckt in allem, was vorher geschrieben wurde: alles neu rechnen und mit dem Shop vergleichen.
 171. **Zwei Prüfungen, die nichts voneinander wissen.** Die Neuberechnung fand falsche Spalten, die Plausibilität (Kleid 50 cm lang, Taille grösser als Hüfte, Kurzarm mit 57 cm Ärmel) fand Tabellen in Zoll, die beide Rechnungen gleich falsch lasen.
 172. **Das Massbild kann zu einem anderen Artikel gehören.** 57 cm Ärmel bei einem Kurzarmhemd: Spalte weglassen, nicht abschreiben.
+
+**Teil 32 (ab 11:50 Zürich, 02.01.): Auswahllisten mit 13 bis 17 Werten, Grössen für die Artikel aus abgebrochenen Körben**
+
+- **Auswahl:** 115 Artikel mit 13 bis 17 kodierten Werten tragen jetzt Namen nach dem Foto oder dem Originaltext (rund 1 700 Werte). Ein Stoff hiess «Farbe 1 bis 17», die Nummern standen auf der Farbkarte im Foto; Farbe 5 fehlt dort und ist nicht mehr bestellbar.
+- **Artikel aus abgebrochenen Körben:** Die andere Sitzung hat 14 Artikel ohne Grössentabelle gefunden (`dropship/korbartikel-0201`). Ergebnis: **sieben haben jetzt eine Tabelle** aus dem Massbild oder Text des Lieferanten (Strick-Set, Hundejacke, Rollschuhe, High-Heels, Espadrilles, Regenponcho, Familien-Pyjama), **zwei eine Anleitung** (Oxford-Hemd: die Zahl ist die Kragenweite; Kinder-Sneaker). Bei der pinken Jacke und dem Kunstpelzmantel nennt der Lieferant keine Masse. Die zwei eigenen T-Shirts haben ihre Masse schon im Text, Box und Sticker sind keine Kleider.
+- **Aus dem Verkauf:** acht Kissen, ein Reisebett und ein Essstuhl für Babys ohne Sicherheitsnachweis, dazu einzelne Ausführungen mit fremdem Logo, Filmplakat, Designer-Muster und Staatswappen.
+- **Gemessen, echte Besuche 30.12. bis 02.01.:** rund 40 (Google, Bing, Yahoo, Ecosia, DuckDuckGo, ChatGPT). Die 13 486 «Besuche von Facebook» aus der Schweiz in drei Tagen sind Roboter: alle mit demselben Gerätetyp, quer durch alle Artikel und Sprachen, eine Seite je Besuch, kein Warenkorb. **Nicht als Werbeerfolg lesen.** Die bezahlte Kampagne `lx_ch_alltag_261230` brachte bis 02.01. mittags 14 Besuche.
+- **Newsletter-Fenster (am Handy gemessen):** erscheint jetzt nach 30 Sekunden, im Warenkorb gar nicht, mit Datenschutz-Link. Der Fehler aus Muses Bericht ist behoben.
+
+173. **Beim Öffnen einer Artikelseite sieht man das Foto der ersten Ausführung, nicht das Titelfoto.** In einer Stichprobe von 499 Artikeln sind die zwei bei 336 verschieden, bei 37 (7 %) trägt das erste Foto englische Werbeschrift. Ein sauberes Titelfoto hilft in Kategorien und bei Google, aber nicht auf der Artikelseite: `hl/bulkerst.mjs` holt beide Fotos für alle Artikel.
+174. **Doppelte Ausführungen im Angebot des Lieferanten** zeigen das gleiche Foto und kosten manchmal verschieden viel. Die teurere abschalten, statt zwei gleiche Namen mit Nummer anzubieten.
+175. **Digitaldruck täuscht Struktur vor.** Bei «3D digital printing» sind Strick, Cord, Stickerei und Flicken aufgedruckt. Das gehört in den ersten Absatz, sonst kommt das Stück zurück.
+176. **Der Originaltext nennt oft alle Ausführungen einzeln,** auch wenn die Auswahl nur «1Style» heisst. Zuerst `cjtext.mjs`, dann raten.
+177. **Ein Grössen-Bild fehlt in der Galerie, liegt aber im Text des Lieferanten.** `hl/cjhtml.mjs` holt den Text mit Bildern für einzelne Artikel, `hl/korbbild.py` zeigt alle auf einer Tafel. Auch Schuhe und Tierkleider haben dort Masse.

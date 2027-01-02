@@ -270,5 +270,10 @@ for f in kz2a_n kz2b_n kz2b_mode kz2b_n2 kz2c_mode neu2c_n kz2c_s kz2d_mode neu2
 for f in kz2a_on kz2a_st pk_mt kz2b_on kz2bm_on kz2bn_on kz2bm_mt kz2b_stx kz2cm_on neu2c_on kz2cs_on kz2cm_mt kz2dm_on neu2d_on kz2ds_on kz2dm_mt kz2ds_st kz2e_on kz2em_on kz2em_mt kz2e_st vo_kass; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 for f in vo1 vo2; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 13:00 Zuerich: Auswahllisten mit 13 bis 17 Werten (kz3a, kz3b), Korb-Artikel, erstes Foto der Artikelseite
+cp hl/erstvar.mjs hl/bulkerst.mjs hl/preise.mjs hl/handy2.cjs hl/fenster.cjs bildjeausf.mjs $Z/werkzeug/auswahl/; cp hl/cjhtml.mjs hl/korbbild.py $Z/werkzeug/groessentabelle/
+for f in kz3a_s kz3a_m kz3a_n kz3b_s kz3b_m kz3b_n kz3b_o kz3c_s kz3c_m kz3c_n kz3d_s kz3d_m kz3d_n; do [ -f $f.txt ] && gzip -9 -n -c $f.txt > $Z/listen/$f.txt.gz; done
+for f in kz3a_on kz3as_st kz3am_mt kz3b_on kz3b_st kz3b_mt kz3c_on kz3c_st kz3c_mt kz3d_on kz3d_st kz3d_mt gr_korb; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

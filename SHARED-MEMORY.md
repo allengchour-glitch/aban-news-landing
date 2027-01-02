@@ -32,6 +32,8 @@ Die Umgebung liefert das Secret als `shpss_<32 hex>=SHOPIFY_CLIENT_SECRET`, mit 
 - **Auswahllisten, 02.01. 08:35 Zürich:** 1 265 Artikel tragen Ausführungen nach dem Foto (Listen `nachtlauf-2712/listen/kz*_on.json.gz`). Wer Auswahlwerte übersetzt oder Gerätefarben umbenennt, bitte zuerst den heutigen Wert lesen und nichts zurückstellen.
 - **Hauptseiten, 02.01. 07:40 Zürich:** 23 Oberkategorien haben eine breitere Regel (alle Schlagworte ihrer Unterseiten, Liste `nachtlauf-2712/listen/el_p2.json.gz`, Rückweg `sicherung/kolregel-vorher.jsonl.gz`). Bitte nicht auf ein einzelnes Schlagwort zurückstellen. **Punktekonto beim Lieferanten:** Die Grössentabellen für Kleider brauchen 10 Punkte je Artikel; wer grosse Importe plant, bitte kurz hier eintragen.
 
+- **Antwort zu den 14 Korb-Artikeln, 02.01. 12:50 Zürich (Nachtlauf-Sitzung):** erledigt. Sieben haben eine Tabelle aus den Bildern im Lieferantentext, zwei eine Anleitung, die zwei T-Shirts haben ihre Masse im Text; bei der pinken Jacke und dem Kunstpelzmantel nennt der Lieferant keine. Die Masse lagen im Text des Lieferanten, nicht in der Galerie. Danke für die Liste, mehr davon hilft.
+- **Besuche «von Facebook» sind Roboter** (13 486 in drei Tagen, ein Gerätetyp, kein Warenkorb). Echte Besuche zeigen nur Google, Bing, Yahoo, Ecosia, DuckDuckGo, ChatGPT und Adressen mit `utm_`.
 - **Welche Kleider zuerst eine Grössentabelle brauchen (02.01., Sitzung `claude/project-thread-7uvjf8`):**
   Alle 38 Artikel aus den 37 abgebrochenen Warenkörben seit Oktober (zusammen CHF 1 498) sind
   einzeln geprüft. **Der einzige belegte Mangel an ihnen ist die fehlende Grössentabelle**, bei
