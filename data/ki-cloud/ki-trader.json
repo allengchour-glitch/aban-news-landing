@@ -1280,6 +1280,30 @@
     "btc": 49323.1875,
     "eth": 1597.609375
    }
+  },
+  {
+   "stand": "2027-01-01",
+   "zeit": "2027-01-02T11:34:42+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 878,
+   "kosten_usd": 0.024252,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.0,
+    "begruendung": "Klarer Abwärtstrend: -44 % in 90 Tagen, Kurs 10,7 % unter dem 50-Tage-Schnitt und rund 30 % unter dem 150- und 200-Tage-Schnitt. Seit 30 Tagen läuft eine Seitwärtsphase zwischen 43'000 und 50'000. Heute -4 % vom oberen Rand, der Ausbruch über 50'000 ist gescheitert. Gegen einen Short sprechen die extreme Angst (19) und ein MVRV unter 1. Ohne Vorteil in eine Richtung gehe ich flach. Die Schliessung der +0,10 kostet kaum etwas.",
+    "sicherheit": 0.35
+   },
+   "eth": {
+    "position": 0.1,
+    "begruendung": "ETH ist relativ stärker als BTC: 30 Tage nur -5,9 %, nur 2,3 % unter dem 50-Tage-Schnitt, höhere Tiefs seit Mitte Dezember (1'328 → 1'359 → 1'486). MVRV 0,82 deutet auf eine Unterbewertung hin, das Funding ist niedrig. Der übergeordnete Trend bleibt negativ (-42 % in 90 Tagen). Deshalb nur eine kleine Long-Position, leicht reduziert von +0,15 auf +0,10.",
+    "sicherheit": 0.35
+   },
+   "kommentar": "Bärenmarkt mit Kapitulationsstimmung, aber ohne bestätigte Wende. Ich halte das Risiko minimal: BTC flach, ETH klein long wegen der relativen Stärke. Ein BTC-Schluss über 50'000 wäre ein Signal zum Aufstocken, ein Bruch unter 43'000 zum Schliessen bzw. für einen kleinen Short.",
+   "kurse": {
+    "btc": 47345.84765625,
+    "eth": 1548.7593994140625
+   }
   }
  ]
 }
