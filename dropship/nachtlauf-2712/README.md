@@ -681,3 +681,21 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 179. **Dateinamen verraten die Zugehörigkeit.** Shopify hängt an eine zweite Kopie `_<uuid>` an, der Lieferant `_trans` oder `_fine`. Der vordere Teil ist gleich: damit findet man die passende Ausführung ohne Bildvergleich.
 180. **Der Lieferant führt Ausführungen doppelt,** mit gleichem Bild und anderer Nummer (`6Style` und `06 Style`). `hl/cjvbild.mjs` zeigt das Lieferantenbild je Ausführung; gleiche Bilder heissen gleiche Ware.
 181. **Ein Foto mit übermalter Fläche stammt manchmal schon vom Lieferanten.** Ist das Motiv nicht erkennbar, die Ausführung abschalten.
+
+**Teil 34 (ab 13:35 Zürich, 02.01.): besuchte Artikelseiten geprüft, Auswahllisten fertig**
+
+- **Titelfoto = erste Ausführung:** Die Runde ist durch. **13 187 Artikel** öffnen jetzt mit dem Foto, das man angeklickt hat (12 721 zum gleichen Preis oder günstiger, 466 mit höchstens 10 % Aufpreis; die Karte zeigt dort «Ab CHF»). 317 Artikel mit grösserem Aufpreis bleiben offen (`erstwahl-vt_teurer.json.gz`).
+- **Auswahllisten ab 21 Werten:** 92 Artikel mit rund 2 780 Werten benannt. Damit tragen alle Artikel mit kodierter Auswahl Namen nach dem Foto oder der Packliste (zusammen rund 2 300 Artikel, 17 600 Werte). Aus dem Verkauf: Kissen mit Gesichtern eines Designers, Kissen nach Tuschebildern eines geschützten Malers, ein Halstuch mit Fotos von Luxusmarken, ein Babyset mit Fieberthermometer ohne Nachweis.
+- **Seiten, auf denen echte Besucher landen:** 767 Artikelseiten aus Suche, ChatGPT und sozialen Kanälen der letzten 90 Tage, 100 davon nicht mehr im Verkauf. Alle 100 leiten weiter, drei Ziele waren falsch und sind korrigiert. Alle 638 bestellbaren Seiten einzeln angesehen: bei 130 die passende Ausführung nach vorn gestellt, 15 Titelfotos getauscht, 46 Kategorien und rund 45 Namen oder Texte korrigiert.
+- **Was dabei auffiel:** Ein Artikel hiess «Yoga-Hose» und war ein Stück Stoff, 100 × 165 cm. Beim Zitronen-Duschvorhang hiess das volle Set mit Stange und Bodenleiste «Nur Vorhang». Ein Babyset nannte nicht, dass drei Sets für 3, 6 und 9 Monate im Paket liegen. Bezüge waren als «Kissen-Set» angeschrieben.
+
+182. **Zuerst die Seiten prüfen, auf denen echte Besucher landen.** `FROM sessions SHOW sessions GROUP BY landing_page_path WHERE landing_page_type = 'Product' AND referrer_source = 'search'` gibt die Liste. Dort stecken dieselben Fehler wie überall, aber jeder kostet sofort.
+183. **Eine Ausführung «Nur …», die mehr kostet als das Set, ist verdächtig.** `hl/bulkvp.mjs` holt alle Ausführungen mit Preis in einer Datei (rund 760 000 Zeilen). Von 1 005 Artikeln mit «Nur» oder «Ohne» waren 28 auffällig, beim Lieferanten nachgeschaut stimmte einer nicht.
+184. **Kleidung mit einer einzigen Grösse in «× cm» ist oft Stoff.** Beim Lieferanten steht dann «Fabric» im Namen und «Cloth x 1» in der Packliste.
+185. **Das Titelfoto gehört manchmal zu keiner Ausführung.** `farbwahl.py` vergleicht es mit allen Ausführungsfotos (Bildinhalt und Farbe) und schlägt die passende vor; `hl/fw_blatt.py` zeigt Titelfoto, erste Ausführung und Vorschlag nebeneinander. Von 190 Vorschlägen stimmten rund 120, darum immer ansehen.
+186. **Zeigt das Titelfoto eine Farbe, die es nicht gibt, oder eine viel teurere Ausführung,** kommt das Foto der ersten Ausführung nach vorn (`titelwieerste.mjs`). Trägt das Ausführungsfoto Werbeschrift und das Titelfoto nicht, hängt `fotolink.mjs` das Titelfoto an die Ausführung.
+187. **Gewicht je Ausführung beweist den Inhalt.** Bei den Reisetaschen-Sets ergaben die Einzelgewichte genau das Gewicht jedes Sets; 240 g gegen 540 g trennt Bezug und gefülltes Kissen.
+188. **Nummerierte Stile können zu verschiedenen Geräten gehören.** Von 30 Hüllen passten zehn nur auf das OLED-Modell. Und steht «English version» neben namenlosen Ausführungen, haben die anderen ein chinesisches Menü.
+189. **Zuerst den vorhandenen Text lesen, dann schreiben.** Beim Rucksack stand schon, dass Täschchen und Mäppchen nicht dabei sind; mein Entwurf hatte «3-teilig».
+190. **Teilen alle Ausführungen ein einziges Foto,** lässt sich das Titelfoto gefahrlos an alle hängen.
+
