@@ -1,0 +1,10 @@
+[{"n":"rucksack","ty":"[Tt]asche|Accessoires|Rucks","rx":"Rucksack|rucksack","ja":["a backpack","a backpack with two shoulder straps"],"nein":["a handbag","a shoulder bag with one strap","a belt bag","a wallet","a suitcase","a drawstring pouch"]},
+{"n":"hand","rx":"Handtasche|Henkeltasche|Shopper","ja":["a handbag with handles","a tote bag"],"nein":["a backpack","a wallet","a belt bag","a laptop sleeve","a phone case"]},
+{"n":"umhaenge","rx":"Umhängetasche|Schultertasche|Crossbody","ja":["a crossbody bag with a strap","a shoulder bag"],"nein":["a backpack with two straps","a wallet","a belt bag worn on waist","a suitcase","a pouch without strap"]},
+{"n":"bauch","rx":"Bauchtasche|Gürteltasche|Hüfttasche","ja":["a belt bag worn on waist","a fanny pack"],"nein":["a backpack","a handbag with handles","a wallet","a shoulder bag"]},
+{"n":"porte","rx":"Portemonnaie|Geldbeutel|Kartenetui|Kartenhalter|Geldbörse","ja":["a wallet","a card holder","a coin purse"],"nein":["a handbag","a backpack","a shoulder bag with long strap","a phone case","a pencil case"]},
+{"n":"necessaire","rx":"Necessaire|Kosmetiktasche|Kulturbeutel","ja":["a cosmetic bag","a toiletry bag"],"nein":["a backpack","a handbag with handles","a wallet","a suitcase"]},
+{"n":"reise","rx":"Reisetasche|Sporttasche|Weekender","ja":["a duffel bag","a travel bag"],"nein":["a small handbag","a wallet","a cosmetic bag","a belt bag"]},
+{"n":"guertel","rx":"Gürtel\\b(?!tasche)","ja":["a belt with a buckle","a waist belt"],"nein":["a bag","a necklace","a bracelet","a dress"]},
+{"n":"schal","rx":"Schal\\b|Halstuch|Foulard","ja":["a scarf","a person wearing a scarf"],"nein":["a hat","a sweater","a blanket","a bag"]},
+{"n":"muetze","rx":"Mütze|Beanie|Cap\\b|Hut\\b|Kappe","ja":["a hat","a beanie","a baseball cap","a person wearing a hat"],"nein":["a scarf","gloves","a bag","a wig"]}]
