@@ -470,6 +470,30 @@ body:has(#modusWahl,#introCard[style*="display: flex"],#introCard[style*="displa
  .pal-head #palCats{scroll-snap-type:x proximity}
 }
 body.spielt:has(#modeBtn.building) #netBadge{display:none!important}
+#geld{cursor:pointer;touch-action:manipulation;color:#215749;background:#fff4cd}
+#geld:focus-visible,#quartier button:focus-visible{outline:3px solid #ed9231}
+#qStart{background:#155649;color:white;border:0;border-radius:16px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;margin:8px 0;cursor:pointer;font:750 16px system-ui;text-align:left}
+#qStart span{font:700 12px system-ui;color:#fee3a0}
+#quartier{position:fixed;box-sizing:border-box;border:none;border-radius:25px;background:#fffaf0;color:#123e36;width:min(420px,94vw);max-height:90vh;max-height:90dvh;padding:0;overflow:auto;box-shadow:0 22px 64px #09241e55;text-align:left;touch-action:pan-y;overscroll-behavior:contain}
+#quartier::backdrop{background:#08251f85}
+#quartier header{position:relative;background:#143f39;color:#fff7e6;padding:21px 54px 17px 19px}
+#quartier h2{font:700 27px/1.12 Georgia,serif;margin:6px 0}
+#quartier header small{font:800 10px system-ui;letter-spacing:2px;color:#ffdc8d}
+#quartier button,#quartier input{box-sizing:border-box;cursor:pointer;font:700 16px/1.25 system-ui;min-height:46px;border:1px solid #d6e2d7;border-radius:14px;text-align:left;padding:12px 14px;background:white;color:#144e44;width:100%}
+#quartier #qZu{position:absolute;top:15px;right:12px;border-radius:50%;font-size:23px;background:#ffffff1c;color:white;border:none;text-align:center;width:46px;padding:4px}
+#qInhalt{display:grid;gap:7px;padding:0 15px 14px}
+#qInhalt button small{font:500 13px/1.3 system-ui;display:block;margin-top:4px}
+#qInhalt button:first-of-type{background:#ffda84;color:#412d0e;border-color:#f4c560}
+#qInhalt button:disabled{opacity:.59}
+#qInfo,#qStatus{font:600 14px/1.42 system-ui;padding:12px 18px;margin:0}
+#qStatus:empty{display:none}
+#qStatus{padding-top:0}
+@media(orientation:landscape) and (max-height:510px){
+ #quartier{width:min(650px,94vw)}
+ #quartier header{padding:9px 56px 8px 18px}
+ #quartier h2{font-size:22px}
+ #qInhalt{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -516,8 +540,9 @@ body.spielt:has(#modeBtn.building) #netBadge{display:none!important}
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
 </defs></svg>
 <div id="wrap"></div>
+<dialog id="quartier" aria-labelledby="qTitel"><header><small>TRAUMHAUS · 2.0</small><h2 id="qTitel"></h2><button id="qZu" aria-label="Schließen">×</button></header><p id="qInfo"></p><div id="qInhalt"></div><div id="qStatus" role="status"></div></dialog>
 <div id="hud" class="hide">
-  <div class="panel" id="geld"><svg class="ik ik-s" aria-hidden="true"><use href="#i-coin"/></svg> 5000</div>
+  <div class="panel" role="button" tabindex="0" aria-label="Mein Viertel und Guthaben" title="Mein Viertel" id="geld"><svg class="ik ik-s" aria-hidden="true"><use href="#i-coin"/></svg> 5000</div>
   <!-- data-kurzbar: dieser Kasten DARF sein Ende verlieren, das ist kein Fehler.
        Bei der Uhr faellt zuerst das Wetter-Zeichen weg, die Zeit bleibt. th-hud
        nimmt solche Kaesten von der Abschneide-Pruefung aus — ohne diesen Vertrag
@@ -739,10 +764,11 @@ body.spielt:has(#modeBtn.building) #netBadge{display:none!important}
    <div class="start-features"><span>Bauen &amp; einrichten</span><span>Leben &amp; entdecken</span><span>Allein oder online bis zu viert</span></div>
   </section>
   <section class="start-play" aria-label="Spiel starten">
-   <div class="start-eyebrow">TRAUMHAUS</div>
+   <div class="start-eyebrow">TRAUMHAUS 2.0</div>
    <h2>Mach es zu deinem.</h2>
 
    <button class="btn" id="soloBtn"><span id="soloLabel">Mein Spiel starten</span> <span aria-hidden="true">→</span></button>
+   <button id="qStart" type="button">Gemeinsames Viertel <span>1–4 online →</span></button>
    <button class="profil-wahl" id="profilBtn" type="button" aria-haspopup="dialog">👤 Profil: <b id="profilName">Spieler 1</b> <span>wechseln oder neu</span></button>
    <div id="ladeAnzeige" role="status" aria-live="polite">
     <div id="ladeBalken"><div id="ladeFuell"></div></div>
@@ -15469,7 +15495,7 @@ document.getElementById("edSell").onclick=function(){
   var gx=f9.gx,gy=f9.gy;editHide();
   if(removeFurnAt(gx,gy)){netSend({t:"del",x:gx,y:gy});hint("Verkauft. Die Hälfte gibt es zurück.");}};
 document.getElementById("edX").onclick=editHide;
-function snapshot(){return {gw:GW,gh:GH,floors:floors,walls:Object.keys(walls).reduce(function(a,k){a[k]=walls[k].co?{t:walls[k].type,c:walls[k].co}:walls[k].type;return a;},{}),
+function snapshot(){return {viertel:quartier&&quartier.stand(),gw:GW,gh:GH,floors:floors,walls:Object.keys(walls).reduce(function(a,k){a[k]=walls[k].co?{t:walls[k].type,c:walls[k].co}:walls[k].type;return a;},{}),
   furn:furn.map(function(f){return {id:f.id,x:f.gx,y:f.gy,r:f.rot,fid:f.fid,lv:f.lv||1,w:f.wachs||0,g:f.gratis?1:0,b:f.bezahlt||0};}),
   gb:window._gratisBau||null, /* 🩹 Schwarm-4: Gratis-Flags der Villa-Vorlage mitspeichern — sonst zahlte der Abriss nach jedem Neuladen wieder aus (Geld-Duplikation) */au:window.autoRec?{id:window.autoRec.id,x:window.autoRec.gx,y:window.autoRec.gy}:null,hu:haustier?{x:haustier.gx||10,y:haustier.gy||10}:null,qb:questBusy,we:wetter,mo:MODUS,tm:missHeute,sms:missSerie,spf:sprintFertig,tq:teamIdx,tb:teamBase,tbg:teamBasis,im:immo,geld:geld,tag:tag,uhr:uhrzeit,rom:romantik,li:liebe,ve:verlobt,he:verheiratet,sk:skills,st:stats,ac:achDone,qi:questIdx,ki:kinder.map(function(k){return {n:k.name,a:k.alter,b:k.baby};}),
   /* 🐛 Schwarm-Befunde: Diese Werte lagen nur in Laufzeit-Variablen und fehlten im
@@ -15488,6 +15514,7 @@ function snapshot(){return {gw:GW,gh:GH,floors:floors,walls:Object.keys(walls).r
   hzl:HETZE.letzte||[],
   il:immoLv,rg:rangGezahlt};}  /* Runde 103: Haus-Ausbaustufen, ausgezahlter Buergerrang (der Zeitstempel zt kommt in saveGame dazu — nicht hier, sonst waere der Umweg speichern(laden(speichern(x))) nie gleich) */  /* 🏁 bester Hetze-Punktestand */      /* 🎯 schon ausgesprochene "nur noch eins"-Anstupser */
 function loadSnapshot(sn){
+  if(quartier)quartier.laden(sn.viertel);
   if(OEV)sims.forEach(function(s,i){oevLoesen(i);});if(RENNEN&&RENNEN.an)rennenEnde(false);
   if(MINI_ERG&&MINI_ERG.on)rundeSchliessen();
   if(RALLY&&RALLY.an)rallyEnde(false);
@@ -15564,6 +15591,7 @@ function spielerWeg(k){
   if(DUELL.wer===k&&(DUELL.an||DUELL.wartet)){DUELL.weg=true;if(DUELL.ghost)DUELL.ghost.mesh.visible=false;duellPruefen();}
   if(typeof kmSpielerWeg==="function")kmSpielerWeg(k);}
 function onNetMsg(m){
+  if(m&&(m.t==="viertel"||m.t==="vauftrag"||m.t==="vinfo")){quartier.post(m);return;}
   /* ⚠️ DER HOST IST DIE REIHENFOLGE. Gemessen im Zwei-Seiten-Test: greifen beide
      im selben Moment dieselbe Zelle an, wendet jede Seite erst ihre eigene und
      dann die fremde Bauaktion an — und endet mit dem Wert des ANDEREN. Aus
@@ -15686,7 +15714,7 @@ function onNetMsg(m){
   else if(m.t==="los"&&!mpHost){LOBBY.gestartet=true;if(!running)startGame();}
   else if(m.t==="state"&&!mpHost){loadSnapshot(m.sn);if(LOBBY.gestartet&&!running)startGame();}  /* Start wartet auf {t:"los"} vom Host */
   else if(m.t==="sims"&&!mpHost){var _jt=performance.now();
-    m.a.forEach(function(sd,i){if(!sims[i]&&i<MAX_SP&&!sd.w)simExtra(i);if(sims[i]){if(i>=2&&!!sd.w!==!!sims[i].weg)simPlatz(i,!sd.w);netAnnehmen(sims[i],sd,_jt);}});
+    m.a.forEach(function(sd,i){if(!sims[i]&&i<MAX_SP&&!sd.w)simExtra(i);if(sims[i]){if(i>=2&&!!sd.w!==!!sims[i].weg)simPlatz(i,!sd.w);sims[i]._deckNet=!!sd.et;netAnnehmen(sims[i],sd,_jt);}});
     var cm9=m.ca?((m.ca.vi>=0&&verkehr[m.ca.vi])?verkehr[m.ca.vi]:window.autoRec):null;
     if(cm9&&cm9.mesh){cm9.mesh.visible=true;cm9.mesh.position.x=m.ca.x;cm9.mesh.position.z=m.ca.z;cm9.mesh.rotation.y=m.ca.r;}
     if(!arbeiten&&sims[0]&&sims[0].mesh)sims[0].mesh.visible=!m.ca;
@@ -17577,6 +17605,7 @@ function updSim(s,si,dt,now){
      auch der Berg und seine Wege gebaut sind; Bild und Begehbarkeit koennen
      damit nicht auseinanderlaufen. */
   var _gy=window.gelaendeH?window.gelaendeH(s.x,s.z):0;
+  _gy=Math.max(_gy,quartier.deck(s,s.x,s.z));
   s._gelH=_gy;
   m.position.set(s.x,_gy,s.z);m.rotation.set(0,s.rot,0);
   if(s.state==="dance"){
@@ -17599,6 +17628,11 @@ function updSim(s,si,dt,now){
     ud.ll.rotation.x=0.06;ud.rl.rotation.x=0.06;ud.la.rotation.x=0.12;ud.ra.rotation.x=0.12;
     // sanftes Atmen
     ud.torso.scale.y=1+Math.sin(now*0.002+si)*0.03;
+  }
+  if(s.pose==="stand"&&(s.state==="walk"||s.state==="steer")){
+    var schritt=Number.isFinite(s.walkT)?s.walkT:0;
+    m.position.y+=Math.abs(Math.sin(schritt))*.036;
+    m.rotation.z=Math.sin(schritt)*.026;
   }
   simGestenTakt(s,dt,now);
   if(s.emoji){s.emoT-=dt;if(s.emoT<=0){m.remove(s.emoji);entsorge3d(s.emoji);s.emoji=null;}}
@@ -18411,7 +18445,7 @@ function updSteerKeys(){
   if(steerKeys.w||steerKeys.arrowup)z-=1;if(steerKeys.s||steerKeys.arrowdown)z+=1;
   steer.x=x;steer.z=z;}
 addEventListener("keydown",function(e){
-  if(!running||buildMode||MG.on||KOCH.on||ANGEL.on||TANZ.on)return;
+  if(!running||buildMode||document.getElementById("quartier").open||MG.on||KOCH.on||ANGEL.on||TANZ.on)return;
   var k=(e.key||"").toLowerCase();
   if(k in {w:1,a:1,s:1,d:1,arrowup:1,arrowdown:1,arrowleft:1,arrowright:1}){steerKeys[k]=1;updSteerKeys();e.preventDefault();}});
 addEventListener("keyup",function(e){
@@ -18742,6 +18776,7 @@ function steerMove(s9,sv,dt,sprint){
   nx=Math.max(WELT.x0+20,Math.min(WELT.x1-20,nx));nz=Math.max(WELT.z0+20,Math.min(WELT.z1-20,nz));
   function cellX(w){return Math.round(w/CS+GW/2-0.5);}
   function cellY(w){return Math.round(w/CS+GH/2-0.5);}
+  if(quartier.aufTreppe(s9,nx,nz)){s9.rot=Math.atan2(mx,mz);s9.walkT=(s9.walkT||0)+dt*9;return;}
   var cx1=cellX(s9.x),cy1=cellY(s9.z),cx2=cellX(nx),cy2=cellY(nz);
   if(cx2!==cx1&&inLot(cx1,cy1)&&inLot(cx2,cy1)&&edgeBlocked(cx1,cy1,cx2,cy1))nx=s9.x;
   if(cy2!==cy1&&inLot(cx1,cy1)&&inLot(cx1,cy2)&&edgeBlocked(cx1,cy1,cx1,cy2))nz=s9.z;
@@ -18889,8 +18924,11 @@ function updFollow(dt){
   if(followSim.state==="work"){followSim=null;if(egoMode)egoToggle();return;}
   if(egoMode){updCam();return;} /* 👁️ Ego: Kamera klebt direkt am Kopf */
   var st=followSim.state==="steer",fr=st?6.5:4,ld=st?2.2:0;
-  var tx=followSim.x+Math.sin(followSim.rot||0)*ld,tz=followSim.z+Math.cos(followSim.rot||0)*ld;
-  camTx+=(tx-camTx)*Math.min(1,dt*fr);camTz+=(tz-camTz)*Math.min(1,dt*fr);updCam();}
+  // Blickvorlauf sanft übernehmen, auch bei einer schnellen Kehrtwende am Stick.
+  var k=1-Math.exp(-dt*9),f=1-Math.exp(-dt*fr);
+  followSim._blickX=(followSim._blickX||0)*(1-k)+Math.sin(followSim.rot||0)*ld*k;
+  followSim._blickZ=(followSim._blickZ||0)*(1-k)+Math.cos(followSim.rot||0)*ld*k;
+  camTx+=(followSim.x+followSim._blickX-camTx)*f;camTz+=(followSim.z+followSim._blickZ-camTz)*f;updCam();}
 var _mmT=0,_mmCtx=null;
 function updMinimap(dt){
   var cv=document.getElementById("minimap");if(!cv)return;
@@ -21081,7 +21119,7 @@ function updBauKamera(dt){var z=window._bauKamZiel;if(!z)return;
 function ik(n){return '<svg class="ik ik-s" aria-hidden="true"><use href="#'+n+'"/></svg>';}
 function txt(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function updHUD(){
-  hudInhalt(document.getElementById("geld"),ik("i-coin")+" "+geld);
+  hudInhalt(document.getElementById("geld"),'<svg class="ik ik-s" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M1 11 12 2l11 9-2 2-2-1.6V22h-5v-7h-4v7H5V11.4L3 13z"/></svg> '+geld+" $");
   stufeHudUpd();                      /* 🏅 Ziel bleibt immer sichtbar */
   var hh=Math.floor(uhrzeit/60)%24,mm=Math.floor(uhrzeit%60);
   hudInhalt(document.getElementById("uhr"),ik(hh<6||hh>=21?"i-moon":"i-clock")+" Tag "+tag+" · "+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+" "+ik(SAISON[calcSaison()][2])+(wetter==="regen"?ik("i-rain"):wetter==="schnee"?ik("i-snow"):""));
@@ -21456,7 +21494,7 @@ function startGame(){
      noch einmal: der Aufruf merkt sich, dass er gelaufen ist, und tut beim
      zweiten Mal nichts. */
   try{if(window._aufwaermen)window._aufwaermen();}catch(e){}
-  running=true;window._running=true;document.body.classList.add("spielt");window._tagesGeldStart=geld;window._saveSlot=MPs?"th_save_coop":SAVE;
+  running=true;window._running=true;document.body.classList.add("spielt");window._tagesGeldStart=geld;window._saveSlot=MPs?quartier.slot():SAVE;
   /* 🎥 DER ERSTE BLICK. camTx/camTz starten auf dem Weltursprung, die Figur spawnt aber
      rund 80 m entfernt — und `followSim` wird erst gesetzt, wenn man das erste Mal
      STEUERT (siehe updSim). Das erste Bild zeigte damit leeren Rasen ohne Figur: kein
@@ -21694,7 +21732,7 @@ function hostStatus(st){
 function beitreten(code,broker){
   myName=(document.getElementById("mpName").value.trim()||"Gast").slice(0,12);
   LOBBY.spieler=[];LOBBY.gestartet=false;
-  MPs=MP.joinMehr("traumhaus",code,MAX_SP,broker);mpHost=false;MEIN_SI=1;window._roomCode=code;
+  MPs=MP.joinMehr(quartier.spiel(),code,MAX_SP,broker);mpHost=false;MEIN_SI=1;window._roomCode=code;
   lobbyAnzeigen(code);
   document.getElementById("mpStatus").textContent="Verbinde …";
   MPs.onMessage(onNetMsg);
@@ -21706,7 +21744,7 @@ function beitreten(code,broker){
       /* 🩹 Schwarm-4: Host weg MITTEN im Spiel — die Meldung oben liegt im versteckten #start,
          und mit MPs+!mpHost blieben alle Gast-Sperren aktiv (Figur eingefroren, Uhr stand,
          kein Save). Der Ex-Gast uebernimmt jetzt selbst und spielt solo weiter. */
-      if(running){sims.forEach(function(s,i){oevLoesen(i);});mpHost=true;MPs=null;document.getElementById("netBadge").style.display="none";hint("Dein Partner ist weg. Du spielst allein weiter.");}}
+      if(running){sims.forEach(function(s,i){oevLoesen(i);});mpHost=true;MPs=null;document.getElementById("netBadge").style.display="none";if(quartier.spiel()!=="traumhaus"){quartier.menue();hint("Verbindung beendet. Viertel neu verbinden.");}else hint("Dein Partner ist weg. Du spielst allein weiter.");}}
     document.getElementById("netBadge").style.background=st==="connected"?"rgba(90,150,90,.9)":"rgba(190,90,60,.9)";});
   var sitzung=MPs;sitzung.ready.catch(function(err){if(MPs===sitzung)mpLobbyFehler(err&&err.message||"Verbindung fehlgeschlagen");});}
 document.getElementById("hostBtn").onclick=function(){
@@ -21804,6 +21842,431 @@ function himmelFolgen(){
   if(window.sterne){window.sterne.position.copy(camera.position);window.sterne.updateMatrix();}
 }
 var letzteZeichnung=0,hausGast=parent!==window&&new URLSearchParams(location.search).has("duo");
+// Gartenviertel. Nur nahe Details bewegen, keine Einzelobjekte pro Halm.
+var quartier=(function(){
+ const T=THREE, id=s=>document.getElementById(s), tau=2*Math.PI;
+ const namen=['Lindenhof','Seeblick','Rosenhang','Abendrot'],stil=['Gartenhaus','Alpenchalet','Stadtloft','Poolvilla'];
+ const preise=[550,800,1000,1350], lack=[0xf0c57a,0x90b49b,0x809ab9,0xc77458];
+ const ort=i=>({x:i%2?21:-21,z:i<2?-12:12});
+ let welt={haus:[0,0,0,0],farbe:{},betrieb:0,fest:0,besuche:{},ruf:0},bauten=[],wiese,regen,wind,letzteZeit=0;
+ function bewegt(o){o._bewegt=true;o.userData._bewegt=true;o.userData.nieAusblenden=true;return o}
+ function pflanzen(){
+  let seed=439,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  const pos=[],farbe=[],spitze=[];
+  function blatt(x,z,h,w,dx,dz,f){
+   pos.push(x-w,0,z,x+w,.005,z,x+dx,h,z+dz);
+   farbe.push(f.r*.55,f.g*.56,f.b*.47,f.r*.77,f.g*.75,f.b*.7,f.r*1.45,f.g*1.3,f.b*1.15);
+   spitze.push(0,0,1);
+  }
+  // Kleine Lichtungen entlang der freien Ränder außerhalb der Baufläche.
+  const pal=[0x528433,0x679437,0x93ae4a,0x3d773f,0x608c3a].map(c=>new T.Color(c));
+  for(let i=0;i<2250;i++){
+   let x=(rand()-.5)*124,z=(rand()-.5)*79;
+   if(Math.abs(x)<38&&Math.abs(z)<26||Math.abs(x)<4||Math.abs(z)<3||inSolid(x,z)||imBau(x,z))continue;
+   let f=pal[i%5],h=.09+rand()*.19;
+   for(let j=0;j<9;j++){
+    let a=rand()*tau,k=rand()*.55,v=Math.cos(a),u=Math.sin(a);
+    blatt(x+k*v,z+k*u,h*(.68+rand()*.5),.026+rand()*.033,v*.13,u*.13,f);
+   }
+   if(i%7===0){
+    let c=new T.Color([0xffde73,0xfffbec,0xeb9ab5,0xc6a5fa][i%4]);
+    for(let j=0;j<5;j++)blatt(x+.052*Math.cos(j*1.257),z+.052*Math.sin(j*1.257),h+.08,.033,.016,.018,c);
+   }
+  }
+  let g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(farbe,3));g.setAttribute('spitze',new T.Float32BufferAttribute(spitze,1));
+  wind={value:0};
+  let m=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true});
+  g.computeVertexNormals();
+  m.onBeforeCompile=s=>{
+    s.uniforms.brisen=wind;
+    s.vertexShader='uniform float brisen; attribute float spitze;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.x+=spitze*(.047*sin(brisen+position.x*.63+position.z*.41)+.02*sin(brisen*1.7+position.z));');
+  };
+  wiese=bewegt(new T.Mesh(g,m));wiese.name='Blütenwiese';wiese.receiveShadow=true;scene.add(wiese);
+  // Ein gemeinsamer Spiegelglanz auf den feuchten Wegsteinen.
+  let p=new T.InstancedMesh(new T.CircleGeometry(1,16),new T.MeshStandardMaterial({color:0x95bcd2,roughness:.09,metalness:.35,transparent:true,opacity:.48,depthWrite:false}),24);
+  let a=new T.Object3D();
+  for(let i=0;i<24;i++){
+   a.position.set(5+rand()*51,.048,(rand()-.5)*1.45);a.rotation.x=-Math.PI/2;a.scale.set(.25+rand()*.65,.1+rand()*.31,1);a.updateMatrix();p.setMatrixAt(i,a.matrix);
+  }
+  regen=bewegt(p);p.visible=false;p.frustumCulled=false;scene.add(p);
+ }
+ function bauBild(i){
+  const art=welt.haus[i];if(!art)return;
+  const {x,z}=ort(i), gruppe=bewegt(new T.Group());gruppe.position.set(x,0,z);scene.add(gruppe);
+  let teile=[],holz=[0,0xc28a57,0x8a5131,0x374e60,0xb48564][art],rand=0x273f40;
+  function box(a,b,c,l,h,t,f){teile.push([a,b,c,l,h,t,f])}
+  // Außentreppe zur oberen Etage und begehbarer Balkon.
+  for(let j=0;j<14;j++)box(6,.1*(j+1),4.825-j*.35,1.9,.2*(j+1),.35,holz);
+  box(0,2.68,-2,14,.12,4.4,rand);
+  for(let j=0;j<28;j++)box(-6.75+j*.5,2.77,-2,.484,.06,4.4,j%4===0?holz+0x080604:holz);
+  const stoff=[0,0xe29842,0xb54236,0x277582,0x007d91][art];
+  box(-3.7,2.817,-1.7,3.65,.03,2.06,stoff);
+  for(let j of [-5.28,-2.12])box(j,2.84,-1.7,.11,.018,2.06,0xffdfaf);
+  for(let j of [-4.85,-2.83])box(j,3.57,-2.86,.56,.48,.27,stoff);
+  for(let j of [1.5,4.7]){
+   box(j,3.02,-3.45,1.65,.44,.66,rand);
+   for(let k=-2;k<=2;k++){
+    box(j+k*.31,3.37,-3.45,.32,.34,.47,k%2?0x638242:0x395a36);
+    box(j+k*.31,3.58,-3.42,.18,.15,.17,k%2?stoff:0xffedab);
+   }
+  }
+  for(let j of [-6.9,6.9]){
+   box(j,3.86,-4,.22,.3,.22,0xffcd78);
+   box(j,4.04,-4,.28,.075,.28,rand);
+  }
+  for(let j=-6;j<=6;j++){
+   box(j,3.23,-4.1,.075,.9,.075,rand);
+   if(j<5)box(j,3.23,.09,.075,.9,.075,rand);
+  }
+  for(let j of [-4.1,.09])box(j<0?0:-1,3.68,j,j<0?14:12,.09,.09,rand);
+  for(let j of [-6.9,6.9]){
+   box(j,3.68,-2,.09,.09,4.3,rand);
+   for(let v of [-4,-2,0])box(j,3.23,v,.09,.9,.09,rand);
+  }
+  // Leselounge, gepolsterte Bank und Tisch. Seitlich bleibt die Aussicht frei.
+  box(-3.8,3.07,-2.7,3,.51,1,0xf3d6ab);box(-3.8,3.48,-3.14,3,.68,.2,holz);
+  box(-3.8,3.1,-1.3,1.7,.12,.73,rand);box(-3.8,2.94,-1.3,.28,.3,.35,holz);
+  if(art!==1){
+   for(let a of [-5.6,-1])for(let b of [-3.8,-.36])box(a,4.05,b,.14,2.5,.14,rand);
+   for(let j=0;j<12;j++)box(-5.8+j*.44,5.32,-2,art===2?.46:.29,.17,4,holz);
+  }
+  for(let j=0;j<10;j++)box(-4.5+j,.06,4.94,.97,.1,1.8,holz);
+  if(art===4){
+   box(-2,.135,5,5.7,.05,1.65,0x32c3ce);
+   for(let j=0;j<6;j++)box(-4+j*.82,.168,4.77+Math.sin(j)*.24,.48,.013,.052,0xbff8ef);
+  }
+  for(let j of [-4.45,4.45]){
+   box(j,.37,4.03,.52,.75,.54,0x975039);box(j,.92,4.03,.72,.5,.72,0x52804b);
+   for(let q=0;q<4;q++)box(j+Math.sin(q*2)*.23,1.22,4.03+Math.cos(q*2)*.23,.17,.15,.17,art%2?0xffbe53:0xee8f9c);
+  }
+  const m=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial({roughness:.85,envMapIntensity:.22}),teile.length),o=new T.Object3D();
+  teile.forEach(([a,b,c,l,h,t,f],j)=>{o.position.set(a,b,c);o.scale.set(l,h,t);o.updateMatrix();m.setMatrixAt(j,o.matrix);m.setColorAt(j,new T.Color(f).convertSRGBToLinear())});
+  m.frustumCulled=false;m.castShadow=m.receiveShadow=true;gruppe.add(m);bauten[i]=gruppe;
+ }
+ function deck(s,x,z){
+  for(let i=0;i<4;i++)if(welt.haus[i]){
+   const o=ort(i),a=x-o.x,b=z-o.z;
+   if(a>5&&a<7&&b>=0&&b<=5)return Math.min(2.8,(5-b)*.57);
+   if(Math.abs(a)<7&&b>=-4.2&&b<0&&(s._gelH>2.35||s._deckNet))return 2.8;
+  }
+  return 0;
+ }
+ function aufTreppe(s,x,z){
+  if(!(s._gelH>.1)||!deck(s,s.x,s.z))return deck(s,x,z)>.35;
+  let h=deck(s,x,z);
+  if(h||s._gelH<.28){
+    if(Math.abs(s._gelH-h)<.35){s.x=x;s.z=z;}
+  }
+  return true;
+ }
+ function takt(dt,now){
+  if(!wiese)pflanzen();
+  let p=spielerPos();
+  wiese.visible=!buildMode&&Math.abs(p.x)<112&&Math.abs(p.z)<94;
+  wind.value=now*.00165;
+  regen.visible=wetter==='regen'&&!buildMode&&Math.abs(p.x-30)<90&&Math.abs(p.z)<65;
+  if(now-letzteZeit<100)return;letzteZeit=now;
+  bauten.forEach((b,i)=>{if(!b)return;
+   let a=p.x-b.position.x,c=p.z-b.position.z;
+   b.visible=!buildMode&&Math.abs(a)<120&&Math.abs(c)<120&&!(Math.abs(a)<5.25&&Math.abs(c)<3.25&&(sims[meinSi()]?._gelH||0)<2);
+  });
+  if(Object.keys(welt.farbe).length)for(let f of furn)if(f.mesh&&welt.farbe[f.fid]&&f.mesh._anstrich!==welt.farbe[f.fid])anstrich(f,welt.farbe[f.fid]);
+ }
+ function anstrich(f,n){
+  if(!f.mesh||!lack[n-1])return;
+  f.mesh.traverse(o=>{
+   if(!o.isMesh||!o.material||o.material.transparent)return;
+   function ton(m){
+    if(!m||!m.color||m.transparent)return m;
+    const k=m.clone();k.color.setHex(lack[n-1]).convertSRGBToLinear();k.userData.hausLack=true;
+    if(m.userData.hausLack)m.dispose();return k;
+   }
+   o.material=Array.isArray(o.material)?o.material.map(ton):ton(o.material);
+  });
+  f.mesh._anstrich=n;
+ }
+ function einrichten(i,art){
+  const p=ort(i),a=(p.x-1)/2+GW/2-2,b=p.z/2+GH/2-2;
+  for(let x=a-1;x<=a+5;x++)for(let y=b;y<=b+5;y++){
+   let k=fkey(x,y);
+   if(!inBau(x,y)||!cellFree(x,y)||floors[k]!==undefined||walls[k+',0']||walls[k+',1'])return false;
+  }
+  let bau=window._gratisBau=window._gratisBau||{};
+  function rand(x,y,d,t){
+   doPlaceWall(a+x,b+y,d,t);bau['w'+[a+x,b+y,d].join(',')]=1;
+   if(t==='wand')doPaint(a+x,b+y,d,[0,1,4,8,2][art]);
+  }
+  for(let x=0;x<5;x++){
+   for(let y=0;y<4;y++){doPlaceFloor(a+x,b+y,art===4||y===0&&art===3?1:0);bau['f'+fkey(a+x,b+y)]=1}
+   rand(x,0,0,x%2?'fenster':'wand');rand(x,4,0,x===2?'tuer':x%2?'fenster':'wand');
+  }
+  for(let y=0;y<4;y++){rand(-1,y,1,y===2?'fenster':'wand');rand(4,y,1,y===1?'fenster':'wand')}
+  if(art===2||art===4){rand(1,0,1,'wand');rand(1,1,1,'tuer')}
+  const plan=[['bett',0,0],['sofa',3,0],['lampe',4,3],['topfpflanze',0,3],['tisch',3,2]];
+  if(art===3)plan[1]=['kueche',3,0];
+  for(let [key,x,y] of plan){
+   const d=defOf(key);if(!d||!footprintFree(d,a+x,b+y,0))continue;
+   if(!furnCells({gx:a+x,gy:b+y,rot:0,def:d}).every(c=>c[0]>=a&&c[0]<a+5&&c[1]>=b&&c[1]<b+4))continue;
+   doPlaceFurn(key,a+x,b+y,0);
+   let f=furn.at(-1);if(f&&f.id===key){f.gratis=1;netSend({t:'furnG',fid:f.fid})}
+  }
+  return true;
+ }
+ const orte=[[-19,-32,'Miras Blumenmarkt','Mira','nachbarin','Strauß binden'],[19,32,'Noahs Strandcafé','Noah','haendler','Gäste bedienen'],[42,-10,'Leos Musikgarten','Leo','postbote','Zusammen musizieren']];
+ let leute=[];
+ function stadt(dt,now){
+  const p=spielerPos();
+  for(let i=0;i<orte.length;i++){
+   const [x,z,platz,name,typ]=orte[i];
+   let f=leute[i],d=Math.hypot(p.x-x,p.z-z);
+   if(d>85){if(f)f.root.visible=false;continue}
+   if(!f){
+    const root=bewegt(new T.Group()),m=mkBewohner(NPC_DEFS[typ].farbe);
+    addSolid(x,z+.34,3.72,.7,null);root.position.set(x,0,z);root.add(m);scene.add(root);m.scale.setScalar(1.19);
+    const k=new T.Object3D(),teile=[];
+    function teil(x,y,z,w,h,t,c){teile.push([x,y,z,w,h,t,c])}
+    let farbe=[0xc9584c,0x1a958c,0x65538d][i];
+    for(let a of [-1.85,1.85])for(let b of [-1.4,.4])teil(a,1.35,b,.09,2.7,.09,0x845032);
+    for(let j=-5;j<=5;j++)teil(j*.4,2.73,-.5,.4,.18,2.6,j%2?farbe:0xffedbe);
+    teil(0,.44,.34,3.7,.88,.64,holzton());teil(0,.92,.34,3.95,.1,.8,0xf6d596);
+    function holzton(){return i===2?0x3b3042:0x9a5336}
+    for(let j=-3;j<=3;j++){
+     teil(j*.49,1.08,.36,.29,.26,.29,i===2?0x27243b:0xc7754e);
+     teil(j*.49,1.28,.36,.34,.16,.33,i===2?0xf1b13b:[0x86b153,0xffda59,0xf47986][Math.abs(j)%3]);
+    }
+    let stand=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial(),teile.length);
+    teile.forEach(([a,b,c,l,h,t,v],j)=>{k.position.set(a,b,c);k.scale.set(l,h,t);k.updateMatrix();stand.setMatrixAt(j,k.matrix);stand.setColorAt(j,new T.Color(v).convertSRGBToLinear())});
+    stand.frustumCulled=false;stand.castShadow=true;root.add(stand);
+    leute[i]=f={m,root,t:0};
+   }
+   if(d<5&&!f.nah){f.nah=true;hint(platz+' · Haus oben links → Marktring')}
+   if(d>8)f.nah=false;
+   f.root.visible=true;
+   if(d>36&&now-f.t<300)continue;
+   f.t=now;
+   const offen=uhrzeit>=360&&uhrzeit<1320,feier=welt.fest===tag;
+   f.m.visible=offen||feier;if(!f.m.visible)continue;
+   let zeit=uhrzeit*.045+i*2,weg=Math.sin(zeit),winkel=now*.006+i;
+   let m=f.m,u=m.userData,winken=d<5||feier;
+   m.position.set(weg*1.44,feier?.11*Math.abs(Math.sin(winkel)):0,-.61);
+   m.rotation.y=winken?Math.atan2(p.x-x-m.position.x,p.z-z+.61):Math.cos(zeit)*1.2;
+   let s=Math.sin(winkel)*.43*Math.abs(Math.cos(zeit));
+   if(u.ra){u.ra.rotation.x=winken?-2.35:s;u.ra.rotation.z=winken?.35*Math.sin(winkel):0;u.la.rotation.x=feier?-2.3:-s;u.ll.rotation.x=s;u.rl.rotation.x=-s}
+  }
+ }
+ function sync(text){
+  netSend({t:'viertel',v:welt,info:text});updHUD();if(text)hint(text);saveGame();
+ }
+ function laden(v){
+  if(!v||!Array.isArray(v.haus)||v.haus.length!==4||!v.haus.every(n=>Number.isInteger(n)&&n>=0&&n<=4))return;
+  if(!v.farbe||!v.besuche||!Number.isSafeInteger(v.ruf)||v.ruf<0)return;
+  let alt=welt;welt=v;
+  for(let i=0;i<4;i++)if(alt.haus[i]!==v.haus[i]){
+   let g=bauten[i];if(g){scene.remove(g);g.children.forEach(o=>{o.geometry.dispose();o.material.dispose()});bauten[i]=null}
+   bauBild(i);
+  }
+ }
+ function handeln(m,i){
+  const s=sims[i];if(!s||s.weg)return;
+  let n=m.n;
+  if(m.art==='haus'&&Number.isInteger(n)&&n>=1&&n<=4&&!welt.haus[i]){
+   if(geld<preise[n-1])return meldung(i,'Euer Budget reicht noch nicht.');
+   if(!einrichten(i,n))return meldung(i,'Das Grundstück ist belegt. Bestehende Bauten bleiben erhalten.');
+   welt.haus[i]=n;bauBild(i);geld-=preise[n-1];geldSend();sync(namen[i]+' ist bezugsbereit. Die Treppe liegt rechts.');
+  }else if(m.art==='farbe'&&Number.isInteger(n)&&n>=1&&n<=4&&typeof m.fid==='string'&&m.fid!=='__proto__'){
+   let f=furnVonFid(m.fid);if(!f)return;welt.farbe[m.fid]=n;anstrich(f,n);sync('Neuer Anstrich');
+  }else if(m.art==='laden'&&welt.betrieb===0&&geld>=600){
+   welt.betrieb=1;geld-=600;geldSend();sync('Das Café gehört euch. Jede Schicht bringt jetzt mehr ein.');
+  }else if(m.art==='fest'&&welt.fest!==tag&&welt.ruf>=3){
+   welt.fest=tag;sync('Heute feiern alle drei Stände bis Mitternacht.');doEmote('🎉')
+  }else if(m.art==='hilfe'&&Number.isInteger(n)&&n>=0&&n<3){
+   const [x,z,platz,name]=orte[n],key=i+'-'+n;
+   if(Math.hypot(s.x-x,s.z-z)>7||welt.besuche[key]===tag)return;
+   if((uhrzeit<360||uhrzeit>=1320)&&welt.fest!==tag)return meldung(i,'Ab 6 Uhr wieder geöffnet.');
+   welt.besuche[key]=tag;welt.ruf++;
+   let lohn=75+(n===1&&welt.betrieb?100:0)+(welt.fest===tag?50:0)+(n===tag%3?50:0);
+   geld+=lohn;geldSend();sync(name+' bedankt sich · +'+lohn+' $');onEmote(i,'🎉');netSend({t:'emote',si:i,k:'🎉'});
+  }
+ }
+ function meldung(i,x){if(i&&MPs)MPs.sendAn(i,{t:'vinfo',info:x});else hint(x)}
+ function post(m){
+  if(m.t==='viertel'&&!mpHost){laden(m.v);if(m.info)hint(String(m.info).slice(0,110))}
+  if(m.t==='vinfo'&&!mpHost)hint(String(m.info).slice(0,110));
+  if(m.t==='vauftrag'&&mpHost&&m._von>=1&&m._von<4)handeln(m,m._von);
+ }
+ const dlg=id('quartier'),inhalt=id('qInhalt'),status=id('qStatus');
+ let raum=null,schreibt=null,gesperrt=false,notiz='',imStart=false;
+ const hash=location.hash.match(/^#heim=([a-f0-9]{64})$/);
+ const hex=a=>Array.from(new Uint8Array(a),n=>n.toString(16).padStart(2,'0')).join('');
+ const digest=s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode('Traumhaus/2/'+s));
+ function merke(){try{return localStorage.getItem('th_heim')||''}catch{return ''}}
+ function url(){return 'https://abannews.com/traumhaus#heim='+raum.schluessel}
+ function melden(t){notiz=t;status.textContent=t}
+ async function sichern(ende=false){
+  if(!raum||!mpHost||!raum.leitet||gesperrt)return false;
+  if(schreibt){if(!ende)return schreibt;await schreibt;}
+  if(gesperrt||!raum.leitet)return false;
+  const r=raum;
+  schreibt=(async()=>{
+   try{
+    const v=r.version+1,stand=snapshot();
+    let data=await r.paket.packen({typ:'traumhaus2',stand,offen:!ende,bis:Date.now()+85000,code:MPs?.code,server:MPs?._broker},v);
+    const a=await r.api({key:r.key,action:r.version?'save':'create',data,version:r.version||undefined});
+    r.version=a.version;
+    if(ende)r.leitet=false;
+    melden('Online gesichert · '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}));
+    return true;
+   }catch(e){
+    if(e.status===409)gesperrt=true;
+    melden(gesperrt?'Anderer Spielstand aktiv. Bitte neu öffnen.':'Online-Speicherung pausiert. Verbindung prüfen.');
+    if(r.version&&running)hint(notiz);
+    return false;
+   }
+  })();
+  try{return await schreibt}finally{schreibt=null}
+ }
+ async function verbinden(schluessel){
+  if(raum||MPs||running)return;
+  inhalt.inert=true;melden('Verbinde mit dem Viertel …');
+  try{
+   const api=await import('/assets/menschheit/v1/tresor.js?v=2727a301ef3d');
+   const neu=!schluessel;
+   if(neu)schluessel=hex(crypto.getRandomValues(new Uint8Array(32)));
+   const key=hex(await digest('speicher/'+schluessel)),aes=await crypto.subtle.importKey('raw',await digest('inhalt/'+schluessel),'AES-GCM',false,['encrypt','decrypt']);
+   const paket=api.pakete(aes,'Traumhaus/2/'+key+'/');
+   const r={schluessel,key,paket,api:api.anfrage,version:0,spiel:'heim'+key.slice(0,24)};
+   let d=null;
+   if(!neu){
+    let a=await r.api({action:'read',key});
+    d=await paket.oeffnen(a.data,a.version);
+    if(d.typ!=='traumhaus2'||d.stand?.gw!==GW||d.stand?.gh!==GH||!Array.isArray(d.stand.furn)||d.stand.furn.length>4000)throw Error();
+    if(/<|"(?:__proto__|prototype)"\s*:/.test(JSON.stringify(d.stand)))throw Error();
+    r.version=a.version;
+   }
+   raum=r;
+   id('mpName').value=(id('qName').value.trim()||id('profilName').textContent||'Gast').slice(0,12);
+   if(d?.offen&&d.bis>Date.now()&&/^[A-Z]{4}$/.test(d.code)){
+    melden('Dein Platz wird verbunden …');
+    beitreten(d.code,d.server);
+    MPs.onStatus(st=>{if(st==='closed'&&!running)melden('Raum noch belegt. Bitte nach 90 Sekunden neu öffnen.');if(st==='connected')melden('Verbunden. Warte auf die Welt …')});
+    await MPs.ready;
+    await new Promise((ok,nein)=>{let beg=Date.now(),int=setInterval(()=>{if(running){clearInterval(int);ok()}else if(Date.now()-beg>90000){clearInterval(int);nein(Error())}},150)});
+   }else{
+    if(d)loadSnapshot(d.stand);
+    myName=id('mpName').value;LOBBY.spieler=[myName];LOBBY.gestartet=false;mpHost=true;
+    MPs=MP.mehrHost(MP.host(r.spiel),r.spiel,MAX_SP);
+    MPs.onMessage(onNetMsg);MPs.onStatus(hostStatus);
+    // ready wird erst beim ersten Gast erfüllt. Davor muss der Link bereits nutzbar sein.
+    await new Promise((ok,nein)=>{
+     const timer=setTimeout(()=>nein(Error()),45000);
+     function offen(st){
+      if(st==='waiting'||st==='connected'){clearTimeout(timer);ok()}
+      if(st==='closed'){clearTimeout(timer);nein(Error())}
+     }
+     MPs.onStatus(offen);offen(MPs.status);
+    });
+    r.leitet=true;
+    if(!await sichern())throw Error();
+    lobbyStarten();
+    setInterval(()=>{if(running&&navigator.onLine&&!document.hidden)sichern()},24000);
+   }
+   try{localStorage.setItem('th_heim',schluessel)}catch{}
+   if(dlg.open)dlg.close();
+   hint('Viertel geöffnet. Tippe oben auf das Haus für Einladungen.');
+  }catch(e){
+   if(raum){
+    try{MPs?.close()}catch{}
+    inhalt.replaceChildren();knopf('Zurück zum Start',()=>location.replace(location.pathname));
+    melden('Nicht verbunden. Bei einem abgebrochenen Spiel nach 90 Sekunden neu öffnen.');
+   }else melden(e.status===404?'Welt noch nicht erreichbar. Prüfe den Link.':'Verbindung fehlgeschlagen. Bitte versuche es erneut.');
+  }finally{inhalt.inert=false}
+ }
+ document.addEventListener('visibilitychange',()=>{if(!raum||!running)return;if(document.hidden)saveGame();if(mpHost)sichern()});
+ function knopf(text,fn,info){
+  const b=document.createElement('button');b.type='button';b.textContent=text;
+  if(info){const u=document.createElement('small');u.textContent=info;b.appendChild(u)}
+  b.onclick=fn;inhalt.appendChild(b);return b;
+ }
+ function seite(t,sub){
+  id('qTitel').textContent=t;id('qInfo').textContent=sub;inhalt.replaceChildren();status.textContent=raum?notiz:'';
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ }
+ function start(){
+  if(MPs||running)return;
+  seite('Euer Viertel','1–4 Personen · Der private Link erlaubt allen das Weiterspielen und Speichern. Nur mit Freunden teilen.');
+  const n=document.createElement('input');n.id='qName';n.maxLength=12;n.setAttribute('aria-label','Spielname');n.placeholder='Dein Name';n.value=id('mpName').value||id('profilName').textContent;inhalt.appendChild(n);
+  let alt=merke();
+  if(hash)knopf('Einladung annehmen',()=>verbinden(hash[1]),'Gemeinsames Haus öffnen');
+  if(/^[a-f0-9]{64}$/.test(alt)&&alt!==hash?.[1])knopf('Viertel fortsetzen',()=>verbinden(alt),'Zuletzt genutzte Welt');
+  knopf('Neues Viertel gründen',()=>verbinden(null),'Eigener Spielstand · verschlüsselt gespeichert');
+ }
+ function senden(art,n,fid){
+  dlg.close();let m={t:'vauftrag',art,n,fid};
+  if(MPs&&!mpHost)netSend(m);else handeln(m,meinSi());
+ }
+ function zurueck(){knopf('‹ Zum Viertel',menue)}
+ function route(x,z){dlg.close();if(gpsSetz(x,z))hint('Folge der Route auf der Karte.')}
+ function haus(){
+  const i=meinSi(),p=ort(i);
+  seite(namen[i],'Platz '+(i+1)+' · '+geld+' $ · Bau und Einrichtung inklusive');
+  if(!welt.haus[i])stil.forEach((t,j)=>{
+   let b=knopf(t+' · '+preise[j]+' $',()=>senden('haus',j+1),['Holzterrasse & Blumen','Galerie & Holzpergola','Wohnküche & Dachlounge','Wasserterrasse & Balkon'][j]);
+   b.disabled=geld<preise[j];
+  });
+  for(let j=0;j<4;j++)if(welt.haus[j]){
+   const a=ort(j);knopf(namen[j]+' · '+stil[welt.haus[j]-1],()=>route(a.x,a.z+6),'Route zum Eingang · Treppe rechts');
+  }
+  if(!welt.haus[i])knopf('Grundstück ansehen',()=>route(p.x,p.z+6));
+  zurueck();
+ }
+ function leben(){
+  seite('Am Marktring','Ruf '+welt.ruf+' · Heute extra Lohn bei '+orte[tag%3][3]);
+  const p=spielerPos();
+  orte.forEach(([x,z,t,n,typ,job],i)=>{
+   let da=Math.hypot(p.x-x,p.z-z)<=6,erledigt=welt.besuche[meinSi()+'-'+i]===tag;
+   let b=knopf(t,()=>da?senden('hilfe',i):route(x,z+1.8),erledigt?'Heute geholfen':da?job:'Route · '+Math.round(Math.hypot(p.x-x,p.z-z))+' m');
+   b.disabled=erledigt;
+  });
+  if(!welt.betrieb)knopf('Café übernehmen · 600 $',()=>senden('laden'),'100 $ mehr pro Schicht').disabled=geld<600;
+  knopf('Straßenfest',()=>senden('fest'),welt.fest===tag?'Läuft bis Mitternacht':'Ab 3 Ruf · 50 $ extra je Schicht').disabled=welt.ruf<3||welt.fest===tag;
+  zurueck();
+ }
+ function menue(){
+  if(!running)return;
+  seite('Mein Viertel','Tag '+tag+' · '+(MPs?spielerZahl()+' von 4 online':'Allein')+' · '+geld+' $');
+  knopf(namen[meinSi()],haus,welt.haus[meinSi()]?'Haus & Nachbarn':'Grundstück bebauen');
+  knopf('Marktring',leben,'Drei Treffpunkte · Ruf '+welt.ruf);
+  knopf(egoMode?'Zur Übersicht':'Ego-Perspektive',()=>{dlg.close();egoToggle()}).disabled=buildMode;
+  const p=spielerPos(),nah=furn.filter(f=>f.mesh&&!f.def?.car).sort((a,b)=>Math.hypot(cx(a.gx)-p.x,cz(a.gy)-p.z)-Math.hypot(cx(b.gx)-p.x,cz(b.gy)-p.z))[0];
+  const f=editSel||nah;
+  if(f)knopf('Möbelfarbe',()=>{
+   seite('Anstrich',f.def?.n||'Möbel');['Honig','Salbei','Meerblau','Terrakotta'].forEach((n,j)=>{
+    const b=knopf(n,()=>senden('farbe',j+1,f.fid));b.style.borderLeft='14px solid #'+lack[j].toString(16);
+   });zurueck()
+  },f.def?.n);
+  if(raum){
+   knopf('Freunde einladen',async()=>{
+    if(mpHost)await sichern();
+    const link=url();
+    try{if(navigator.share){await navigator.share({title:'Traumhaus 2.0',url:link});return}
+      await navigator.clipboard.writeText(link);melden('Privater Link kopiert.');
+    }catch(e){if(e.name!=='AbortError'){let a=document.createElement('input');a.value=link;a.readOnly=true;inhalt.append(a);a.select()}}
+   },'Link erlaubt Speichern und Weiterspielen');
+   if(!MPs)knopf('Viertel neu verbinden',()=>{history.replaceState(null,'',location.pathname+'#heim='+raum.schluessel);location.reload()},'Der letzte Online-Spielstand wird geladen.');
+   if(raum.leitet&&MPs)knopf('Sichern & verlassen',async()=>{
+    inhalt.inert=true;
+    if(await sichern(true)){running=false;MPs?.close();location.replace(location.pathname)}
+    else inhalt.inert=false;
+   },'Die nächste Person kann die Welt öffnen.');
+  }
+ }
+ id('geld').onclick=menue;id('geld').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();menue()}};
+ id('qStart').onclick=start;id('qZu').onclick=()=>{if(!inhalt.inert)dlg.close()};dlg.oncancel=e=>{if(inhalt.inert)e.preventDefault()};
+ if(hash&&window===top)setTimeout(start,0);
+ return {takt,stadt,deck,aufTreppe,laden,post,menue,stand:()=>welt,spiel:()=>raum?.spiel||'traumhaus',slot:()=>raum?'th_heim_'+raum.key.slice(0,16):'th_save_coop'};
+})();
+
 function loop(now){
   if(window.koopBeendet)return;
   requestAnimationFrame(loop);
@@ -22089,6 +22552,7 @@ function loop(now){
       if(Math.abs(camAT-camA)<0.002){camA=camAT;camAT=null;}updCam();}
     if(Math.abs(camRT-camR)>0.02){camR+=(camRT-camR)*Math.min(1,dt*8);
       if(Math.abs(camRT-camR)<=0.02)camR=camRT;updCam();}
+    quartier.takt(dt,now);quartier.stadt(dt,now);
     updEigenRing(dt);updFollow(dt);updVerdecker();updMinimap(dt);updLampPool(dt);updCoaster(dt,now);coasterBtnUpd();
     updFahrt(dt);updSeilbahn(dt);fahrtBtnUpd();npcBtnUpd();updCoup(dt);coupBtnUpd();kmTakt(dt);propsTakt(dt);propsDyn(dt);einstiegTakt(dt);autoKnoepfe();if(!fahren)rauchTakt(dt,null,false);tragBtnUpd();
     stadtTakt(dt,now);missionTakt(dt);
@@ -22121,7 +22585,7 @@ function loop(now){
       if(!_ic||_ic.style.display==="none"||!_ic.style.display){
         window._mapTip=true;
         try{if(!localStorage.getItem("th_maptip")){localStorage.setItem("th_maptip","1");
-          setTimeout(function(){hint("Tipp aufs Radar für die grosse Karte");},4000);}}catch(e){}}}
+          setTimeout(function(){hint("Oben links öffnest du dein Viertel");},4000);}}catch(e){}}}
     document.getElementById("emoteToggle").style.display=(running&&!buildMode&&!fahren)?"block":"none";
     if(!running||buildMode||fahren){document.getElementById("emoteBar").style.display="none";document.getElementById("emoteToggle").setAttribute("aria-expanded","false");}
     document.getElementById("micBtn").style.display=(running&&!buildMode&&!fahren&&MPs)?"block":"none";
@@ -22139,7 +22603,7 @@ function loop(now){
       window._thHbT=(window._thHbT||0)-dt; /* 🩹 Schwarm-P1: Keepalive alle 2s — der 6s-Watchdog in mp.js trennte idle Gäste */
       if(window._thHbT<=0){window._thHbT=2;netSend({t:"hb"});}}
     simTick+=dt;if(simTick>0.35){simTick=0;updHUD();if(!MPs||mpHost){checkAch();checkQuest();checkTeamQ();missCheck();rangPruef();orteCheck();}
-      if(MPs&&mpHost)netFast({t:"sims",ca:(fahren&&driveCar&&!DUELL.an?{x:driveCar.mesh.position.x,z:driveCar.mesh.position.z,r:carRot,vi:verkehr.indexOf(driveCar)}:null),a:sims.map(function(s){return {x:s.x,z:s.z,r:s.rot,p:s.pose,nd:s.needs,v:s.mesh.visible,w:s.weg?1:0};}),k:kinder.map(function(k){return {x:k.x,z:k.z,r:k.rot,b:k.baby,n:k.name};}),np:npcs.map(function(n){return {t:n.typ,x:n.x,z:n.z,r:n.rot};})});
+      if(MPs&&mpHost)netFast({t:"sims",ca:(fahren&&driveCar&&!DUELL.an?{x:driveCar.mesh.position.x,z:driveCar.mesh.position.z,r:carRot,vi:verkehr.indexOf(driveCar)}:null),a:sims.map(function(s){return {x:s.x,z:s.z,r:s.rot,et:s._gelH>2.35?1:0,p:s.pose,nd:s.needs,v:s.mesh.visible,w:s.weg?1:0};}),k:kinder.map(function(k){return {x:k.x,z:k.z,r:k.rot,b:k.baby,n:k.name};}),np:npcs.map(function(n){return {t:n.typ,x:n.x,z:n.z,r:n.rot};})});
       if(MPs&&mpHost){netTick++;if(netTick%8===0){netSend({t:"uhr",u:uhrzeit,d:tag});
         netSend({t:"love",v:liebe,ve:verlobt,he:verheiratet,sk:skills,ar:arbeiten,st:stats,ac:achDone});
         var wa9=furn.filter(function(f9){return f9.grow||f9.beet;}).map(function(f9){return {fid:f9.fid,w:f9.wachs||0};});
