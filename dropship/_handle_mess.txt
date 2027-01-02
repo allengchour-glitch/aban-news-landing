@@ -827,3 +827,4 @@ gid://shopify/Product/16615212155271	herren-armband-aus-edelstahl-und-leder-6399
 gid://shopify/Product/16648134361479	retro-pu-leder-rucksack-fur-manner-982464	rucksack-aus-kunstleder-im-vintage-look-982464	301
 gid://shopify/Product/16656672457095	herrenuhr-mit-lederarmband-und-schwarzem-ziffe-605800	herrenuhr-mit-wochentag-und-datum-acht-ausfuhrungen-605800	301
 gid://shopify/Product/16791955145095	herrenarmband-aus-leder-und-edelstahl-9e83b6	mehrreihiges-herrenarmband-mit-stahlplatte-9e83b6	301
+gid://shopify/Product/16743484457351	crossbody-tasche-aus-pu-leder-kaffee-grau-blau-4a22b2	umhangetasche-in-canvas-optik-26-28-cm-4a22b2	301

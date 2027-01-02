@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2027-01-02 00:16 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-31 16:27 UTC, Stand 2027-01-02 00:28 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **44'448**
-- Optionen mit englischen Werten (Kandidaten): 541
+- Produkte gesehen: **45'045**
+- Optionen mit englischen Werten (Kandidaten): 544
 - Optionen übersetzt: **3** · Werte übersetzt: **4**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 877
+- Werte mit unbekanntem Wort (unverändert): 880
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 14
 - übersprungen «kollision-nach-uebersetzung»: 2
