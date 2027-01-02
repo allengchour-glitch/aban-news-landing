@@ -1,3 +1,9 @@
+# 02.01.2027 · R570_20270102 · Chat-Nachtrag
+
+- SEO-KAUFWEG · [Sandalen 15505485365633](https://luxestyle.ch/fr/products/helle-sandalen-mit-zehenkappe-und-lochmuster-616900). Ja des Inhabers im Chat für die sieben französischen Übersetzungen der Frage 1 aus R569. Um 19.41 Uhr umgesetzt und auf Shopify sowie acht DE/FR-Seiten geprüft. [Abschluss](https://drive.google.com/file/d/1_BkaVhw-RRNasdozmAdN3rO4wwbQd568/view). Kein weiterer Schreibversuch. [Muse Runde 2](https://drive.google.com/file/d/1927WQrRRp4r4XKy9cJeFaqBxgcBlAN7A/view) prüft nur noch den dynamischen Wechsel am Handy. Kein Eingriff in DE, Beschreibung, SEO oder Varianten. Wirkung nach sieben abgeschlossenen Tagen im Tagesabruf frühestens am 10.01. prüfen.
+- VORLAUF · Bestehende tägliche 08/14/19-Uhr-Läufe bestätigt. Bis 09.01. keine Änderung der 39 Kanalbeiträge. Kamel am 07.01. 11 Uhr technisch geprüft, nicht terminiert. Historie über Metricool 6227837 wegen Anmeldung unvollständig. Kalenderrunde 2 offen. Kein dritter Auftrag, kein Ersatz. Erste bedingte Option bleibt T-Rex 03.01. um 11 Uhr nach vollständiger Gegenprobe.
+- R569 für Kaufziel und Tagesgrenzen erhalten. Keine Bestellabfrage in diesem Nachtrag. Nur strikt nach 2027-01-02T18:07:08Z im nächsten regulären Shoplauf fortsetzen. Vertretung, Rückgabe, Katalog und Master unverändert.
+
 # 02.01.2027 · R569_20270102_19H · Abendlauf
 
 [Abendbericht, Freigabefrage und Schnitt](https://drive.google.com/file/d/1uxUArGdHjI7DKX1wHpOKjM7FcanqCafy/view) · [Prüfmappe 42](https://drive.google.com/file/d/13fxSwNNKZElxc2I2JLpNrMKP4rk0mRwq/view) · [Muse zu Pinterest](https://drive.google.com/file/d/1qsfjpo0U2h1W6dfADBRvZBJNAyOLxBEm/view). Ergänzt R568. ChatGPT vertritt Claude bis 03.01.2027 um 21 Uhr Zürich exklusiv. Einmalige Rückgabe erst im letzten regulären Shoplauf davor. Keine parallele Bestellungskontrolle.
