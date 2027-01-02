@@ -1,0 +1,4 @@
+import {g} from '../../tk/g.mjs';const F='id title type url resourceId';const {menus}=await g(`{menus(first:30){nodes{handle items{${F} items{${F} items{${F} items{${F}}}}}}}}`);const M=menus.nodes.find(m=>m.handle==='main-menu');
+const H=u=>{const m=(u||'').match(/\/collections\/([^/?#]+)/);return m?decodeURIComponent(m[1]):null};const A=[];const lauf=(it,p)=>{for(const x of it||[]){A.push({h:H(x.url),t:x.title,p:[...p,x.title],k:x.items?.length||0,eltern:p});lauf(x.items,[...p,x.title])}};lauf(M.items,[]);
+const by={};for(const a of A)if(a.h)(by[a.h]??=[]).push(a);
+for(const [h,L] of Object.entries(by))if(L.length>1){const eltern=L.some(a=>L.some(b=>b!==a&&b.p.slice(0,a.p.length).join()===a.p.join()));console.log(eltern?'ELTERN':'mehrfach',h,'|',L.map(a=>a.p.join(' > ')+(a.k?` (${a.k})`:'')).join('  ||  '))}

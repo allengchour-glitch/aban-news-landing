@@ -1,0 +1,1 @@
+import {g} from '../../tk/g.mjs';for(const q of process.argv.slice(2)){const r=await g('query($q:String!){urlRedirects(first:50,query:$q){nodes{id path target}}}',{q});console.log('##',q);for(const n of r.urlRedirects.nodes)console.log('  ',n.id.split('/').pop(),n.path,'->',n.target)}
