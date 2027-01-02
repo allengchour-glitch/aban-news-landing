@@ -958,7 +958,7 @@ export function stadt(node,waehle){
  })
  function bild(t){
   requestAnimationFrame(bild)
-  if(!s||document.hidden||!hoch||!breite)return
+  if(!s||document.hidden||node.parentElement?.hidden||!hoch||!breite)return
   if(halt&&!kontakte.size&&t>=rueckkehr&&!start&&!feier)folgen()
   const dt=t-letzter,aktiv=(!halt&&(Math.abs(höhe-.9)>.001||Math.abs(zoom-zoomZiel)>.001))||!!feier||!!zahlung||Math.abs(entwicklung-wachstum)>.002||Math.abs(abend-lichtziel)>.002||!!effekt||fokus>.001||!!animation||Math.abs(ziel-winkel)>.001||finger
   if(!neu&&dt<(aktiv?14:spar?1000:start?45:60))return

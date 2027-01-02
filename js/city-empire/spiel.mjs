@@ -1,6 +1,6 @@
 import {freunde} from './freunde.mjs?v=64f446502a74'
 import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=0cc5ded2af13'
-import {stadt} from './stadt.mjs?v=5b053deb2b09'
+import {stadt} from './stadt.mjs?v=32002d71d73a'
 const $=id=>document.getElementById(id),fenster=document.querySelector('dialog')
 const rahmen=parent!==window&&new URLSearchParams(location.search).has('duo')
 const lesen=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
@@ -321,6 +321,11 @@ function gastspiel(id){
   if(platz)netz.send({art:'zurueck',id})
   zurStadt();meldung(titel+' konnte nicht starten. Eure Partie bleibt erhalten.')
  }
+ // Bei einem echten Fortschritt beginnt die Wartefrist für die nächste Phase.
+ function frist(){
+  clearTimeout(r.frist)
+  r.frist=setTimeout(fehler,110000)
+ }
  function laden(fertig){
   if(ausflug!==r||r.bereit)return
   const w=frame.contentWindow,N=w[global]
@@ -343,11 +348,14 @@ function gastspiel(id){
     netz[methode](...args,{art:'sprung',id,daten})
    }
   }
+  let anzahl=0
   function abgleich(){
-   if(ausflug!==r)return
+   if(ausflug!==r||!r.bereit||r.aktiv)return
+   if(N&&N.netz.leute.length>anzahl){anzahl=N.netz.leute.length;frist()}
    if(N&&!platz&&N.netz.phase==='lobby'&&N.netz.leute.length===namen.length)N.netz.los()
    const zahl=N?N.netz.aktiv()?namen.length:0:w.TischZahl?.()||0
    if(zahl===namen.length){
+    r.aktiv=true
     if(N)N.steht=false
     frame.style.visibility='visible'
     info.textContent=titel+' · '+zahl
@@ -355,7 +363,10 @@ function gastspiel(id){
     clearInterval(r.pruefen);clearTimeout(r.frist)
    }
   }
-  r.post=m=>{for(const fn of empfang)fn(m)}
+  r.post=m=>{
+   for(const fn of empfang)fn(m)
+   if(!r.aktiv)queueMicrotask(abgleich)
+  }
   r.empfang=m=>{
    const i=sitze.indexOf(m._von)
    if(i>0)r.post({...m,_von:i})
@@ -365,12 +376,14 @@ function gastspiel(id){
   },true)
   if(N)w.MP.host=w.MP.mehrHost=w.MP.joinMehr=()=>kanal
   if(N){
-   N.steht=false
+   // Die Sprungkarte wird erst sichtbar, wenn das Team feststeht.
+   N.steht=key==='jump'
    if(!N.P.aktiv())(N.P.neu||N.P.anlegen).call(N.P,name.slice(0,14),platz%4)
    if(platz)N.netz.betrete(netz.code)
    else N.netz.oeffne()
   }else w.KoopStart(kanal)
   r.bereit=true
+  frist()
   r.status('connected')
   r.pruefen=setInterval(abgleich,180)
   if(!platz)verteilen()
@@ -383,7 +396,7 @@ function gastspiel(id){
  frame.src='/'+pfad+'?duo=1'
  $('welt').hidden=true
  document.body.append(d);d.showModal()
- r.frist=setTimeout(fehler,110000)
+ frist()
 }
 window.addEventListener('message',e=>{
  if(ausflug&&e.source===ausflug.dialog.querySelector('iframe').contentWindow&&['mini-back','nochmal'].includes(e.data))ausflug.dialog.querySelector('button').click()
