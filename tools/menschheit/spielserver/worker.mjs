@@ -16,7 +16,7 @@ export default {
   if(app)url.pathname=url.pathname.slice(7)
   const pfad=url.pathname
   const o=req.headers.get('origin')
-  if(pfad==='/status'&&req.method==='GET')return antwort(200,'Menschheit 1',erlaubte.includes(o)?o:'','bb072b5c85dc')
+  if(pfad==='/status'&&req.method==='GET')return antwort(200,'Menschheit 1',erlaubte.includes(o)?o:'','92283a8fe75e')
   if(!erlaubte.includes(o))return antwort(403,'Herkunft')
   if(req.method==='OPTIONS')return antwort(200,'',o)
   const stadt=pfad.match(/^\/empire\/([a-f0-9]{32})(\/neu)?$/)
