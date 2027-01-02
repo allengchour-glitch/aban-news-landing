@@ -143,3 +143,42 @@ angefasst.
 Wirkung auf Käufe und Erstattungen. Ob die 23 Produkte mit einer Farbe ganz ohne Bild
 dasselbe Problem in milderer Form sind (dort zeigt die Seite das Titelbild, nicht ein
 falsches Farbfoto) — das wäre der nächste Schritt.
+
+---
+
+# Dritter Fund: eine Farbe ganz ohne Bild (2.1.2027)
+
+Dieselbe Messung zählt 23 Produkte, bei denen **eine Ausführung gar kein Variantenbild hat**,
+obwohl die anderen eines haben. Der Schaden ist milder als beim geteilten Bild (die Seite
+zeigt dann das Titelbild statt eines falschen Farbfotos), die Abhilfe dafür oft einfacher:
+das passende Foto liegt meist schon in der Galerie, nur hängt es an keiner Ausführung.
+
+**Alle 23 Galerien angesehen (183 Bilder). 15 Zuordnungen in 14 Produkten, LIVE:**
+Roll-Leine Grün · Kabelmuster-Pullover Schwarz · V-Neck-Camisole Weiss und Pink ·
+Strick-Cardigan Blau · Mink-Velvet-Cardigan Weiss und Blau · Steampunk-Halbmaske Schwarz ·
+Flaschenöffner Weiss · Digitaluhr Gelb · Nano-Spray Rosa · V-Face-Gerät Lavendel ·
+Shisha-Ventil Gelb · Polierstift Roségold · Glätteisen-Kamm Schwarz.
+Trockenlauf 15/15, Schreiblauf 15/15 (je Variante zurückgelesen), Gegenprobe 15/15.
+
+**9 nicht angefasst**, weil in der Galerie kein Foto der fehlenden Farbe liegt:
+Drifting-Rucksack (Schwarz), Zeitzonen-Uhr (Orange), Vintage-Cap (Schwarz), Hundeleine
+(Schwarz), Silikon-Tastatur (Schwarz), Thermo-Tasche (Grau), Bohrhilfe (Gelb),
+Color-Block-Pullover (Beige), Bleistiftspitzer (Blau).
+Bei Cardigan Khaki, Pullover Beige und Spitzer Blau wäre ein Kandidat da, aber **die Töne
+sind am Foto nicht sicher von Nachbarfarben zu trennen** (Beige gegen Khaki, Blau gegen eine
+Zweierpackung) — im Zweifel nichts ändern.
+
+## 🚨 Falle beim Zuordnen: der Variantentitel ist nicht der Farbname
+Beim Kabelmuster-Pullover heisst die Ausführung «Schwarz / Einheitsgrösse»: der Titel trägt
+**alle** Optionen. Ein Abgleich auf Gleichheit mit «Schwarz» findet nichts und bricht ab.
+Jetzt zählt auch ein Titel, der mit der Farbe und « / » beginnt.
+Gut, dass der Abgleich hart abbrach statt still nichts zu tun — ein stiller Skip hätte
+«15 ok» gemeldet und 14 Produkte nicht angefasst.
+
+## Die Wirkung der ersten Runde ist gemessen
+Derselbe Lauf, nach den 7 Korrekturen vom selben Tag: **«zwei Farben teilen ein Bild» 33 → 26.**
+Genau die 7. Die Messung und die Korrektur passen zusammen.
+**Eine Einschränkung:** der zweite Lauf meldete `vollstaendig: NEIN` (Produkte plus Varianten
+ergaben nicht genau die Objektzahl). Im Shop importiert eine andere Sitzung laufend; während
+eines Bulk-Laufs ändert sich der Katalog. Für eine Differenz von 7 ist das ohne Belang, für
+eine Vollzählung nicht: dort auf `vollstaendig: ja` bestehen.

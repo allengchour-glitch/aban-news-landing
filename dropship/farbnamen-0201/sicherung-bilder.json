@@ -40,5 +40,95 @@
   "farbe": "Gold",
   "medium": "gid://shopify/MediaImage/70354732351873",
   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2306963044303.jpg"
+ },
+ "gid://shopify/ProductVariant/67879963623815": {
+  "handle": "automatische-roll-leine-fur-hunde-5-meter-375488",
+  "farbe": "Grün",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/55929260671361": {
+  "handle": "kabelmuster-pullover-630200",
+  "farbe": "Schwarz / Einheitsgrösse",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/55876829020545": {
+  "handle": "v-neck-camisole-mit-ruschen-633500",
+  "farbe": "Weiss / Einheitsgrösse",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/55876828955009": {
+  "handle": "v-neck-camisole-mit-ruschen-633500",
+  "farbe": "Pink / Einheitsgrösse",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/55878994788737": {
+  "handle": "damen-strick-cardigan-mit-kapuze-loose-fit-625000",
+  "farbe": "Blau / Einheitsgrösse",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/55877417369985": {
+  "handle": "mink-velvet-cardigan-mit-totenkopfmuster-612300",
+  "farbe": "Weiss / Einheitsgrösse",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/55877417337217": {
+  "handle": "mink-velvet-cardigan-mit-totenkopfmuster-612300",
+  "farbe": "Blau / Einheitsgrösse",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/56053049590145": {
+  "handle": "steampunk-halbmaske-fur-maskenballe-408768",
+  "farbe": "Schwarz",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/56053592228225": {
+  "handle": "magnetischer-flaschenoffner-3-in-1-multi-tool-613300",
+  "farbe": "Weiss",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/56063901237633": {
+  "handle": "coole-leuchtende-wasserdichte-digitaluhr-626800",
+  "farbe": "Gelb",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/67879971324295": {
+  "handle": "nano-spray-hydrator-fur-gesicht-389376",
+  "farbe": "Rosa",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/67879968833927": {
+  "handle": "v-face-gerat-634100",
+  "farbe": "Lavendel / Violett",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/67880065794439": {
+  "handle": "shisha-ventil-rennversion-602100",
+  "farbe": "Gelb",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/67879982137735": {
+  "handle": "mini-polierstift-mit-lcd-display-944448",
+  "farbe": "Roségold",
+  "medium": null,
+  "url": ""
+ },
+ "gid://shopify/ProductVariant/56069935235457": {
+  "handle": "glatteisen-kamm-601500",
+  "farbe": "Schwarz",
+  "medium": null,
+  "url": ""
  }
 }
