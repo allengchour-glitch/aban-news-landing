@@ -178,7 +178,7 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 @media(prefers-reduced-motion:reduce){.album.play .polaroid{animation:none;opacity:1}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
-<link rel="stylesheet" href="/css/lebenspfad.css?v=1676a2875fb1">
+<link rel="stylesheet" href="/css/lebenspfad.css?v=8b0732a88cfa">
 <script src="/js/arcade.js?v=7fe4adfb03ea"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
@@ -351,7 +351,7 @@ window.LP_EVENTS=[[{"t":"Der neue Spielplatz","x":"Ein brandneuer Spielplatz wir
 (function(){if(!(window.THREE&&THREE.GLTFLoader))return;
   var _origLoad=THREE.GLTFLoader.prototype.load;
   THREE.GLTFLoader.prototype.load=function(url,onLoad,onProgress,onError){var self=this;
-    fetch(url,{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.arrayBuffer();})
+    fetch(THREE.GLTFLoader.klein?THREE.GLTFLoader.klein(url):url,{cache:"force-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.arrayBuffer();})
     .then(function(buf){self.parse(buf,url.slice(0,url.lastIndexOf("/")+1),onLoad,function(pe){if(onError)onError(pe);});})
     .catch(function(e){try{_origLoad.call(self,url,onLoad,onProgress,onError);}catch(e2){if(onError)onError(e2);}});
   };})();
@@ -1175,6 +1175,10 @@ var SKINTONES=[0xffd9b0,0xdba46e,0x9a6a42,0xf7e0c8,0x6a4632]; // erste 3 wie fr�
 var MESHY_CHARS=[{id:"hero",file:"anime_hero.glb",n:"🌟 Anime-Held"},{id:"warrior",file:"anime_warrior.glb",n:"⚔️ Kriegerin"},{id:"mage",file:"anime_mage.glb",n:"🪄 Magier"},{id:"ninja",file:"anime_ninja.glb",n:"🥷 Ninja"},{id:"schoolgirl",file:"anime_schoolgirl.glb",n:"🎀 Schülerin"},{id:"girl",file:"anime_girl.glb",n:"👧 Mädchen"},{id:"boy",file:"anime_boy.glb",n:"👦 Junge"},{id:"girl2",file:"anime_girl2.glb",n:"👱‍♀️ Mädchen B"},{id:"boy2",file:"anime_boy2.glb",n:"🧑 Junge B"}];
 function meshyIdx(id){for(var i=0;i<MESHY_CHARS.length;i++)if(MESHY_CHARS[i].id===id)return i;return -1;}
 function nextMeshy(cur,dir){var n=MESHY_CHARS.length,i=(cur==null)?-1:meshyIdx(cur);i=i+dir;if(i<-1)i=n-1;if(i>=n)i=-1;return i<0?null:MESHY_CHARS[i].id;}
+var _lpAG=null; /* Bewegungsdaten der Anime-Figuren (45 KB) einmal holen, erst wenn eine gebraucht wird; ohne sie bleibt alles wie zuvor */
+function lpAnimeGesten(ok){if(window.LPAnimeGesten)return ok(window.LPAnimeGesten);if(_lpAG){_lpAG.push(ok);return;}_lpAG=[ok];
+  var s=document.createElement("script");s.src="/js/lebenspfad/anime-gesten.js?v=67cc9f22febe";
+  s.onload=function(){var L=_lpAG;_lpAG=null;if(window.LPAnimeGesten)L.forEach(function(f){f(window.LPAnimeGesten);});};s.onerror=function(){_lpAG=null;};document.head.appendChild(s);}
 function mkMeshyPawn(color,cfg,onReady){var g=new THREE.Group();
   g.userData.ageScale=1;g.userData.ageScaleT=1;g.userData.headScale=1;g.userData.headScaleT=1;g.userData.headStoop=0;g.userData.headStoopT=0;g.userData.cfg=cfg;g.userData.blinkT=1e9;g.userData.meshy=true;
   var mi=meshyIdx(cfg.meshy),spec=mi>=0?MESHY_CHARS[mi]:MESHY_CHARS[0];
@@ -1235,6 +1239,9 @@ function mkMeshyPawn(color,cfg,onReady){var g=new THREE.Group();
     if(gl.animations&&gl.animations.length){var mx=new THREE.AnimationMixer(o);
       var acts={};for(var a=0;a<gl.animations.length;a++)acts[gl.animations[a].name.toLowerCase()]=mx.clipAction(gl.animations[a]);
       g.userData.gacts=acts; /* 🎬 idle/walk/run/attack — Umschalten uebernimmt meshyAnim() */
+      if(spec.id!=="boy2")lpAnimeGesten(function(A){var f=A.fuer(THREE,o,mx,spec.id);if(!f)return;
+        g.userData.geste=f;acts.idle=f("ruhe");
+        if(onReady&&g.userData.gmix){g.userData.gcur.stop();acts.idle.play();g.userData.gcur=acts.idle;mx.update(0.1);onReady();}}); /* Vorschau neu zeichnen, wenn die Bewegungen nach der Figur ankommen · 🎭 ruhig stehen statt Kampfstellung, jubeln, klatschen, winken … (bei Boy 2 sind die Arme mit dem Pulli verwachsen) */
       var st=acts.idle||acts[Object.keys(acts)[0]];
       if(st){st.play();g.userData.gcur=st;}
       mx.update(0.1);g.userData.gmix=mx;}
@@ -1424,11 +1431,12 @@ function cardRustle(){ // Seiten-Rascheln beim Karten-Flip (WebAudio-Rauschen, s
     src.connect(bp);bp.connect(ga);ga.connect(sfxDest()||actx.destination);src.start();
   }catch(e){}
 }
-function emote(i,kind){var pw=pawns[i];if(!pw)return;
+function lpTot(i){return !!(G&&G.players&&G.players[i]&&G.players[i].dead);}
+function emote(i,kind){var pw=pawns[i];if(!pw||lpTot(i))return;
   if(pw.userData.emote)lpEmoteReset(pw,i); // Geste wird abgelöst: Haltung und Mimik zuerst neutral
-  if(!pw.userData.limbs&&pw.userData.gacts&&kind==="jubel"){ /* 🎬 Anime: Sieger-Pose per attack-Clip */
-    pw.userData.emoteOnce=true;var ok=meshyAnimOnce(pw,"attack");
-    setTimeout(function(){pw.userData.emoteOnce=false;},ok?1400:300);}
+  if(!pw.userData.limbs&&pw.userData.gacts){var u=pw.userData,ac=u.geste&&u.geste(kind),nr=u.emoteNr=(u.emoteNr||0)+1,ok=false; /* 🎬 Anime: echte Bewegung, sonst Sieger-Pose per attack-Clip */
+    if(ac){u.gacts.geste=ac;ok=meshyAnimOnce(pw,"geste");}else if(kind==="jubel")ok=meshyAnimOnce(pw,"attack");
+    if(ok||kind==="jubel"){u.emoteOnce=true;setTimeout(function(){if(u.emoteNr===nr)u.emoteOnce=false;},ok?(ac?ac.getClip().duration*1000-250:1400):300);}} // die letzte Viertelsekunde blendet schon zurück
   pw.userData.emote={k:kind,t:0}; /* Gruppen-Bewegung (Huepfen/Lehnen/Wiegen/Drehen) laeuft fuer ALLE Figuren-Typen */}
 var MEET_BUBBLE={jubel:["❤️","🎉"],highfive:["🙌","✋"],umarmung:["🫂","💕"],kuss:["😘","❤️"],tanz:["💃","🎶"],wink:["👋","😊"]};
 function meetTogether(ai,bi,x,z,kind){ // 🤝 zwei Figuren treffen sich -> wenden sich einander zu & agieren gemeinsam
@@ -1457,7 +1465,7 @@ function meetDoChosen(kind){var m=window._lpMeet,el=document.getElementById("mee
    Rein optisch: liest den Spielstand nur, schreibt nie in G und zieht keinen Spiel-Zufall (eigener Math.random wie Konfetti). ===== */
 function lpSm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
 function lpEmoteReset(pw,i){var u=pw.userData,L=u.limbs;u.eyeMood=1;u.mouthX=1;u.mouthY=1;u.headNod=0;u.headTilt=0;u.headYaw=undefined;u.upLean=0;u.upTwist=0;
-  if(G&&G.players&&G.players[i]&&G.players[i].dead)return;pw.rotation.x=0;pw.rotation.z=0;
+  if(lpTot(i))return;pw.rotation.x=0;pw.rotation.z=0;
   if(L&&L.la){L.la.rotation.x=0;L.ra.rotation.x=0;L.la.rotation.z=0;L.ra.rotation.z=0;}if(L&&L.le){L.le.rotation.z=0;L.re.rotation.z=0;}}
 var lpPuffTex=null;
 function lpPuff(x,y,z,hex,size,life,vx,vz){if(!OPT.motion||confs.length>240)return; // weiches Staubwölkchen
@@ -1496,11 +1504,12 @@ function updIdleActs(dt){if(!OPT.motion||!G||!G.players)return;if(!_lpCardEl)_lp
     if(i===G.turn&&cardOn){u.thinkT=(u.thinkT===undefined?0.9:u.thinkT)-dt;if(u.thinkT<=0){u.thinkT=4.2+Math.random()*2.5;emote(i,"denken");}continue;}
     u.thinkT=undefined;
     u.idleAct=(u.idleAct===undefined?5+Math.random()*9:u.idleAct)-dt;if(u.idleAct>0)continue;u.idleAct=8+Math.random()*10;
-    if(!(u.limbs&&u.limbs.lk&&u.upper))continue;
+    if(!(u.limbs&&u.limbs.lk&&u.upper)){if(u.geste)emote(i,"strecken");continue;}
     var st=u.ageStage|0,pool=st===0?["huepfer","umschauen","huepfer","strecken"]:st===3?["strecken","umschauen","uhr"]:["strecken","uhr","umschauen"];
     emote(i,pool[(Math.random()*pool.length)|0]);}}
 function updEmotes(dt){ /* Limb-sicher: Gruppen-Bewegung fuer ALLE Figuren, Arm-Posen nur wenn Limbs da (Toon) */
   for(var i=0;i<pawns.length;i++){var pw=pawns[i],e=pw.userData.emote;if(!e)continue;
+    if(lpTot(i)){pw.userData.emote=null;continue;} // ⚰️ wer gestorben ist, bleibt liegen: das Ende einer Geste stellte ihn sonst wieder auf
     if(e.hold!==undefined)e.t=e.hold;else e.t+=dt;var L=pw.userData.limbs,baseY=pawnStand(i),E=(L&&L.le)?L:null,u=pw.userData,fin=(function(pw,i,baseY){return function(){lpEmoteReset(pw,i);pw.position.y=baseY;pw.userData.emote=null;};})(pw,i,baseY);
     var elb=function(a,b,z){if(E){E.le.rotation.x=a;E.re.rotation.x=b===undefined?a:b;E.le.rotation.z=0;E.re.rotation.z=z||0;}}; // Ellbogen der eigenen Figuren
     if(e.k==="jubel"){ // Arme hoch + Hüpfer
@@ -1594,7 +1603,8 @@ function updEmotes(dt){ /* Limb-sicher: Gruppen-Bewegung fuer ALLE Figuren, Arm-
       pw.rotation.y+=dt*2.4;pw.rotation.z=Math.sin(e.t*4)*0.14;pw.position.y=baseY+(Math.abs(Math.sin(e.t*3))*0.16);
       if(L){L.la.rotation.x=-1.4;L.ra.rotation.x=-1.4;}elb(-0.9);
       if((e.hb|0)!==((e.t*2)|0)){e.hb=(e.t*2)|0;hearts(pw.position.x,pw.position.z);}
-      if(e.t>3.6){pw.rotation.z=0;pw.position.y=baseY+(0);if(L){L.la.rotation.x=0;L.ra.rotation.x=0;}pw.userData.emote=null;}}}}
+      if(e.t>3.6){pw.rotation.z=0;pw.position.y=baseY+(0);if(L){L.la.rotation.x=0;L.ra.rotation.x=0;}pw.userData.emote=null;}}
+    if(u.gcur&&u.gacts&&u.gcur===u.gacts.geste&&/^(tanz|trauer|wink|faust)$/.test(e.k)){pw.rotation.x=pw.rotation.z=0;pw.position.y=baseY;}}} // 🎬 Anime mit echter Bewegung: nicht zusätzlich kippen und hüpfen
 function animLife(pw,dt,moving){ // Blinzeln + Kopf immer, unabhängig vom Emote
   // Alters-Tween (weiches Wachsen am Geburtstag; bei OPT.motion aus -> fast sofort)
   var u=pw.userData,ak=Math.min(1,dt*(OPT.motion?4:24));
@@ -1639,6 +1649,7 @@ function meshyAnimOnce(pw,name){ /* Clip einmal spielen (z.B. attack als Jubel),
   pw.userData.gcur=a;
   var onF=function(e){if(e.action!==a)return;mx.removeEventListener("finished",onF);
     if(pw.userData.gcur===a)meshyAnim(pw,"idle");};
+  if(pw.userData.onF)mx.removeEventListener("finished",pw.userData.onF);pw.userData.onF=onF; // abgelöste Geste: ihr Zuhörer geht mit
   mx.addEventListener("finished",onF);
   return true;}
 // 🚶 Menschlicher Bewegungsablauf der eigenen Figuren (rein optisch, kein Spielzustand):
@@ -1688,7 +1699,7 @@ function animHuman(pw,moving,dt,dist,emoting){
 }
 function animWalk(pw,moving,dt,dist){
   if(pw.userData.gmix)pw.userData.gmix.update(dt); // 🎌 Meshy-GLB-Animation
-  if(pw.userData.gacts&&!pw.userData.emoteOnce)meshyAnim(pw,moving?"run":"idle"); /* rennen beim Ziehen, sonst idle */
+  if(pw.userData.gacts&&(moving||!pw.userData.emoteOnce))meshyAnim(pw,moving?"run":"idle"); /* rennen beim Ziehen, sonst idle */
   animLife(pw,dt,moving);
   var L=pw.userData.limbs,human=!!(L&&L.lk&&pw.userData.upper);
   if(pw.userData.emote){if(human)animHuman(pw,false,dt,0,true);return;} // Emote hat Vorrang: Beine/Oberkörper kommen zur Ruhe, Arme gehören dem Emote
@@ -2710,7 +2721,7 @@ function updIdleLife(dt){
       if(pj.userData.emote)continue;
       var dx=pi.position.x-pj.position.x,dz=pi.position.z-pj.position.z;
       if(dx*dx+dz*dz<40){ // nah beieinander -> gegenseitiges Winken
-        emote(i,"wink");emote(j,"wink");
+        emote(i,"wink");emote(j,"wink");_idleTmr=16+Math.random()*14; // einmal grüssen, nicht alle zwei Sekunden
         if(!muted&&OPT.sfx)beep(720,.06,"sine",.02);
         return;}}}}
 // ===================== 🌬️ Deko-Regungen: Windrad dreht · Fahne weht (dezent, an Stationen) =====================

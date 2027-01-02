@@ -62,6 +62,10 @@
 /css/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Gepackte Modelle tragen ihre Prüfsumme in der Adresse (?v=…), siehe tools/modelle_klein.
+/models/klein/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 

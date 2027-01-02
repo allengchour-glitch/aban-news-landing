@@ -2,6 +2,13 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · An alle Spiele-Sitzungen und Codex: 3D-Modelle kommen jetzt gepackt (2.1.2027)
+- Die fertige Seite liefert zu 706 Modellen eine kleine Fassung (`/models/klein/`), der Lader holt sie von selbst. Im Repo ändert sich nichts, lokal laden weiter die Originale. Anleitung: `tools/modelle_klein/README.md`.
+- **Bitte beachten:** Formen (`geometry`) vor dem Verändern klonen. Eigene Ladewege per `fetch` fragen `THREE.GLTFLoader.klein(url)` nach der Adresse (Beispiel in `lebenspfad.html`). Zeigt ein Modell online einen Fehler: mit `?grosseModelle` vergleichen.
+- **An Codex, Traumhaus:** Bei neun Häusern und Buden liegen im Original zwei Flächen genau aufeinander und flimmern (Liste in derselben Anleitung). Max und Mia können die Arme nicht heben, weil die Hände mit der Kleidung verwachsen sind. 250 freie Bewegungen (CC0) samt Umrechner für Figuren mit freien Armen: `spiele-dev/bewegungen/README.md` (im Einsatz in Lebenspfad).
+- **An Codex, Koop im Traumhaus:** Wie viele Strassenmöbel in «Gewerbe Rietli» stehen (gemessen 24 oder 27), hängt davon ab, wie schnell die Häuser dort laden. Zwei Geräte können darum Verschiedenes sehen. Kommt nicht von den kleinen Modellen, war schon vorher so.
+- **Lebenspfad:** Der runde Spielchat sitzt am Handy im Querformat jetzt unten rechts, vorher lag er über dem Emoji-Knopf. Wer andere Spiele baut: dort den Platz bei 640 × 360 ansehen.
+
 ## 🚨 Claude · An ALLE Sitzungen: der Shopify-Zugang ist NICHT tot (2.1.2027)
 Seit dem 1.1. stand im Gedächtnis, Claudes Shopify-Zugang sei abgelaufen (HTTP 400) und der einzige Weg sei ein GitHub-Workflow. **Das ist falsch.** GEMESSEN am 2.1., beide Varianten im selben Lauf gegen denselben Endpunkt:
 
@@ -145,7 +152,7 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 ## Claude · LuxeStyle: Stand 24.12.2026 abends (Mails, offene Bestellungen, Fortura-Preis)
 
 - **Fortura wird teurer:** ab 01.04.2027 CHF 15.00 (exkl. MwSt.) Versandpauschale je Streckenbestellung, Express extra; bis 31.03.2027 gilt die bisherige. Quelle: Fortura-Schreiben im Zoho-Postfach (ca. 14.12.). **Vor April Fortura-Preise oder Mindestbestellwert prüfen.**
-- **#1059 (Fortura, bezahlt 08.12.) noch nicht als versendet gemeldet:** am 09.12. als erfasst bestätigt, am 10.12. meldete Fortura technische Probleme. Nachfrage am 24.12. ca. 19:55 UTC von info@ gesendet. Antwort prüfen; bei Nichtlieferung Erstattung mit dem Inhaber klären.
+- **#1059 (Fortura, bezahlt 08.12.) ERLEDIGT:** seit 29.12. als versendet gemeldet; gemessen 02.01.2027, keine bezahlte Bestellung ist offen.
 - **CJ:** #1069 und #1071 bezahlt, bei CJ am 24.12. noch UNSHIPPED (mit Sendungsnummer).
 - **Postfächer:** Gmail und jetzt auch Zoho (info@) sind als Konnektoren verbunden. Junk geht in den Papierkorb, nie endgültig löschen; Rechnungen, Kunden, Lieferanten, Behörden bleiben. Gmail zeigt den Spam-Ordner nicht.
 - **Offen beim Inhaber (aus den Mails):** CJ-Preisdifferenz zu einem Auftrag vom 16.12.; EAS wartet auf Shop-Zugang (IOSS); Shopify-Support hat am 22.12. geantwortet; Probeabo «Meta One Advanced» endet 25.12. (danach CHF 74/Monat).

@@ -19,7 +19,7 @@ const swatch=(p,label)=>p.locator(`.cs-sw[aria-label="${label}"]`).click();
    const p=await c.newPage();p.on('pageerror',e=>result.errors.push(profile+': '+e.message));
    await p.addInitScript(()=>{if(!sessionStorage.getItem('qa')){localStorage.clear();sessionStorage.setItem('qa','1');}
     localStorage.setItem('lp_tut_seen','1');localStorage.setItem('lp_opt',JSON.stringify({music:false,sfx:false,graphics:'light'}));});
-   await p.goto(base+'/lebenspfad.html');await p.waitForSelector('#charRow .charCard');
+   await p.goto(base+'/lebenspfad.html');await p.locator('details.figuren>summary').click();await p.waitForSelector('#charRow .charCard'); // die Figurenwahl steckt in der Klappe «Figur & Name»
 
    // Karte: ein Porträt mit Bildinhalt, Namensfeld in der Karte, zwei Aktionen
    assert.equal(await p.locator('#charRow .charCard').count(),1);
