@@ -1,0 +1,49 @@
+name: Produkte nach Handle lesen
+
+# Liest beliebige Shop-Produkte nach Handle: Titel, Status, Kategorie, Tags, Ausfuehrungen mit
+# SKU, Preis, Bestand und CJ-Nummer. NUR LESEND - keine Mutation, keine Aenderung am Shop.
+# Gebaut am 2.1.2027, weil der Shop die Abrufe der Sitzung dauerhaft mit HTTP 429
+# (local_rate_limited) drosselt und Produktdaten sonst aus einer Sitzung unerreichbar sind.
+# KEIN Zeitplan: laeuft nur, wenn jemand ihn von Hand startet.
+# Skript: dropship/produkt-lesen-0201/lesen.mjs · Doku: dropship/produkt-lesen-0201/README.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      handles:
+        description: 'Handles, mit Komma oder Zeilenumbruch getrennt'
+        default: ''
+      datei:
+        description: 'Statt dessen eine Datei im Repo, eine Zeile je Handle'
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produkt-lesen-0201
+  cancel-in-progress: false
+
+jobs:
+  lesen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dropship/produkt-lesen-0201
+            dropship/cj-wache
+            automation/lib
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Produkte lesen
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          HANDLES: ${{ inputs.handles }}
+          DATEI: ${{ inputs.datei }}
+        run: node dropship/produkt-lesen-0201/lesen.mjs
