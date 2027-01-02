@@ -30,6 +30,29 @@ export const MAX_BESCHREIBUNG = 155;
 // vervielfacht wird.
 const KLAR_ENGLISCH = /(^|[^a-zäöüß])(and|with|without|from|only|small|medium|large|blanket|nap|wireless|handle|gentleman|black|white|red|blue|green|yellow|grey|gray|brown|purple|colou?r|size|sleeve|leather|cotton|silk|wool|lace|women|woman|men|ladies|lady|girl|boy|kids|gift|shell|frame|ordinary|plastic|steel|packaging|insole|friday|deal)(?![a-zäöüß])/gi;
 
+// Ein Eigenname in Anfuehrungszeichen ist der Name des Produkts oder der Aufdruck darauf,
+// kein unuebersetzter Lieferantentitel: «Lidschatten-Palette «Red Fox»», «Sticker «Good Vibes
+// Only»», «Halsband «Green Peacock»». Der Wortwaechter darf ihn nicht als englischen Rest
+// werten — das sagt sein eigener Kommentar oben seit jeher zu («beurteilt keine Eigennamen»),
+// er tat es aber bis 2.1.2027 doch und hielt dadurch 21 Produkte ohne Grund vom SEO ab.
+const ANFUEHRUNG = /«[^»]*»|»[^«]*«|"[^"]*"|„[^“"]*[“"]|“[^”]*”|'[^']*'|'[^']*'/g;
+
+/** Spannen der Eigennamen-Zonen, aber nur wenn ausserhalb ueberhaupt noch Titel steht. */
+function eigennamenZonen(titel) {
+  const zonen = [...titel.matchAll(ANFUEHRUNG)].map((m) => [m.index, m.index + m[0].length]);
+  if (!zonen.length) return [];
+  // Ein Titel, der praktisch nur aus dem Zitat besteht, darf sich nicht selbst freisprechen:
+  // sonst genuegte es, einen englischen Lieferantentitel in Anfuehrungszeichen zu setzen.
+  let ausserhalb = titel;
+  for (const [a, b] of [...zonen].reverse()) ausserhalb = ausserhalb.slice(0, a) + ' ' + ausserhalb.slice(b);
+  const woerter = ausserhalb.split(/[^A-Za-zÄÖÜäöüß]+/).filter((w) => w.length >= 3);
+  return woerter.length >= 2 ? zonen : [];
+}
+
+function inZone(i, zonen) {
+  return zonen.some(([a, b]) => i >= a && i < b);
+}
+
 /**
  * Findet einen klaren englischen Rest in einem angeblich deutschen Produkttitel.
  *
@@ -42,7 +65,11 @@ const KLAR_ENGLISCH = /(^|[^a-zäöüß])(and|with|without|from|only|small|mediu
 export function titelDeutschGenug(roh) {
   const titel = String(roh || '').trim();
   if (!titel) return { ok: false, treffer: [] };
-  const treffer = [...titel.matchAll(KLAR_ENGLISCH)].map((m) => m[2].toLowerCase());
+  const zonen = eigennamenZonen(titel);
+  const treffer = [...titel.matchAll(KLAR_ENGLISCH)]
+    // Der Treffer beginnt nach der Gruppe 1 (dem Zeichen davor).
+    .filter((m) => !inZone(m.index + m[1].length, zonen))
+    .map((m) => m[2].toLowerCase());
   return { ok: treffer.length === 0, treffer: [...new Set(treffer)] };
 }
 

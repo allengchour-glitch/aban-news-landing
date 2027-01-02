@@ -136,5 +136,35 @@ for (const titel of [
 }
 pruef('leerer Titel ist keine Grundlage für automatisches SEO', titelDeutschGenug('  ').ok === false);
 
+// --- Eigennamen in Anfuehrungszeichen (2.1.2027) -------------------------------------------
+// GEGENPROBE IN BEIDE RICHTUNGEN: ein Eigenname darf nicht blockieren, ein echter englischer
+// Lieferantentitel muss weiter blockieren — auch wenn jemand ihn in Anfuehrungszeichen setzt.
+for (const titel of [
+  'Lidschatten-Palette «Red Fox»',
+  'Sticker «Good Vibes Only» · 1 Stueck',
+  'Halsband & Leine Set «Green Peacock»',
+  'Hundehalsband "Purple Flower" mit Metallschnalle',
+  'Vater-Tochter-Shirt «Just a dad who loves his girl»',
+  'Peruecke mit Zoepfen «Dark Girl», schwarz',
+]) {
+  pruef(`Eigenname blockiert das SEO nicht: ${titel}`,
+    titelDeutschGenug(titel).ok === true, JSON.stringify(titelDeutschGenug(titel)));
+}
+for (const titel of [
+  'Multicolor Tan Red Matte Pearl Blush Tray',
+  'Pure Color Outdoor Kleine Tasche',
+  '"Wireless Charger With Cotton Handle"',           // Titel besteht nur aus dem Zitat
+  '«Blanket With Nap And Leather Handle»',           // derselbe Versuch mit deutschen Zeichen
+  'Red Fox Lidschatten-Palette «Red Fox»',           // Treffer steht AUCH ausserhalb
+  'Pullover «Red»',                                  // zu wenig Titel ausserhalb des Zitats
+]) {
+  pruef(`englischer Rest blockiert weiterhin: ${titel}`,
+    titelDeutschGenug(titel).ok === false, JSON.stringify(titelDeutschGenug(titel)));
+}
+pruef('der gemeldete Treffer kommt von ausserhalb des Zitats',
+  JSON.stringify(titelDeutschGenug('Red Fox Lidschatten «Blue Petals»').treffer) === '["red"]',
+  JSON.stringify(titelDeutschGenug('Red Fox Lidschatten «Blue Petals»')));
+
+
 console.log(fehler ? `\n${fehler} FEHLER` : '\nalle Tests gruen');
 process.exit(fehler ? 1 : 0);

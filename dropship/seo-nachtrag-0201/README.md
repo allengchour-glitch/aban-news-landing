@@ -77,3 +77,63 @@ vervielfachen. Das gehört einzeln geprüft, mit Blick auf jeden Titel.
 ## Rücknahme
 Es gibt keine, und sie wäre auch sinnlos: vorher stand an diesen Stellen **nichts**.
 Ein einzelnes Produkt setzt man über den Shopify-Admin zurück.
+
+---
+
+# Nachtrag: der Wächter hielt 21 Produkte wegen eines Eigennamens zurück
+
+`titelDeutschGenug()` sagt in seinem eigenen Kommentar zu, **keine Eigennamen zu beurteilen** —
+tat es aber doch. Ein Produktname oder ein Aufdruck in Anführungszeichen galt als englischer
+Rest:
+
+| Titel | blockiert wegen |
+|---|---|
+| Lidschatten-Palette «Red Fox» | red |
+| Sticker «Good Vibes Only» · 1 Stück | only |
+| Halsband & Leine Set «Green Peacock» | green |
+| Vater-Tochter-T-Shirt «Just a dad who loves his girl» | girl |
+| Perücke mit Zöpfen «Dark Girl», schwarz | girl |
+
+## Die Regel
+Treffer **innerhalb** von Anführungszeichen zählen nicht (`«»`, `""`, `„“`, `''`).
+**Aber nur, wenn ausserhalb des Zitats noch mindestens zwei Wörter stehen** — sonst könnte
+man jeden englischen Lieferantentitel durch Anführungszeichen freisprechen.
+«Pullover «Red»» bleibt darum blockiert, «Perücke mit Zöpfen «Dark Girl», schwarz» nicht.
+
+## GEMESSEN
+| | vorher | nachher |
+|---|---:|---:|
+| vom Wächter blockiert | 225 | **204** |
+| davon ohne Google-Titel | — | 2 → **0 geschrieben** |
+
+21 Titel sind frei; bei 19 davon stand der Google-Titel schon, 2 fehlten und wurden gesetzt.
+Katalog danach: **0 offen**, vollständig gelesen.
+
+## Tests und Mutationsprobe
+13 neue Prüfungen in `automation/lib/seo_titel_test.mjs`, **Gegenprobe in beide Richtungen**:
+sechs Eigennamen müssen durchgehen, sechs echte englische Titel müssen weiter blockieren —
+darunter zwei Versuche, einen Lieferantentitel durch Anführungszeichen freizusprechen.
+
+**Mutationsprobe 4 von 6**, und die zwei Überlebenden sind **nachweislich äquivalent**:
+beide verschieben eine Zonengrenze um ein Zeichen (`m.index` statt `m.index + m[1].length`,
+`i > a` statt `i >= a`). Über **alle 225** echten blockierten Titel gerechnet ändert keine der
+beiden Varianten an einem einzigen Titel etwas — ein Anführungszeichen ist nie ein Buchstabe,
+also kann ein Wortanfang nie genau auf der Zonengrenze liegen.
+→ **Lehre: einen überlebenden Mutanten erst an echten Daten nachrechnen, bevor man ein
+Testloch annimmt.** Sonst baut man eine Prüfung für einen Fall, den es nicht geben kann.
+
+## 🛑 Nicht angefasst: 204 Titel mit etablierten Fachbegriffen — Entscheid offen
+wireless 74 · color 55 · size 43 · red 7 · girl 7 · gentleman 5 · lady 4 · boy 4.
+Viele sind von Hand auf Deutsch geschriebene Titel, in denen ein englischer Fachbegriff steckt:
+
+> «Wireless-Charger «QiFast» · kabellos laden» · «Herren Plus-Size Fleece-Jacke mit Revers» ·
+> «Strick-Cardigan im Color-Block-Design» · «Baby-Strampler Gentleman Kurzärmlig»
+
+Ob «Wireless-Ladestation», «Plus-Size» und «Color-Block» im Schweizer Handel als deutsche
+Produkttitel gelten, ist **eine Marktfrage, keine Messung** — und ein Beleg war hier nicht zu
+holen (das Rechercheguthaben war leer). Eine Meinung von mir reicht nicht, um einen
+Fail-closed-Wächter zu lockern, der auch die **Importsperre** speist
+(`automation/lib/cj_import_guard.mjs`).
+Dort liegen echte Fälle daneben, die wirklich englisch sind: «Multicolor Tan Red Matte Pearl
+Blush Tray», «Pure Color Outdoor Kleine Tasche», «Positionierendes Print-Kleid ohne Ärmel».
+**Vorschlag: erst diese wenigen Titel von Hand eindeutschen, dann neu zählen.**
