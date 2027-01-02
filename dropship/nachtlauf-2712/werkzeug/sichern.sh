@@ -225,5 +225,11 @@ for f in va54 va55 va56 va57 va58; do [ -f $f.json ] && python3 -c "import json,
 cp modetext.mjs sachtext.mjs lobrest.mjs varbilder.mjs bilderblatt.py optz.mjs hl/fakten.mjs hl/rs_bau.py hl/st_pr.py $Z/werkzeug/mode/
 for f in rs0_mt.json rs1_mt.json st0_st.json st1_st.json st2_st.json rs_on.json rs_eb.json rs2_eb.json bw55.json bw56.json rs0_tp.json rs1_tp.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in va58 va59; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
+# Ergaenzung 02.01. gegen 07:10 Zuerich: 1 106 Artikel mit nichtssagendem Namen (Mode, Schuhe, Taschen, Uhren, Tiere, Kissen)
+cp kopfteil.mjs cjfarb.mjs varstapel.py modetext.mjs sachtext.mjs lobrest.mjs hl/sw_bau.py hl/st_pr.py hl/um_plan.py hl/swmat.mjs hl/swblatt.sh hl/vimg.mjs hl/tagsvon.mjs hl/lederpruef.mjs $Z/werkzeug/mode/; cp hl/st_u.py hl/uhrfakt.py $Z/werkzeug/uhren/
+cp hl/bulkopt.mjs hl/kurz.py hl/schwach.py $Z/werkzeug/ohneplatz/; gzip -9 -n -c hl/sw_namen.txt > $Z/listen/sw_namen.txt.gz; gzip -9 -n -c hl/st_d.py > $Z/listen/sw_st_d.py.gz
+for f in sw0_mt.json sw1_st.json sw2_st.json sw3_st.json sw_on.json sw_on2.json sw_eb.json sw_bw.json mr3.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in sw_tg sw_um_plan sw_ru sw_zur; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+for f in va60; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

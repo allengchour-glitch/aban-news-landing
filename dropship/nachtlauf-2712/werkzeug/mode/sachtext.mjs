@@ -1,6 +1,6 @@
 // Name nach dem Foto, Werbesätze aus dem Text: node sachtext.mjs liste.json (LIVE=1) ; [{h,t?,zus?,w?,typ?,tplus?,tminus?,ers?:[[alt,neu]]}]
 // Streicht Sätze und Aufzählungspunkte, die nur loben, und Lobwörter vor Hauptwörtern. Stellt den neuen Namen als ersten Satz voran. Sichert nach klein-vorher.jsonl.
-import {g} from '../tk/g.mjs';import {readFileSync,appendFileSync} from 'fs';
+import {g} from '../tk/g.mjs';import {readFileSync,appendFileSync} from 'fs';import {kopfteil} from './kopfteil.mjs';
 const LIVE=process.env.LIVE==='1',ZEIG=+(process.env.ZEIG||0);const J=JSON.parse(readFileSync(process.argv[2],'utf8'));const st={ok:0,gleich:0,fehler:0,fehlt:0,saetzeWeg:0,punkteWeg:0};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const kz=(s,n)=>{s=s.trim();if(s.length<=n)return s;s=s.slice(0,n);return s.slice(0,s.lastIndexOf(' ')).replace(/[ ,;:.–-]+$/,'')+'.'};
 const ADJ='(?:elegant|stilvoll|hochwertig|vielseitig|raffiniert|trendig|zeitlos|einzigartig|stylish|stylisch|attraktiv|charmant|perfekt|ideal|luxuriös|exklusiv|ansprechend|hübsch|geschmackvoll|bezaubernd|modisch|erstklassig|premium|edl|wunderschön|niedlich|süss|liebevoll|aussergewöhnlich|beeindruckend|hervorragend|optimal|unverzichtbar|robust und langlebig|funktional|praktisch|innovativ)(?:er|es|e|en|em)?';
@@ -10,7 +10,7 @@ const putzW=s=>{for(let k=0;k<3;k++)s=s.replace(new RegExp('(^|[\\s(„«])'+ADJ
 function saetze(t,alt){const S=t.replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ„«0-9])/);const B=[];for(const x of S){const f=FAKT.test(x),l=LOBSATZ.test(x);if(l&&!f||x.length<12&&!/\d/.test(x)){st.saetzeWeg++;continue}if(l&&(x.match(new RegExp(LOBSATZ.source,'gi'))||[]).length>=2&&!/\d/.test(x)){st.saetzeWeg++;continue}B.push(putzW(x))}return B}
 let n=0;await Promise.all([0,1,2].map(async()=>{while(n<J.length){const j=J[n++];try{
  const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id handle title status productType tags descriptionHtml seo{title description} options{id name optionValues{id name}} translations(locale:"fr"){key value}}}',{h:j.h});if(!p){st.fehlt++;console.log('FEHLT',j.h);continue}
- const t=j.t||p.title;let d=p.descriptionHtml;const e=d.search(/<h[2-4]|<ul|<div|<!--|<table/);const kopf=e<0?d:d.slice(0,e);let rest=e<0?'':d.slice(e);
+ const t=j.t||p.title;let d=p.descriptionHtml;let [kopf,hinweis,rest]=kopfteil(d,j.ohne?new RegExp(j.ohne,'i'):null);if(!j.zus)hinweis='';
  const roh=kopf.replace(/<\/p>/g,' ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();let B=j.zus?[]:saetze(roh,p.title);
  const f=p.options.find(o=>/^(farbe|motiv|muster|modell|ausführung|variante)$/i.test(o.name)),fw=f?f.optionValues.map(v=>j.w?.[f.name]?.[v.name]||v.name):[];
  let a=t+(j.zus?'. '+j.zus.replace(/\.$/,''):'')+'.';const ganz=fw.length>1&&fw.length<=6&&fw.every(v=>!v.includes(',')&&v.length<30&&!/^(modell|muster|stil|typ|[a-z0-9]{1,3}$)/i.test(v));if(ganz&&!B.some(x=>fw.every(v=>x.includes(v))))B.push(`${f.name==='Farbe'?'Farben':'Zur Wahl'}: ${fw.join(', ')}.`);
@@ -18,7 +18,7 @@ let n=0;await Promise.all([0,1,2].map(async()=>{while(n<J.length){const j=J[n++]
  rest=rest.replace(/<li>([\s\S]*?)<\/li>\s*/g,(m,x)=>{const o=x.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();if(LOBSATZ.test(o)&&!FAKT.test(o)||/^(vielseitig|ideal|perfekt|einzigartig)/i.test(o)&&!/\d/.test(o)){st.punkteWeg++;return ''}const y=putzW(o);if(/^(?:[\wäöüÄÖÜß-]+ ){0,2}(?:design|stil|look|optik|style|trendelement)$/i.test(y)||/trendelement|mid-length|^stil:/i.test(y)){st.punkteWeg++;return ''}return y===o?m:`<li>${esc(y)}</li>\n`}).replace(/<h3>[^<]*<\/h3>\s*<ul>\s*<\/ul>\s*/g,'');
  if(j.p){const ul=`<ul>\n${j.p.map(x=>`<li>${esc(x)}</li>`).join('\n')}\n</ul>`;rest=/<ul>[\s\S]*?<\/ul>/.test(rest)?rest.replace(/<ul>[\s\S]*?<\/ul>/,()=>ul):ul+rest}
  for(const [x,y] of j.ers||[]){rest=rest.split(x).join(y);a=a.split(x).join(y)}
- d=`<p>${esc(a)}</p>`+rest;if(ZEIG&&st.ok<ZEIG)console.log('---',p.title,'\nALT',roh.slice(0,420),'\nNEU',a.slice(0,520),'\nPUNKTE',[...rest.matchAll(/<li>(.*?)<\/li>/g)].map(x=>x[1].replace(/<[^>]+>/g,'')).join(' | ').slice(0,400));
+ d=`<p>${esc(a)}</p>`+hinweis+rest;if(ZEIG&&st.ok<ZEIG)console.log('---',p.title,'\nALT',roh.slice(0,420),'\nNEU',a.slice(0,520),'\nPUNKTE',[...rest.matchAll(/<li>(.*?)<\/li>/g)].map(x=>x[1].replace(/<[^>]+>/g,'')).join(' | ').slice(0,400));
  const i={id:p.id,title:t,descriptionHtml:d,seo:{title:t+' | LuxeStyle CH',description:kz(a+' 30 Tage Rückgabe, ab CHF 50 ohne Versandkosten.',158)}};if(j.typ)i.productType=j.typ;if(j.tplus||j.tminus)i.tags=[...new Set([...p.tags.filter(x=>!(j.tminus||[]).includes(x)),...(j.tplus||[])])];
  if(!LIVE){st.ok++;continue}
  appendFileSync('klein-vorher.jsonl',JSON.stringify(p)+'\n');const r=(await g('mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{title} userErrors{message}}}',{p:i})).productUpdate;if(r.userErrors.length||r.product?.title!==t){st.fehler++;console.log(j.h,JSON.stringify(r.userErrors));continue}

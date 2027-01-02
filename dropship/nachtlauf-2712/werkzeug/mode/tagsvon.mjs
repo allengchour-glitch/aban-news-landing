@@ -1,0 +1,1 @@
+import {g} from '../../tk/g.mjs';for(const h of process.argv.slice(2)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title tags productType status}}',{h});console.log(p?.title,p?.status,p?.productType,'|',p?.tags.filter(t=>/^(sort|such|kat)-/.test(t)).join(' '))}
