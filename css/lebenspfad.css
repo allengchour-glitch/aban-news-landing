@@ -561,3 +561,6 @@ body:has(#netHud:not(.hide)) #journeyPanel { bottom: 248px; }
   #progMap { left: max(256px, 50% - 21vw) !important; transform: none !important; } /* rechts neben dem Chat */
 }
 #start.hide ~ #aban-recht { display: none; } /* im Spiel liegt dort der Chat */
+
+/* Handy quer: Der runde Spielchat lag über dem Emoji-Knopf und dem Ziel der Lebensreise. Unten rechts ist frei; Verschieben geht weiter. */
+@media (max-height: 480px) { #arcadeChat.spielchat { top: calc(100dvh - 60px); } }
