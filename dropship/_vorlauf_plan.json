@@ -2908,6 +2908,24 @@
    "termin_utc": "2027-01-08T18:40:00Z",
    "versuche": 1
   },
+  "pin-20270108T2050": {
+   "basis_utc": "2027-01-08T20:50:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16825926746503",
+    "wassertrainingssack-mit-griffen-fur-krafttrain-cf5d80"
+   ],
+   "letzter_versuch": "2027-01-01T21:44:02Z",
+   "mc_ids": [
+    498419596
+   ],
+   "reserviert_um": "2027-01-01T21:44:02Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-08T20:50:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -7107,6 +7125,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-01T20:26:40Z",
+ "stand": "2027-01-01T21:44:41Z",
  "version": 1
 }

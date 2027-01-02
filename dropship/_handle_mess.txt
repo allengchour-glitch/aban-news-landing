@@ -787,3 +787,4 @@ gid://shopify/Product/16656522183047	pu-leder-hundetoilettenbeutel-individuell-6
 gid://shopify/Product/16747670241671	leder-casual-schuhe-fur-herren-393600	zweifarbige-schnurschuhe-fur-herren-mit-steppkappe-393600	301
 gid://shopify/Product/16749004947847	schwarze-business-casual-lederschuhe-fur-herre-c6edec	schwarze-stiefeletten-fur-herren-mit-reissverschluss-c6edec	301
 gid://shopify/Product/16812142788999	herren-lederjacke-aus-kunstleder-in-schwarz-384896	herren-sakko-aus-kunstleder-schmal-geschnitten-384896	301
+gid://shopify/Product/15479634428289	schlusseletui-aus-crazy-horse-leder-113728	schlusselhulle-aus-rindsleder-2-oder-3-tasten-113728	301
