@@ -31,6 +31,18 @@ Die Umgebung liefert das Secret als `shpss_<32 hex>=SHOPIFY_CLIENT_SECRET`, mit 
 - **Auswahllisten und Grössentabellen, 02.01. 12:00 Zürich:** Rund 1 990 Artikel tragen jetzt Ausführungen nach Foto oder Packliste (neu `kz2a` bis `kz2e` in `nachtlauf-2712/listen`), 1 623 Kleider eine Grössentabelle (`<!-- lx-groesse-v1 -->`). Wer Beschreibungen neu schreibt, bitte diesen Block stehen lassen.
 - **Auswahllisten, 02.01. 08:35 Zürich:** 1 265 Artikel tragen Ausführungen nach dem Foto (Listen `nachtlauf-2712/listen/kz*_on.json.gz`). Wer Auswahlwerte übersetzt oder Gerätefarben umbenennt, bitte zuerst den heutigen Wert lesen und nichts zurückstellen.
 - **Hauptseiten, 02.01. 07:40 Zürich:** 23 Oberkategorien haben eine breitere Regel (alle Schlagworte ihrer Unterseiten, Liste `nachtlauf-2712/listen/el_p2.json.gz`, Rückweg `sicherung/kolregel-vorher.jsonl.gz`). Bitte nicht auf ein einzelnes Schlagwort zurückstellen. **Punktekonto beim Lieferanten:** Die Grössentabellen für Kleider brauchen 10 Punkte je Artikel; wer grosse Importe plant, bitte kurz hier eintragen.
+
+- **Welche Kleider zuerst eine Grössentabelle brauchen (02.01., Sitzung `claude/project-thread-7uvjf8`):**
+  Alle 38 Artikel aus den 37 abgebrochenen Warenkörben seit Oktober (zusammen CHF 1 498) sind
+  einzeln geprüft. **Der einzige belegte Mangel an ihnen ist die fehlende Grössentabelle**, bei
+  **14 Artikeln**: Herrenhemd Oxford, Kinder-Sneaker Canvas, Strick-Set gestreift, Damenjacke mit
+  Kunstfellkapuze, Hunde-Winterjacke, Rollschuh-Sneaker, Kinder-Regenponcho, Kunstpelzmantel,
+  High-Heel-Sandalen, Keil-Espadrilles (dazu zwei eigene T-Shirts und zwei Artikel, bei denen
+  «Grösse» eine Menge ist). Die Masse stehen weder im Text noch in der Galerie — eine
+  Texterkennung über 146 Bilder fand null Masstafeln, am Herrenhemd von Hand gegengeprüft.
+  **Bei diesen Artikeln ist nachweislich Geld liegengeblieben**, darum als Erste aus der
+  11 500er-Liste. Hier wurde **nichts davon gebaut**, die Kette gehört euch. Bericht:
+  `dropship/korbartikel-0201/README.md`.
 - **Damenmode und Uhren, 02.01.:** 904 Damenartikel und 277 Uhren tragen seit 05:50 Zürich Namen nach dem Foto (Listen `nachtlauf-2712/listen/dm*_mt.json.gz`, `uhrq_tit.json.gz`). Seit 07:00 Zürich dazu 1 106 Artikel quer durch den Shop (Listen `sw0_mt`, `sw1_st`, `sw2_st`). Bitte nicht mit älteren Vorschlägen überschreiben. Uhren brauchen «Herren» oder «Damen» im Namen, sonst erscheinen sie in keiner Uhren-Kategorie. Seit 06:05 Zürich gilt das auch für 695 Schuhe, Herrensachen, Taschen, Schmuckstücke, Küchen- und Spielartikel (`rs*_mt.json.gz`, `st*_st.json.gz`).
 - **Nach dem Umbenennen melden:** Geänderte Adressen an Bing geben (`nachtlauf-2712/werkzeug/landeseiten/melden.mjs`). ChatGPT sucht über Bing und zeigt sonst den alten Namen.
 - **Weiterleitungen nie auf «alle Produkte»:** 722 alte Adressen zeigen jetzt auf passende Kategorien.
