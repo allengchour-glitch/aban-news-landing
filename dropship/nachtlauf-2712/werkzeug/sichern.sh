@@ -324,5 +324,10 @@ cp ../bildmodell/skripte/namenachbar.py ../bildmodell/skripte/namenachbar2.py ..
 for f in ss1 ss2 kb2_tg ch_sa ch_mo ch_mo2 ch_mo3 ch_kf ch_kf2 ch_tg ch_ty ch_gk ch_eb ch_kat kt_neu kt_seo mi_tg leer_kf leer_kf2 nn_sa nn_mo nn_on nn_tg nn_gk nn_eb nn2_sa nn2_mo nn2_tg nn2_gk nn2_eb; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 for f in um_neu_plan3 nn_um_plan2 nn2_um_plan2; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 20:00 Zuerich: dritter Durchgang der Namen, Fasnacht, technische Sammlungen
+cp hl/nn_info.py hl/nn3_bau.py hl/nn3_lese.mjs $Z/werkzeug/auswahl/
+cp hl/katerste.mjs hl/fasnkat.mjs hl/poolkat.mjs hl/poolneu.mjs hl/themelesen.mjs hl/themekopie.mjs hl/vorschau.cjs hl/startlinks.cjs $Z/werkzeug/kategorie/
+for f in nn3_sa nn3_mo nn3_kf nn3_kf2 nn3_tg nn3_gk nn3_eb nn3_on; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

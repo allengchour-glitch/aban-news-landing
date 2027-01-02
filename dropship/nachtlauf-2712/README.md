@@ -782,3 +782,15 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 222. **Nach dem Kürzen von Aufzählungen die Überschrift prüfen.** Wer Punkte löscht, lässt sonst eine leere Liste unter «Produktdetails» stehen.
 223. **Wer Trennzeichen für eigene Listen wählt, nimmt keines, das im Muster vorkommt.** Mein Suchwerkzeug zerlegte reguläre Ausdrücke am Zeichen «|» und fand darum nichts.
 224. **Auf die Ergebnisdatei warten, nicht auf das Protokoll.** Dreimal las ein Schritt eine Datei, bevor der Lauf im Hintergrund fertig war.
+
+**Teil 40 (ab 19:10 Zürich, 02.01.): dritter Durchgang der falschen Namen, Fasnacht nach vorn**
+
+- **Falsche Namen, dritter Durchgang** (`namenachbar3.py`, lockere Grenzen, 347 Treffer): 124 am Foto angesehen, 94 Namen, Texte und Auswahlen neu geschrieben. Beispiele: Ein Wasserkessel für den Herd hiess «Grossvolumiger Edelstahl-Kocher» und war als Elektrogerät beschrieben, ein Abtropfsieb «Metall-Korb für Snacks», ein Cape «Wollschal für den Arbeitsweg», ein Tischhalter für den Laptop «Laptop-Kühler», ein Rücksitz-Organizer «Reiseaufbewahrung für Babybetten», eine Bandage fürs Handgelenk «Knöchelbandage». 39 Artikel haben die richtige Kategorie, 30 die richtige Google-Kategorie. Widersprüche in den Aufzählungen sind weg.
+- **Fasnacht:** «Alles ab Schweizer Lager» ist das erste Ziel auf der Startseite und begann mit Gürteltaschen. Jetzt stehen dort 16 Kostüme mit gutem Bestand. In «Kostüme & Fasnacht» stehen Artikel mit nur noch einem Stück nicht mehr in den ersten Reihen. Alle 35 Kostüm-Kategorien haben vorne nur bestellbare Ware.
+- **Startseite:** Link und Reihe für die Fasnacht sind gebaut, in einer unveröffentlichten Kopie getestet und warten auf das Ja des Inhabers (`dropship/startseite-fasnacht-0201/`).
+- **Google:** Drei technische Sammlungen («Startseite Pool Silvester», «… Glamour», «… Streetwear») waren für Google sichtbar. Sie sind jetzt versteckt wie die übrigen 18.
+
+225. **Eine technische Sammlung braucht immer `seo.hidden = 1`.** Sonst steht «Startseite Pool Silvester kaufen» in der Sitemap. `poolkat.mjs` listet alle Sammlungen dieser Art, `poolneu.mjs` legt neue gleich richtig an.
+226. **Wohin zeigt der erste Knopf der Startseite?** Eine Saison lässt sich oft ohne Änderung am Design nach vorn holen: Man sortiert die Kategorie um, auf die der Knopf schon zeigt.
+227. **Artikel mit einem einzigen Stück gehören nicht in die erste Reihe.** Nach dem ersten Kauf steht dort «Ausverkauft».
+228. **Beim Neuschreiben eines Textes die Aufzählung darunter lesen.** Bei 23 von 94 Artikeln widersprach ein alter Punkt dem neuen Text («Verdunkelt vollständig» bei einem Vorhang mit ausgestanzten Sternen).
