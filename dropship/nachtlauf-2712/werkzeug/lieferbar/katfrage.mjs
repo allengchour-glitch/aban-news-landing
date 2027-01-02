@@ -1,0 +1,2 @@
+// Kategorie-Merkmale und Google-Kategorie eines Artikels: node katfrage.mjs handle…  (nur lesend)
+import {g} from '../tk/g.mjs';for(const h of process.argv.slice(2)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title productType tags category{id fullName}}}',{h});console.log(h,'|',p?.title,'|',p?.productType,'|',p?.category?.id.split('/').pop(),p?.category?.fullName,'|',p?.tags.filter(t=>/^sort-|^kat-|diamond|basteln|damen|herren/.test(t)).join(' '))}
