@@ -864,13 +864,18 @@ function teilen() {
 window.KoopStart = (w) => {
   kanal = w;
   host = w.role === "host";
-  id = host ? "host" : "gast";
+  id = host ? "host" : w.namen ? "gast"+w.platz : "gast";
+  if(w.namen)window.TischZahl=()=>s?.spieler.filter(p=>p.dabei).length||0;
   s = neu();
   if (host) s.spieler.push(figur(id));
   if (host) einstellen(ichJetzt(), daten());
   betreten("duo");
   platz();
-  w.onMessage((m) => empfang(host ? "gast" : "host", m));
+  w.onMessage(m=>{
+    const von=host?(w.namen?"gast"+m._von:"gast"):"host";
+    if(host&&w.namen&&m.t==="__weg")return abgang(von);
+    empfang(von,m);
+  });
   w.onStatus((st) => {
     if (st === "connected") {
       if (!host) melden();
@@ -1997,7 +2002,7 @@ function hud() {
     };
     if (s.phase === "ende") liste.push(knopf("Ergebnis", ende, true));
     else if (platzModus) {
-      if (duo && da.length > 1) liste.push(knopf("Minispiele",()=>parent.KoopRaum.auswahl(true)));
+      if (duo && !kanal?.namen && da.length > 1) liste.push(knopf("Minispiele",()=>parent.KoopRaum.auswahl(true)));
       if (host) liste.push(knopf(modus==="gruppe"?"Deine Gruppe":"Runde starten", () => auswahl(), true));
       else if (!s.haus) liste.push(knopf("Gruppe", freunde));
       liste.push(knopf("Chat",schreibenFenster));

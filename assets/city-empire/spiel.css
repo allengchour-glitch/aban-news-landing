@@ -103,3 +103,6 @@ dialog::backdrop{background:#0412209e}
 dialog.gastspiel[open]{display:flex;flex-direction:column;width:100%;max-width:none;height:100dvh;max-height:none;inset:0;margin:0;padding:var(--oben) 0 0;border:0;border-radius:0}
 .gastspiel .zeile{justify-content:space-between;padding:0 10px 5px;color:var(--gelb);font-size:14px}
 .gastspiel iframe{width:100%;flex:1;min-height:0;border:0}
+.tischwahl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tischwahl button{padding:8px 4px;min-height:56px;line-height:1.2;font-size:15px}
+.gastspiel .zeile button{flex-shrink:0}

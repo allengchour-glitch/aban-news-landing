@@ -261,16 +261,30 @@ function ergebnis(){
 }
 // Der private Tisch behält seine Verbindung und die Stadt während der Gastpartie.
 let ausflug=null
-function auswahlTisch(){
+const zieleTisch={
+ jump:['Neon Jump','neon-jump-kampagne','NeonJump'],
+ rallye:['Prisma Rallye','prisma-rallye','PrismaRallye'],
+ wacht:['Nexus-Wacht','nexus-wacht','NexusWacht'],
+ rift:['Rift Rush','rift-rush'],
+ versteck:['Versteck dich 3D','versteck'],
+ lebenspfad:['Lebenspfad','lebenspfad'],
+ traumhaus:['Traumhaus','traumhaus'],
+ golf:['Alpengolf','minigolf']
+}
+function auswahlTisch(vorschlag){
  const anzahl=s.sitze.filter(Number.isInteger).length
- if(anzahl>4)return dialog('Spiel wechseln',text('Neon Jump hat vier Plätze. Eure Stadt bleibt geöffnet.'),taste('Weiterspielen',()=>fenster.close(),true))
- dialog('Spiel wechseln',text('Die Stadt pausiert für alle. Ihr kommt gemeinsam zurück.'),
-  taste(platz?'Neon Jump vorschlagen':'Neon Jump starten',()=>{
+ if(anzahl>4)return dialog('Spiel wechseln',text('Ein gemeinsamer Wechsel ist für zwei bis vier Personen möglich.'),taste('Weiter',()=>fenster.close(),true))
+ const liste=el('div','','tischwahl')
+ for(const [key,[titel]] of Object.entries(zieleTisch)){
+  const b=taste(titel,()=>{
    fenster.close()
-   if(platz){netz.send({art:'vorschlag',id:s.id});meldung('Vorschlag gesendet')}
+   if(platz){netz.send({art:'vorschlag',id:s.id,key});meldung('Vorschlag gesendet')}
    else if(s.sitze.some(k=>k&&(!netz.gaeste().includes(k)||abwesend.has(k))))meldung('Warte, bis alle wieder da sind.')
-   else gastspiel(crypto.randomUUID())
-  },true),taste('Weiterspielen',()=>fenster.close()))
+   else gastspiel(key+':'+crypto.randomUUID())
+  },key===vorschlag)
+  b.dataset.ziel=key;liste.append(b)
+ }
+ dialog(platz?'Spiel vorschlagen':'Spiel wechseln',text(vorschlag?'Vorschlag · '+zieleTisch[vorschlag][0]:'Eure Stadt pausiert für alle.'),liste,taste('Weiterspielen',()=>fenster.close()))
 }
 function zurStadt(){
  if(!ausflug)return
@@ -283,77 +297,97 @@ function zurStadt(){
  if(!platz)verteilen()
 }
 function gastspiel(id){
- if(ausflug?.id===id)return
+ if(ausflug?.id===id||typeof id!=='string')return
+ const key=id.split(':')[0]
+ if(!Object.hasOwn(zieleTisch,key))return
  if(ausflug)zurStadt()
  fenster.close()
+ const [titel,pfad,global]=zieleTisch[key]
+ const sitze=s.sitze.filter(Number.isInteger),namen=sitze.map((_,i)=>s.leute[i].name)
  const d=el('dialog','','gastspiel'),frame=el('iframe','')
+ const r=ausflug={id,dialog:d,bereit:false}
  const zurueck=taste('Zurück zur Stadt',()=>{
   if(!platz)return zurStadt()
   netz.send({art:'zurueck',id})
   zurueck.textContent='Angefragt'
  })
- const leiste=el('div','','zeile'),info=text('Neon Jump lädt …')
- const r=ausflug={id,dialog:d,bereit:false}
+ const leiste=el('div','','zeile'),info=text(titel+' lädt …')
  leiste.append(info,zurueck);d.append(leiste,frame)
  d.oncancel=e=>{e.preventDefault();zurueck.click()}
- frame.title='Neon Jump'
+ frame.title=titel
+ frame.style.visibility='hidden'
+ function fehler(){
+  if(ausflug!==r)return
+  if(platz)netz.send({art:'zurueck',id})
+  zurStadt();meldung(titel+' konnte nicht starten. Eure Partie bleibt erhalten.')
+ }
  function laden(fertig){
   if(ausflug!==r||r.bereit)return
-  const w=frame.contentWindow,N=w.NeonJump
-  if(!N?.netz||!w.MP){
-   if(!fertig)return
-   if(platz)netz.send({art:'zurueck',id})
-   zurStadt();meldung('Neon Jump benötigt 3D. Eure Partie bleibt erhalten.')
+  const w=frame.contentWindow,N=w[global]
+  if(global?(!N?.netz||!w.MP):!w.KoopStart){
+   if(fertig)fehler()
    return
   }
   clearInterval(r.pruefen)
-  N.steht=true
-  // Eigene Nachrichten pro Ausflug. Sitznummern liefert nur der Tisch.
+  const empfang=[],status=[]
+  // Die Spielplätze sind fortlaufend, die Verbindungsnummern können Lücken haben.
   const kanal={code:netz.code,role:netz.role,ready:Promise.resolve(),status:'connected',
-   onMessage:fn=>r.post=m=>{
-    fn(m)
-    if(N.netz.aktiv())N.steht=false
-   },onStatus:fn=>r.status=fn,close:()=>{}}
+   namen,platz,gaeste:()=>netz.gaeste().map(k=>sitze.indexOf(k)).filter(i=>i>0),
+   onMessage:fn=>empfang.push(fn),onStatus:fn=>status.push(fn),close:()=>{}}
+  r.status=st=>{kanal.status=st;for(const fn of status)fn(st)}
   for(const methode of ['send','sendFast','sendAn','sendFastAn','sendAusser','sendFastAusser']){
    kanal[methode]=(...args)=>{
     if(ausflug!==r)return
     const daten=structuredClone(args.pop())
+    if(args.length)args[0]=sitze[args[0]]
     netz[methode](...args,{art:'sprung',id,daten})
    }
   }
-  w.MP.host=w.MP.mehrHost=w.MP.joinMehr=()=>kanal
-  if(!N.P.aktiv())N.P.neu(name.slice(0,14),platz%4)
-  const css=w.document.createElement('style')
-  css.textContent='.r-code,.r-raumcode,#aban-recht{display:none!important}'
-  w.document.head.append(css)
-  if(platz)N.netz.betrete(netz.code)
-  else N.netz.oeffne()
-  info.textContent='Neon Jump'
-  frame.style.visibility='hidden'
-  r.pruefen=setInterval(()=>{
-   if(N.netz.aktiv()){
-    N.steht=false
+  function abgleich(){
+   if(ausflug!==r)return
+   if(N&&!platz&&N.netz.phase==='lobby'&&N.netz.leute.length===namen.length)N.netz.los()
+   const zahl=N?N.netz.aktiv()?namen.length:0:w.TischZahl?.()||0
+   if(zahl===namen.length){
+    if(N)N.steht=false
     frame.style.visibility='visible'
-    clearInterval(r.pruefen)
-   }else info.textContent='Neon Jump · '+N.netz.leute.length+'/'+s.sitze.filter(Number.isInteger).length
-  },250)
-  r.bereit=true
-  if(!platz){
-   const anzahl=s.sitze.filter(Number.isInteger).length
-   r.empfang=m=>{
-    r.post(m)
-    if(N.netz.phase==='lobby'&&N.netz.leute.length===anzahl){N.netz.los();N.steht=false}
+    info.textContent=titel+' · '+zahl
+    d.dataset.aktiv=key
+    clearInterval(r.pruefen);clearTimeout(r.frist)
    }
-   verteilen()
   }
+  r.post=m=>{for(const fn of empfang)fn(m)}
+  r.empfang=m=>{
+   const i=sitze.indexOf(m._von)
+   if(i>0)r.post({...m,_von:i})
+  }
+  w.document.addEventListener('click',e=>{
+   if(e.target.closest?.('a[href]')){e.preventDefault();e.stopImmediatePropagation();zurueck.click()}
+  },true)
+  if(N)w.MP.host=w.MP.mehrHost=w.MP.joinMehr=()=>kanal
+  if(N){
+   N.steht=false
+   if(!N.P.aktiv())(N.P.neu||N.P.anlegen).call(N.P,name.slice(0,14),platz%4)
+   if(platz)N.netz.betrete(netz.code)
+   else N.netz.oeffne()
+  }else w.KoopStart(kanal)
+  r.bereit=true
+  r.status('connected')
+  r.pruefen=setInterval(abgleich,180)
+  if(!platz)verteilen()
  }
- frame.onload=()=>laden(true)
- r.pruefen=setInterval(()=>laden(false),120)
- frame.src='/neon-jump-kampagne?duo=1'
+ function pruefen(fertig){
+  try{laden(fertig)}catch(e){console.error(e);fehler()}
+ }
+ frame.onload=()=>pruefen(true)
+ r.pruefen=setInterval(()=>pruefen(false),150)
+ frame.src='/'+pfad+'?duo=1'
  $('welt').hidden=true
  document.body.append(d);d.showModal()
- r.frist=setTimeout(()=>{if(ausflug===r&&!r.bereit)info.textContent='Laden dauert länger …'},18000)
+ r.frist=setTimeout(fehler,110000)
 }
+window.addEventListener('message',e=>{
+ if(ausflug&&e.source===ausflug.dialog.querySelector('iframe').contentWindow&&['mini-back','nochmal'].includes(e.data))ausflug.dialog.querySelector('button').click()
+})
 function wechsel(){
  if(gruppe&&s)return auswahlTisch()
  if(rahmen)parent.KoopRaum.auswahl()
@@ -433,7 +467,7 @@ function netzStart(w){
   if(!Number.isInteger(k)||k<1||k>5)return
   if(gruppe&&s?.sitze.includes(k)){
    if(m.art==='zurueck'&&ausflug&&m.id===ausflug.id){zurStadt();return}
-   if(m.art==='vorschlag'&&!ausflug&&m.id===s.id&&!fenster.open){auswahlTisch();return}
+   if(m.art==='vorschlag'&&!ausflug&&m.id===s.id&&!fenster.open&&Object.hasOwn(zieleTisch,m.key)){auswahlTisch(m.key);return}
    if(m.t==='__weg')ausflug?.empfang?.({t:'__weg',_von:k})
   }
   if(m.t==='__weg'||m.art==='pause'){
