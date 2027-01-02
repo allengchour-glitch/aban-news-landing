@@ -1,38 +1,36 @@
-# Feinkategorie (automatisch, 2027-01-02 15:27 UTC)
+# Feinkategorie (automatisch, 2027-01-02 16:26 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 41532 |
-| shopify-feiner | 20095 |
-| anderer-zweig | 2247 |
-| kein-google | 1193 |
-| rueckfall-grob | 736 |
-| titelprobe-nein | 11 |
-| ohne-kategorie | 11 |
-| kreuz | 10 |
-| schon-im-ledger | 10 |
-| keine-zuordnung | 3 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| gleich | 41495 |
+| shopify-feiner | 20088 |
+| anderer-zweig | 2223 |
+| kein-google | 1188 |
+| rueckfall-grob | 700 |
+| ohne-kategorie | 10 |
+| titelprobe-nein | 8 |
+| kreuz | 7 |
+| schon-im-ledger | 7 |
+| keine-zuordnung | 7 |
+| verfeinern | 2 |
+| **geschrieben** | 2 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 2 → Jewelry > Bracelets
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
-- 7 × Bracelets
+- 5 × Bracelets
 - 2 × Necklaces
 - 1 × Activewear
-- 1 × Dresses
   - «Pyjama in Rosa mit Blättermuster und Plüschbund, Mama und Ki» → Activewear
   - «Kristall-Handschmeichler» → Bracelets
-  - «Mesh Maxi Cape mit Fledermausärmeln» → Dresses
   - «Acryl-Hängeornament» → Necklaces
-  - «Paillettenkleid mit Fransen» → Necklaces
+  - «Charleston-Kleid mit Pailletten und Fransen, S bis 2XL» → Necklaces
   - «Leder-Armmanschette mit Lebensbaum» → Bracelets
-  - «Leidermansband mit gebundenem Design» → Bracelets
   - «Handgemachtes Herzband aus Naturstein & Leder» → Bracelets
   - «Roter Kupfer-Magnet-Bangle» → Bracelets
   - «Schmetterlingsbrosche aus Kupfer» → Bracelets
