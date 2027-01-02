@@ -2929,10 +2929,13 @@
   "pin-20270109T1340": {
    "basis_utc": "2027-01-09T13:40:00Z",
    "format": "pin",
+   "grund": "adoptiert nach Abbruch",
    "letzter_versuch": "2027-01-02T15:30:32Z",
-   "mc_ids": [],
+   "mc_ids": [
+    499647439
+   ],
    "reserviert_um": "2027-01-02T15:30:32Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-09T13:40:00Z",
    "versuche": 1
   },
@@ -7229,6 +7232,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-02T15:30:32Z",
+ "stand": "2027-01-02T15:43:12Z",
  "version": 1
 }
