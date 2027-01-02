@@ -8,7 +8,10 @@ export const LICHT = `
 uniform sampler3D tRaum; uniform vec3 uRaumLo, uRaumHi, uRaumN;
 vec3 seite(vec3 q, float s) { return texture(tRaum, vec3(q.xy, (s + q.z) / 6.)).rgb; }
 vec3 raumort(vec3 p) { vec3 q = clamp((p - uRaumLo) / (uRaumHi - uRaumLo), 0., 1.) * (uRaumN - 1.) + .5; return q / uRaumN; }
-const vec3 GRUND = vec3(.013, .0135, .015); // nirgends ganz schwarz
+const vec3 GRUND = vec3(.016, .0165, .018); // nirgends ganz schwarz
+uniform float uMitte;
+// Örtliche Anpassung wie beim Auge: dunkle Ecken heben, helle Stellen leicht senken. Gerechnet aus dem glatten Licht, darum ohne Säume.
+float oertlich(float e) { float q = log2((e + .004) / uMitte); return exp2(q < 0. ? min(-q * .30, 1.3) : max(-q * .12, -.4)); }
 vec3 raumlicht(vec3 p, vec3 n) { vec3 q = raumort(p), w = n * n; return GRUND + w.x * seite(q, n.x > 0. ? 0. : 1.) + w.y * seite(q, n.y > 0. ? 2. : 3.) + w.z * seite(q, n.z > 0. ? 4. : 5.); }
 vec3 raummittel(vec3 p) { vec3 q = raumort(p); return (seite(q, 0.) + seite(q, 1.) + seite(q, 2.) + seite(q, 3.) + seite(q, 4.) + seite(q, 5.)) / 6.; }
 `;
@@ -100,12 +103,13 @@ void main() {
 #else
   E = vL + GRUND;
 #endif
+  float oe = oertlich(hell(E));
 #ifndef SCHILD
   E *= clamp(raumlicht(vP, N) / max(raumlicht(vP, G), vec3(.002)), .4, 2.3);
 #endif
   vec3 R = reflect(-V, N); R = normalize(mix(R, N, r * r * .5)); vec2 g = glanz(r, nv); vec3 sp = spiegelbild(R, vP, r) * (F0 * g.x + g.y);
   float od = clamp(hell(E) / max(uSMittel, .01), 0., 1.6), so = clamp(pow(nv + ao, exp2(-16. * r - 1.)) - 1. + ao, 0., 1.); sp *= mix(1., od, smoothstep(.04, .5, r)) * so;
-  vec3 c = dif * E * ao + sp; if (uLZ > 0) c += bewegt(vP, N, V, dif, F0, r);
+  vec3 c = (dif * E * ao + sp) * oe; if (uLZ > 0) c += bewegt(vP, N, V, dif, F0, r);
 #ifdef SCHILD
   aus = vec4(stauchen(c), b.a);
 #else
@@ -137,7 +141,7 @@ void main() {
   p = M * p; vP = p.xyz; vN = normalize(mat3(M) * n); vT = mat3(M) * t; vS = tangent.w < 0. ? -1. : 1.; vU = uv; gl_Position = projectionMatrix * viewMatrix * p;
 }`;
 export const DING_F = `${KOPF}
-layout(location = 0) out vec4 aus; uniform vec3 cameraPosition; uniform sampler2D tD, tN, tM; uniform vec3 uFarbe, uGlut, uLichtOrt; uniform vec4 uRMN; uniform float uGlutBild, uLichtFest, uTreffer;
+layout(location = 0) out vec4 aus; uniform vec3 cameraPosition; uniform sampler2D tD, tN, tM; uniform vec3 uFarbe, uGlut, uLichtOrt; uniform vec4 uRMN; uniform float uGlutBild, uLichtFest, uTreffer, uOert;
 in vec3 vP, vN, vT; in float vS; in vec2 vU;
 ${LICHT}${SPIEGEL}${BEWEGT}
 void main() {
@@ -148,7 +152,7 @@ void main() {
   float nv = clamp(dot(N, V), 1e-3, 1.); vec3 F0 = mix(vec3(.04), alb, me), dif = alb * (1. - me), P = mix(vP, uLichtOrt, uLichtFest), E = raumlicht(P, N);
   vec3 R = reflect(-V, N); R = normalize(mix(R, N, r * r * .5)); vec2 g = glanz(r, nv); vec3 sp = spiegelbild(R, P, r) * (F0 * g.x + g.y);
   float od = clamp(hell(E) / max(uSMittel, .01), 0., 1.6), so = clamp(pow(nv + ao, exp2(-16. * r - 1.)) - 1. + ao, 0., 1.); sp *= mix(1., od, smoothstep(.04, .5, r)) * so;
-  vec3 c = dif * E * ao + sp + glut; if (uLZ > 0) c += bewegt(vP, N, V, dif, F0, r); c += uTreffer * vec3(.9, .25, .1) * pow(1. - nv, 2.);
+  vec3 c = (dif * E * ao + sp) * uOert + glut; if (uLZ > 0) c += bewegt(vP, N, V, dif, F0, r); c += uTreffer * vec3(.9, .25, .1) * pow(1. - nv, 2.);
   aus = vec4(stauchen(c), weg);
 }`;
 
@@ -159,12 +163,22 @@ void main() { vec3 d = normalize(vR); vec2 u = vec2(atan(d.x, -d.z) / 6.2831853 
 export const VOLL = `${KOPF} in vec3 position; out vec2 v; void main() { v = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }`;
 
 export const NEBEL = `${KOPF} layout(location = 0) out vec4 aus; in vec2 v; uniform sampler2D tT; uniform mat4 uInv; uniform vec3 uK; uniform float uDichte, uBild, uZeit; uniform vec2 uAus; uniform sampler2D tR; uniform vec4 uLO[4], uLF[4], uLR[4]; uniform int uLZ; ${LICHT}
+// Wolken im Raum: Rauchgranaten (Art 0) und Explosionen (Art 1). uWo Mitte+Radius, uWe Art, Alter, Saat, Dichte; uSa/uSb Löcher, die Schüsse kurz in den Rauch reissen
+uniform highp sampler3D tW; uniform vec4 uWo[5], uWe[5], uSa[6], uSb[6]; uniform int uWz, uSz;
+float wolke(vec4 o, vec4 e, vec3 p, out vec2 x) { bool gas = e.x < .5; vec3 q = (p - o.xyz) / o.w; float r = length(gas ? q * vec3(1., 1.25, 1.) : q); x = vec2(.5, r); if (r > 1.28) return 0.; vec3 s = p * (gas ? .27 : .46) + e.z; s.y -= uZeit * (gas ? .018 : .05); vec2 a = texture(tW, s).rg; float n = a.r * .66 + texture(tW, s * 2.63 + a.g * .15).g * .34; x.x = n; return smoothstep(.02, gas ? .34 : .42, 1. - r + (n - .52) * (gas ? 1.05 : 1.5)) * e.w; }
 float rausch(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 void main() {
   vec4 h = uInv * vec4(v * 2. - 1., 1., 1.); vec3 D = normalize(h.xyz / h.w - uK); float l = min(texelFetch(tT, min(ivec2(gl_FragCoord.xy) * 4 + 1, textureSize(tT, 0) - 1), 0).a, 60.); const int N = 12; float j = rausch(gl_FragCoord.xy + uBild * 5.588238), tr = 1., vor = 0.; vec3 a = vec3(0.);
   for (int i = 0; i < N; i++) { float x = (float(i) + 1.) / float(N), bis = l * x * x, s = bis - vor; vec3 p = uK + D * (vor + s * j), e = raummittel(p); vor = bis;
     for (int k = 0; k < uLZ; k++) { vec3 w = uLO[k].xyz - p; float r2 = dot(w, w), f = 1. / (r2 * 12. + .3); if (uLR[k].w > -1.5) f *= smoothstep(uLR[k].w, 1., dot(-normalize(w), uLR[k].xyz)); e += uLF[k].rgb * uLF[k].w * f * .25; }
     float o = uDichte * (1. - .80 * smoothstep(uAus.x, uAus.y, p.z)) * (1. - .35 * smoothstep(0., 6., p.y)) * (.6 + .8 * texture(tR, p.xz * .05 + vec2(uZeit * .006, p.y * .07)).r); float t = exp(-o * s); a += e * tr * (1. - t); tr *= t; }
+  if (uWz > 0) { vec3 ca = vec3(0.); float ct = 1., cd = l, js = rausch(gl_FragCoord.xy); const int W = 14;
+    for (int i = 0; i < uWz; i++) { vec4 o = uWo[i], e = uWe[i]; bool gas = e.x < .5; vec3 sk = vec3(1., gas ? 1.25 : 1., 1.), d = D * sk, m = (uK - o.xyz) * sk; float A = dot(d, d), B = dot(m, d), q = B * B - A * (dot(m, m) - o.w * o.w * 1.6); if (q <= 0. || ct < .02) continue; q = sqrt(q); float t0 = max((-B - q) / A, 0.), t1 = min((-B + q) / A, l); if (t1 <= t0) continue; float ds = (t1 - t0) / float(W); cd = min(cd, t0);
+      for (int k = 0; k < W; k++) { vec3 p = uK + D * (t0 + ds * (float(k) + js)); vec2 x, y; float n = wolke(o, e, p, x); if (n < .01) continue; for (int h = 0; h < uSz; h++) { vec3 u = uSb[h].xyz - uSa[h].xyz, w = p - uSa[h].xyz; float s = clamp(dot(w, u) / dot(u, u), 0., 1.); n *= mix(1., smoothstep(.05, uSb[h].w, length(w - u * s)), uSa[h].w); }
+        float sch = exp(-wolke(o, e, p + vec3(.14, .5, .1) * (gas ? 1. : .8), y) * 1.5), dick = (gas ? 3.4 : 2.9) * n, t = exp(-dick * ds); vec3 li = raummittel(p) * mix(.42, 1.25, sch); for (int z = 0; z < uLZ; z++) { vec3 w = uLO[z].xyz - p; li += uLF[z].rgb * uLF[z].w * .10 / (dot(w, w) + .25); }
+        vec3 c = li * (gas ? vec3(.86, .89, .94) : vec3(.20, .19, .185)); if (!gas) { float h = clamp(1.22 - e.y * 2.5 - x.y * .42 + (.52 - x.x) * 2.1, 0., 1.); c += mix(vec3(1., .10, .006), vec3(1., .47, .12), h) * h * h * (5.5 + 15. * exp(-e.y * 16.)); } // die Ballen werden zuerst dunkel, in den Ritzen glüht es nach
+        ca += c * ct * (1. - t); ct *= t; if (ct < .02) break; } }
+    float f = clamp(cd / max(l, .01), 0., 1.); a = a * mix(ct, 1., f) + ca * pow(tr, f); tr *= ct; }
   aus = vec4(a, tr);
 }`;
 

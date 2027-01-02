@@ -9,7 +9,7 @@ export function zufall(saat) { let a = saat >>> 0 || 1; return () => { a = (a + 
 export const vorn = (dreh, neig, o = {}) => { const c = M.cos(neig); o.x = -M.sin(dreh) * c; o.y = M.sin(neig); o.z = -M.cos(dreh) * c; return o; };
 export const leer = () => ({vx: 0, vz: 0, renn: false, duck: false, sprung: false, feuer: false, zielen: false, laden: false, waffe: -1, wurf: '', nutzen: false, messer: false});
 
-export const ARTEN = {gefecht: {name: 'Gefecht', punkte: 40, zeit: 420, heil: 4.2, neu: 3.2}, ladung: {name: 'Ladung', runden: 4, zeit: 105, legen: 3.4, entschaerfen: 5.5, zuender: 38, pause: 5, kauf: 4, heil: 6}};
+export const ARTEN = {gefecht: {name: 'Gefecht', punkte: 75, zeit: 480, heil: 4.2, neu: 3.5}, ladung: {name: 'Ladung', runden: 4, zeit: 105, legen: 3.4, entschaerfen: 5.5, zuender: 38, pause: 5, kauf: 4, heil: 6}};
 
 export class Runde {
   // welt: {fest, wege, spiel}, figuren: [{name, team, mensch, haupt, klug}]
@@ -90,7 +90,7 @@ export class Runde {
   }
   treffe(f, ziel, n, o) { if (ziel.schutz > 0) return; this.melde('treffer', {i: f.i, z: ziel.i, n, zone: o.zone, art: o.art, x: o.x, d: o.z}); if (this.zuMelden && this.zuMelden(f, ziel, n, o)) return; this.schade(ziel, n, f, o); }
   schade(f, n, von, o = {}) {
-    if (!f.lebt || this.ende || f.schutz > 0) return; if (this.gast) { if (o.art === 'sturz' && this.zuMelden) this.zuMelden(f, f, n, o); return; } f.hp -= n; f.ruhe = 0; if (von && von !== f) { f.schaden[von.i] = (f.schaden[von.i] || 0) + n; f.letzter = von.i; } this.melde('au', {i: f.i, n, von: von ? von.i : -1, x: o.x || 0, z: o.z || 0, hp: f.hp}); if (f.tut) f.tut = 0;
+    if (!f.lebt || this.ende || f.schutz > 0) return; if (this.gast) { if (o.art === 'sturz' && this.zuMelden) this.zuMelden(f, f, n, o); return; } if (f.mensch && von && von !== f && !von.mensch) n *= M.min(1, .5 + von.klug * .55); /* Computergegner sind gegen Menschen milder, je nach Stufe */ f.hp -= n; f.ruhe = 0; if (von && von !== f) { f.schaden[von.i] = (f.schaden[von.i] || 0) + n; f.letzter = von.i; } this.melde('au', {i: f.i, n, von: von ? von.i : -1, x: o.x || 0, z: o.z || 0, hp: f.hp}); if (f.tut) f.tut = 0;
     if (f.hp > 0) return; f.hp = 0; f.lebt = false; f.warte = 0; f.tode++; f.serie = 0; f.zielen = 0; const gut = von && von !== f && von.team !== f.team; if (gut) { von.tote++; von.serie++; von.punkte += 100 + (o.zone === 'kopf' ? 25 : 0); for (const i in f.schaden) { const q = this.figuren[i]; if (q && q !== von && q.team === von.team && f.schaden[i] > 35) { q.hilfen++; q.punkte += 50; this.melde('hilfe', {i: q.i, z: f.i}); } } if (this.art === 'gefecht') this.stand[von.team]++; }
     this.melde('tot', {i: f.i, von: von ? von.i : -1, art: o.art || '', kopf: o.zone === 'kopf', durch: !!o.durch, x: o.x || 0, z: o.z || 0, serie: gut ? von.serie : 0, kraft: n}); if (f.ladung) { f.ladung = false; this.ladung = {wo: 'liegt', x: f.g.x, y: f.g.y, z: f.g.z, t: 0}; this.melde('ladungFaellt', {i: f.i, x: f.g.x, y: f.g.y, z: f.g.z}); }
   }

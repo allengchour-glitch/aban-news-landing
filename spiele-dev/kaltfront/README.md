@@ -1,7 +1,7 @@
 # Kaltfront: Ego-Shooter im Browser
 
 Seite `kaltfront.html`, Code `js/kaltfront/`, Daten `assets/kaltfront/`, Werkzeuge hier.
-Fünf gegen fünf in der Bergfestung «Anlage 7». Team-Gefecht (40 Punkte) und Ladung (vier Runden, Angriff und Verteidigung).
+Fünf gegen fünf in der Bergfestung «Anlage 7». Team-Gefecht (75 Punkte) und Ladung (vier Runden, Angriff und Verteidigung).
 Allein gegen Computergegner oder online mit bis zu vier Leuten, jeder am eigenen Gerät. Eigene Welt, eigene Namen, keine echten Marken, Waffennamen oder Flaggen, kein Blut.
 
 ## Warum es so aussieht

@@ -100,7 +100,7 @@ for x, y, d in ((-13.0, -20.9, 88), (15.9, -22.0, 84), (6.1, -21.6, 20), (-6.6, 
 for x, y in ((8.2, -28.9), (8.85, -28.6), (8.4, -28.1)): stell('Barrel_02', x, y, x * 30)
 stell('exterior_aircon_unit', -12.4, -18.95, 0, 1.0, .3, teile=['~'], fest=False) if False else None
 for x in (-5.6, 5.6): wandleuchte(x, -18.62, 4.3, 0, 260, WARM)
-wandleuchte(10.86, -6.2, 3.1, -90, 130, WARM); fuell((8.2, -12.2, 8.4), 5, 7, 620, (1, .90, .78)); wandleuchte(-14.03, 3.9, 2.7, -90, 100, WARM)
+wandleuchte(10.86, -6.2, 3.1, -90, 130, WARM); fuell((8.2, -12.2, 8.4), 5, 7, 620, (1, .90, .78)); wandleuchte(-14.03, 3.9, 2.7, -90, 100, WARM); wandleuchte(11.24, -11.2, 3.0, -90, 210, WARM); wandleuchte(-17.3, -.97, 3.1, 180, 170, WARM)   # die letzten beiden: dunkle Containerseiten
 for x in (-16.9, 16.9): wandleuchte(x, -18.35, 3.1, 0, 120, WARM)
 schild('weststollen', (-19.2, -18.34, 3.85), 2.6, .42, 0); schild('bahnstollen', (19.2, -18.34, 3.85), 2.6, .42, 0)
 for s in (-1, 1): strahler(s * 9.5 + 2, -30.8, (s * 6, -20, 2), 500, WARM, 180)

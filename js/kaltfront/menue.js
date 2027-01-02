@@ -5,7 +5,7 @@ import {rang, RAENGE, sauber} from './profil.js';
 import {zeichen, tafelBild} from './anzeige.js';
 import {KLUG} from './spiel.js';
 const M = Math, zahl = n => String(M.round(n)).replace(/\B(?=(\d{3})+$)/g, '’'), sicher = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
-export const ARTEN = {gefecht: {name: 'Team-Gefecht', text: 'Fünf gegen fünf. Wer zuerst 40 Gegner ausschaltet, gewinnt.'}, ladung: {name: 'Ladung', text: 'Legt die Ladung bei A oder B, oder haltet beide Orte. Vier gewonnene Runden entscheiden.'}};
+export const ARTEN = {gefecht: {name: 'Team-Gefecht', text: 'Fünf gegen fünf. Wer zuerst 75 Gegner ausschaltet, gewinnt.'}, ladung: {name: 'Ladung', text: 'Legt die Ladung bei A oder B, oder haltet beide Orte. Vier gewonnene Runden entscheiden.'}};
 const WERTE = [['Schaden', w => (w.schaden[0] * (w.kugeln || 1)) ** .6 / 17.5], ['Feuertempo', w => M.min(1, .068 / w.takt) ** .55], ['Reichweite', w => M.min(1, w.weite[1] / 80) ** .7], ['Beweglich', w => (w.tempo - .78) / .28]];
 const TASTEN = [['W A S D', 'laufen'], ['Umschalt', 'rennen'], ['C', 'ducken, im Lauf rutschen'], ['Leertaste', 'springen, klettern'], ['Linke Maustaste', 'schiessen'], ['Rechte Maustaste', 'zielen'], ['R', 'nachladen'], ['Q oder Rad', 'Waffe wechseln'], ['G', 'Granate (3, 4, 5 wählt aus)'], ['V', 'Messer'], ['E halten', 'Ladung legen, entschärfen'], ['Tab', 'Punktestand'], ['Esc', 'Pause']];
 
