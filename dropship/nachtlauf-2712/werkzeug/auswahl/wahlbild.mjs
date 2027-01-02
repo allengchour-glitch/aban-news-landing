@@ -1,0 +1,4 @@
+// Foto je Auswahlwert frisch aus dem Shop: node hl/wahlbild.mjs aus.json handle:Option …  -> [[«handle-nr wert»,url]]
+import {g} from '../../tk/g.mjs';import fs from 'fs';const O=[];let n=0;
+for(const a of process.argv.slice(3)){const [h,o]=a.split(':');const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title options{name} variants(first:250){nodes{title sku availableForSale selectedOptions{name value} image{url}}}}}',{h});const M=new Map();for(const v of p.variants.nodes){const w=v.selectedOptions.find(x=>x.name===(o||p.options[0].name))?.value;if(!M.has(w)||(!M.get(w)&&v.image))M.set(w,v.image?.url||null)}let k=0;for(const [w,u] of M)O.push([`${n}.${++k} ${w}`,u]);console.log(n,h,p.title,p.options.map(x=>x.name).join(','),M.size);n++}
+fs.writeFileSync(process.argv[2],JSON.stringify(O));

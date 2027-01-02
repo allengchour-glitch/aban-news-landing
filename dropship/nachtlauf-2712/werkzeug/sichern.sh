@@ -275,5 +275,11 @@ cp hl/erstvar.mjs hl/bulkerst.mjs hl/preise.mjs hl/handy2.cjs hl/fenster.cjs bil
 for f in kz3a_s kz3a_m kz3a_n kz3b_s kz3b_m kz3b_n kz3b_o kz3c_s kz3c_m kz3c_n kz3d_s kz3d_m kz3d_n; do [ -f $f.txt ] && gzip -9 -n -c $f.txt > $Z/listen/$f.txt.gz; done
 for f in kz3a_on kz3as_st kz3am_mt kz3b_on kz3b_st kz3b_mt kz3c_on kz3c_st kz3c_mt kz3d_on kz3d_st kz3d_mt gr_korb; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 13:20 Zuerich: erstes Foto der Artikelseite (erstwahl), Auswahllisten bis 20 Werte
+cp erstwahl.mjs hl/bulkerst2.mjs hl/vt_plan.py hl/vt_wahl.py hl/vt_lauf.sh hl/ef_plan.py hl/ef_liste.py hl/vfotos.mjs hl/wahlbild.mjs hl/wahltafel.py hl/cjvbild.mjs hl/taxsuch.mjs galocr.py $Z/werkzeug/auswahl/
+for f in erstwahl-ledger.txt erstwahl-vorher.jsonl; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in hl/vt_schrift hl/vt_teurer hl/vt_roh; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/erstwahl-$(basename $f).json.gz; done
+for f in kz3c_kf kz3d_on kz3d_st kz3d_mt kz4_kf kz3_kf; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

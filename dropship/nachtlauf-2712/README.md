@@ -669,3 +669,15 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 175. **Digitaldruck täuscht Struktur vor.** Bei «3D digital printing» sind Strick, Cord, Stickerei und Flicken aufgedruckt. Das gehört in den ersten Absatz, sonst kommt das Stück zurück.
 176. **Der Originaltext nennt oft alle Ausführungen einzeln,** auch wenn die Auswahl nur «1Style» heisst. Zuerst `cjtext.mjs`, dann raten.
 177. **Ein Grössen-Bild fehlt in der Galerie, liegt aber im Text des Lieferanten.** `hl/cjhtml.mjs` holt den Text mit Bildern für einzelne Artikel, `hl/korbbild.py` zeigt alle auf einer Tafel. Auch Schuhe und Tierkleider haben dort Masse.
+
+**Teil 33 (ab 12:35 Zürich, 02.01.): die Artikelseite öffnet mit dem Foto, das man angeklickt hat**
+
+- **Messung über alle 65 819 aktiven Artikel:** Beim Öffnen sieht man das Foto der ersten bestellbaren Ausführung. Bei nur 6 448 Artikeln war das auch das Titelfoto aus der Kategorie. Bei **16 105** gehört das Titelfoto zu einer anderen Ausführung (exakt dieselbe Datei oder dieselbe Vorlage), bei 24 675 zu keiner, 16 209 haben kein eigenes Foto für die erste Ausführung (dort stimmt es schon).
+- **Umstellung (`erstwahl.mjs`, läuft in Runden):** Die Ausführung mit dem Titelfoto kommt an die erste Stelle der Auswahl. Dann passen Foto, vorgewählte Farbe und Preis zusammen. Nicht angefasst werden Grössen, Mengen, Zahlenreihen, teurere Ausführungen und Artikel, deren Titelfoto Werbeschrift trägt. Die alte Reihenfolge steht in `erstwahl-vorher.jsonl`, zurück mit `ZURUECK=1 LIVE=1 node erstwahl.mjs liste.json`.
+- **Werbeschrift auf dem ersten Foto:** In Aufbewahrung, Make-up, Hautpflege, Sport und Spielzeug trägt es jede dritte bis zweite Seite. Nur bei etwa jedem sechsten dieser Artikel hat eine andere Ausführung ein sauberes Foto. Für den Rest braucht es ein sauberes Galeriefoto derselben Ausführung.
+- **Auswahl:** 103 weitere Artikel mit 13 bis 20 kodierten Werten benannt (rund 1 670 Werte). Aus dem Verkauf: ein Kugelschreiber mit fremdem Markenzeichen, eine Uhr mit Fotos einer Popgruppe, Malvorlagen nach geschützten Kunstwerken, ein Taschenset mit unklarem Inhalt; dazu einzelne Ausführungen mit Filmfiguren und doppelte.
+
+178. **Foto und vorgewählte Ausführung müssen zusammengehören.** Wer nur das Titelfoto tauscht, ändert die Artikelseite nicht. Nach jedem Tausch prüfen, welche Ausführung das neue Titelfoto trägt, und sie nach vorn stellen.
+179. **Dateinamen verraten die Zugehörigkeit.** Shopify hängt an eine zweite Kopie `_<uuid>` an, der Lieferant `_trans` oder `_fine`. Der vordere Teil ist gleich: damit findet man die passende Ausführung ohne Bildvergleich.
+180. **Der Lieferant führt Ausführungen doppelt,** mit gleichem Bild und anderer Nummer (`6Style` und `06 Style`). `hl/cjvbild.mjs` zeigt das Lieferantenbild je Ausführung; gleiche Bilder heissen gleiche Ware.
+181. **Ein Foto mit übermalter Fläche stammt manchmal schon vom Lieferanten.** Ist das Motiv nicht erkennbar, die Ausführung abschalten.
