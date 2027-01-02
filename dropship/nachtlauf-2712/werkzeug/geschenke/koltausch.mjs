@@ -1,0 +1,6 @@
+// Stellen in Kategorietexten tauschen: node koltausch.mjs plan.json   plan=[{h,von,zu}]   (LIVE=1 schreibt; alter Text in koltausch-vorher.jsonl). Jede Stelle muss genau einmal vorkommen.
+import fs from 'node:fs';import {g} from '../tk/g.mjs';const LIVE=process.env.LIVE==='1';const s={ok:0,gleich:0,fehler:0};
+for(const x of JSON.parse(fs.readFileSync(process.argv[2]))){const d=await g('query($h:String!){c:collectionByHandle(handle:$h){id descriptionHtml}}',{h:x.h});const c=(d.data||d).c;if(!c){console.log('FEHLT',x.h);s.fehler++;continue}
+ const n=c.descriptionHtml.split(x.von).length-1;if(n!==1){console.log(x.h,'Stelle kommt',n,'mal vor');c.descriptionHtml.includes(x.zu)?s.gleich++:s.fehler++;continue}const neu=c.descriptionHtml.replace(x.von,()=>x.zu);if(!LIVE){s.ok++;continue}
+ fs.appendFileSync('koltausch-vorher.jsonl',JSON.stringify({z:new Date().toISOString(),h:x.h,alt:c.descriptionHtml})+'\n');const r=await g('mutation($i:CollectionInput!){r:collectionUpdate(input:$i){collection{descriptionHtml} userErrors{message}}}',{i:{id:c.id,descriptionHtml:neu}});const q=(r.data||r).r;if(q.userErrors.length||!q.collection.descriptionHtml.includes(x.zu)){console.log(x.h,JSON.stringify(q.userErrors));s.fehler++}else s.ok++}
+console.log(JSON.stringify(s));
