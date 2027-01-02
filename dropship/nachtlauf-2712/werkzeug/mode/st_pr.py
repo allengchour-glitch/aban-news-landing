@@ -2,12 +2,12 @@
 import json,collections,sys,importlib
 ziel=sys.argv[2];m=sys.argv[1];sys.path.insert(0,'hl');O=importlib.import_module(m).O
 B=collections.defaultdict(list)
-for l in open('hl/aktiv.jsonl',encoding='utf8'):
+for l in open('hl/aktopt.jsonl',encoding='utf8'):
     d=json.loads(l)
     if 'title' in d:B[d['title'].lower()].append(d['handle'])
 for h,t in json.load(open('hl/neue_namen.json')).items():B[t.lower()].append(h)
 import glob
-for f in ('rs0_mt.json','st0_st.json','rs1_mt.json','st1_st.json','st2_st.json'):
+for f in ('sw0_mt.json','sw1_st.json','sw2_st.json','sw3_st.json'):
     try:
         for x in json.load(open(f)):B[x['t'].lower()].append(x['h'])
     except FileNotFoundError:pass
@@ -23,4 +23,7 @@ for i,x in O:
         if len(set(w.values()))<len(w):print('GLEICH',i,o);n+=1
         for v in w.values():
             if len(v)>45:print('LANG',i,v)
+WASSER=[['Wasserdichtigkeit','Schutz vor Spritzwasser'],['wasserdicht','wasserabweisend'],['Wasserdicht','Wasserabweisend'],['antibakteriell','pflegeleicht']]
+if m=='st_d':
+    for i,x in O:x['ers']=x.get('ers',[])+WASSER
 json.dump([x for i,x in O],open(ziel,'w'),ensure_ascii=False);print(len(O),'Fehler',n)

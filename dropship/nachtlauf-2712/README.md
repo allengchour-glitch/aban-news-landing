@@ -556,3 +556,21 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 132. **Die Masse stehen oft auf dem Variantenfoto,** nicht im Datenblatt: Höhe der Vase, Länge der Wimpern, Durchmesser des Aschenbechers. Das ist der beste Name für «Modell 1».
 133. **Die Kategorie-Regel kennt keine Wortpaare.** «Eckige Spitze» wollte in die Spitz-Ballerinas, «Trekkingsandalen» in die Wanderschuhe, der Blazer mit «Reverskragen» aus den Sakkos. Vorschläge lesen, Ausnahmen aufschreiben, erst dann anwenden.
 134. **«Hochwertig» steckt auch in «Edelstahl» und «süss» in «Süsswasser».** Prüfregeln für Lobwörter brauchen Wortgrenzen und Ausnahmen, sonst sucht man Fehler, die keine sind.
+
+**Teil 26 (ab 06:30 Zürich, 02.01.): 1 106 Artikel mit leerem oder doppeltem Namen**
+
+- **Was war:** 836 Namen sagten nichts («Herren Outdoor-Sneaker», «Quarz-Uhr», «Kissenbezug weich»), 324 Artikel teilten sich 158 gleiche Namen. Gemessen mit `hl/schwach.py` am frischen Export (`bulkopt.mjs`).
+- **Jetzt:** 489 Kleider, Schuhe und Kindersachen, 462 Taschen, Haushalt-, Tier- und Kissenartikel und 157 Uhren heissen nach dem Foto und haben einen sachlichen ersten Absatz. 325 Auswahllisten sind lesbar: 26 Uhren «Modell 1 bis 26» heissen «Gold, Hellblau», 27 Kissen «Blatt, Grün», 20 Bauchtaschen «Schwarz, Halbmond». 81 Felder heissen nicht mehr «Farbe», wenn sie Motiv, Muster, Band, Volumen oder Füllung meinen.
+- **Uhren:** Werk, Durchmesser, Dicke und Wasserschutz stehen jetzt im ersten Satz, aus dem Datenblatt gerechnet (`werkzeug/uhren/st_u.py`). Nennt der Hersteller nichts, steht das auch da.
+- **Kategorien:** 122 Uhren, Tier-, Kissen- und Reiseartikel und 342 Mode-, Schuh- und Taschenartikel umsortiert, 177 Rucksäcke in Laptop, Reise, Wandern, Leder, Schule. Die Regeln für Zu- und Abgänge stehen jetzt in `werkzeug/mode/um_plan.py`.
+- **Auf Entwurf oder abgeschaltet:** 22 Artikel (fremdes Design, Fell ohne Angabe, Schutzschuhe ohne Nachweis, 2G-Uhr), dazu vier Ausführungen mit unklarem Inhalt.
+- **Fotos:** sieben Titelfotos getauscht, acht irreführende Fotos entfernt («Merino» auf einem Nylon-Shirt, US- und UK-Stecker, obwohl der EU-Stecker kommt).
+- **Menü:** «Fliegengitter & Insektenschutz» steht unter Wohnen & Garten.
+
+135. **Ein HTML-Kommentar am Anfang hat den alten Text versteckt.** Viele Seiten beginnen mit `<!-- ls-var-v1 -->`. Die Werkzeuge hielten das für das Ende des Kopfs und liessen den alten Werbetext stehen. `kopfteil.mjs` zählt Kommentare nicht mehr mit und behält nur Hinweise zu Sicherheit, Alter und Zubehör. Nach dem Lauf blieben 4 statt 104 Reste.
+136. **Erst den Namen der Kategorie lesen, dann ausräumen.** «Weitere Taschen» hiess im Shop «Weitere Taschen & Rucksäcke»: 177 Rucksäcke waren dort richtig, ich habe sie zurückgestellt.
+137. **Zwei Fotos reichen nicht, wenn das erste ein Detail zeigt.** «Armband mit Zirkonia» war ein Bettelarmband mit Elefanten, das «Glätteisen» eine Glättbürste. Zeigt Foto 1 nur Verschluss, Stoff oder Schachtel, die ganze Galerie ansehen.
+138. **«1, 2, 3, 4» als Auswahl löst der Lieferant selbst:** `cjfarb.mjs` holt je Ausführung ein Foto, auch wenn im Shop keines hängt. So wurden zehn Hemden, vier Uhren und ein Sweatshirt benannt.
+139. **«Lederband» nur mit Beleg.** Bei 22 Uhren nannte das Datenblatt kein Material; dort steht jetzt «Band in Lederoptik».
+140. **Der Lieferant schreibt es manchmal selbst:** «fake six-pin» heisst, dass die kleinen Zifferblätter nur aufgemalt sind. Das gehört in den Text, sonst kommt die Uhr zurück.
+141. **«noodles» ist das Zifferblatt, «Kabel» war falsch übersetzt.** «859 Silbergehäuse Blaues Kabel» ist eine silberne Uhr mit blauem Zifferblatt.

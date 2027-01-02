@@ -1,0 +1,2 @@
+import {g} from '../../tk/g.mjs';import {readFileSync} from 'fs';const I=JSON.parse(readFileSync('hl/sw_i.json','utf8'));
+for(const k of process.argv[2].split(',').map(Number)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title descriptionHtml}}',{h:I[k][0]});const t=p.descriptionHtml.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');console.log(k,p.title,'|',[...t.matchAll(/[^.·!]{0,60}\b(?:\w*leder\w*|PU\b)[^.·!]{0,40}/gi)].map(m=>m[0].trim()).slice(0,4).join(' || ')||'-')}
