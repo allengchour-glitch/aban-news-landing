@@ -302,7 +302,17 @@ canvas{display:block}
 #micBtn.muted{background:#8a8a92;color:#fff}
 @keyframes micp{0%,100%{box-shadow:0 6px 18px rgba(224,90,74,.4)}50%{box-shadow:0 6px 26px rgba(224,90,74,.85)}}
 @keyframes rotwig{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
-@media (max-width:900px) and (orientation:portrait){#rotHint{display:flex !important}}
+/* Steuerung und Baufortschritt bleiben im Hochformat getrennt. */
+@media (max-width:600px) and (orientation:portrait){
+ body.spielt #minimap{width:100px!important;height:100px!important;top:calc(106px + env(safe-area-inset-top))!important;box-shadow:0 3px 12px #132f2955}
+ body.spielt #achBtn{left:118px!important;top:calc(106px + env(safe-area-inset-top))!important}
+ body.spielt #netBadge{left:auto;right:10px;top:calc(110px + env(safe-area-inset-top));transform:none;max-width:42vw;font-size:12px}
+ body.spielt #hint{bottom:calc(246px + env(safe-area-inset-bottom));width:max-content;max-width:72vw;pointer-events:none;font:600 14px/1.35 system-ui}
+ body.spielt #hud{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+ body.spielt #hud>.panel{font-size:13px;padding:8px 10px;box-shadow:0 2px 8px #12362622}
+ body.spielt #modeBtn.building{top:calc(108px + env(safe-area-inset-top))}
+ body.spielt:has(#modeBtn.building) #achBtn,body.spielt:has(#modeBtn.building) #netBadge{display:none!important}
+}
 #emoteBar{position:fixed;right:calc(72px + env(safe-area-inset-right));top:max(calc(8px + env(safe-area-inset-top)),calc(100% - 320px - env(safe-area-inset-bottom)));z-index:23;display:none;flex-wrap:wrap;gap:6px;width:244px;max-width:calc(100vw - 88px - env(safe-area-inset-right));max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;padding:8px;box-sizing:border-box;border-radius:18px;background:rgba(255,253,246,.98);box-shadow:0 6px 24px rgba(60,40,10,.28)}
 
 
@@ -733,19 +743,11 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 
 <div id="introCard" style="position:fixed;inset:0;z-index:65;display:none;align-items:center;justify-content:center;background:rgba(20,25,35,.74);padding:20px">
   <div style="background:#fffdf7;border-radius:14px;max-width:430px;width:92vw;padding:24px 22px;text-align:center;box-shadow:0 20px 60px rgba(20,30,50,.5)">
-    <div style="font-size:1.5rem;font-weight:900;color:#e8722a">👋 Willkommen in deiner Stadt!</div>
-    <div style="font-size:.9rem;color:#6a7a8a;margin:6px 0 16px">So einfach geht's los:</div>
-    <div style="text-align:left;display:flex;flex-direction:column;gap:13px;font-size:1.02rem;color:#3a4a5a;line-height:1.35">
-      <div>🕹️ <b>Bewegen</b> — Joystick unten links (oder WASD am PC)</div>
-      <div>🔨 <b>Bauen</b> — „Bauen" tippen → etwas wählen → aufs Grundstück tippen</div>
-      <div>🚏 <b>ÖV &amp; Rundkurs</b> — über 🏆 oder die grosse Karte. Im Auto: Gas/Bremse rechts, Lenken links.</div>
-      <div>💰 <b>Geld verdienen</b> — die Aufträge vom Stadtpräsidenten erfüllen</div>
-      <div>👫 <b>Tipp auf Max/Mia</b> — Kamera folgt. Herd = 🍳 Kochen, Teich = 🎣 Angeln</div>
-      <div style="margin-top:8px;padding:9px 11px;border-radius:14px;background:#fff4dc;border:1px dashed #d8a84a">
-        🏅 <b>Dein Ziel: die Bauabnahme.</b> Alle 4 Tage kommt der Inspektor und prüft
-        <b>Hauswert</b>, <b>Wohnbereiche</b> und die <b>Laune deiner Bewohner</b>.
-        Bestehst du, steigst du eine Wohnstufe auf — von der Hütte bis zum Palast —
-        und verdienst dauerhaft mehr. Oben rechts steht immer, was noch fehlt.</div>
+    <div style="font:800 24px system-ui;color:#18483e">Dein erstes Zuhause</div>
+    <div style="text-align:left;display:grid;gap:12px;margin-top:16px;font:16px/1.4 system-ui;color:#27483f">
+      <div><b>Laufen</b> mit dem Stick links oder WASD. Tippe auf eine Figur, um ihr zu folgen.</div>
+      <div><b>Bauen</b> öffnet den Katalog. Wähle ein Möbel und tippe auf ein freies Feld.</div>
+      <div><b>Aufträge</b> findest du auf der Stadtkarte. Alle vier Tage prüft der Inspektor dein Haus.</div>
     </div>
     <button id="introOk" style="margin-top:20px;border:0;border-radius:14px;padding:14px 42px;font-size:1.12rem;font-weight:900;color:#fff;background:var(--bern);cursor:pointer;min-height:48px;box-shadow:0 8px 24px rgba(232,90,160,.4)">Los geht's! ▶</button>
   </div>
@@ -772,7 +774,8 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <script src="/js/traumhaus-stadtbild.js?v=1"></script>
 <script src="/js/traumhaus-sicht.js?v=1"></script>
 <link rel="stylesheet" href="/js/traumhaus-missionen.css?v=1">
-<script src="/js/traumhaus-missionen.js?v=1"></script>
+<script src="/js/werkstatt.js?v=c0255619d113"></script>
+<script src="/js/traumhaus-missionen.js?v=99155875f303"></script>
 <script>
 (function(){
 "use strict";
@@ -803,10 +806,8 @@ var ZOOM_MAX=_sparStufe>1?60:(_sparHandy?80:135);   /* ⚠️ main bei Zoom 135 
    Die Fuellrate ist auf schwachen Geraeten die groesste Einzelbremse, und sie ist die
    einzige, die sich stufenlos regeln laesst. */
 var _rrMax=Math.min(devicePixelRatio,_mobil?(_sparStufe>1?1.0:1.35):1.6);
-/* 📱 Runde 107 (User: „auflösung sieht nicht so toll aus"): auf dem Handy nie unter Pixelratio 1. Die Regelung fiel bis
-   auf 0,675 — ein 844 px breiter Schirm zeichnete dann 570 px und streckte sie: matschig. Auf dem Telefon bremsen die
-   Zeichenaufrufe und das JavaScript (Runde 106), nicht die Bildpunkte; unter 1 kauft man fast nichts und sieht alles. */
-var _rrBoden=_mobil?Math.min(_rrMax,1):0;
+/* Bei dauerhaft langsamen Bildern eine Zwischenstufe zulassen. Das HUD bleibt in voller Auflösung. */
+var _rrBoden=_mobil?Math.min(_rrMax,_sparStufe===2?.75:1):0;
 var _rrStufen=[_rrMax,_rrMax*0.8,_rrMax*0.62,_rrMax*0.5].map(function(v){return Math.max(v,_rrBoden);})
   .filter(function(v,i,a){return i===0||v<a[i-1]-1e-6;}), _rrIdx=0;
 renderer.setPixelRatio(_rrMax);renderer.setSize(W,H);
@@ -3269,6 +3270,8 @@ function updRauch(dt){if((++_rauchFrame&1))return;var pp=rauchGeo.attributes.pos
       camera.position.copy(p);camera.quaternion.copy(q);camera.updateMatrixWorld(true);}}
   function _aufwaermen(){
     if(typeof renderer.initTexture!=="function")return;  /* initTexture gibt es seit r117 */
+    // Auf knappen Geräten nur die tatsächlich sichtbaren Materialien hochladen.
+    if(_sparStufe===2)return;
     var neu=_warmSammeln(),imSpiel=!!window._running;
     // Auf kleinen Geräten nicht neun Stadtansichten vor dem Verbindungsaufbau zeichnen.
     if(_sparStufe>1&&!imSpiel){
@@ -13534,7 +13537,10 @@ function _texKlein(wurzel){
      solange der Startbildschirm steht, will jemand tippen (eng); sobald gespielt
      wird, soll die Welt schnell fertig werden (weit). */
   function grenze(){ var st=document.getElementById("start");
-    return (st && !st.classList.contains("hide")) ? 4 : (_ladeAlt?1e9:(window._ladeBreite||64)); }
+    if(_ladeAlt)return 1e9;
+    if(document.hidden)return 0;
+    if(st&&!st.classList.contains("hide"))return 4;
+    return window._ladeBreite||(!_sparHandy?64:_rrMit>.04?6:16); }
   /* Runde 103, GEMESSEN mit probe-ladenah (Handy-Format, allein, 305 nahe Bauten in 120 m um den Start):
        Deckel     nahe Haelfte | nah fertig | alles fertig
        unbegrenzt (alt)  40 s  |   56 s     |   56 s      ← Reihenfolge wirkungslos: alle 379 Anfragen auf einmal
@@ -13545,7 +13551,13 @@ function _texKlein(wurzel){
      Es gibt keine Zahl, die beides kann (gleiche Lehre wie beim Startbildschirm-Deckel oben): 64 kauft die
      fruehe Umgebung mit 9 s spaeterem Weltende — und ist die weiteste Zahl, bei der die Reihenfolge noch traegt. */
   window._ladeStand={gefordert:0,fertig:0};
-  function vorrang(url){return /th_(mann|frau|kind|baby)/.test(url);}
+  function vorrang(url){return /anime_boy|th_(mann|frau|kind|baby)/.test(url);}
+  var ladeTimer;
+  function planen(){
+    if(ladeTimer||!schlange.length)return;
+    ladeTimer=setTimeout(function(){ladeTimer=0;weiter()},0);
+  }
+  document.addEventListener("visibilitychange",planen);
   function weiter(){ var m=grenze(); while(aktiv<m&&schlange.length){ var bi=0; if(!_ladeAlt)for(var q=1;q<schlange.length;q++)if(schlange[q].d<schlange[bi].d)bi=q;
     var j=schlange.splice(bi,1)[0]; delete jobs[j.url]; aktiv++; j.f(); } }
   /* ⚠️ NACH DEM START NICHT MEHR NACHGEBEN — TEUER GELERNT. Jedes setTimeout(...,0)
@@ -13559,7 +13571,7 @@ function _texKlein(wurzel){
      Darum: eng und höflich, solange der Startbildschirm steht; ungebremst danach. */
   function fertig(){ aktiv--; window._ladeStand.fertig++;
     var st=document.getElementById("start");
-    if(st && !st.classList.contains("hide")) setTimeout(weiter,0); else weiter();
+    if(_sparHandy||st&&!st.classList.contains("hide"))planen();else weiter();
   }
   GL.load=function(url,ok,fort,fehl){
     window._ladeStand.gefordert++;
@@ -13568,7 +13580,7 @@ function _texKlein(wurzel){
       function(e){ try{ if(fehl)fehl(e); } finally { fertig(); } }); };
     var d=vorrang(url)?-1:(typeof window._ladePrioD==="number"?window._ladePrioD:60);
     var job={f:auftrag,d:d,url:url}; schlange.push(job); jobs[url]=job;
-    setTimeout(weiter,0);
+    planen();
   };
 })();
 /* 🧠 EIN GLB WIRD EINMAL GEPARST — vorher bei JEDEM Aufruf neu.
@@ -14063,6 +14075,10 @@ window._glbHol=function(datei,cb){
 };
 var MODELS={};
 function loadTH(id,cb){if(MODELS[id]){cb(MODELS[id]);return;}
+  var eintrag=defOf(id);
+  if(eintrag&&eintrag.werk&&window.Werkstatt){
+    MODELS[id]=Werkstatt.moebel(THREE,eintrag.werk);cb(MODELS[id]);return;
+  }
   if(!GL){cb(null);return;}
   /* ⚠️ Der Katalog lud STARR `models/th_<id>.glb`. Damit waren 31 fertige Moebelmodelle
      aus den Chargen 2 und 11 unerreichbar — sie liegen seit Langem im Repo, und kein
@@ -14193,6 +14209,9 @@ var KATALOG={
    use:{need:"spass",pose:"sit",off:[0,0],dur:6}},
   {id:"ladenregal",n:"⭐ Aktenregal",e:"🗃️",cost:460,size:[1,1],datei:"th11_ladenregal.glb",norm:1,zielH:1.8}],
  garten:[
+  {id:"holzlage",n:"Brennholz",e:"🪵",cost:45,size:[1,1],werk:"holzlager"},
+  {id:"obsthof",n:"Hofkisten und Fass",e:"🧺",cost:75,size:[1,1],werk:"obsthof"},
+  {id:"bluete",n:"Blüteninsel",e:"🌷",cost:60,size:[1,1],werk:"bluete"},
   {id:"auto_kombi",n:"Limousine",e:"🚗",cost:2400,size:[1,2],car:1,datei:"th37_limousine.glb",lack:0xf2b21c}, /* id bleibt (Spielstaende); Modell: die viertuerige Limousine zeigt von allen vier Charge-37-Wagen das breiteste Fensterband — Vergleichsrender 2026-09-03 */
   {id:"auto_flitzer",n:"Flitzer",e:"🏎️",cost:4800,size:[1,2],car:1,datei:"th37_sportwagen.glb",lack:0xf0731a},
   {id:"auto_van",n:"Van",e:"🚐",cost:3200,size:[1,2],car:1,datei:"th37_lieferwagen.glb",lack:0x2aa39c},
@@ -15142,9 +15161,11 @@ function applyFurn(id,gx,gy,rot,fid){
    Rechnung waeren beim naechsten Umbau auseinandergelaufen (RUNBOOK-TRAUMHAUS Regel 9).
    ⚠️ Erwartet die Drehung SCHON gesetzt: die Huellbox wird gedreht gemessen. */
 function furnMass(m,def){
+  if(def.werk){m.position.y=.012;return;}
   if(def.norm){ // PolyHaven-Modelle: auf Zellgroesse skalieren + auf den Boden setzen
     var bb9=new THREE.Box3().setFromObject(m),sz9=new THREE.Vector3();bb9.getSize(sz9);
-    var tw9=(def.size?def.size[0]:1)*CS*0.92,td9=(def.size?def.size[1]:1)*CS*0.92;
+    var quer=Math.abs(Math.sin(m.rotation.y))>.5;
+    var tw9=(def.size?def.size[quer?1:0]:1)*CS*0.92,td9=(def.size?def.size[quer?0:1]:1)*CS*0.92;
     var k9=Math.min(tw9/(sz9.x||1),td9/(sz9.z||1),(def.zielH||2.6)/(sz9.y||1));
     if(!isFinite(k9)||k9<=0)k9=1;
     m.scale.setScalar(k9);
@@ -15239,7 +15260,7 @@ setInterval(function(){if(MPs&&MPs.status==="connected"&&!running)netSend({t:"hb
 var fidC=0;
 function doPlaceWall(x,y,d,type,silent){applyWall(x,y,d,type);if(!silent){netSend({t:"wall",x:x,y:y,d:d,ty:type});}}
 function doPlaceFloor(x,y,idx,silent){applyFloor(x,y,idx);if(!silent)netSend({t:"floor",x:x,y:y,i:idx});}
-function doPlaceFurn(id,gx,gy,rot,silent,fid,lv){var f=fid||("f"+(fidC++)+(mpHost?"h":"g"));applyFurn(id,gx,gy,rot,f,lv);if(!silent)netSend({t:"furn",id:id,x:gx,y:gy,r:rot,fid:f,lv:lv||1});}
+function doPlaceFurn(id,gx,gy,rot,silent,fid,lv){var f=fid||("f"+(fidC++)+(mpHost?"h":"g"+meinSi()));applyFurn(id,gx,gy,rot,f,lv);if(!silent)netSend({t:"furn",id:id,x:gx,y:gy,r:rot,fid:f,lv:lv||1});}
 function doDelete(gx,gy,silent){
   var done=removeFurnAt(gx,gy,silent); // Remote-del (silent): KEINE Rueckerstattung — der Sender regelt sein Geld selbst
   if(!done){var k;["0","1"].forEach(function(d){k=gx+","+gy+","+d;if(walls[k]){
@@ -15460,6 +15481,39 @@ function onNetMsg(m){
   if(mpHost&&MPs&&m._von&&MPs.sendAusser&&NETZ_WEITER[m.t])MPs.sendAusser(m._von,m);
   if(m.t==="__da")return;
   if(m.t==="__weg"){if(mpHost)spielerWeg(m._von|0);return;}
+  // Der Gastgeber entscheidet auch bei gleichzeitigen Käufen auf derselben Fläche.
+  if(m.t==="auftrag"&&!mpHost&&window.TraumMission){
+    stats.stadtMissionen=TraumMission.sanitize(m.stand);
+    if(missionAn()){missionGPS();hint(missionDaten().step.title);}else gpsWeg();
+    return;
+  }
+  if(m.t==="furn"){
+    var ding=defOf(m.id);
+    if(!ding||!Number.isInteger(m.x)||!Number.isInteger(m.y)||!Number.isInteger(m.r)||typeof m.fid!=="string")return;
+    if(furnVonFid(m.fid))return;
+    if(mpHost&&MPs&&MPs.namen&&m._von&&ding.size&&!ding.car&&!ding.pet&&!footprintFree(ding,m.x,m.y,m.r)){
+      MPs.sendAn(m._von,{t:"bauBelegt",fid:m.fid,sn:snapshot()});
+      return;
+    }
+  }
+  if(m.t==="kauf"&&mpHost&&MPs&&m._von){
+    var artikel=defOf(m.id);
+    if(!artikel||!artikel.size||!Number.isFinite(artikel.cost)||artikel.cost<0||artikel.stufe>wohnstufe||!Number.isInteger(m.x)||!Number.isInteger(m.y)||!Number.isInteger(m.r)||m.r<0||m.r>3)return;
+    if(!footprintFree(artikel,m.x,m.y,m.r)||geld<artikel.cost){
+      MPs.sendAn(m._von,{t:"kaufNein"});return;
+    }
+    doPlaceFurn(m.id,m.x,m.y,m.r);
+    geld-=artikel.cost;geldSend();stats.moebelGekauft++;updHUD();return;
+  }
+  if(m.t==="kaufNein"&&!mpHost){hint("Platz belegt oder Guthaben zu niedrig.");return;}
+  if(m.t==="bauBelegt"&&!mpHost){
+    var abgelehnt=furnVonFid(m.fid);
+    if(abgelehnt){
+      loadSnapshot(m.sn);
+      hint("Platz schon belegt. Bitte wähle ein anderes Feld.");
+    }
+    return;
+  }
   if(mpHost&&MPs&&(m.t==="wall"||m.t==="paint"||m.t==="floor"||m.t==="furn"||m.t==="furnG"||m.t==="del"))netSend(m);
   if(m.t==="wall")doPlaceWall(m.x,m.y,m.d,m.ty,true);
   else if(m.t==="paint")doPaint(m.x,m.y,m.d,m.c,true);
@@ -16601,7 +16655,7 @@ function autoFahr(dt){
   var gas=Math.max(fahrGas,Math.max(0,-steer.z)),brk=Math.max(fahrBremse,Math.max(0,steer.z)),lenk=steer.x;
   var fahrtGesperrt=MINI_ERG.on||document.getElementById("stadtPanel").style.display==="flex"||document.getElementById("bigmapWrap").style.display==="flex"||(RENNEN&&RENNEN.an&&RENNEN.start>0);
   if(fahrBremse)gas=0;if(fahrtGesperrt){gas=0;brk=1;carSpeed=0;lenk=0;}
-  if(gas<0.12)gas=0;if(brk<0.12)brk=0;if(Math.abs(lenk)<0.12)lenk=0;
+  if(gas<0.12)gas=0;if(brk<0.12)brk=0;lenk=Math.sign(lenk)*Math.pow(Math.min(1,Math.max(0,(Math.abs(lenk)-.12)/.88)),1.35);
   if(nitro>0)nitro-=dt;
   var _kl=(RENNEN.an&&RENNEN.kl&&driveCar===RENNEN.auto)?RENNEN.kl:null;var vmax=(13+(nitro>0?12:0))*(_kl?_kl.v:1);
   autoZustand(a);var _frei9=autoOhneVerschleiss(a);
@@ -17921,7 +17975,7 @@ function layoutLinkeSpalte(){
   function setz(k,v){mb.style.setProperty(k,v,"important");}
   setz("bottom","auto");
   if(unten-oben>=hoehe){                        // passt dazwischen
-    setz("left","12px");setz("top",Math.round(oben)+"px");}
+    setz("left",W<=600&&W<H?"56px":"12px");setz("top",Math.round(oben)+"px");}
   else{                                         // kein Platz: neben das Radar
     setz("left",Math.round((mr?mr.right:130)+10)+"px");
     setz("top",Math.round(mr?mr.top+6:130)+"px");}}
@@ -18260,13 +18314,16 @@ document.addEventListener("visibilitychange",function(){
   joy.addEventListener("pointerdown",function(e){jid=e.pointerId;joy.setPointerCapture(jid);joyMove(e);});
   function joyMove(e){
     var r=joy.getBoundingClientRect();
-    var dx=(e.clientX-r.left-56)/40,dz=(e.clientY-r.top-56)/40;
+    var dx=(e.clientX-r.left-r.width/2)/(r.width*.36),dz=(e.clientY-r.top-r.height/2)/(r.height*.36);
+    if(dx*dx+dz*dz<.0064)dx=dz=0;
     var l=Math.hypot(dx,dz);joyEdge=l>0.92;if(l>1){dx/=l;dz/=l;}
     steer.x=dx;steer.z=dz;setKnob(dx,dz);}
   joy.addEventListener("pointermove",function(e){if(jid===e.pointerId)joyMove(e);});
   function joyEnd(e){if(jid!==e.pointerId)return;jid=null;steer.x=0;steer.z=0;joyEdge=false;setKnob(0,0);}
   joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",joyEnd);
   joy.addEventListener("lostpointercapture",joyEnd);
+  addEventListener("blur",function(){if(jid!==null)joyEnd({pointerId:jid});});
+  document.addEventListener("visibilitychange",function(){if(document.hidden&&jid!==null)joyEnd({pointerId:jid});});
 })();
 function steerVec(si){
   if(sims[si]&&sims[si]._oev!==undefined)return null;
@@ -19391,6 +19448,9 @@ function tapAt(px,py){
     if(!ok9){hint("Erst eine Wand bauen, dann streichen.");return;}
     geld-=def.cost;hint(def.n+".");}
   else{if(!footprintFree(def,c.gx,c.gy,curRot)){hint("Hier steht schon etwas.");return;}
+    if(MPs&&MPs.namen&&!mpHost&&def.size){
+      netSend({t:"kauf",id:curItem,x:c.gx,y:c.gy,r:curRot});return;
+    }
     doPlaceFurn(curItem,c.gx,c.gy,curRot);geld-=def.cost;if(MPs&&!mpHost)netSend({t:"moebelStat"});else stats.moebelGekauft++;}
   geldSend();
   updHUD();beep(660,.06,"triangle",.04);}
@@ -19834,6 +19894,9 @@ document.addEventListener("keydown",function(e){var p=document.getElementById("s
 /* Stadtauftraege verbinden Orte, Fahrzeuge und gespeicherten Spielfortschritt. */
 var MISSION={car:null,ring:null,hold:null,last:0,ui:0,neu:true};
 function missionStand(){if(!window.TraumMission)return null;if(!stats.stadtMissionen)stats.stadtMissionen=TraumMission.fresh();return stats.stadtMissionen;}
+function auftragTeilen(){
+  if(MPs&&mpHost)netSend({t:"auftrag",stand:missionStand()});
+}
 function missionAn(){var s=missionStand();return !!(s&&s.active);}
 function missionDaten(){var s=missionStand();if(!s||!s.active)return null;var d=TraumMission.definitions.find(function(d){return d.id===s.active.id;});return d?{state:s,active:s.active,def:d,step:d.stages[s.active.step]}:null;}
 function missionOrt(key,car){
@@ -19869,11 +19932,11 @@ function missionStart(id){
   if(missionGast())return;if(!running||!MISSION.car){hint('Die Stadt wird noch vorbereitet.');return;}
   if(missionAn()){hint('Beende oder brich zuerst deinen laufenden Auftrag ab.');return;}
   if(RALLY.an||RENNEN.an||HETZE.an||TANZ.on||KOCH.on||ANGEL.on||MG.on||liefer||TAXI.an){hint('Beende zuerst die aktuelle Fahrt oder Spielrunde.');return;}
-  var r=TraumMission.begin(missionStand(),id);if(!r.ok)return;stats.stadtMissionen=r.state;MISSION.hold=null;MISSION.last=performance.now();MISSION.neu=false;
+  var r=TraumMission.begin(missionStand(),id);if(!r.ok)return;stats.stadtMissionen=r.state;MISSION.hold=null;MISSION.last=performance.now();MISSION.neu=false;auftragTeilen();
   if(id==='auto'&&driveCar!==MISSION.car){var p=STADT.plan.expansion.depot;MISSION.car.mesh.position.set(p[0]+3,.05,p[1]);MISSION.car.mesh.rotation.y=Math.PI;}
   if(buildMode)document.getElementById('modeBtn').click();document.getElementById('stadtPanel').style.display='none';LEBEN.ziel=null;missionGPS();saveGame();hint('Auftrag angenommen. Folge dem GPS zum ersten Ziel.');
 }
-function missionAbbruch(){if(missionGast())return;var s=missionStand();if(!s||!s.active)return;stats.stadtMissionen=TraumMission.cancel(s).state;MISSION.hold=null;MISSION.ring.visible=false;document.getElementById('missionHud').style.display='none';gpsWeg();saveGame();hint('Auftrag abgebrochen. Du kannst ihn erneut annehmen.');}
+function missionAbbruch(){if(missionGast())return;var s=missionStand();if(!s||!s.active)return;stats.stadtMissionen=TraumMission.cancel(s).state;auftragTeilen();MISSION.hold=null;MISSION.ring.visible=false;document.getElementById('missionHud').style.display='none';gpsWeg();saveGame();hint('Auftrag abgebrochen. Du kannst ihn erneut annehmen.');}
 function missionBereit(m){
   var p=missionOrt(m.step.anchor,m.step.requirement!=='foot'),me=spielerPos();if(!p||Math.hypot(me.x-p.x,me.z-p.z)>7||OEV.ride)return false;
   if(m.step.requirement==='foot')return !fahren;
@@ -19882,10 +19945,10 @@ function missionBereit(m){
 }
 function missionAktion(){
   if(missionGast()||missionPause())return;var m=missionDaten();if(!m||!missionBereit(m)){hint('Erreiche das Ziel und halte an. Beachte, ob du aussteigen musst.');return;}
-  if(m.step.holdSeconds&&!MISSION.hold){var p=spielerPos();MISSION.hold={id:m.active.id,step:m.active.step,t:0,x:p.x,z:p.z};simGeste(sims[meinSi()],'winken');hint('Reparatur läuft. Bleib kurz beim Technikpunkt.');return;}
+  if(m.step.holdSeconds&&!MISSION.hold){var p=spielerPos();MISSION.hold={id:m.active.id,step:m.active.step,t:0,x:p.x,z:p.z};simGeste(sims[meinSi()],'winken');hint(m.def.id==='garten'?'Pflanzen läuft. Bleib kurz stehen.':'Reparatur läuft. Bleib kurz beim Technikpunkt.');return;}
   if(m.step.holdSeconds&&MISSION.hold.t<m.step.holdSeconds)return;
   var r=TraumMission.advance(m.state,{anchor:m.step.anchor,mode:fahren?'car':'foot',missionCar:driveCar===MISSION.car,heldSeconds:MISSION.hold?MISSION.hold.t:0});if(!r.ok)return;
-  stats.stadtMissionen=r.state;globalThis.Sternpass?.punkt();MISSION.hold=null;beep(800,.1,'triangle',.05);
+  stats.stadtMissionen=r.state;auftragTeilen();globalThis.Sternpass?.punkt();MISSION.hold=null;beep(800,.1,'triangle',.05);
   if(r.completed){MISSION.ring.visible=false;document.getElementById('missionHud').style.display='none';gpsWeg();var reward=r.reward?verdiene(r.reward,false):0;saveGame();simGeste(sims[meinSi()],'freude');
     rundeZeigen({symbol:m.def.symbol,titel:m.def.name+' geschafft!',wert:reward?'+'+reward+' $':'Erneut geschafft',text:r.firstCompletion?'Auftrag abgeschlossen · Fortschritt im Spielstand.':'Die Erstbelohnung hast du bereits erhalten. Wiederholungen bleiben kostenlos.',sterne:r.timely===false?2:3,nochmal:function(){missionMenue();}});
   }else{saveGame();missionGPS();hint(m.def.stages[r.state.active.step].title);}
@@ -19893,25 +19956,27 @@ function missionAktion(){
 function missionTakt(dt){
   var clock=performance.now(),delta=MISSION.last?Math.max(0,(clock-MISSION.last)/1000):0;MISSION.last=clock;
   if(!MISSION.car)return;var me=spielerPos();MISSION.props.visible=Math.hypot(me.x-680,me.z+80)<260;MISSION.marks.forEach(function(m){m.visible=Math.hypot(me.x-m.position.x,me.z-m.position.z)<70;});MISSION.car.mesh.visible=driveCar===MISSION.car||Math.hypot(me.x-MISSION.car.mesh.position.x,me.z-MISSION.car.mesh.position.z)<190;
-  var m=missionDaten(),hud=document.getElementById('missionHud'),pause=missionPause()||(MPs&&!mpHost);hud.style.display=m&&!pause&&!OEV.ride?'flex':'none';
+  var m=missionDaten(),hud=document.getElementById('missionHud'),pause=missionPause();hud.style.display=m&&!pause&&!OEV.ride?'flex':'none';
   if(!m||pause){MISSION.ring.visible=false;return;}if(MISSION.neu){missionGPS();MISSION.neu=false;}
+  if(MPs&&!mpHost){MISSION.hold=null;}
   m.active.elapsed=Math.min(604800,m.active.elapsed+delta);
-  if(MISSION.hold){var h=MISSION.hold;if(h.id!==m.active.id||h.step!==m.active.step||!missionBereit(m)||Math.hypot(me.x-h.x,me.z-h.z)>1.5){MISSION.hold=null;hint('Reparatur unterbrochen. Starte sie am Technikpunkt erneut.');}else{h.t+=delta;sims[meinSi()]._manualT=clock;if(h.t>=m.step.holdSeconds){missionAktion();return;}}}
+  if(MISSION.hold){var h=MISSION.hold;if(h.id!==m.active.id||h.step!==m.active.step||!missionBereit(m)||Math.hypot(me.x-h.x,me.z-h.z)>1.5){MISSION.hold=null;hint('Unterbrochen. Bleib am Ziel stehen und versuche es erneut.');}else{h.t+=delta;sims[meinSi()]._manualT=clock;if(h.t>=m.step.holdSeconds){missionAktion();return;}}}
   var p=missionOrt(m.step.anchor,m.step.requirement!=='foot');if(p){MISSION.ring.visible=!OEV.ride&&Math.hypot(me.x-p.x,me.z-p.z)<150;MISSION.ring.position.set(p.x,.2,p.z);}
   MISSION.ui-=dt;if(MISSION.ui>0)return;MISSION.ui=.12;
   var title=m.def.symbol+' '+(m.active.step+1)+' / '+m.def.stages.length+' · '+m.step.title,text=m.step.requirement==='foot'?'Zu Fuss am Ziel bestätigen':m.step.requirement==='missionCar'?'Mit dem blauen Auftragswagen anhalten':'Mit einem Auto anhalten';
   if(p)text+=' · '+Math.round(Math.hypot(me.x-p.x,me.z-p.z))+' m';if(m.def.optionalSeconds)text+=' · '+Math.floor(m.active.elapsed)+' / '+m.def.optionalSeconds+' s (freiwillig)';
-  if(MISSION.hold)text='Reparatur · '+Math.min(100,Math.floor(100*MISSION.hold.t/m.step.holdSeconds))+' %';
+  if(MISSION.hold)text=m.step.action+' · '+Math.min(100,Math.floor(100*MISSION.hold.t/m.step.holdSeconds))+' %';
   document.getElementById('missionTitel').textContent=title;document.getElementById('missionText').textContent=text;
   var b=document.getElementById('stadtAktion');
-  if(missionBereit(m)){b.textContent=MISSION.hold?'🔧 Reparatur läuft …':m.def.symbol+' '+m.step.action;b.onclick=missionAktion;b.style.display='block';}
+  if(MPs&&!mpHost)return;
+  if(missionBereit(m)){b.textContent=MISSION.hold?m.step.action+' …':m.def.symbol+' '+m.step.action;b.onclick=missionAktion;b.style.display='block';}
   else if(!fahren&&!OEV.ride&&Math.hypot(me.x-MISSION.car.mesh.position.x,me.z-MISSION.car.mesh.position.z)<7&&m.step.requirement!=='foot'){b.textContent='🚙 Auftragswagen · Einsteigen';b.onclick=function(){einsteigen(MISSION.car,false);};b.style.display='block';}
 }
 function missionMenue(){
   stadtPedaleLos();steer.x=0;steer.z=0;document.getElementById('achPanel').style.display='none';document.getElementById('bigmapWrap').style.display='none';var el=document.getElementById('stadtPanel'),box=document.getElementById('stadtInhalt');el.dataset.art='missionen';box.textContent='';
-  document.getElementById('stadtTitel').textContent='📋 Stadtmissionen';document.getElementById('stadtBeschreibung').textContent='Vier Aufträge mit mehreren Etappen. Geld gibt es nach dem vollständigen Abschluss – einmal je Auftrag. Dein Fortschritt gehört zum Spielstand. Im Koop führt der Gastgeber den Auftrag.';
-  var s=missionStand();if(!s)return;var progress=document.createElement('progress');progress.className='mission-progress';progress.max=4;progress.value=Object.keys(s.done).length;progress.setAttribute('aria-label','Stadtmissionen abgeschlossen');box.appendChild(progress);
-  var info=document.createElement('p');info.textContent=Object.keys(s.done).length+' / 4 Aufträge abgeschlossen';box.appendChild(info);var grid=document.createElement('div');grid.className='mission-grid';
+  document.getElementById('stadtTitel').textContent='📋 Stadtmissionen';document.getElementById('stadtBeschreibung').textContent='Sechs Aufträge mit mehreren Etappen. Geld gibt es nach dem vollständigen Abschluss – einmal je Auftrag. Dein Fortschritt gehört zum Spielstand. Im Koop führt der Gastgeber den Auftrag.';
+  var s=missionStand();if(!s)return;var progress=document.createElement('progress');progress.className='mission-progress';progress.max=TraumMission.definitions.length;progress.value=Object.keys(s.done).length;progress.setAttribute('aria-label','Stadtmissionen abgeschlossen');box.appendChild(progress);
+  var info=document.createElement('p');info.textContent=Object.keys(s.done).length+' / '+progress.max+' Aufträge abgeschlossen';box.appendChild(info);var grid=document.createElement('div');grid.className='mission-grid';
   TraumMission.definitions.forEach(function(d){var card=document.createElement('article');card.className='mission-card'+(s.active&&s.active.id===d.id?' mission-active':'');var h=document.createElement('h3');h.textContent=d.symbol+' '+d.name;card.appendChild(h);var p=document.createElement('p');p.textContent=d.description+(s.active&&s.active.id===d.id?' Jetzt: '+d.stages[s.active.step].title+'.':'');card.appendChild(p);var small=document.createElement('small');small.textContent=s.done[d.id]?'✓ Erledigt · Wiederholen ohne weitere Auszahlung':d.stages.length+' Etappen · Erstbelohnung '+d.reward+' $';card.appendChild(small);var row=document.createElement('div');row.className='mission-actions';var b=document.createElement('button');
     if(s.active&&s.active.id===d.id){b.textContent='Fortsetzen · Etappe '+(s.active.step+1);b.onclick=function(){el.style.display='none';missionGPS();};var cancel=document.createElement('button');cancel.textContent='Auftrag abbrechen';cancel.onclick=function(){missionAbbruch();missionMenue();};row.appendChild(cancel);}else{b.textContent=s.done[d.id]?'Noch einmal spielen':'Auftrag annehmen';b.disabled=!!s.active;b.onclick=function(){missionStart(d.id);};}row.appendChild(b);if(s.active&&s.active.id===d.id)row.insertBefore(b,row.firstChild);card.appendChild(row);grid.appendChild(card);
   });box.appendChild(grid);var north=document.createElement('button');north.textContent='🏙️ GPS zur Nordstadt · Depot';north.onclick=function(){var p=missionOrt('depot',false);if(p){gpsSetz(p.x,p.z);el.style.display='none';}};box.appendChild(north);
@@ -21257,7 +21322,7 @@ function startGame(){
   romantik=true;
   renderPalette();updHUD();MUS.play().catch(function(){});
   // Anfänger-Intro einmalig zeigen (für Einsteiger)
-  try{if((!MPs||mpHost)&&!localStorage.getItem("th_intro_seen")){var _ic=document.getElementById("introCard");
+  try{if(!hausGast&&(!MPs||mpHost)&&!localStorage.getItem("th_intro_seen")){var _ic=document.getElementById("introCard");
     if(_ic){_ic.style.display="flex";document.getElementById("introOk").onclick=function(){_ic.style.display="none";try{localStorage.setItem("th_intro_seen","1");}catch(e){}};
       _ic.onclick=function(e){if(e.target===_ic)document.getElementById("introOk").onclick();};}}}catch(e){}
   hint("Bauen antippen. Dann Boden legen, Wände ziehen, Möbel stellen.");}
@@ -21419,6 +21484,15 @@ function lobbyAnzeigen(code){
 // Der Metropole-Tisch hat bereits verbundene, nummerierte Plätze.
 window.KoopStart=function(kanal){
   if(!kanal.namen)return;
+  window.addEventListener("pagehide",function(){if(running&&mpHost)saveGame();});
+  // Nach einem App-Wechsel nur den eigenen Platz wieder anmelden.
+  var weg=false;
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){weg=true;stadtPedaleLos();steer.x=steer.z=0;return;}
+    if(!weg)return;
+    weg=false;last=performance.now();
+    if(!mpHost&&kanal.status==="connected")netSend({t:"hallo",n:myName});
+  });
   document.getElementById("mpName").value=kanal.namen[kanal.platz].slice(0,12);
   MP.host=MP.mehrHost=MP.joinMehr=()=>kanal;
   if(kanal.platz)beitreten(kanal.code);
@@ -21552,9 +21626,13 @@ function himmelFolgen(){
   if(window._wolkenGrp){window._wolkenGrp.position.x=camera.position.x;window._wolkenGrp.position.z=camera.position.z;window._wolkenGrp.updateMatrix();}
   if(window.sterne){window.sterne.position.copy(camera.position);window.sterne.updateMatrix();}
 }
+var letzteZeichnung=0,hausGast=parent!==window&&new URLSearchParams(location.search).has("duo");
 function loop(now){
   if(window.koopBeendet)return;
   requestAnimationFrame(loop);
+  if(document.hidden||(!running&&hausGast)){last=now;return}
+  if(_sparHandy&&now-letzteZeichnung<15)return;
+  letzteZeichnung=now;
   var _roh=(now-last)/1000;                 /* echte Bildzeit — dt ist gedeckelt */
   var dt=Math.min(0.05,_roh)*(window._zeitFaktor||1);last=now;   /* 🎬 Zeitlupe (GTA-Einblendungen, Stunt) */
   _rrRegel(_roh);
@@ -21944,8 +22022,10 @@ function loop(now){
      Jedes fuenfte Bild genuegt — der Hintergrund bleibt sichtbar (die Leinwand
      behaelt ihr letztes Bild), er ist nur nicht mehr fluessig. Sobald `running`
      steht, wird wieder jedes Bild gezeichnet. */
-  gruppenSicht();
-  if(running||(++_menuTakt%5===0)){himmelFolgen();
+  // Kein Stadtbild hinter der undurchsichtigen Startkarte im Hochformat.
+  if(!running&&_mobil&&W<H)return;
+  if(running||(++_menuTakt%5===0)){
+    gruppenSicht();himmelFolgen();
     /* Nur das Hauptbild ohne Schattenkarte: ausserhalb liegende Schattenwerfer bleiben im Vollprofil erhalten. */
     try{if(stadtSicht&&!renderer.shadowMap.enabled)stadtSicht.begin(camera);renderer.render(scene,camera);}
     finally{if(stadtSicht)stadtSicht.end();}
@@ -21999,10 +22079,10 @@ var _rrMit=0, _rrSperre=0, _rrGut=0;
 function _rrRegel(roh){
   if(!running||roh<=0||roh>1.5)return;      /* Ladepausen nicht als Ruckeln werten */
   _rrMit=_rrMit?_rrMit*0.92+roh*0.08:roh;
-  _rrGut=_rrMit<0.0169?_rrGut+roh:0;
+  _rrGut=_rrMit<(_sparHandy?.024:.0169)?_rrGut+roh:0;
   if((_rrSperre-=roh)>0)return;
   var neu=_rrIdx;
-  if(_rrMit>0.018&&_rrIdx<_rrStufen.length-1)neu=_rrIdx+1;
+  if(_rrMit>(_sparHandy?.034:.018)&&_rrIdx<_rrStufen.length-1)neu=_rrIdx+1;
   else if(_rrGut>=12&&_rrIdx>0)neu=_rrIdx-1;
   if(neu===_rrIdx)return;
   var senken=neu>_rrIdx;_rrIdx=neu;_rrSperre=senken?4:12;_rrMit=0;_rrGut=0;
