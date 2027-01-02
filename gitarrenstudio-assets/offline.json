@@ -1,12 +1,12 @@
 {
-  "version": "cd8727cc45d09487c894",
-  "bytes": 179202902,
+  "version": "8cbfc289a1713f2020c4",
+  "bytes": 179205924,
   "count": 389,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 70372,
-      "sha256": "b761536ceaf2ae166e15fa33dc5b88e23cd52f6d71aeeb37fce01fc3ebe1adae"
+      "sha256": "ccfe2a2db8b533575e058dade924b97686cef154a8f9cdb947b8749d977687d2"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -455,8 +455,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus-stimme.js",
-      "bytes": 403123,
-      "sha256": "be766edca9f592b787ad14d1fa3f2dd0fca3e6ca7c04c6c13f434996ad34f048"
+      "bytes": 406080,
+      "sha256": "9b5d79556b4a043e22157e6514db821278d93d5d8e4f1367b88dbbf6c79ceed5"
     },
     {
       "url": "/gitarrenstudio-assets/fokus-stimmen.js",
@@ -510,8 +510,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fokus.js",
-      "bytes": 124829,
-      "sha256": "f697f1fd3aacfc1bc7a99e321d9cf0f1858187c26f987da855648ca55d695b2b"
+      "bytes": 124894,
+      "sha256": "4eee730e1bea9e1231abaebb963f3609aa62f1214b51f71f2b60de36ab26058a"
     },
     {
       "url": "/gitarrenstudio-assets/fortgeschrittene.js",

@@ -365,12 +365,12 @@ function bereit(){
  bild.sprechen(stimme);
  return p;
 }
-async function sag(n,inhalt,stil='erklaeren'){
+async function sag(n,inhalt,stil='erklaeren',hinweis=''){
  pruefen(n);
  const s=FokusStimme.satz(inhalt)||inhalt;
  if(el('Zustand').textContent==='Zum Mitlesen')text('Zustand','Deine Stunde');
  text('Text',s);
- if(ansage)await stimme.sag(s,stil);
+ if(ansage)await stimme.sag(s,stil,hinweis);
  else await warten(n,Math.max(950,s.length*38));
  pruefen(n);
 }
@@ -2379,7 +2379,7 @@ async function persStart(){
        const satz=duett?'Komm, jetzt spielen wir zusammen. Ich bleibe bei dir, bis zum letzten Takt.':
          !s.fehler&&s.art==='wechsel'&&!s.teil&&a.plan.bars.length>1?
            a.plan.bars.join()==='Em,Am'?FokusStimme.vergleich:FokusStimme.probe:hin;
-       await sag(n,satz);
+       await sag(n,satz,'erklaeren','vor');
      }
      if(neu&&!a.frei&&!ansage)await warten(n,340);
      pruefen(n);
@@ -2411,7 +2411,7 @@ async function persStart(){
        if(ansage&&(!urteil.ok||s.serie===0)){
          const rat=urteil.fehlgriff?.soll==='Em'&&emZeige&&urteil.fehlgriff.ist!=='E'?FokusStimme.satz('emZeige'):
            urteil.hinweis.endsWith('Zähl die leisen Zwischenräume mit.')?'Zähl die leisen Zwischenräume mit.':urteil.hinweis;
-         await sag(n,rat,urteil.ok?'lob':'korrektur');
+         await sag(n,rat,urteil.ok?'lob':'korrektur',urteil.fehlgriff?'griff':'');
        }
        else await warten(n,1150);
      }

@@ -165,6 +165,18 @@ def unterricht(browser, soll, revision):
         seite.goto(DOMAIN + PFAD + "?daniel=konzert&lied=see", wait_until="domcontentloaded")
         seite.locator("#fSongLos").wait_for()
         pruefe(seite.evaluate("!Sound.kontext()"), "Automatische Wiedergabe beim Öffnen")
+        pfad = "/gitarrenstudio-assets/lichter-am-see.mp3"
+        link = seite.locator("#fSongMp3")
+        pruefe(link.is_visible() and link.get_attribute("href") == pfad, "MP3-Link fehlt")
+        musik = context.request.get(DOMAIN + pfad, max_redirects=0, timeout=30000)
+        pruefe(musik.status == 200 and musik.headers.get("content-type", "").startswith("audio/"),
+               f"MP3 fehlt oder falscher Medientyp (HTTP {musik.status})")
+        # Der schlanke Checkout des Live-Tests enthält nur HTML und Prüfer.
+        original = "4b76dcb458b9df0124b0ed81811c290db8c25271021a1ea02e563feea7d8a96e"
+        pruefe(hashlib.sha256(musik.body()).hexdigest() == original,
+               "Die ausgelieferte Aufnahme weicht vom vollständigen Stück ab")
+        musik.dispose()
+        print("::notice::Lichter am See · vollständige MP3 mit dem Original abgeglichen")
         seite.tap("#fSongLos")
         seite.locator("#fSongLos span:text-is('Pause')").wait_for()
         seite.wait_for_function("() => Sound.audible() > .45")
@@ -180,6 +192,24 @@ def unterricht(browser, soll, revision):
         seite.tap("#fProbe")
         seite.locator("#fSprachquelle:text-is('Daniel · ElevenLabs')").wait_for()
         print("::notice::Originale ElevenLabs-Stimmprobe mit dem Browser abgespielt")
+        seite.tap("#fZu")
+        # Kein Produktionsaufruf der Sprachsynthese für diesen Test.
+        anfragen = []
+        def sperren(route):
+            anfragen.append(1)
+            route.abort()
+        seite.route("**/api/gitarre-ansage", sperren)
+        stimmen = seite.evaluate("""async () => {
+          const protokoll=[];
+          const rede=FokusStimme.create(Sound.kontext(), (t,m)=>protokoll.push([t,m]));
+          for(const s of ['Jetzt du.', 'Deine Einsätze sitzen im Takt.', DanielWortlaut.pause]){
+            await rede.sag(s);
+          }
+          return protokoll;
+        }""")
+        pruefe(not anfragen and len(stimmen) == 3 and all(m == "ElevenLabs" for _, m in stimmen)
+               and stimmen[0][0] == "Dann bist du dran.", "Originalansagen ohne Sprachdienst fehlen")
+        print("::notice::Einsatz, Lob und Korrektur mit ElevenLabs-Originalen ohne neue Anfrage abgespielt")
     finally:
         context.close()
 

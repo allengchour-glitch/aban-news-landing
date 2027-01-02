@@ -8,9 +8,9 @@
  * No-op (kein Hard-Fail) ohne Key.
  * ENV: XI | ELEVENLABS_API_KEY (Pflicht für Live-Zahlen)
  */
-const KEY = process.env.XI || process.env.ELEVENLABS_API_KEY || '';
+const KEY = process.env.XI?.trim() || process.env.ELEVENLABS_API_KEY?.trim() || '';
 
-if (!KEY) { console.log('Kein ElevenLabs-Key (XI/ELEVENLABS_API_KEY) gesetzt → No-op.'); process.exit(0); }
+if (!KEY) { console.log('::notice::Kein ElevenLabs-Key (XI/ELEVENLABS_API_KEY) gesetzt → No-op.'); process.exit(0); }
 
 const fmt = n => Number(n).toLocaleString('de-CH');
 
@@ -21,7 +21,11 @@ const fmt = n => Number(n).toLocaleString('de-CH');
     j = await r.json().catch(() => ({}));
   } catch (e) { console.error('Netzwerkfehler:', e.message); process.exit(0); }
   if (!r.ok) {
-    console.error('ElevenLabs-API-Fehler:', r.status, JSON.stringify(j).slice(0, 200));
+    // Im Check nur bekannte Fehlerklassen ausgeben, nie den Antworttext.
+    const art = j.detail?.status ?? j.error?.code;
+    const grund = ['invalid_api_key','missing_permissions','invalid_authorization_header',
+      'quota_exceeded','detected_unusual_activity','account_disabled','unauthorized','invalid_key'].includes(art) ? art : 'Zugriff abgelehnt';
+    console.log('::notice::ElevenLabs · Kontingentabfrage HTTP ' + r.status + ' · ' + grund);
     process.exit(0);
   }
 
@@ -35,6 +39,7 @@ const fmt = n => Number(n).toLocaleString('de-CH');
 
   const line = `ElevenLabs (${tier}): ${fmt(remaining)} von ${fmt(limit)} Zeichen frei `
     + `(${pct}% genutzt, ${fmt(used)} verbraucht) · Reset ${reset}`;
+  console.log('::notice::ElevenLabs · Kontingentabfrage erfolgreich');
   console.log(line);
   // grobe Reichweiten-Schätzung: ~ein Stimmen-Reel ≈ 300–600 Zeichen Voiceover
   if (limit) console.log(`≈ ${Math.floor(remaining / 450)} Stimmen-Reels à ~450 Zeichen noch möglich.`);
