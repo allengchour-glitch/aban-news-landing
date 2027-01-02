@@ -145,7 +145,9 @@
     const version=(d?.version||0)+1,tag=hex(zufall(16)),zeit=Date.now();
     const data=await verpacken(s,{stand:basis,zeit},version+':'+tag);
     const parameter=d?{version:d.version,previous:d.tag,tag,data}:{tag,data};
-    return {key:s.key,parameter,neu:{seed,version,tag,basis,zeit,alias:d?.alias}};
+    // Ein lokaler Namenszusatz gehört nur zum ursprünglich importierten Namen.
+    const alias=d?.basis.name===basis.name?d.alias:undefined;
+    return {key:s.key,parameter,neu:{seed,version,tag,basis,zeit,alias}};
   }
   function abschicken(paket){
     if(paket.lauf)return paket.lauf;
