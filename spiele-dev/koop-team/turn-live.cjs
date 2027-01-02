@@ -164,7 +164,7 @@ function schritt(s){phase=s;console.log(s)}
   await lobby('Stand '+Number(gast))
   await warten('Stand '+Number(!gast))
   let fehler=0
-  for(const key of ["rift", "lebenspfad", "traumhaus", "golf"]){
+  for(const key of ["rallye", "wacht", "versteck", "jump"]){
     schritt('Start '+key)
     if(!gast){
       await x.tap('#wechsel');await tap(x,'Spiel wechseln');await x.tap('[data-ziel="'+key+'"]')
