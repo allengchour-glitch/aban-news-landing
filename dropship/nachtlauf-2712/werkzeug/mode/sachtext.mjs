@@ -19,6 +19,7 @@ let n=0;await Promise.all([0,1,2].map(async()=>{while(n<J.length){const j=J[n++]
  if(j.p){const ul=`<ul>\n${j.p.map(x=>`<li>${esc(x)}</li>`).join('\n')}\n</ul>`;rest=/<ul>[\s\S]*?<\/ul>/.test(rest)?rest.replace(/<ul>[\s\S]*?<\/ul>/,()=>ul):ul+rest}
  for(const [x,y] of j.ers||[]){rest=rest.split(x).join(y);a=a.split(x).join(y)}
  d=`<p>${esc(a)}</p>`+hinweis+rest;if(ZEIG&&st.ok<ZEIG)console.log('---',p.title,'\nALT',roh.slice(0,420),'\nNEU',a.slice(0,520),'\nPUNKTE',[...rest.matchAll(/<li>(.*?)<\/li>/g)].map(x=>x[1].replace(/<[^>]+>/g,'')).join(' | ').slice(0,400));
+ d=d.replace(/<div class="ls-(?:produktdetails|feed-details)">\s*(?:<!--[^>]*-->\s*)*<h4>Produktdetails<\/h4>\s*(?:<ul>\s*<\/ul>\s*)?<\/div>\s*/g,'').replace(/<h[34]>[^<]{3,40}<\/h[34]>\s*<ul>\s*<\/ul>\s*/g,'');
  const i={id:p.id,title:t,descriptionHtml:d,seo:{title:t+' | LuxeStyle CH',description:kz(a+' 30 Tage Rückgabe, ab CHF 50 ohne Versandkosten.',158)}};if(j.typ)i.productType=j.typ;if(j.tplus||j.tminus)i.tags=[...new Set([...p.tags.filter(x=>!(j.tminus||[]).includes(x)),...(j.tplus||[])])];
  if(!LIVE){st.ok++;continue}
  appendFileSync('klein-vorher.jsonl',JSON.stringify(p)+'\n');const r=(await g('mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{title} userErrors{message}}}',{p:i})).productUpdate;if(r.userErrors.length||r.product?.title!==t){st.fehler++;console.log(j.h,JSON.stringify(r.userErrors));continue}

@@ -316,5 +316,13 @@ cp ../bildmodell/skripte/ungleich.py ../bildmodell/skripte/doppelt.py ../bildmod
 mkdir -p $Z/werkzeug/suche; cp hl/shopsuche.mjs hl/suchschub.mjs $Z/werkzeug/suche/
 for f in kc_eb kc_tg kc_kl kc_sa kc_mo kd_eb kd_tg kd_sa kd_mo ke_mo ke_sa ke_eb ke_tg er_sa er_eb stoff_sa nw_sa nw_mo nw2_tg nw2_eb ug_mo ug_sa ug_eb x8_sa x8_mo x8_eb x8_tg x9b_sa x9b_mo x9b_eb x9b_tg dn_sa dn_mo dz_sa dz_mo dz_op f8_mo f8_sa bw1_sa wpruef_op nach_mo kb2_tg; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 19:15 Zuerich: Shop-Suche mit Schweizer Woertern, Kategorietexte, falsche Namen ueber aehnliche Fotos
+cp hl/shopsuche.mjs hl/suchschub.mjs hl/suchseite.cjs hl/kandidat.py $Z/werkzeug/suche/
+cp hl/kattext.mjs hl/kattextneu.mjs hl/katseo.mjs hl/vonhand.mjs hl/leerkat.mjs hl/leerkat2.mjs hl/kolpub.mjs $Z/werkzeug/kategorie/
+cp modetext.mjs sachtext.mjs hl/hblatt.py hl/roh.mjs hl/mfdef.mjs hl/nn_bau.py hl/nn2_bau.py $Z/werkzeug/auswahl/
+cp ../bildmodell/skripte/namenachbar.py ../bildmodell/skripte/namenachbar2.py ../bildmodell/skripte/namenachbar3.py ../bildmodell/skripte/ohrmann.py $Z/werkzeug/bildmodell/
+for f in ss1 ss2 kb2_tg ch_sa ch_mo ch_mo2 ch_mo3 ch_kf ch_kf2 ch_tg ch_ty ch_gk ch_eb ch_kat kt_neu kt_seo mi_tg leer_kf leer_kf2 nn_sa nn_mo nn_on nn_tg nn_gk nn_eb nn2_sa nn2_mo nn2_tg nn2_gk nn2_eb; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+for f in um_neu_plan3 nn_um_plan2 nn2_um_plan2; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

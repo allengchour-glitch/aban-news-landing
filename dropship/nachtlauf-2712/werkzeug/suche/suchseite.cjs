@@ -1,0 +1,4 @@
+// Was sieht ein Besucher auf der Suchseite? node hl/suchseite.cjs "wort" …
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],locale:'de-CH'});const p=await c.newPage();
+for(const q of process.argv.slice(2)){await p.goto('https://luxestyle.ch/search?q='+encodeURIComponent(q)+'&type=product',{waitUntil:'domcontentloaded',timeout:60000}).catch(e=>console.log(String(e).slice(0,90)));await p.waitForTimeout(2500);
+const t=await p.evaluate(()=>{const h=document.querySelector('h1');const a=[...document.querySelectorAll('a[href*="/products/"]')].map(x=>x.getAttribute('href').split('/products/')[1].split('?')[0]);return [h&&h.innerText,[...new Set(a)].slice(0,8)]});console.log(q,'|',JSON.stringify(t))}await b.close()})();
