@@ -11,7 +11,7 @@ def grundstoffe():
     stoff('boden', 'hangar_concrete_floor', 3.0, (1.9, 1.85, 1.75), (.9, 0), nass=1)
     stoff('bodenrand', 'concrete_floor_worn_001', 2.0, (.62, .60, .57), (.9, 0), nass=1)
     stoff('halle', 'garage_floor', 4.0, (.50, .52, .55), (.62, 0), nass=.55)
-    stoff('fels', 'rock_boulder_dry', 3.2, (.54, .59, .68), (1, 0), normal=1.5)
+    stoff('fels', 'marble_cliff_05', 11.0, (.60, .62, .66), (1, 0), normal=1.6, fein=('rock_boulder_dry', 2.6))   # grosse Wand aus dem Scan, aus der Nähe feines Gestein
     stoff('stahl', 'metal_plate_02', 1.5, (.9, .95, 1), (1, 0), 1.0)
     stoff('riffel', 'riffel', .8, (.92, .95, 1.0), (1, .0), None, 1.1)
     stoff('schiene', None, 1, (.42, .40, .38), (0, .28), 1.0)

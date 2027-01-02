@@ -1,8 +1,8 @@
 # Einrichtung der Kaverne; wird von karte_kaverne.py ausgeführt.
 # ================================================================ Licht von draussen
-# Panorama aus himmel.py (Berge, Himmel); die Sonne steht wie dort tief im Süden und scheint durch das Tor bis zum Flugzeug
+# Panorama aus himmel.py (Berge, Himmel); die Sonne steht wie dort tief im Südwesten, streift den Fels und fällt schräg durch das Tor in die Halle
 w = bpy.data.worlds.new('Himmel'); S.world = w; w.use_nodes = True; nt = w.node_tree; e = nt.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(os.path.join(AUS, 'himmel.exr')); e.image.colorspace_settings.name = 'Linear Rec.709'; bg = next(n for n in nt.nodes if n.type == 'BACKGROUND'); nt.links.new(e.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.0
-SONNE = Vector((.30, .92, -.245)).normalized(); l = bpy.data.lights.new('sonne', 'SUN'); l.energy = 9.5; l.color = (1, .87, .70); l.angle = math.radians(1.2); q = bpy.data.objects.new('sonne', l); bpy.context.collection.objects.link(q); q.rotation_euler = SONNE.to_track_quat('-Z', 'Y').to_euler()
+SONNE = Vector((.66, .71, -.245)).normalized(); l = bpy.data.lights.new('sonne', 'SUN'); l.energy = 11; l.color = (1, .80, .58); l.angle = math.radians(1.2); q = bpy.data.objects.new('sonne', l); bpy.context.collection.objects.link(q); q.rotation_euler = SONNE.to_track_quat('-Z', 'Y').to_euler()
 def pforte(ort, gx, gy): o = licht_flaeche(ort, (0, 1, 0), gx, gy, 1); o.data.cycles.is_portal = True
 pforte((0, -18.6, 3.0), 8.6, 6.2); [pforte((x, -18.6, 1.7), 4.6, 3.5) for x in (-19.2, 19.2)]
 licht_flaeche((0, -17.4, 4.4), (0, 1, -.3), 7.6, 3.0, 420, (.62, .80, 1))      # kühles Streulicht am Tor
@@ -39,26 +39,35 @@ notaus(0, 17.95, 3.45, 0)
 
 # ================================================================ Tor und Vorplatz
 torfluegel(-5.6, -2.5, -16.55, 5.75, .40, 1); torfluegel(2.9, 5.6, -16.55, 5.75, .40, -1); N = Netz('bruestung'); N.kasten((-2.6, -20.0, 6.75), (2.6, -19.84, 8.25), 'grau'); [N.kasten((x - .06, -19.9, 7.0), (x + .06, -18.0, 7.14), 'stahl') for x in (-2.1, 2.1)]; N.fertig(fase=.01).name = 'rahmen'; schild('tor1', (0, -20.01, 7.5), 4.2, 1.31, 0); wandleuchte(-1.5, -20.1, 8.45, 0, 60, WARM); wandleuchte(1.5, -20.1, 8.45, 0, 60, WARM); schild('hoch', (-3.35, -18.03, 2.6), 1.1, .22, 0)
-def bergwand(y=-18, fein=.36, tief=1.2):
-    """Eine durchgehende Felswand vor dem Berg mit Öffnungen für Tor und Seitentore; an den Öffnungen glatt. Gebankter Fels: Schichten springen vor und zurück, auf den Absätzen bleibt im Spiel der Schnee liegen."""
+def bergwand(y=-18, fein=.34):
+    """Durchgehende Felswand vor dem Berg mit Öffnungen für Tor und Seitentore, an den Öffnungen glatt. Das Relief kommt aus demselben Scan wie das Bild darauf, dazu Pfeiler, Rinnen und Bänke;
+    auf den Absätzen bleibt im Spiel der Schnee liegen. Links und rechts läuft die Wand hinter der Brüstung in den Berg aus."""
+    from PIL import Image
+    B = np.asarray(Image.open(os.path.join(Q, 'tex', STOFFE['fels']['tex'], 'disp.jpg')).convert('L').resize((96, 96), Image.BOX), np.float32); B = (B - B.mean()) / B.std(); ka = STOFFE['fels']['kachel']
+    def scan(u, v):
+        u = (u / ka % 1) * 96 - .5; v = ((1 - v / ka) % 1) * 96 - .5; i, j = math.floor(u), math.floor(v); a, b = u - i, v - j; g = lambda p, q: float(B[q % 96, p % 96]); return (g(i, j) * (1 - a) + g(i + 1, j) * a) * (1 - b) + (g(i, j + 1) * (1 - a) + g(i + 1, j + 1) * a) * b
     teil = lambda G: [v for a, b in zip(G, G[1:]) for v in [a + (b - a) * i / max(1, round((b - a) / fein)) for i in range(max(1, round((b - a) / fein)))]] + [G[-1]]
-    X = teil([-24, -21.45, -16.95, -4.4, 4.4, 16.95, 21.45, 24]); Z = teil([0, 3.5, 6.3, 13]); LOCH = [(-4.4, 4.4, 6.3), (-21.45, -16.95, 3.5), (16.95, 21.45, 3.5)]; P = []; stufe = lambda t: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, t)))
-    for z in Z:
-        R = []
-        for x in X:
-            r = min(1, (x + 24) / 1.2, (24 - x) / 1.2, max(0, 13 - z) / .8)
-            for a, b, h in LOCH: r = min(r, math.hypot(max(a - x, 0, x - b), max(0, z - h)) / 1.5)
-            r = r * r * (3 - 2 * r); q = Vector((x * .30, z * .34, 3.7)); u = (z + 1.25 * noise.noise(Vector((x * .15, z * .10, 3.3))) + .42 * noise.noise(Vector((x * .55, z * .3, 8.8)))) / 1.45 + 20; k = math.floor(u); f = u - k; lage = lambda k: .5 + .62 * noise.noise(Vector((x * .30 + k * 7.7, k * 3.1, 1.7))); bank = lage(k) + (lage(k + 1) - lage(k)) * stufe((f - .78) / .22)
-            d = (bank * .80 + .10 * math.sin(math.pi * f) + noise.multi_fractal(q * 1.3, .9, 2.1, 5) * .13 + abs(noise.noise(q * 2.3)) * .22) * tief * r
-            R.append(Vector((x + noise.noise(q * 3) * .12 * r, y - .02 - max(0, d), z + noise.noise(q * 2.7 + Vector((5, 0, 0))) * .10 * r * (z > 0))))
-        P.append(R)
-    N = Netz('felswand')
-    for j in range(len(Z) - 1):
-        for i in range(len(X) - 1):
-            mx, mz = (X[i] + X[i + 1]) / 2, (Z[j] + Z[j + 1]) / 2
-            if any(a < mx < b and mz < h for a, b, h in LOCH): continue
-            F = (P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]); N.flaeche(F, 'fels', [(p.x, p.z - p.y * .5) for p in F], True)
-    o = N.fertig(winkel=180); o.name = 'felswand'; KOLL.append(dict(art='netz', ob=o.name, st='fels'))   # Kugeln treffen den Fels, Leute laufen an einer glatten Wand davor
+    LOCH = [(-4.4, 4.4, 6.3), (-21.45, -16.95, 3.5), (16.95, 21.45, 3.5)]; stufe = lambda t: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, t))); nz = lambda *p: noise.noise(Vector(p))
+    def punkt(x, z):
+        r = 1.0
+        for a, b, h in LOCH: r = min(r, math.hypot(max(a - x, 0, x - b), max(0, z - h)) / 1.5)
+        r = stufe(r); aus_ = max(0, abs(x) - 24); hinten = 10 * (aus_ / 18) ** 1.25 + 5.5 * max(0, (z - 10.5) / 6) ** 1.6
+        u = (z + 1.25 * nz(x * .15, z * .10, 3.3) + .42 * nz(x * .55, z * .3, 8.8)) / 1.9 + 20; k = math.floor(u); f = u - k; lage = lambda k: .5 + .62 * nz(x * .30 + k * 7.7, k * 3.1, 1.7); bank = lage(k) + (lage(k + 1) - lage(k)) * stufe((f - .76) / .24)
+        pfeiler = .55 + .75 * nz(x * .17, z * .035, 12.1) + .35 * nz(x * .43, z * .07, 2.2); rinne = max(0, .22 - abs(nz(x * .21, z * .04, 31.0))) / .22
+        d = .30 + .62 * max(-.2, pfeiler) + .42 * bank + .20 * max(-2, min(2, scan(x, z))) - .55 * rinne + .10 * noise.multi_fractal(Vector((x * .9, z * .9, 5.1)), .9, 2.1, 4)
+        h = z + (1.6 * nz(x * .22, 4.4, 1.0) + .8 * nz(x * .7, 7.7, 2.0)) * stufe((z - 12) / 5) - .22 * aus_ * stufe((z - 3) / 9)
+        return Vector((x + nz(x * .9, z * .9, 14.0) * .12 * r, y - .02 - max(0, min(1.75, d)) * r * (1 - .5 * stufe(-z / 3)) + hinten, h + nz(x * .8, z * .8, 21.0) * .10 * r * (z > 0)))
+    Z = teil([0, 3.5, 6.3, 13]) + [13.45, 14.0, 14.7, 15.5, 16.4, 17.2]; U = [-7, -4.6, -2.8, -1.5, -.7]
+    def netz_(name, X, Z):
+        P = [[punkt(x, z) for x in X] for z in Z]; N = Netz(name)
+        for j in range(len(Z) - 1):
+            for i in range(len(X) - 1):
+                mx, mz = (X[i] + X[i + 1]) / 2, (Z[j] + Z[j + 1]) / 2
+                if any(a < mx < b and mz < h for a, b, h in LOCH): continue
+                F = (P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]); N.flaeche(F, 'fels', [(p.x, p.z - p.y * .5) for p in F], True)
+        o = N.fertig(winkel=180); o.name = name; return o, P
+    X = teil([-24, -21.45, -16.95, -4.4, 4.4, 16.95, 21.45, 24]); o, P = netz_('felswand', X, Z); KOLL.append(dict(art='netz', ob=o.name, st='fels'))   # Kugeln treffen den Fels, Leute laufen an einer glatten Wand davor
+    F_ = [24, 24.4, 24.9, 25.5, 26.2, 27, 28, 29.1, 30.3, 31.6, 33, 34.6, 36.4, 38.5, 41]; netz_('fernfels', F_, U + Z); netz_('fernfels', [-x for x in reversed(F_)], U + Z)
     vor = [max(y - P[j][i].y for j in range(len(Z)) if Z[j] < 2.3) for i in range(len(X))]; vor = [max(vor[max(0, i - 1):i + 2]) for i in range(len(vor))]; vor = [sum(vor[max(0, i - 2):i + 3]) / len(vor[max(0, i - 2):i + 3]) for i in range(len(vor))]; zug = []
     for i, x in enumerate(X):
         if any(a - .01 < x < b + .01 for a, b, h in LOCH): zug.append((x, y)) if any(abs(x - v) < .02 for a, b, h in LOCH for v in (a, b)) else None

@@ -49,7 +49,8 @@ def stoffnr(name):
     s = STOFFE[name]; hat = bool(s.get('tex') or s.get('bilder')); satz = 's' if s.get('alpha') else 'a' if s.get('tex') == 'anzeigen' else 'g' if s.get('tex') else 'k' if hat else ''
     schl = (s.get('tex') or name) if hat else None
     if hat and schl not in TS[satz]: TS[satz].append(schl)
-    SN[name] = len(ST); ST.append(dict(name=name, satz=satz, schl=schl, farbe=s['farbe'], rau=s['rau'], metall=s['metall'], normal=s['normal'], nass=s.get('nass', 0), glut=[x * s['staerke'] for x in s['glut']] if s.get('glut') else None, glutbild=s.get('glutbild', 0))); return SN[name]
+    if s.get('fein') and s['fein'][0] not in TS[satz]: TS[satz].append(s['fein'][0])   # zweites, feines Bild für die Nähe
+    SN[name] = len(ST); ST.append(dict(fein=[s['fein'][0], s['kachel'] / s['fein'][1]] if s.get('fein') else None, name=name, satz=satz, schl=schl, farbe=s['farbe'], rau=s['rau'], metall=s['metall'], normal=s['normal'], nass=s.get('nass', 0), glut=[x * s['staerke'] for x in s['glut']] if s.get('glut') else None, glutbild=s.get('glutbild', 0))); return SN[name]
 def teile_(o, lage2, farbe, art):
     """Ecken je (Zone, Bildersatz) zusammenfassen; die Stoffnummer reist in der Ecke mit."""
     G_ = {}

@@ -40,10 +40,10 @@ in vec2 uv2; out vec2 vU2;
 #else
 in vec4 licht; out vec3 vL;
 #endif
-out vec3 vP, vN, vT; out float vS; out vec2 vU; flat out vec4 vA, vB, vC; flat out vec2 vE;
+out vec3 vP, vN, vT; out float vS; out vec2 vU; flat out vec4 vA, vB, vC; flat out vec4 vE;
 void main() {
   vP = position.xyz * uGr + uLo; vN = normal.xyz; vT = tangent.xyz; vS = tangent.w < 0. ? -1. : 1.; vU = uv * uU.zw + uU.xy; int s = int(position.w * 65535. + .5);
-  vA = texelFetch(tStoffe, ivec2(0, s), 0); vB = texelFetch(tStoffe, ivec2(1, s), 0); vC = texelFetch(tStoffe, ivec2(2, s), 0); vE = texelFetch(tStoffe, ivec2(3, s), 0).xy;
+  vA = texelFetch(tStoffe, ivec2(0, s), 0); vB = texelFetch(tStoffe, ivec2(1, s), 0); vC = texelFetch(tStoffe, ivec2(2, s), 0); vE = texelFetch(tStoffe, ivec2(3, s), 0);
 #ifdef KARTE
   vU2 = uv2;
 #else
@@ -55,10 +55,10 @@ void main() {
 #endif
 }`;
 
-// vA: Farbe, Ebene. vB: Rauheit mal/plus, Metall (-1 = aus der Maske), Normalenstärke. vC: eigenes Leuchten, Leuchten aus der Maske. vE: Nässe
+// vA: Farbe, Ebene. vB: Rauheit mal/plus, Metall (-1 = aus der Maske), Normalenstärke. vC: eigenes Leuchten, Leuchten aus der Maske. vE: Nässe, ohne Schnee, Ebene + 1 und Massstab des feinen Bilds (Fels)
 export const WELT_F = `${KOPF}
 layout(location = 0) out vec4 aus; uniform vec3 cameraPosition; uniform sampler2DArray tD, tN, tM; uniform sampler2D tK, tR; uniform float uKmx, uFlacker;
-in vec3 vP, vN, vT; in float vS; in vec2 vU; flat in vec4 vA, vB, vC; flat in vec2 vE;
+in vec3 vP, vN, vT; in float vS; in vec2 vU; flat in vec4 vA, vB, vC; flat in vec4 vE;
 #ifdef KARTE
 in vec2 vU2;
 #else
@@ -70,7 +70,12 @@ void main() {
 #ifdef SCHILD
   vec4 b = texture(tD, uvw); if (b.a < .02) discard; vec3 alb = b.rgb * vA.rgb; float ao = 1., r = .78, me = 0.;
 #else
-  vec3 alb = texture(tD, uvw).rgb * vA.rgb, m = texture(tM, uvw).rgb, t; vec4 nn = texture(tN, uvw); t.xy = (vec2(nn.r, nn.a) * 2. - 1.) * vB.w; t.z = sqrt(max(1. - dot(t.xy, t.xy), .04));
+  vec3 alb = texture(tD, uvw).rgb * vA.rgb, m = texture(tM, uvw).rgb, t; vec4 nn = texture(tN, uvw); t.xy = (vec2(nn.r, nn.a) * 2. - 1.) * vB.w;
+#ifdef GROSS
+  if (vE.z > .5) { // Fels: in der Nähe ein zweites, feines Bild über dem grossen Scan
+    vec3 u2 = vec3(vU.yx * vE.w + .37, vE.z - 1.); float nah = .30 + .70 * smoothstep(20., 4., weg); vec3 g2 = texture(tM, u2).rgb; vec4 n2 = texture(tN, u2); alb *= mix(1., clamp(hell(texture(tD, u2).rgb) / .346, .3, 1.9), nah * .85); t.xy += (vec2(n2.a, n2.r) * 2. - 1.) * nah * 1.1; m.r *= mix(1., g2.r, nah * .8); }
+#endif
+  t.z = sqrt(max(1. - dot(t.xy, t.xy), .04));
   float ao = m.r, r = clamp(m.g * vB.x + vB.y, .05, 1.), me = vB.z < 0. ? m.b : vB.z; vec3 glut = vC.rgb;
   if (vC.w > 0.) { glut += alb * m.b * vC.w * uFlacker; me = 0.; }
 #ifdef GROSS
@@ -82,6 +87,7 @@ void main() {
     alb *= mix(1., .42, max(nass, feucht * .6)); r = mix(r, r * .62, feucht); r = mix(r, .05, nass); t.xy *= 1. - nass * .97; ao = mix(ao, 1., nass); me *= 1. - nass; }
   vec3 Tt = vT - G * dot(G, vT); float tl = dot(Tt, Tt); if (tl > 1e-6) { Tt *= inversesqrt(tl); N = normalize(Tt * t.x + cross(G, Tt) * vS * t.y + G * t.z); }
 #ifdef SCHNEE
+  if (vE.z > .5) { float st = texture(tR, vec2(vP.x * .19 + vP.z * .11, vP.y * .014)).r * .6 + texture(tR, vec2(vP.x * .67 - vP.z * .31, vP.y * .03)).g * .4, mo = texture(tR, vP.xy * .021 + vP.z * .017).b; alb *= mix(.50, 1.12, smoothstep(.34, .62, st)) * mix(vec3(.90, .96, 1.06), vec3(1.10, 1.02, .90), mo); } // Wasserstreifen und Farbspiel im Fels
   if (vE.y < 1.) { // Schnee bleibt liegen, wo es flach genug ist
     float w = texture(tR, vP.xz * .17 + vP.y * .11).r * .6 + texture(tR, vP.xz * .71 - vP.y * .53).g * .4, s = N.y * .55 + G.y * .55 + (w - .5) * .8 + (1. - ao) * .22, d = smoothstep(.40, .50, s), q = smoothstep(.18, .46, s) * .35; vec3 sn = vec3(.86, .885, .93) * (.94 + .1 * w);
     alb = mix(alb * (1. - q * .25) + q * .10, sn, d); r = mix(r, .66, d); me *= 1. - d; ao = mix(ao, 1., d * .8); N = normalize(mix(N, normalize(G + vec3(0., .5, 0.)), d * .8)); }

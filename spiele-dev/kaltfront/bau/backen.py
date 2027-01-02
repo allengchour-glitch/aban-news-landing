@@ -161,7 +161,7 @@ def netzdaten(o, lage2=True, farbe=None, zone=None):
     uv = np.empty(nl * 2, np.float32); uvl.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2); u2 = np.zeros((nl, 2), np.float32)
     if lage2: me.uv_layers['licht'].data.foreach_get('uv', (b := np.empty(nl * 2, np.float32))); u2 = b.reshape(-1, 2)
     dr = lambda a: np.stack([a[:, 0], a[:, 2], -a[:, 1]], -1); co, no = dr(co), dr(no); ta[:, :3] = dr(ta[:, :3]); nt = len(me.loop_triangles); tl = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get('loops', tl); tl = tl.reshape(-1, 3); mi = np.empty(nt, np.int32); me.loop_triangles.foreach_get('material_index', mi); aus = []
-    f = farbe if farbe is not None else np.zeros((nl, 0), np.float32); mitte = co[tl].mean(1); nn = np.cross(co[tl[:, 1]] - co[tl[:, 0]], co[tl[:, 2]] - co[tl[:, 0]]); nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9); zo = zone(mitte, nn) if zone else np.zeros(nt, int)
+    f = farbe if farbe is not None else np.zeros((nl, 0), np.float32); pi = np.empty(nt, np.int32); me.loop_triangles.foreach_get('polygon_index', pi); pm = np.empty(len(me.polygons) * 3, np.float32); me.polygons.foreach_get('center', pm); mitte = dr(pm.reshape(-1, 3))[pi]; nn = np.cross(co[tl[:, 1]] - co[tl[:, 0]], co[tl[:, 2]] - co[tl[:, 0]]); nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9); zo = zone(mitte, nn) if zone else np.zeros(nt, int)
     for m, z in [(m, z) for m in range(len(me.materials)) for z in np.unique(zo)]:
         mat = me.materials[m]; T = tl[(mi == m) & (zo == z)]
         if not len(T): continue

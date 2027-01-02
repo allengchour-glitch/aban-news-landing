@@ -163,7 +163,10 @@ def container(ort, dreh=0, st='containerrot', offen=False, l=6.06):
     for s in (-1, 1):
         y = s * l / 2; i = -s
         N.kasten((-b / 2, min(y, y + i * .06), 0), (b / 2, max(y, y + i * .06), .16), st); N.kasten((-b / 2, min(y, y + i * .06), h - .12), (b / 2, max(y, y + i * .06), h), st)
-        N.kasten((-b / 2 + e, min(y + i * .03, y + i * .07), .16), (b / 2 - e, max(y + i * .03, y + i * .07), h - .12), st)
+        if s > 0:   # Stirnwand gewellt wie die Seiten
+            n = 8; w = (b - 2 * e) / n; lauf = 0; P = [(-b / 2 + e + k * w + q * w, t) for k in range(n) for q, t in ((0, .012), (.26, .012), (.42, .046), (.84, .046))] + [(b / 2 - e, .012)]
+            for p, q in zip(P, P[1:]): k = math.dist(p, q); N.flaeche([(q[0], y - q[1], .16), (p[0], y - p[1], .16), (p[0], y - p[1], h - .12), (q[0], y - q[1], h - .12)], st, [(-lauf - k, .16), (-lauf, .16), (-lauf, h - .12), (-lauf - k, h - .12)]); lauf += k
+        else: N.kasten((-b / 2 + e, y + .03, .16), (b / 2 - e, y + .07, h - .12), st)
         if s < 0:
             for x in (-.86, -.34, .34, .86): N.rohr([(x, y - .035, .12), (x, y - .035, h - .08)], .018, 'zink', 6); N.kasten((x - .05, y - .06, 1.02), (x + .05, y - .02, 1.10), 'zink'); N.rohr([(x, y - .05, 1.06), (x + (.26 if x < 0 else -.26), y - .055, 1.06)], .012, 'zink', 5)
             N.kasten((-.006, y - .004, .16), (.006, y + .03, h - .12), 'dunkel')
