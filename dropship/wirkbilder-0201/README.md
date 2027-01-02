@@ -179,6 +179,75 @@ rechtlichen Anstrich.
 3. **Zeitreihe in Tagen** («1 Tag / 7–21 / 21–28») — sieht nach Studienverlauf aus.
 Alle drei fanden sich in einer einzigen Augencreme.
 
+## ✅ Runde 7: zehn Bilder in sechs Produkten — und ein Fall für den Besitzer
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Vitamin-C-Pflegeset | 2 | «SKIN PROBLEMS RECUR?», «**Inhibit melanin production from the root**», «unable to excrete toxins»; dazu «+50 % Moisture», «−52 % Dryness» |
+| Augenpflege | 2 | «reduces **melanin production**»; dazu «Solve various problems around the eyes»: Black eyes, Crow's feet, **Fat granule**, **Pouch edema** |
+| Wimpernserum | 2 | «HEALTHY AND EFFECTIVE **TREATMENT TO GROW** AND MAXIMIZE YOUR LASHES»; dazu «Transform Your Lashes» mit Vorher-Nachher-Augen |
+| Lip Balm | 2 | «**100 % saw** more plump lips»; dazu Vorher-Nachher-Lippen «DRY AND CRACKED» / «MOIST AND FULL» |
+| Mikro-Strom-Massagegerät | 1 | «Fade canthus lines», «**Eliminating dark circles**» |
+| Lichtpeeling-Apparat | 1 | «Blu-ray helps balance the skin … to **improve acne**» |
+
+Es bleiben 4, 3, 9, 9, 8 und 4 Bilder. Zurückgelesen: 6 von 6. Plan `plan-runde7.json`.
+
+### 🚨 Offen beim Besitzer: das Wimpernwachstumsserum
+Beim Wimpernserum ist das Bild nur die Spitze. Ein Mittel, das **Wimpernwachstum** verspricht,
+wirkt in aller Regel über Prostaglandin-Analoga (Bimatoprost und Verwandte) — das sind
+verschreibungspflichtige Arzneistoffe, und bekannte Nebenwirkungen sind dauerhafte
+Verfärbung der Iris und Fetteinlagerungsschwund um das Auge. In der Schweiz ist ein solches
+Mittel als Kosmetikum nicht verkehrsfähig, sobald es so wirkt. Was die Flasche enthält,
+steht nirgends im Datenblatt.
+→ **Das Bild ist entfernt, der Artikel steht weiter im Verkauf.** Ob er bleibt, ist eine
+Produktentscheidung, keine Bildkorrektur, und gehört dem Besitzer.
+
+### Eine neue Art Versprechen: die biologische Mechanik
+«Inhibit melanin production from the root», «reduces melanin production», «unable to excrete
+toxins». Das beschreibt keinen Pflegeeffekt mehr, sondern einen **Eingriff in den
+Stoffwechsel der Haut** — genau die Grenze, an der Kosmetik zum Heilmittel wird.
+
+## ✅ Runde 8: die letzten vier Bilder — die gemessene Menge ist abgearbeitet
+
+| Produkt | entfernt | was darauf stand |
+|---|---:|---|
+| Armmassagegurt Rotlicht | 2 | «Professional Red & Infrared **Therapy**» mit Wellenlängen 660 nm und 850 nm; dazu ein Anwendungsschema «Use for 20–30 minutes and for more than 4 weeks» |
+| 24K-Gold-Essenz | 1 | «It can **solve the problem** of enlarged pores and sallow skin», «Lightens acne marks, scars, acne», «Enhance cell vitality» |
+| Jade-Augenmaske | 1 | «**Promote blood circulation in the eyes**», «Reduce dark circles and eye bags» |
+
+Zurückgelesen: 3 von 3. Plan `plan-runde8.json`.
+
+---
+
+# Bilanz der acht Runden
+
+| | |
+|---|---:|
+| Beauty-Artikel gemessen | **1 400** von 5 993 |
+| Artikel mit Wirkwort im Bild | 121 (8,3 % und 8,8 % in zwei Chargen) |
+| davon mit **hartem** Wort, einzeln angesehen | **53** |
+| **Bilder gelöst** | **62** |
+| **betroffene Produkte** | **34** |
+| zurückgelesen | 34 von 34 |
+
+## Was dabei am meisten überrascht hat
+1. **Fast jedes zweite Produkt trug mehr als ein Bild mit Versprechen.** 62 Bilder auf 34
+   Produkte. Die Wortsuche meldete meist nur eines davon.
+2. **Die erfundene Zahl ist die häufigste Form** — in drei Spielarten (Prozent mit
+   Nachkommastelle, Zustimmungsquote, Zeitreihe in Tagen), und eine einzige Augencreme hatte
+   alle drei.
+3. **Das Wort «Therapie» steht meist neben echten physikalischen Angaben** (660 nm, 850 nm,
+   42 °C), was es glaubwürdiger macht als jeden blossen Werbespruch.
+
+## Was offen bleibt
+- **Rund 380 Beauty-Artikel** dürften noch betroffen sein (8,5 % von 4 593 ungemessenen).
+  Die Messung dauert je 1 000 Artikel rund eine Stunde, das Ansehen der Treffer deutlich
+  länger — der Engpass ist das Urteil, nicht die Messung.
+- **Die 68 Treffer mit weichem Wort** («collagen», «whitening») sind nie angesehen worden.
+- **Ungemessen:** die Wirkung auf Klicks, Käufe und die Erstattungsquote.
+- **Beim Besitzer:** das Wimpernwachstumsserum (siehe Runde 7) und die Kosmetik, deren eigene
+  Verpackung «Anti Acne» trägt (Runde 2).
+
 ## Bewusst stehen gelassen
 «Relieve dry skin», «minimize wrinkles», «brightening» auf Kosmetik sind im Handel übliche
 kosmetische Aussagen. Entfernt wurde, was eine **Krankheit oder einen Zustand zu beheben
