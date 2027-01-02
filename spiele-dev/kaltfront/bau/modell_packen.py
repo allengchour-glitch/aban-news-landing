@@ -9,6 +9,7 @@ for n in N:
     nur = n == 'figur_b'   # zweite Farbe der Figur: nur das Farbbild
     if not os.path.exists(os.path.join(Q, n, 'diff.png' if nur else 'nor.png')): print('fehlt', n); continue
     if not nur: shutil.copy(os.path.join(Q, n + '.bin'), os.path.join(W, n + '.bin'))
+    if n == 'figur': shutil.copy(os.path.join(Q, 'figur_nah.bin'), os.path.join(W, 'figur_nah.bin'))   # feine Fassung, lädt nach dem Start
     for art, f, q in (('d', 'diff', 190), ('n', 'nor', 190), ('m', 'arm', 150))[:1 if nur else 3]:
         i = Image.open(os.path.join(Q, n, f + '.png')).convert('RGB'); g = min(i.size[0], GR.get(n, 2048)); g = g // 2 if art == 'm' and g > 1024 else g; a = np.asarray(i.resize((g, g), Image.LANCZOS) if i.size[0] != g else i).copy(); a = np.dstack([a[..., 0]] * 3 + [a[..., 1]]) if art == 'n' else np.dstack([a, np.full((g, g), 255, np.uint8)]); s = hashlib.sha1(a.tobytes() + repr((art, q, 4)).encode()).hexdigest()[:16]; k = f'w_{n}_{art}'; ziel = os.path.join(Z, k + '.ktx2')
         if alt.get(k) == s and os.path.exists(ziel): continue

@@ -15,6 +15,8 @@ Der Browser rechnet kaum Licht. Alles Ruhende ist vorher in Blender/Cycles ausge
 - Schnee bleibt im Shader liegen, wo eine Fläche flach genug ist. Fels hat zwei Bilder: den grossen Scan und ein feines für die Nähe.
 
 Im Browser kommen dazu: bis vier bewegte Lichter (Mündungsfeuer, Explosion), Nebel mit Tiefe, Glühen, Filmkurve, Auge, das sich an hell und dunkel gewöhnt.
+**Rauch und Explosionen sind Wolken im Raum** (Shader `NEBEL`, 14 Schritte je Wolke, höchstens fünf): Zellrauschen in 3D, Licht aus dem Lichtraum, eigener Schatten, Schüsse reissen kurz einen Tunnel hinein. Auf Stufe 0 (schwache Geräte) bleiben es flache Plättchen.
+Die Figur gibt es in drei Fassungen (rund 41 000, 13 500 und 3 200 Dreiecke); die feine lädt nach dem Start nach und gilt nur in der Nähe (`GRENZEN` in `figuren.js`).
 
 ## Aufbau
 
@@ -27,8 +29,8 @@ Im Browser kommen dazu: bis vier bewegte Lichter (Mündungsfeuer, Explosion), Ne
 | `koepfe.js`, `wege.js` | Computergegner und Wegsuche |
 | `waffen.js` | Alle Zahlen zu Waffen und Granaten |
 | `bild.js`, `glsl.js`, `laden.js` | Zeichner, Shader, Laden (KTX2, gepackte Netze) |
-| `sicht.js`, `figuren.js`, `wirkung.js` | Waffe in der Hand, andere Figuren, Funken, Rauch, Einschläge |
-| `anzeige.js`, `steuerung.js`, `menue.js`, `stil.css` | Anzeige im Spiel, Maus/Tasten/Finger, Menü |
+| `sicht.js`, `figuren.js`, `wirkung.js`, `ladung.js` | Waffe in der Hand, andere Figuren, Funken, Rauch, Einschläge, das Gerät für «Ladung» |
+| `anzeige.js`, `steuer.js`, `menue.js`, `stil.css` | Anzeige im Spiel, Maus/Tasten/Finger, Menü |
 | `netz.js` | Online: Raum, Runde teilen, Stände und Ereignisse |
 | `klang.js`, `tonplan.js` | Ton mit Raumklang; welche Datei zu welchem Namen gehört |
 
@@ -45,9 +47,11 @@ python bau/karte_kaverne.py foto 14 15             # Vorschaubilder einzelner An
 python bau/karte_kaverne.py backen schnell         # Licht grob, zum Ansehen
 python bau/karte_kaverne.py backen                 # Licht fertig
 python bau/karte_kaverne.py fest                   # nur feste Körper und Spielangaben tauschen
-cp $KF_AUS/{kaverne.bin,licht.webp,himmel.webp} assets/kaltfront/kaverne/
+python bau/dicht.py $KF_AUS/kaverne.bin assets/kaltfront/kaverne/kaverne.bin assets/kaltfront/kaverne/spiegel.webp
+cp $KF_AUS/{licht.webp,himmel.webp} assets/kaltfront/kaverne/
 python bau/bilder_packen.py $KF_AUS/stoffe.json assets/kaltfront/bild
 node wege-bauen.mjs assets/kaltfront/kaverne/kaverne.bin assets/kaltfront/kaverne/wege.bin
+node stand.mjs                                     # Prüfzahlen für die Adressen (sonst bleibt beim Spieler die alte Datei)
 ```
 
 Die Sonne steht in `himmel.py` und in `karte_kaverne_dinge.py`, beide Male gleich. Ändert man sie, `KF_DREH` so wählen, dass `himmel.py` am Schluss zweimal dieselbe Zahl nennt.

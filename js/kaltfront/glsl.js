@@ -103,10 +103,14 @@ void main() {
 #else
   E = vL + GRUND;
 #endif
-  float oe = oertlich(hell(E));
 #ifndef SCHILD
-  E *= clamp(raumlicht(vP, N) / max(raumlicht(vP, G), vec3(.002)), .4, 2.3);
+  vec3 rg = raumlicht(vP, G);
+#ifndef KARTE
+  E = mix(E, max(E, rg * .85), .65); // Dinge in dunklen Ecken: das Licht des Raums hebt sie etwas
 #endif
+  E *= clamp(raumlicht(vP, N) / max(rg, vec3(.002)), .4, 2.3);
+#endif
+  float oe = oertlich(hell(E));
   vec3 R = reflect(-V, N); R = normalize(mix(R, N, r * r * .5)); vec2 g = glanz(r, nv); vec3 sp = spiegelbild(R, vP, r) * (F0 * g.x + g.y);
   float od = clamp(hell(E) / max(uSMittel, .01), 0., 1.6), so = clamp(pow(nv + ao, exp2(-16. * r - 1.)) - 1. + ao, 0., 1.); sp *= mix(1., od, smoothstep(.04, .5, r)) * so;
   vec3 c = (dif * E * ao + sp) * oe; if (uLZ > 0) c += bewegt(vP, N, V, dif, F0, r);
@@ -141,7 +145,7 @@ void main() {
   p = M * p; vP = p.xyz; vN = normalize(mat3(M) * n); vT = mat3(M) * t; vS = tangent.w < 0. ? -1. : 1.; vU = uv; gl_Position = projectionMatrix * viewMatrix * p;
 }`;
 export const DING_F = `${KOPF}
-layout(location = 0) out vec4 aus; uniform vec3 cameraPosition; uniform sampler2D tD, tN, tM; uniform vec3 uFarbe, uGlut, uLichtOrt; uniform vec4 uRMN; uniform float uGlutBild, uLichtFest, uTreffer, uOert;
+layout(location = 0) out vec4 aus; uniform vec3 cameraPosition; uniform sampler2D tD, tN, tM; uniform vec3 uFarbe, uGlut, uLichtOrt; uniform vec4 uRMN; uniform float uGlutBild, uLichtFest, uTreffer, uOert, uSaum;
 in vec3 vP, vN, vT; in float vS; in vec2 vU;
 ${LICHT}${SPIEGEL}${BEWEGT}
 void main() {
@@ -152,13 +156,13 @@ void main() {
   float nv = clamp(dot(N, V), 1e-3, 1.); vec3 F0 = mix(vec3(.04), alb, me), dif = alb * (1. - me), P = mix(vP, uLichtOrt, uLichtFest), E = raumlicht(P, N);
   vec3 R = reflect(-V, N); R = normalize(mix(R, N, r * r * .5)); vec2 g = glanz(r, nv); vec3 sp = spiegelbild(R, P, r) * (F0 * g.x + g.y);
   float od = clamp(hell(E) / max(uSMittel, .01), 0., 1.6), so = clamp(pow(nv + ao, exp2(-16. * r - 1.)) - 1. + ao, 0., 1.); sp *= mix(1., od, smoothstep(.04, .5, r)) * so;
-  vec3 c = (dif * E * ao + sp) * uOert + glut; if (uLZ > 0) c += bewegt(vP, N, V, dif, F0, r); c += uTreffer * vec3(.9, .25, .1) * pow(1. - nv, 2.);
+  vec3 c = (dif * E * ao + sp) * uOert + glut; if (uSaum > 0.) { float s = 1. - max(dot(G, V), 0.); c += (E * uOert + .02) * uSaum * s * s * s * smoothstep(5., 16., weg); } // erst in der Ferne: hebt Figuren vom Hintergrund ab if (uLZ > 0) c += bewegt(vP, N, V, dif, F0, r); c += uTreffer * vec3(.9, .25, .1) * pow(1. - nv, 2.);
   aus = vec4(stauchen(c), weg);
 }`;
 
 export const HIMMEL_E = `${KOPF} in vec3 position; out vec3 vR; uniform mat4 uInv; void main() { vec4 p = uInv * vec4(position.xy, 1., 1.); vR = p.xyz / p.w; gl_Position = vec4(position.xy, 1., 1.); }`;
 export const HIMMEL_F = `${KOPF} layout(location = 0) out vec4 aus; in vec3 vR; uniform sampler2D tH; uniform float uHmx;
-void main() { vec3 d = normalize(vR); vec2 u = vec2(atan(d.x, -d.z) / 6.2831853 + .5, asin(clamp(d.y, -1., 1.)) / 3.14159265 + .5); vec2 a = vec2(u.x + .5, u.y), dx = dFdx(u), dy = dFdy(u), ex = dFdx(a), ey = dFdy(a); if (abs(dx.x) > .5) dx.x = ex.x; if (abs(dy.x) > .5) dy.x = ey.x; vec3 c = textureGrad(tH, u, dx, dy).rgb; aus = vec4(stauchen(c * c * uHmx), 60.); }`;
+void main() { vec3 d = normalize(vR); vec2 u = vec2(atan(d.x, -d.z) / 6.2831853 + .5, asin(clamp(d.y, -1., 1.)) / 3.14159265 + .5); vec2 a = vec2(fract(u.x + .5), u.y), dx = dFdx(u), dy = dFdy(u), ex = dFdx(a), ey = dFdy(a); if (abs(dx.x) > .5) dx.x = ex.x; if (abs(dy.x) > .5) dy.x = ey.x; vec3 c = textureGrad(tH, u, dx, dy).rgb; aus = vec4(stauchen(c * c * uHmx), 60.); }`;
 
 export const VOLL = `${KOPF} in vec3 position; out vec2 v; void main() { v = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }`;
 
@@ -173,10 +177,10 @@ void main() {
     for (int k = 0; k < uLZ; k++) { vec3 w = uLO[k].xyz - p; float r2 = dot(w, w), f = 1. / (r2 * 12. + .3); if (uLR[k].w > -1.5) f *= smoothstep(uLR[k].w, 1., dot(-normalize(w), uLR[k].xyz)); e += uLF[k].rgb * uLF[k].w * f * .25; }
     float o = uDichte * (1. - .80 * smoothstep(uAus.x, uAus.y, p.z)) * (1. - .35 * smoothstep(0., 6., p.y)) * (.6 + .8 * texture(tR, p.xz * .05 + vec2(uZeit * .006, p.y * .07)).r); float t = exp(-o * s); a += e * tr * (1. - t); tr *= t; }
   if (uWz > 0) { vec3 ca = vec3(0.); float ct = 1., cd = l, js = rausch(gl_FragCoord.xy); const int W = 14;
-    for (int i = 0; i < uWz; i++) { vec4 o = uWo[i], e = uWe[i]; bool gas = e.x < .5; vec3 sk = vec3(1., gas ? 1.25 : 1., 1.), d = D * sk, m = (uK - o.xyz) * sk; float A = dot(d, d), B = dot(m, d), q = B * B - A * (dot(m, m) - o.w * o.w * 1.6); if (q <= 0. || ct < .02) continue; q = sqrt(q); float t0 = max((-B - q) / A, 0.), t1 = min((-B + q) / A, l); if (t1 <= t0) continue; float ds = (t1 - t0) / float(W); cd = min(cd, t0);
-      for (int k = 0; k < W; k++) { vec3 p = uK + D * (t0 + ds * (float(k) + js)); vec2 x, y; float n = wolke(o, e, p, x); if (n < .01) continue; for (int h = 0; h < uSz; h++) { vec3 u = uSb[h].xyz - uSa[h].xyz, w = p - uSa[h].xyz; float s = clamp(dot(w, u) / dot(u, u), 0., 1.); n *= mix(1., smoothstep(.05, uSb[h].w, length(w - u * s)), uSa[h].w); }
-        float sch = exp(-wolke(o, e, p + vec3(.14, .5, .1) * (gas ? 1. : .8), y) * 1.5), dick = (gas ? 3.4 : 2.9) * n, t = exp(-dick * ds); vec3 li = raummittel(p) * mix(.42, 1.25, sch); for (int z = 0; z < uLZ; z++) { vec3 w = uLO[z].xyz - p; li += uLF[z].rgb * uLF[z].w * .10 / (dot(w, w) + .25); }
-        vec3 c = li * (gas ? vec3(.86, .89, .94) : vec3(.20, .19, .185)); if (!gas) { float h = clamp(1.22 - e.y * 2.5 - x.y * .42 + (.52 - x.x) * 2.1, 0., 1.); c += mix(vec3(1., .10, .006), vec3(1., .47, .12), h) * h * h * (5.5 + 15. * exp(-e.y * 16.)); } // die Ballen werden zuerst dunkel, in den Ritzen glüht es nach
+    for (int i = 0; i < uWz; i++) { vec4 o = uWo[i], e = uWe[i]; bool gas = e.x < .5; vec3 sk = vec3(1., gas ? 1.25 : 1., 1.), d = D * sk, m = (uK - o.xyz) * sk; float A = dot(d, d), B = dot(m, d), q = B * B - A * (dot(m, m) - o.w * o.w * 1.6); if (q <= 0. || ct < .02) continue; q = sqrt(q); float t0 = max((-B - q) / A, 0.), t1 = (-B + q) / A; if (min(t1, l) <= t0) continue; float ds = (t1 - t0) / float(W); cd = min(cd, t0);
+      for (int k = 0; k < W; k++) { float weit = t0 + ds * (float(k) + js); if (weit > l) break; vec3 p = uK + D * weit; vec2 x, y; float n = wolke(o, e, p, x); if (n < .01) continue; for (int h = 0; h < uSz; h++) { vec3 u = uSb[h].xyz - uSa[h].xyz, w = p - uSa[h].xyz; float s = clamp(dot(w, u) / dot(u, u), 0., 1.); n *= mix(1., smoothstep(.05, uSb[h].w, length(w - u * s)), uSa[h].w); }
+        float sch = exp(-wolke(o, e, p + vec3(.14, .5, .1) * (gas ? 1. : .8), y) * 1.9), dick = (gas ? 3.4 : 3.2 + 3. * exp(-e.y * 2.)) * n, t = exp(-dick * ds); vec3 li = raummittel(p) * mix(.24, 1.38, sch); for (int z = 0; z < uLZ; z++) { vec3 w = uLO[z].xyz - p; li += uLF[z].rgb * uLF[z].w * .10 / (dot(w, w) + .25); }
+        vec3 c = li * (gas ? vec3(.86, .89, .94) : vec3(.20, .19, .185)); if (!gas) { float h = clamp(1.25 - e.y * 2.1 - x.y * .40 + (.52 - x.x) * 2.4, 0., 1.); c += mix(vec3(1., .07, .004), vec3(1., .36, .055), h) * h * h * (9. + 22. * exp(-e.y * 15.)); } // die Ballen werden zuerst dunkel, in den Ritzen glüht es nach
         ca += c * ct * (1. - t); ct *= t; if (ct < .02) break; } }
     float f = clamp(cd / max(l, .01), 0., 1.); a = a * mix(ct, 1., f) + ca * pow(tr, f); tr *= ct; }
   aus = vec4(a, tr);
@@ -200,8 +204,8 @@ void main() { vec2 q = v - .5; float r2 = dot(q, q);
 #endif
   c = strecken(c);
 #ifdef NEBELBILD
-  ivec2 ng = textureSize(tNe, 0), bg = textureSize(tB, 0) - 1; vec2 np = v * vec2(ng) - .5; ivec2 n0 = ivec2(floor(np)); vec2 nf = fract(np); float weg = texelFetch(tB, min(ivec2(v * vec2(bg + 1)), bg), 0).a, ws = 0.; vec4 n = vec4(0.);
-  for (int y = -1; y <= 2; y++) for (int x = -1; x <= 2; x++) { ivec2 i = clamp(n0 + ivec2(x, y), ivec2(0), ng - 1); vec2 q = abs(vec2(x, y) - nf); float e = texelFetch(tB, min(i * 4 + 1, bg), 0).a, w = max(2. - q.x, 0.) * max(2. - q.y, 0.) * exp(-abs(e - weg) / (.03 * weg + .02)) + 1e-5; n += texelFetch(tNe, i, 0) * w; ws += w; } n /= ws; c = c * n.a + n.rgb;
+  ivec2 ng = textureSize(tNe, 0), bg = textureSize(tB, 0) - 1; vec2 np = v * vec2(ng) - .5; ivec2 n0 = ivec2(floor(np)); vec2 nf = fract(np); float weg = texelFetch(tB, min(ivec2(v * vec2(bg + 1)), bg), 0).a, ws = 0., gs = 0., hoch = 0.; vec4 n = vec4(0.), glatt_ = vec4(0.);
+  for (int y = -1; y <= 2; y++) for (int x = -1; x <= 2; x++) { ivec2 i = clamp(n0 + ivec2(x, y), ivec2(0), ng - 1); vec2 q = abs(vec2(x, y) - nf); float e = texelFetch(tB, min(i * 4 + 1, bg), 0).a, z = max(2. - q.x, 0.) * max(2. - q.y, 0.), w = z * exp(-abs(e - weg) / (.03 * weg + .02)) + 1e-5; vec4 t = texelFetch(tNe, i, 0); n += t * w; ws += w; glatt_ += t * z; gs += z; hoch = max(hoch, t.a * step(.01, z)); } n = mix(n / ws, glatt_ / gs, smoothstep(.40, .08, hoch)); c = c * n.a + n.rgb; // dichter Rauch davor: Kanten dahinter spielen keine Rolle
 #endif
   c = mix(c, texture(tG, v).rgb, uGluehen); c *= uBel * (1. - uRand * smoothstep(.12, .62, r2)); c = film(c * uTon);
   float g = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(g), c, 1.08 * (1. - uGrau)); c = mix(c, c * vec3(.93, 1.0, 1.06), (1. - smoothstep(0., .45, c.g)) * .5); c = mix(c, c * vec3(1.03, 1., .96), smoothstep(.5, 1., c.g) * .6); c.gb *= 1. - uTreffer * smoothstep(.05, .5, r2); c = mix(c, vec3(1.), uBlitz);

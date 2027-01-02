@@ -182,7 +182,7 @@ tr.ich td{background:rgba(247,198,47,.17)}.tafel tr.liegt td{opacity:.5}
 .hud.mitfinger .leben .balken{width:118px}
 .stand{top:calc(12px + var(--so));left:calc(50% + 30px)}
 .hud.mitfinger .liste{top:calc(112px + var(--so));right:calc(10px + var(--sr))}
-.gross{top:24%}.plus{top:calc(50% + 48px)}
+.gross{top:33%}.gross.zug{top:34%}.zeile:nth-last-child(n+5){display:none}.plus{top:calc(50% + 48px)}
 .k-feuer{--x:30px;--y:96px;--d:82px}.k-zielen{--x:122px;--y:112px;--d:62px}.k-sprung{--x:18px;--y:190px}.k-duck{--x:22px;--y:26px;--d:58px}.k-laden{--x:92px;--y:30px}.k-wurf{--x:86px;--y:196px}.k-nutzen{--x:36px;--y:262px}
 .tafel{flex-direction:column;gap:10px;padding:12px}.tafel table{min-width:min(86vw,360px)}.tafel td{padding:2px 6px}
 .wieder{bottom:38%}
