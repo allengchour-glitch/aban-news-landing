@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2027-01-02T09:09:00Z",
+ "pruefer_stand": "2027-01-02T12:15:31Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -4088,6 +4088,24 @@
    "termin_utc": "2027-01-08T17:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20270109T1115": {
+   "basis_utc": "2027-01-09T11:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "herren-high-top-freizeit-sneaker-mit-dicker-so-46b704",
+   "handles": [
+    "herren-high-top-freizeit-sneaker-mit-dicker-so-46b704",
+    "pid:15493119541633"
+   ],
+   "letzter_versuch": "2027-01-02T12:14:34Z",
+   "mc_ids": [
+    499352055
+   ],
+   "reserviert_um": "2027-01-02T12:14:34Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-09T11:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -6035,6 +6053,25 @@
    "termin_utc": "2027-01-09T07:05:00Z",
    "versuche": 1
   },
+  "tiktok-20270109T1205": {
+   "basis_utc": "2027-01-09T12:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "trinkbrunnen-fur-haustiere-411520",
+   "handles": [
+    "pid:15449431572865",
+    "trinkbrunnen-fur-haustiere",
+    "trinkbrunnen-fur-haustiere-411520"
+   ],
+   "letzter_versuch": "2027-01-02T12:14:13Z",
+   "mc_ids": [
+    499351633
+   ],
+   "reserviert_um": "2027-01-02T12:14:13Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-09T12:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -7163,6 +7200,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-02T10:39:08Z",
+ "stand": "2027-01-02T12:15:31Z",
  "version": 1
 }

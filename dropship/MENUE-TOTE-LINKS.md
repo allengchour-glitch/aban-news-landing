@@ -246,6 +246,7 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/sonnenbrillen-alle` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/smartwatches` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/fitness-tracker-smartbands` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/herren-uhren` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/uhrenarmbaender-smartwatch` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/armbaender-apple-watch` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/armbaender-metall-edelstahl` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
@@ -379,6 +380,7 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/wanduhren-tischuhren` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/wecker-radiowecker` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/wandbilder-poster` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/fliegengitter-insektenschutz-vorhaenge` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/vasen-blumenvasen` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/figuren-skulpturen` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/deko-objekte-accessoires` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
@@ -397,6 +399,7 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/deckenleuchten` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/nachtlichter-ambiente` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/schreibtischlampen` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/malen-nach-zahlen-sets` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/notizbuecher-journaling` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/naehen-sticken-stricken` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/harz-giessformen` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
@@ -607,7 +610,7 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/tier-interaktives-spielzeug` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/tier-weiteres-spielzeug` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/haustier-tech` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
-- `/en/collections/tier-naepfe` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/tier-naepfe-fuettern` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/tier-futterautomaten` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/tier-trinkbrunnen` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/tier-anti-schling` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
@@ -616,7 +619,7 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/tierbetten-kratzbaeume` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/tier-betten-koerbe` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/tier-kratzmoebel` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
-- `/en/collections/tier-pflege` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/tier-pflege-unterwegs` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/tier-toilette-hygiene` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/tier-halskrausen` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/tier-hilfsmittel` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
@@ -675,6 +678,10 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/sticker-aufkleber` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/notizbuecher-journaling` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/modellbau` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/musikinstrumente-trommeln-kalimba` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/musikinstrumente-trommeln-kalimba` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/instrumente-gitarre-ukulele` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/instrumenten-zubehoer` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/geschenkverpackung-boxen` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/kunstblumen-kraenze-girlanden` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/party-zubehoer-effekte` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
@@ -684,4 +691,3 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/retro-vintage` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/pages/selbst-gestalten` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/blogs/ratgeber` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
-- `/collections/uhren-herren` — nicht im Online Store veroeffentlicht -> 404

@@ -27470,3 +27470,4 @@ gid://shopify/Product/16763500855687	Farbe	gid://shopify/ProductOptionValue/6007
 gid://shopify/Product/16765779181959	Farbe	gid://shopify/ProductOptionValue/60079366275463	Rice apricot	Beige-Aprikose	2027-01-02T10:25Z
 gid://shopify/Product/16767432556935	Farbe	gid://shopify/ProductOptionValue/60118608445831	Schwarzes Set1	Schwarzes Set 1	2027-01-02T10:41Z
 gid://shopify/Product/16767432556935	Farbe	gid://shopify/ProductOptionValue/60118608478599	Blaues Set1	Blaues Set 1	2027-01-02T10:41Z
+gid://shopify/Product/16769418822023	Farbe	gid://shopify/ProductOptionValue/60380500558215	Apricot	Aprikose	2027-01-02T12:15Z
