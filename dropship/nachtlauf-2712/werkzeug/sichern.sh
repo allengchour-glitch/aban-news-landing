@@ -249,10 +249,16 @@ for f in kz1b_on.json kz1b_st.json kz1c_on.json kz1c_st.json kz1d_on.json kz1d_s
 for f in va65 va66 va67; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
 # Ergaenzung 02.01. gegen 09:45 Zuerich: Namen gegen das Titelfoto, Google-Kategorie gegen das Produktwort
 mkdir -p $Z/werkzeug/widerspruch
-cp ../bildmodell/skripte/regeln_wi.txt ../bildmodell/skripte/widerspruch.py ../bildmodell/skripte/wiblatt.py ../bildmodell/skripte/wiliste.py ../bildmodell/skripte/wlblatt.py ../bildmodell/skripte/wl_an.py ../bildmodell/skripte/wl_zus.py $Z/werkzeug/widerspruch/
+cp ../bildmodell/skripte/regeln_wi.txt ../bildmodell/skripte/widerspruch.py ../bildmodell/skripte/wiblatt.py ../bildmodell/skripte/wiliste.py ../bildmodell/skripte/wlblatt.py ../bildmodell/skripte/wl_an.py ../bildmodell/skripte/wl_zus.py ../bildmodell/skripte/wi_neu.py $Z/werkzeug/widerspruch/
 cp hl/galn.py hl/gal.mjs hl/altkopf.mjs hl/zufall.mjs hl/zufblatt.py hl/kurztext.mjs hl/zaehl.mjs hl/opts.mjs hl/varbild.mjs hl/varblatt.py hl/wl_foto.py hl/wl_opt.py hl/katsoll.py hl/katplan.py hl/katfest.py hl/taxid.mjs hl/gmeta.mjs hl/um_plan.py hl/um_gruppe.py hl/tier_tags.py hl/regel.mjs hl/kolda.mjs umzug.mjs katsetzen.mjs modetext.mjs sachtext.mjs $Z/werkzeug/widerspruch/
 for f in wl1_mt.json wl1_st.json wl1d_st.json wl1_opt.json wl1_bild.json wl1_kat.json wl1_kat2.json kf_plan.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 for f in wl_um_plan2 tt_plan; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 10:25 Zuerich: zweiter und dritter Durchgang Name gegen Foto, Farbe im Namen, Sammelabruf beim Lieferanten
+cp hl/farbe_weg.py hl/vz2.mjs hl/katsoll.py $Z/werkzeug/widerspruch/; cp hl/cjliste.mjs hl/cjkat.mjs hl/tage.py hl/grlauf.sh grsetzen2.mjs $Z/werkzeug/groessentabelle/
+for f in wl1e_mt.json wl1e_st.json wl3_mt.json wl3_st.json wl3_bild.json wl3_kat.json wl4_mt.json wl4_st.json wl4_bild.json wl4_kat.json wl4_opt.json fw_kf.json zr_opt.json zr_st.json zr_mt.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in wl3_um_plan2 wl4_um_plan2 alle_um_plan3; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+[ -f va_wl4.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" va_wl4.json | gzip -9 -n -c > $Z/listen/va_wl4.json.gz
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
