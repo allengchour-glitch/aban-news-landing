@@ -13607,7 +13607,7 @@ function _texKlein(wurzel){
      wird, soll die Welt schnell fertig werden (weit). */
   function grenze(){ var st=document.getElementById("start");
     if(_ladeAlt)return 1e9;
-    if(document.hidden)return 0;
+    if(document.hidden||netzPause)return 0;
     if(st&&!st.classList.contains("hide"))return 4;
     return window._ladeBreite||(!_sparHandy?64:_rrMit>.04?6:16); }
   /* Runde 103, GEMESSEN mit probe-ladenah (Handy-Format, allein, 305 nahe Bauten in 120 m um den Start):
@@ -13626,7 +13626,19 @@ function _texKlein(wurzel){
     if(ladeTimer||!schlange.length)return;
     ladeTimer=setTimeout(function(){ladeTimer=0;weiter()},0);
   }
-  document.addEventListener("visibilitychange",planen);
+  // Erst bei einem echten Ladefehler pausieren. Lokale App-Dateien
+  // bleiben so auch ohne Netz erreichbar.
+  var netzPause=false,wartendeModelle=[];
+  function nachholen(){
+    if(!navigator.onLine||document.hidden)return;
+    netzPause=false;
+    var offen=wartendeModelle.splice(0);
+    offen.forEach(function(laden){laden();});
+    planen();
+  }
+  window.addEventListener("online",nachholen);
+  window.addEventListener("pageshow",nachholen);
+  document.addEventListener("visibilitychange",nachholen);
   function weiter(){ var m=grenze(); while(aktiv<m&&schlange.length){ var bi=0; if(!_ladeAlt)for(var q=1;q<schlange.length;q++)if(schlange[q].d<schlange[bi].d)bi=q;
     var j=schlange.splice(bi,1)[0]; delete jobs[j.url]; aktiv++; j.f(); } }
   /* ⚠️ NACH DEM START NICHT MEHR NACHGEBEN — TEUER GELERNT. Jedes setTimeout(...,0)
@@ -13653,7 +13665,11 @@ function _texKlein(wurzel){
         var status=e?.target?.status ?? e?.response?.status;
         if(!wiederholt && [0,408,500,502,503,504].includes(status)){
           wiederholt=true;
-          setTimeout(auftrag,650+Math.random()*400);
+          if(!navigator.onLine)netzPause=true;
+          setTimeout(function(){
+            if(document.hidden||!navigator.onLine)wartendeModelle.push(auftrag);
+            else auftrag();
+          },650+Math.random()*400);
           return;
         }
         try{ if(fehl)fehl(e); } finally { fertig(); }
@@ -14937,11 +14953,22 @@ function naechsterUnentdeckterOrt(p){
 function stufenBonus(){return (1+wohnstufe*0.12+0.03*rangIdx(rangPunkte()))*modusFaktor();}      /* +12 % je Wohnstufe, +3 % je Rang */
 /* Wie viele KATEGORIEN sind moebliert? Belohnt ein vollstaendiges Haus statt
    zwanzig Kopien desselben Stuecks. */
+// Der Katalog bleibt gleich, auch wenn das Haus wächst.
+var wohnKategorien;
 function katVielfalt(){
-  var g={};furn.forEach(function(f9){
-    for(var k in KATALOG)for(var i=0;i<KATALOG[k].length;i++)
-      if(KATALOG[k][i].id===f9.id){g[k]=1;return;}});
-  return Object.keys(g).length;}
+  if(!wohnKategorien){
+    wohnKategorien=new Map();
+    for(var k in KATALOG)for(var def of KATALOG[k])
+      if(!wohnKategorien.has(def.id))wohnKategorien.set(def.id,k);
+  }
+  var genutzt=new Set();
+  for(var f of furn)if(wohnKategorien.has(f.id))genutzt.add(wohnKategorien.get(f.id));
+  return genutzt.size;}
+function hudInhalt(el,html){
+  if(el._hausHtml===html)return;
+  el.innerHTML=html;
+  el._hausHtml=html;
+}
 function komfort(){
   var k=0;furn.forEach(function(f9){if(f9.def&&f9.def.use)k++;});
   return k;}
@@ -14958,7 +14985,7 @@ function stufeHudUpd(){
   var l=stufenLuecke();
   /* Runde 103: nach dem Palast zeigt die Kopfzeile den Buergerrang — vorher stand hier "alles erreicht", und genau das war das Problem. */
   if(!l){var rp=rangPunkte(),ri=rangIdx(rp),rn=rangDaten(ri+1);
-    el.innerHTML=rangDaten(ri)[0]+" "+txt(rangDaten(ri)[1])+" · "+rp+"/"+rn[2]+" → "+rn[0];return;}
+    hudInhalt(el,rangDaten(ri)[0]+" "+txt(rangDaten(ri)[1])+" · "+rp+"/"+rn[2]+" → "+rn[0]);return;}
   var tage=Math.max(0,naechsteAbnahme-tag);
   var kurz=l.fehltWert?("+"+l.fehltWert+" $")
           :l.fehltKat?("+"+l.fehltKat+" Bereich"+(l.fehltKat>1?"e":""))
@@ -14967,8 +14994,8 @@ function stufeHudUpd(){
      vorn — auf dem Handy schnitt die Kopfzeile dann ausgerechnet den Fehlbetrag ab,
      also genau die Information, wegen der die Anzeige existiert. Jetzt kommt immer
      zuerst, was zu tun ist, dann der Termin; der Titel nur, wenn Platz bleibt. */
-  el.innerHTML=(MODUS==="sprint"&&!sprintFertig?ik("i-flag")+" T"+tag+"/20 · ":"")+ik("i-medal")+" "+txt(kurz)+" · "+tage+"T"
-    +(innerWidth>=1000?"  ("+l.ziel[0]+")":"");
+  hudInhalt(el,(MODUS==="sprint"&&!sprintFertig?ik("i-flag")+" T"+tag+"/20 · ":"")+ik("i-medal")+" "+txt(kurz)+" · "+tage+"T"
+    +(innerWidth>=1000?"  ("+l.ziel[0]+")":""));
   el.style.background=l.erfuellt?"rgba(180,240,190,.92)":"";}
 /* Die Abnahme selbst: ein Ereignis mit klarer Ansage, kein stiller Zahlensprung. */
 function bauabnahme(){
@@ -15642,12 +15669,14 @@ function onNetMsg(m){
   else if(m.t==="pickup"&&pickups[m.i]){pickups[m.i].active=m.on;pickups[m.i].mesh.visible=m.on;}
   else if(m.t==="hallo"&&mpHost){
     var _hk=Math.max(1,Math.min(MAX_SP-1,m._von|0||1)),_hn=String(m.n||"Gast").slice(0,12);
+    var rueckkehr=LOBBY.gestartet&&LOBBY.spieler[_hk]===_hn;
+    if(sims[_hk])sims[_hk].netSteer=null;
     LOBBY.spieler[0]=myName;LOBBY.spieler[_hk]=_hn;simPlatz(_hk,true);
     lobbySenden();lobbyStartKnopf(!LOBBY.gestartet);
     var _hs={t:"state",sn:snapshot()};
     if(MPs.sendAn){MPs.sendAn(_hk,_hs);if(LOBBY.gestartet)MPs.sendAn(_hk,{t:"los"});}
     else{netSend(_hs);if(LOBBY.gestartet)netSend({t:"los"});}
-    chatAdd("System",_hn+" baut jetzt mit!");if(running)hint(_hn+" ist dabei. Ihr seid jetzt zu "+["","","zweit","dritt","viert"][spielerZahl()]+".");
+    if(!rueckkehr)chatAdd("System",_hn+" baut jetzt mit!");if(running&&!rueckkehr)hint(_hn+" ist dabei. Ihr seid jetzt zu "+["","","zweit","dritt","viert"][spielerZahl()]+".");
     if(typeof kmAnAlle==="function")kmAnAlle();propsSenden();
     if(MPs&&MPs.paired&&!LOBBY.gestartet)lobbyStarten();}
   /* Antwort fuer den Raum-Browser: ohne die bleibt der eigene Raum in MP.suche()
@@ -18395,7 +18424,13 @@ addEventListener("keyup",function(e){if(e.key==="Shift")shiftHeld=false;});
    weil das keyup nie ankam. Jetzt werden alle Richtungstasten geloest. */
 addEventListener("blur",function(){shiftHeld=false;steerKeys={};updSteerKeys();});
 document.addEventListener("visibilitychange",function(){
-  if(document.hidden){shiftHeld=false;steerKeys={};updSteerKeys();}});
+  if(document.hidden){
+    shiftHeld=false;steerKeys={};updSteerKeys();
+    // Die nächste Animationsrunde kann erst nach dem App-Wechsel kommen.
+    if(running&&MPs&&!mpHost&&steerWasActive){
+      netSend({t:"steer",x:0,z:0,s:0});steerWasActive=false;steerNetT=0;
+    }
+  }});
 (function(){
   var joy=document.getElementById("joy"),knob=document.getElementById("joyKnob"),jid=null;
   function setKnob(dx,dz){knob.style.left=(34+dx*38)+"px";knob.style.top=(34+dz*38)+"px";}
@@ -18755,7 +18790,24 @@ function _vdAufbau(){var L=[],G=[],ac=window.autoRec&&window.autoRec.mesh,me=sim
     if(h<1||h>5.5||bb.min.y<0.8)return;
     if(w>14&&!(bb.min.y>=5&&w<=40))return;
     L.push(o);});
-  _vdListe=L;_vdGross=G;}
+  _vdListe=L;_vdGross=G;_vdUmkreis=null;}
+// Statische Kandidaten mit 12 m Reserve. Im inneren Bereich bleiben die
+// exakten Abstands-, Sichtbarkeits- und Strahltests unverändert.
+var _vdUmkreis=null;
+function verdeckerNah(x,z){
+  var u=_vdUmkreis;
+  if(u&&Math.abs(u.x-x)<12&&Math.abs(u.z-z)<12)return u;
+  return _vdUmkreis={x:x,z:z,
+    klein:_vdListe.filter(function(o){
+      var c=o.userData._vdC;
+      return Math.abs(c.x-x)<=57&&Math.abs(c.z-z)<=57;
+    }),
+    gross:_vdGross.filter(function(o){
+      var b=o.userData._vdBB,c=o.userData._vdC;
+      if(b.min.y>=3)return Math.abs(c.x-x)<=72&&Math.abs(c.z-z)<=72;
+      return x>=b.min.x-12&&x<=b.max.x+12&&z>=b.min.z-12&&z<=b.max.z+12;
+    })};
+}
 function _vdFrei(o){if(o._vdMat){var k=o.material;o.material=o._vdMat;o._vdMat=null;if(Array.isArray(k))k.forEach(function(q){if(q&&q.dispose)q.dispose();});else if(k&&k.dispose)k.dispose();}}
 function _vdAlleFrei(){for(var i=0;i<_vdAktiv.length;i++)_vdFrei(_vdAktiv[i]);_vdAktiv=[];}
 function updVerdecker(){
@@ -18774,7 +18826,8 @@ function updVerdecker(){
   else{var me=sims[meinSi()]||sims[0];if(!me||!me.mesh){_vdAlleFrei();return;}zx=me.x;zz=me.z;zy=me.mesh.position.y+1.0;}
   var von=camera.position,dir=new THREE.Vector3(zx,zy,zz).sub(von),d=dir.length();dir.normalize();
   var nah=[],q=new THREE.Vector3();
-  for(var i=0;i<_vdListe.length;i++){var o=_vdListe[i],c=o.userData._vdC;
+  var umkreis=verdeckerNah(zx,zz);
+  for(var i=0;i<umkreis.klein.length;i++){var o=umkreis.klein[i],c=o.userData._vdC;
     if(!o.visible||Math.abs(c.x-zx)>45||Math.abs(c.z-zz)>45)continue;
     var t=q.copy(c).sub(von).dot(dir);if(t<0||t>d)continue;
     q.copy(von).addScaledVector(dir,t);if(q.distanceTo(c)<=o.userData._vdR)nah.push(o);}
@@ -18783,7 +18836,7 @@ function updVerdecker(){
      drei Zylinder-Segmente je 12 m; die Figur stand unter dem einen, die Kamera sah durch die
      zwei anderen (gemessen: Treffer bei 14, 16, 21 m, alle in der Liste, keins in der
      Grundflaeche der Figur). AM BODEN (Waende) nur, wenn die Figur in der Grundflaeche steht. */
-  for(var g=0;g<_vdGross.length;g++){var og=_vdGross[g],b3=og.userData._vdBB;if(!og.visible)continue;
+  for(var g=0;g<umkreis.gross.length;g++){var og=umkreis.gross[g],b3=og.userData._vdBB;if(!og.visible)continue;
     if(b3.min.y>=3){var cg=og.userData._vdC;if(Math.abs(cg.x-zx)>60||Math.abs(cg.z-zz)>60)continue;
       var tg=q.copy(cg).sub(von).dot(dir);if(tg<0||tg>d)continue;q.copy(von).addScaledVector(dir,tg);if(q.distanceTo(cg)<=og.userData._vdR)nah.push(og);}
     else if(zx>=b3.min.x&&zx<=b3.max.x&&zz>=b3.min.z&&zz<=b3.max.z&&zy<b3.max.y)nah.push(og);}
@@ -21028,11 +21081,17 @@ function updBauKamera(dt){var z=window._bauKamZiel;if(!z)return;
 function ik(n){return '<svg class="ik ik-s" aria-hidden="true"><use href="#'+n+'"/></svg>';}
 function txt(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function updHUD(){
-  document.getElementById("geld").innerHTML=ik("i-coin")+" "+geld;
+  hudInhalt(document.getElementById("geld"),ik("i-coin")+" "+geld);
   stufeHudUpd();                      /* 🏅 Ziel bleibt immer sichtbar */
   var hh=Math.floor(uhrzeit/60)%24,mm=Math.floor(uhrzeit%60);
-  document.getElementById("uhr").innerHTML=ik(hh<6||hh>=21?"i-moon":"i-clock")+" Tag "+tag+" · "+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+" "+ik(SAISON[calcSaison()][2])+(wetter==="regen"?ik("i-rain"):wetter==="schnee"?ik("i-snow"):"");
-  var nb=document.getElementById("needsBox");nb.innerHTML="";
+  hudInhalt(document.getElementById("uhr"),ik(hh<6||hh>=21?"i-moon":"i-clock")+" Tag "+tag+" · "+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+" "+ik(SAISON[calcSaison()][2])+(wetter==="regen"?ik("i-rain"):wetter==="schnee"?ik("i-snow"):""));
+  var nb=document.getElementById("needsBox");
+  // Nur bei geänderten Werten neu aufbauen und die Zeilenbreite messen.
+  var stand=JSON.stringify([innerWidth,innerHeight,geld,tag,skills.arbeit.lv,skills.liebe.lv,
+    skills.krimi.lv,!!arbeiten,!!crime.on,loveHud(),Math.round(liebe),
+    kinder.map(function(k){return [k.name,k.baby];})]);
+  if(nb._hausStand===stand)return;
+  nb.innerHTML="";
   if(kinder.length){var kr=document.createElement("div");kr.style.cssText="font-size:.72rem;color:#c05a8a;font-weight:800";
     kr.innerHTML=ik("i-people")+" Familie: "+kinder.map(function(k){return ik(k.baby?"i-child":"i-people")+txt(k.name);}).join(" · ");nb.appendChild(kr);}
   var skr=document.createElement("div");skr.style.cssText="font-size:.72rem;color:#5a4a30;font-weight:800";
@@ -21062,7 +21121,7 @@ function updHUD(){
   if(skr.scrollWidth>skr.clientWidth+1)skr.innerHTML=_zeile9(true);
   var lr=document.createElement("div");lr.className="nrow";
   lr.innerHTML="<span>"+loveHud()+"</span><span class='nbar'><i style='width:"+Math.round(liebe)+"%;background:#ff9ab8'></i></span>";
-  nb.appendChild(lr);
+  nb.appendChild(lr);nb._hausStand=stand;
   /* 🎮 GTA-Modus: Bedürfnis-Balken entfernt (User: „Anzeige rechts mit Balken — ohne") — Panel zeigt nur noch Familie/Level/Liebe */}
 
 // ===================== Audio =====================
@@ -21874,9 +21933,8 @@ function loop(now){
        heruntergeregelt, Himmel auf #131c30 — und die Wiese trotzdem in vollem
        Mittagsgruen.
        In r128 sitzt die Staerke pro Material (`envMapIntensity`). Die Materialien
-       sind geteilt und darum wenige; sie werden EINMAL eingesammelt (erst in der
-       Daemmerung und fruehestens nach 20 s, damit auch die Streu-Objekte drin
-       sind) und danach nur noch skaliert, wenn sich der Faktor spuerbar aendert.
+       werden in der Daemmerung gesammelt und danach nur noch skaliert,
+       wenn sich der Faktor spuerbar aendert.
        ⚠️ NICHT dunkler machen als noetig: der hohe Nacht-Sockel oben ist eine
        ausdrueckliche Nutzerentscheidung („man sieht nichts"), 0,34 Belichtung war
        damals zu dunkel zum Spielen. Hier wird nur das nachgeholt, was die Zeile
@@ -21884,15 +21942,21 @@ function loop(now){
     if(scene.environmentIntensity!==undefined)scene.environmentIntensity=0.26+dayA*0.74;
     else{
       var envF=0.30+dayA*0.70;
-      if(!window._envMats&&dayA<0.35&&performance.now()>20000){
+      // Eine einzige Liste für Dämmerung und Nacht. Bei spätem Modell-Laden
+      // die ursprüngliche Helligkeit behalten, statt sie zweimal zu dimmen.
+      var lade=window._ladeStand, fertig=!!lade&&lade.gefordert===lade.fertig;
+      if((!window._envMats&&dayA<0.35)||(window._envMats&&fertig&&window._envAnzahl!==lade.fertig)){
+        var basis=new Map();
+        if(window._envMats)window._envMats.forEach(function(e){basis.set(e.m,e.b);});
         var gesehen=new Set(),liste=[];
         scene.traverse(function(n){
           if(!n.material)return;
           var mm=Array.isArray(n.material)?n.material:[n.material];
           for(var i=0;i<mm.length;i++){var m=mm[i];
-            if(!m||gesehen.has(m)||m.envMapIntensity===undefined)continue;
-            gesehen.add(m);liste.push({m:m,b:m.envMapIntensity});}});
+            if(!m||gesehen.has(m)||!Number.isFinite(m.envMapIntensity))continue;
+            gesehen.add(m);liste.push({m:m,b:basis.has(m)?basis.get(m):m.envMapIntensity});}});
         window._envMats=liste;window._envFLast=-1;
+        window._envAnzahl=fertig?lade.fertig:-1;
       }
       if(window._envMats&&Math.abs(envF-window._envFLast)>0.03){
         window._envFLast=envF;
@@ -21998,25 +22062,6 @@ function loop(now){
       /* Modellfenster: einmal einsammeln, dann mit derselben Nachtschaltung fahren wie
          dorfFenster. Der Shader in _fensterNacht entscheidet, welche Zellen brennen —
          hier wird nur der eine Schalter umgelegt. */
-      /* 🌑 DIE UMGEBUNGSKARTE LEUCHTETE DIE NACHT AUS. GEMESSEN 2026-09-04 um 22:10:
-         Himmelslicht 0,26 und Sonne 0,124 sind sauber gedimmt, die Belichtung faellt
-         von 0,60 auf 0,38 — aber `scene.environment` bleibt die Tag-Umgebung, und jedes
-         Material traegt `envMapIntensity = 0.3` (aus _matVereinheitlichen). Damit wird
-         die ganze Stadt nachts von einem Taghimmel angestrahlt: das Nachtbild sah aus
-         wie ein bedeckter Nachmittag, und angehende Fenster gingen darin unter.
-         three.js r128 kennt kein `scene.environmentIntensity`; also wird der Wert je
-         Material geschaltet. Das sind rund zweitausend Materialien, aber nur ZWEIMAL
-         pro Spieltag — dieselbe Groessenordnung wie dorfFenster daneben. */
-      if(!window._envMats){var em=[],esn=new Set();
-        scene.traverse(function(o){if(!o.isMesh||!o.material)return;
-          var L=Array.isArray(o.material)?o.material:[o.material];
-          for(var ei=0;ei<L.length;ei++){var mm=L[ei];
-            if(!mm||esn.has(mm)||mm.envMapIntensity===undefined)continue;
-            esn.add(mm);em.push({m:mm,tag:mm.envMapIntensity});}});
-        window._envMats=em;window._envNacht=-1;}
-      if(window._envNacht!==nacht9){window._envNacht=nacht9;
-        for(var ei2=0;ei2<window._envMats.length;ei2++){var e2=window._envMats[ei2];
-          e2.m.envMapIntensity=nacht9?e2.tag*0.18:e2.tag;}}
       if(!window._modellFenster){var mf=[],msn=new Set();
         (window._gebaeude||[]).forEach(function(W){W.traverse(function(o){
           if(!o.isMesh||!o.material)return;
