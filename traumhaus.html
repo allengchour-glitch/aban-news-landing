@@ -1423,16 +1423,21 @@ function ladeTex(url,rx,ry,cb){TEXLOADER.load(url,function(t){
   try{t.anisotropy=renderer.capabilities.getMaxAnisotropy();}catch(e){}
   cb(t);},undefined,function(){});}
 var grasTex=(function(){var cv=document.createElement("canvas");cv.width=cv.height=256;var c=cv.getContext("2d");
-  c.fillStyle="#5a9c44";c.fillRect(0,0,256,256);
-  // weiche grosse Tonflächen gegen den flachen Look
-  /* Nur noch ein Hauch Ton-Variation IN der Kachel — grosse Blobs im 256er-Tile ergaben
-     ein sichtbares Wiederhol-Raster, sobald die Kamera weiter draussen steht. Die grossflaechige
-     Variation kommt aus dem nicht-kachelnden Overlay unten. */
-  for(var b=0;b<26;b++){var g=c.createRadialGradient(Math.random()*256,Math.random()*256,2,Math.random()*256,Math.random()*256,40+Math.random()*50);
-    g.addColorStop(0,"rgba("+(60+Math.random()*40|0)+","+(120+Math.random()*50|0)+","+(40+Math.random()*30|0)+",0.05)");g.addColorStop(1,"rgba(0,0,0,0)");
-    c.fillStyle=g;c.fillRect(0,0,256,256);}
-  for(var i=0;i<3400;i++){var dk=Math.random()<0.4;c.fillStyle="rgba("+((dk?42:78)+Math.random()*55|0)+","+((dk?96:142)+Math.random()*55|0)+","+((dk?36:52)+Math.random()*36|0)+",0.55)";
-    c.fillRect(Math.random()*256,Math.random()*256,2,3);}
+  // Eine feste Saat hält die Wiese über Geräte und Wiederbeitritte hinweg gleich.
+  var saat=691;function zufall(){saat=saat*16807%2147483647;return saat/2147483647;}
+  c.fillStyle="#659c4f";c.fillRect(0,0,256,256);
+  for(var b=0;b<38;b++){
+    var x=zufall()*256,y=zufall()*256,r=12+zufall()*39;
+    var g=c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,b%2?"rgba(163,184,66,.23)":"rgba(20,91,62,.24)");
+    g.addColorStop(1,"rgba(44,118,68,0)");c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);
+  }
+  for(var i=0;i<4700;i++){
+    var x=zufall()*256,y=zufall()*256;
+    c.fillStyle=i%3?"rgba(47,103,60,.31)":"rgba(217,226,116,.39)";
+    c.fillRect(x,y,1,1+zufall()*2);
+    if(i%91===0){c.fillStyle=i%2?"#ffd55f":"#f1edd0";c.fillRect(x,y,2,2);}
+  }
   var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(20,15);
   try{t.anisotropy=renderer.capabilities.getMaxAnisotropy();}catch(e){}return t;})();
 var rasen=new THREE.Mesh(new THREE.PlaneGeometry(GW*CS+60,GH*CS+60),_standardMat({map:grasTex,roughness:0.95,envMapIntensity:0.22}));
@@ -1518,7 +1523,33 @@ rasen.rotation.x=-Math.PI/2;rasen.position.y=-0.05;rasen.receiveShadow=true;scen
        Der Stellplatz ist weg: 35 m² Kies mitten auf der Wiese, ohne Zufahrt und ohne
        Haus, waren genau der „graue Haken", den der User bemaengelt hat. */
     var OEFF=0.65;
-    band(OEFF, 23.0, 2.4, 14, 0xc9bfa6);
+    // Versetzte Klinker, helles Randband und zwei Beete vor dem Baufenster.
+    var weg=band(OEFF,23,2.4,14,0xffffff),cv=document.createElement("canvas");
+    cv.width=cv.height=256;
+    var ctx=cv.getContext("2d"),farben=["#ca9779","#c18969","#daab87","#cf9875","#dda789"];
+    ctx.fillStyle="#806958";ctx.fillRect(0,0,256,256);
+    for(var reihe=0;reihe<8;reihe++){
+      for(var sp=-1;sp<5;sp++){
+        var links=sp*56+(reihe%2?28:0)+16;
+        ctx.fillStyle=farben[(sp+6+reihe*3)%5];ctx.fillRect(links+1,reihe*32+1,54,30);
+        ctx.fillStyle="#edc4a0";ctx.fillRect(links+2,reihe*32+1,52,2);
+      }
+      for(var bord of [0,240]){
+        ctx.fillStyle="#85664a";ctx.fillRect(bord,reihe*32,16,32);
+        ctx.fillStyle="#e7cba1";ctx.fillRect(bord+1,reihe*32+1,14,30);
+      }
+    }
+    var belag=new THREE.CanvasTexture(cv);belag.encoding=THREE.sRGBEncoding;
+    belag.wrapT=THREE.RepeatWrapping;belag.repeat.y=6;belag.anisotropy=2;
+    weg.material.map=belag;
+    if(window.Werkstatt){
+      var beet=Werkstatt.moebel(THREE,"bluete");
+      for(var seite of [-1,1]){
+        var pflanze=seite===1?beet:beet.clone();
+        pflanze.position.set(OEFF+seite*1.87,.012,25.26);
+        pflanze.rotation.y=-seite*Math.PI/2;scene.add(pflanze);
+      }
+    }
     /* Parzellengrenze als duenne Schnurlinie — jetzt auf ALLEN VIER Seiten. Kein Zaun,
        der naehme die Sicht aufs eigene Haus und stuende im Bauraster.
        ⚠️ Hier stand einmal „Nord und Sued brauchen keine Linie, dort liegen ja die
@@ -17288,7 +17319,15 @@ function npcEmoji(n,txt){
 window._updNpcs=updNpcs; /* Testzugang — Spiellogik unabhaengig vom rAF-Takt treibbar */
 function updNpcs(dt,now){
   if(MPs&&!mpHost){ // Gast rendert nur
-    npcs.forEach(function(n){var _nz=netZiel(n,performance.now());if(_nz){n.x+=(_nz.x-n.x)*Math.min(1,dt*8);n.z+=(_nz.z-n.z)*Math.min(1,dt*8);n.rot=n.net.r;
+    npcs.forEach(function(n){var _nz=netZiel(n,performance.now());if(_nz){var dxGast=(_nz.x-n.x)*Math.min(1,dt*8),dzGast=(_nz.z-n.z)*Math.min(1,dt*8);
+      n.x+=dxGast;n.z+=dzGast;n.rot=n.net.r;
+      var strecke=Math.hypot(dxGast,dzGast),gelenke=n.mesh.userData;
+      if(gelenke&&gelenke.ll&&gelenke.rl&&gelenke.la&&gelenke.ra){
+        n.walkT=(n.walkT||0)+Math.min(.55,strecke*5);
+        var gang=Math.sin(n.walkT)*Math.min(1,strecke/Math.max(.001,dt));
+        gelenke.ll.rotation.x=gang*.6;gelenke.rl.rotation.x=-gang*.6;
+        gelenke.la.rotation.x=-gang*.4;gelenke.ra.rotation.x=gang*.4;
+      }
       n.mesh.position.set(n.x,0,n.z);n.mesh.rotation.y=n.rot;}});
     return;}
   /* 🏛️ Ein anstehender Amtsbesuch (Polizist/Stadtpraesident/Inspektor) wartet nicht
@@ -18724,13 +18763,13 @@ function updEigenRing(dt){
        alte Ring hatte 0,62…0,92 m Radius und 0,32…0,57 Deckkraft in blassem Gelb —
        auf grauem Asphalt gerade noch zu ahnen. Auf allen sechs Bildern von
        th-spielerblick muss man die eigene Figur suchen.
-       Jetzt groesser (0,85…1,25 m), kraeftiger (Bernstein statt Blassgelb) und mit
+       Die Markierung wächst mit dem Kameraabstand und trägt die Platzfarbe mit
        einem zweiten, dunklen Ring darunter: eine helle Linie auf hellem Grund
        verschwindet, ein Hell-Dunkel-Paar nicht. Weiter zwei Netze ohne Licht — es
        kostet nichts. */
-    _eigenRing=new THREE.Mesh(new THREE.RingGeometry(0.85,1.25,40),new THREE.MeshBasicMaterial({color:0xffc542,transparent:true,opacity:0.5,depthWrite:false}));
+    _eigenRing=new THREE.Mesh(new THREE.RingGeometry(.74,.825,40),new THREE.MeshBasicMaterial({color:[0xffc542,0x51efdd,0xff93b8,0xcdbaff][meinSi()],transparent:true,opacity:0.78,depthWrite:false}));
     _eigenRing.rotation.x=-Math.PI/2;_eigenRing.renderOrder=3;scene.add(_eigenRing);
-    _eigenRingDunkel=new THREE.Mesh(new THREE.RingGeometry(1.25,1.5,40),new THREE.MeshBasicMaterial({color:0x2a1c00,transparent:true,opacity:0.34,depthWrite:false}));
+    _eigenRingDunkel=new THREE.Mesh(new THREE.RingGeometry(.69,.875,40),new THREE.MeshBasicMaterial({color:0x2a1c00,transparent:true,opacity:0.34,depthWrite:false}));
     _eigenRingDunkel.rotation.x=-Math.PI/2;_eigenRingDunkel.renderOrder=2;scene.add(_eigenRingDunkel);
     /* 🩹 Runde 100: beide Ringe folgen der Figur jedes Bild — ohne Marke fror `_einfrieren` sie beim naechsten
        Lauf ein, und der Ring blieb liegen, wo die Figur zu dem Zeitpunkt stand (probe-anfasser: 40,7 m daneben). */
@@ -18740,7 +18779,7 @@ function updEigenRing(dt){
   if(!an)return;
   _eigenRingT+=dt;var p9=0.5+0.5*Math.sin(_eigenRingT*3.2);
   _eigenRing.position.set(me.x,(me.mesh.position.y||0)+0.04,me.z);
-  var sc9=1+p9*0.12;_eigenRing.scale.set(sc9,sc9,1);_eigenRing.material.opacity=0.5+p9*0.3;
+  var sc9=Math.max(1,Math.min(2,camR/30))*(1+p9*.045);_eigenRing.scale.set(sc9,sc9,1);_eigenRing.material.opacity=.78+p9*.20;
   if(_eigenRingDunkel){_eigenRingDunkel.position.set(me.x,(me.mesh.position.y||0)+0.035,me.z);
     _eigenRingDunkel.scale.set(sc9,sc9,1);}}
 function updFollow(dt){
@@ -19953,10 +19992,36 @@ function missionAktion(){
     rundeZeigen({symbol:m.def.symbol,titel:m.def.name+' geschafft!',wert:reward?'+'+reward+' $':'Erneut geschafft',text:r.firstCompletion?'Auftrag abgeschlossen · Fortschritt im Spielstand.':'Die Erstbelohnung hast du bereits erhalten. Wiederholungen bleiben kostenlos.',sterne:r.timely===false?2:3,nochmal:function(){missionMenue();}});
   }else{saveGame();missionGPS();hint(m.def.stages[r.state.active.step].title);}
 }
+// Nur am Ziel sichtbar. Der gemeinsame Auftragsstand reicht für alle vier Ansichten.
+function quartierLeben(me,m,clock){
+  var stand=missionStand();
+  if(!stand)return;
+  var bepflanzt=stand.done.garten||m&&m.def.id==="garten"&&m.active.step>=2;
+  var nah=bepflanzt&&Math.hypot(me.x-680,me.z+280)<85;
+  if(nah&&!MISSION.beete&&window.Werkstatt){
+    var gruppe=MISSION.beete=new THREE.Group(),blume=Werkstatt.moebel(THREE,"bluete");
+    for(var k=0;k<6;k++){
+      var f=k?blume.clone():blume;
+      f.position.set(k%2?4:-4,.1,(Math.floor(k/2)-1)*2);
+      f.rotation.y=k%2?-Math.PI/2:Math.PI/2;gruppe.add(f);
+    }
+    gruppe.position.set(680,0,-280);gruppe._bewegt=true;scene.add(gruppe);
+  }
+  if(MISSION.beete)MISSION.beete.visible=!!nah;
+  var ort=m&&m.def.id==="shuttle"&&m.active.step===0&&missionOrt("bahnhof",false);
+  var da=ort&&Math.hypot(me.x-ort.x,me.z-ort.z)<55;
+  if(da&&!MISSION.fahrgast)MISSION.fahrgast=taxiFigur(ort.x+1.8,ort.z);
+  var gast=MISSION.fahrgast;
+  if(gast)gast.visible=!!da;
+  if(!da)return;
+  gast.rotation.y=Math.atan2(me.x-gast.position.x,me.z-gast.position.z);
+  gast.userData.ra.rotation.z=2.3+.31*Math.sin(clock*.006);
+}
 function missionTakt(dt){
   var clock=performance.now(),delta=MISSION.last?Math.max(0,(clock-MISSION.last)/1000):0;MISSION.last=clock;
   if(!MISSION.car)return;var me=spielerPos();MISSION.props.visible=Math.hypot(me.x-680,me.z+80)<260;MISSION.marks.forEach(function(m){m.visible=Math.hypot(me.x-m.position.x,me.z-m.position.z)<70;});MISSION.car.mesh.visible=driveCar===MISSION.car||Math.hypot(me.x-MISSION.car.mesh.position.x,me.z-MISSION.car.mesh.position.z)<190;
-  var m=missionDaten(),hud=document.getElementById('missionHud'),pause=missionPause();hud.style.display=m&&!pause&&!OEV.ride?'flex':'none';
+  var m=missionDaten(),hud=document.getElementById('missionHud'),pause=missionPause();
+  quartierLeben(me,m,clock);hud.style.display=m&&!pause&&!OEV.ride?'flex':'none';
   if(!m||pause){MISSION.ring.visible=false;return;}if(MISSION.neu){missionGPS();MISSION.neu=false;}
   if(MPs&&!mpHost){MISSION.hold=null;}
   m.active.elapsed=Math.min(604800,m.active.elapsed+delta);
