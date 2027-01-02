@@ -72,7 +72,7 @@
 <script>
   (function(){
     var el=document.getElementById('shop');
-    var gezeigt,hashGesprungen=false;
+    var gezeigt;
     function text(wert){
       return typeof wert==='string'?wert.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):'';
     }
@@ -151,7 +151,9 @@
       var karte=aktiv&&aktiv.closest('.card');
       var fokus=karte?{id:karte.id,href:aktiv.getAttribute('href'),text:aktiv.textContent,sichtbar:sichtbarImFenster(aktiv)}:null;
       var anker=location.hash.slice(1);
-      var sichtbar=anker&&knopfSichtbar(document.getElementById(anker));
+      // Auch nach einem internen Sprung hat der Browser die vorhandene Karte schon angesteuert.
+      var bisherigesZiel=anker&&document.getElementById(anker);
+      var sichtbar=knopfSichtbar(bisherigesZiel);
       if(!items||!items.length){el.innerHTML='<p>Kits are in preparation. <a href="https://abannews.beehiiv.com/subscribe" style="color:#b45309">Subscribe</a> to hear first.</p>';return;}
       el.innerHTML=items.map(function(p){
         var btn=p.buy?('<a class="btn" href="'+p.buy+'" target="_blank" rel="noopener">Buy — '+p.price+'</a>')
@@ -165,8 +167,7 @@
       if(t&&el.contains(t)){
         t.style.borderColor='#b45309';t.style.boxShadow='0 0 0 2px rgba(180,83,9,.15)';
         // Nach einem Wechsel der Reihenfolge nur ein noch sichtbares Ziel nachführen.
-        if(!fokus&&(!hashGesprungen||(sichtbar&&!knopfSichtbar(t))))t.scrollIntoView({block:'center'});
-        hashGesprungen=true;
+        if(!fokus&&(!bisherigesZiel||(sichtbar&&!knopfSichtbar(t))))t.scrollIntoView({block:'center'});
       }
       // Bei neuem Preis oder Kaufziel die sichtbare Karte halten. Der Link
       // muss bewusst ausgewählt werden und darf keinen Tastendruck erben.
