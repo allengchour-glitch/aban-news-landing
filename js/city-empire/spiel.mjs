@@ -1,3 +1,4 @@
+import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
 import {freunde} from './freunde.mjs?v=64f446502a74'
 import {neu,welten,modi,farben,namen,titel,stufen,ziele,frei,eigen,wert,bau,aktion,bot,dran,vermoegen,rang} from './markt.mjs?v=0cc5ded2af13'
 import {stadt} from './stadt.mjs?v=32002d71d73a'
@@ -540,3 +541,5 @@ if(rahmen){$('start').hidden=true;$('marke').textContent='CITY EMPIRE'}
 else if(link){raumID=link[1];grosserTisch(link[2],Number(link[3]))}
 else vorschau()
 const stadtfeld=rahmen||link?null:freunde({szene,key,name,welt:()=>welt,dialog,fenster,taste,text,el,tonfolge,welten,titel,farben,bau,stufen,frei})
+
+spielMusik('/audio/arcade/aban-02.mp3', () => ton && !ausflug && !$('spiel').hidden);

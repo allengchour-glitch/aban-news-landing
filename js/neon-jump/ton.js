@@ -115,7 +115,7 @@
       if (S.laeuft === lied && !st.won && !(b && b.tot)) S.gleich(st.t + versatz);
     };
     /* Schlag für die Lichter der Bühne: folgt der hörbaren Musik, sonst der Levelzeit */
-    T.schlag = function () { var p = S.laeuft ? S.musikzeit() : null, bpm = { karte: 92, vorspann: 84, dunkel: 60, sieg: 126, ende: 80, tunnel: 120 }[S.laeuft] || (/^konzert/.test(S.laeuft || "") ? 128 : 112); return p === null || p < 0 ? null : p * bpm / 60; };
+    T.schlag = function () { var p = S.laeuft ? S.musikzeit() : null, bpm = { karte: 132, vorspann: 84, dunkel: 60, sieg: 126, ende: 80, tunnel: 120 }[S.laeuft] || (/^konzert/.test(S.laeuft || "") ? 128 : 112); return p === null || p < 0 ? null : p * bpm / 60; };
 
     /* ---------- Filme und Gesten ---------- */
     var PLATZ = { P: 0, L: 1, M: 2, Z: 3 };

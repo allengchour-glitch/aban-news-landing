@@ -714,11 +714,39 @@ body.spielt:has(#modeBtn.building) #netBadge{display:none!important}
 <button id="achBtn" title="Spielmodi und Erfolge" aria-label="Spielmodi und Erfolge" style="position:fixed;left:10px;top:calc(64px + env(safe-area-inset-top));z-index:14;display:none;border:0;background:rgba(255,253,248,.95);border-radius:14px;width:48px;height:48px;font-size:1.25rem;cursor:pointer;box-shadow:0 6px 18px rgba(40,30,10,.24)"><svg class="ik" aria-hidden="true"><use href="#i-trophy"/></svg></button>
 <canvas id="minimap" width="156" height="156" style="position:fixed;left:10px;top:calc(120px + env(safe-area-inset-top));z-index:14;display:none;border-radius:50%;border:0;box-shadow:0 6px 20px rgba(20,30,15,.42);background:#3a5a34;cursor:pointer"></canvas>
 <!-- 🗺️ Grosse Karte (User: „map ist noch zu klein") — Tipp auf das Radar oeffnet die ganze Welt -->
-<div id="bigmapWrap" style="position:fixed;inset:0;z-index:60;display:none;background:rgba(12,16,12,.86);backdrop-filter:blur(3px);align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:10px">
-  <div style="color:#fff;font-weight:900;font-size:1.05rem;text-shadow:0 2px 6px #000">🗺️ Weltkarte <span style="font-weight:700;font-size:.8rem;opacity:.85">· Tipp auf die Karte = 📍 GPS-Wegpunkt</span></div>
-  <canvas id="bigmap" width="920" height="554" style="max-width:97vw;max-height:78vh;border-radius:14px;border:3px solid rgba(255,255,255,.75);box-shadow:0 12px 40px rgba(0,0,0,.6);background:#3a5a34"></canvas>
-  <div class="karten-werkzeuge"><button type="button" id="kartenZoomAus" aria-label="Karte verkleinern">−</button><button type="button" id="kartenZoomEin" aria-label="Karte vergrössern">+</button><button type="button" id="kartenStandort">Mein Standort</button><button type="button" id="kartenOst">Oststadt</button><button type="button" id="kartenOev">🚏 ÖV</button></div>
-  <button id="bigmapClose" style="border:0;background:#ffdf7a;color:#3a2b06;font-weight:900;border-radius:14px;padding:12px 30px;font-size:1rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)">Schliessen</button>
+<style>
+#bigmapWrap{position:fixed;inset:0;z-index:60;display:none;background:#102e28ed;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));color:#fff9e9}
+#atlas{height:100%;max-height:810px;width:100%;max-width:1080px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:9px}
+#atlas header,#atlas nav,#atlas footer{display:flex;align-items:center;gap:5px;min-width:0}
+#atlas header{justify-content:space-between}
+#atlas strong{font:700 23px Georgia,serif}
+#atlas button{cursor:pointer;font:700 clamp(13px,3.6vw,16px) system-ui;color:#fff9ee;background:#294d44;padding:5px;border:0;min-height:44px;border-radius:13px;min-width:0;flex:1;touch-action:manipulation}
+#atlas button[aria-pressed=true],#atlas #kartenBlick{color:#193a30;background:#ffda88}
+#atlas #bigmapClose,#atlas #kartenZoomEin,#atlas #kartenZoomAus{font-size:22px;flex:0 0 44px}
+#atlas #kartenBlick{flex:1.6}
+#atlas #kartenOst{flex:1.38}
+#atlas #kartenStandort{flex:.8}
+#atlas #kartenOev{flex:1.24}
+#atlas button:disabled{opacity:.5}
+#atlas #kartenTipp{font:600 12px system-ui;color:#d1e4d6;display:block;margin-top:3px}
+#atlas #bigmap{width:100%;height:100%;min-height:0;min-width:0;max-height:none!important;border-radius:19px;touch-action:none;background:#446c53;box-shadow:0 0 0 1px #ffffff44;cursor:crosshair}
+@media(orientation:landscape) and (max-height:540px){
+ #atlas{grid-template-columns:minmax(0,1fr) clamp(224px,34vw,290px);grid-template-rows:auto 1fr auto;gap:7px}
+ #atlas #bigmap{grid-column:1;grid-row:1/4}
+ #atlas nav,#atlas footer{display:grid;grid-template-columns:1fr 1fr;align-content:center}
+ #atlas nav button:last-child{grid-column:1/3}
+ #atlas button{min-height:clamp(34px,11vh,44px);font-size:14px}
+ #atlas strong{font-size:20px}
+ #atlas #kartenTipp{font-size:11px}
+}
+</style>
+<div id="bigmapWrap" role="dialog" aria-modal="true" aria-label="Stadtplan">
+ <section id="atlas">
+  <header><div><strong>Stadtplan</strong><span id="kartenTipp">Ziehen zum Verschieben · Tippen für GPS</span></div><button type="button" id="bigmapClose" aria-label="Schließen">×</button></header>
+  <nav aria-label="Kartenansicht"><button id="kartenStandort">Ich</button><button id="kartenHaus">Haus</button><button id="kartenStadt">Stadt</button><button id="kartenOst">Oststadt</button><button id="kartenWelt">Welt</button></nav>
+  <canvas id="bigmap" width="920" height="554" aria-label="Karte mit Orten und GPS-Route"></canvas>
+  <footer><button id="kartenZoomAus" aria-label="Verkleinern">−</button><button id="kartenZoomEin" aria-label="Vergrößern">+</button><button id="kartenOev">Bus &amp; Bahn</button><button id="kartenBlick">3D-Ansicht</button></footer>
+ </section>
 </div>
 <div id="speedo" style="position:fixed;left:calc(50% + 170px);bottom:calc(74px + env(safe-area-inset-bottom));z-index:15;display:none;background:rgba(20,18,26,.82);border:2px solid rgba(255,255,255,.25);border-radius:14px;padding:5px 14px 7px;text-align:center;min-width:96px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.4)">
   <div style="font-size:1.15rem;font-weight:900;line-height:1"><svg class="ik ik-s" aria-hidden="true"><use href="#i-gauge"/></svg> <span id="spNum">0</span> <span style="font-size:.7rem;opacity:.7">km/h</span></div>
@@ -18477,7 +18505,7 @@ function egoToggle(){
 updCam();
 // ---- Direkte Steuerung: Joystick + WASD ----
 var steer={x:0,z:0},steerKeys={},steerNetT=0,steerWasActive=false,shiftHeld=false,joyEdge=false;
-function steerActive(){if(document.getElementById("stadtPanel").style.display==="flex")return false;return Math.abs(steer.x)>0.12||Math.abs(steer.z)>0.12;}
+function steerActive(){if(document.getElementById("bigmapWrap").style.display==="flex"||document.getElementById("stadtPanel").style.display==="flex")return false;return Math.abs(steer.x)>0.12||Math.abs(steer.z)>0.12;}
 function updSteerKeys(){
   var x=0,z=0;
   if(steerKeys.a||steerKeys.arrowleft)x-=1;if(steerKeys.d||steerKeys.arrowright)x+=1;
@@ -19087,24 +19115,33 @@ function updMinimap(dt){
    Ost-Villen (x +130) und vom Kathedralen-Viertel (z −110) bis zum Bahnhof (z +115).
    Ein Tipp aufs Radar oeffnet deshalb die ganze Karte — Gebaeude kommen direkt aus
    WORLD_SOLIDS, damit sie nie auseinanderlaufen. */
-var kartenZoom=1,kartenZentrum=null;
+var kartenZoom=1,kartenZentrum=null,kartenModus="kartenStandort",karteGezogen=false;
 function drawBigMap(){
   var cv=document.getElementById("bigmap");if(!cv)return;
-  var c=cv.getContext("2d"),W=cv.width,H=cv.height;
+  var W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  var c=cv.getContext("2d");c.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+  document.querySelectorAll('#atlas nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===kartenModus)));
+  document.getElementById('kartenBlick').disabled=!kartenZentrum||fahren||!!OEV.ride;
+  document.getElementById('kartenBlick').textContent=kartenModus==='kartenStandort'?'Zu mir':'3D-Ansicht';
   var X0=WELT.x0,X1=WELT.x1,Z0=WELT.z0,Z1=WELT.z1;   /* Runde 95: bis Burgdorf (-300|-390), Technikpark (405|-260),
                                           Bergsee-Camping (330|360) und Pirateninsel (-250|90) */
   var cc=kartenZentrum||{x:(X0+X1)/2,z:(Z0+Z1)/2},sc=Math.min(W/(X1-X0),H/(Z1-Z0))*kartenZoom,ox=0,oy=0;
   X0=cc.x-W/sc/2;X1=cc.x+W/sc/2;Z0=cc.z-H/sc/2;Z1=cc.z+H/sc/2;
   _bigTrafo={sc:sc,ox:ox,oy:oy,X0:X0,Z0:Z0}; /* 🧭 fuers Ruecktransformieren des Karten-Tipps */
   function S(wx,wz){return [ox+(wx-X0)*sc,oy+(wz-Z0)*sc];}
-  c.fillStyle="#3f6238";c.fillRect(0,0,W,H);
+  c.fillStyle="#699167";c.fillRect(0,0,W,H);
   // Meer + Strand
-  var sa=S(X0,Z0),sb=S(-234,Z1);c.fillStyle="#2c6a8e";c.fillRect(sa[0],sa[1],sb[0]-sa[0],sb[1]-sa[1]);
+  var sa=S(X0,Z0),sb=S(-234,Z1);c.fillStyle="#388594";c.fillRect(sa[0],sa[1],sb[0]-sa[0],sb[1]-sa[1]);
   var ba=S(-234,Z0),bb=S(-222,Z1);c.fillStyle="#d8c894";c.fillRect(ba[0],ba[1],bb[0]-ba[0],bb[1]-ba[1]);
   // Strassennetz (Haupt + Ring + Meer-Zufahrt)
-  c.strokeStyle="#6b6b72";c.lineCap="butt";
+  c.strokeStyle="#e3d4ad";c.lineCap="butt";
   function road(x1,z1,x2,z2,w){var p=S(x1,z1),q=S(x2,z2);c.lineWidth=Math.max(2,w*sc);
-    c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();}
+    c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();
+    if(w>=8&&w*sc>=10){
+      c.save();c.setLineDash([7,6]);c.lineWidth=1.6;c.strokeStyle="#fff6d8";c.stroke();c.restore();
+    }}
   road(-232,-58,132,-58,10);road(-132,58,132,58,10);
   road(-78,-112,-78,112,10);road(78,-112,78,112,10);
   road(-112,-112,-112,112,9);road(112,-112,112,112,9);
@@ -19118,18 +19155,42 @@ function drawBigMap(){
   for(var vb9=0;vb9<_GPS_VERB.length;vb9++){var vv=_GPS_VERB[vb9];
     if(vv[0]==="z")road(vv[1],vv[2],vv[1],vv[3],8);else road(vv[2],vv[1],vv[3],vv[1],8);}
   // Seepark-See (erklaert die Luecke zwischen Stich und Sportpark-Verbinder)
-  var se=S(0,146);c.fillStyle="#2c6a8e";c.beginPath();c.arc(se[0],se[1],20*sc,0,6.283);c.fill();
+  var se=S(0,146);c.fillStyle="#388594";c.beginPath();c.arc(se[0],se[1],20*sc,0,6.283);c.fill();
+  if(sc>1){
+   c.save();c.strokeStyle="#abdace";c.lineWidth=1.6;
+   for(const [x,z] of [[-7,6],[3,8],[8,-5],[-10,-4]]){
+    let p=S(x,146+z);c.beginPath();c.moveTo(p[0]-5,p[1]);c.quadraticCurveTo(p[0],p[1]-3,p[0]+5,p[1]);c.stroke();
+   }
+   c.restore();
+  }
   // Eisenbahnbruecke (z=-30) ueber das Meer
-  c.strokeStyle="#8a7f72";c.setLineDash([6,4]);road(-250,-30,132,-30,4);c.setLineDash([]);
+  c.strokeStyle="#73674d";c.setLineDash([6,4]);road(-250,-30,132,-30,4);c.setLineDash([]);
   // Grundstueck
-  var ga=S(-GW*CS/2,-GH*CS/2),gb=S(GW*CS/2,GH*CS/2);
-  c.fillStyle="rgba(160,205,125,.75)";c.fillRect(ga[0],ga[1],gb[0]-ga[0],gb[1]-ga[1]);
+  var ga=S(-BAUW*CS/2,-BAUH*CS/2),gb=S(BAUW*CS/2,BAUH*CS/2);
+  c.fillStyle="rgba(158,195,122,.62)";c.fillRect(ga[0],ga[1],gb[0]-ga[0],gb[1]-ga[1]);
   c.strokeStyle="#f4e08a";c.lineWidth=2;c.strokeRect(ga[0],ga[1],gb[0]-ga[0],gb[1]-ga[1]);
-  if(STADT){c.strokeStyle="#687176";STADT.plan.roads.forEach(function(r){road(r.a[0],r.a[1],r.b[0],r.b[1],r.w);});var tr=STADT.plan.track;c.strokeStyle="#d2a85b";for(var ti=0;ti<tr.length;ti++){var ta=tr[ti],tb=tr[(ti+1)%tr.length];road(ta[0],ta[1],tb[0],tb[1],12);}}
+  if(STADT){c.strokeStyle="#d5c9ad";STADT.plan.roads.forEach(function(r){road(r.a[0],r.a[1],r.b[0],r.b[1],r.w);});var tr=STADT.plan.track;c.strokeStyle="#d2a85b";for(var ti=0;ti<tr.length;ti++){var ta=tr[ti],tb=tr[(ti+1)%tr.length];road(ta[0],ta[1],tb[0],tb[1],12);}}
   // Gebaeude aus den echten Kollidern
   c.fillStyle="rgba(70,58,50,.8)";
   for(var i=0;i<WORLD_SOLIDS.length;i++){var s=WORLD_SOLIDS[i],p1=S(s.x-s.hw,s.z-s.hd);
-    c.fillRect(p1[0],p1[1],Math.max(2,s.hw*2*sc),Math.max(2,s.hd*2*sc));}
+    const bw=Math.max(2,s.hw*2*sc),bh=Math.max(2,s.hd*2*sc);
+    if(p1[0]+bw<0||p1[0]>W||p1[1]+bh<0||p1[1]>H)continue;
+    c.fillStyle='#47604b';c.fillRect(p1[0],p1[1],bw,bh);
+    if(bw>5&&bh>5){
+     c.fillStyle=['#d19873','#e1c499','#bd7854','#d5aa88'][i%4];c.fillRect(p1[0]+1,p1[1]+1,bw-2,bh-3);
+     c.fillStyle='#ffffff42';c.fillRect(p1[0]+1,p1[1]+1,bw-2,(bh-3)*.46);
+    }
+  }
+  // Dieselben Bauzellen wie im Spiel, einschließlich der oberen Stockwerke.
+  if(sc>.6){
+   const plan=quartier.stand().plan||{};
+   function zelle(k,farbe){
+    const [x,y]=k.split(',').map(Number),p=S(cx(x)-1,cz(y)-1);
+    c.fillStyle=farbe;c.fillRect(p[0],p[1],2*sc+.25,2*sc+.25);
+   }
+   for(const k of Object.keys(floors))zelle(k,'#ce7957');
+   for(const k of Object.keys(plan).sort((a,b)=>a.slice(-1)-b.slice(-1)))zelle(k,['','#eaca95','#b65e40','#99572f','#f8da82','#36cbe3'][plan[k]>>2]);
+  }
   // 🧭 GPS-Route (lila, wie in GTA)
   if(GPS.aktiv&&GPS.pfad&&GPS.pfad.length){
     c.strokeStyle="#c05aff";c.lineWidth=4;c.lineJoin="round";c.lineCap="round";
@@ -19158,7 +19219,7 @@ function drawBigMap(){
      nicht ganz hineinpasst, wird weggelassen wie ein ueberlappender. */
   var _lb=[],_lbAlle=[],_padX=5,_padY=4;
   function _frei(x0,y0,x1,y1){
-    if(x0<2||y0<2||x1>c.canvas.width-2||y1>c.canvas.height-2)return false;
+    if(x0<2||y0<2||x1>W-2||y1>H-2)return false;
     for(var q=0;q<_lb.length;q++){var b=_lb[q];
       if(x0<b[2]&&x1>b[0]&&y0<b[3]&&y1>b[1])return false;}return true;}
   /* ⚠️ WER ZUERST KOMMT, BEKOMMT DEN PLATZ — also muss die Reihenfolge stimmen.
@@ -19168,13 +19229,20 @@ function drawBigMap(){
      erst das Grundstueck, dann die Viertel (sie tragen die Orientierung), dann der
      Rest in Listenreihenfolge. Gezeichnet wird weiter alles an seinem Ort — die
      Reihenfolge entscheidet nur, wer bei Enge gewinnt. */
+  // Die Figur und die Symbole belegen selbst Platz, vor allem in der Altstadt.
+  const hier=spielerPos(),du=S(hier.x,hier.z);
+  _lb.push([du[0]-16,du[1]-24,du[0]+16,du[1]+11]);
   var _rang=function(P){ if(/grundst/i.test(P[3]))return 0;
     if(/viertel|park|bahnhof|flughafen|zoo|bauernhof|hafen/i.test(P[3]))return 1; return 2; };
-  var _ord=WORLD_POIS.map(function(P,i){return i;}).sort(function(a,b){
-    var d=_rang(WORLD_POIS[a])-_rang(WORLD_POIS[b]); return d!==0?d:a-b; });
-  for(var ki=0;ki<_ord.length;ki++){var k=_ord[ki],P=WORLD_POIS[k],sp=S(P[0],P[1]);
-    c.font="25px system-ui";c.fillText(P[2],sp[0],sp[1]-6);
-    c.font="900 15px system-ui";
+  const orte=kartenZoom>=7?WORLD_POIS.concat(quartier.kartenOrte()):WORLD_POIS;
+  var _ord=orte.map(function(P,i){return i;}).sort(function(a,b){
+    var d=_rang(orte[a])-_rang(orte[b]); return d!==0?d:a-b; });
+  for(var ki=0;ki<_ord.length;ki++){var k=_ord[ki],P=orte[k],sp=S(P[0],P[1]);
+    if(kartenZoom>=8&&/grundst/i.test(P[3]))continue;
+    if(sp[0]<8||sp[0]>W-8||sp[1]<15||sp[1]>H-6||!_frei(sp[0]-9,sp[1]-14,sp[0]+9,sp[1]+6))continue;
+    _lb.push([sp[0]-9,sp[1]-14,sp[0]+9,sp[1]+6]);
+    c.font="18px system-ui";c.fillStyle="#fff";c.fillText(P[2],sp[0],sp[1]-5);
+    c.font="750 13px system-ui";
     var tw=c.measureText(P[3]).width, th=15, dxR=tw/2+14;
     /* ⚠️ AUCH NEBEN DAS SINNBILD, nicht nur darueber und darunter. Mit fuenf rein
        senkrechten Plaetzen fielen im dichten Zentrum acht von dreissig Namen weg,
@@ -19195,7 +19263,7 @@ function drawBigMap(){
                   padX:_padX,padY:_padY,gezeichnet:gy!==null});
     if(gy===null)continue;                                   /* kein Platz — Sinnbild genuegt */
     _lb.push([gx-tw/2-_padX,gy-th-_padY,gx+tw/2+_padX,gy+5+_padY]);
-    c.lineWidth=4;c.strokeStyle="rgba(0,0,0,.6)";c.fillStyle="#fff";
+    c.lineWidth=4;c.lineJoin="round";c.strokeStyle="#203c32";c.fillStyle="#fffdf2";
     c.strokeText(P[3],gx,gy);c.fillText(P[3],gx,gy);c.fillStyle="rgba(70,58,50,.8)";}
   window._kartenLabels=_lbAlle;
   // Spieler
@@ -19404,7 +19472,8 @@ var _bigTrafo=null;
 document.getElementById("bigmap").addEventListener("click",function(e){
   if(!_bigTrafo)return;
   var r=this.getBoundingClientRect();
-  var mx=(e.clientX-r.left)*this.width/r.width,my=(e.clientY-r.top)*this.height/r.height;
+  if(karteGezogen)return;
+  var mx=e.clientX-r.left,my=e.clientY-r.top;
   var wx=_bigTrafo.X0+(mx-_bigTrafo.ox)/_bigTrafo.sc,wz=_bigTrafo.Z0+(my-_bigTrafo.oy)/_bigTrafo.sc;
   if(GPS.aktiv&&Math.hypot(wx-GPS.x,wz-GPS.z)<14){gpsWeg();hint("Wegpunkt entfernt");drawBigMap();return;}
   var mzK=missZiele();                       // 🎯 Tipp nahe einem Missions-Marker rastet ein
@@ -19413,16 +19482,71 @@ document.getElementById("bigmap").addEventListener("click",function(e){
       if(gpsSetz(mzK[s9].x,mzK[s9].z)){hint("Route zur Mission: "+mzK[s9].e+" "+mzK[s9].tx);drawBigMap();}
       return;}}
   if(gpsSetz(wx,wz))drawBigMap();});
-function bigMapOpen(){var w=document.getElementById("bigmapWrap");if(!w)return;
-  drawBigMap();w.style.display="flex";}
-document.getElementById("minimap").addEventListener("click",bigMapOpen);
-document.getElementById("kartenZoomEin").onclick=function(){if(!kartenZentrum)kartenZentrum=spielerPos();kartenZoom=Math.min(6,kartenZoom*1.6);drawBigMap();};
-document.getElementById("kartenZoomAus").onclick=function(){kartenZoom=Math.max(1,kartenZoom/1.6);if(kartenZoom===1)kartenZentrum=null;drawBigMap();};
-document.getElementById("kartenStandort").onclick=function(){kartenZentrum=spielerPos();kartenZoom=3;drawBigMap();};
-document.getElementById("kartenOst").onclick=function(){kartenZentrum={x:680,z:220};kartenZoom=2.5;drawBigMap();};
-document.getElementById("bigmapClose").onclick=function(){document.getElementById("bigmapWrap").style.display="none";};
-document.getElementById("bigmapWrap").addEventListener("click",function(e){
-  if(e.target===this)this.style.display="none";});
+function bigMapOpen(){
+  const w=document.getElementById('bigmapWrap');
+  stadtPedaleLos();steer.x=0;steer.z=0;w.style.display='flex';stadtAtlas.waehle('kartenStandort');document.getElementById('bigmapClose').focus({preventScroll:true});
+}
+const stadtAtlas=(()=>{
+ const el=id=>document.getElementById(id),w=el('bigmapWrap'),cv=el('bigmap'),rad=el('minimap');
+ const limite=(x,a,b)=>Math.min(b,Math.max(a,x));
+ let drag=null,frame=0;
+ function fokus(x,z){return {x:limite(x,WELT.x0+20,WELT.x1-20),z:limite(z,WELT.z0+20,WELT.z1-20)}}
+ function waehle(id){
+  const v=quartier.stand(),i=meinSi(),p=spielerPos();
+  const heim=v.haus[i]?{x:i%2?21:-21,z:i<2?-12:12}:{x:0,z:0};
+  if(!v.haus[i]&&v.plan){
+   const keys=Object.keys(v.plan);
+   if(keys.length){let x=0,z=0;for(const k of keys){const a=k.split(',');x+=cx(+a[0]);z+=cz(+a[1])}heim.x=x/keys.length;heim.z=z/keys.length}
+  }
+  else if(!v.haus[i]&&Object.keys(floors).length){
+   const keys=Object.keys(floors);
+   for(const k of keys){const [x,y]=k.split(',').map(Number);heim.x+=cx(x)/keys.length;heim.z+=cz(y)/keys.length}
+  }
+  const ziel={kartenStandort:[p.x,p.z,8],kartenHaus:[heim.x,heim.z,13],kartenStadt:[0,72,9],kartenOst:[680,220,3],kartenWelt:[0,0,1]}[id];
+  kartenModus=id;kartenZentrum=id==='kartenWelt'?null:fokus(ziel[0],ziel[1]);kartenZoom=ziel[2];drawBigMap();
+ }
+ function zu(){w.style.display='none';drag=null;if(w.contains(document.activeElement))rad.focus({preventScroll:true})}
+ function zoom(f){
+  kartenZoom=limite(kartenZoom*f,1,24);
+  if(kartenZoom===1)return waehle('kartenWelt');
+  if(!kartenZentrum){kartenZentrum=fokus((WELT.x0+WELT.x1)/2,(WELT.z0+WELT.z1)/2);kartenModus=''}
+  drawBigMap();
+ }
+ cv.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||!_bigTrafo)return;
+  karteGezogen=false;cv.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,ziel:kartenZentrum||{x:(WELT.x0+WELT.x1)/2,z:(WELT.z0+WELT.z1)/2},sc:_bigTrafo.sc};
+ });
+ cv.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!karteGezogen&&Math.hypot(dx,dy)<7)return;
+  karteGezogen=true;kartenModus='';kartenZentrum=fokus(drag.ziel.x-dx/drag.sc,drag.ziel.z-dy/drag.sc);
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;drawBigMap()});
+ });
+ cv.onlostpointercapture=()=>drag=null;
+ cv.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?.8:1.25)};
+ el('kartenBlick').onclick=()=>{
+  if(!kartenZentrum||fahren||OEV.ride)return;
+  zu();if(egoMode)egoToggle();
+  if(buildMode)el('modeBtn').click();window._bauKamZiel=null;
+  const ich=kartenModus==='kartenStandort',me=sims[meinSi()];
+  followSim=ich?me:null;
+  camTx=ich?me.x:kartenZentrum.x;camTz=ich?me.z:kartenZentrum.z;
+  camRT=Math.min(ZOOM_MAX,ich?24:kartenModus==='kartenHaus'?32:54);
+  camR=camRT;camB=.86;updCam();
+  if(!ich)hint('Stadtblick · Bewegen führt zurück zur Figur.');
+ };
+ rad.setAttribute('role','button');rad.tabIndex=0;rad.setAttribute('aria-label','Stadtplan öffnen');
+ rad.onclick=bigMapOpen;rad.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bigMapOpen()}};
+ el('kartenZoomEin').onclick=()=>zoom(1.55);el('kartenZoomAus').onclick=()=>zoom(1/1.55);
+ el('bigmapClose').onclick=zu;
+ w.onclick=e=>{if(e.target===w)zu()};
+ document.querySelectorAll('#atlas nav button').forEach(b=>b.onclick=()=>waehle(b.id));
+ document.addEventListener('keydown',e=>{if(w.style.display==='flex'&&e.key==='Escape'){e.stopImmediatePropagation();zu()}},true);
+ new ResizeObserver(()=>{if(w.style.display==='flex')drawBigMap()}).observe(cv);
+ return {waehle};
+})();
 var dragging=false,dragBtn=0,lx=0,ly=0,pinchD=0,pinchW=0,downT=0,downX=0,downY=0;
 /* 🎨 Zieh-Malen (User: „einfaches bauen, mehr Felder"): Boden-Auswahl + Finger/Maus ziehen = Fläche legen.
    Ein Set pro Zug verhindert Doppel-Abbuchung beim Zurückkreuzen; Geld-Hinweis nur 1× pro Zug. */
@@ -21205,7 +21329,7 @@ function updHUD(){
 // ===================== Audio =====================
 var actx=null,muted=false;
 function beep(f,d,t,v){if(muted)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.type=t||"sine";o.frequency.value=f;var t0=actx.currentTime;g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(v||.05,t0+0.008);/* Anstiegsrampe statt hartem Einsatz: nimmt das Klicken raus */o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(1e-4,t0+(d||.1));o.stop(t0+(d||.1));}catch(e){}}
-var MUS=new Audio("/audio/premium.mp3");MUS.loop=true;MUS.volume=0.22;MUS.preload="none";
+var MUS=new Audio("/audio/arcade/aban-15.mp3");MUS.loop=true;MUS.volume=0.22;MUS.preload="none";
 /* ═══════ 🎬 GTA-V-STIL (Runde 90) ═══════════════════════════════════════════════
    User 2026-09-23: „traumhaus mit gta 5 style wie das spiel kombinieren".
    Fahren, klauen, Polizeijagd, Stunts und Auftraege gab es schon — es fehlte das, woran
@@ -22513,6 +22637,7 @@ var quartier=(function(){
   knopf(namen[meinSi()],haus,welt.haus[meinSi()]?'Haus & Nachbarn':'Grundstück bebauen');
   knopf('Marktring',leben,'Drei Treffpunkte · Ruf '+welt.ruf);
   knopf('Etagen bauen',planer,'Treppen, Balkone und Pools');
+  knopf('Stadtplan',()=>{dlg.close();bigMapOpen()},'Haus, Stadt und eigene Figur');
   knopf(egoMode?'Zur Übersicht':'Ego-Perspektive',()=>{dlg.close();egoToggle()}).disabled=buildMode;
   const p=spielerPos(),nah=furn.filter(f=>f.mesh&&!f.def?.car).sort((a,b)=>Math.hypot(cx(a.gx)-p.x,cz(a.gy)-p.z)-Math.hypot(cx(b.gx)-p.x,cz(b.gy)-p.z))[0];
   const f=editSel||nah;
@@ -22540,7 +22665,7 @@ var quartier=(function(){
  id('geld').onclick=menue;id('geld').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();menue()}};
  id('qStart').onclick=start;id('qZu').onclick=()=>{if(!inhalt.inert)dlg.close()};dlg.oncancel=e=>{if(inhalt.inert)e.preventDefault()};
  if(hash&&window===top)setTimeout(start,0);
- return {planer,takt,stadt,deck,aufTreppe,laden,post,menue,stand:()=>welt,spiel:()=>raum?.spiel||'traumhaus',slot:()=>raum?'th_heim_'+raum.key.slice(0,16):'th_save_coop'};
+ return {kartenOrte:()=>orte.map(([x,z,name],i)=>[x,z,["🌷","☕","🎵"][i],name]),planer,takt,stadt,deck,aufTreppe,laden,post,menue,stand:()=>welt,spiel:()=>raum?.spiel||'traumhaus',slot:()=>raum?'th_heim_'+raum.key.slice(0,16):'th_save_coop'};
 })();
 
 function loop(now){
@@ -22929,7 +23054,7 @@ function loop(now){
   // Kein Stadtbild hinter der undurchsichtigen Startkarte im Hochformat.
   if(!running&&_mobil&&W<H)return;
   // Hinter dem Planer nur das Stadtbild drosseln. Eingaben, Simulation und Netz laufen weiter.
-  if(running&&document.getElementById('quartier').open){
+  if(running&&(document.getElementById('quartier').open||document.getElementById('bigmapWrap').style.display==='flex')){
     if(now-_planBild<125)return;
     _planBild=now;
   }

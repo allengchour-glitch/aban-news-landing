@@ -1,3 +1,4 @@
+import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
 import {bahnen as tour,gipfel,tropen,welten,lauf,limit,schlag,tick,schritt,ballkontakt,uebung} from './physik.mjs?v=9fabcab20f1f';
 import {szene,farben} from './bild.mjs?v=97aafbee3945';
 import {geraeusch} from './klang.mjs?v=3';
@@ -73,6 +74,7 @@ let profil;
 try{const p=JSON.parse(lies('abanProfile'));profil=p.liste.find(q=>q.id===p.aktiv)}catch{}
 const name=profil?.name?.slice(0,14)||'Spieler 1',best='alpengolf.18.best.'+(profil?.id||'gast');
 let ton=lies('alpengolf.ton')!=='aus',audio;
+spielMusik('/audio/arcade/aban-05.mp3', () => ton && $('start').hidden);
 function klang(art){
  if(!ton||!audio)return;
  if(klangbild?.akzent(art,aim[1]/100))return;
