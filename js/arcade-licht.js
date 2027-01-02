@@ -105,6 +105,23 @@
       c.restore();
     }
     const x = 256 + seite * 157;
+    if (name === "traumhaus") {
+      // Einmal weich auslaufende Lichtfächer in die vorhandene Textur malen.
+      schein(401, 3, 185, 151, "#fff0cb", .45);
+      schein(386, 4, 80, 86, "#ffe1a3", .38);
+      for (const [start, drift, radius, laenge, alpha] of [
+        [317,-173,27,188,.10],[351,-140,34,218,.16],[368,-131,9,166,.10],
+        [402,-106,39,237,.22],[417,-92,15,210,.09],[465,-71,47,188,.16]
+      ]) {
+        for(let y=0;y<laenge;y++){
+          const q=y/laenge,mitte=start+q*drift,b=radius*(.46+q*1.4);
+          const g=c.createLinearGradient(mitte-b,0,mitte+b,0);
+          g.addColorStop(0,"#ffd99c00");g.addColorStop(.5,"#fff2cf");g.addColorStop(1,"#ffe6be00");
+          c.globalAlpha=alpha*(1-q)*(1-q)*(1+q*2);c.fillStyle=g;c.fillRect(mitte-b,y,2*b,1);
+        }
+      }
+      c.globalAlpha=1;
+    } else
     if (["morgen", "wald", "fenster", "ruine", "krypta"].includes(typ)) {
       schein(x, 6, 181, 153, kalt, 0.52);
       const n = typ === "fenster" ? 4 : typ === "wald" ? 46 : 19;
@@ -222,7 +239,7 @@
       // Sanft wechseln, auch wenn die Bildrate um den Grenzwert pendelt.
       const ziel = slow > 0.64 ? 0 : slow < 0.45 ? 1 : staerke;
       staerke += (ziel-staerke)*(1-Math.exp(-Math.min(100,dt)*0.009));
-      mat.uniforms.kraft.value=kraft*staerke;
+      mat.uniforms.kraft.value=kraft*staerke*(name==="traumhaus"?(window.traumSonne??0):1);
       licht.geometry.setDrawRange(0, staerke < 0.01 ? 0 : 6);
     };
     mat.addEventListener("dispose", () => tex.dispose());
@@ -268,7 +285,7 @@
     "neon-zusammen": ["wasser", 4, "5feaff", "f66930", .27, .053],
     "nexus-wacht": ["radar", 14, "7df9ff", "614d94", .25, .09],
     "prisma-rallye": ["tor", 18, "ffd175", "ff67bf", .22, .045],
-    traumhaus: ["fenster", 6, "ffdb98", "8e72a7", .17, .008],
+    // Traumhaus besitzt bereits bewegte Wolkenschatten im Gelände.
     lebenspfad: ["laub", 13, "fff1b5", "b18798", .19, .02],
     "city-empire": ["fenster", 10, "ffd09c", "7d7bc4", .18, .013],
     schnippkick: ["kegel", 560, "e5fffb", "5978b3", .18, .065]
