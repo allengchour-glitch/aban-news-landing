@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 569,
-  "updatedAt": "2027-01-02T18:24:14Z",
+  "revision": 570,
+  "updatedAt": "2027-01-02T18:45:22Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -140952,5 +140952,942 @@
     "next": "Im nächsten bestehenden Lauf Kaufziel eng fortführen. Bei offenen Lücken zuerst 03.01. 11 Uhr T-Rex nach vollständiger Prüfung. Kein weiterer Muse-Auftrag zu Threads. Auf FR-Entscheid warten. Nach neuen 110+ sonst Paket 43. Im letzten Lauf der Vertretung am 03.01. einmalig an Claude zurückgeben.",
     "logCommit": "7218ca7b5a3b0072dbadbe4596089ae443dc5676",
     "notesCommit": "9c82cfc0b4e7888562c2624e561a4b964a98fd5d"
+  },
+  "addendum570": {
+    "run": "R570_20270102",
+    "at": "2027-01-02T18:45:22Z",
+    "scope": "Chat-Nachtrag zum Abendlauf. Freigabe FR Sandalen und 7-Tage-Plan. Keine neuen Zeiten oder Rechte.",
+    "owner": "ja mach die 7 französischen übersetzungen bei den sandalen live und mach mit muse weiter, bei woopsocial immer 7 tage voraus jeden tag",
+    "roleRules": "Version 3 vom 26.12.2026 18:03:36Z. Vertretung R551 bis 03.01.2027 um 21 Uhr Zürich. ChatGPT prüft, Muse Browser, Film und Anzeigenentwürfe. Einmalige Rückgabe im letzten regulären Lauf davor.",
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "name": "LuxeStyle",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "postbox": {
+      "before": 466,
+      "after": 468,
+      "rules": "1WInA8wgpflXxYot1dMXfH_SVsFPc7Z2aX20wLETbS7A · 26.12.2026 18:03:36.770Z",
+      "report": {
+        "id": "1_BkaVhw-RRNasdozmAdN3rO4wwbQd568",
+        "title": "CHATGPT_2027-01-02_1944_an-inhaber_sandalen-sieben-uebersetzungen-live-r570.md",
+        "url": "https://drive.google.com/file/d/1_BkaVhw-RRNasdozmAdN3rO4wwbQd568/view",
+        "sha256": "9e571bc36e3e79f5270af642847533f86c97e68371438e3832e78178accbf918",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9"
+      },
+      "muse": {
+        "id": "1927WQrRRp4r4XKy9cJeFaqBxgcBlAN7A",
+        "title": "CHATGPT_2027-01-02_1943_an-muse_sandalen-fr-live-und-mobile-auswahl-r570.md",
+        "url": "https://drive.google.com/file/d/1927WQrRRp4r4XKy9cJeFaqBxgcBlAN7A/view",
+        "sha256": "355eca90db5192935945aea2f26e6b0ab42aa5b68e035217f5a04c6d863746bb",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9"
+      },
+      "round": 2,
+      "prior": {
+        "id": "1uxUArGdHjI7DKX1wHpOKjM7FcanqCafy",
+        "title": "CHATGPT_2027-01-02_1922_an-inhaber_abend-kaufweg-und-cascade-r569.md",
+        "url": "https://drive.google.com/file/d/1uxUArGdHjI7DKX1wHpOKjM7FcanqCafy/view",
+        "sha256": "fae21799306626c2c9b83a7b95ecb068344b086aed09c904613295dece356107",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9"
+      },
+      "check": "Neue Dateien nach Titel, ID, Inhalt und Elternordner geprüft. Keine weitere Meldung. Frage 1 R569 erledigt. Keine zusätzliche Anfrage zu Threads, TikTok oder Pinterest."
+    },
+    "SEO-KAUFWEG": {
+      "live": "Nur 7 FR-Übersetzungen der Sandalen. SEO, Beschreibung, Stammwerte und Varianten unverändert.",
+      "proof": {
+        "id": "1_BkaVhw-RRNasdozmAdN3rO4wwbQd568",
+        "title": "CHATGPT_2027-01-02_1944_an-inhaber_sandalen-sieben-uebersetzungen-live-r570.md",
+        "url": "https://drive.google.com/file/d/1_BkaVhw-RRNasdozmAdN3rO4wwbQd568/view",
+        "sha256": "9e571bc36e3e79f5270af642847533f86c97e68371438e3832e78178accbf918",
+        "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9"
+      },
+      "sandals": {
+        "id": "15505485365633",
+        "updatedAt": "2026-12-13T22:01:08Z",
+        "handle": "helle-sandalen-mit-zehenkappe-und-lochmuster-616900",
+        "status": "ACTIVE",
+        "diff": [
+          {
+            "id": "gid://shopify/Product/15505485365633",
+            "field": "title",
+            "oldDE": "Helle Sandalen mit Zehenkappe und Lochmuster",
+            "oldFR": null,
+            "lang": "fr",
+            "newFR": "Sandales à bout fermé avec découpes latérales",
+            "sourceDigest": "2265799580557b96edc25414b1f6fcf7033c85e8a6d0cd6673ac96a4ab5f716b",
+            "verifiedFR": "Sandales à bout fermé avec découpes latérales",
+            "outdated": false
+          },
+          {
+            "id": "gid://shopify/ProductOption/17952140067201",
+            "field": "name",
+            "oldDE": "Farbe",
+            "oldFR": null,
+            "lang": "fr",
+            "newFR": "Couleur",
+            "sourceDigest": "a952c8f76f58ad58fe3811b4c66821ed8975886b35cc0908a8d21f5c8325068a",
+            "verifiedFR": "Couleur",
+            "outdated": false
+          },
+          {
+            "id": "gid://shopify/ProductOption/17952140099969",
+            "field": "name",
+            "oldDE": "Grösse",
+            "oldFR": null,
+            "lang": "fr",
+            "newFR": "Pointure",
+            "sourceDigest": "f4a378e7b8dc33fa73e98e8b8612c5eb91a785c7efb769a8d69938b2eeaf6764",
+            "verifiedFR": "Pointure",
+            "outdated": false
+          },
+          {
+            "id": "gid://shopify/ProductOptionValue/12422369345921",
+            "field": "name",
+            "oldDE": "Pink",
+            "oldFR": null,
+            "lang": "fr",
+            "newFR": "Rose clair",
+            "sourceDigest": "bd38ed7732402b1a93261916c5906016cdccd1a9600b3864208246f6a3299bd0",
+            "verifiedFR": "Rose clair",
+            "outdated": false
+          },
+          {
+            "id": "gid://shopify/ProductOptionValue/12422369378689",
+            "field": "name",
+            "oldDE": "Dunkelgrün",
+            "oldFR": null,
+            "lang": "fr",
+            "newFR": "Vert foncé",
+            "sourceDigest": "bae385fc493d3ba7d756d02ba750c53a584b0dd24cfad4d6732e4b383528b42f",
+            "verifiedFR": "Vert foncé",
+            "outdated": false
+          },
+          {
+            "id": "gid://shopify/ProductOptionValue/12422369411457",
+            "field": "name",
+            "oldDE": "Rosarot",
+            "oldFR": null,
+            "lang": "fr",
+            "newFR": "Rose vif",
+            "sourceDigest": "405fd2f41e9159381d99bd981dc5a572cda454cd3114faf8813388813ead8309",
+            "verifiedFR": "Rose vif",
+            "outdated": false
+          },
+          {
+            "id": "gid://shopify/ProductOptionValue/12422369444225",
+            "field": "name",
+            "oldDE": "Gelb",
+            "oldFR": null,
+            "lang": "fr",
+            "newFR": "Jaune",
+            "sourceDigest": "5fa3188cc950d6d3a7806ffa0cd2addce49dbcdb24cbc2e37abc2fba24b5b1e0",
+            "verifiedFR": "Jaune",
+            "outdated": false
+          }
+        ],
+        "scope": "R569 Frage 1 ausdrücklich im Chat bestätigt. Sieben französische Übersetzungen eingetragen und aktuell. Nicht erneut schreiben.",
+        "checks": [
+          {
+            "locale": "de",
+            "k": 0,
+            "variant": "56138539729281",
+            "media": "70597830246785",
+            "texts": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster",
+              "Farbe",
+              "Grösse",
+              "Pink",
+              "Dunkelgrün",
+              "Rosarot",
+              "Gelb"
+            ],
+            "selected": [
+              "Pink",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "de",
+            "k": 1,
+            "variant": "56138540155265",
+            "media": "70597830279553",
+            "texts": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster",
+              "Farbe",
+              "Grösse",
+              "Pink",
+              "Dunkelgrün",
+              "Rosarot",
+              "Gelb"
+            ],
+            "selected": [
+              "Dunkelgrün",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "de",
+            "k": 2,
+            "variant": "56138540581249",
+            "media": "70597830312321",
+            "texts": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster",
+              "Farbe",
+              "Grösse",
+              "Pink",
+              "Dunkelgrün",
+              "Rosarot",
+              "Gelb"
+            ],
+            "selected": [
+              "Rosarot",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "de",
+            "k": 3,
+            "variant": "56138541007233",
+            "media": "70597830345089",
+            "texts": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster",
+              "Farbe",
+              "Grösse",
+              "Pink",
+              "Dunkelgrün",
+              "Rosarot",
+              "Gelb"
+            ],
+            "selected": [
+              "Gelb",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "fr",
+            "k": 0,
+            "variant": "56138539729281",
+            "media": "70597830246785",
+            "texts": [
+              "Sandales à bout fermé avec découpes latérales",
+              "Couleur",
+              "Pointure",
+              "Rose clair",
+              "Vert foncé",
+              "Rose vif",
+              "Jaune"
+            ],
+            "selected": [
+              "Rose clair",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "fr",
+            "k": 1,
+            "variant": "56138540155265",
+            "media": "70597830279553",
+            "texts": [
+              "Sandales à bout fermé avec découpes latérales",
+              "Couleur",
+              "Pointure",
+              "Rose clair",
+              "Vert foncé",
+              "Rose vif",
+              "Jaune"
+            ],
+            "selected": [
+              "Vert foncé",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "fr",
+            "k": 2,
+            "variant": "56138540581249",
+            "media": "70597830312321",
+            "texts": [
+              "Sandales à bout fermé avec découpes latérales",
+              "Couleur",
+              "Pointure",
+              "Rose clair",
+              "Vert foncé",
+              "Rose vif",
+              "Jaune"
+            ],
+            "selected": [
+              "Rose vif",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "fr",
+            "k": 3,
+            "variant": "56138541007233",
+            "media": "70597830345089",
+            "texts": [
+              "Sandales à bout fermé avec découpes latérales",
+              "Couleur",
+              "Pointure",
+              "Rose clair",
+              "Vert foncé",
+              "Rose vif",
+              "Jaune"
+            ],
+            "selected": [
+              "Jaune",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          }
+        ],
+        "colors": [
+          [
+            "Pink",
+            13,
+            [
+              "gid://shopify/MediaImage/70597830246785"
+            ],
+            [
+              "31.90",
+              "32.90",
+              "33.90"
+            ],
+            true,
+            "CONTINUE"
+          ],
+          [
+            "Dunkelgrün",
+            13,
+            [
+              "gid://shopify/MediaImage/70597830279553"
+            ],
+            [
+              "31.90",
+              "32.90",
+              "33.90"
+            ],
+            true,
+            "CONTINUE"
+          ],
+          [
+            "Rosarot",
+            13,
+            [
+              "gid://shopify/MediaImage/70597830312321"
+            ],
+            [
+              "31.90",
+              "32.90",
+              "33.90"
+            ],
+            true,
+            "CONTINUE"
+          ],
+          [
+            "Gelb",
+            13,
+            [
+              "gid://shopify/MediaImage/70597830345089"
+            ],
+            [
+              "31.90",
+              "32.90",
+              "33.90"
+            ],
+            true,
+            "CONTINUE"
+          ]
+        ],
+        "storefront": "Acht Direktaufrufe. Alle Farben in Grösse 36 DE/FR mit CHF 31.90, aktiver Taste, richtiger Auswahl, passendem Bild und Formular-ID. Deutsche Texte und SEO intakt. Kein Warenkorb. Dynamischer Wechsel bei Muse offen.",
+        "muse": {
+          "id": "1927WQrRRp4r4XKy9cJeFaqBxgcBlAN7A",
+          "title": "CHATGPT_2027-01-02_1943_an-muse_sandalen-fr-live-und-mobile-auswahl-r570.md",
+          "url": "https://drive.google.com/file/d/1927WQrRRp4r4XKy9cJeFaqBxgcBlAN7A/view",
+          "sha256": "355eca90db5192935945aea2f26e6b0ab42aa5b68e035217f5a04c6d863746bb",
+          "parent": "14G0Y12hcaCrv2Bpur5xIXKtIAjpj6Ts9"
+        },
+        "transactedAt": "2027-01-02 18:41:21 UTC",
+        "priorChecks": [
+          {
+            "locale": "de",
+            "k": 0,
+            "variant": "56138539729281",
+            "media": "70597830246785",
+            "texts": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster",
+              "Farbe",
+              "Grösse",
+              "Pink",
+              "Dunkelgrün",
+              "Rosarot",
+              "Gelb"
+            ],
+            "selected": [
+              "Pink",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "de",
+            "k": 1,
+            "variant": "56138540155265",
+            "media": "70597830279553",
+            "texts": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster",
+              "Farbe",
+              "Grösse",
+              "Pink",
+              "Dunkelgrün",
+              "Rosarot",
+              "Gelb"
+            ],
+            "selected": [
+              "Dunkelgrün",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "fr",
+            "k": 0,
+            "variant": "56138539729281",
+            "media": "70597830246785",
+            "texts": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster",
+              "Farbe",
+              "Grösse",
+              "Pink",
+              "Dunkelgrün",
+              "Rosarot",
+              "Gelb"
+            ],
+            "selected": [
+              "Pink",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          },
+          {
+            "locale": "fr",
+            "k": 1,
+            "variant": "56138540155265",
+            "media": "70597830279553",
+            "texts": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster",
+              "Farbe",
+              "Grösse",
+              "Pink",
+              "Dunkelgrün",
+              "Rosarot",
+              "Gelb"
+            ],
+            "selected": [
+              "Dunkelgrün",
+              "36"
+            ],
+            "fail": [],
+            "seo": [
+              "Helle Sandalen mit Zehenkappe und Lochmuster | LuxeStyle CH",
+              "Helle Sandalen mit Zehenkappe und Lochmuster – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+            ]
+          }
+        ],
+        "pictures": [
+          "74712c276d310d9383e2f5d6432e9d34afa2908f3d71bff3a3ba591b96775139",
+          "3de3c9e1e5d7fa9ecc11c2086348eda7cb20a58b01b001c7e9a960bfd70c91c2",
+          "64a3e48576ae620731ab6e24f349ddfd05c84e05de4a97f18e023eef114cfe51",
+          "a4cc373dca7ff99a38efc045ba009d143b976c3ef0225abbe31fe3de8eecb9d0"
+        ],
+        "review": "Frühestens 10.01.2027 nach sieben abgeschlossenen Tagen im Tagesabruf prüfen. Bei dünnen Daten offenlassen."
+      }
+    },
+    "VORLAUF": {
+      "projectId": "210007068004843520",
+      "connected": [
+        [
+          "FACEBOOK",
+          "210009373085270016",
+          "LuxeStyle CH",
+          "1049840534888592"
+        ],
+        [
+          "INSTAGRAM",
+          "210008673651523584",
+          "luxestyle.ch",
+          "29462330360075408"
+        ],
+        [
+          "PINTEREST",
+          "210009039914926080",
+          "luxestyleCH",
+          "1111333782956748766"
+        ],
+        [
+          "THREADS",
+          "210009771783225344",
+          "luxestyle.ch",
+          "29590745807218689"
+        ],
+        [
+          "TIKTOK",
+          "210008200345288704",
+          "luxestyle.ch",
+          "-000qxYVRU02Cqkn6PXcQH7bbif1aEvAfOon"
+        ]
+      ],
+      "youtube": "UCSfCEYjAsdOyYxyfTClXRZA fehlt, keine Prüfung einer Auslieferung möglich.",
+      "horizon": "03.–09.01.2027 bis 23:59:59 Zürich",
+      "compared": "39 Kanalbeiträge entsprechen R569. 4 ältere PUBLISHED, 27 DRAFT, 8 Termine. Keine Neuanlage.",
+      "days": [
+        [
+          3,
+          []
+        ],
+        [
+          4,
+          [
+            [
+              "THREADS",
+              "212696382090248192",
+              "2027-01-04T10:00:00Z"
+            ],
+            [
+              "PINTEREST",
+              "212696382065082368",
+              "2027-01-04T10:00:00Z"
+            ],
+            [
+              "INSTAGRAM",
+              "212696382039916544",
+              "2027-01-04T10:00:00Z"
+            ],
+            [
+              "FACEBOOK",
+              "212696382002167808",
+              "2027-01-04T10:00:00Z"
+            ]
+          ]
+        ],
+        [
+          5,
+          []
+        ],
+        [
+          6,
+          []
+        ],
+        [
+          7,
+          []
+        ],
+        [
+          8,
+          [
+            [
+              "THREADS",
+              "212696443838791680",
+              "2027-01-08T10:00:00Z"
+            ],
+            [
+              "PINTEREST",
+              "212696443817820160",
+              "2027-01-08T10:00:00Z"
+            ],
+            [
+              "INSTAGRAM",
+              "212696443792654336",
+              "2027-01-08T10:00:00Z"
+            ],
+            [
+              "FACEBOOK",
+              "212696443763294208",
+              "2027-01-08T10:00:00Z"
+            ]
+          ]
+        ],
+        [
+          9,
+          []
+        ]
+      ],
+      "uncoveredByWoop": "IG, FB, PIN und Threads 03.,05.,06.,07.,09.01. TikTok 03.–09.01. YouTube nicht verbunden.",
+      "external": "Metricool lux verlangt Neuanmeldung. Kein lückenloser Abgleich älterer Termine. Runde 2 Threads bereits erteilt, kein dritter Auftrag.",
+      "sourcesComparedTo569": [
+        [
+          "dropship/METRICOOL-HALTEN.txt",
+          "caef8e7ef294621a772284e800d4bb79061ebbaf",
+          true
+        ],
+        [
+          "dropship/_vorlauf_plan.json",
+          "8a038680a0dfa14afacff50452158c975a21fa20",
+          true
+        ],
+        [
+          "dropship/_vorlauf_log.tsv",
+          "dc0611bcf66be14a4ebdf2b4488fbb2af5c993a7",
+          true
+        ],
+        [
+          "automation/data/vorlauf_regeln.json",
+          "7ea43db17a30a0fb9e18d6d288a5bc449b3d56dd",
+          true
+        ]
+      ],
+      "threads": {
+        "authorization": "Nur die fünf Texte mit Link aus R563 nach allen Bedingungen R564, keine Ersatzfreigabe, höchstens einer pro Lauf.",
+        "channels": [
+          {
+            "day": 3,
+            "stableKey": "luxestyle:threads:20270103:55970904179073",
+            "scheduledFor": "2027-01-03T10:00:00Z",
+            "status": "R564 bedingt, Altbestand offen",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          },
+          {
+            "day": 5,
+            "stableKey": "luxestyle:threads:20270105:55970998452609",
+            "scheduledFor": "2027-01-05T10:00:00Z",
+            "status": "R564 bedingt, Altbestand offen",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          },
+          {
+            "day": 6,
+            "stableKey": "luxestyle:threads:20270106:55970998256001",
+            "scheduledFor": "2027-01-06T10:00:00Z",
+            "status": "R564 bedingt, Altbestand offen",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          },
+          {
+            "day": 7,
+            "stableKey": "luxestyle:threads:20270107:55970999566721",
+            "scheduledFor": "2027-01-07T10:00:00Z",
+            "status": "R564 bedingt, Altbestand offen",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          },
+          {
+            "day": 9,
+            "stableKey": "luxestyle:threads:20270109:55970803581313",
+            "scheduledFor": "2027-01-09T10:00:00Z",
+            "status": "R564 kostuem bleibt gesperrt",
+            "postId": null,
+            "channelPostId": null,
+            "attempted": false
+          }
+        ],
+        "first": {
+          "day": 3,
+          "productId": "15470031339905",
+          "variantId": "55970904179073",
+          "price": "31.90",
+          "proposal": "Grosses Maul, kleine Arme. Wer hat den T-Rex schon an diesen zwei Hinweisen erkannt? Der Plüsch-Dino misst 28 cm.\n\nhttps://luxestyle.ch/products/pluschdinosaurier-t-rex-fga20427?variant=55970904179073&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_ideen&utm_content=jan03_de",
+          "status": "R569 Produkt, Foto, Kaufbarkeit, Sperren, CH-Stand und Formulare DE/FR bestätigt. Technische Validierung aus R567. Altbestand offen, kein Write.",
+          "stableKey": "luxestyle:threads:20270103:55970904179073",
+          "scheduledFor": "2027-01-03T10:00:00Z",
+          "zone": "Europe/Zurich",
+          "checkedPriceCurrency": "CHF",
+          "photoId": "70130976424321",
+          "photo340sha256": "a85041904f64ca90284e094a805b177366a1f43211b4b5befddfeff162f547c6",
+          "updatedAt": "2026-12-27T16:53:27Z",
+          "verifiedPublic": true,
+          "tracked": true,
+          "inventoryPolicy": "DENY",
+          "profile": "CH-Lager",
+          "shopifyTags": [
+            "bild-ok",
+            "bildmass-ok-0907",
+            "ch-front-0914",
+            "ch-lager",
+            "dropship",
+            "fortura",
+            "geschenkidee",
+            "geschenkideen",
+            "geschenkwelt-kinder",
+            "kat-kinder-baby",
+            "neu",
+            "pluesch",
+            "plueschdinosaurier",
+            "profil-ch-lager",
+            "schweiz-versand",
+            "sort-kinder-baby",
+            "sort-pluesch-kuscheltiere",
+            "sort-puppen",
+            "spielzeug-ch-front"
+          ],
+          "hold": "Altbestand unbekannt",
+          "scheduleValidation": {
+            "isValid": true,
+            "errors": [],
+            "warnings": []
+          },
+          "attempted": false,
+          "postId": null,
+          "channelPostId": null,
+          "public": "DE/FR Formular 55970904179073, Bild 70130976424321, Preis CHF 31.90 und Taste. SHA 340 gleich. SKU fortura-20427 CH-Lager tracked DENY positiv. Kein Sperrtag. FR Titel und Warnhinweis deutsch, FR translations leer.",
+          "draftFR": "Dinosaure en peluche T-Rex, 28 cm. Ne convient pas aux enfants de moins de 36 mois. Risque d’étouffement dû à de petites pièces susceptibles d’être avalées."
+        },
+        "history": "R569 fünf Kandidaten ohne direkte Treffer nach Motivtext, Produkt-, Varianten- und Foto-ID und Handle in Woop, internem Plan, Log, Seed, Pinterest-Bildtext und Halteliste. Metricool 6227837 verlangt Neuanmeldung. Kein vollständiger Historiennachweis. Muse Runde 2 1SDnsSSbXpolDrZrC4-gn2fqyN3EqW8fG offen, keine weitere Runde. Kein Write.",
+        "second": "Bär fortura-81023, 55970998452609, CHF 28.90, CH-Lager, tracked CH positiv, DENY, Bild 70132052558209. Foto und Zeitstempel R564 gleich. Formular und Bild DE/FR korrekt, FR Titel und Warnung deutsch. Keine neue Freigabe.",
+        "third": {
+          "day": 6,
+          "productId": "15470076363137",
+          "variantId": "55970998256001",
+          "price": "30.90",
+          "proposal": "Ein dunkler Streifen um die Augen und eine schwarze Schwanzspitze. Waschbär geraten? Knapp daneben. Das ist unser Plüsch-Frettchen.\n\nhttps://luxestyle.ch/products/pluschfrettchen-fga87711?variant=55970998256001&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_ideen&utm_content=jan06_de",
+          "status": "Freigabe bedingt. Vorprüfung bestanden, Historie offen.",
+          "stableKey": "luxestyle:threads:20270106:55970998256001",
+          "scheduledFor": "2027-01-06T10:00:00Z",
+          "zone": "Europe/Zurich",
+          "checkedPriceCurrency": "CHF",
+          "photoId": "78857089679751",
+          "photo340sha256": "4070671cfd6ada148c8cc1c8847bcd624595337a09a70ac3176ec67499a5dabd",
+          "updatedAt": "2026-12-28T09:04:07Z",
+          "verifiedPublic": true,
+          "tracked": true,
+          "inventoryPolicy": "DENY",
+          "profile": "CH-Lager",
+          "shopifyTags": [
+            "bild-ok",
+            "bildmass-ok-0907",
+            "ch-lager",
+            "dropship",
+            "fortura",
+            "kat-kinder-baby",
+            "neu",
+            "pluesch",
+            "plueschfrettchen",
+            "profil-ch-lager",
+            "schweiz-versand",
+            "sort-kinder-baby",
+            "sort-pluesch-kuscheltiere",
+            "sort-puppen",
+            "spielzeug-ch-front",
+            "text-optimiert-2026",
+            "text-pruefen-2026"
+          ],
+          "hold": "Altbestand unbekannt",
+          "scheduleValidation": {
+            "isValid": true,
+            "errors": [],
+            "warnings": []
+          },
+          "attempted": false,
+          "postId": null,
+          "channelPostId": null,
+          "verified": "R569 Shopify ACTIVE Fortura, CHF 30.90, CH tracked positiv DENY, DE/FR Foto und Formular richtig. FR Titel deutsch. Bild 340 px bytegleich mit R564. Altbestand offen."
+        },
+        "matches": [
+          [
+            3,
+            []
+          ],
+          [
+            5,
+            []
+          ],
+          [
+            6,
+            []
+          ],
+          [
+            7,
+            []
+          ],
+          [
+            9,
+            []
+          ]
+        ],
+        "fourth": {
+          "day": 7,
+          "productId": "15470077673857",
+          "variantId": "55970999566721",
+          "price": "38.90",
+          "proposal": "Zwei Höcker, eine zottelige Mähne und noch kein Name. Wie würdest du das Plüsch-Kamel nennen?\n\nhttps://luxestyle.ch/products/pluschkamel-fga87227?variant=55970999566721&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_ideen&utm_content=jan07_de",
+          "status": "Freigabe bedingt. Vorprüfung bestanden, Historie offen.",
+          "stableKey": "luxestyle:threads:20270107:55970999566721",
+          "scheduledFor": "2027-01-07T10:00:00Z",
+          "zone": "Europe/Zurich",
+          "checkedPriceCurrency": "CHF",
+          "photoId": "70132067795329",
+          "photo340sha256": "c1e21591c93b14b35ec7e784dab08e7e2bd724574bc7f4582a929c583c5b1fc2",
+          "updatedAt": "2026-12-30T09:28:17Z",
+          "verifiedPublic": true,
+          "tracked": true,
+          "inventoryPolicy": "DENY",
+          "profile": "CH-Lager",
+          "shopifyTags": [
+            "bild-ok",
+            "bildmass-ok-0907",
+            "ch-lager",
+            "dropship",
+            "fortura",
+            "kat-kinder-baby",
+            "neu",
+            "pluesch",
+            "plueschkamel",
+            "profil-ch-lager",
+            "schweiz-versand",
+            "sort-kinder-baby",
+            "sort-pluesch-kuscheltiere",
+            "sort-puppen",
+            "spielzeug-ch-front",
+            "text-optimiert-2026",
+            "text-pruefen-2026"
+          ],
+          "hold": "Altbestand unbekannt",
+          "scheduleValidation": {
+            "isValid": true,
+            "errors": [],
+            "warnings": []
+          },
+          "attempted": false,
+          "postId": null,
+          "channelPostId": null,
+          "verified": "R570 CH-Lager, Fortura, tracked CH positiv, DENY, Foto SHA R564 stimmt. Formular, Bild und Preis CHF 38.90 DE/FR geprüft. FR-Titel deutsch. Keine Terminierung."
+        }
+      },
+      "automation": {
+        "id": "6ad336cc3a388191bc05642ef858af99",
+        "active": true,
+        "schedule": "BEGIN:VEVENT\nDTSTART;TZID=Europe/Zurich:20261018T140000\nRRULE:FREQ=DAILY;BYHOUR=8,14,19;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+        "nextRun": "2027-01-03T08:00:00+01:00",
+        "changed": false
+      },
+      "dog": {
+        "postId": "212696443738128384",
+        "mediaId": "212695992695259136",
+        "scheduledFor": "2027-01-08T10:00:00Z",
+        "description": "Beige 77918629134727 ab CHF 22.90, XS 67871075598727. Text und Alttext Braun. Link ohne Variante startet mit Braun XS 67871075303815 CHF 21.90, 77918629101959. Vier Direktaufrufe DE/FR korrekt. PIN Products. Geschützte Termine unverändert. Vorschlag Frage 2, nur nach Ja und vollständiger separater Prüfung.",
+        "draft": [
+          {
+            "ch": "PINTEREST",
+            "id": "212696443817820160",
+            "alt": "Weisser Hund im beigen Pullover mit blauem, braunem und orangefarbenem Norwegermuster.",
+            "message": "Kalt draussen? Dieser Hundepullover hat einen gerippten Kragen und zwei kurze Ärmel. Auf dem Foto siehst du Beige mit Blau und Orange, ab CHF 22.90. Miss vor der Grössenwahl den Brustumfang und die Rückenlänge.",
+            "url": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "placement": "Nur im Zielfeld, Titel und Board bleiben gleich."
+          },
+          {
+            "ch": "FACEBOOK",
+            "id": "212696443763294208",
+            "alt": "Weisser Hund im beigen Pullover mit blauem, braunem und orangefarbenem Norwegermuster.",
+            "message": "Kalt draussen? Dieser Hundepullover hat einen gerippten Kragen und zwei kurze Ärmel. Auf dem Foto siehst du Beige mit Blau und Orange, ab CHF 22.90. Miss vor der Grössenwahl den Brustumfang und die Rückenlänge.\n\nhttps://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "url": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=facebook&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "placement": "Ein Link am Textende."
+          },
+          {
+            "ch": "THREADS",
+            "id": "212696443838791680",
+            "alt": "Weisser Hund im beigen Pullover mit blauem, braunem und orangefarbenem Norwegermuster.",
+            "message": "Kalt draussen? Dieser Hundepullover hat einen gerippten Kragen und zwei kurze Ärmel. Auf dem Foto siehst du Beige mit Blau und Orange, ab CHF 22.90. Miss vor der Grössenwahl den Brustumfang und die Rückenlänge.\n\nhttps://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "url": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=threads&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "placement": "Ein Link am Textende."
+          },
+          {
+            "ch": "INSTAGRAM",
+            "id": "212696443792654336",
+            "alt": "Weisser Hund im beigen Pullover mit blauem, braunem und orangefarbenem Norwegermuster.",
+            "message": "Kalt draussen? Dieser Hundepullover hat einen gerippten Kragen und zwei kurze Ärmel. Auf dem Foto siehst du Beige mit Blau und Orange, ab CHF 22.90. Miss vor der Grössenwahl den Brustumfang und die Rückenlänge.",
+            "url": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600?variant=67871075598727&utm_source=instagram&utm_medium=organic_social&utm_campaign=luxe_202701_hund&utm_content=beige_xs",
+            "placement": "Kein Link in der Caption. Kein Verweis aufs Profil ohne belegtes Bio-Ziel."
+          }
+        ]
+      }
+    },
+    "shopChanges": 7,
+    "changedProductCount": 1,
+    "adsChanges": 0,
+    "serverChanges": 0,
+    "socialChanges": 0,
+    "newSchedules": 0,
+    "newPublications": 0,
+    "workflowChanges": 0,
+    "KAUFZIEL_20261229": {
+      "status": "OFFEN",
+      "stop": false,
+      "createdAtStrictlyAfter": "2026-12-29T22:29:49Z",
+      "coordinator": "ChatGPT in Vertretung bis 03.01.2027 um 21 Uhr Zürich, danach Claude",
+      "source": "CHATGPT_2026-12-29_2335_an-alle_kaufziel-20261229-und-fotodrucker-de-fr.pdf",
+      "driveId": "1dMQPnGbuv3sjg14Ze8sfnKKD2dHkunNe",
+      "criteria": "Erster chronologischer echter Kauf. PAID CHF > 0 ohne Test, Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE oder CAPTURE. Keine Attribution.",
+      "evidence": "R569 unverändert übernommen. Keine neue Bestellungskontrolle im Chat.",
+      "queried": false,
+      "filter": "created_at:>'2027-01-02T13:00:09Z' created_at:<='2027-01-02T18:07:08Z'",
+      "checkedThrough": "2027-01-02T18:07:08Z",
+      "nextCreatedAtStrictlyAfter": "2027-01-02T18:07:08Z",
+      "next": "Nur im nächsten regulären Shoplauf sofern offen, strikt nach 2027-01-02T18:07:08Z. Andere Wachen beendet."
+    },
+    "dailyRead": {
+      "use": "R565/R568 und R569 erhalten. Keine weiteren Kennzahl- oder Flow-Abfragen."
+    },
+    "logCommit": "9cc22149603bb32a6e21f2ab64e3a254bc08bc66",
+    "notesCommit": "86510dc18a7a8498c5811086c669826009e4ef6a",
+    "next": "Nächster regulärer Lauf 03.01. 08 Uhr. Keine Wiederholung der sieben Übersetzungen. Muse-Wechselbeleg prüfen. Zuerst T-Rex um 11 Uhr nur nach vollständiger Historie und allen Prüfungen. Bestehende Sperren und Rückgabefrist wahren."
   }
 }
