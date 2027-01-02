@@ -828,3 +828,12 @@ gid://shopify/Product/16648134361479	retro-pu-leder-rucksack-fur-manner-982464	r
 gid://shopify/Product/16656672457095	herrenuhr-mit-lederarmband-und-schwarzem-ziffe-605800	herrenuhr-mit-wochentag-und-datum-acht-ausfuhrungen-605800	301
 gid://shopify/Product/16791955145095	herrenarmband-aus-leder-und-edelstahl-9e83b6	mehrreihiges-herrenarmband-mit-stahlplatte-9e83b6	301
 gid://shopify/Product/16743484457351	crossbody-tasche-aus-pu-leder-kaffee-grau-blau-4a22b2	umhangetasche-in-canvas-optik-26-28-cm-4a22b2	301
+gid://shopify/Product/15450141065601	diamant-mosaik-schlusselanhanger-adler-muster-863873	schlusselanhanger-eule-zum-selberkleben-6-stuck-863873	301
+gid://shopify/Product/15450741670273	herren-low-top-leder-sneaker-626800	mokassins-aus-rindsleder-fur-herren-38-bis-45-626800	301
+gid://shopify/Product/15453528326529	leder-handtasche-677505	handtasche-aus-pflanzlich-gegerbtem-rindsleder-677505	301
+gid://shopify/Product/15454201905537	leder-uhrbox-722688	uhrenrolle-aus-rindsleder-15-10-6-5-cm-722688	301
+gid://shopify/Product/15493849973121	multifunktionaler-handyhalter-aus-leder-612300	gurteltasche-furs-handy-aus-rindsleder-blau-612300	301
+gid://shopify/Product/15501005226369	geflochtenes-lederarmband-mit-verschluss-625800	geflochtenes-armband-mit-unendlichkeitszeichen-und-strass-625800	301
+gid://shopify/Product/15501899923841	brown-leder-armbanduhr-set-239872	geschenkset-fur-herren-mit-uhr-brille-und-kugelschreiber-239872	301
+gid://shopify/Product/15503148220801	bubble-gum-hochglanz-lederimitat-603264	glanzendes-kunstleder-mit-kroko-pragung-140-cm-breit-603264	301
+gid://shopify/Product/15503148515713	pu-lederstoff-meterware-055616	kunst-nubuk-als-meterware-14-farben-055616	301
