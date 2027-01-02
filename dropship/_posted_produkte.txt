@@ -1999,3 +1999,5 @@ slug:stoffjacke-mit-fellkragen-russian-stitching
 name:weissesneckholderminikleidinalinie
 pid:16770327282055
 slug:weisses-mini-kleid-mit-schwarzem-halter-a-lini
+pid:16820562952583
+slug:quarzuhr-mit-armband-und-box

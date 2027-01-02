@@ -2957,6 +2957,24 @@
    "termin_utc": "2027-01-09T16:10:00Z",
    "versuche": 1
   },
+  "pin-20270109T1840": {
+   "basis_utc": "2027-01-09T18:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16820562952583",
+    "quarzuhr-mit-armband-und-box"
+   ],
+   "letzter_versuch": "2027-01-02T18:43:26Z",
+   "mc_ids": [
+    499960318
+   ],
+   "reserviert_um": "2027-01-02T18:43:26Z",
+   "status": "geplant",
+   "termin_utc": "2027-01-09T18:40:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -7270,6 +7288,6 @@
    "versuche": 1
   }
  },
- "stand": "2027-01-02T17:41:13Z",
+ "stand": "2027-01-02T18:44:07Z",
  "version": 1
 }
