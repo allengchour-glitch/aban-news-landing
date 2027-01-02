@@ -1,3 +1,4 @@
+import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
 import {arena} from './arena.mjs?v=6acedcf499e1'
 import {pokal,verbuchen,tabelle,runde,laender,staedte} from './pokal.mjs?v=b9e855ac9750'
 import {neu,tick,schuss,gegner,hz,vorschau} from './scheiben.mjs?v=42581acd3384'
@@ -408,3 +409,5 @@ function frame(t){
 if(duo)$('start').hidden=true
 document.body.classList.toggle('duo',duo)
 requestAnimationFrame(frame)
+
+spielMusik('/audio/arcade/aban-01.mp3', () => ton && aktiv && !s.ende);

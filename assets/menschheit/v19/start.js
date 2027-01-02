@@ -209,7 +209,7 @@ const lied=new Audio()
 lied.loop=true;lied.volume=.4
 $('ton').onclick=async()=>{
  if(!lied.paused){lied.pause();$('ton').innerHTML=icon('stumm')+'Musik an';return}
- if(!lied.src)lied.src=new URL('../v1/keim.mp3',import.meta.url)
+ if(!lied.src)lied.src=new URL('/audio/arcade/aban-07.mp3',import.meta.url)
  try{await lied.play();if(!gestartet)$('ton').innerHTML=icon('ton')+'Musik aus'}catch{if(!gestartet)info('Die Musik konnte nicht starten.')}
 }
 const duo=servergast(kompass)||freunde(kompass,serverkarte)
@@ -259,7 +259,7 @@ function spielen(key,modus='',titel='',bach=false,zeit=5){
    clearTimeout(hilfe);knopf.hidden=true
    if(!aktiv)hilfe=setTimeout(()=>{knopf.hidden=false},12000)
   },
-  haupt,alt,filme:()=>import('../v21/filme.js?v=9c10b61bcf0b'),datei:name=>new URL(name==='zeitreise.js'?'./zeitreise.js?v=cd784f78a8f3':'../v2/'+name,import.meta.url).href,
+  haupt,alt,filme:()=>import('../v21/filme.js?v=9c10b61bcf0b'),datei:name=>new URL(name==='../v1/keim.mp3'?'/audio/arcade/aban-07.mp3':name==='zeitreise.js'?'./zeitreise.js?v=cd784f78a8f3':'../v2/'+name,import.meta.url).href,
   enden:welten.map(r=>r.world.feuerhain).filter(s=>s?.phase==='ende'&&Array.isArray(s.wahl)&&Array.isArray(s.speicher)),
   async minigolf(){
    const {oeffnen}=await import('/js/minigolf/menschheit.js?v=2')

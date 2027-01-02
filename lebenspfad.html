@@ -179,7 +179,7 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
 <link rel="stylesheet" href="/css/lebenspfad.css?v=1676a2875fb1">
-<script src="/js/arcade.js?v=831e85268f37"></script>
+<script src="/js/arcade.js?v=7fe4adfb03ea"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
@@ -2582,7 +2582,7 @@ function showEnd(){
 }
 // ===================== Musik: echte Produktion (Piano + Streicher, automation/music/produce) =====================
 var music={on:false};
-var MUS=new Audio("/audio/premium.mp3");MUS.loop=true;MUS.volume=0;MUS.preload="none";
+var MUS=new Audio("/audio/arcade/aban-12.mp3");MUS.loop=true;MUS.volume=0;MUS.preload="none";
 function musicStart(){if(window.koopBeendet||music.on)return;music.on=true;MUS.play().catch(function(){});}
 function updMusic(dt){
   if(!music.on){if(running&&!muted&&OPT.music)musicStart();return;}

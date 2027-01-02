@@ -110,7 +110,9 @@
   }
   A.soundtrack = function (playing) {
     active = playing;
-    track = new Audio("/audio/" + location.pathname.split("/").pop().replace(/\.html$/, "") + ".mp3");
+    var slug = location.pathname.split("/").pop().replace(/\.html$/, "");
+    var titles = {"neon-survivor":14, "neon-park":21, "neon-wildnis":22, "neon-dungeon":23, "neon-zusammen":24};
+    track = new Audio(titles[slug] ? "/audio/arcade/aban-" + titles[slug] + ".mp3" : "/audio/" + slug + ".mp3");
     track.preload = "none";
     track.volume = 0.23;
     track.loop = true;

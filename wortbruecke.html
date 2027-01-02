@@ -73,7 +73,7 @@ main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9e
   .bridge .mid{min-width:65px}.bridge .slots{letter-spacing:2px}.bridge .plus{font-size:1rem}
 }
 </style>
-<script src="/js/arcade.js?v=831e85268f37"></script>
+<script src="/js/arcade.js?v=7fe4adfb03ea"></script>
 <link rel="stylesheet" href="/assets/arcade/paper.css?v=63ab378aa018">
 <style data-spielfeld>
 .bridge{position:relative;padding-bottom:20px}
@@ -262,7 +262,7 @@ main .bridge::before{content:"";position:absolute;bottom:16px;left:4%;width:92%;
 (function(){var MUS=null,on=false,btn=document.getElementById("musBtn");
 try{on=localStorage.getItem("aban_wort_musik")==="1";}catch(e){}
 function paint(){btn.style.opacity=on?"1":"0.55";btn.textContent=on?"🎵":"🔇";btn.setAttribute("aria-pressed",String(on));btn.setAttribute("aria-label",on?"Musik ausschalten":"Musik einschalten");}
-function sync(){if(on){if(!MUS){MUS=new Audio("/audio/lemonade.mp3");MUS.loop=true;MUS.volume=0.18;}MUS.play().catch(function(){});}else if(MUS)MUS.pause();}
+function sync(){if(on){if(!MUS){MUS=new Audio("/audio/arcade/aban-18.mp3");MUS.loop=true;MUS.volume=0.18;}MUS.play().catch(function(){});}else if(MUS)MUS.pause();}
 btn.onclick=function(){on=!on;try{localStorage.setItem("aban_wort_musik",on?"1":"0");}catch(e){}paint();sync();};
 paint();if(on)document.addEventListener("pointerdown",function f(){document.removeEventListener("pointerdown",f);sync();});
 })();

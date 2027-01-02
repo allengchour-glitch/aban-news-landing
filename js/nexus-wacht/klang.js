@@ -9,7 +9,8 @@
   var WEICH = { geschafft: 2.6, verloren: 2.4, welleweg: 1, welle: 0.9, letzte: 1.3, schildhoch: 1.1, phase: 1.8, cheftot: 3.2, auftritt: 2.2, erfolg: 1.4, titel: 1.4, prisma2: 0.9, nesttot: 1, bauweg: 0.7, anfuehrer: 0.8, stufe: 0.7, splittern: 2 };
   var STREU = /^(treffer|tot\d|knall|autsch|rolle|tbolzen|tblitz|bauautsch|abprall|wirft|schlag|speit|beute)/;
 
-  function hol(n) { return roh[n] = roh[n] || fetch(ORT + n + ".mp3" + V).then(function (r) { if (!r.ok) throw Error(n); return r.arrayBuffer(); }).catch(function (e) { delete roh[n]; throw e; }); }
+  var TITEL = "lager", TITEL_URL = "/audio/arcade/aban-06.mp3";
+  function hol(n) { return roh[n] = roh[n] || fetch(n === TITEL ? TITEL_URL : ORT + n + ".mp3" + V).then(function (r) { if (!r.ok) throw Error(n); return r.arrayBuffer(); }).catch(function (e) { delete roh[n]; throw e; }); }
   function entpacke(b) { return new Promise(function (ja, nein) { var p = ac.decodeAudioData(b.slice(0), ja, nein); if (p && p.catch) p.catch(nein); }); }
   /* im Voraus holen, ohne zu entpacken */
   K.vorladen = function (n) { if (/\?|&/.test(n)) return; try { (SCHICHTEN.test(n) ? [n + "-a", n + "-b"] : [n]).forEach(function (x) { hol(x).catch(function () {}); }); } catch (e) {} };
@@ -51,7 +52,8 @@
   function weg(m, z) { if (!m || m.aus) return; m.aus = 1; var t = ac.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(0, t + z); m.q.forEach(function (q) { try { q.stop(t + z + 0.05); } catch (e) {} }); }
   function quelle(m, buf, i, wann, ab) {
     var q = ac.createBufferSource(), g = ac.createGain(); q.buffer = buf; g.gain.value = i ? schicht : 1; q.connect(g); g.connect(m.g); q.playbackRate.value = m.tempo; m.q.push(q); m.r[i] = g;
-    if (m.einmal) q.start(wann, Math.min(ab, buf.duration - 0.01)); else { q.loop = true; q.loopStart = 0.3; q.loopEnd = Math.min(buf.duration, 0.3 + m.dauer); var x = ab % m.dauer; q.start(wann, x < 0.3 && ab >= m.dauer ? x + m.dauer : x); }
+    if (m.n === TITEL) { q.loop = true; q.start(wann, ab % buf.duration); }
+    else if (m.einmal) q.start(wann, Math.min(ab, buf.duration - 0.01)); else { q.loop = true; q.loopStart = 0.3; q.loopEnd = Math.min(buf.duration, 0.3 + m.dauer); var x = ab % m.dauer; q.start(wann, x < 0.3 && ab >= m.dauer ? x + m.dauer : x); }
   }
   function ort(m) { var t = ac.currentTime; m.pos += Math.max(0, t - m.zuletzt) * m.tempo; m.zuletzt = Math.max(t, m.zuletzt); return m.pos; }
   function musikStart(n, o) {
@@ -59,7 +61,7 @@
     var A = hol(doppelt ? n + "-a" : n).then(entpacke), Z = doppelt ? hol(n + "-b").then(entpacke).catch(function () { return null; }) : null; if (Z) Z.catch(function () {});
     A.then(function (a) {
       if (will !== marke) return; var bl = o.blende === undefined ? 1 : o.blende, t = ac.currentTime + 0.06; if (jetzt) weg(jetzt, bl); var ab = Math.max(0, (typeof o.ab === "function" ? o.ab() : o.ab || 0)) + (o.ab !== undefined ? K.latenz() + 0.06 : 0);
-      var m = jetzt = { n: n, g: regler(0, mu), q: [], r: [], dauer: DAUER[n] || a.duration, einmal: EINMAL.test(n), tempo: 1, pos: ab, zuletzt: t, buf: [a, null] }; m.g.gain.setValueAtTime(o.blende === 0 ? 1 : 0, t); if (o.blende !== 0) m.g.gain.linearRampToValueAtTime(1, t + Math.max(0.03, bl)); quelle(m, a, 0, t, ab); K.laeuft = n;
+      var m = jetzt = { n: n, g: regler(0, mu), q: [], r: [], dauer: n === TITEL ? a.duration : DAUER[n] || a.duration, einmal: EINMAL.test(n), tempo: 1, pos: ab, zuletzt: t, buf: [a, null] }; m.g.gain.setValueAtTime(o.blende === 0 ? 1 : 0, t); if (o.blende !== 0) m.g.gain.linearRampToValueAtTime(1, t + Math.max(0.03, bl)); quelle(m, a, 0, t, ab); K.laeuft = n;
       if (Z) Z.then(function (b) { if (!b || jetzt !== m || m.aus) return; m.buf[1] = b; var w = Math.max(ac.currentTime + 0.05, m.zuletzt); quelle(m, b, 1, w, ort(m) + (w - m.zuletzt) * m.tempo); });
     }).catch(function () { if (will === marke) K.laeuft = null; });
   }

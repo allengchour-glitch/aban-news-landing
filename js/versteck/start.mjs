@@ -141,7 +141,7 @@ const studio = tonstudio();
 function klang(a, e) {
   if (ton && !mix.aktiv) studio.spiele(a, e, ichJetzt());
 }
-const musik = new Audio("/assets/arcade/inseljagd.mp3");
+const musik = new Audio("/audio/arcade/aban-04.mp3");
 musik.preload = "none";
 musik.loop = true;
 function musizieren() {

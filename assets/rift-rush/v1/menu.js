@@ -501,9 +501,9 @@ function singAlong(){
 }
 function musicPanel(){
   if(paused)AudioFX.scene('menu');
-  const covers=[0,6,1,7,2,4];
-  const genres=['Wechselt je nach Arena','J-Rock · 175 BPM','Drum & Bass · 175 BPM','Orchester & Taiko · 150 BPM','Koto & Klavier · 120 BPM','Opening · Japanischer Synth-Gesang · 175 BPM'];
-  panel('music','Soundtrack','<div class="songs">'+[0,5,1,2,3,4].map(i=>
+  const covers=[0,6,1,7,2,4,3];
+  const genres=['Wechselt je nach Arena','J-Rock · 175 BPM','Drum & Bass · 175 BPM','Orchester & Taiko · 150 BPM','Koto & Klavier · 120 BPM','Opening · Japanischer Synth-Gesang · 175 BPM','Geige & Breaks · 150 BPM'];
+  panel('music','Soundtrack','<div class="songs">'+[0,6,5,1,2,3,4].map(i=>
     '<button class="song" '+dataAct('track',i)+' aria-pressed="'+(i===prefs.track)+'">'+
     '<img src="'+stageImage(covers[i]).src+'" alt=""><span><b>'+AudioFX.tracks[i]+'</b><small>'+genres[i]+'</small></span>'+
     icon(i===prefs.track&&!prefs.mute&&prefs.music?'check':'play')+'</button>').join('')+'</div>'+
