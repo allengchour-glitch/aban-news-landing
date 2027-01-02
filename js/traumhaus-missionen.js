@@ -42,6 +42,24 @@
         { anchor: 'forum', requirement: 'car', holdSeconds: 0, title: 'Checkpoint in der Oststadt anfahren', action: 'Checkpoint bestätigen' },
         { anchor: 'track', requirement: 'car', holdSeconds: 0, title: 'Ziel am Motorsportpark erreichen', action: 'Ziel bestätigen' }
       ]
+    },
+    {
+      id: 'garten', name: 'Gärtnerei am Nordpark', symbol: '🌿', reward: 260,
+      description: 'Hole Setzlinge im Depot, bepflanze den Park und melde die Lieferung im Forum.',
+      stages: [
+        { anchor: 'depot', requirement: 'foot', holdSeconds: 0, title: 'Setzlinge abholen', action: 'Kisten nehmen' },
+        { anchor: 'nordpark', requirement: 'foot', holdSeconds: 3, title: 'Am Nordpark pflanzen', action: 'Pflanzen' },
+        { anchor: 'forum', requirement: 'foot', holdSeconds: 0, title: 'Lieferung bestätigen', action: 'Abrechnen' }
+      ]
+    },
+    {
+      id: 'shuttle', name: 'Bahnhofshuttle', symbol: '🚕', reward: 320,
+      description: 'Fahre zum Bahnhof und bringe die Gäste über das Forum zum Motorsportpark.',
+      stages: [
+        { anchor: 'bahnhof', requirement: 'car', holdSeconds: 0, title: 'Gäste am Bahnhof abholen', action: 'Einsteigen lassen' },
+        { anchor: 'forum', requirement: 'car', holdSeconds: 0, title: 'Am Forum halten', action: 'Zwischenhalt' },
+        { anchor: 'track', requirement: 'car', holdSeconds: 0, title: 'Am Motorsportpark halten', action: 'Fahrt beenden' }
+      ]
     }
   ];
   var byId = Object.create(null);
