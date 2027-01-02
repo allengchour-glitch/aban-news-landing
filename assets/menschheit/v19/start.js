@@ -1,6 +1,6 @@
 import './zeitpfad.js?v=86775651cb83'
-import {servergast,serverkarte,serverliste} from './serverstadt.js?v=4dcfabc2a3fb'
-import {freunde} from '../v18/duo.js?v=93211300fe46'
+import {servergast,serverkarte,serverliste} from './serverstadt.js?v=f6d614cc7be6'
+import {freunde} from '../v18/duo.js?v=90c0a4a950c2'
 import {kompass} from './kompass.js?v=643117dac758'
 import {stadtmenue} from '../v21/wechsel.js?v=1e8fb4f64ef9'
 import {neuerCode} from '../v1/tresor.js'
