@@ -1,0 +1,5 @@
+// nur Material, Stil-Punkte und Farben: node dmmat.mjs liste.json von bis
+import {g} from '../../tk/g.mjs';import {readFileSync} from 'fs';const H=JSON.parse(readFileSync(process.argv[2],'utf8')).slice(+process.argv[3],+process.argv[4]);const i0=+process.argv[3];
+for(let i=0;i<H.length;i+=20){const q='{'+H.slice(i,i+20).map((h,k)=>`a${k}:productByHandle(handle:${JSON.stringify(h)}){descriptionHtml options{name optionValues{name}}}`).join(' ')+'}';const r=await g(q);H.slice(i,i+20).forEach((h,k)=>{const p=r['a'+k];if(!p)return console.log(i0+i+k,'WEG');
+ const t=p.descriptionHtml.replace(/<[^>]+>/g,' ');const m=[...new Set((t.match(/(\d{1,3} ?%? ?)?(polyester|baumwoll|viskose|leinen|wolle?\b|wollmisch|kaschmir|elasthan|spandex|nylon|acryl|chiffon|satin|seide|daune|entendaune|weisse ente|baumwollfüll|kunstfell|plüsch|fleece|rindsleder|kunstleder|\bPU\b|tencel|modal|alpaka|mohair|angora)/gi)||[]).map(x=>x.trim().toLowerCase()))];
+ console.log(i0+i+k,m.join(','),'|',p.options.map(o=>o.name+': '+o.optionValues.map(v=>v.name).slice(0,7).join(', ')).join(' ; ').slice(0,190))})}

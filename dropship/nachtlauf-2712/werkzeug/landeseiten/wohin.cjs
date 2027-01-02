@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({locale:'de-CH'});const p=await c.newPage();for(const u of process.argv.slice(2)){const r=await p.goto('https://luxestyle.ch/'+u,{waitUntil:'domcontentloaded'});console.log(u,'->',r.status(),p.url())}await b.close()})()

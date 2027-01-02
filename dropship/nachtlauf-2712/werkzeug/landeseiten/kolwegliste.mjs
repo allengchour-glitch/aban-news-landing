@@ -8,7 +8,7 @@ for(const {von,nach} of JSON.parse(fs.readFileSync(process.argv[2]))){
  console.log(von,r.a.productsCount.count,'->',nach,r.b.productsCount.count,'| nur hier',nur,'| Kanäle',P.length,'| Umleitungen hierher',T.length,'| im Menü',M);
  if(!LIVE)continue;
  if(Z){for(const p of vor[von]||[])await g('mutation($i:ID!,$p:[PublicationInput!]!){publishablePublish(id:$i,input:$p){userErrors{message}}}',{i:r.a.id,p:[{publicationId:p}]});if(da)await g('mutation($i:ID!){urlRedirectDelete(id:$i){userErrors{message}}}',{i:da.id});console.log('zurück');continue}
- if(nur||M){console.log('nicht gemacht: erst Inhalt oder Menü klären');continue}
+ if((nur&&process.env.TROTZDEM!=='1')||M){console.log('nicht gemacht: erst Inhalt oder Menü klären');continue}
  if(P.length){vor[von]=P;fs.writeFileSync(V,JSON.stringify(vor));const u=(await g('mutation($i:ID!,$p:[PublicationInput!]!){r:publishableUnpublish(id:$i,input:$p){userErrors{message}}}',{i:r.a.id,p:P.map(p=>({publicationId:p}))})).r;if(u.userErrors.length){console.log('FEHLER',JSON.stringify(u.userErrors));continue}}
  for(const x of T){const u=(await g('mutation($i:ID!,$r:UrlRedirectInput!){r:urlRedirectUpdate(id:$i,urlRedirect:$r){userErrors{message}}}',{i:x.id,r:{path:x.path,target:C+nach}})).r;if(u.userErrors.length)console.log('Umleitung',x.path,JSON.stringify(u.userErrors))}
  if(!da){const u=(await g('mutation($r:UrlRedirectInput!){r:urlRedirectCreate(urlRedirect:$r){userErrors{message}}}',{r:{path:C+von,target:C+nach}})).r;if(u.userErrors.length){console.log('UMLEITUNG',JSON.stringify(u.userErrors));continue}}
