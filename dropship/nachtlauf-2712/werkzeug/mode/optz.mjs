@@ -1,0 +1,2 @@
+import {g} from '../tk/g.mjs';import {readFileSync} from 'fs';const H=JSON.parse(readFileSync(process.argv[2],'utf8'));const N=process.argv[3].split(',').map(Number);
+for(const k of N){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title options{name optionValues{name}}}}',{h:H[k]});console.log('##',k,p?.title);for(const o of p?.options||[])console.log('  ',o.name+':',o.optionValues.map(v=>v.name).join(' | '))}

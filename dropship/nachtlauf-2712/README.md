@@ -541,3 +541,18 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 126. **Nach dem Umbenennen `umzug.mjs` laufen lassen, aber nur sinnvolle Abgänge übernehmen.** «Abendkleid» fehlt im neuen Namen und stimmt trotzdem noch. Weg nur bei Widerspruch («kurzes» Kleid in «Maxi»). «Trägerlos» ist kein Trägerkleid.
 127. **Auswahl mit vielen Mustern ganz ansehen.** Unter 99 Strandtüchern lagen drei, die niemand verkaufen sollte.
 128. **Wimpernsets enthalten fast immer Kleber,** Stoff vom Meter braucht die Masse des Stücks.
+
+**Teil 25 (ab 05:50 Zürich, 02.01.): Schuhe, Herrenmode, Taschen, Schmuck, Küche und Spielsachen nach Foto**
+
+- **Die letzten Lobnamen aus der Liste:** 695 Artikel hiessen «Bequeme Sandalen», «Trendiger Rucksack» oder «Edles Armband». Jetzt steht im Namen, was das Foto zeigt («Spitze Slingpumps mit Strass-Schleife», «Laptop-Rucksack, 43 × 30 × 10 cm»). 132 Auswahllisten sind lesbar: «Farbton 1» bis «14» sind Farben, «Modell 1» bis «11» Motive, «C1» bis «C8» Rahmen und Gläser, bei Magnetwimpern stehen Länge und Dichte.
+- **Werkzeuge in `werkzeug/mode`:** `modetext.mjs` kann jetzt auch Schuhe (Material, Grössen mit Halben und Bereichen). `sachtext.mjs` ist für alles ohne Kleidergrösse: Name, sachlicher erster Absatz aus geprüften Angaben, Lobwörter aus den Punkten, Auswahl, SEO, in einem Gang und mit Sicherung. `lobrest.mjs` findet Werbeabsätze, die weiter unten stehen geblieben sind. `varbilder.mjs` und `bilderblatt.py` legen Variantenfotos gross nebeneinander, `fakten.mjs` druckt Angaben und Auswahl in einer Zeile je Artikel.
+- **Auswahlfeld hiess «Farbe» und war keine:** 24 Felder heissen jetzt Motiv, Form, Set, Lieferumfang, Füllmenge oder Material.
+- **Umsortiert:** 296 Artikel, 378 Schlagwörter dazu, 277 weg (Pumps aus den Sandalen, Pantoletten, Keilsandalen und Zehentrenner in ihre eigenen Seiten, Rucksäcke in Laptop, Wandern, Canvas, Schule).
+- **Elf Artikel auf Entwurf, acht Ausführungen abgeschaltet** (fremdes Design, Doppel). Ein Titelfoto zeigte eine Fusskette mit Sternen, geliefert wird eine mit Blüten; eine Thermosflasche zeigte eine Farbe, die es nicht gibt.
+
+129. **Wegretuschierte Logos sieht man erst gross.** Auf der kleinen Bildtafel war der Schuh unauffällig, bei 470 Pixeln lag ein Schmierfleck genau dort, wo sonst der Name steht. Bei Schuhen und Taschen auf einem Autositz fotografiert: immer gross ansehen.
+130. **Nach dem Umbenennen eine Seite ganz durchlesen.** Der neue erste Absatz stand, darunter lief der alte Werbetext weiter, weil davor ein Kasten lag: 104 von 1 599 Seiten. Ein Werkzeug, das «den ersten Absatz» ersetzt, prüft nicht, ob es der einzige ist.
+131. **Lobwort streichen kann den Satz zerstören.** Aus «für optimale Ergebnisse» wurde «für Ergebnisse». Solche Reste mit einer zweiten Regel wegnehmen und immer einige Punkte im Klartext lesen.
+132. **Die Masse stehen oft auf dem Variantenfoto,** nicht im Datenblatt: Höhe der Vase, Länge der Wimpern, Durchmesser des Aschenbechers. Das ist der beste Name für «Modell 1».
+133. **Die Kategorie-Regel kennt keine Wortpaare.** «Eckige Spitze» wollte in die Spitz-Ballerinas, «Trekkingsandalen» in die Wanderschuhe, der Blazer mit «Reverskragen» aus den Sakkos. Vorschläge lesen, Ausnahmen aufschreiben, erst dann anwenden.
+134. **«Hochwertig» steckt auch in «Edelstahl» und «süss» in «Süsswasser».** Prüfregeln für Lobwörter brauchen Wortgrenzen und Ausnahmen, sonst sucht man Fehler, die keine sind.

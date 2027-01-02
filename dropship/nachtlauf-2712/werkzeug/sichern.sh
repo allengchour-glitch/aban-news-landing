@@ -221,5 +221,9 @@ for f in dyq_tit.json dyq_on.json dyq_eb.json dy_tag.json bw52.json kw3.json kw4
 for f in tag1 uhr_tag uhr_tag2 dm_tag; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/ohneplatz_$f.json.gz; done
 for f in va54 va55 va56 va57 va58; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
 [ -f kollweg-vorher.json ] && cp kollweg-vorher.json $Z/sicherung/; for f in menu-vorher-*.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# Ergaenzung 02.01. gegen 06:10 Zuerich: Schuhe, Herrenmode, Taschen, Schmuck, Kueche, Spielsachen nach Foto
+cp modetext.mjs sachtext.mjs lobrest.mjs varbilder.mjs bilderblatt.py optz.mjs hl/fakten.mjs hl/rs_bau.py hl/st_pr.py $Z/werkzeug/mode/
+for f in rs0_mt.json rs1_mt.json st0_st.json st1_st.json st2_st.json rs_on.json rs_eb.json rs2_eb.json bw55.json bw56.json rs0_tp.json rs1_tp.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
+for f in va58 va59; do [ -f $f.json ] && python3 -c "import json,sys;json.dump([{k:x[k] for k in ('h','v')} for x in json.load(open(sys.argv[1]))],sys.stdout,ensure_ascii=False)" $f.json | gzip -9 -n -c > $Z/listen/$f.json.gz; done
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z
