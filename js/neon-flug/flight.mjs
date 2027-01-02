@@ -40,7 +40,7 @@ import {
   routeCache,
   eventX,
 } from "./core.mjs?v=804ee8b3473c";
-import { FlightView } from "./hybrid-view.mjs?v=f683d50329f2";
+import { FlightView } from "./hybrid-view.mjs?v=d360db807649";
 import { FlightAudio } from "./audio.mjs?v=7389cd96862a";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search),

@@ -75,6 +75,10 @@
       return;
     }
     if(verschoben || rand.hidden || box.open)return;
+    if(document.querySelector("body.mixArcade .top")){
+      rand.style.setProperty("--position","max(8px,env(safe-area-inset-top))");
+      return;
+    }
     if(duell && ["racer","sprung"].includes(window.KoopRaum?.spiel)){
       rand.style.setProperty("--position","44%");
       return;

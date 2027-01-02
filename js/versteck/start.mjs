@@ -27,7 +27,7 @@ import {
   garten,
   punkte,
 } from "./runde.mjs?v=66abb993b8ec";
-import { grafik,anprobe } from "./bild.mjs?v=033c1ae1c53a";
+import { grafik,anprobe } from "./bild.mjs?v=3bb473c53c77";
 import { netz, zufall } from "./netz.mjs?v=ff2ef70f7e56";
 const $ = (id) => document.getElementById(id),
   dialog = document.querySelector("dialog"),

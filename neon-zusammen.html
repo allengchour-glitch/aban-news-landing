@@ -290,6 +290,20 @@ var gate1=gate(-16),gate2=gate(-40),gate3=gate(-62),gate4=gate(-86),gates=[gate1
 /* Raum 1: zwei Druckplatten (beide gleichzeitig!) */
 function plate(x,z,col){var p=box(x,0.06,z,2.4,0.12,2.4,M(col,col,0.25));p.userData.on=false;return p;}
 var plateA=plate(-6,-10,0xff8a50),plateB=plate(6,-10,0x50b8ff);
+// Zwei Runenspuren leiten von den Schaltern zum gleichen Portal.
+var ruhigeRunen=matchMedia("(prefers-reduced-motion: reduce)");
+function runenSpur(seite,farbe){
+  var punkte=[],geo=new THREE.BufferGeometry();
+  for(var j=0;j<6;j++){
+    var z=-j*.84;
+    punkte.push(-.39,0,z,0,0,z-.4,0,0,z-.19,0,0,z-.4,.39,0,z,0,0,z-.19);
+  }
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(punkte,3));
+  var spur=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:farbe,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false}));
+  spur.position.set(seite*4.8,.13,-11.3);spur.rotation.y=seite*.76;
+  scene.add(spur);return spur;
+}
+var feuerSpur=runenSpur(-1,0xffaa55),wasserSpur=runenSpur(1,0x71ebff);
 [plateA,plateB].forEach(function(p,i){var rune=new THREE.Mesh(new THREE.RingGeometry(.5,.58,i?24:4),new THREE.MeshBasicMaterial({color:i?0xd3f4ff:0xffe5be,side:THREE.DoubleSide}));rune.rotation.x=-Math.PI/2;rune.position.y=.071;p.add(rune);});
 
 /* Raum 2: Ranken (nur Ember 🔥) + Trockenpflanze (nur Aqua 💧) + Hebel */
@@ -754,6 +768,9 @@ function frame(now){if(wechselBeendet)return;_rafId=requestAnimationFrame(frame)
     /* Raum 1: beide Platten gleichzeitig */
     var onA=false,onB=false;for(var _pl=0;_pl<2;_pl++){if(near(chars[_pl],plateA,1.5))onA=true;if(near(chars[_pl],plateB,1.5))onB=true;} /* #55 Index-Loop statt some() (kein Closure-GC/Frame) */
     plateA.material.emissiveIntensity=onA?0.9:0.25;plateB.material.emissiveIntensity=onB?0.9:0.25;
+    var puls=ruhigeRunen.matches?0:Math.sin(performance.now()*.004)*.13;
+    feuerSpur.material.opacity=onA?1:.74+puls;
+    wasserSpur.material.opacity=onB?1:.74+puls;
     if(onA&&!_pOnA)sfx(90,0.16,"sine",0.06,60);if(onB&&!_pOnB)sfx(90,0.16,"sine",0.06,60);_pOnA=onA;_pOnB=onB; /* #29 Platten-Thunk auf Steige-Flanke */
     if((onA!==onB)&&!taughtHalf&&!gate1.userData.open){taughtHalf=true;sfx(500,0.1,"triangle",0.04);}
     if(!gate1.userData.open){stuck1+=dt;if(stuck1>9){stuck1=-8;hint(NETON?"Beide Platten gleichzeitig: jeder auf eine.":"Beide Platten gleichzeitig: eine Figur draufstellen, ⇄, dann die andere.",4200);}}

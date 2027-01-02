@@ -1897,6 +1897,17 @@ var turnRing=(function(){var r=new THREE.Mesh(new THREE.TorusGeometry(0.85,0.09,
   r.rotation.x=Math.PI/2;r.visible=false;scene.add(r);return r;})();
 var selfRing=(function(){var r=new THREE.Mesh(new THREE.TorusGeometry(1.02,0.045,8,30),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.55}));
   r.rotation.x=Math.PI/2;r.visible=false;scene.add(r);return r;})(); // 🌐 eigener Ring: die EIGENE Figur bleibt online immer auffindbar
+// Goldene Windrose um die aktive Figur
+var zugRose=(function(){
+  var v=[],geo=new THREE.BufferGeometry();
+  for(var j=0;j<16;j++){
+    var t=j*Math.PI/8, x=Math.cos(t), y=Math.sin(t), r=j%4?1.13:1.38;
+    v.push(x-y*.065,y+x*.065,0,x*r,y*r,0,x+y*.065,y-x*.065,0);
+  }
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(v,3));
+  var rose=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xffde73,side:THREE.DoubleSide}));
+  turnRing.add(rose);return rose;
+})();
 function updTurnMarker(dt){
   if(!G||!running){turnArrow.visible=false;turnRing.visible=false;selfRing.visible=false;return;}
   var _selfPw=(typeof NET!=="undefined"&&NET.on&&NET.my>=0&&pawns[NET.my]&&G.players[NET.my]&&!G.players[NET.my].done)?pawns[NET.my]:null;
@@ -1911,7 +1922,8 @@ function updTurnMarker(dt){
   turnArrow.position.set(pw.position.x,pw.position.y+4.3+Math.sin(performance.now()*0.005)*0.25+pop*1.2,pw.position.z);
   turnRing.visible=(G.phase==="idle");turnRing.material.color.setHex(p.col);
   turnRing.position.set(pw.position.x,pw.position.y+0.09,pw.position.z);
-  var rs=1+0.12*Math.sin(performance.now()*0.005)+pop;turnRing.scale.set(rs,rs,1);
+  if(OPT.motion)zugRose.rotation.z+=dt*.44;
+  var rs=1+(OPT.motion?0.07*Math.sin(performance.now()*0.005):0)+pop;turnRing.scale.set(rs,rs,1);
   // aktives Feld pulsiert
   for(var i=0;i<fields.length;i++){var d2=fields[i].disc;
     d2.material.emissiveIntensity=(i===p.tile)?.16+Math.sin(performance.now()*0.006)*.06:.045;}

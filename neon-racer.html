@@ -96,7 +96,7 @@ canvas{display:block}
 <div id="gateNotice" class="hide" role="status" aria-live="polite"></div>
 <div id="start" class="overlay edition" data-game="neon-racer" style="--scene:url('/assets/arcade/neon-racer.svg')">
   <div class="tag">Neon Racer · 3 Sektoren</div>
-  <h1>Prisma Rallye</h1>
+  <h1>Neon Racer</h1>
   <p>Zieh zum Lenken. Wähle die Torfarbe.</p>
   <div id="raceModes" aria-label="Rennmodus"><button type="button" data-race="race" aria-pressed="true">Resonanz-Rallye</button><button type="button" data-race="endless" aria-pressed="false">Endlos üben</button></div>
   <div id="raceRecord"></div>
@@ -242,6 +242,23 @@ var flameMat=new THREE.MeshBasicMaterial({color:0x66e0ff,transparent:true,opacit
 var boostFlames=[];
 (function(){for(var s=-1;s<=1;s+=2){var f=new THREE.Mesh(new THREE.ConeGeometry(0.26,1.3,10),flameMat); f.rotation.x=-Math.PI/2; f.position.set(s*0.28,0.9,1.75); f.scale.z=0.01; kart.add(f); boostFlames.push(f);} })();
 ship.position.set(0,0.12,0); scene.add(ship);
+var lichtSpur=(function(){
+    var tex=document.createElement("canvas");tex.width=128;tex.height=256;
+    var c=tex.getContext("2d");
+    var verlauf=c.createLinearGradient(0,0,0,256);
+    verlauf.addColorStop(0,"white");verlauf.addColorStop(.32,"#ffffff99");verlauf.addColorStop(1,"#fff0");
+    c.fillStyle=verlauf;
+    [19,109].forEach(function(x){
+      c.shadowColor="white";c.shadowBlur=12;
+      c.beginPath();c.moveTo(x-9,0);c.lineTo(x+9,0);c.lineTo(x,256);c.fill();
+      c.fillRect(x-1,0,2,240);
+    });
+    var mat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(tex),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+    var band=new THREE.Mesh(new THREE.PlaneGeometry(2,3),mat);
+    band.rotation.x=-Math.PI/2;
+    return band;
+  })();
+scene.add(lichtSpur);lichtSpur.visible=false;
 var sGlow=new THREE.PointLight(0x5ef2ff,0.48,20); scene.add(sGlow);
 // ---- Charakter hervorheben: grösser, Neon-Outline, Boden-Halo, Schlagschatten, hellerer Fahrer ----
 ship.scale.setScalar(1.12);
@@ -733,6 +750,11 @@ function loop(now){
     var flTarget=(boostT>0?1.7:(speed>maxSpeed-4?0.9:0.25))*(0.85+Math.random()*0.3);
     for(wi=0;wi<boostFlames.length;wi++){var bf=boostFlames[wi];bf.scale.z+=(flTarget-bf.scale.z)*0.35;bf.scale.x=bf.scale.y=0.8+Math.random()*0.4;bf.material.color.setHex(boostT>0?0xffb14d:0x66e0ff);}
     sGlow.position.set(shipX,2,ship.position.z);
+    lichtSpur.visible=running&&speed>15;
+    lichtSpur.scale.y=boostT>0?2:Math.min(1.28,speed/89);
+    lichtSpur.position.set(shipX,.085,ship.position.z+1.05+1.5*lichtSpur.scale.y);
+    lichtSpur.material.color.setHex(brake?0xff4a45:boostT>0?0xffdd84:race.polarity?0xff57c7:0x56faff);
+    lichtSpur.material.opacity=ruhigeFahrt.matches ? .72:.79+.1*Math.sin(now*.017);
     khalo.position.set(shipX,0.12,ship.position.z); kshadow.position.set(shipX,0.09,ship.position.z);
     var hs=1+(boostT>0?0.35:0)+Math.sin(now*0.01)*0.05; khalo.scale.set(hs,hs,hs);
     rimLight.position.set(shipX-2.2,2.6,ship.position.z+0.5);

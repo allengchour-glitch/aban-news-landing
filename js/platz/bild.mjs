@@ -82,6 +82,35 @@ export function platz(canvas,tisch){
   box(-180,y-4,360,8,1,verlauf(0,y-4,0,y+4,'#233548','#d0dcda','#fff','#7f939e','#263953'))
   for(const x of [-174,174])box(x-6,y-9,12,18,3,'#101925')
  }
+ // Einmaliges Mittelfeldwappen und unterschiedliche Spielfeldbeläge.
+ c.save()
+ if(tisch){
+  for(let n=0;n<24;n++){
+   const a=n*Math.PI/12
+   linie(59*Math.cos(a),59*Math.sin(a),63*Math.cos(a),63*Math.sin(a),'#fce7ad9e',2)
+  }
+  c.fillStyle='#082d3ad9';c.strokeStyle='#f3cc82';c.lineWidth=2
+  c.beginPath();c.moveTo(0,-30);c.lineTo(25,-21);c.quadraticCurveTo(27,14,0,30)
+  c.quadraticCurveTo(-27,14,-25,-21);c.closePath();c.fill();c.stroke()
+  for(const j of [-1,1]){
+   linie(0,-16,j*14,12,gold,5);linie(j*8,3,j*19,-4,'#83ebcc',3)
+   for(let n=0;n<3;n++)linie(j*34,n*7-7,j*(49-n*3),n*7-7,'#f3d699b5',3)
+  }
+  punkt(0,5,4,'#83ebcc')
+ }else{
+  for(const j of [-1,1]){
+   for(let k=-2;k<=2;k++){
+    const y=94*j+7*k
+    linie(-28,y,0,y+12*j,'#94ffff31',3);linie(28,y,0,y+12*j,'#94ffff31',3)
+   }
+   for(const side of [-1,1]){
+    c.save();c.translate(side*127,j*115);c.rotate(j*Math.PI/2)
+    for(let n=-5;n<=5;n++)linie(n*8,-5,n*8+6,5,'#fff8c777',3)
+    c.restore()
+   }
+  }
+ }
+ c.restore()
  const fond=document.createElement('canvas');fond.width=canvas.width;fond.height=canvas.height;fond.getContext('2d').drawImage(canvas,0,0)
  const ruhig=matchMedia('(prefers-reduced-motion: reduce)')
  const mix=(a,b,t)=>a+(b-a)*t
@@ -225,6 +254,24 @@ export function platz(canvas,tisch){
    spur.push({x,y,t:jetzt})
   }else spur.length=0
   letzterHit=s.hit
+  if(tisch){
+   // Die Holzleiste zählt die Tore, auch bei gedrehter Ansicht.
+   for(let j=0;j<2;j++)for(let k=0;k<5;k++){
+    const u=(j?-1:1)*(86+14*k),v=j?-257:257
+    punkt(u,v,6,'#201b25')
+    if(k<s.tore[j^seite])kugel(u,v,5,farbe[j],'#303c55')
+    else punkt(u,v,3,'#ab885b')
+   }
+  }else if(!intro){
+   const p=s.p[seite],a=Math.atan2(y-p.y,x-p.x)
+   c.save();c.translate(p.x,p.y);c.rotate(a)
+   const r=25+(still?0:2*Math.sin(jetzt*.009))
+   linie(r,-6,r+6,0,'#9effe3',3);linie(r+6,0,r,6,'#9effe3',3);c.restore()
+  }
+  c.save();c.translate(x+2,y+4);c.scale(1,.72);punkt(0,0,14,'#06132a80');c.restore()
+  if(!still&&s.hit>0&&blitz&&jetzt-blitz.t<240){
+   c.strokeStyle=gold;c.lineWidth=1.6;c.beginPath();c.arc(x,y,13+(jetzt-blitz.t)*.035,0,7);c.stroke()
+  }
   ball(x,y)
   if(film&&nach>0){
    c.globalAlpha=ziel

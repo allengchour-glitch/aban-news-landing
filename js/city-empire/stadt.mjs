@@ -823,6 +823,16 @@ export function stadt(node,waehle){
   B('#f6ffff',-.64,-.158,d*.45,.93,.017,.076,d*.24,true)
  }
  const boot=fertig();sc.add(boot)
+ // Gischt folgt der tatsächlichen Fahrtrichtung auf der kreisförmigen Route.
+ const kiel=new T.Mesh(new T.PlaneGeometry(3,1.6),new T.MeshBasicMaterial({
+  transparent:true,depthWrite:false,map:muster(128,g=>{
+   for(let n=0;n<156;n++){
+    const x=(n*47)%128,y=64+(n%2?1:-1)*(3+x*.37+(n*13%21)-10)
+    g.fillStyle='rgba(222,255,251,'+(.85*(1-x/128))+')'
+    g.fillRect(x,y,3+n%8,1+n%3)
+   }
+  })}))
+ kiel.rotation.x=-Math.PI/2;sc.add(kiel)
  const wuerfel=new T.Group();sc.add(wuerfel)
  const material=[]
  for(let i=1;i<=6;i++){
@@ -1055,6 +1065,10 @@ export function stadt(node,waehle){
   zug.visible=s.bahn||start;zug.position.x=3.86-(zeit*1.98)%10.1
   const kurs=1.35*Math.sin(.17*zeit)
   boot.position.set(9.81*Math.sin(kurs),-.46,9.81*Math.cos(kurs));boot.rotation.y=kurs;boot.rotation.x=spar?0:.048*Math.sin(zeit*2.7)
+  const strom=Math.cos(.17*zeit),spurwinkel=kurs-Math.sign(strom)*.145
+  kiel.position.set(9.81*Math.sin(spurwinkel),-.625,9.81*Math.cos(spurwinkel))
+  kiel.rotation.order='YXZ';kiel.rotation.y=spurwinkel+(strom>0?Math.PI:0)
+  kiel.material.opacity=Math.abs(strom)*.91
   wetter.visible=!spar&&(welt===4||s.runde%5===3)
   if(wetter.visible){
    for(let j=0;j<180;j++){
