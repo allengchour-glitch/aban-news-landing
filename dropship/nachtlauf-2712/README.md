@@ -699,3 +699,16 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 189. **Zuerst den vorhandenen Text lesen, dann schreiben.** Beim Rucksack stand schon, dass Täschchen und Mäppchen nicht dabei sind; mein Entwurf hatte «3-teilig».
 190. **Teilen alle Ausführungen ein einziges Foto,** lässt sich das Titelfoto gefahrlos an alle hängen.
 
+**Teil 35 (ab 14:45 Zürich, 02.01.): Wortschatz der Auswahl, Werbetexte der besuchten Seiten, letzte Titelfotos**
+
+- **Auswahlwerte ohne Englisch und ohne Übersetzungsunsinn:** Alle 21 741 verschiedenen Wörter aus den Auswahllisten einmal gelesen. 864 englische Reste («Milky», «Washed», «Hundred …») und 463 wörtliche Fehlübersetzungen («Laden» = mit Akku, «Loch Blau» = Pfauenblau, «Aufwertung» = neue Version, «Farbkarton» = in Schachtel, «Flachmund» = gerader Rand, «Baht» = Reihe am Stahlband) ersetzt, zusammen 838 Auswahlfelder, 0 Fehler.
+- **Besuchte Artikelseiten:** Bei 75 von 638 stand noch Werbetext («unverzichtbares Accessoire», «echter Hingucker»). 74 neu geschrieben, je mit Fakten aus Foto und Lieferantentext; ein Artikel war schon aus dem Verkauf. Dabei gefunden: «Lederarmband» an einer Uhr mit Stahlband, «Karomuster» an einem einfarbigen Geschirr, «Neckholder» an einem schulterfreien Abendkleid, «Digitalanzeige» an einer Uhr mit Zeigern.
+- **Titelfoto mit grösserem Aufpreis (317 Artikel):** alle angesehen. Bei 275 zeigt das Titelfoto jetzt die vorgewählte, günstigere Ausführung. Vorher stand zum Beispiel ein Bausatz für das Fünffache oder ein Dreierset auf der Karte. Bei 11 war die Auswahl selbst falsch: «Rosa» war ein Lenkradbezug unter «Sitzkissen», «Stift» kostete fast so viel wie das Zeichentablett, Betonmischer und Bagger hiessen nach Lagernummern.
+- **Ein Foto für alle Ausführungen, mit Werbeschrift:** 456 Artikel angesehen, bei 137 hängt jetzt das saubere Titelfoto an allen Ausführungen, bei 35 war das Titelfoto nur ein Detail und wurde ersetzt. Ein Lockenstab hiess «3-in-1», geliefert wird das Set mit fünf Aufsätzen.
+
+191. **Einmal alle Wörter der Auswahl lesen** findet Reste, die kein Muster kennt: Wortliste mit Häufigkeit, dann je Wort entscheiden, dann je Feld prüfen, dass kein Wert doppelt wird (`hl/en_an.py`).
+192. **Wörtliche Übersetzungen des Lieferanten haben feste Bedeutungen.** «Opp» = Klarsichtbeutel, «Cored» = mit Füllung, «Streamer» = schillernd, «Head Grain» = genarbt, «Yao/Xuan Black» = Tiefschwarz. Die Liste steht in `listen/od_neu.txt.gz`.
+193. **Kostet ein Teil mehr als das ganze Set,** ist die Ausführung wertlos: abschalten statt erklären (Stift allein, Rückenlehne allein).
+194. **Ein Titelfoto von einer teureren Ausführung ist ein falsches Preisversprechen.** Die Karte zeigt «Ab CHF», das Foto aber das Set. Foto der günstigsten nehmen, oder die teurere nach vorn, wenn nur sie dem Namen entspricht.
+195. **Ein Hintergrundlauf, der mit `pgrep -f` auf einen Namen wartet, findet sich selbst** und wartet ewig. Prozessnummer merken und mit `kill -0` prüfen.
+
