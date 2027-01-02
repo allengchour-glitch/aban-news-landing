@@ -22,3 +22,16 @@ Tests: `node automation/cj_wache_test.mjs` 64 Prüfungen, 32 von 32 eingebauten 
 
 **Grenzen:** Der Bestand ist die Angabe von CJ (meist Lager des Herstellers). Einzelprodukte ohne gewählte CJ-Ausführung werden über alle
 Ausführungen zusammen beurteilt. Versandkosten prüft die Wache nicht.
+
+## Nachtrag 2.1.2027 — das beworbene Armband fehlte in `beworben.txt`
+**GEMESSEN 1.1.2027** (`dropship/verkaufshebel-0101/README.md`, Messung an den oeffentlichen
+Shop-Seiten): beworben wird **`wasserdichtes-farbdisplay-pedometer-armband-604500`** (CHF 18.90,
+vier Ausfuehrungen). In `beworben.txt` stand stattdessen
+`fitness-smart-armband-mit-schrittzahler-und-le-623600` — ein Handle, der **sonst nirgends im
+Repo vorkommt**; woher er stammt, ist ungeklaert. Das beworbene Armband wurde daher nur dann
+taeglich geprueft, wenn es ohnehin unter den verkauften oder meistbesuchten Produkten lag.
+→ `604500` **ergaenzt**; `623600` **bewusst stehen gelassen**, weil eine andere Sitzung es
+eingetragen hat und eine zusaetzliche Pruefung nie schadet. Meldet die Wache dort `weg`, kann
+die Zeile raus.
+**Lehre:** Eine Liste, die von Hand gepflegt wird, faellt hinter die Werbung zurueck. Nach jeder
+neuen Anzeige gegen die Messung der beworbenen Produkte abgleichen, nicht gegen die Erinnerung.
