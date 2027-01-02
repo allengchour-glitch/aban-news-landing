@@ -22,8 +22,42 @@ function start(){
  const el=document.getElementById('fBild'),status=document.getElementById('fModell');
  let szene,raf,letztes=-Infinity,flug=null,modus='lehrer',griff='Em',mund=null,hoert=false,freude=-10;
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let emForm='EmFrei';
- const form=k=>k==='Em'?emForm:k==='M'?'M':formen[k];
+ const ring=document.getElementById('fTreffer');
+ let emForm='EmFrei',aufsetzen=null,ziel=null,position=null;
+ function markiere(ton,greifhand=false){
+   ziel=ton;position=null;ring.hidden=true;neu();
+   ring.textContent=ton?.plektrum?(ton.auf?'↑':'↓'):'';
+   if(!ton?.griff)return;
+   const nr=ton.griff[0][0];
+   if(ton.plektrum)position=16;
+   else if(greifhand){
+     const digit=(emForm==='EmZeige'?0:1)+(nr===4?1:0);
+     position=Links.druckpunkt(haltung('Em',emForm),digit);
+   }else position=Rechts.kontakt(ton.finger,nr);
+ }
+ function zielpunkt(projekt){
+   const x=position,nr=ziel.griff[0][0];
+   const [u,v]=projekt(x,(nr-3.5)*(1.10-.40*x/64.8),1.14);
+   ring.style.left=(u*100)+'%';ring.style.top=(v*100)+'%';ring.hidden=false;
+ }
+ function licht(klang){
+   if(!ziel?.griff)return;
+   const spur={saiten:Array(6).fill(0),bund:Array(6).fill(0)};
+   for(const [nr,bund] of ziel.griff){
+     const ton=klang.find(k=>k.nr===nr);
+     const grund=ziel.finger ? .86 : .28;
+     spur.saiten[nr-1]=ton?grund+(1-grund)*Math.exp(-ton.alter*7):grund;
+     spur.bund[nr-1]=bund;
+   }
+   return spur;
+ }
+ const form=k=>k==='Em'?emForm:k==='frei'||k==='A2'?k+emForm:k==='M'?'M':formen[k];
+ function greifen(k){
+   if(k===griff&&aufsetzen)return;
+   const einzeln=griff==='A2'&&(k==='frei'||k==='Em')||k==='A2'&&(griff==='frei'||griff==='Em');
+   aufsetzen=einzeln&&!still&&!flug?{von:form(griff),ab:performance.now()}:null;
+   griff=k;neu();
+ }
  function aus(){
    window.removeEventListener("resize",neu);cancelAnimationFrame(raf);szene?.freigeben();szene=null;
  }
@@ -50,21 +84,30 @@ function start(){
         if(alter<0)break;
         if(alter>1.25)continue;
         h.griff?.forEach(([nr,bund],j)=>{
-          if(alter>=j*.015&&zeit<h.enden[nr])klang.push({nr,bund,alter:alter-j*.015,kraft:h.pegel});
+          const ab=j*.015/(h.tempo||1);
+          if(alter>=ab&&zeit<h.enden[nr])klang.push({nr,bund,alter:alter-ab,kraft:h.pegel,
+            kontakt:h.finger?Rechts.kontakt(h.finger,nr):h.plektrum?13.6:undefined,
+            richtung:h.finger&&h.finger!=='p'||h.auf?1:-1});
         });
       }
     }
     const perc=istBeat(p?.typ);
+    const einzeln=p?.einzeln?zeit-p.hits[0].zeit:undefined;
     if(perc)zielgriff='M';
     const von=form(zielgriff),nach=form(danach?.chord);
-    arm=!perc&&nach&&von&&nach!==von&&rest<.22?
+    // Beim ersten Ton muss die Greifhand schon sitzen. Den Vorlauf der
+    // Einzelübung für die Bewegung nutzen, bei kurzer Vorlaufzeit abkürzen.
+    if(aufsetzen&&(zielgriff!==griff||vor||rest<.025||ms-aufsetzen.ab>=340))aufsetzen=null;
+    if(aufsetzen)arm=Links.pose(aufsetzen.von,von,(ms-aufsetzen.ab)/340);
+    else arm=!perc&&nach&&von&&nach!==von&&rest<.22?
       Links.pose(von,nach,1-rest/.22):haltung(zielgriff,von);
     if(!p||perc||vor?.schlag&&seit<.20||danach?.schlag&&rest<.18)hand=Rechts.pose(vor?.schlag,danach?.schlag,seit,rest,speed);
     else if(p.typ==='zupfen'){
-      hand=Rechts.etude(p.hits.filter(h=>Math.abs(zeit-h.zeit)<.5).map(h=>({finger:h.finger,nr:h.griff[0][0],alter:zeit-h.zeit})));
-    }else hand=Rechts.plektrum(vor?.strich,danach?.strich,seit,rest);
+      hand=Rechts.etude(p.hits.filter(h=>Math.abs(zeit-h.zeit)<.5).map(h=>({finger:h.finger,nr:h.griff[0][0],alter:zeit-h.zeit})),einzeln);
+    }else hand=Rechts.plektrum(vor?.strich,danach?.strich,seit*(vor?.tempo||1),rest*(danach?.tempo||1),einzeln);
     const f=Math.max(0,1-(t-freude)/2),accent=seit<.36?Math.sin(Math.min(1,seit/.18)*Math.PI):0;
     szene.stunde(modus,hand,arm,{time:t,motionTime:t,einzelstunde:true,beat:zeit*speed,speed,listen:hoert,
+      tonspur:licht(klang),griffProjektion:position!=null?zielpunkt:null,
       idle:!p&&!talk,playing:!!p,reduce:still,continuous:true,talk,accent,stress:jaw,jaw,round:jaw*(.35+.25*Math.sin(11*t)),
       fv:0,tongue:0,closed:0,wide:jaw*(.25+.17*Math.cos(19*t)),...mund?.lippen?.(),reaction:f,klang,
       reaktion:f?{lachen:f,nick:Math.sin(f*Math.PI*4)*f*.66,seite:1,ermutigen:0}:null,
@@ -74,12 +117,15 @@ function start(){
     status.hidden=true;
    }catch(err){console.warn('Daniel – Darstellung',err);aus();ersatz()}
  }
- function ersatz(){status.hidden=false;status.textContent='Standbild · 3D ist hier nicht verfügbar'}
+ function ersatz(){ring.hidden=true;status.hidden=false;status.textContent='Standbild · 3D ist hier nicht verfügbar'}
  const neu=()=>{letztes=-Infinity};window.addEventListener("resize",neu);
  try{szene=Handbild.griffplatz(el)}catch{}
  if(szene)frame(performance.now());else ersatz();
- return {aus, emZeige:b=>{emForm=b?'EmZeige':'EmFrei';neu()},
-  sprechen:v=>mund=v, griff:k=>{griff=k;neu()},kamera:k=>{modus=k;letztes=-Infinity},
+ return {aus, markiere, emZeige:b=>{emForm=b?'EmZeige':'EmFrei';neu()},
+  sprechen:v=>mund=v, griff:greifen,kamera:k=>{
+    if(!still&&ziel&&modus!==k)el.querySelector('#nah')?.animate([{opacity:.44},{opacity:1}],{duration:245,easing:'ease-out'});
+    modus=k;neu();
+  },
   zuhoeren:b=>{hoert=b}, spielen:(plan,start)=>{flug=plan?{plan,start}:null;neu()},
   freuen:()=>{freude=performance.now()/1000}};
 }
