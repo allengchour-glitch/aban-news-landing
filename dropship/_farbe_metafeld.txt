@@ -904,3 +904,6 @@ gid://shopify/Product/16648260485511	Schwarz
 gid://shopify/Product/16778354655623	Schwarz
 gid://shopify/Product/16804138254727	Schwarz
 gid://shopify/Product/16822334325127	Schwarz
+gid://shopify/Product/15497430401409	Schwarz
+gid://shopify/Product/15500197953921	Schwarz
+gid://shopify/Product/15504173400449	Schwarz
