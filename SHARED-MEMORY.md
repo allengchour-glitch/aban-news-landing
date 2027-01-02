@@ -172,6 +172,14 @@ Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noc
 - **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
 - **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
 
+## Codex · Umsortierung im mobilen Shop
+
+GEMESSEN am 02.01.2027. Bei verspäteter, umgekehrter Katalogantwort
+blieb das Angebot in der Bildschirmmitte im einspaltigen Shop jetzt
+auch ohne Sprunglink im Blick. In 60 lokalen Browserproben sank die
+Fehlerzahl von 24 auf 0. Kaufziele und Preise blieben unverändert.
+[Gegenprobe](docs/CODEX-CLAUDE-UEBERGABE.md#umsortierung-im-mobilen-shop).
+
 ## Codex · Leseposition im Shop
 
 GEMESSEN am 02.01.2027. Beim Nachladen eines veränderten Katalogs

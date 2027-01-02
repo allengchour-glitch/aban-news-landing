@@ -143,6 +143,15 @@
       hinweis.hidden=false;
       hinweis.focus();
     },true);
+    // Nur im einspaltigen Raster ist die Karte in der Mitte eindeutig.
+    function leseposition(){
+      if(!window.scrollY||window.innerWidth>=680||gedrueckt)return null;
+      var mitte=document.elementFromPoint(window.innerWidth/2,window.innerHeight/2);
+      var karte=mitte&&mitte.closest('.card');
+      if(!karte||!el.contains(karte))return null;
+      var knopf=karte.querySelector('.btn');
+      return sichtbarImFenster(knopf)?{id:karte.id,top:knopf.getBoundingClientRect().top}:null;
+    }
     function render(items){
       var stand=JSON.stringify(items);
       if(stand===gezeigt)return;
@@ -154,6 +163,7 @@
       // Auch nach einem internen Sprung hat der Browser die vorhandene Karte schon angesteuert.
       var bisherigesZiel=anker&&document.getElementById(anker);
       var sichtbar=knopfSichtbar(bisherigesZiel);
+      var position=!sichtbar&&(!fokus||!fokus.sichtbar)&&leseposition();
       if(!items||!items.length){el.innerHTML='<p>Kits are in preparation. <a href="https://abannews.beehiiv.com/subscribe" style="color:#b45309">Subscribe</a> to hear first.</p>';return;}
       el.innerHTML=items.map(function(p){
         var btn=p.buy?('<a class="btn" href="'+p.buy+'" target="_blank" rel="noopener">Buy — '+p.price+'</a>')
@@ -168,6 +178,14 @@
         t.style.borderColor='#b45309';t.style.boxShadow='0 0 0 2px rgba(180,83,9,.15)';
         // Nach einem Wechsel der Reihenfolge nur ein noch sichtbares Ziel nachführen.
         if(!fokus&&(!bisherigesZiel||(sichtbar&&!knopfSichtbar(t))))t.scrollIntoView({block:'center'});
+      }
+      // Ein neu erschienenes Sprungziel hat Vorrang vor der Leseposition.
+      if(position&&(!t||bisherigesZiel)){
+        var gelesen=document.getElementById(position.id);
+        var status=gelesen&&el.contains(gelesen)&&gelesen.querySelector('.btn');
+        if(status&&!sichtbarImFenster(status)){
+          window.scrollBy({top:status.getBoundingClientRect().top-position.top,behavior:'instant'});
+        }
       }
       // Bei neuem Preis oder Kaufziel die sichtbare Karte halten. Der Link
       // muss bewusst ausgewählt werden und darf keinen Tastendruck erben.

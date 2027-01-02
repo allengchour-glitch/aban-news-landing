@@ -701,6 +701,63 @@ for (const [name, code, variable, produkte] of [
     }
   }
 
+  // Im einspaltigen Shop wird die gelesene Karte beim Nachladen versetzt.
+  for (const [fall, vorher, nachher, versatz] of [
+    ['ohne Sprungziel', 380, -940, -1320],
+    ['älteres Sprungziel', 380, 1280, 900],
+    ['sichtbares Sprungziel', 380, 1280, 0],
+    ['sichtbarer Fokus', 380, 1280, 0],
+    ['früherer Fokus', 380, 1280, 900],
+    ['zurückgezogen', 380, -440, -820],
+    ['entfernt', 380, null, 0],
+    ['weiter sichtbar', 380, 260, 0],
+    ['zuvor nicht sichtbar', 830, 980, 0],
+    ['Berührung', 380, 1200, 0],
+    ['zwei Spalten', 380, 1200, 0],
+    ['Seitenanfang', 380, 1200, 0],
+    ['ausserhalb', 380, 1200, 0],
+  ]) {
+    const [a, b] = produkte;
+    const staende = [], bewegungen = [];
+    const karte = {
+      id: 'kit-' + a.slug, closest: s => s === '.card' ? karte : null,
+      querySelector: () => ({ getBoundingClientRect() {
+        const top = staende.length === 1 ? vorher : nachher;
+        return { top, bottom: top + 40, height: 40 };
+      } }),
+    };
+    // Ein früherer Link auf B kann noch fokussiert sein, während A in der Mitte steht.
+    const mitFokus = fall.endsWith('Fokus');
+    const oben = fall.startsWith('sichtbar') ? 80 : -600;
+    let fokusErhalten = false;
+    const link = {
+      tagName: 'A', textContent: b.price, getAttribute: () => b.buy, closest: () => alt,
+      getBoundingClientRect: () => ({ top: oben, bottom: oben + 40, height: 40 }),
+      focus: opts => { fokusErhalten = opts.preventScroll; },
+    };
+    const alt = { id: 'kit-' + b.slug, style: {}, querySelector: () => link, querySelectorAll: () => [link] };
+    const grid = { contains: el => [karte, alt, link].includes(el), set innerHTML(text) { staende.push(text); } };
+    const breite = fall === 'zwei Spalten' ? 680 : 390;
+    const doc = {
+      ...bedienung(), activeElement: mitFokus ? link : null,
+      elementFromPoint: (x, y) => fall !== 'ausserhalb' && x === breite / 2 && y === 400 ? karte : null,
+      getElementById: key => key === 'shop' ? grid : key === 'kit-' + b.slug ? alt :
+        key === karte.id && staende.at(-1)?.includes('id="' + key + '"') ? karte : null,
+    };
+    const frisch = nachher === null ? [b] : [b, fall === 'zurückgezogen' ? { ...a, buy: '' } : a];
+    vm.runInNewContext(code, {
+      window: { [variable]: produkte, innerHeight: 800, innerWidth: breite,
+        scrollY: fall === 'Seitenanfang' ? 0 : 1800, scrollBy: opts => bewegungen.push(opts.top) },
+      location: { hash: fall.endsWith('Sprungziel') && fall !== 'ohne Sprungziel' ? '#' + alt.id : '' }, document: doc,
+      fetch: async () => ({ ok: true, json: async () => frisch }),
+    });
+    if (fall === 'Berührung') doc.druecken('touchstart', { target: karte });
+    await weiter();
+    pruefe(staende.length === 2 && fokusErhalten === mitFokus && bewegungen.join() === (versatz ? String(versatz) : '') &&
+      kaufziele(staende.at(-1)).join() === frisch.map(p => p.buy).filter(Boolean).join(),
+      name + ' Leseposition und Kaufziele bei Umsortierung · ' + fall);
+  }
+
   // Gleicher Link bleibt fokussiert. Ein Ersatzziel muss bewusst gewählt werden.
   const produkt = produkte[0], id = 'kit-' + produkt.slug;
   for (const [fall, buy, vorher, nachher, erwartet, spruenge] of [

@@ -1,5 +1,24 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Umsortierung im mobilen Shop
+
+GEMESSEN am 02.01.2027 in Chromium mit Kopien der öffentlichen Seiten.
+Den Knopf beim Pensions-Check oder im englischen Shop beim Goldschmiede-Kit
+in die Bildschirmmitte scrollen. Erst dann die Katalogantwort mit umgekehrter
+Reihenfolge liefern. Ohne sichtbaren Fokus oder aktuelles Sprungziel verschwand
+die gelesene Karte aus dem Bild.
+
+Der einspaltige Shop merkt sich die Karte in der Mitte, wenn ihr Knopf
+ganz sichtbar ist. Gerät er beim Austausch aus dem Bild, gleicht der Shop
+den Versatz aus. Bei einem zurückgezogenen Angebot steht dort der neue
+Hinweis. Bei entfernter Karte oder laufender Berührung entfällt der Ausgleich.
+
+GEMESSEN bei 320, 390 und 640 Pixeln Breite. Von 60 lokalen Proben mit
+beiden Sprachen scheiterten vorher 24 und danach keine. Auch die bisherigen
+48 Browserproben bestanden. Die Testantworten waren simuliert. Alle
+angezeigten Kaufziele entsprachen der jeweiligen Antwort. Kein Kauf,
+kein Nachweis einer echten Umsortierung oder einer finanziellen Wirkung.
+
 ## Leseposition nach einem internen Shoplink
 
 GEMESSEN am 02.01.2027 in Chromium mit Kopien beider öffentlichen Shops.
