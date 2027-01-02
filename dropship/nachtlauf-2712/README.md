@@ -458,3 +458,16 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 96. **Das Datenblatt erklärt Buchstaben oft am Ende.** «A: 20 weisse Steine, F: 5 Farbwechsel-Steine» stand im Text, im Shop hiess es «Modell A».
 97. **Zweite Wahl steht im Foto:** «Printing and dyeing defects» neben einer Yogamatte heisst Ware mit Druckfehler.
 98. **«Same style» im englischen Namen ist eine Warnung:** Der Topf «im gleichen Stil» trug ein nachgeahmtes Zeichen.
+
+**Teil 20 (ab 01:40 Zürich, 02.01.): 24 weitere Kategorien und Ausführungen, die es nicht mehr gibt**
+
+- **Kategorien:** Perlen-Ohrringe, Wasserkocher und Kaffee, Winterschuhe, HDMI-Adapter, Handtücher, Teppiche, Handtaschen, Starthilfe, Baby- und Kindersets, Motorrad-Rucksäcke, Zelte, Schlafmasken, Handarbeit, Umstandsmode, Herrenschuhe, Herrenuhren, Hundebetten, Kunstnägel, Trinkflaschen, Canvas-Rucksäcke, Handyhüllen, Herren-Sets, Damenuhren: 220 Namen, 26 Texte, 115 Artikel mit lesbarer Auswahl, 75 umbenannte Auswahlfelder.
+- **Falsch benannt:** Eine «Damenhandtasche» war ein Portemonnaie, «Slipper für Herren» und ein «Herren-Set» waren Damenware, ein «Kreuzstich-Bild» war Diamond Painting, ein «Video Konverter» ein Kabel nur für alte Handys, «Bio-Baumwolle» war Garn mit Polyester.
+- **«Im Set», kam aber einzeln:** Hoodie und Hose, Strampler und Jacke. Name und Text sagen jetzt, dass jedes Teil einzeln bestellt wird.
+- **Ausführungen ausgelistet:** Der Lieferant führt den Artikel, aber nicht mehr jede Farbe oder Grösse (Code 1602003). Abgleich aller geladenen Datenblätter mit den Shop-Nummern: 7 von rund 2 000 Artikeln betroffen, 34 Ausführungen nicht mehr bestellbar.
+- **Auf Entwurf (7):** Kinder-Hausanzug mit drei Grössen in einer Auswahl, unbedruckte Hüllen für Druckereien, Wechselrichter mit fremden Steckdosen, vier Nachahmungen bekannter Marken.
+- **Teppich in Kuhfell-Optik:** Auf allen Fotos lag ein dunkler Balken mit Textresten. `balkenweg.py` setzt ein Wandstück von oben ein; neun saubere Fotos, je Muster eines.
+
+99. **Set heisst nicht immer Set.** Stehen in der Auswahl «Pullover» und «Hose», kommt nur ein Teil.
+100. **Farbe der Auswahl am Foto prüfen:** «Grau» stand neben rosa Fotos, «Gold» war Roségold, «Rosenrot» ein kräftiges Rot.
+101. **Ein Artikel kann beim Lieferanten stehen und trotzdem Lücken haben.** Nummern der Ausführungen vergleichen, nicht nur den Artikel.

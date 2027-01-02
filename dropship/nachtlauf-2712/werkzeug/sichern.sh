@@ -183,3 +183,6 @@ teil klein-vorher.jsonl; teil optname-vorher.jsonl
 cp kolwegliste.mjs menutitel.mjs $Z/werkzeug/landeseiten/; cp schriftweg.py galocr.py varbild.mjs holbild.mjs $Z/werkzeug/titelfotos/; cp ereig.mjs stich.mjs $Z/werkzeug/lieferbar/
 for f in kwl1.json mt9.json e5_tit.json e5_eb.json fn2.json bw41.json lwq_tit.json lwq_on.json lwq_eb.json va44.json umz7_tag.json umz7_kat.json hb_tag.json hb_tit.json fn3.json vm21.json bw42.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
 [ -f kollweg-vorher.json ] && cp kollweg-vorher.json $Z/sicherung/; for f in menu-vorher-*.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/sicherung/$f.gz; done
+# Ergaenzung 02.01. gegen 02:10 Zuerich: weitere 24 Kategorien (ly), Teppichfotos, ausgelistete Ausfuehrungen
+cp balkenweg.py zifferblatt.py varstapel.py $Z/werkzeug/titelfotos/; cp katfrage.mjs cjroh.mjs $Z/werkzeug/lieferbar/
+for f in lyq_tit.json lyq_on.json lyq_eb.json va45.json va46.json ly_kat.json ly_tag.json ly_typ.json bw43.json bw44.json vm22.json fn4.json umz8_tag.json t84.json k84.json; do [ -f $f ] && gzip -9 -n -c $f > $Z/listen/$f.gz; done
