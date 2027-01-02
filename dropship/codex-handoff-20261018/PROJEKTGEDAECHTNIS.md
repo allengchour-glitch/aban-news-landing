@@ -1,3 +1,13 @@
+# 02.01.2027 · HETZNER_20270102_R566
+
+Manueller Nachtrag zum Inhaberauftrag. R565 bleibt der letzte reguläre Lauf mit Tagesabruf. Keine zusätzlichen Shop-, Verkaufs-, Social- oder Kennzahlabfragen. Die offenen Vorgänge, Grenzen und nächsten Zeiträume aus R565 bleiben erhalten.
+
+[Hetzner-Prüfpaket v4](https://drive.google.com/file/d/1lX0GiBOQ1dHNCuooCvJqmgVEEb9iDnY6/view) · SHA-256 `bd825599592973e95ecdc00cb72dcecad1ca51f7fd5b753d89c94b7510b7fe32`. Dies ist der aktuelle Entwurf zur Erstinstallation. Die ältere Empfehlung für v3 in R564 ist überholt. Eine künftige Vorprüfung setzt eine bestätigte Administrationssitzung auf dem richtigen Server voraus. Muse klärt den Konsolenzugang bereits in [Runde 2](https://drive.google.com/file/d/1GukO1P5I-5IAhJ9GprlG3K3uojntbCha/view). Kein neuer Auftrag.
+
+- Falsch datierte Kopien können einen Tagesfehler nicht mehr als Erfolg erscheinen lassen. Bei einem Startfehler bleibt der gemeldete Fehlergrund auch ohne Prozessendzeit erhalten. Historischer Beleg vom 03.11.2026 mit entfernten Ausgaben als veraltet erkannt.
+- ZIP aus dem gemeinsamen Ordner zurückgelesen und bytegenau verglichen. 48 Tests, beide unveränderten systemd-Dateien sowie Sommer- und Winterzeit lokal geprüft. Auf der Cloud-Maschine stoppt die Vorprüfung mangels aktivem systemd. Keine Installation und kein Start auf Hetzner.
+- Erst nach einem echten Termin lässt sich mit `setup.py --verify-run` rein lesend prüfen, ob Auslöser, Dienstlauf und Bericht zusammenpassen. Ein manueller Start im selben Zeitfenster bleibt möglich. Der Prüflauf belegt weder den erfolgreichen Betrieb der alten Dienste noch eine Freigabe. LUXE_KI_20270101 bleibt im bestehenden Lauf gemäss R562/R564.
+
 # 02.01.2027 · R565_20270102_08H
 
 Regulärer Morgenlauf, Europe/Zurich. R564 bleibt die Grundlage für die fünf bedingt freigegebenen Texte. Tagesabruf vom 02.01. einschliesslich Teilmessungen und ungeklärter Zugriffe abgeschlossen. Im Mittags- und Abendlauf keine Wiederholung ohne neuen Befund. Shopify 94368563585, luxestyle.ch, CHF, Europe/Zurich und WoopSocial 210007068004843520 bestätigt. Version 3 und Vertretung bis 03.01.2027 um 21 Uhr Zürich. Die einmalige Rückgabe an Claude mit den danach offenen Zeiträumen gehört in den letzten regulären Lauf davor.
