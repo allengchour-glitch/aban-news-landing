@@ -106,7 +106,30 @@ async function aufnahme(stimme, text) {
   }
 }
 
+// NUR=pruefen und MAX_ZEICHEN=0 prüfen den Tonzugang des Studios,
+// auch wenn die separate Kontingentprüfung einen anderen Zugang nutzt.
+// Nur die Betriebsbereitschaft melden. Keine Kontodaten oder API-Antworten.
+export async function zugang(key, holen = fetch) {
+  if (!key?.trim()) return 'Zugang nicht eingerichtet';
+  const lese = pfad => holen(API + '/v1/' + pfad, {method:'GET', redirect:'error',
+    headers: {'xi-api-key': key.trim()}, signal: AbortSignal.timeout(8000)});
+  const abo = await lese('user/subscription');
+  let kontingent = 'Kontingent nicht lesbar (HTTP ' + abo.status + ')';
+  if (abo.ok) {
+    const daten = await abo.json();
+    const frei = daten.character_limit - daten.character_count;
+    if (Number.isFinite(frei)) kontingent = frei >= 1500 ? 'Kontingent für kurze Unterrichtsansagen verfügbar' :
+      frei >= 9 ? 'Kontingent knapp' : 'Kontingent erschöpft';
+  }
+  const stimme = await lese('voices/' + DANIEL);
+  return kontingent + ' · ' + (stimme.ok ? 'Daniel verfügbar' : 'Stimmenabfrage HTTP ' + stimme.status);
+}
 async function main() {
+  if (NUR.includes('pruefen')) {
+    if (NUR.length !== 1 || MAX !== 0) throw Error('Zugang einzeln mit Deckel 0 prüfen');
+    console.log('::notice::ElevenLabs · ' + await zugang(KEY).catch(() => 'Dienst nicht erreichbar'));
+    return;
+  }
   let liste = auftraege(...lade());
   if (NUR.length) liste = liste.filter(a => NUR.includes(a.paket));
   const summe = liste.reduce((n, a) => n + a.text.length, 0), pakete = [...new Set(liste.map(a => a.paket))];
