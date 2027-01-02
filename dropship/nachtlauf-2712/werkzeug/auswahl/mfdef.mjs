@@ -1,0 +1,3 @@
+import {g} from '../../tk/g.mjs';
+const d=await g('query{a:metafieldDefinitions(first:100,ownerType:PRODUCT,namespace:"shopify--discovery--product_search_boost"){nodes{namespace key type{name}}} b:metafieldDefinitions(first:100,ownerType:PRODUCT,namespace:"shopify--discovery--product_recommendation"){nodes{namespace key type{name}}}}',{});console.log(JSON.stringify(d));
+const e=await g('query{products(first:50,query:"metafields.shopify--discovery--product_search_boost.queries:*"){nodes{handle m:metafield(namespace:"shopify--discovery--product_search_boost",key:"queries"){type value}}}}',{}).catch(x=>({err:String(x).slice(0,300)}));console.log(JSON.stringify(e).slice(0,900))

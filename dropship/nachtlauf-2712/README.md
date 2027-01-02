@@ -724,11 +724,99 @@ Werkzeuge neu: `zusammen.mjs` liest jetzt eine Liste (Ausführungen von einem Au
 - **Artikel und Endungen:** 159 Beschreibungen mit falschem Geschlecht («Das Rucksack») und 46 Namen mit falscher Endung («Kabelloser Ladepad») berichtigt. Das Geschlecht jedes Wortes lernt `hl/genus.py` aus allen Texten zusammen, die Regeln baut `hl/genus_regeln.py`.
 - **Fremde Markenwörter in Namen und Texten:** 86 Artikel, meist Schuhe («Gommino», «Velcro»), am Foto neu benannt.
 - **Meldungen der Katalogprüfung von ChatGPT:** 1 241 Hinweise aus 4 651 geprüften Artikeln gelesen. Die meisten fragen, welches Modell auf welchem Foto zu sehen ist, und sind seither gelöst. Echte Fehler waren rund 30: ein «Handyhalter», der ein Seifenspender ist; Duschvorhänge mit 1,5 × 1,8 cm; ein Armband aus Kupfer mit Silberstempel; eine Uhr mit überklebtem Markennamen. Zwei gemeldete Schreibfehler auf eigenen Motiven gab es nicht.
-- **Titelfotos, die den Artikel von hinten oder innen zeigen:** Automatisch gewählte Fotos ohne Werbeschrift zeigen oft die Rückseite. 54 Uhren, 29 Taschen und 44 andere Artikel tragen wieder ein Foto von vorn. Davor standen dort eine Kartonschachtel, eine Aufbauanleitung oder ein Stoffzipfel.
-- **Erstes Foto der Artikelseite:** 225 Artikel beginnen jetzt mit einer gleich teuren Ausführung, deren Foto keine Werbeschrift trägt (`hl/em_plan.py`, jedes Paar vorher angesehen; rund ein Viertel der Vorschläge verworfen, weil die andere Ausführung nur Zubehör war).
+- **Titelfotos, die den Artikel von hinten oder innen zeigen:** Automatisch gewählte Fotos ohne Werbeschrift zeigen oft die Rückseite. Rund 1 250 Artikel tragen wieder ein Foto von vorn (Stand 17:30 Zürich), am meisten Taschen, Uhren, Schuhe und Kleider. Davor standen dort eine Kartonschachtel, eine Aufbauanleitung oder ein Stoffzipfel.
+- **Erstes Foto der Artikelseite:** 323 Artikel beginnen jetzt mit einer gleich teuren Ausführung, deren Foto keine Werbeschrift trägt (`hl/em_plan.py`, jedes Paar vorher angesehen; rund ein Viertel der Vorschläge verworfen, weil die andere Ausführung nur Zubehör war).
 
 201. **«Foto ohne Schrift» ist nicht «gutes Foto».** Wer Titelfotos nach Schrift austauscht, muss danach prüfen, ob der Artikel von vorn und ganz zu sehen ist. `bildmodell/titelsicht.py` sucht Rückseiten, Sohlen, Innenansichten, Anleitungen und Kartons mit gespeicherten Bildzahlen in einer Minute über den ganzen Katalog; `titelwahl.py` vergleicht das Titelfoto mit dem Foto der ersten Ausführung.
 202. **Meter, die als Zentimeter gespeichert sind,** findet man an zu kleinen Massen: «1,5 × 1,8 cm» bei einem Duschvorhang heisst 150 × 180 cm.
 203. **Hinweise anderer Prüfer am heutigen Stand und am Foto gegenprüfen.** Viele sind schon erledigt, und gelesene Handschrift kann falsch sein.
 204. **«Mobile Phone» kann ein Handwaschgerät sein** (wörtliche Übersetzung). Die Packliste des Lieferanten entscheidet: «1 Hand Washing Machine».
 205. **Gelesene Fototexte noch einmal nach Markennamen durchsuchen.** In 38 000 gelesenen Fotos der Ausführungen standen 64-mal Markennamen; zwei Schminkartikel waren Nachahmungen, bei den anderen lag nur eine Schachtel oder Tasche im Bild.
+
+**Teil 37 (ab 16:40 Zürich, 02.01.): besuchte Kategorien von Hand, Agenden 2027, falsch einsortierter Schmuck**
+
+- **Besuchte Kategorien:** In 90 Tagen landeten echte Besucher auf 274 Menü-Kategorien. Von jeder sieht man auf einer Tafel die ersten 14 Artikel (`katkopf2.mjs`, eine Zeile je Kategorie, 20 Kategorien je Tafel). 220 sind durchgesehen: rund 110 Titelfotos, 60 falsch einsortierte Artikel, 40 Namen und Texte berichtigt.
+- **Agenden:** Zehn Agenden und Kalender trugen die Jahre 2022 bis 2025 auf dem Umschlag und sind heraus. Fünf Agenden für 2027 standen in keiner Kalender-Kategorie, weil das Tag `sort-kalender` fehlte. Sie heissen jetzt «Agenda 2027 …» und stehen in `kalender-planer` zuvorderst; die Seite nennt 2027 im Google-Titel.
+- **Schmuck:** 33 Artikel lagen in der falschen Gruppe: Armbänder unter Halsketten, dazu zwei Handtaschen und ein Kleid. `schmuckklasse.py` vergleicht den Namen mit der Unterkategorie.
+- **Kleider unter Taschen:** 17 Artikel mit dem Wort «Tasche» im Namen (Bluse mit Tasche, Taschenschirm) sind aus den Taschen heraus.
+- **Ware, die sich hinter einem neutralen Namen versteckt:** Die Bildsuche fand Waffenzubehör unter Namen wie «Angeltasche» und «Multifunktions-Schraubenschlüssel». Es ist aus dem Verkauf.
+- **Schmuck mit Namen oder Foto:** Sieben Artikel, bei denen man Buchstaben oder ein Foto angeben müsste, das Feld dafür aber fehlt, sind bis zum Gravurfeld (geplant 8. Januar) aus dem Verkauf.
+
+206. **Titelregeln fangen Wortteile.** «Pumpspender» landete in «Pumps & High Heels», ein Body mit «Wimpern-Bordüre» bei den Wimpern, ein «Küchentimer mechanisch» bei den mechanischen Uhren. `titelfang.py` listet Artikel, die nur wegen eines Wortes in einer Kategorie stehen und deren Produktart dort sonst nicht vorkommt. Der billigste Ausweg ist ein anderes Wort im Namen («Pumpflasche»).
+207. **Nach dem Umbenennen bleiben die alten Tags.** Ein Artikel, der früher «Kette» hiess und heute «Armband» heisst, steht weiter unter Halsketten. Nach jeder Namensrunde `schmuckklasse.py` und für Kleider `umzug.mjs` laufen lassen.
+208. **Jahreszahlen auf dem Foto suchen, nicht im Namen.** Kein einziger abgelaufener Kalender nannte das Jahr im Namen. Die gelesenen Fototexte (`em_ocr`, `em12_ocr`) nach 2022 bis 2026 durchsuchen und alle Planer als Tafel ansehen. Jeden Dezember wiederholen.
+209. **Ein Blick auf die erste Reihe jeder Kategorie findet mehr als jede Regel.** Falsche Artikel, leere Bilder und abgelaufene Ware sieht man in Sekunden. Eine Tafel mit 20 Kategorien kostet rund fünf Minuten samt Korrektur.
+210. **«-CH» am Ende einer Ausführung beim Lieferanten meint vermutlich den chinesischen Stecker**, nicht den Schweizer. Abgeleitet aus einem Artikel, der nur «-CH» und «-US» kennt; ein Foto des Steckers gibt es nicht. Vor einem Urteil nachfragen.
+211. **Das Titelfoto kann einen anderen Artikel zeigen als die Ausführungen.** Ein Leinenhemd auf dem Titelbild, geliefert wird ein T-Shirt. Darum bei Titelfotos immer das Foto der ersten Ausführung daneben ansehen (`paarblatt.py`).
+212. **Nie ein Live-Skript ohne Zielliste in einen Sammelbefehl schreiben** und nie seine Ausgabe wegwerfen. Mir ist das einmal passiert; die Freigabe-Prüfung hat den ganzen Befehl gestoppt.
+
+**Teil 38 (ab 17:30 Zürich, 02.01.): alle besuchten Kategorien fertig, 595 Grössentabellen, Stoffe mit Länge, doppelte Artikel gezählt**
+
+- **Besuchte Kategorien:** Die letzten 54 sind durchgesehen, damit sind alle 254 fertig. Dabei rund 45 Titelfotos gewechselt und acht Artikel umsortiert (Schachspiel, Ofenhandschuh, Fleecepullover, Kunstfelljacke, Spiegellampe). Ein «Skate-Schuh» war ein Inlineskate.
+- **Stoffe:** 62 Stoffe nennen jetzt im Namen und im Text, wie gross das Stück ist (zum Beispiel «10 m × 160 cm»). Die Länge stand nur in der Packliste des Lieferanten (`hl/stoff_bau.py`). Bei vier Stoffen fehlt sie dort auch; das steht so im Text.
+- **Grössentabellen:** 595 neu gesetzt, zusammen rund 2 230. Vorher 56 zufällige am Originalbild verglichen: alle richtig. 62 Tabellen tragen zusätzlich eine Spalte mit der europäischen Grösse (`hl/eugr.py`, `hl/eubau.py`).
+- **Titelfoto gegen das Foto der ersten Ausführung:** 720 Paare angesehen, sortiert nach Abstand der Bildzahlen (`bildmodell/ungleich.py`). Rund 35 Titelfotos und 30 Namen berichtigt.
+- **Wörtliche Übersetzungen:** rund 160 Namen samt Text und Auswahl neu («Hohl…», «Niche», «INS», «Maillard», «Keile», «Briquet»).
+- **Doppelte Artikel:** 260 Paare teilen sich dasselbe Titelfoto (`bildmodell/doppelt.py`), bei 135 stimmen auch die übrigen Fotos überein. Zusammengelegt ist davon nichts. Das Zusammenlegen ist ein Entscheid des Inhabers.
+- **Nicht ausgeführt:** Zwei Artikel (Reisekocher mit vermutlich chinesischem Stecker, Schmuckbox mit Namensgravur ohne Eingabefeld) sind weiter im Verkauf. Auch das braucht ein Ja des Inhabers.
+
+213. **`satz` in `kleinfix.mjs` ersetzt den ersten Absatz,** es hängt keinen an. Wer einen Satz ergänzen will, nimmt `ers` mit `[["/<\\/p>/","</p><p>Neuer Satz.</p>"]]`.
+214. **Die Auswahl braucht immer den Namen des Feldes:** `w:{"Farbe":{"alt":"neu"}}`. Eine flache Liste `w:{"alt":"neu"}` überging `modetext.mjs` still; 45 Werte in 12 Artikeln blieben alt. Die Werkzeuge brechen jetzt mit einer Meldung ab, und `hl/wpruef.mjs` prüft nach jedem Lauf, ob die gewünschten Werte wirklich im Shop stehen.
+215. **Shopify schneidet Fotos selbst zu:** `…jpg?width=800&height=540&crop=bottom` liefert den unteren Teil. So bleibt eine fremde Markenschachtel im Bild weg, ohne das Foto zu bearbeiten (`fotozu.mjs` lädt die Adresse als neues Foto).
+216. **Vor dem Wechsel des Titelfotos prüfen, ob es die gezeigte Ausführung zu kaufen gibt.** Ich hatte einen grauen Lockenstab zuoberst, den man nicht bestellen kann.
+217. **Meterware braucht eine Länge.** «Baumwollstoff, 160 cm breit» sagt nicht, was man bekommt. Die Packliste des Lieferanten («10 meters Fabric X1») entscheidet.
+218. **Gleiche Fotos finden doppelte Artikel, gleiche Namen nicht.** Bei 260 Paaren mit demselben Titelfoto hiessen die Artikel verschieden und kosteten zum Teil fast das Doppelte.
+
+**Teil 39 (ab 18:20 Zürich, 02.01.): Shop-Suche mit Schweizer Wörtern, Kategorietexte, falsche Namen über ähnliche Fotos**
+
+- **Shop-Suche:** Gelesen ist, was Besucher in 120 Tagen in die Suche getippt haben (400 Wörter), dazu 625 übliche Schweizer Wörter. Jedes lief durch die echte Suche (`werkzeug/suche/shopsuche.mjs`). Vorher zeigte «Znünibox» Uhrenschachteln und eine Pfanne; «Leintuch», «Pelerine», «Nastuch» zeigten fremde Ware. 37 Artikel tragen jetzt das Schweizer Wort im Namen (Znünibox, Fixleintuch, Pelerine, Velopumpe, Bettflasche, Dörrapparat, Trainerhose). Nach rund zehn Minuten fand die Suche sie.
+- **Suchwörter am Artikel:** 108 Wörter stehen zusätzlich im Feld «Product search boosts» von 173 Artikeln (`suchschub.mjs`). Bis 18:05 UTC, also nach einer halben Stunde, war davon in der Suche noch nichts zu sehen («Thek», «Storen», «Larve», «Käppli»). Am nächsten Tag neu messen.
+- **Kategorien:** 23 Menü-Kategorien nennen das Schweizer Wort im Google-Titel, in der Beschreibung und im ersten Absatz (Finken, Jupes, Gilets, Foulards, Badekleider, Nuscheli, Feldstecher, Lavabo …). Vier dünne Texte sind neu, 42 Titel der Form «… online kaufen» ersetzt. Eine leere Kategorie leitet auf die Ohrstecker weiter.
+- **Falsche Namen:** `bildmodell/namenachbar.py` vergleicht jeden Namen mit den Namen der zwölf ähnlichsten Titelfotos. Kommt dort ein Wort vor, das im eigenen Namen fehlt, ist der Name verdächtig. Der erste Durchgang fand 42 falsche Namen unter 49 angesehenen, der zweite (`namenachbar2.py`, mit Wortgruppen) 35 unter 98. Beispiele: Herrenslipper hiessen «Einlegesohlen», ein Hundehalsband «Hundespielring», eine Salatschleuder «Dehydrator», ein Sesselbezug «Oase für den Wohnbereich», Zehenschuhe «Zehen-Trenner». Namen, Texte, Auswahl, Kategorie und Google-Kategorie sind berichtigt.
+- **Leere Überschriften:** 138 Artikel trugen die Überschrift «Produktdetails» ohne Inhalt darunter. Sie ist weg, `sachtext.mjs` und `modetext.mjs` lassen sie nicht mehr stehen.
+- **Umsortiert:** 75 umbenannte Kleider, Schuhe und Taschen in die richtige Kategorie, 47 Google-Kategorien berichtigt.
+
+219. **Lies, was Besucher im Shop suchen, und tippe jedes Wort selbst ein.** Shopify liefert nur die Wörter und die Anzahl, nicht ob etwas gefunden wurde. Die offene Suchschnittstelle des Shops zeigt dieselben Treffer wie die Suchseite (verglichen).
+220. **Das Schweizer Wort gehört in den Namen.** Die Suche kennt «Znünibox» erst, wenn ein Artikel so heisst. Ein neuer Name wirkt nach Minuten, das Feld für Suchwörter deutlich später.
+221. **Der Name eines Artikels muss zu seinen Bildnachbarn passen.** Das findet wörtliche Übersetzungen, die kein Wörterbuch fängt («Dehydrator», «Latex Insole», «Hundespielring»). Rund vier von fünf Treffern des ersten Durchgangs waren echte Fehler, im zweiten gut jeder dritte.
+222. **Nach dem Kürzen von Aufzählungen die Überschrift prüfen.** Wer Punkte löscht, lässt sonst eine leere Liste unter «Produktdetails» stehen.
+223. **Wer Trennzeichen für eigene Listen wählt, nimmt keines, das im Muster vorkommt.** Mein Suchwerkzeug zerlegte reguläre Ausdrücke am Zeichen «|» und fand darum nichts.
+224. **Auf die Ergebnisdatei warten, nicht auf das Protokoll.** Dreimal las ein Schritt eine Datei, bevor der Lauf im Hintergrund fertig war.
+
+**Teil 40 (ab 19:10 Zürich, 02.01.): dritter Durchgang der falschen Namen, Fasnacht nach vorn**
+
+- **Falsche Namen, dritter Durchgang** (`namenachbar3.py`, lockere Grenzen, 347 Treffer): 124 am Foto angesehen, 94 Namen, Texte und Auswahlen neu geschrieben. Beispiele: Ein Wasserkessel für den Herd hiess «Grossvolumiger Edelstahl-Kocher» und war als Elektrogerät beschrieben, ein Abtropfsieb «Metall-Korb für Snacks», ein Cape «Wollschal für den Arbeitsweg», ein Tischhalter für den Laptop «Laptop-Kühler», ein Rücksitz-Organizer «Reiseaufbewahrung für Babybetten», eine Bandage fürs Handgelenk «Knöchelbandage». 39 Artikel haben die richtige Kategorie, 30 die richtige Google-Kategorie. Widersprüche in den Aufzählungen sind weg.
+- **Fasnacht:** «Alles ab Schweizer Lager» ist das erste Ziel auf der Startseite und begann mit Gürteltaschen. Jetzt stehen dort 16 Kostüme mit gutem Bestand. In «Kostüme & Fasnacht» stehen Artikel mit nur noch einem Stück nicht mehr in den ersten Reihen. Alle 35 Kostüm-Kategorien haben vorne nur bestellbare Ware.
+- **Startseite:** Link und Reihe für die Fasnacht sind gebaut, in einer unveröffentlichten Kopie getestet und warten auf das Ja des Inhabers (`dropship/startseite-fasnacht-0201/`).
+- **Google:** Drei technische Sammlungen («Startseite Pool Silvester», «… Glamour», «… Streetwear») waren für Google sichtbar. Sie sind jetzt versteckt wie die übrigen 18.
+
+225. **Eine technische Sammlung braucht immer `seo.hidden = 1`.** Sonst steht «Startseite Pool Silvester kaufen» in der Sitemap. `poolkat.mjs` listet alle Sammlungen dieser Art, `poolneu.mjs` legt neue gleich richtig an.
+226. **Wohin zeigt der erste Knopf der Startseite?** Eine Saison lässt sich oft ohne Änderung am Design nach vorn holen: Man sortiert die Kategorie um, auf die der Knopf schon zeigt.
+227. **Artikel mit einem einzigen Stück gehören nicht in die erste Reihe.** Nach dem ersten Kauf steht dort «Ausverkauft».
+228. **Beim Neuschreiben eines Textes die Aufzählung darunter lesen.** Bei 23 von 94 Artikeln widersprach ein alter Punkt dem neuen Text («Verdunkelt vollständig» bei einem Vorhang mit ausgestanzten Sternen).
+
+**Teil 41 (ab 19:35 Zürich, 02.01.): Uhren beim richtigen Namen, falsche Mengen**
+
+- **Uhren und Reste:** 41 Artikel. Zehn Smartwatches hiessen «Smart Sportuhr» oder «Telefonuhr» und heissen jetzt «Smartwatch …». Eine «Uhr mit Spiralkrone» ist ein Geschenkset mit Gürtel und Portemonnaie, eine «Solar-Smartwatch» eine einfache Digitaluhr. «Wedges» heissen Keilsandalen, «Peach Yoga Pants» Yogahose.
+- **Falsche Mengen:** `werkzeug/wahrheit/mengenpruef.py` vergleicht, was Name und Text versprechen, mit der Packliste des Lieferanten (15 600 Packlisten, 183 Verdachtsfälle, alle gelesen). 34 Artikel berichtigt (im Titel des PR #4034 stand 24, das war zu wenig gezählt):
+  - Eine Paaruhr versprach «zwei Uhren», geliefert wird eine.
+  - Ein Hoodie versprach eine Hose dazu, ein Trägerkleid «Teil eines dreiteiligen Sets mit Kapuze».
+  - «13 Pflanzkästen» sind 10 Schalen, dazu Etiketten und zwei Werkzeuge; «9 Boxen» sind fünf Schalen mit Handschuhen. Der Lieferant zählt jedes Zubehörteil mit.
+  - Umgekehrt: Ein «Kurzarmhemd» ist ein Set aus Hemd und Shorts, ein «Baby-Overall» ein Set aus Sweatshirt und Hose, eine «Pfeffermühle» ein Paar für Salz und Pfeffer.
+  - Ein «Zweiteiler» für Herren ist ein Overall.
+
+229. **«13-piece set» zählt oft das Zubehör mit.** Die Zahl nie als Anzahl der Hauptsache übersetzen, sondern am Foto nachzählen.
+230. **«Number of pieces: three-piece» steht bei Lieferanten auch bei einzelnen Kleidern.** Daraus wurde im Text ein «dreiteiliges Set mit Kapuze». Die Packliste («Dress *1») entscheidet.
+231. **Auch zu wenig versprochen kostet Käufe.** Wer nicht liest, dass die Shorts dabei sind, kauft das Hemd nicht. `mengenpruef2.py` sucht diese Richtung.
+232. **«1 Stück» und «2 Stück» bei Dosen, Beuteln und Packungen ausschreiben** («1 Dose mit 3 Bällen»), sonst glaubt die Käuferin an einen einzelnen Ball.
+
+**Teil 42 (ab 20:00 Zürich, 02.01.): deutsche Kleidernamen, Suchwörter wirken, Name gegen Foto**
+
+- **Halb englische Kleidernamen:** «Off-Shoulder», «V-Neck», «Loose Fit», «Halterneck», «Wide Leg», «Crewneck» stehen jetzt auf Deutsch («Schulterfreies …», «mit V-Ausschnitt», «locker geschnitten», «Neckholder-…», «weite Hose»). 435 Artikel, Vorschläge mit `werkzeug/namen/denglisch.py` und `denglisch2.py`, alle gelesen, rund 230 von Hand geschrieben.
+- **Suchwörter:** Das Shopify-Feld «Search product boosts» hatte nach 80 Minuten keine Wirkung. Ein Schlagwort am Artikel wirkt nach rund zwei Minuten: `wort-thek`, `wort-käppli`, `wort-storen`, `wort-bettflasche` … auf 94 Artikeln. Alle 108 geprüften Wörter zeigen jetzt passende Ware, auch «Chindsgitäschli» und «Nuscheli».
+- **Name gegen Foto:** `bildmodell/schulter.py` und `bildmodell/merkmal.py` vergleichen ein Merkmal im Namen (schulterfrei, kurzarm, langarm, ärmellos, Rollkragen, Kapuze, Länge) mit dem Titelfoto. Von 240 «schulterfreien» Teilen waren 25 nicht schulterfrei, dazu 20 andere falsche Namen: Eine Samtweste hiess «Kurzarmhemd mit Weste», eine Steppjacke «ärmellos», ein Langarmhemd «kurzarm». Texte, Kategorien und Google-Kategorien sind nachgezogen.
+- **Widersprüche im Text:** 23 Kleidertexte sagten etwas anderes als der Name («Ärmellänge: Langarm» beim Kurzarmhemd), bereinigt.
+
+233. **Suchwörter gehören als Schlagwort `wort-…` an den Artikel, nicht ins Boost-Feld.** Gemessen am 2. Januar: Schlagwort nach zwei Minuten, Boost-Feld nach 80 Minuten ohne Wirkung. Umlaute im Schlagwort funktionieren.
+234. **Ein übersetztes Merkmal erst am Foto prüfen.** «Off-Shoulder» im Lieferantennamen war bei jedem zehnten Artikel falsch; die Übersetzung machte den Fehler erst sichtbar.
+235. **Steht eine Eigenschaft im Namen, lässt sie sich mit der Bildsuche gegenprüfen:** zwei bis drei englische Sätze für «richtig», drei bis fünf für «falsch», dann nur die Artikel ansehen, bei denen «falsch» gewinnt.

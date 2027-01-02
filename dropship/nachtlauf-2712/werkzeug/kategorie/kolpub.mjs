@@ -1,0 +1,1 @@
+import {g} from '../../tk/g.mjs';const r=await g('query($h:String!){c:collectionByHandle(handle:$h){id resourcePublicationsV2(first:15){nodes{isPublished publication{id name:catalog{id title}}}}} publications(first:15){nodes{id catalog{title}}}}',{h:process.argv[2]}).catch(e=>({e:String(e).slice(0,400)}));console.log(JSON.stringify(r).slice(0,1500))

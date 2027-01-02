@@ -526,3 +526,120 @@ Eine Adresse zu ändern bricht jeden bestehenden Link. **ChatGPT ist der beste V
 des Shops**, und dessen Index wie auch Googles enthält diese Adressen — das wäre ein
 sicherer Schaden gegen einen ungemessenen Nutzen. Dazu steht die heikle Aussage weder im
 Titel noch im Text noch im Bild. **Festgehalten, nicht angefasst.**
+
+## Runde 12: sechste Charge, 28 Bilder in 23 Produkten
+
+1 000 weitere Beauty-Artikel gemessen (`slice(4400,5400)`): **87 Treffer = 8,7 %**, davon
+48 mit hartem Wort. Daraus **71 Bilder extrahiert und alle 71 einzeln angesehen**, in sechs
+Zwölfer-Montagen. 31 als Treffer beurteilt.
+
+Damit sind **5 400 von 5 993** Beauty-Artikeln gemessen. Quote über sechs Chargen:
+8,3 · 8,8 · 9,2 · 10,7 · 5,9 · **8,7 %**. Stand gesamt: **158 Bilder in 113 Produkten**.
+
+| | |
+|---|---:|
+| mit `loesen.mjs` gelöst (hingen an keiner Ausführung) | 24 Bilder in 20 Produkten |
+| mit `bildzuschnitt-0201` beschnitten, weil sie an Ausführungen hingen | 3 Bilder |
+| Ausführung auf ein sauberes Foto umgehängt, Werbebild gelöst | 1 Bild |
+| Produkt auf Entwurf, weil die **Packung** das Versprechen trägt | 1 Artikel |
+
+### Die schärfsten Fälle
+
+| Produkt | Im Bild |
+|---|---|
+| **Vein Cream** | «VARICOSE VEINS CREAM — **Relief Phlebitis Angiitis**», «**VASCULITIS** · VARICOSE VEINS · SPIDER VEINS», «Relieve Symptoms», dazu zwei **Vorher-Nachher**-Paare von Krampfaderbeinen |
+| Haaröl | «hair **regrowth** oil», «GROW SAFELY, REFUSE INJURY», vier Vorher-Nachher-Paare von Glatzen |
+| Gesichtscreme | «**Treat melasma**, freckles, age spots», «Effective after 2 to 3 weeks of use» mit Hautbildern |
+| Sprühgerät | Vergleichstabelle gegen «**Clinic-Level Care**» und «**Hospital-level nursing**», «0 Pain 0 Skin Damage 0 Recovery Period», Preise in Yuan |
+| Rotlicht-Matte | «BENEFITS OF RED LIGHT THERAPY: Reduce Inflammation · **Heal Wounds** · Relieve Pain» |
+| Grünkohl-Reiniger | Zutatentafel: «anti-inflammatory, immune-enhancing, **pro-ulcer healing**» |
+| Augenmassagegerät | «22 natural **health magnets**», «High frequency **magnetic field** Massage Acupoint» |
+| Handtrainer | «**Say Goodbye to Wrist Pain**» |
+
+### 🚨 Der Null-Befund bei den Handles war richtig und trotzdem unvollständig
+`vein-cream-gegen-besenreiser-krampfadern-202304` war einer der fünf Artikel, deren Adresse
+ein Heilwort trägt und deren **Text** ich als sauber gemessen hatte — er heisst im Shop
+«Vein Cream · Pflege für müde Beine». Das stimmte. Erst das Bild zeigte, dass die
+**Verpackung selbst** «Relief Phlebitis Angiitis» trägt: Phlebitis und Vaskulitis sind
+Krankheiten. Der Artikel steht jetzt auf Entwurf (`heilversprechen-packung-besitzerentscheid`)
+mit Weiterleitung auf die Körperpflege.
+→ Ein sauberer Text ist **kein Beleg für ein sauberes Produkt**. Wer nach Adressen oder
+Titeln sucht, misst die Arbeit früherer Runden, nicht den Artikel.
+
+### Zwei neue Formen
+1. **Der Vergleich mit der Arztpraxis.** Ein Sprühgerät stellte sich in einer Tabelle neben
+   «Clinic-Level Care» und «Hospital-level nursing» und behauptete dasselbe Ergebnis ohne
+   «Trauma» und ohne «Recovery Period», zum Zehntel des Preises.
+2. **Der Gesundheitsmagnet.** «22 natural health magnets» nennt keine Krankheit, behauptet
+   aber eine Gesundheitswirkung eines Magneten — zweite Auflage nach «Magnetic therapy
+   massage point» aus Runde 10.
+
+### Stehen geblieben, mit Grund
+Augenmasken mit «Relieves Eye Fatigue» (Grenzfall, wie in Runde 11) · «Lip **Treatment**
+Balm Set» und «CENTELLA ACNE CLEANSING FOAM» (Produktname auf der Packung) · «Red Light
+Therapy Belt» (Produktname neben echten physikalischen Angaben) · ein koreanisches Gel mit
+«Decrease swelling» auf der Flasche.
+
+### Falschtreffer: wieder das Zeitungspapier
+Eine Lidschattenpalette lag auf einer englischen Zeitung. Dieselbe Falle wie der Damenrasierer
+in Runde 11 — das ist damit kein Einzelfall, sondern eine wiederkehrende Bildvorlage.
+
+## ✅ ABGESCHLOSSEN — Runde 13: siebte und letzte Charge, 16 Bilder in 13 Produkten
+`slice(5400,5993)`, die letzten 593 Artikel: **45 Treffer = 7,6 %**, 23 davon mit hartem
+Wort, **alle 33 Bilder einzeln angesehen**, 16 als Treffer beurteilt und gelöst.
+Zurückgelesen: 13 von 13 Produkte «schon erledigt».
+
+**Damit ist der ganze Bereich gemessen: 5 993 von 5 993 Artikeln.**
+
+| Charge | Artikel | Treffer | Quote |
+|---|---:|---:|---:|
+| 1 | 400 | 33 | 8,3 % |
+| 2 | 1 000 | 88 | 8,8 % |
+| 3 | 1 000 | 92 | 9,2 % |
+| 4 | 1 000 | 107 | 10,7 % |
+| 5 | 1 000 | 59 | 5,9 % |
+| 6 | 1 000 | 87 | 8,7 % |
+| 7 | 593 | 45 | 7,6 % |
+| **gesamt** | **5 993** | **511** | **8,5 %** |
+
+Die Hochrechnung «rund 500 Artikel» aus der ersten Stichprobe von 400 trifft es: gezählt
+sind es 511. Gelöst oder beschnitten sind über alle Runden **174 Bilder in 126 Produkten** —
+das sind die Fälle mit hartem Wort, die ich einzeln angesehen und als Treffer beurteilt habe.
+
+### Der schärfste Fall der Charge: Lähmung als Anwendungsgebiet
+Ein Nackenstützkissen (`nackenstutzkissen-mit-massagefunktion-621300`) zeigt eine Tafel
+«Press acupoints» mit vier benannten Akupunkturpunkten, und neben zwei davon steht als
+Anwendungsgebiet **«Paralysis»**, dazu «Relieve cervical soreness» und «Dizziness, pain».
+Ein Kissen, das gegen Lähmung helfen soll. Dieselbe Indikationsliste wie in Runde 10, aber
+mit einer Krankheit, die kein Kosmetikprodukt auch nur erwähnen darf.
+
+### Weitere Treffer
+Reinigungsschwamm mit «Suitable for all skin types, including: Acne, **Dermatitis**,
+**Eczema**» (Hautkrankheiten als Eignung getarnt) · Augenmaske mit «relieve dry eyes, eye
+fatigue, **eye pain** … and other eye problems» · Hals-Gerät mit «**Swollen capillaries**»,
+«accelerate growth and **healing** of skin cells», «Promote **lymphatic drainage**» ·
+Hochfrequenz-Gerät mit Anleitung «Point the electrode to Acne … and start **treatment**»
+samt Vorher-Nachher-Gesicht · Teebaum-Gel mit «**Anti-allergy** and Anti-inflammation» ·
+ein Brauen- und Wimpernserum («REVIVE THERAPY … DEEP NOURISH LONG AND THICK») mit
+Vorher-Nachher-Augen, das auf einer **Mascara**-Seite lag.
+
+### Null-Befund: die Massagegeräte waren sauberer als die Wortsuche meinte
+Fünf der Treffer kamen von einem Schröpfgerät, dessen Bilder «ONE KEY PRESSURE RELIEF» und
+«No pain during use» tragen. Beides beschreibt das **Gerät** (Unterdruck lösen, Anwendung
+tut nicht weh), nicht eine Heilwirkung. Ebenso «Pain index ★★★★★» auf einer Faszienrolle
+(Härtegrad) und «medical alcohol cotton» im Lieferumfang eines Nagelsets.
+→ Fast jedes zweite harte Wort dieser Charge war ein Falschtreffer. Das Verhältnis
+verschlechtert sich, je weiter man von Kosmetik weg ist — ein Vorfilter allein hätte hier
+mehr Schaden angerichtet als Nutzen gestiftet.
+
+### Zwei weitere Artikel für die Packungs-Liste beim Besitzer
+`breylee-teebaum-gel-30g-620800` (Tube trägt «TEA TREE ACNE MARKS GEL») und
+`ingwer-anti-schuppen-shampoo-619300` (Flasche trägt «ANTI-HAIR LOSS SHAMPOO · Promotes
+Hair Growth»). Beides steht auf der **Verpackung**, nicht in einem Overlay — dieselbe
+Produktfrage wie die übrigen Packungs-Artikel, nicht angefasst.
+
+### Stehen geblieben, mit Grund
+Nagellampe mit «Manicurist recommends nail light **therapy** machine» (Aushärten von
+Gellack, keine Gesundheitsaussage; die Fachempfehlung ist unbelegt, aber harmlos) ·
+Hundetragetuch mit «Beauty/**Medical** Assistance» (Tragehilfe zum Tierarzt) ·
+Gesichtsgerät mit «5 COLORS LED **PHOTON THERAPY**» auf der Verpackung.

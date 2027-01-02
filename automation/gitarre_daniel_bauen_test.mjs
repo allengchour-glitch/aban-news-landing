@@ -63,3 +63,17 @@ for (const p of vorhanden) {
 pruefe('Pakete: alle zwölf Lektionspakete da, z nach dem Aufnahmelauf', vorhanden.filter(p => p !== 'z').length === 12);
 console.log(`${ok} bestanden, ${rot} rot`);
 process.exit(rot ? 1 : 0);
+
+// Der Kontocheck darf nie eine Sprachaufnahme auslösen.
+const {zugang} = await import('./gitarre_daniel_bauen.mjs');
+const aufrufe = [];
+const lesen = async (url, init) => {
+  aufrufe.push([new URL(url).pathname,init.method]);
+  return {ok:true, json:async()=>({character_count:100,character_limit:102})};
+};
+const status = await zugang('lokale-testattrappe', lesen);
+if (status !== 'Kontingent erschöpft · Daniel verfügbar' || aufrufe.length !== 2 ||
+    aufrufe.some(([pfad,methode])=>methode !== 'GET' || !/^\/v1\/(?:user\/subscription|voices\/\w+)$/.test(pfad))) {
+  throw Error('Kontocheck fehlgeschlagen');
+}
+if (await zugang('',lesen) !== 'Zugang nicht eingerichtet' || aufrufe.length!==2) throw Error('Anfrage ohne Zugang');

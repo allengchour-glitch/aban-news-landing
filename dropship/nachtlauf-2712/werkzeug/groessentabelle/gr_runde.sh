@@ -2,7 +2,7 @@
 # Auswertung aller gelesenen Massbilder: bash hl/gr_runde.sh  -> gr_neu.json (nur Artikel ohne eigene Tabelle) und hl/x_plaus_neu.json
 cd /tmp/claude-0/s/427061884732/scratchpad/gmc
 cat gr_ocr.jsonl gr2_ocr.jsonl gr3_ocr.jsonl > alle_ocr.jsonl
-cat hl/cjl_probe.jsonl hl/cjl_mode.jsonl > hl/gr3_alle.jsonl
+cat hl/cjl_probe.jsonl hl/cjl_mode.jsonl $(ls hl/gtb_html.jsonl 2>/dev/null) > hl/gr3_alle.jsonl
 python3 -c "
 import json
 I=set(json.load(open('hl/alle_gr_ids.json')))

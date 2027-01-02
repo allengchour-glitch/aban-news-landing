@@ -63,7 +63,7 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/prisma-racer.css?v=71ac9b805c7d">
-<script src="/js/arcade.js?v=7fe4adfb03ea"></script>
+<script src="/js/arcade.js?v=537aaaa11c37"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 <script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
 <script src="/js/arcade-licht.js?v=225baa9c3d1d"></script>
@@ -74,6 +74,7 @@ canvas{display:block}
 <link rel="stylesheet" href="/assets/arcade/einstieg.css?v=3453ee7d061d">
 <script defer src="/js/arcade-presence.js?v=f365e13f6322"></script>
 <script defer src="/js/arcade-chat.js?v=5db9e69e4240"></script>
+<script src="/js/arcade-rotation.js?v=e0a72d271fb0"></script>
 </head>
 <body>
 <div id="wrap"></div>
@@ -554,7 +555,7 @@ function renderBloom(){
 var actx=null,muted=false; try{muted=localStorage.getItem("nr_muted")==="1";}catch(e){}
 (function(){function _unlock(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=="running")actx.resume();}catch(e){}}["touchstart","pointerdown","mousedown","keydown"].forEach(function(ev){addEventListener(ev,_unlock,true);});})(); /* 🔊 Schwarm-3 P3: AudioContext in der 1. Nutzer-Geste entsperren (iOS-Autoplay) */
 function beep(f,d,t,v){if(muted)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=v||.05;o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(1e-4,actx.currentTime+(d||.1));o.stop(actx.currentTime+(d||.1));}catch(e){}}
-var MUS=new Audio("/audio/arcade/aban-19.mp3");MUS.loop=true;MUS.volume=0.3;MUS.preload="none";
+var MUS=new Audio();window.arcadeRotation(MUS,"/audio/arcade/aban-19.mp3");MUS.volume=0.3;MUS.preload="none";
 function musSync(){try{if(!muted&&running&&!paused)MUS.play().catch(function(){});else MUS.pause();}catch(e){}}
 var muteBtn=document.getElementById("muteBtn");
 function applyMute(){muteBtn.textContent=muted?"🔇":"🔊";try{localStorage.setItem("nr_muted",muted?"1":"0");}catch(e){}musSync();}

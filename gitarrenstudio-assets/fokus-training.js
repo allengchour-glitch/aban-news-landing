@@ -11,10 +11,18 @@ window.FokusTraining=(()=>{
    return [nr,m-offen[nr]];
  };
  const abstand=['Prime','Kleine Sekunde','Grosse Sekunde','Kleine Terz','Grosse Terz','Quarte','Tritonus','Quinte','Kleine Sexte','Grosse Sexte','Kleine Septime','Grosse Septime','Oktave'];
- const aus=a=>a[Math.floor(Math.random()*a.length)];
+ // Pro Runde genügt ein Startwert, um auf dem anderen Gerät dieselben
+ // Tonpaare und dieselbe Reihenfolge wiederzugeben.
+ let zufall=Math.random;
+ function fortsetzen(e,start){
+   let x=start;
+   zufall=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296};
+   try{return e.erstellen()}finally{zufall=Math.random}
+ }
+ const aus=a=>a[Math.floor(zufall()*a.length)];
  function mischen(a){
    const b=a.slice();
-   for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+   for(let i=b.length-1;i>0;i--){const j=Math.floor(zufall()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
    return b;
  }
  const einzeln=(folge,step=.74)=>folge.map((g,i)=>({griff:[g],zeit:i*step,bis:i*step+step*.95,pegel:.88}));
@@ -117,5 +125,5 @@ window.FokusTraining=(()=>{
      return {frage:name(ton(g))+' · '+ort(g),detail:tipp,position:g,klang:einzeln([g],1.2)};
    }),['Tonleiter','Skala','Solo','Wechselschlag']);
  }
- return {liste,name,ton,ort,stamm,einzeln};
+ return {liste,name,ton,ort,stamm,einzeln,fortsetzen};
 })();

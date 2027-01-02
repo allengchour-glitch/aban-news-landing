@@ -1,0 +1,10 @@
+// Artikel für bestimmte Suchwörter nach vorn holen (Shopify-Feld «Search product boosts»): node hl/suchschub.mjs plan.json (LIVE=1, ZURUECK=1 stellt den alten Stand her)
+// plan: {"suchwort":["handle",…]}  Vorhandene Wörter bleiben. Sicherung suchschub-vorher.jsonl
+import {g} from '../../tk/g.mjs';import fs from 'fs';const LIVE=process.env.LIVE==='1',ZU=process.env.ZURUECK==='1',P=JSON.parse(fs.readFileSync(process.argv[2])),M={},NS='shopify--discovery--product_search_boost';
+const S=`mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){userErrors{message}}}`,D=`mutation($m:[MetafieldIdentifierInput!]!){metafieldsDelete(metafields:$m){userErrors{message}}}`;
+if(ZU){const V={};for(const l of fs.readFileSync('suchschub-vorher.jsonl','utf8').split('\n').filter(Boolean)){const d=JSON.parse(l);if(!(d.h in V))V[d.h]=d}for(const d of Object.values(V)){const r=d.alt?await g(S,{m:[{ownerId:d.id,namespace:NS,key:'queries',type:'list.single_line_text_field',value:d.alt}]}):await g(D,{m:[{ownerId:d.id,namespace:NS,key:'queries'}]});console.log(d.h,JSON.stringify(r).slice(0,90))}process.exit()}
+for(const [q,H] of Object.entries(P))for(const h of H)(M[h]??=new Set()).add(q);const st={ok:0,gleich:0,fehlt:0,fehler:0};
+for(const [h,W] of Object.entries(M)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id title status m:metafield(namespace:"shopify--discovery--product_search_boost",key:"queries"){value}}}',{h});if(!p||p.status!=='ACTIVE'){st.fehlt++;console.log('fehlt',h);continue}
+const A=p.m?JSON.parse(p.m.value):[],N=[...new Set([...A,...W])];if(N.length===A.length){st.gleich++;continue}if(!LIVE){console.log(p.title.slice(0,50),'|',N.join(', '));st.ok++;continue}
+fs.appendFileSync('suchschub-vorher.jsonl',JSON.stringify({h,id:p.id,alt:p.m?.value||null,z:new Date().toISOString()})+'\n');const r=(await g(S,{m:[{ownerId:p.id,namespace:NS,key:'queries',type:'list.single_line_text_field',value:JSON.stringify(N)}]})).metafieldsSet;if(r.userErrors.length){st.fehler++;console.log(h,r.userErrors[0].message)}else st.ok++}
+console.log(JSON.stringify(st))

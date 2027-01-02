@@ -1,0 +1,5 @@
+// Angaben zu Artikeln für den Doppel-Abgleich: node hl/dopinfo.mjs handles.json aus.json
+import {g} from '../../tk/g.mjs';import fs from 'fs';const H=JSON.parse(fs.readFileSync(process.argv[2])),O={};let n=0;
+await Promise.all([0,1,2,3].map(async()=>{while(n<H.length){const h=H[n++];const {p}=await g('query($h:String!){p:productByHandle(handle:$h){id title status tags productType createdAt totalInventory r:metafield(namespace:"reviews",key:"rating_count"){value} options{name optionValues{name}} media(first:24){nodes{... on MediaImage{image{url}}}} variants(first:100){nodes{sku price availableForSale}}}}',{h});if(!p){O[h]=null;continue}
+O[h]={id:p.id,t:p.title,s:p.status,tags:p.tags,ty:p.productType,c:p.createdAt,r:+(p.r?.value||0),o:p.options.map(o=>[o.name,o.optionValues.map(v=>v.name)]),m:p.media.nodes.map(m=>m.image?.url).filter(Boolean),v:p.variants.nodes.map(v=>[v.sku,+v.price,v.availableForSale])}}}));
+fs.writeFileSync(process.argv[3],JSON.stringify(O));console.log(Object.keys(O).length)

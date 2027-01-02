@@ -1,4 +1,4 @@
-import {spielMusik} from '../spiel-musik.mjs?v=3839fb57698e';
+import {spielMusik} from '../spiel-musik.mjs?v=780824a19a5c';
 import {bilder,woerter} from './bilder.mjs?v=1';
 const $=id=>document.getElementById(id),blatt=document.querySelector('canvas'),stift=blatt.getContext('2d');
 // Die ersten sieben Nummern bleiben für frühere App-Versionen reserviert.

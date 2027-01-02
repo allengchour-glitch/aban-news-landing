@@ -1,0 +1,7 @@
+/* Die Höhe kommt vom Griffbrett. Die ruhende Tabulatur bleibt als Rückfall
+   im gleichen Raster, falls eine Seite keine laufenden Noten anfordert. */
+#fSaiten .dlAktiv > .dsStrich{visibility:hidden}
+#fSaiten #fLauf{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  background:#faf7ed;border-radius:inherit;pointer-events:none;
+}

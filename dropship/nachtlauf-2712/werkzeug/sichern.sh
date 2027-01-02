@@ -304,5 +304,39 @@ mkdir -p $Z/werkzeug/bildmodell; cp ../bildmodell/skripte/titelsicht.py ../bildm
 for f in mk_sa mk_mo gt_sa gt_mo kf_sa kf_mo hh_sa cx_sa cx_mo ts1_ti ts1_eb ts1_fl ts2_eb ts3_ti em_eins ma_sa ma_mo; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
 for f in genus_regeln mk_regeln mg_umplan2 mg_kat hl_tag; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
 gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 17:30 Zuerich: besuchte Kategorien von Hand, Agenden 2027, Schmuck richtig einsortiert, restliche Titelfotos
+mkdir -p $Z/werkzeug/kategorie; cp hl/katkopf.mjs hl/katkopf2.mjs hl/kataktiv.mjs hl/katentw.mjs hl/katganz.mjs hl/vorn.mjs hl/katseo.mjs hl/katinfo.mjs hl/runde.py hl/schmuckklasse.py hl/titelfang.py hl/umziel.mjs $Z/werkzeug/kategorie/
+cp hl/em_plan.py hl/tw_blatt.py hl/tw_ja.py $Z/werkzeug/auswahl/; cp ../bildmodell/skripte/titelwahl.py $Z/werkzeug/bildmodell/
+for f in twt1_ti twu1_ti tws1_ti twk1_ti twk2_ti twr1_ti tw1_ti tw2_ti tw3_ti tw4_ti tw5_ti tw6_ti twn1_ti twr_eb tx1_eb tx2_eb em_zwei em12_ja em12_ti db_sa db_mo ma_fl cx_eb lpn_sa lpn_mo tf_kl ks_sa ks_mo ks_opt sk_tags sk_opt sk_sa sk_mo sk_kl sk_eb x3_mo x4_sa x4_eb x7_fl x7_op x9_sa x9_op x10_eb x12_mo x12_eb k6_eb k6_tg k7_eb k8_eb k8_tg k8_kl k9_eb k9_tg ka_eb ka_tg kb_eb ag_sa ag2_sa tp_op kp_seo kp_tg fz_sa; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 18:20 Zuerich: restliche besuchte Kategorien, Stoffe mit Laenge, Groessentabellen, Titelfoto gegen erste Ausfuehrung, Shop-Suche
+cp hl/wpruef.mjs hl/nw_bau.py hl/dz_bau.py hl/stoff_bau.py hl/dopinfo.mjs hl/dopfoto.py fotozu.mjs modetext.mjs sachtext.mjs $Z/werkzeug/auswahl/
+cp hl/eugr.py hl/eubau.py hl/grlauf.sh hl/gr_runde.sh $Z/werkzeug/groessentabelle/
+cp ../bildmodell/skripte/ungleich.py ../bildmodell/skripte/doppelt.py ../bildmodell/skripte/titelwahl.py $Z/werkzeug/bildmodell/
+mkdir -p $Z/werkzeug/suche; cp hl/shopsuche.mjs hl/suchschub.mjs $Z/werkzeug/suche/
+for f in kc_eb kc_tg kc_kl kc_sa kc_mo kd_eb kd_tg kd_sa kd_mo ke_mo ke_sa ke_eb ke_tg er_sa er_eb stoff_sa nw_sa nw_mo nw2_tg nw2_eb ug_mo ug_sa ug_eb x8_sa x8_mo x8_eb x8_tg x9b_sa x9b_mo x9b_eb x9b_tg dn_sa dn_mo dz_sa dz_mo dz_op f8_mo f8_sa bw1_sa wpruef_op nach_mo kb2_tg; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 19:15 Zuerich: Shop-Suche mit Schweizer Woertern, Kategorietexte, falsche Namen ueber aehnliche Fotos
+cp hl/shopsuche.mjs hl/suchschub.mjs hl/suchseite.cjs hl/kandidat.py $Z/werkzeug/suche/
+cp hl/kattext.mjs hl/kattextneu.mjs hl/katseo.mjs hl/vonhand.mjs hl/leerkat.mjs hl/leerkat2.mjs hl/kolpub.mjs $Z/werkzeug/kategorie/
+cp modetext.mjs sachtext.mjs hl/hblatt.py hl/roh.mjs hl/mfdef.mjs hl/nn_bau.py hl/nn2_bau.py $Z/werkzeug/auswahl/
+cp ../bildmodell/skripte/namenachbar.py ../bildmodell/skripte/namenachbar2.py ../bildmodell/skripte/namenachbar3.py ../bildmodell/skripte/ohrmann.py $Z/werkzeug/bildmodell/
+for f in ss1 ss2 kb2_tg ch_sa ch_mo ch_mo2 ch_mo3 ch_kf ch_kf2 ch_tg ch_ty ch_gk ch_eb ch_kat kt_neu kt_seo mi_tg leer_kf leer_kf2 nn_sa nn_mo nn_on nn_tg nn_gk nn_eb nn2_sa nn2_mo nn2_tg nn2_gk nn2_eb; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+for f in um_neu_plan3 nn_um_plan2 nn2_um_plan2; do [ -f hl/$f.json ] && gzip -9 -n -c hl/$f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 20:00 Zuerich: dritter Durchgang der Namen, Fasnacht, technische Sammlungen
+cp hl/nn_info.py hl/nn3_bau.py hl/nn3_lese.mjs $Z/werkzeug/auswahl/
+cp hl/katerste.mjs hl/fasnkat.mjs hl/poolkat.mjs hl/poolneu.mjs hl/themelesen.mjs hl/themekopie.mjs hl/vorschau.cjs hl/startlinks.cjs $Z/werkzeug/kategorie/
+for f in nn3_sa nn3_mo nn3_kf nn3_kf2 nn3_tg nn3_gk nn3_eb nn3_on; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 20:45 Zuerich: Uhren, falsche Mengen
+mkdir -p $Z/werkzeug/wahrheit; cp hl/mengenpruef.py hl/mengenpruef2.py $Z/werkzeug/wahrheit/; cp hl/nn4_bau.py $Z/werkzeug/auswahl/
+for f in nn4_sa nn4_mo nn4_kf nn4_tg nn4_gk nn4_gk2 mg_mo2 mg_sa2 mg_kf2 mg_kf3 mg2_tg mg2_gk mg3_mo mg3_on mg3_tg mg3_gk mg4_sa mg4_on mg4_kf; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
+# Ergaenzung 02.01. gegen 21:00 Zuerich: deutsche Kleidernamen, Suchwoerter als Schlagwort, Merkmale am Foto
+mkdir -p $Z/werkzeug/namen $Z/werkzeug/bildmodell; cp hl/denglisch.py hl/denglisch2.py $Z/werkzeug/namen/; cp ../bildmodell/skripte/schulter.py ../bildmodell/skripte/merkmal.py $Z/werkzeug/bildmodell/
+cp hl/mk1_bau.py hl/sf_txt.py $Z/werkzeug/auswahl/
+for f in deng_kf deng4_kf deng_tg wt_test wt_2 sf_mo sf_kf2 wid_kf wid_mo mk1_mo; do [ -f $f.json ] && gzip -9 -n -c $f.json > $Z/listen/$f.json.gz; done
+gzip -9 -n -c hl/neue_namen.json > $Z/listen/neue_namen.json.gz
 # Zum Schluss: Begründungen aus allen Listen und Sicherungen nehmen (öffentliches Repo)
 cp grundweg.py $Z/werkzeug/; python3 grundweg.py $Z

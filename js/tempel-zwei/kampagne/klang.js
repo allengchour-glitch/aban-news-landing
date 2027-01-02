@@ -8,7 +8,7 @@
   /* leiser: die Musik weicht grossen Ereignissen aus */
   var WEICH = { win: 4.2, besiegt: 3, gongs: 2.4, dampf: 2.2, seal: 1.6, gong: 1.2, hit: 1.4 };
   var LAUT = { push: 0.8, tick: 0.7, wurf: 0.9, seal: 0.9, dampf: 0.85, blick: 0.75 };
-  function hol(n) { return fetch(n === "thema" ? "/audio/arcade/aban-10.mp3" : "/audio/tempel/" + n + ".mp3" + V).then(function (r) { if (!r.ok) throw Error(n); return r.arrayBuffer(); }); }
+  function hol(n) { return fetch(n === "thema" ? "/audio/arcade/aban-10-mix.mp3" : "/audio/tempel/" + n + ".mp3" + V).then(function (r) { if (!r.ok) throw Error(n); return r.arrayBuffer(); }); }
   function entpacke(b) { return new Promise(function (ja, nein) { var p = ac.decodeAudioData(b, ja, nein); if (p && p.catch) p.catch(nein); }); }
   function vorladen() { return roh = roh || hol("effekte").catch(function () { roh = null; return null; }); }
   function start() {

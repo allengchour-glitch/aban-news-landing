@@ -1,0 +1,188 @@
+/* Startkarte und laufende persönliche Stunde */
+#fokus #fEigene,#fokus #fPersZu,#fokus #fGeist{display:none}
+#fokus.fEinstieg:not(.einzeln) #fEigene{
+ display:flex;gap:1px;align-items:stretch;padding:4px;background:#183f35;color:var(--papier);border-radius:16px;
+ min-width:0
+}
+#fokus #fEigene button{border-radius:12px;min-width:0;min-height:44px}
+#fokus #fMeine{padding:6px 8px;flex:1;display:grid;grid-template-columns:auto 1fr;gap:1px 11px;justify-items:start;background:transparent;text-align:left}
+#fokus #fMeine svg{grid-row:1/3;padding:7px;width:34px;height:34px;color:#15362e;background:var(--mint);border-radius:100%}
+#fokus #fMeine span{color:#fff;font-size:16px;font-weight:800;line-height:1.16}
+#fokus #fMeine small{font-size:12px;font-weight:580;line-height:1.3;color:#abe2d0}
+#fokus #fPlanen{padding:0 14px;font-size:13px;font-weight:760;color:var(--papier);background:#31574d}
+#fokus #fEigene button:hover{background:#356653}
+#fokus #fZeit{display:flex;gap:15px;align-items:center;justify-content:space-between}
+#fokus #fTeile{display:flex;flex:auto;gap:5px}
+#fokus #fTeile button{min-width:20px;min-height:34px;background:transparent;padding:0;flex:1}
+#fokus #fTeile button:before{content:'';display:block;border-radius:6px;height:6px;width:100%;background:#3d5b52}
+#fokus #fTeile button.vorher:before{background:#89dec6}
+#fokus #fTeile button[aria-current=true]:before{background:#ffbf78}
+#fokus #fTeile button:hover:before{background:#fff}
+#fokus #fDauer{font:740 15px/1 Manrope,system-ui;font-variant-numeric:tabular-nums;background:#253f37;color:#fff6df;min-height:37px;padding:0 12px;gap:4px;border-radius:12px}
+#fokus #fDauer svg{width:17px;stroke-width:2px}
+#fokus.fPersAn #fPult :is(#fWege,#fTabKurs,#fStimmen,#fEinfach,.fTasten,#fLangsam,#fZupfHinweis,#fForm,#fEigene){display:none}
+#fokus.fPersAn:not([hidden]) #fPult{
+ background:#142c25;color:var(--papier);display:flex;flex-direction:column;align-items:stretch;
+ padding:clamp(17px,2vw,31px);border-radius:22px;gap:12px;box-shadow:inset 0 0 0 1px #2a493d
+}
+#fokus.fPersAn #fPult>*{flex:none}
+#fokus.fPersAn #fPult #fAktion{margin:4px 0 14px;text-align:left;text-shadow:none}
+#fokus.fPersAn #fPult #fAktion #fText{margin:10px 0 0;min-height:0;color:#d5e4de}
+#fokus.fPersAn #fPult #fLektion{font-size:14px}
+#fokus.fPersAn #fPult #fTitel{font:500 clamp(32px,3.3vw,55px)/1.12 Georgia,serif;letter-spacing:-.045em}
+#fokus #fStundentasten,#fokus #fOhren{display:flex;gap:6px}
+#fokus #fStundentasten button,#fokus #fOhren button{border-radius:13px;background:#2c493e;min-height:50px;padding:0 12px;font-weight:770;font-size:14px;white-space:nowrap}
+#fokus #fStundentasten #fPersLos{flex:auto;background:var(--mint);color:#12382a;font-size:16px}
+#fokus #fStundentasten #fPersLos svg{fill:currentColor;stroke:none;width:15px;flex:none}
+#fokus #fStundentasten #fPersWeiter,#fokus #fStundentasten #fPersNochmal{padding:0;width:44px;min-width:41px}
+#fokus #fStundentasten #fPersWeiter svg{fill:currentColor;stroke:none}
+#fokus #fStundentasten button:hover,#fokus #fOhren button:hover{background:#ffdaa3;color:#132c23}
+#fokus.fPersAn #fFuss{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;border-top:1px solid #355246;padding-top:9px}
+#fokus.fPersAn #fFuss :is(#fPersZu,#fGeist,#fMikro){display:flex;min-height:38px;font-size:13px;line-height:1.17;letter-spacing:-.01em;white-space:normal;margin:0;padding:0 8px;background:#1d392f;border-radius:11px}
+#fokus.fPersAn #fFuss #fGeist[aria-pressed=true]{color:#b9e8ff;background:#214a51}
+#fokus.fPersAn #fFuss #fMikro{font-size:0;padding:0 10px;gap:6px}
+#fokus.fPersAn #fFuss #fMikro span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#fokus.fPersAn #fFuss #fMikro:after{content:'Mikro aus';font-size:13px}
+#fokus.fPersAn #fFuss #fMikro[aria-pressed=true]:after{content:'Mit Mikro'}
+#fokus.fPersAn #fFuss #fMikro.aktiv:after{content:'Mikro an'}
+#fokus.fPersAn.fFrei #fFuss #fMikro{display:none}
+#fokus #fOhrschutz{z-index:1;grid-area:2/1/4/2;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+ background:radial-gradient(ellipse at 50% 38%,#225343,#102820 78%);color:var(--papier)}
+#fokus #fOhrschutz strong{font:500 clamp(28px,4vw,45px)/1.15 Georgia,serif}
+#fokus #fOhrschutz svg{width:54px;height:54px;color:var(--honig)}
+#fokus.fBlind #fBild,#fokus.fBlind #fSaiten,#fokus.fBlind #fTitel{visibility:hidden}
+#fokus #fOhren button{flex:1}
+#fokus #fOhren #fAufloesen{color:#142e22;background:var(--honig)}
+#fokus #fPlanForm{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px;margin-top:8px}
+#fokus #fPlanForm label{display:grid;gap:5px;min-width:0;font-size:14px;color:#c0dbcf}
+#fokus #fPlanForm :is(label:last-of-type,p,button){grid-column:1/-1}
+#fokus #fPlanForm select{height:50px;min-width:0;width:100%;color:#fff;background:#203f34;border:1px solid #426556;padding:0 9px;border-radius:12px;font:650 16px Manrope,system-ui}
+#fokus #fPlanForm #fPlanLos{text-align:center;justify-content:center;color:var(--tinte);background:var(--mint);font-size:17px}
+@media(max-width:1100px){
+ #fokus #fStundentasten button,#fokus #fOhren button{min-height:44px;font-size:13px;padding:0 8px}
+ #fokus #fStundentasten #fPersLos{font-size:14px;gap:6px}
+ #fokus.fPersAn #fFuss :is(#fPersZu,#fGeist,#fMikro){font-size:12px;padding-inline:6px}
+}
+@media(max-width:929px) and (min-height:531px),(max-width:620px){
+ #fokus.fPersAn:not([hidden]) #fPult{padding:5px 11px 7px;gap:5px;max-height:clamp(221px,32dvh,270px);border-radius:16px}
+ #fokus.fPersAn #fPult #fAktion{margin:0 0 4px}
+ #fokus.fPersAn #fPult #fAktion #fText{font-size:13px;margin:4px 0 0;line-height:1.28}
+ #fokus.fPersAn #fPult #fAktion #fTitel{font:750 21px/1.14 Manrope,system-ui;letter-spacing:-.03em}
+ #fokus.fPersAn #fPult #fAktion #fLektion{font-size:12px}
+ #fokus #fDauer{min-height:34px;font-size:14px}
+ #fokus.saitenAn.fEinstieg #fEigene{order:-1}
+ #fokus.saitenAn.fEinstieg #fPult{max-height:clamp(205px,32dvh,280px)}
+ #fokus.saitenAn.fEinstieg #fEigene{padding:0;background:#24463c}
+ #fokus.saitenAn.fEinstieg #fMeine{padding-block:4px}
+ #fokus.saitenAn.fEinstieg #fMeine svg{width:28px;height:28px}
+ #fokus.saitenAn.fEinstieg #fMeine span{font-size:14px}
+ #fokus.fPersAn #fPult #fFuss{gap:3px;flex-wrap:nowrap;justify-content:space-between}
+ #fokus.fPersAn #fPult #fFuss #fMikro{min-height:38px}
+}
+@media(max-width:380px),(max-height:530px){
+ #fokus.fPersAn #fPult #fFuss :is(#fGeist,#fPersZu,#fMikro),#fokus.fPersAn #fFuss #fMikro:after,#fokus.fPersAn #fFuss #fMikro[aria-pressed=true]:after{font-size:11px;padding-inline:4px}
+ #fokus #fStundentasten #fPersLos svg{display:none}
+ #fokus #fStundentasten #fPersLos{font-size:13px}
+ #fokus #fStundentasten button{padding-inline:6px}
+ #fokus #fMeine{gap:0 7px}
+ #fokus #fMeine span{font-size:14px}
+}
+@media(max-height:530px) and (min-width:621px){
+ #fokus.fPersAn:not([hidden]) #fPult{padding:8px;gap:4px}
+ #fokus.fPersAn #fPult #fAktion{margin-bottom:3px}
+ #fokus.fPersAn #fPult #fTitel{font:750 20px/1.16 Manrope,system-ui}
+ #fokus.fPersAn #fPult #fAktion #fText{font-size:13px;line-height:1.27;margin-top:3px}
+ #fokus.fPersAn #fFuss{gap:3px;margin:0;padding:0}
+ #fokus #fOhrschutz{grid-area:2/1/3/2}
+}
+#fokus.fPersAn:not([hidden]) #fPult #fFuss #fTabKurs{display:none}
+#fokus #fTeile button{border:0;box-shadow:none;border-radius:0}
+#fokus #fTeile button:before{height:5px}
+#fokus.fPersAn #fPult #fFuss #fPersZu{white-space:nowrap}
+#fokus.fPersAn #fPult #fFuss #fMikro{white-space:nowrap}
+#fokus.fPersAn #fPult #fFuss #fMikro:after{padding:0}
+@media(max-width:620px) and (max-height:720px){
+ #fokus.fPersAn.saitenAn{grid-template-rows:auto minmax(32px,1fr) clamp(188px,37dvh,260px) auto;gap:5px;padding-block:5px}
+ #fokus.fPersAn:not([hidden]) #fPult{padding:4px 7px 6px;gap:3px;max-height:clamp(188px,39dvh,248px)}
+ #fokus.fPersAn #fPult #fAktion #fText{font-size:12px;line-height:1.2}
+ #fokus.fPersAn #fPult #fAktion #fTitel{font-size:18px}
+ #fokus.fPersAn #fPult #fAktion #fLektion{font-size:11px}
+ #fokus.fPersAn #fPult #fFuss button{min-height:34px}
+ #fokus #fDauer,#fokus #fTeile button{min-height:30px}
+ #fokus.saitenAn #fSaiten .dsSpiel{gap:3px}
+}
+#fokus #fEigene #fBandFrei{font-size:13px;line-height:1.2;padding:0 10px;color:#ffe4b7;max-width:76px;white-space:normal;background:transparent;border:0}
+#fokus #fEigene #fBandFrei:hover{background:#31574d}
+#fokus #fTeile button{flex-direction:column;gap:4px;font-size:11px;font-weight:630;color:#a1b9af;min-width:0;letter-spacing:-.02em}
+#fokus #fTeile button[aria-current=true]{color:#ffcb8f}
+#fokus.fPersAn.fDuett #fPult #fFuss #fMikro{display:none}
+@media(max-width:375px),(max-height:530px){
+ #fokus #fEigene #fBandFrei{padding:0 5px;font-size:12px;max-width:60px}
+ #fokus #fEigene #fMeine span{font-size:13px}
+ #fokus #fEigene #fMeine small{font-size:11px}
+ #fokus #fPlanen{font-size:12px;padding-inline:6px}
+ #fokus #fZeit{gap:7px}
+ #fokus #fTeile button{font-size:10px}
+}
+
+/* Klarer Bezug zwischen Finger und Saite, ohne die Kuppe zu verdecken. */
+#fokus #fFinger{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;color:#a5f0d8;fill:currentColor;stroke:none}
+#fokus #fFinger.aus,#fokus #fBild:has(#fModell:not([hidden])) #fFinger{display:none}
+#fokus #fFinger g.aktiv{color:#ffcb76}
+#fokus #fFinger line{stroke:currentColor;stroke-width:1.6}
+#fokus #fFinger circle{stroke:#123329;stroke-width:1.2}
+#fokus #fFinger text{text-anchor:middle;fill:#102822;font-family:Manrope,system-ui,sans-serif;font-weight:850}
+#fokus #fSprachquelle:not(:empty){color:var(--mint);font-weight:760}
+
+/* Ein Song, ein durchgehender Zeitstrahl. */
+#fInhalt #fLieder{flex:1 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#fInhalt #fLieder h3{margin:10px 0 0;font:500 25px/1.1 Georgia,serif}
+#fInhalt #fLieder p{margin:0 0 8px;line-height:1.45;color:#bfdbd3}
+#fInhalt #fLieder button{display:grid;width:100%;align-items:center;grid-template-columns:auto 1fr auto;gap:3px 12px;padding:11px 12px;background:#203831;color:#f7faf6}
+#fInhalt #fLieder button:hover{background:#2e5045}
+#fLieder button span{grid-row:1/3;display:grid;place-items:center;background:#a4edd8;color:#0b261e;width:34px;height:34px;border-radius:50%;font:15px/1 system-ui}
+#fLieder button span:before{content:"";border-block:6px solid transparent;border-left:9px solid currentColor;margin-left:2px}
+#fLieder button strong{font-size:16px;line-height:1.19;letter-spacing:-.025em}
+#fLieder button small{grid-column:2;line-height:1.35;font-size:12px;font-weight:550;color:#bcd2ca}
+#fLieder button time{grid-column:3;grid-row:1/3;font:720 14px Manrope,system-ui;color:#b9e9d8}
+#fokus.fKonzertAn #fPult>:not(#fKonzert,#fHinweis){display:none}
+#fokus.fKonzertAn #fPult{display:block;background:#142d25;color:#fffaf0;box-shadow:inset 0 0 0 1px #29483e;border-radius:18px;padding:22px;max-height:100%}
+#fKonzert{font-variant-numeric:tabular-nums;text-align:left;text-shadow:none}
+#fKonzert :is(.fkOben,.fkStand,.fkPlayer){display:flex;align-items:center;justify-content:space-between;gap:6px}
+#fKonzert #fSongTeil{font-size:14px;font-weight:690;color:#96e7cd}
+#fKonzert #fSongTitel{color:#fff9ee;letter-spacing:-.04em;font:500 clamp(28px,3.3vw,46px)/1.06 Georgia,serif;margin:11px 0 25px}
+#fKonzert .fkStand{font-size:14px;color:#d6e8df;font-weight:700}
+#fKonzert #fSongPosition{width:100%;height:35px;accent-color:#f6c47e;cursor:pointer;margin:0 0 10px;padding:0}
+#fKonzert .fkPlayer :is(button,select){border:0;border-radius:12px;min-width:0;background:#2c493e;color:#eefbf6;font:730 14px/1.14 Manrope,system-ui;padding:9px 11px;min-height:47px}
+#fKonzert #fSongLos{flex:1;background:var(--mint);color:#112f27;gap:8px}
+#fKonzert #fSongLos svg{fill:currentColor;stroke:none;flex:none;width:14px}
+#fKonzert #fMelodie,#fKonzert #fSongListe{background:none;min-height:38px;padding:0 4px;font:700 14px/1.2 Manrope,system-ui;color:#bbe1d4}
+#fKonzert #fMelodie{margin-top:9px;gap:8px}
+#fKonzert #fMelodie:before{content:'';width:24px;height:14px;border-radius:15px;background:radial-gradient(circle at 7px,#eefaf3 4px,transparent 5px) #435d55}
+#fKonzert #fMelodie[aria-pressed=true]:before{background:radial-gradient(circle at 17px,#1b322b 4px,transparent 5px) var(--mint)}
+@media(max-width:929px),(max-height:575px){
+ #fokus.saitenAn.fKonzertAn #fPult{padding:4px 12px;max-height:245px}
+ #fKonzert #fSongTitel{margin:0 0 7px;font-size:25px}
+ #fKonzert #fSongPosition{height:30px;margin:0}
+ #fKonzert #fMelodie{margin:0}
+ #fKonzert #fSongTeil,#fKonzert .fkStand,#fKonzert #fSongListe,#fKonzert #fMelodie{font-size:12px}
+ #fKonzert .fkPlayer :is(button,select){padding:6px 8px;min-height:43px;font-size:13px}
+}
+@media(max-width:357px){
+ #fKonzert #fSongLos svg{display:none}
+ #fKonzert .fkPlayer :is(button,select){font-size:12px;padding-inline:5px}
+}
+
+#fokus #fSongMp3{font-size:13px;color:var(--mint);display:inline-flex;min-height:38px;align-items:center;float:right;margin-top:9px;padding:0 6px}
+#fokus #fSongMp3[hidden]{display:none}
+@media(max-width:929px),(max-height:575px){
+ #fokus #fSongMp3{margin-top:0;font-size:12px}
+}
+@media(max-width:620px) and (max-height:650px){
+ #fokus.fKonzertAn #fSongTitel{font-size:20px;margin:0 0 2px}
+ #fokus.fKonzertAn #fSongListe,#fokus.fKonzertAn #fMelodie,#fokus.fKonzertAn #fSongMp3{min-height:32px}
+ #fokus.saitenAn.fKonzertAn #fPult{padding:2px 8px}
+}
+
+#fokus #fBild #fHandWahl{position:absolute;right:7px;bottom:7px;z-index:2;pointer-events:auto;background:#0a1718da;color:#edfff8;border:1px solid #d7fff238;border-radius:20px;font-size:12px;min-height:34px;padding:5px 12px}
+#fokus #fBild:has(#fModell:not([hidden])) #fHandWahl{display:none}

@@ -158,7 +158,38 @@
       function tribuene(s, se, reihen, breit) { St.ort(s, se * (St.bei(St.b, s) + weite + 2.6), o4); if (A.abstand(o4[0], o4[2]) < 1.5) return; var h = o4[3], bb = W.bau(), y = o4[1]; for (var k = 0; k < reihen; k++) { bb.rein(W.kiste(breit, 1.1 + k * 1.1, 1.7, 0.08), k % 2 ? F.zaun[1] : F.zaun[0], [0, (1.1 + k * 1.1) / 2 - 0.2, -k * 1.65]); for (n = 0; n < breit / 1.15 - 1; n++) if (R() < 0.86) plaetze.push([s, se, 0.7 + (n + 0.5) * 1.15 - breit / 2, k, h, o4[0], y, o4[2]]); } bb.rein(W.kiste(breit + 1, 0.25, reihen * 1.7 + 1.4, 0.1), F.zaun[0], [0, reihen * 1.1 + 4.2, -reihen * 0.8], [0.12, 0, 0]); [-1, 1].forEach(function (x) { bb.rein(W.kiste(0.3, reihen * 1.1 + 4.4, 0.3, 0.08), "#5a4a80", [x * breit / 2, (reihen * 1.1 + 4) / 2, -reihen * 1.6]); }); lege(bb.fertig(), o4[0], y, o4[2], -h + (se > 0 ? -PI / 2 : PI / 2), 1, s); }
       if (!offen) { tribuene(14, -1, 4, 24); tribuene(16, 1, 3, 20); tribuene(L - 26, -1, 3, 20); St.dinge.forEach(function (d) { if (d.a === "rampe") { tribuene(d.s + 30, -1, 3, 16); tribuene(d.s + 30, 1, 3, 16); } }); }
       if (!plaetze.length) return; var m = new T.InstancedMesh(geo, W.stoff({ rand: 0.4, tusche: 0 }), plaetze.length), c = new T.Color(); m.frustumCulled = false; plaetze.forEach(function (p, i) { m.setColorAt(i, c.set(f[M.floor(R() * 6)])); }); g.add(m); var e = new T.Euler(), q = new T.Quaternion(), po = new T.Vector3(), sk = new T.Vector3(1.15, 1.15, 1.15);
-      leben.push(function (dt, t, kam) { for (var i = 0; i < plaetze.length; i++) { var p = plaetze[i]; if (kam && M.hypot(p[5] - kam.x, p[7] - kam.z) > 150 && t > 0.5) continue; var w = -p[4] + (p[1] > 0 ? -PI / 2 : PI / 2), x = p[2], z = -p[3] * 1.65, hu = M.abs(S(t * (5 + i % 4 * 0.6) + i * 1.7)) * 0.42 * (A.jubel || 0.6); m.setMatrixAt(i, mat.compose(po.set(p[5] + C(w) * x + S(w) * z, p[6] + 0.9 + p[3] * 1.1 + hu, p[7] - S(w) * x + C(w) * z), q.setFromEuler(e.set(0, w, S(t * 6 + i) * 0.1)), sk)); } m.instanceMatrix.needsUpdate = true; });
+      // Plätze einmal in Weltkoordinaten umrechnen. Farbe und Jubelphase
+      // hängen weiter am ursprünglichen Sitz, auch nach einem Kameraschwenk.
+      var sicht = new T.Frustum(), vp = new T.Matrix4(), kugel = new T.Sphere();
+      var farben = m.instanceColor.array.slice(), sitze = new Int32Array(plaetze.length).fill(-1);
+      m.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      m.instanceColor.setUsage(T.DynamicDrawUsage);
+      plaetze.forEach(function (p) {
+        var w = -p[4] + (p[1] > 0 ? -PI / 2 : PI / 2), x = p[2], z = -p[3] * 1.65;
+        p.wx = p[5] + C(w) * x + S(w) * z; p.wy = p[6] + .9 + p[3] * 1.1;
+        p.wz = p[7] - S(w) * x + C(w) * z; p.w = w;
+      });
+      leben.push(function (dt, t, kam, kamera) {
+        if (kamera) sicht.setFromProjectionMatrix(vp.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse));
+        var anzahl = 0, neu = false;
+        // Einschließlich Arme, Neigung und Sprunghöhe am Bildrand.
+        kugel.radius = 2.5 + .42 * Math.abs(A.jubel || .6);
+        for (var i = 0; i < plaetze.length; i++) {
+          var p = plaetze[i];
+          kugel.center.set(p.wx, p.wy, p.wz);
+          if (kamera && !sicht.intersectsSphere(kugel)) continue;
+          var hu = M.abs(S(t * (5 + i % 4 * .6) + i * 1.7)) * .42 * (A.jubel || .6);
+          m.setMatrixAt(anzahl, mat.compose(po.set(p.wx, p.wy + hu, p.wz), q.setFromEuler(e.set(0, p.w, S(t * 6 + i) * .1)), sk));
+          if (sitze[anzahl] !== i) {
+            sitze[anzahl] = i; neu = true;
+            m.instanceColor.setXYZ(anzahl, farben[i*3], farben[i*3+1], farben[i*3+2]);
+          }
+          anzahl++;
+        }
+        m.count = anzahl; m.visible = anzahl > 0;
+        if (anzahl) m.instanceMatrix.needsUpdate = true;
+        if (neu) m.instanceColor.needsUpdate = true;
+      });
     })();
     /* Startbogen mit Schachbrett und Ampel; Zwischenbögen als Tore aus Licht */
     (function () {
@@ -219,7 +250,7 @@
       var geo = new T.BufferGeometry(); geo.setAttribute("position", new T.BufferAttribute(V, 3)); geo.setAttribute("zu", new T.BufferAttribute(Q, 2)); var m = new T.Points(geo, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: art[3] ? T.AdditiveBlending : T.NormalBlending, uniforms: { t: U.t, f: { value: new T.Color(art[0]) }, fall: { value: art[1] }, gr: { value: art[2] }, px: { value: 700 } }, vertexShader: "attribute vec2 zu;uniform float t,fall,gr,px;varying float a;void main(){vec3 p=position+vec3(sin(t*(.4+zu.x)+zu.y*30.)*1.4+t*" + (nr === 5 ? "7." : ".6") + ",t*fall*(.6+zu.y*.8),cos(t*(.3+zu.y)+zu.x*20.)*1.4);vec3 b=vec3(70.,26.,70.);p=mod(p-cameraPosition+b*.5,b)-b*.5+cameraPosition;vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;a=smoothstep(35.,18.,-v.z)*(.5+.5*sin(t*(1.+zu.x*3.)+zu.y*40.)*" + (art[3] ? "1." : "0.") + "+" + (art[3] ? "0." : ".4") + ");gl_PointSize=clamp(gr*(.6+zu.x*.9)*px/max(1.,-v.z),1.,26.);}", fragmentShader: "uniform vec3 f;varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(f,a*smoothstep(.5,.15,d));}" })); m.frustumCulled = false; g.add(m); A.luft = m;
     })();
 
-    A.tick = function (dt, t, z, kam) { leben.forEach(function (f) { f(dt, t, kam); }); A.dingeTick(dt, t, z, kam); };
+    A.tick = function (dt, t, z, kam, kamera) { leben.forEach(function (f) { f(dt, t, kam, kamera); }); A.dingeTick(dt, t, z, kam); };
     A.weg = function () { scene.remove(g); var ge = []; g.traverse(function (o) { if (o.geometry) ge.push(o.geometry); if (o.isInstancedMesh && o.dispose) o.dispose(); }); ge.forEach(function (x) { x.dispose(); }); if (A.schrift) A.schrift.dispose(); };
     return A;
   };
