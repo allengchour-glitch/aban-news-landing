@@ -182,3 +182,46 @@ Genau die 7. Die Messung und die Korrektur passen zusammen.
 ergaben nicht genau die Objektzahl). Im Shop importiert eine andere Sitzung laufend; während
 eines Bulk-Laufs ändert sich der Katalog. Für eine Differenz von 7 ist das ohne Belang, für
 eine Vollzählung nicht: dort auf `vollstaendig: ja` bestehen.
+
+## Runde 2 (2.1.2027): 54 weitere Geräte angesehen, 4 Treffer
+Chargen `holen 10 14`, `holen 24 20` und `holen 44 20`, zusammen **54 Produkte mit 137
+Variantenbildern**, alle als Kontaktbogen selbst angesehen.
+
+| Produkt | vorher | nachher | warum |
+|---|---|---|---|
+| `kabellose-kopfhorer-flowpods-bluetooth-tws-637500` | Blau | Grau mit blauem Leuchtring | Gerät ist grau, blau ist nur der Leuchtring |
+| `e-sports-in-ear-bluetooth-headset-kabellos-618900` | Silber / Rot / Gelb | Schwarz mit silbernem / rotem / gelbem Oberteil | Ladebox ist schwarz, nur der Deckel trägt die Farbe |
+| `multifunktionale-sportuhr-mit-dual-display-606700` | Gold / Blau | Schwarz mit goldenen / blauen Ziffern | Uhr ist schwarz, nur Ziffern und Zeiger tragen die Farbe |
+| `grune-epoxy-blumen-taschenuhr-636000` | Blau / Grün | Bronze mit blauem / grünem Blumendekor | Gehäuse ist bronzefarben, die Farbe meint das Emaille-Dekor |
+
+Beide live, zurückgelesen, und in `dropship/auswahl-handuebersetzt.json` eingetragen, damit
+der tägliche Lauf sie nicht zurückdreht.
+
+**Trefferquote: 4 von 54.** Die meisten Farbnamen stimmen — auch dort, wo man es nicht
+erwartet (die Nagellampe «Pink» ist wirklich rosa, die Smartwatch «Grün» wirklich grün).
+→ **Darum bleibt der Arbeitsgang beim Bild und wird nicht zur Massenänderung.** Eine
+Wortregel hätte hier 54 Produkte angefasst und 50 davon verschlechtert.
+
+### Nebenbefunde, NICHT in diesem Arbeitsgang behoben
+- **Englische Werbeschrift im Variantenbild**: RGB-Gamepad («Black», «White», «Pink»),
+  Sportarmband 833216 («Black», «Blue», «Pink»), Smartwatch 612800 (ganzes Werbeplakat
+  «AS9 BIG 2.3 SMART SPORTS WATCH»). Das ist die Familie der Google-Bildsperren, nicht
+  der Farbnamen.
+- **Gruppenbild statt Farbfoto**: `smart-armband-mit-hd-farbdisplay-368960` zeigt bei «Blau»
+  drei Uhren nebeneinander; `smartwatch-multi-armband-kit-621600` zeigt bei «Schwarz» und
+  «Silber» dasselbe Kartonfoto.
+- **Bei Uhren meint die Farbe meist das Armband** (Gehäuse silbern, Band orange). Das ist im
+  Handel üblich und wurde bewusst **nicht** umbenannt — sonst hiesse jede Uhr doppelt.
+
+### Unklar geblieben, bewusst nicht angefasst
+`wasserdichte-outdoor-sportuhr-mit-leuchtfunkti-615800` «Blau»: das Variantenbild ist
+sichtbar dasselbe Foto wie «Silber», nur der Hintergrund und der Ärmel sind blau eingefärbt.
+**Ob die Uhr selbst blau ist, lässt sich am Bild nicht entscheiden** — und einen Namen zu
+ändern, der vielleicht stimmt, macht es schlechter. Wer das klären will, schlägt die
+Variante bei CJ nach.
+
+### Regel, die sich in Runde 2 herausgebildet hat
+**Bei Uhren meint die Farbe das Armband oder das Zifferblatt — das ist im Handel üblich und
+bleibt.** Ein Fall wird erst dann zum Fehler, wenn der Farbname ein Merkmal benennt, das
+am Produkt kaum zu sehen ist: goldene **Ziffern** auf einer schwarzen Uhr, ein blauer
+**Leuchtring** an einem grauen Kopfhörer, ein farbiger **Deckel** an einer schwarzen Ladebox.
