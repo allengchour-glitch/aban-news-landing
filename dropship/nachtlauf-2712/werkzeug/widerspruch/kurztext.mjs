@@ -1,0 +1,2 @@
+import {g} from '../../tk/g.mjs';for(const h of process.argv.slice(2)){const {p}=await g('query($h:String!){p:productByHandle(handle:$h){title status variants(first:12){nodes{title sku image{url} inventoryItem{measurement{weight{value unit}}}}} descriptionHtml}}',{h});if(!p){console.log('FEHLT',h);continue}
+console.log('##',h,'|',p.title,p.status);console.log(p.descriptionHtml.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,700));console.log(p.variants.nodes.map(v=>v.title+' '+(v.inventoryItem.measurement.weight?.value??'')).join(' ; ').slice(0,400))}
