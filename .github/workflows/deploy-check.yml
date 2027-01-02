@@ -89,6 +89,8 @@ jobs:
         run: sh spiele-dev/nexus-wacht/alle.sh
       - name: Tempel-Klassiker, Bildschärfe folgt der Bildrate
         run: node spiele-dev/tempel-zwei/schaerfe.test.cjs
+      - name: Kleine 3D-Modelle, Packen, Abgleich und Umweg des Laders pruefen
+        run: node --test tools/modelle_klein/test.mjs
       - name: Online-Spiele, Vermittlung und Umleitungsserver pruefen (Rechnung)
         run: node --test spiele-dev/tools/arcade-net.test.mjs
       - name: Gitarrenstudio, Begleitung pruefen (Rechnung und Verdrahtung)

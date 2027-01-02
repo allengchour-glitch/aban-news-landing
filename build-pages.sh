@@ -175,6 +175,12 @@ python3 -B tools/add_kit_crosslink.py --ausgabe
 # Tolerant: bricht den Build nicht ab, falls node fehlt.
 ( command -v node >/dev/null 2>&1 && node automation/inject-engine.mjs _site ) || echo "inject-engine übersprungen (node fehlt)"
 
+# 3D-Modelle zusätzlich gepackt ausliefern (models/klein/, gleiches Bild, rund ein Viertel der
+# Grösse). Der Lader holt zuerst die kleine Fassung, sonst das Original, das liegen bleibt.
+# GEMESSEN 2027-01-02: Traumhaus lud am Handy 388 Modelle mit 183 MB. Anleitung und Prüfung:
+# tools/modelle_klein/README.md. Tolerant: ohne diesen Schritt gelten die Originale.
+( command -v node >/dev/null 2>&1 && node tools/modelle_klein/packen.mjs _site ) || echo "kleine Modelle übersprungen"
+
 # Selbst gemeldete Adressen (rel="canonical", og:url, Sitemap-<loc>) auf die Adresse
 # ziehen, die auch mit 200 antwortet. GEMESSEN 2026-10-24: Cloudflare Pages beantwortet
 # jede .html-Adresse mit 308 auf die Adresse ohne .html — 2662 von 2667 Sitemap-Einträgen
