@@ -91,6 +91,23 @@ nicht. **Das ist zu prüfen, bevor irgendetwas am Preis geändert wird** — es 
 **Ungemessen:** warum die 13 Körbe über CHF 50 abbrachen; ob die Erinnerungsmail technisch
 verschickt wird; die Wirkung jeder Änderung.
 
+## 7. Nachtrag: die Erinnerungsmail lässt sich von aussen nicht messen
+
+Versucht und nicht gelungen: Ob Shopifys Erinnerung für abgebrochene Kassen wirklich
+verschickt wird, steht in den Einstellungen und nicht in der API. Was die REST-Abfrage
+`checkouts.json` zeigt, ist **48 von 50 ohne Werbe-Einwilligung** — das sagt aber nichts
+aus, weil die Kassen-Erinnerung eine Transaktionsmail ist und keine Einwilligung braucht.
+→ **Die Zahl sieht nach einem Befund aus und ist keiner.**
+
+**Das Indiz, das bleibt:** von 49 abgebrochenen Kassen kam **keine einzige** zurück, auch
+nicht nach dem 9.11., als die Erinnerung eingeschaltet worden sein soll. Eine laufende
+Erinnerung holt erfahrungsgemäss einen Teil zurück. Null von 49 über drei Monate spricht
+dafür, dass nichts ankommt — **beweisen lässt es sich von hier aus nicht.**
+
+**Für den Besitzer, zwei Klicks:** Shopify-Admin → Einstellungen → Benachrichtigungen →
+«Abgebrochener Checkout», bzw. Marketing → Automatisierungen. Dort steht, ob sie aktiv ist
+und wie viele Mails verschickt wurden.
+
 ## Die Messbefehle
 `/tmp`-Skripte sind nicht im Repo, die Abfragen stehen hier:
 - Trichter: ShopifyQL `FROM sessions SHOW sessions, sessions_with_cart_additions,
