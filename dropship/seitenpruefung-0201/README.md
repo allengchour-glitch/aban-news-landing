@@ -95,3 +95,55 @@ bei weiterer Politur einzelner Artikel.
    viermal «keine Lieferzeit auf der Seite». Tatsächlich kam jedes Mal Cloudflares
    «Verifying your connection» mit 132 Zeichen Text zurück. → **Vor jeder Aussage über eine
    abgerufene Seite prüfen, ob der eigene Produktname darin vorkommt.**
+
+---
+
+# Nachtrag: die Zahl an einer zweiten Quelle geprüft (und korrigiert)
+Die «rund 30 echte Besuche am Tag» oben waren **aus der ChatGPT-Quote zurückgerechnet**,
+also aus einer einzigen Quelle. Gegenprobe über die Korbquote **je Kanal** (Schweiz, 90 Tage):
+
+| Kanal | Sitzungen | Körbe | Quote | Käufe |
+|---|---:|---:|---:|---:|
+| `search` (organische Suche) | 858 | 36 | **4,2 %** | 8 |
+| `utm_source = chatgpt.com` | 1 506 | 90 | **6,0 %** | 14 |
+| `utm_source = google` | 336 | 10 | 3,0 % | 3 |
+| `direct` | 249 507 | 134 | 0,05 % | 30 |
+| `social` | 41 798 | 1 | 0,002 % | 0 |
+
+Die organische Suche hat mit 4,2 % eine **unabhängige, plausible Menschenquote** — sie
+bestätigt die Methode, ohne von ChatGPT abzuleiten. Rechnet man die echten Anteile unter
+`direct` dazu (134 Körbe und 30 Käufe sind echte Wiederkehrer, ertrunken in Maschinen),
+kommt man auf grob **4 000 bis 5 000 echte Besuche in 90 Tagen, also 45 bis 55 am Tag**.
+
+→ **Korrektur: «rund 30 am Tag» war zu niedrig.** Die Grössenordnung und die Folgerung
+bleiben. Nebenbefund: `social` bringt mit 41 798 Sitzungen **einen einzigen Warenkorb** und
+keinen Kauf — das ist praktisch reiner Robotverkehr.
+
+Die Search Console wäre die sauberste dritte Quelle, ist aus einer Sitzung aber nicht
+erreichbar: `GOOGLE_SEARCH_CONSOLE_CREDENTIALS` liegt nur als GitHub-Secret und wird vom
+Workflow `buero-tagespflege.yml` für **abannews.com** benutzt, nicht für luxestyle.ch.
+
+# 🚨 Für die Seitenfabrik: Kategorien bringen Körbe, Produktseiten bringen Käufe
+GEMESSEN, 90 Tage, `utm_source = 'chatgpt.com'` nach `landing_page_type`:
+
+| Einstieg | Sitzungen | Körbe | Korbquote | Käufe | Korb → Kauf |
+|---|---:|---:|---:|---:|---:|
+| Kategorie | 812 | 50 | 6,2 % | **4** | 8 % |
+| Produktseite | 697 | 40 | 5,7 % | **10** | **25 %** |
+| Startseite | 72 | 5 | 6,9 % | 0 | 0 % |
+
+Beide Einstiege füllen gleich oft den Korb, aber wer auf einer **Produktseite** landet,
+kauft **dreimal so oft**. Wer aus einer Kategorie kommt, stöbert noch.
+
+Die stärksten einzelnen Kategorien sind trotzdem beachtlich: `punk-gothic-schmuck` 12
+Besuche → 4 Körbe, `personalisierte-ketten` 13 → 4, `damen-jacken-kunstfell` 18 → 4,
+`kochutensilien-sets` 11 → 2. Das sind genau die engen, benannten Nischen, nach denen die
+Seitenfabrik (`dropship/wachstum/README.md`) sucht.
+
+**Mein erster Eindruck war das Gegenteil** — ich sah in der Einzelseiten-Liste nur die
+Spitzen der Kategorien und übersah, dass die vielen Produktseiten mit je einem Korb
+zusammen mehr Käufe tragen. → Eine Rangliste zeigt die Spitze, nicht die Summe.
+
+Diese Arbeit gehört den wöchentlichen Läufen einer anderen Sitzung (Dienstag Seitenfabrik
+LuxeStyle, Donnerstag ChatGPT-Sichtbarkeit). Hier ist nur gemessen und weitergegeben, nichts
+gebaut.
