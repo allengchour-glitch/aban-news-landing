@@ -5420,5 +5420,20 @@
    "F blue": "Türkis mit Hasen",
    "1.5kg": "1,5 kg"
   }
+ },
+ "mini-projektor-1080p-yg300-kompakt-leicht-e96804": {
+  "werte": {
+   "Gelb": "Weiss mit gelbem Rahmen",
+   "Blau": "Weiss mit blauem Rahmen",
+   "Schwarz": "Weiss mit schwarzem Rahmen"
+  }
+ },
+ "mini-bluetooth-speaker-wasserdicht-dusche-outdoor-reise-mit-saugnapf": {
+  "werte": {
+   "Rot": "Schwarz mit rotem Ring",
+   "Gold": "Schwarz mit gelbem Ring",
+   "Orange": "Schwarz mit orangem Ring",
+   "Blau": "Schwarz mit türkisem Ring"
+  }
  }
 }
