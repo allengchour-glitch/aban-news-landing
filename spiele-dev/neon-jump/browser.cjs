@@ -3,7 +3,7 @@
 const { chromium } = require("playwright"), { loese, K } = require("./loeser.cjs"), D = require("../../js/neon-jump/level.js");
 const [, , art = "tasten", zahl = "2", level = "1-1"] = process.argv, URL0 = (process.env.SEITE || "http://localhost:8120") + "/neon-jump-kampagne.html?stufe=0"; let rot = 0; const ok = (b, t) => { if (!b) rot++; console.log(b ? "gut  " : "FEHLT", t); };
 (async () => {
-  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required"] }), n = art === "netz" ? +zahl : 1, tipp = art === "tipp", cx = await b.newContext({ viewport: n > 1 ? { width: 640, height: 360 } : { width: 844, height: 390 }, hasTouch: tipp, isMobile: tipp });
+  const b = await chromium.launch({ executablePath: process.env.NEON_CHROME || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required"] }), n = art === "netz" ? +zahl : 1, tipp = art === "tipp", cx = await b.newContext({ viewport: n > 1 ? { width: 640, height: 360 } : { width: 844, height: 390 }, hasTouch: tipp, isMobile: tipp });
   /* jede Seite bekommt einen eigenen Speicher, sonst teilen alle dasselbe Profil */
   await cx.addInitScript(() => { const m = {}; Object.defineProperty(window, "localStorage", { value: { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } } }); });
   const S = []; for (let i = 0; i < n; i++) { const p = await cx.newPage(); p.on("pageerror", (e) => ok(false, "Seite " + i + ": " + e.message)); p.on("response", (r) => r.status() >= 400 && ok(false, r.status() + " " + r.url())); S.push(p); }
@@ -18,6 +18,13 @@ const [, , art = "tasten", zahl = "2", level = "1-1"] = process.argv, URL0 = (pr
       await P.waitForTimeout(900); const x1 = await x(); await P.keyboard.down("KeyA"); await P.waitForTimeout(350); await P.keyboard.up("KeyA"); ok(await x() < x1 - 0.5, "A läuft nach links"); await P.keyboard.press("Escape"); await P.waitForTimeout(300); ok(await P.evaluate(() => NeonJump.menue.offen === "pause"), "Esc öffnet die Pause"); await P.keyboard.press("Escape"); await P.waitForTimeout(300); ok(await P.evaluate(() => NeonJump.spiel.lage === "spiel"), "Esc schliesst die Pause");
     } else {
       const c = await cx.newCDPSession(P), t = (type, l) => c.send("Input.dispatchTouchEvent", { type, touchPoints: l.map(([x, y], id) => ({ x, y, id })) }), x0 = await x(); await t("touchStart", [[160, 280]]); await t("touchMove", [[215, 280]]); await P.waitForTimeout(500); ok(await x() > x0 + 2, "Schieben nach rechts läuft"); await hoch(); await t("touchStart", [[215, 280], [640, 250]]); await P.waitForTimeout(420); ok(await hoch() > 2.2, "Tippen rechts springt, der linke Daumen bleibt"); await t("touchEnd", []); await P.waitForTimeout(700); const x1 = await x(); await P.waitForTimeout(250); ok(Math.abs(await x() - x1) < 0.4, "Loslassen hält an");
+      const pad = await P.locator(".t-lauf").boundingBox(), mitte = pad.x + pad.width / 2, fuss = pad.y + pad.height / 2;
+      await t("touchStart", [[mitte - 30, fuss]]);
+      ok(await warte(P, () => window.EIN.x === -1), "Links läuft direkt ohne Wischbewegung");
+      await t("touchMove", [[mitte + 30, fuss]]);
+      ok(await warte(P, () => window.EIN.x === 1), "Richtungswechsel mit demselben Finger");
+      await t("touchCancel", []);
+      ok(await warte(P, () => window.EIN.x === 0), "Abgebrochene Berührung bleibt nicht hängen");
     }
   } else {
     await alle((p) => p.evaluate(() => NeonJump.menue.zeige("raum", {}))); await P.evaluate(() => NeonJump.netz.oeffne()); ok(await warte(P, () => NeonJump.netz.phase === "lobby"), "Raum offen"); const code = await P.evaluate(() => NeonJump.netz.code);

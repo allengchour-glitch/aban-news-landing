@@ -39,15 +39,47 @@
 
     /* ---------- Daumen: links ein Schieber, der dem Finger folgt, rechts überall Sprung, Knopf für Dash, nach unten wischen für den Stampfer ---------- */
     var sch = d.createElement("div"), kn = d.createElement("i"), da = d.createElement("button"), sp = d.createElement("div"); sch.className = "t-schieber"; sch.appendChild(kn); da.className = "t-dash"; da.type = "button"; da.setAttribute("aria-label", "Dash"); da.tabIndex = -1; da.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h17M3 24h17M6 34h17M24 9l17 15-17 15z"/></svg>'; sp.className = "t-sprung"; sp.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40V14M11 25l13-14 13 14"/></svg>'; var tf = d.createElement("div"); tf.className = "tipp"; tf.hidden = true; tf.appendChild(sch); tf.appendChild(da); tf.appendChild(sp); fl.appendChild(tf); I.tippfeld = tf;
-    function schieber(f) { if (!f) { sch.classList.remove("an"); return; } sch.classList.add("an"); sch.style.transform = "translate(" + Math.round(f.x0) + "px," + Math.round(f.y0) + "px)"; kn.style.transform = "translate(" + Math.round(Math.max(-40, Math.min(40, f.x - f.x0))) + "px,0)"; }
+    // Sichtbare Wippe für direktes Laufen. Daneben bleibt das freie Wischen erhalten.
+    var lauf = d.createElement("div");
+    lauf.className = "t-lauf";
+    lauf.innerHTML = '<i></i><i></i>';
+    tf.appendChild(lauf);
+    sp.insertAdjacentHTML("beforeend", '<i></i><i></i>');
+    var bereit = -1, spruenge = -1;
+    I.vorrat = function (h) {
+      if (tf.hidden || I.tanz || !h) return;
+      var dash = h.hk >= 0 || (h.dashOk && h.cd <= 0) ? 1 : 0;
+      var n = h.gr || h.r >= 0 || h.wand || h.hk >= 0 || h.coy > 0 ? 2 : 1;
+      if (h.jumps >= 2 && n === 1) n = 0;
+      if (dash !== bereit) { bereit = dash; da.classList.toggle("leer", !dash); }
+      if (spruenge !== n) { spruenge = n; sp.dataset.rest = n; }
+    };
+    function wippe(x) {
+      tipp.x = x;
+      lauf.classList.toggle("l", x < 0);
+      lauf.classList.toggle("r", x > 0);
+    }
+    function schieber(f) { if (!f || f.fest) { sch.classList.remove("an"); return; } sch.classList.add("an"); sch.style.transform = "translate(" + Math.round(f.x0) + "px," + Math.round(f.y0) + "px)"; kn.style.transform = "translate(" + Math.round(Math.max(-40, Math.min(40, f.x - f.x0))) + "px,0)"; }
     function ort(e) { var b = fl.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, b.width]; }
     fl.addEventListener("pointerdown", function (e) {
       if (!I.an || I.modus !== "spiel" || e.button > 0 || e.target.closest && e.target.closest("button:not(.t-dash)")) return; var m = e.pointerType === "mouse"; if (m && !I.tanz) return; if (!m) geraet("tipp"); e.preventDefault(); var q = ort(e), u = q[0] / q[2], f = { x: q[0], y: q[1], x0: q[0], y0: q[1], t: performance.now() }; if (I.links) u = 1 - u;
-      if (I.tanz) { f.art = "s"; tipp.sn = 1; tipp.s++; } else if (e.target.closest && e.target.closest(".t-dash")) { f.art = "d"; tipp.d = 1; da.classList.add("an"); } else if (u < 0.45) { f.art = "x"; for (var k in finger) if (finger[k].art === "x") finger[k].art = "-"; tipp.x = 0; schieber(f); } else { f.art = "s"; tipp.sn = 1; tipp.s++; sp.classList.add("an"); }
+      if (I.tanz) { f.art = "s"; tipp.sn = 1; tipp.s++; } else if (e.target.closest && e.target.closest(".t-dash")) { f.art = "d"; tipp.d = 1; da.classList.add("an"); } else if (lauf.contains(e.target) || (u < 0.45 && !sp.contains(e.target))) { f.art = "x"; for (var k in finger) if (finger[k].art === "x") finger[k].art = "-"; f.fest = lauf.contains(e.target);
+        if (f.fest) {
+          var rect = lauf.getBoundingClientRect();
+          f.mitte = rect.left + rect.width / 2;
+          wippe(e.clientX < f.mitte ? -1 : 1);
+        } else wippe(0);
+        schieber(f); } else { f.art = "s"; tipp.sn = 1; tipp.s++; sp.classList.add("an"); }
       finger[e.pointerId] = f; try { fl.setPointerCapture(e.pointerId); } catch (x) {}
     });
-    fl.addEventListener("pointermove", function (e) { var f = finger[e.pointerId]; if (!f) return; var q = ort(e), dy; f.x = q[0]; f.y = q[1]; if (f.art === "x") { var dx = f.x - f.x0; if (Math.abs(dx) > 44) { f.x0 = f.x - Math.sign(dx) * 44; dx = f.x - f.x0; } tipp.x = Math.abs(dx) < 7 ? 0 : Math.sign(dx) * Math.min(1, Math.abs(dx) / 24); dy = f.y - f.y0; if (dy > 52 && dy > Math.abs(dx) * 1.3 && !f.ab) { f.ab = 1; tipp.u = 1; } if (dy < 16) { f.ab = 0; if (dy < 0) f.y0 = f.y; } schieber(f); } else if (f.art === "s" && !I.tanz) { dy = f.y - f.y0; if (dy > 38 && dy > Math.abs(f.x - f.x0) * 1.1 && !f.ab) { f.ab = 1; tipp.u = 1; tipp.s = Math.max(0, tipp.s - 1); f.art = "-"; sp.classList.remove("an"); } } });
-    function los(e) { var f = finger[e.pointerId]; if (!f) return; delete finger[e.pointerId]; if (f.art === "x") { tipp.x = 0; schieber(null); } if (f.art === "s") { tipp.s = Math.max(0, tipp.s - 1); sp.classList.remove("an"); } if (f.art === "d") da.classList.remove("an"); }
+    fl.addEventListener("pointermove", function (e) { var f = finger[e.pointerId]; if (!f) return; var q = ort(e), dy; f.x = q[0]; f.y = q[1]; if (f.art === "x") { var dx = f.x - f.x0; if (f.fest) {
+        dx = e.clientX - f.mitte;
+        wippe(Math.abs(dx) < 4 ? 0 : Math.sign(dx));
+      } else {
+      if (Math.abs(dx) > 44) { f.x0 = f.x - Math.sign(dx) * 44; dx = f.x - f.x0; } wippe(Math.sign(dx) * Math.min(1, Math.max(0, (Math.abs(dx) - 5) / 19))); } dy = f.y - f.y0; if (dy > 52 && dy > Math.abs(dx) * 1.3 && !f.ab) { f.ab = 1; tipp.u = 1; } if (dy < 16) { f.ab = 0; if (dy < 0) f.y0 = f.y; } schieber(f); } else if (f.art === "s" && !I.tanz) { dy = f.y - f.y0; if (dy > 38 && dy > Math.abs(f.x - f.x0) * 1.1 && !f.ab) { f.ab = 1; tipp.u = 1; tipp.s = Math.max(0, tipp.s - 1); f.art = "-"; if (!tipp.s) sp.classList.remove("an"); } } });
+    function los(e) { var f = finger[e.pointerId]; if (!f) return; delete finger[e.pointerId]; if (f.art === "x") { wippe(0); schieber(null); } if (f.art === "s") { tipp.s = Math.max(0, tipp.s - 1); if (!tipp.s) sp.classList.remove("an"); } if (f.art === "d") da.classList.remove("an"); }
+    fl.addEventListener("lostpointercapture", function (e) { if (e.target === fl) los(e); });
+    d.addEventListener("visibilitychange", function () { if (d.hidden) { gedrueckt = {}; I.leeren(); } });
     fl.addEventListener("pointerup", los); fl.addEventListener("pointercancel", los); fl.addEventListener("contextmenu", function (e) { if (I.modus === "spiel") e.preventDefault(); }); fl.addEventListener("touchstart", function (e) { if (I.modus === "spiel" && e.cancelable && !(e.target.closest && e.target.closest("button:not(.t-dash)"))) e.preventDefault(); }, { passive: false });
 
     /* ---------- Abholen: einmal je Rechenschritt; Tastendrücke gelten genau einmal ---------- */
@@ -57,7 +89,7 @@
       if (p === "alle") { a = nimm(Z.alle); [nimm(tipp)].concat(P.filter(Boolean).map(nimm)).forEach(function (b) { if (Math.abs(b.x) > Math.abs(a.x)) a.x = b.x; ["s", "sn", "d", "r", "g"].forEach(function (k) { a[k] = a[k] || b[k]; }); }); }
       else if (/^pad/.test(p)) a = P[+p[3]] ? nimm(P[+p[3]]) : nimm(leer()); else if (p === "tipp") a = nimm(tipp); else a = nimm(Z[p]); return { x: a.x, s: !!a.s, sn: !!a.sn, d: !!a.d, r: !!a.r, g: !!a.g };
     };
-    I.leeren = function () { Object.keys(Z).forEach(function (k) { Z[k] = leer(); }); P.forEach(function (z) { if (z) z.sn = z.d = z.u = z.g = 0; }); tipp.x = tipp.s = tipp.sn = tipp.d = tipp.u = tipp.g = 0; finger = {}; schieber(null); da.classList.remove("an"); sp.classList.remove("an"); };
+    I.leeren = function () { Object.keys(Z).forEach(function (k) { Z[k] = leer(); }); P.forEach(function (z) { if (z) z.sn = z.d = z.u = z.g = 0; }); tipp.x = tipp.s = tipp.sn = tipp.d = tipp.u = tipp.g = 0; finger = {}; wippe(0); schieber(null); da.classList.remove("an"); sp.classList.remove("an"); };
     I.stelle = function (m) { if (I.modus !== m) { I.leeren(); I.modus = m; } I.zeige(); }; I.zeige = function () { tf.hidden = !(I.geraet === "tipp" && I.modus === "spiel"); tf.classList.toggle("nur", !!I.tanz); tf.classList.toggle("links", !!I.links); };
     I.tick = function () { if (I.an) pads(); }; I.geste = function () { tipp.g = 1; }; I.taste = function (k) { var p = I.plaetze[0]; return root.JumpTasten[I.geraet === "tipp" ? "tipp" : I.geraet === "pad" ? "pad" : p === "alle" ? "alle" : p][k]; };
     if (root.matchMedia && root.matchMedia("(pointer:coarse)").matches && !root.matchMedia("(any-pointer:fine)").matches) I.geraet = "tipp"; return I;
